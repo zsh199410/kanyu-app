@@ -278,3 +278,42 @@
 - **真正剩余 22 项**：第 4 批 10 项（B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05，从未交付）＋Q12、F10、F11、F12（4 项）＋S01、S02、S03、S04、S05、S06、S07、S08（8 项）；58＋22＝80。
 - 接线位置（新增）：Z08–Z12 接 `Sources/V3ZiweiPage.swift`；Q11 接 `Sources/V3QimenPage.swift`（左上锚定）；F03、F08、F09 接 `Sources/V3FengshuiPage.swift`；白名单 `Sources/V3ArtCache.swift:29` 须加 9 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录。最终取舍、SwiftUI 集成与视觉终审归 GPT。
 - 预览图：`design/gemini-art/batch7/07_Previews/preview.png`（960×960，9 项拼图）。
+
+## 三十一、奇门 Q12（新增，Batch 9）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Q12 | design/gemini-art/batch9/png/Q12_qimen_footer.png | 1024×1024 RGBA，透明 87.3% | 奇门页脚：朱砂铜纹横饰带＋中央如意结，两端祥云对称；不含排盘信息；原创矢量渲染（SVG 光栅化），无文字 | lv_gemini_qimen_footer |
+
+用途：奇门页脚装饰。奇门主题由本批补齐 **12/12**。**硬规则**：Q12 仅作装饰，不得替代真实罗盘、八卦及排盘结果。
+
+## 三十二、堪舆 F10–F12（新增，Batch 9）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| F10 | design/gemini-art/batch9/png/F10_fengshui_improvement.png | 1024×1024 RGBA，透明 76.7% | 改善插画：青瓷花器＋绿植＋书案＋书卷，静物矢量插画；无文字 | lv_gemini_fengshui_improvement |
+| F11 | design/gemini-art/batch9/png/F11_fengshui_celadon_card.png | 1536×1024 RGBA，全幅不透明（完整背景） | 完整青瓷卡片背景：圆角描金边框、四角祥云、底部淡山水；中心大面积留白可叠原生文字；无文字、无印章 | lv_gemini_fengshui_celadon_card |
+| F12 | design/gemini-art/batch9/png/F12_fengshui_landscape_footer.png | 1024×1024 RGBA，透明 67.0% | 青绿山水页脚：山峦＋瀑布＋底部祥云，透明上半区；无文字 | lv_gemini_fengshui_landscape_footer |
+
+用途：F10 用于堪舆改善插画、F11 用于完整青瓷卡片背景、F12 用于青绿山水页脚；接线位置待 GPT 定（`Sources/V3FengshuiPage.swift`）。堪舆主题由本批补齐 **12/12**。**硬规则**：堪舆正式主题为青绿山水，不使用铜制瑞兽替代正式功能素材；F11、S08 为完整背景，不要求透明。
+
+## 三十三、共享装饰 S01、S05–S08（新增，Batch 9）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| S01 | design/gemini-art/batch9/png/S01_shared_cloud.png | 1024×1024 RGBA，透明 79.2% | 共享祥云装饰：三层祥云（米白＋青玉＋金线）；无文字 | lv_gemini_shared_cloud |
+| S05 | design/gemini-art/batch9/png/S05_shared_corner.png | 1024×1024 RGBA，透明 84.8% | 共享古典回纹角饰：竖＋横描金边框＋祥云，可镜像复用；无文字 | lv_gemini_shared_corner |
+| S06 | design/gemini-art/batch9/png/S06_shared_divider.png | 1024×1024 RGBA，透明 98.1% | 共享金线分隔线：金线＋中央如意结，两端金点；分隔线类正常形态；无文字 | lv_gemini_shared_divider |
+| S07 | design/gemini-art/batch9/png/S07_shared_wave.png | 1024×1024 RGBA，透明 61.0% | 共享青海波纹：传统青海波纹，圆角裁切框内；无文字 | lv_gemini_shared_wave |
+| S08 | design/gemini-art/batch9/png/S08_shared_paper.png | 1536×1024 RGB，全幅不透明（完整背景） | 共享宣纸底纹：均匀米色纸纹、无印章、无文字；程序化纹理，源头为 `source/render_assets.py`（numpy 种子纹理），无 SVG 源文件，属设计而非缺失 | lv_gemini_shared_paper |
+
+用途：S 类为全页共享装饰（云、角饰、分隔线、波纹、纸纹），归属页面由 GPT 定。源文件保留在 `design/gemini-art/batch9/source/`（8 个 SVG＋`render_assets.py`，65 行；SVG 均无 `<text>` 元素，从源头上无文字可渲染）。
+
+## 三十四、累计更正、第八批调查与剩余清单（Batch 9 后，文件口径）
+
+- **真实累计：67/80**（58＋9）。任务书“预期 77/80”为虚数：77＝67＋10（第 4 批），第 4 批（B03、B09–B12、Z01–Z05）从未交付，不得计入。与批 5（52）、批 6（59）、批 7（68）同款盲点，第四次出现。本批 manifest 自身未宣称累计总数，77 来自任务书文本，非 manifest。
+- **第八批不存在**：所谓“第八批低分辨率候选”在任何可核查记录中都不存在——`~/workspace/user/files/` 下无 Batch 8 文件；当日日志、第七批 INTAKE、合并 58 清单均无提及；GitHub Gemini 分支完整文件树（573 条）中 batch8 路径为 0 条；两分支 raw 取 batch8 清单均 404；全工作区唯一命中“第八批”是一条 2026-11-14 关于 PR #76 的学习心得，与素材无关。任务书第 5 条“不与第八批低分辨率候选重复统计”因此无法执行比对；本批 9 项按现有全部 198 个 PNG 文件＋58 个 ID 计无重复。**请用户确认第八批的实际下落；第八批文件一旦交付，须按同流程复核并重新去重。**
+- 分主题：首页 24/24、八字 7/12、紫微 7/12、奇门 **12/12（Q01–Q12 齐全）**、堪舆 **12/12（F01–F12 齐全）**、S 5/8（S01、S05–S08；S02–S04 待交付）。正式 80 项构成：首页 24＋八字 12＋紫微 12＋奇门 12＋堪舆 12＋S01–S08 8 项＝80。
+- **真正剩余 13 项**：第 4 批 10 项（B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05，从未交付）＋S02、S03、S04（3 项，Batch 10 最终 3 项，核验中）；67＋13＝80。Batch 10 入库后将只剩第 4 批 10 项。
+- 接线位置（新增）：Q12 接 `Sources/V3QimenPage.swift`；F10–F12 接 `Sources/V3FengshuiPage.swift`；S01、S05–S08 共享装饰归属由 GPT 定；白名单 `Sources/V3ArtCache.swift:29` 须加 9 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录。最终取舍、SwiftUI 集成与视觉终审归 GPT。
+- 预览图：`design/gemini-art/batch9/07_Previews/preview.png`（1200×960，9 项浅/深双底拼图）。
