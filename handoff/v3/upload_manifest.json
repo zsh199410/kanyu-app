@@ -1,0 +1,107 @@
+{
+  "package": "Kanyu V3 split package",
+  "repo": "zsh199410/kanyu-app",
+  "branch": "gpt/v3-handoff-materials-20261129",
+  "head": "51a758360ececb4ec252e292c0dd451d98f72f6b",
+  "head_verified": "2026-11-29 19:39 CST via git ls-remote (matches part-14 commit)",
+  "parts_dir": "handoff/v3/parts",
+  "total_bytes": 219063380,
+  "total_inner_files": 565,
+  "parts": [
+    {
+      "filename": "Kanyu_V3_01_Start_and_Locked_Refs.zip",
+      "bytes": 19029366,
+      "sha256": "394b97c46d2d9f5438dd355611a368bd6f3c0f9ff9aa3af69e8cf883e79ed3bd",
+      "inner_files": 22
+    },
+    {
+      "filename": "Kanyu_V3_02_Start_and_Locked_Refs.zip",
+      "bytes": 360736,
+      "sha256": "fa01407d87fb268e5ab74fae49e4277691b7bfee0bbad5d1b22f867cf5e70837",
+      "inner_files": 15
+    },
+    {
+      "filename": "Kanyu_V3_03_Supporting_Refs.zip",
+      "bytes": 15013759,
+      "sha256": "547a07659f510b17edaa45417575c8dbf7263debe8d41801f250bab13e571581",
+      "inner_files": 11
+    },
+    {
+      "filename": "Kanyu_V3_04_Existing_Art.zip",
+      "bytes": 16263770,
+      "sha256": "3e28d1d2f03805c4b0ddbbcbdcc29688c6bdb91db9170d3b4da2dd7ee0c10578",
+      "inner_files": 16
+    },
+    {
+      "filename": "Kanyu_V3_05_Existing_Art.zip",
+      "bytes": 19081680,
+      "sha256": "bb3a0c84da823b46fc3bb48aa7dfe692bbec1e32dad891ae70d3f2933cfc8216",
+      "inner_files": 14
+    },
+    {
+      "filename": "Kanyu_V3_06_Existing_Art.zip",
+      "bytes": 16859596,
+      "sha256": "ca8375feb55c059a16c68231063eeb8b83efff8de9e34a62e9b69e10d883a855",
+      "inner_files": 15
+    },
+    {
+      "filename": "Kanyu_V3_07_Existing_Art.zip",
+      "bytes": 19057725,
+      "sha256": "902a5cb9a51bd6952c35d705c75efc98def9a402eceb036cf0df81e3fe2eb00f",
+      "inner_files": 16
+    },
+    {
+      "filename": "Kanyu_V3_08_New_Art_and_Icons.zip",
+      "bytes": 18860960,
+      "sha256": "e676b694e722bc66589450744f532ef18bd919e42234116e44c3afe992911a9d",
+      "inner_files": 22
+    },
+    {
+      "filename": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "bytes": 18771316,
+      "sha256": "ae88b5fce62129cabf02b565c5a3b9fbd3b4d2d26960e6fe8f741b4aeb4bc543",
+      "inner_files": 144
+    },
+    {
+      "filename": "Kanyu_V3_10_New_Art_and_Icons.zip",
+      "bytes": 12377073,
+      "sha256": "d9439a1c01b9333fa5707916de444b069dc2cad8bd99b7ab64a449624fa69301",
+      "inner_files": 14
+    },
+    {
+      "filename": "Kanyu_V3_11_Redraw_Art.zip",
+      "bytes": 9296417,
+      "sha256": "d08b9998e0922938a33f2eda4c644b484b567a69477637b42cf964dbe031889a",
+      "inner_files": 15
+    },
+    {
+      "filename": "Kanyu_V3_12_Xcode_Assets.zip",
+      "bytes": 18041773,
+      "sha256": "f29cd313f3d461bd2706cbdf4968b106b9d663532b6685e87784fcb2438d8bf9",
+      "inner_files": 45
+    },
+    {
+      "filename": "Kanyu_V3_13_Xcode_Assets.zip",
+      "bytes": 18490962,
+      "sha256": "874528799b433004ea5ebde87df9c6fa2b1e61cb590b006c52a0c466b0522938",
+      "inner_files": 172
+    },
+    {
+      "filename": "Kanyu_V3_14_Xcode_Assets.zip",
+      "bytes": 17558247,
+      "sha256": "8b32a8242963470fc815a1e82d8db89b9ec8e7198d72e0ccd757ef6f02edf89a",
+      "inner_files": 44
+    }
+  ],
+  "restore": {
+    "script": "restore_v3.py",
+    "usage": "python3 restore_v3.py --parts-dir <dir-with-14-zips> --out-dir Kanyu_V3",
+    "verify_only": "python3 restore_v3.py --parts-dir <dir> --verify-only"
+  },
+  "notes": [
+    "Each part is an independent ZIP (not a .z01 multi-volume split); extract all 14 into the same Kanyu_V3 directory.",
+    "Original ZIPs uploaded unmodified: size, SHA-256, CRC and inner file counts verified twice (local staging + remote re-download from GitHub).",
+    "Candidate art has NOT passed final visual approval; this delivery is packaging only, no IPA is built from it.",
+    "Start inside the restored tree with 11_handoff/START_HERE.md and Execution_Guide.md; verify with 06_qa/package_sha256.txt and 10_integration/verify_package.py."
+  ]
+}
