@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct V3ZiweiPage: View {
     @EnvironmentObject private var people: PeopleStore
@@ -6,13 +7,14 @@ struct V3ZiweiPage: View {
     @State private var chart: ZiweiChart?
     @State private var owner: Person?
     @State private var selected = 0
+    @State private var centerArtwork: UIImage?
     var body: some View {
         V3Page(module: .ziwei) {
             V3Brand(module: .ziwei)
             V3CurrentPersonCard()
             HStack { ForEach([("ziwei.chart", "命盘"), ("ziwei.analysis", "盘面解析"), ("ziwei.year", "流年运势"), ("ziwei.combined", "三术合参")], id: \.0) { id, title in V3RouteButton(id: id) { Text(title).font(.caption).frame(maxWidth: .infinity) } } }
             if let chart, owner == people.currentPerson {
-                V3ZiweiCircle(chart: chart, selected: $selected)
+                V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
                 palaceDetail(chart)
                 V3Heading(title: "三方四正")
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 130))], spacing: 8) {
@@ -29,10 +31,14 @@ struct V3ZiweiPage: View {
             V3ModuleEntries(screen: "ziwei")
         }.accessibilityIdentifier("locked.ziwei.page")
             .task(id: people.currentPerson) {
-                chart = nil; owner = nil
+                chart = nil; owner = nil; centerArtwork = nil
                 guard let person = people.currentPerson else { return }
                 let value = await V3ChartWorker.shared.ziwei(person)
                 guard !Task.isCancelled, people.currentPerson == person else { return }
+                // Decode the pinned decorative art before revealing the chart, not on a second view task.
+                let artwork = await V3ArtCache.shared.image(named: "lv_ziwei_palace_center_redraw")
+                guard !Task.isCancelled, people.currentPerson == person else { return }
+                centerArtwork = artwork
                 selected = value.mingGong; owner = person; chart = value
             }
     }
@@ -57,6 +63,7 @@ struct V3ZiweiPage: View {
 struct V3ZiweiCircle: View {
     let chart: ZiweiChart
     @Binding var selected: Int
+    var centerArtwork: UIImage? = nil
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         if typeSize.isAccessibilitySize {
@@ -69,7 +76,18 @@ struct V3ZiweiCircle: View {
                 ZStack {
                     Circle().stroke(V3Module.ziwei.gold, lineWidth: 1).frame(width: side * 0.98, height: side * 0.98).position(center)
                     Circle().stroke(V3Module.ziwei.gold.opacity(0.65), lineWidth: 0.7).frame(width: side * 0.56, height: side * 0.56).position(center)
-                    V3Art(name: "lv_ziwei_palace_center_redraw").frame(width: side * 0.48, height: side * 0.48).clipShape(Circle()).position(center).accessibilityHidden(true)
+                    Group {
+                        if let centerArtwork {
+                            Image(uiImage: centerArtwork).resizable().scaledToFit()
+                                .accessibilityLabel("星空亭台装饰")
+                                .accessibilityIdentifier("locked.ziwei.center_art")
+                        } else {
+                            Text("插画暂不可用").font(.caption2)
+                                .accessibilityIdentifier("locked.ziwei.center_art_unavailable")
+                        }
+                    }.frame(width: side * 0.48, height: side * 0.48)
+                        .clipShape(Circle()).position(center)
+                        .allowsHitTesting(false)
                     ForEach(chart.palaces, id: \.branch) { palace in
                         let angle = Double(palace.branch - chart.mingGong) * .pi / 6 - .pi / 2
                         choice(palace).frame(width: side * 0.22, height: side * 0.17)
