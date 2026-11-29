@@ -234,3 +234,47 @@
 | F07 | design/gemini-art/batch6/05_Fengshui/F07_fengshui_office_env.png | 1024×1024 RGBA，透明 64.3% | 办公环境插画：中式文房书案＋松柏盆景＋青瓷富贵竹 | lv_gemini_fengshui_office_env |
 
 用途：F01 用于堪舆页首，F02 用于页面背景，F04–F07 用于对应功能卡片（龙脉/住宅/家居/办公，具体归属 GPT 定）。**硬规则**：堪舆正式主题为青绿山水，不使用铜制瑞兽替代正式功能素材；F04–F07 为功能示意插画，不承载任何户型、朝向或吉凶结论，真实数据一律由算法与原生 UI 提供。
+
+## 二十六、紫微 Z08–Z12（新增，Batch 7）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Z08 | design/gemini-art/batch7/03_Ziwei/Z08_ziwei_three_harmony.png | 1024×1024 RGBA，透明 46.4%（原图 1254×1254 等比缩小） | 三方四正主题插画：星盘圆盘＋星座连线＋祥云；无文字。**与候选分支 G04 同源**（见二十九节） | lv_gemini_ziwei_three_harmony |
+| Z09 | design/gemini-art/batch7/03_Ziwei/Z09_ziwei_star_interpretation.png | 1024×1024 RGBA，透明 50.6%（原图 1254×1254 等比缩小） | 星曜解读古籍：星空古籍＋流苏；无文字 | lv_gemini_ziwei_star_interpretation |
+| Z10 | design/gemini-art/batch7/03_Ziwei/Z10_ziwei_luck_cycle.png | 1024×1024 RGBA，透明 74.1%（原图 1536×1024 横版 letterbox，不透明区 y[186,795]，无拉伸） | 大限运势星轨装饰：横向带状星轨流带；无文字 | lv_gemini_ziwei_luck_cycle |
+| Z11 | design/gemini-art/batch7/03_Ziwei/Z11_ziwei_ai_advisor.png | 1024×1024 RGBA，透明 43.5%（原图 1254×1254 等比缩小） | AI 解盘人物：汉服女子持星盘书卷，通用古风女子、非用户本人；全幅式构图，不透明区贴近画布上下缘（bbox y[0,1024]、x[4,1014]），GPT 集成时留意缩放留边；无文字 | lv_gemini_ziwei_ai_advisor |
+| Z12 | design/gemini-art/batch7/03_Ziwei/Z12_ziwei_footer.png | 1024×1024 RGBA，透明 84.5%（原图 1774×887 横版 letterbox，不透明区 y[322,747]，无拉伸） | 星河底部装饰：云纹流带＋流苏；无文字 | lv_gemini_ziwei_footer |
+
+用途：Z08 三方四正主题插画、Z09 星曜解读古籍、Z10 大限运势星轨、Z11 AI 解盘人物、Z12 星河底部装饰；接线位置待 GPT 定（`Sources/V3ZiweiPage.swift` 相关卡片/页签）。Z10、Z12 为横向带状装饰，letterbox 进方图，无变形。
+
+## 二十七、奇门 Q11（新增，Batch 7）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Q11 | design/gemini-art/batch7/04_Qimen/Q11_qimen_bronze_corner.png | 1024×1024 RGBA，透明 84.1%（原图 1254×1254 等比缩小） | 玄铜朱砂边角：玄铜朱砂直角边饰＋红流苏，占据左上区域的角部装饰件；无文字 | lv_gemini_qimen_bronze_corner |
+
+用途：奇门页角部装饰（左上锚定）。**硬规则**：Q11 仅作艺术装饰，不得替代真实罗盘、八卦及排盘结果；九宫内容一律由真实算法渲染（见 Batch 5 Q03 锚定说明）。
+
+## 二十八、堪舆 F03 干净版与 F08、F09（新增，Batch 7）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| F03 | design/gemini-art/batch7/05_Fengshui/F03_fengshui_luopan_decor.png | 1024×1024 RGBA，透明 35.5%（原图 1254×1254 等比缩小） | 无字装饰罗盘（干净重绘版）：绿底金纹罗盘＋太极＋八卦；两处全分辨率裁切核查（中心、左上）无任何可读文字、无数字、无乱码，含乱码旧版问题已解决；F03 缺失状态由本批解决 | lv_gemini_fengshui_luopan_decor |
+| F08 | design/gemini-art/batch7/05_Fengshui/F08_fengshui_floorplan_empty.png | 1024×1024 RGBA，透明 43.8%（原图 1254×1254 等比缩小） | 户型图空状态插画：空户型图＋古松＋亭台＋莲花；户型为通用空白布局，无房间标注；无文字 | lv_gemini_fengshui_floorplan_empty |
+| F09 | design/gemini-art/batch7/05_Fengshui/F09_fengshui_direction_guide.png | 1024×1024 RGBA，透明 49.4%（原图 1254×1254 等比缩小） | 方位引导装饰：青绿山水＋罗盘＋古松亭台；无文字。**与候选分支 G05 同源**（见二十九节） | lv_gemini_fengshui_direction_guide |
+
+用途：F03 用于堪舆装饰罗盘（仅装饰，不替代真实罗盘）、F08 用于户型图空状态、F09 用于方位引导装饰；接线位置待 GPT 定（`Sources/V3FengshuiPage.swift`）。**硬规则**：堪舆正式主题为青绿山水，不使用铜制瑞兽替代正式功能素材；F08 的户型为通用空白布局，不承载任何真实户型数据。
+
+## 二十九、同源事项：Z08＝G04、F09＝G05（请 GPT 裁决）
+
+- Z08 的 manifest `source_sha256` `617145a6…` 与候选分支 `design/gpt-candidates/` 内 G04（`a_detailed_ornate_celestial_astrological_illustrat.png`，深蓝紫星图＋八芒星）的文件 SHA 逐字相同；像素级独立验证（G04 用 LANCZOS 缩至 1024 后逐像素比对）：平均绝对差 0.000，最大差 8.0（重采样舍入噪声），对照组 G01 vs Z08 为 41.349。**Z08 是 G04 的 1024×1024 等比缩小版。**
+- F09 的 manifest `source_sha256` `b578baa5…` 与候选分支内 G05（`a_detailed_transparent_background_png_style_illust.png`，青绿山水＋罗盘＋古松亭台）的文件 SHA 逐字相同；像素级验证：平均绝对差 0.000，最大差 5.0。**F09 是 G05 的 1024×1024 等比缩小版。**
+- 口径：两文件按 ID 入库后累计按文件口径报 **58/80**；按净新增画作口径为 **56/80**（49＋7）。请 GPT 裁决是否接受该口径，或要求重绘替代；Muse 不替其决定。
+
+## 三十、累计更正与剩余清单（Batch 7 后，文件口径）
+
+- **真实累计：58/80**（49＋9）。任务书“预期 68/80”为虚数：68＝58＋10（第 4 批），第 4 批（B03、B09–B12、Z01–Z05）从未交付，不得计入。与批 5（52）、批 6（59）同款盲点，第三次出现。本批 manifest 自身未宣称累计总数，但其 `remaining_unfilled` 只列 12 项（Q12、F10–F12、S01–S08），58＋12＝70≠80，同样漏了第 4 批。
+- 分主题：首页 24/24、八字 7/12、紫微 7/12（Z06–Z12）、奇门 11/12（Q01–Q11）、堪舆 9/12（F01–F09）、S 0/8。正式 80 项构成：首页 24＋八字 12＋紫微 12＋奇门 12＋堪舆 12＋S01–S08 8 项＝80（S 类为本批 manifest 剩余清单中新出现的类别）。
+- **真正剩余 22 项**：第 4 批 10 项（B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05，从未交付）＋Q12、F10、F11、F12（4 项）＋S01、S02、S03、S04、S05、S06、S07、S08（8 项）；58＋22＝80。
+- 接线位置（新增）：Z08–Z12 接 `Sources/V3ZiweiPage.swift`；Q11 接 `Sources/V3QimenPage.swift`（左上锚定）；F03、F08、F09 接 `Sources/V3FengshuiPage.swift`；白名单 `Sources/V3ArtCache.swift:29` 须加 9 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录。最终取舍、SwiftUI 集成与视觉终审归 GPT。
+- 预览图：`design/gemini-art/batch7/07_Previews/preview.png`（960×960，9 项拼图）。
