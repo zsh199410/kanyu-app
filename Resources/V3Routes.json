@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "global.tab_home",
+    "screen": "global",
+    "label": "合参",
+    "target": "home",
+    "accessibilityID": "locked.global.tab_home",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.tab_bazi",
+    "screen": "global",
+    "label": "八字",
+    "target": "bazi",
+    "accessibilityID": "locked.global.tab_bazi",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.tab_ziwei",
+    "screen": "global",
+    "label": "紫微",
+    "target": "ziwei",
+    "accessibilityID": "locked.global.tab_ziwei",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.tab_qimen",
+    "screen": "global",
+    "label": "奇门",
+    "target": "qimen",
+    "accessibilityID": "locked.global.tab_qimen",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.tab_fengshui",
+    "screen": "global",
+    "label": "堪舆",
+    "target": "fengshui",
+    "accessibilityID": "locked.global.tab_fengshui",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.back",
+    "screen": "global",
+    "label": "返回",
+    "target": "pop",
+    "accessibilityID": "locked.global.back",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.share",
+    "screen": "global",
+    "label": "分享",
+    "target": "share",
+    "accessibilityID": "locked.global.share",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.more",
+    "screen": "global",
+    "label": "更多",
+    "target": "menu",
+    "accessibilityID": "locked.global.more",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "global.profile",
+    "screen": "global",
+    "label": "命主头像/资料",
+    "target": "profile",
+    "accessibilityID": "locked.global.profile",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.switch",
+    "screen": "home",
+    "label": "切换命主",
+    "target": "profile.switch",
+    "accessibilityID": "locked.home.switch",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.edit",
+    "screen": "home",
+    "label": "编辑命主",
+    "target": "profile.edit",
+    "accessibilityID": "locked.home.edit",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.fortune",
+    "screen": "home",
+    "label": "今日运势/查看详情",
+    "target": "fortune.detail",
+    "accessibilityID": "locked.home.fortune",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.bazi",
+    "screen": "home",
+    "label": "八字排盘",
+    "target": "bazi",
+    "accessibilityID": "locked.home.bazi",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.ziwei",
+    "screen": "home",
+    "label": "紫微斗数",
+    "target": "ziwei",
+    "accessibilityID": "locked.home.ziwei",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.qimen",
+    "screen": "home",
+    "label": "奇门遁甲",
+    "target": "qimen",
+    "accessibilityID": "locked.home.qimen",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.fengshui",
+    "screen": "home",
+    "label": "堪舆风水",
+    "target": "fengshui",
+    "accessibilityID": "locked.home.fengshui",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.general",
+    "screen": "home",
+    "label": "综合",
+    "target": "reading.general",
+    "accessibilityID": "locked.home.general",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.career",
+    "screen": "home",
+    "label": "事业",
+    "target": "reading.career",
+    "accessibilityID": "locked.home.career",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.wealth",
+    "screen": "home",
+    "label": "财富",
+    "target": "reading.wealth",
+    "accessibilityID": "locked.home.wealth",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.relation",
+    "screen": "home",
+    "label": "关系",
+    "target": "reading.relation",
+    "accessibilityID": "locked.home.relation",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.wellness",
+    "screen": "home",
+    "label": "身心",
+    "target": "reading.wellness",
+    "accessibilityID": "locked.home.wellness",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.improvement",
+    "screen": "home",
+    "label": "化解与改善",
+    "target": "reading.improvement",
+    "accessibilityID": "locked.home.improvement",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.ai_data",
+    "screen": "home",
+    "label": "读取排盘结果",
+    "target": "ai.data",
+    "accessibilityID": "locked.home.ai_data",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.ai_topic",
+    "screen": "home",
+    "label": "选择解读主题",
+    "target": "ai.topic",
+    "accessibilityID": "locked.home.ai_topic",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.ai_prompt",
+    "screen": "home",
+    "label": "生成专业提示词",
+    "target": "ai.preview",
+    "accessibilityID": "locked.home.ai_prompt",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.ai_copy",
+    "screen": "home",
+    "label": "复制提示词",
+    "target": "ai.copy",
+    "accessibilityID": "locked.home.ai_copy",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.ai_run",
+    "screen": "home",
+    "label": "内置AI解读",
+    "target": "ai.run",
+    "accessibilityID": "locked.home.ai_run",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.star",
+    "screen": "home",
+    "label": "星命合参",
+    "target": "tools.star",
+    "accessibilityID": "locked.home.star",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.marriage",
+    "screen": "home",
+    "label": "合盘合婚",
+    "target": "tools.marriage",
+    "accessibilityID": "locked.home.marriage",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.finance",
+    "screen": "home",
+    "label": "八字论财",
+    "target": "tools.finance",
+    "accessibilityID": "locked.home.finance",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.reverse",
+    "screen": "home",
+    "label": "干支反查",
+    "target": "tools.reverse",
+    "accessibilityID": "locked.home.reverse",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.calendar",
+    "screen": "home",
+    "label": "择吉查询",
+    "target": "tools.calendar",
+    "accessibilityID": "locked.home.calendar",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.classics",
+    "screen": "home",
+    "label": "古籍参考",
+    "target": "tools.classics",
+    "accessibilityID": "locked.home.classics",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.more",
+    "screen": "home",
+    "label": "更多工具",
+    "target": "tools.all",
+    "accessibilityID": "locked.home.more",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.recent_all",
+    "screen": "home",
+    "label": "最近使用/查看全部",
+    "target": "history",
+    "accessibilityID": "locked.home.recent_all",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.recent_report",
+    "screen": "home",
+    "label": "三术合参报告",
+    "target": "reports.detail",
+    "accessibilityID": "locked.home.recent_report",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.recent_bazi",
+    "screen": "home",
+    "label": "八字排盘记录",
+    "target": "bazi.record",
+    "accessibilityID": "locked.home.recent_bazi",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.recent_ziwei",
+    "screen": "home",
+    "label": "紫微记录",
+    "target": "ziwei.record",
+    "accessibilityID": "locked.home.recent_ziwei",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.recent_qimen",
+    "screen": "home",
+    "label": "奇门记录",
+    "target": "qimen.record",
+    "accessibilityID": "locked.home.recent_qimen",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.palm",
+    "screen": "home",
+    "label": "手相面相（原功能，保留于更多工具）",
+    "target": "tools.palm",
+    "accessibilityID": "locked.home.palm",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "home.guide",
+    "screen": "home",
+    "label": "白话入门指南（原功能，保留于更多工具）",
+    "target": "tools.guide",
+    "accessibilityID": "locked.home.guide",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.chart",
+    "screen": "bazi",
+    "label": "八字排盘",
+    "target": "bazi.chart",
+    "accessibilityID": "locked.bazi.chart",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.pattern",
+    "screen": "bazi",
+    "label": "命局分析",
+    "target": "bazi.pattern",
+    "accessibilityID": "locked.bazi.pattern",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.luck",
+    "screen": "bazi",
+    "label": "大运流年",
+    "target": "bazi.luck",
+    "accessibilityID": "locked.bazi.luck",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.gods",
+    "screen": "bazi",
+    "label": "十神关系",
+    "target": "bazi.gods",
+    "accessibilityID": "locked.bazi.gods",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.elements",
+    "screen": "bazi",
+    "label": "五行详解",
+    "target": "bazi.elements",
+    "accessibilityID": "locked.bazi.elements",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.summary",
+    "screen": "bazi",
+    "label": "综合论断",
+    "target": "bazi.summary",
+    "accessibilityID": "locked.bazi.summary",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.profile",
+    "screen": "bazi",
+    "label": "命主信息",
+    "target": "bazi.profile",
+    "accessibilityID": "locked.bazi.profile",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.overview",
+    "screen": "bazi",
+    "label": "命局概要/说明",
+    "target": "bazi.overview",
+    "accessibilityID": "locked.bazi.overview",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.professional",
+    "screen": "bazi",
+    "label": "专业解读",
+    "target": "bazi.professional",
+    "accessibilityID": "locked.bazi.professional",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.plain",
+    "screen": "bazi",
+    "label": "白话解读",
+    "target": "bazi.plain",
+    "accessibilityID": "locked.bazi.plain",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.original",
+    "screen": "bazi",
+    "label": "显示排盘原局",
+    "target": "bazi.original",
+    "accessibilityID": "locked.bazi.original",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.pillar",
+    "screen": "bazi",
+    "label": "四柱/天干地支/藏干",
+    "target": "bazi.pillar",
+    "accessibilityID": "locked.bazi.pillar",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.elements_detail",
+    "screen": "bazi",
+    "label": "五行分布",
+    "target": "bazi.elements_detail",
+    "accessibilityID": "locked.bazi.elements_detail",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.strength",
+    "screen": "bazi",
+    "label": "日主强弱",
+    "target": "bazi.strength",
+    "accessibilityID": "locked.bazi.strength",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.gods_detail",
+    "screen": "bazi",
+    "label": "十神关系详情",
+    "target": "bazi.gods_detail",
+    "accessibilityID": "locked.bazi.gods_detail",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.pattern_detail",
+    "screen": "bazi",
+    "label": "命局格局",
+    "target": "bazi.pattern_detail",
+    "accessibilityID": "locked.bazi.pattern_detail",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.favorable",
+    "screen": "bazi",
+    "label": "用神喜忌",
+    "target": "bazi.favorable",
+    "accessibilityID": "locked.bazi.favorable",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.keypoints",
+    "screen": "bazi",
+    "label": "命局要点",
+    "target": "bazi.keypoints",
+    "accessibilityID": "locked.bazi.keypoints",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.decade",
+    "screen": "bazi",
+    "label": "大运",
+    "target": "bazi.decade",
+    "accessibilityID": "locked.bazi.decade",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.year",
+    "screen": "bazi",
+    "label": "流年",
+    "target": "bazi.year",
+    "accessibilityID": "locked.bazi.year",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.month",
+    "screen": "bazi",
+    "label": "流月",
+    "target": "bazi.month",
+    "accessibilityID": "locked.bazi.month",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.day",
+    "screen": "bazi",
+    "label": "流日",
+    "target": "bazi.day",
+    "accessibilityID": "locked.bazi.day",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.prev",
+    "screen": "bazi",
+    "label": "时间轴上一项",
+    "target": "bazi.prev",
+    "accessibilityID": "locked.bazi.prev",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.next",
+    "screen": "bazi",
+    "label": "时间轴下一项",
+    "target": "bazi.next",
+    "accessibilityID": "locked.bazi.next",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.balance",
+    "screen": "bazi",
+    "label": "五行调和",
+    "target": "bazi.balance",
+    "accessibilityID": "locked.bazi.balance",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.environment",
+    "screen": "bazi",
+    "label": "环境布局",
+    "target": "bazi.environment",
+    "accessibilityID": "locked.bazi.environment",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.career",
+    "screen": "bazi",
+    "label": "事业提升",
+    "target": "bazi.career",
+    "accessibilityID": "locked.bazi.career",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.relationship",
+    "screen": "bazi",
+    "label": "关系改善",
+    "target": "bazi.relationship",
+    "accessibilityID": "locked.bazi.relationship",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.improvement",
+    "screen": "bazi",
+    "label": "更多化解改善",
+    "target": "bazi.improvement",
+    "accessibilityID": "locked.bazi.improvement",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.ai",
+    "screen": "bazi",
+    "label": "AI智能解读",
+    "target": "bazi.ai",
+    "accessibilityID": "locked.bazi.ai",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.prompt",
+    "screen": "bazi",
+    "label": "生成AI提示词",
+    "target": "bazi.prompt",
+    "accessibilityID": "locked.bazi.prompt",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.copy",
+    "screen": "bazi",
+    "label": "复制提示词",
+    "target": "bazi.copy",
+    "accessibilityID": "locked.bazi.copy",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "bazi.full",
+    "screen": "bazi",
+    "label": "查看完整解读",
+    "target": "bazi.full",
+    "accessibilityID": "locked.bazi.full",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.chart",
+    "screen": "ziwei",
+    "label": "命盘",
+    "target": "ziwei.chart",
+    "accessibilityID": "locked.ziwei.chart",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.analysis",
+    "screen": "ziwei",
+    "label": "盘面解析",
+    "target": "ziwei.analysis",
+    "accessibilityID": "locked.ziwei.analysis",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.year",
+    "screen": "ziwei",
+    "label": "流年运势",
+    "target": "ziwei.year",
+    "accessibilityID": "locked.ziwei.year",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.combined",
+    "screen": "ziwei",
+    "label": "三术合参",
+    "target": "ziwei.combined",
+    "accessibilityID": "locked.ziwei.combined",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.palace",
+    "screen": "ziwei",
+    "label": "12宫位各自点击（命/兄弟/夫妻/子女/财帛/疾厄/迁移/交友/官禄/田宅/福德/父母）",
+    "target": "ziwei.palace",
+    "accessibilityID": "locked.ziwei.palace",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.palace_detail",
+    "screen": "ziwei",
+    "label": "命宫详解/主星/辅星/四化/宫位/五行/格局",
+    "target": "ziwei.palace_detail",
+    "accessibilityID": "locked.ziwei.palace_detail",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.natal",
+    "screen": "ziwei",
+    "label": "本命盘",
+    "target": "ziwei.natal",
+    "accessibilityID": "locked.ziwei.natal",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.decade",
+    "screen": "ziwei",
+    "label": "大限",
+    "target": "ziwei.decade",
+    "accessibilityID": "locked.ziwei.decade",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.annual",
+    "screen": "ziwei",
+    "label": "流年",
+    "target": "ziwei.annual",
+    "accessibilityID": "locked.ziwei.annual",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.monthly",
+    "screen": "ziwei",
+    "label": "流月",
+    "target": "ziwei.monthly",
+    "accessibilityID": "locked.ziwei.monthly",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.triad",
+    "screen": "ziwei",
+    "label": "三方四正/四个联动节点",
+    "target": "ziwei.triad",
+    "accessibilityID": "locked.ziwei.triad",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.pattern",
+    "screen": "ziwei",
+    "label": "格局要点",
+    "target": "ziwei.pattern",
+    "accessibilityID": "locked.ziwei.pattern",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.plain",
+    "screen": "ziwei",
+    "label": "白话版",
+    "target": "ziwei.plain",
+    "accessibilityID": "locked.ziwei.plain",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.professional",
+    "screen": "ziwei",
+    "label": "专业版",
+    "target": "ziwei.professional",
+    "accessibilityID": "locked.ziwei.professional",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.ai",
+    "screen": "ziwei",
+    "label": "AI智能解读",
+    "target": "ziwei.ai",
+    "accessibilityID": "locked.ziwei.ai",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.report",
+    "screen": "ziwei",
+    "label": "生成报告/PDF/海报/分享",
+    "target": "ziwei.report",
+    "accessibilityID": "locked.ziwei.report",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.encyclopedia",
+    "screen": "ziwei",
+    "label": "星曜百科",
+    "target": "ziwei.encyclopedia",
+    "accessibilityID": "locked.ziwei.encyclopedia",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ziwei.square",
+    "screen": "ziwei",
+    "label": "传统方盘（更多菜单保留）",
+    "target": "ziwei.square",
+    "accessibilityID": "locked.ziwei.square",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.residence",
+    "screen": "fengshui",
+    "label": "住宅分析",
+    "target": "fengshui.residence",
+    "accessibilityID": "locked.fengshui.residence",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.office",
+    "screen": "fengshui",
+    "label": "办公空间",
+    "target": "fengshui.office",
+    "accessibilityID": "locked.fengshui.office",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.shop",
+    "screen": "fengshui",
+    "label": "商铺布局",
+    "target": "fengshui.shop",
+    "accessibilityID": "locked.fengshui.shop",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.site",
+    "screen": "fengshui",
+    "label": "择址参考",
+    "target": "fengshui.site",
+    "accessibilityID": "locked.fengshui.site",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.orientation",
+    "screen": "fengshui",
+    "label": "朝向与坐向/说明",
+    "target": "fengshui.orientation",
+    "accessibilityID": "locked.fengshui.orientation",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.assessment",
+    "screen": "fengshui",
+    "label": "综合评估/依据",
+    "target": "fengshui.assessment",
+    "accessibilityID": "locked.fengshui.assessment",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.nine",
+    "screen": "fengshui",
+    "label": "九宫分区",
+    "target": "fengshui.nine",
+    "accessibilityID": "locked.fengshui.nine",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.eight",
+    "screen": "fengshui",
+    "label": "八方方位",
+    "target": "fengshui.eight",
+    "accessibilityID": "locked.fengshui.eight",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.mountains",
+    "screen": "fengshui",
+    "label": "二十四山",
+    "target": "fengshui.mountains",
+    "accessibilityID": "locked.fengshui.mountains",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.plan",
+    "screen": "fengshui",
+    "label": "户型九宫与八方分析/手势放大",
+    "target": "fengshui.plan",
+    "accessibilityID": "locked.fengshui.plan",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.plan_import",
+    "screen": "fengshui",
+    "label": "导入户型/设中心/校准朝向（更多）",
+    "target": "fengshui.plan_import",
+    "accessibilityID": "locked.fengshui.plan_import",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.details",
+    "screen": "fengshui",
+    "label": "户型概览",
+    "target": "fengshui.details",
+    "accessibilityID": "locked.fengshui.details",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.points",
+    "screen": "fengshui",
+    "label": "吉凶要点",
+    "target": "fengshui.points",
+    "accessibilityID": "locked.fengshui.points",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.layout",
+    "screen": "fengshui",
+    "label": "环境布局",
+    "target": "fengshui.layout",
+    "accessibilityID": "locked.fengshui.layout",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.light",
+    "screen": "fengshui",
+    "label": "采光通风",
+    "target": "fengshui.light",
+    "accessibilityID": "locked.fengshui.light",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.movement",
+    "screen": "fengshui",
+    "label": "动线建议",
+    "target": "fengshui.movement",
+    "accessibilityID": "locked.fengshui.movement",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.basis",
+    "screen": "fengshui",
+    "label": "传统依据",
+    "target": "fengshui.basis",
+    "accessibilityID": "locked.fengshui.basis",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.prev",
+    "screen": "fengshui",
+    "label": "环境分析上一项",
+    "target": "fengshui.prev",
+    "accessibilityID": "locked.fengshui.prev",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.next",
+    "screen": "fengshui",
+    "label": "环境分析下一项",
+    "target": "fengshui.next",
+    "accessibilityID": "locked.fengshui.next",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.source",
+    "screen": "fengshui",
+    "label": "传统风水依据/古籍条目",
+    "target": "fengshui.source",
+    "accessibilityID": "locked.fengshui.source",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.checklist",
+    "screen": "fengshui",
+    "label": "改善建议清单（每条可勾选）",
+    "target": "fengshui.checklist",
+    "accessibilityID": "locked.fengshui.checklist",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.prompt",
+    "screen": "fengshui",
+    "label": "生成AI提示词",
+    "target": "fengshui.prompt",
+    "accessibilityID": "locked.fengshui.prompt",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.pdf",
+    "screen": "fengshui",
+    "label": "导出风水报告",
+    "target": "fengshui.pdf",
+    "accessibilityID": "locked.fengshui.pdf",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.save",
+    "screen": "fengshui",
+    "label": "保存方案",
+    "target": "fengshui.save",
+    "accessibilityID": "locked.fengshui.save",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "fengshui.calibration",
+    "screen": "fengshui",
+    "label": "罗盘校准",
+    "target": "fengshui.calibration",
+    "accessibilityID": "locked.fengshui.calibration",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.chart",
+    "screen": "qimen",
+    "label": "排盘",
+    "target": "qimen.chart",
+    "accessibilityID": "locked.qimen.chart",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.nine",
+    "screen": "qimen",
+    "label": "九宫",
+    "target": "qimen.nine",
+    "accessibilityID": "locked.qimen.nine",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.pattern",
+    "screen": "qimen",
+    "label": "格局",
+    "target": "qimen.pattern",
+    "accessibilityID": "locked.qimen.pattern",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.purpose",
+    "screen": "qimen",
+    "label": "用神",
+    "target": "qimen.purpose",
+    "accessibilityID": "locked.qimen.purpose",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.decision",
+    "screen": "qimen",
+    "label": "决策",
+    "target": "qimen.decision",
+    "accessibilityID": "locked.qimen.decision",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.cell",
+    "screen": "qimen",
+    "label": "九宫各宫位",
+    "target": "qimen.cell",
+    "accessibilityID": "locked.qimen.cell",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.time",
+    "screen": "qimen",
+    "label": "日期时辰",
+    "target": "qimen.time",
+    "accessibilityID": "locked.qimen.time",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.zhifu",
+    "screen": "qimen",
+    "label": "值符值使",
+    "target": "qimen.zhifu",
+    "accessibilityID": "locked.qimen.zhifu",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.prompt",
+    "screen": "qimen",
+    "label": "AI提示词",
+    "target": "qimen.prompt",
+    "accessibilityID": "locked.qimen.prompt",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "qimen.report",
+    "screen": "qimen",
+    "label": "报告",
+    "target": "qimen.report",
+    "accessibilityID": "locked.qimen.report",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.general",
+    "screen": "reading",
+    "label": "综合",
+    "target": "reading.general",
+    "accessibilityID": "locked.reading.general",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.career",
+    "screen": "reading",
+    "label": "事业",
+    "target": "reading.career",
+    "accessibilityID": "locked.reading.career",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.wealth",
+    "screen": "reading",
+    "label": "财富",
+    "target": "reading.wealth",
+    "accessibilityID": "locked.reading.wealth",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.relation",
+    "screen": "reading",
+    "label": "关系",
+    "target": "reading.relation",
+    "accessibilityID": "locked.reading.relation",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.wellness",
+    "screen": "reading",
+    "label": "身心",
+    "target": "reading.wellness",
+    "accessibilityID": "locked.reading.wellness",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.improvement",
+    "screen": "reading",
+    "label": "化解与改善",
+    "target": "reading.improvement",
+    "accessibilityID": "locked.reading.improvement",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.plain",
+    "screen": "reading",
+    "label": "白话",
+    "target": "reading.plain",
+    "accessibilityID": "locked.reading.plain",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.professional",
+    "screen": "reading",
+    "label": "专业",
+    "target": "reading.professional",
+    "accessibilityID": "locked.reading.professional",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.basis",
+    "screen": "reading",
+    "label": "传统依据",
+    "target": "reading.basis",
+    "accessibilityID": "locked.reading.basis",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.actions",
+    "screen": "reading",
+    "label": "行动清单",
+    "target": "reading.actions",
+    "accessibilityID": "locked.reading.actions",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.balance",
+    "screen": "reading",
+    "label": "五行调和",
+    "target": "reading.balance",
+    "accessibilityID": "locked.reading.balance",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.environment",
+    "screen": "reading",
+    "label": "环境布局",
+    "target": "reading.environment",
+    "accessibilityID": "locked.reading.environment",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.career_action",
+    "screen": "reading",
+    "label": "事业改善",
+    "target": "reading.career_action",
+    "accessibilityID": "locked.reading.career_action",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.relationship_action",
+    "screen": "reading",
+    "label": "关系改善",
+    "target": "reading.relationship_action",
+    "accessibilityID": "locked.reading.relationship_action",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.habit",
+    "screen": "reading",
+    "label": "身心修养",
+    "target": "reading.habit",
+    "accessibilityID": "locked.reading.habit",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.calendar",
+    "screen": "reading",
+    "label": "择吉参考",
+    "target": "reading.calendar",
+    "accessibilityID": "locked.reading.calendar",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reading.ai",
+    "screen": "reading",
+    "label": "AI解读",
+    "target": "reading.ai",
+    "accessibilityID": "locked.reading.ai",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.data",
+    "screen": "ai",
+    "label": "选择八字/紫微/奇门/堪舆",
+    "target": "ai.data",
+    "accessibilityID": "locked.ai.data",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.topic",
+    "screen": "ai",
+    "label": "选择主题",
+    "target": "ai.topic",
+    "accessibilityID": "locked.ai.topic",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.style",
+    "screen": "ai",
+    "label": "白话/专业/合参",
+    "target": "ai.style",
+    "accessibilityID": "locked.ai.style",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.length",
+    "screen": "ai",
+    "label": "精简/标准/深度",
+    "target": "ai.length",
+    "accessibilityID": "locked.ai.length",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.privacy",
+    "screen": "ai",
+    "label": "隐私预览",
+    "target": "ai.privacy",
+    "accessibilityID": "locked.ai.privacy",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.preview",
+    "screen": "ai",
+    "label": "生成提示词",
+    "target": "ai.preview",
+    "accessibilityID": "locked.ai.preview",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.copy",
+    "screen": "ai",
+    "label": "复制提示词",
+    "target": "ai.copy",
+    "accessibilityID": "locked.ai.copy",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.run",
+    "screen": "ai",
+    "label": "内置AI",
+    "target": "ai.run",
+    "accessibilityID": "locked.ai.run",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.config",
+    "screen": "ai",
+    "label": "模型/API配置",
+    "target": "ai.config",
+    "accessibilityID": "locked.ai.config",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.history",
+    "screen": "ai",
+    "label": "历史记录",
+    "target": "ai.history",
+    "accessibilityID": "locked.ai.history",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.template",
+    "screen": "ai",
+    "label": "收藏模板",
+    "target": "ai.template",
+    "accessibilityID": "locked.ai.template",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "ai.report",
+    "screen": "ai",
+    "label": "生成报告",
+    "target": "ai.report",
+    "accessibilityID": "locked.ai.report",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.switch",
+    "screen": "profile",
+    "label": "切换命主",
+    "target": "profile.switch",
+    "accessibilityID": "locked.profile.switch",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.new",
+    "screen": "profile",
+    "label": "新增人物",
+    "target": "profile.new",
+    "accessibilityID": "locked.profile.new",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.edit",
+    "screen": "profile",
+    "label": "编辑资料",
+    "target": "profile.edit",
+    "accessibilityID": "locked.profile.edit",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.archive",
+    "screen": "profile",
+    "label": "命盘归档",
+    "target": "profile.archive",
+    "accessibilityID": "locked.profile.archive",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.history",
+    "screen": "profile",
+    "label": "测算记录",
+    "target": "profile.history",
+    "accessibilityID": "locked.profile.history",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.reports",
+    "screen": "profile",
+    "label": "报告中心",
+    "target": "profile.reports",
+    "accessibilityID": "locked.profile.reports",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.favorites",
+    "screen": "profile",
+    "label": "收藏模板",
+    "target": "profile.favorites",
+    "accessibilityID": "locked.profile.favorites",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.privacy",
+    "screen": "profile",
+    "label": "隐私安全",
+    "target": "profile.privacy",
+    "accessibilityID": "locked.profile.privacy",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.backup",
+    "screen": "profile",
+    "label": "数据备份",
+    "target": "profile.backup",
+    "accessibilityID": "locked.profile.backup",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.delete",
+    "screen": "profile",
+    "label": "删除人物",
+    "target": "profile.delete",
+    "accessibilityID": "locked.profile.delete",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "profile.settings",
+    "screen": "profile",
+    "label": "偏好设置",
+    "target": "profile.settings",
+    "accessibilityID": "locked.profile.settings",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.detail",
+    "screen": "reports",
+    "label": "报告详情",
+    "target": "reports.detail",
+    "accessibilityID": "locked.reports.detail",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.history",
+    "screen": "reports",
+    "label": "历史报告",
+    "target": "reports.history",
+    "accessibilityID": "locked.reports.history",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.poster",
+    "screen": "reports",
+    "label": "生成海报",
+    "target": "reports.poster",
+    "accessibilityID": "locked.reports.poster",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.pdf",
+    "screen": "reports",
+    "label": "生成PDF",
+    "target": "reports.pdf",
+    "accessibilityID": "locked.reports.pdf",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.theme",
+    "screen": "reports",
+    "label": "四主题选择",
+    "target": "reports.theme",
+    "accessibilityID": "locked.reports.theme",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.preview",
+    "screen": "reports",
+    "label": "预览",
+    "target": "reports.preview",
+    "accessibilityID": "locked.reports.preview",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.share",
+    "screen": "reports",
+    "label": "分享",
+    "target": "reports.share",
+    "accessibilityID": "locked.reports.share",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "reports.save",
+    "screen": "reports",
+    "label": "保存到相册/文件",
+    "target": "reports.save",
+    "accessibilityID": "locked.reports.save",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.appearance",
+    "screen": "settings",
+    "label": "外观主题",
+    "target": "settings.appearance",
+    "accessibilityID": "locked.settings.appearance",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.dark",
+    "screen": "settings",
+    "label": "深色模式",
+    "target": "settings.dark",
+    "accessibilityID": "locked.settings.dark",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.font",
+    "screen": "settings",
+    "label": "字体大小",
+    "target": "settings.font",
+    "accessibilityID": "locked.settings.font",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.home",
+    "screen": "settings",
+    "label": "首页显示",
+    "target": "settings.home",
+    "accessibilityID": "locked.settings.home",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.notice",
+    "screen": "settings",
+    "label": "通知设置",
+    "target": "settings.notice",
+    "accessibilityID": "locked.settings.notice",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.privacy",
+    "screen": "settings",
+    "label": "隐私",
+    "target": "settings.privacy",
+    "accessibilityID": "locked.settings.privacy",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.data",
+    "screen": "settings",
+    "label": "数据管理",
+    "target": "settings.data",
+    "accessibilityID": "locked.settings.data",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.ai",
+    "screen": "settings",
+    "label": "AI偏好",
+    "target": "settings.ai",
+    "accessibilityID": "locked.settings.ai",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.export",
+    "screen": "settings",
+    "label": "导出设置",
+    "target": "settings.export",
+    "accessibilityID": "locked.settings.export",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.about",
+    "screen": "settings",
+    "label": "关于应用",
+    "target": "settings.about",
+    "accessibilityID": "locked.settings.about",
+    "status": "UNKNOWN"
+  },
+  {
+    "id": "settings.update",
+    "screen": "settings",
+    "label": "更新中心",
+    "target": "settings.update",
+    "accessibilityID": "locked.settings.update",
+    "status": "UNKNOWN"
+  }
+]

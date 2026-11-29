@@ -1,0 +1,47 @@
+import SwiftUI
+
+struct V3QimenPage: View {
+    @State private var date = Date()
+    @State private var chart: QimenEngine.Chart?
+    @State private var selected = 5
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private let order = [4, 9, 2, 3, 5, 7, 8, 1, 6]
+    var body: some View {
+        V3Page(module: .qimen) {
+            V3Brand(module: .qimen)
+            V3CurrentPersonCard()
+            V3Panel { DatePicker("日期时辰", selection: $date).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).accessibilityIdentifier("locked.qimen.time") }
+            if let chart {
+                V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.lunarText).font(.caption); Text("\(chart.yang ? "阳遁" : "阴遁")\(chart.ju)局 · \(chart.sanyuan)").font(V5Typography.song(.title3, emphasis: true)); Text("值符 \(chart.zhiFuStar) · 值使 \(chart.zhiShiDoor)").font(.subheadline) } }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 6) {
+                    ForEach(order, id: \.self) { index in
+                        Button { selected = index } label: {
+                            V3Panel {
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text("\(index)宫").font(.caption2)
+                                    if let palace = chart.palaces[index] {
+                                        Text([palace.god, palace.star].compactMap { $0 }.joined(separator: " · ")).font(.caption)
+                                        Text(palace.door ?? "中宫").font(V5Typography.song(.title3, emphasis: true))
+                                        Text("\(palace.tianStem ?? "—") / \(palace.diStem)").font(.caption)
+                                    }
+                                }.frame(maxWidth: .infinity, minHeight: 90, alignment: .leading)
+                            }.overlay(RoundedRectangle(cornerRadius: 14).stroke(selected == index ? V3Module.qimen.gold : .clear, lineWidth: 2))
+                        }.buttonStyle(.plain).accessibilityIdentifier("locked.qimen.cell.\(index)").accessibilityAddTraits(selected == index ? .isSelected : [])
+                    }
+                }
+                if let palace = chart.palaces[selected] { V3Panel { VStack(alignment: .leading, spacing: 8) { Text("\(selected)宫 · 宫位详解").font(V5Typography.song(.title3)); Text("天盘 \(palace.tianStem ?? "无") · 地盘 \(palace.diStem)"); Text("八门 \(palace.door ?? "无") · 九星 \(palace.star ?? "无") · 八神 \(palace.god ?? "无")"); Text("当前为拆补法、坤二寄宫；其他专业口径及完整格局仍在原工作台选择。").font(.caption) } } }
+            } else { ProgressView("正在按所选日期起局").frame(minHeight: 100) }
+            NavigationLink("完整奇门专业工作台") { QimenHomeView() }.frame(minHeight: 48)
+            V3RouteButton(id: "qimen.prompt") { V3Panel { Text("生成奇门 AI 提示词") } }
+            V3ModuleEntries(screen: "qimen")
+            Text("传统用事参考，不保证决策结果。").font(.caption2)
+        }.accessibilityIdentifier("locked.qimen.page")
+            .task(id: date) {
+                chart = nil
+                let requested = date
+                let value = await V3ChartWorker.shared.qimen(requested)
+                guard !Task.isCancelled, requested == date else { return }
+                chart = value
+            }
+    }
+}

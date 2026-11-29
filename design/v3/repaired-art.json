@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lv_home_bazi_repaired",
+    "path": "Resources/V3Art/lv_home_bazi_repaired.png",
+    "sha256": "8f2d1ba828de5f09d43c7a75d6a95b62b8df2f2eff00193b290cbfa462787ff2",
+    "size": [
+      1254,
+      1254
+    ],
+    "method": "imagegen repair of the matching independent V3 candidate; opaque painted interiors reconstructed",
+    "status": "SIMULATOR_REVIEW_CANDIDATE",
+    "remaining": "Colored edge fringe and actual small-size layout require review; no final visual approval"
+  },
+  {
+    "id": "lv_home_ziwei_repaired",
+    "path": "Resources/V3Art/lv_home_ziwei_repaired.png",
+    "sha256": "dc6b69e48acb582eae09207bd984d4f20d38cfa9728c3d3ebfce8dae9891ffc0",
+    "size": [
+      1254,
+      1254
+    ],
+    "method": "imagegen repair of the matching independent V3 candidate; opaque painted interiors reconstructed",
+    "status": "SIMULATOR_REVIEW_CANDIDATE",
+    "remaining": "Colored edge fringe and actual small-size layout require review; no final visual approval"
+  },
+  {
+    "id": "lv_home_qimen_repaired",
+    "path": "Resources/V3Art/lv_home_qimen_repaired.png",
+    "sha256": "0e614345aa44c1e8117c4092b28645c77659078c1d63e115a9f8368d9492be57",
+    "size": [
+      1254,
+      1254
+    ],
+    "method": "imagegen repair of the matching independent V3 candidate; opaque painted interiors reconstructed",
+    "status": "SIMULATOR_REVIEW_CANDIDATE",
+    "remaining": "Colored edge fringe and actual small-size layout require review; no final visual approval"
+  },
+  {
+    "id": "lv_home_fengshui_repaired",
+    "path": "Resources/V3Art/lv_home_fengshui_repaired.png",
+    "sha256": "1620517d045022467770399c47c7f48f8ae097bacd108750d399ac636b29a9b8",
+    "size": [
+      1254,
+      1254
+    ],
+    "method": "imagegen repair of the matching independent V3 candidate; opaque painted interiors reconstructed",
+    "status": "SIMULATOR_REVIEW_CANDIDATE",
+    "remaining": "Colored edge fringe and actual small-size layout require review; no final visual approval"
+  }
+]

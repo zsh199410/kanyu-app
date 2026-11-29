@@ -36,7 +36,7 @@ struct V5PersonPicker: View {
                     }
                     Button {
                         dismiss()
-                        router.tab = 3
+                        router.open(.profileCenter)
                     } label: {
                         Label("管理人物档案", systemImage: "person.2")
                             .frame(maxWidth: .infinity, minHeight: V5Metric.target)

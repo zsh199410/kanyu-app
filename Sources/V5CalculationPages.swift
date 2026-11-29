@@ -401,7 +401,7 @@ private struct V5CalculationPersonHeader: View {
                     .foregroundStyle(V5Palette.color(V5Palette.current.secondary))
                     .accessibilityIdentifier("v5.calculation.owner").accessibilityValue(person.id.uuidString)
             } else {
-                Button { router.tab = 3 } label: {
+                Button { router.open(.profileCenter) } label: {
                     HStack {
                         Label("添加人物档案", systemImage: "person.badge.plus").font(.body.weight(.semibold))
                         Spacer()
@@ -424,7 +424,7 @@ private struct V5CalculationProfilePrompt: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("先建立真实档案").font(V5Typography.song(.title2))
                 Text("排盘需要出生时间、性别与校时设置。添加档案后，命盘会随当前人物更新。")
-                Button("前往档案创建人物") { router.tab = 3 }.frame(minHeight: V5Metric.target)
+                Button("前往档案创建人物") { router.open(.profileCenter) }.frame(minHeight: V5Metric.target)
             }
         }
     }

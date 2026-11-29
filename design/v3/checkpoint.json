@@ -1,0 +1,57 @@
+{
+  "status": "RUNNING",
+  "branch": "codex/v3-locked-native-20261129",
+  "base_sha": "acee726a93e9ef6c01f4e9be14aabf27b8ac53c9",
+  "head_reference": "Resolve with git rev-parse HEAD for this checkpoint commit; no self-referential SHA",
+  "materials_sha": "1296459bc9dd53319488ff4f302c236abdd50976",
+  "build": "710",
+  "completed": [
+    "Restored and verified 14 ZIPs / 565 files / 564 SHA checks",
+    "130 technical PNG audits; quarantined unreviewed candidates",
+    "Five independent native navigation stacks and semantic profile/report redirects",
+    "Native real-engine Bazi, circular interactive Ziwei, Qimen nine-palace views",
+    "Person-UUID-isolated local floorplan import/annotation/save",
+    "Offline allowlisted multi-chart prompt preview/edit/copy/share/favorite/history"
+  ],
+  "assets": {
+    "catalog_audited": 130,
+    "original_candidates_selected_for_runtime_review": 15,
+    "new_alpha_repair_candidates": 4,
+    "final_visual_approved": 0
+  },
+  "routes": {
+    "registered": 186,
+    "runtime_click_verified": 0,
+    "full_real_capability_verified": 0,
+    "note": "Existing capability adapters and native controls implemented; all other targets explicitly pending. Registration is not acceptance."
+  },
+  "tests": {
+    "static_protection": "PASS locally",
+    "v3_static_integrity": "PASS locally",
+    "swift_ios_compile": "NOT_RUN",
+    "xctest": "NOT_RUN",
+    "ui_screenshots": "NOT_RUN",
+    "rc_8": "NOT_RUN",
+    "formal_png_pdf": "NOT_RUN_ON_V3",
+    "ipa": "NOT_BUILT"
+  },
+  "blockers": [
+    "No local Xcode; macOS targeted CI required",
+    "Original extracted art has alpha holes and crop contamination; repaired candidates still require edge and rendered-size review",
+    "Historical four-tab UI contracts conflict with explicit V3 five-tab lock; originals preserved, new independent contract added"
+  ],
+  "next": [
+    "Push actual source batch and Draft PR; run targeted macOS compile/contracts/screenshots",
+    "Fix compiler/runtime failures from exact logs; compare actual images to four locked references",
+    "Finish secondary capabilities and art refinement; then one complete same-SHA regression and unsigned Release IPA"
+  ],
+  "protected": [
+    "main",
+    "old PRs",
+    "all existing tests/golden",
+    "core engines",
+    "PeopleStore schema",
+    "existing 60 poster assets",
+    "709 export fixes"
+  ]
+}

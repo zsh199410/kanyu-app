@@ -92,7 +92,7 @@ enum V5Metric {
     static let corner: CGFloat = 24
     static let target: CGFloat = 48
 }
-enum V5Route: Hashable { case bazi, ziwei, qimen, survey, palm, face, tools, settings, profileCenter, appearance, updates, tool(String) }
+enum V5Route: Hashable { case bazi, ziwei, qimen, survey, palm, face, tools, settings, profileCenter, appearance, updates, tool(String), locked(String) }
 /// Each native stack owns an observable path. Updating one stack must not publish
 /// a replacement dictionary to every sibling NavigationStack during a native pop.
 @MainActor final class V5RouteStack: ObservableObject {
@@ -100,7 +100,8 @@ enum V5Route: Hashable { case bazi, ziwei, qimen, survey, palm, face, tools, set
 }
 @MainActor final class V5Router: ObservableObject {
     @Published var tab = 0
-    private let stacks = (0..<4).map { _ in V5RouteStack() }
+    private let stacks: [V5RouteStack]
+    init(tabCount: Int = 4) { stacks = (0..<tabCount).map { _ in V5RouteStack() } }
     var paths: [Int: [V5Route]] { Dictionary(uniqueKeysWithValues: stacks.enumerated().map { ($0.offset, $0.element.routes) }) }
     func stack(for tab: Int) -> V5RouteStack { stacks[tab] }
     func open(_ route: V5Route) {
@@ -164,7 +165,7 @@ struct V5ProShell: View {
 }
 /// Observe only the path belonging to this native stack. The system back button
 /// and interactive swipe write directly through its stable published binding.
-private struct V5NativeNavigationRoot<Content: View>: View {
+struct V5NativeNavigationRoot<Content: View>: View {
     @ObservedObject var stack: V5RouteStack
     @EnvironmentObject private var router: V5Router
     @EnvironmentObject private var people: PeopleStore
@@ -174,8 +175,9 @@ private struct V5NativeNavigationRoot<Content: View>: View {
             content()
             .navigationDestination(for: V5Route.self) { route in
                 switch route {
-                case .bazi: V5BaziPage().id(people.currentPerson)
-                case .ziwei: V5ZiweiPage().id(people.currentPerson)
+                case .locked(let id): V3LockedDestination(id: id)
+                case .bazi: V3BaziPage().id(people.currentPerson)
+                case .ziwei: V3ZiweiPage().id(people.currentPerson)
                 case .qimen: QimenHomeView()
                 case .survey: V5SurveyPage()
                 case .palm: V5PalmPage()

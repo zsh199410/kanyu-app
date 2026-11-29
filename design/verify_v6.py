@@ -217,6 +217,14 @@ new_test_blobs = {
     'Resources/PosterDesignPreviews/PosterConceptPremium.jpg': '0cbf272c127ff4e9c26e65757efdf83ad1c4a092',
     'Resources/PosterDesignPreviews/PosterConceptZiwei.jpg': 'ef4432dc0f9948ebf7922a14356e3d7207275357',
 }
+# V3 additions are individually pinned; the baseline allowlist above is unchanged.
+v3_blob_path = ROOT/'design/v3/new-file-blobs.json'
+if v3_blob_path.exists():
+    v3_blobs = json.loads(v3_blob_path.read_text())
+    assert not (new_test_blobs.keys() & v3_blobs.keys()), 'V3 cannot override frozen blob pins'
+    assert all(path.startswith(('Tests/V3', 'UITests/V3', 'Resources/V3')) for path in v3_blobs), 'V3 namespace drift'
+    new_test_blobs.update(v3_blobs)
+
 # GPT supplies immutable art files on its separate branch. Permit only the 60 exact
 # role paths with a matching manifest SHA256; this never exempts existing resources.
 import hashlib

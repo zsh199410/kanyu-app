@@ -19,7 +19,7 @@ struct RootTabView: View {
         return nil
     }
     var body: some View {
-        V5ProShell()
+        V3LockedShell()
         .toolbarBackground(Ky.bg, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
         .tint(Ky.qingdai)

@@ -15,7 +15,7 @@ packages:
     branch: master
 settings:
   base:
-    CURRENT_PROJECT_VERSION: 709
+    CURRENT_PROJECT_VERSION: 710
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
 targets:
@@ -24,7 +24,10 @@ targets:
     platform: iOS
     sources:
       - Sources
-      - Resources
+      - path: Resources
+        excludes: [V3Art, V3Artwork.xcassets]
+      - path: Resources/V3Art
+        type: folder
     dependencies:
       - package: ZIPFoundation
       - package: LunarSwift

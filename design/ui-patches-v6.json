@@ -2297,5 +2297,23 @@
     "before": "CURRENT_PROJECT_VERSION: 708",
     "after": "CURRENT_PROJECT_VERSION: 709",
     "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        V5ProShell()",
+    "after": "        V3LockedShell()",
+    "count": 1
+  },
+  {
+    "path": "project.yml",
+    "before": "      - Resources\n",
+    "after": "      - path: Resources\n        excludes: [V3Art, V3Artwork.xcassets]\n      - path: Resources/V3Art\n        type: folder\n",
+    "count": 1
+  },
+  {
+    "path": "project.yml",
+    "before": "CURRENT_PROJECT_VERSION: 709",
+    "after": "CURRENT_PROJECT_VERSION: 710",
+    "count": 1
   }
 ]

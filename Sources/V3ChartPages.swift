@@ -1,0 +1,154 @@
+import SwiftUI
+import Charts
+
+/// Pure engine entry points on a serial worker. Never touch the legacy mutable
+/// cache dictionaries from this worker. Store results against the full Person.
+actor V3ChartWorker {
+    static let shared = V3ChartWorker()
+    func bazi(_ person: Person) -> BaziChart { BaziEngine.paipan(clock: person.birthDate, gender: person.gender, longitude: person.useLongitude ? person.longitude : nil) }
+    func ziwei(_ person: Person) -> ZiweiChart { ZiweiEngine.chart(clock: person.birthDate, gender: person.gender, longitude: person.useLongitude ? person.longitude : nil) }
+    func qimen(_ date: Date) -> QimenEngine.Chart? { QimenEngine.chart(for: date) }
+}
+struct V3BaziPage: View {
+    @EnvironmentObject private var people: PeopleStore
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var chart: BaziChart?
+    @State private var owner: Person?
+    @State private var section = "chart"
+    @State private var showOriginal = true
+    private let sections = [("chart", "八字排盘"), ("pattern", "命局分析"), ("luck", "大运流年"), ("gods", "十神关系"), ("elements", "五行详解"), ("summary", "综合论断")]
+    var body: some View {
+        ScrollViewReader { proxy in
+            V3Page(module: .bazi) {
+                V3Brand(module: .bazi)
+                ScrollView(.horizontal) {
+                    HStack { ForEach(sections, id: \.0) { key, label in
+                        Button { section = key; proxy.scrollTo(key, anchor: .top) } label: { Text(label).font(.caption).padding(.horizontal, 12).frame(minHeight: 48).background(section == key ? V3Module.bazi.ink.opacity(0.12) : .clear, in: Capsule()) }
+                            .accessibilityIdentifier("locked.bazi." + key)
+                    } }
+                }.scrollIndicators(.hidden)
+                V3CurrentPersonCard()
+                if let chart, owner == people.currentPerson {
+                    V3Panel {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("命局概要 · 日主 \(chart.rizhu)").font(V5Typography.song(.headline, emphasis: true))
+                            Text(chart.lunarText).font(.caption)
+                            Text(chart.longitude == nil ? "北京时间排盘" : "真太阳时排盘 · 按档案经度校正").font(.caption2)
+                            Toggle("显示排盘原局", isOn: $showOriginal).font(.caption).accessibilityIdentifier("locked.bazi.original")
+                        }
+                    }.id("chart")
+                    if showOriginal { V3Panel { V3PillarTable(chart: chart) } }
+                    V3Heading(title: "五行分布").id("elements")
+                    V3Panel { V3ElementRing(values: chart.wuxingPercents) }
+                    V3Panel { V5TenGodLedger(chart: chart) }.id("gods")
+                    V3Heading(title: "命局分析").id("pattern")
+                    V3Panel {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("胎元 \(chart.taiYuan) · 胎息 \(chart.taiXi)")
+                            Text("命宫 \(chart.mingGong) · 身宫 \(chart.shenGong)")
+                            Text("\(chart.prevJieQiText)\n\(chart.nextJieQiText)").font(.caption)
+                            NavigationLink("查看原有专业格局、强弱与用神分析") { BaziHomeView().id(people.currentPerson) }
+                        }.font(.subheadline)
+                    }
+                    V3Heading(title: "大运流年").id("luck")
+                    V3Panel {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("\(chart.qiyunDirection) · 起运 \(chart.qiyunDate)").font(.caption)
+                            ScrollView(.horizontal) {
+                                HStack(spacing: 8) {
+                                    ForEach(Array(chart.dayunGanZhi.enumerated()), id: \.offset) { index, ganZhi in
+                                        NavigationLink { BaziHomeView().id(people.currentPerson) } label: {
+                                            VStack(spacing: 5) { Text("\(String(chart.dayunStartYear(index))) 年起").font(.caption2); Text(ganZhi).font(V5Typography.song(.title2, emphasis: true)) }.padding(10)
+                                        }.accessibilityIdentifier("locked.bazi.decade.\(index)")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    V3Heading(title: "综合论断").id("summary")
+                    V3RouteButton(id: "bazi.full") { V3Panel { Text("阅读当前命主的完整白话解读 ›") } }
+                    V3RouteButton(id: "bazi.prompt") { V3Panel { Text("生成 AI 专业提示词 ›") } }
+                } else if people.currentPerson != nil { ProgressView("正在读取当前命主排盘").frame(minHeight: 100) }
+                V3ModuleEntries(screen: "bazi")
+                Text("传统文化参考。比例为既有引擎的天干藏干权重，不代表人生评分。").font(.caption2)
+            }.accessibilityIdentifier("locked.bazi.page")
+        }
+        .task(id: people.currentPerson) {
+            chart = nil; owner = nil
+            guard let person = people.currentPerson else { return }
+            let value = await V3ChartWorker.shared.bazi(person)
+            guard !Task.isCancelled, people.currentPerson == person else { return }
+            owner = person; chart = value
+        }
+    }
+}
+struct V3CurrentPersonCard: View {
+    @EnvironmentObject private var people: PeopleStore
+    @EnvironmentObject private var router: V5Router
+    var body: some View {
+        V3Panel {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(people.currentPerson?.name ?? "尚未建立命主档案").font(V5Typography.song(.headline, emphasis: true))
+                    if let person = people.currentPerson { Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption); Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced()).accessibilityIdentifier("locked.chart.owner").accessibilityValue(person.id.uuidString) }
+                }
+                Spacer(minLength: 4)
+                Button("人物档案") { router.open(.profileCenter) }.font(.caption).frame(minHeight: 48)
+            }
+        }
+    }
+}
+struct V3PillarTable: View {
+    let chart: BaziChart
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            V3Heading(title: "四柱八字")
+            ScrollView(.horizontal) {
+                Grid(horizontalSpacing: 8, verticalSpacing: 9) {
+                    GridRow { Text("四柱"); ForEach(["年柱", "月柱", "日柱", "时柱"], id: \.self) { Text($0) } }.font(.caption.weight(.semibold))
+                    Divider()
+                    GridRow { Text("天干").font(.caption); ForEach(0..<4) { i in Text(String(chart.pillars[i].prefix(1))).font(V5Typography.song(.title, emphasis: true)).foregroundStyle(elementColor(String(chart.pillars[i].prefix(1)))) } }
+                    GridRow { Text("地支").font(.caption); ForEach(0..<4) { i in Text(String(chart.pillars[i].suffix(1))).font(V5Typography.song(.title, emphasis: true)) } }
+                    GridRow { Text("藏干").font(.caption); ForEach(0..<4) { i in Text(chart.hideGan[i].joined(separator: "\n")).font(.caption).multilineTextAlignment(.center) } }
+                    GridRow { Text("十神").font(.caption); ForEach(0..<4) { i in Text(chart.stemShiShen[i]).font(.caption) } }
+                }.frame(minWidth: 280).padding(.vertical, 6)
+            }
+        }
+    }
+    private func elementColor(_ stem: String) -> Color {
+        guard let character = stem.first, let element = BaziTables.wx[character]?.0 else { return .primary }
+        return V3ElementRing.colors[["木", "火", "土", "金", "水"].firstIndex(of: element) ?? 0]
+    }
+}
+struct V3ElementRing: View {
+    let values: [Double]
+    static let names = ["木", "火", "土", "金", "水"]
+    static let colors = [Color(rgb: 0x618442), Color(rgb: 0xC66543), Color(rgb: 0xAF7D29), Color(rgb: 0xDCB967), Color(rgb: 0x39879B)]
+    var body: some View {
+        if values.count == 5, values.allSatisfy({ $0.isFinite && $0 >= 0 }), values.reduce(0,+) > 0 {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { ring; legend }
+                VStack(alignment: .leading) { ring; legend }
+            }
+        } else { Text("五行数据暂不可用") }
+    }
+    private var ring: some View {
+        Chart(0..<5, id: \.self) { i in
+            SectorMark(angle: .value("占比", values[i]), innerRadius: .ratio(0.6), angularInset: 1).foregroundStyle(Self.colors[i])
+        }.frame(width: 130, height: 130).chartBackground { _ in Text("五行\n构成").font(V5Typography.song(.headline)).multilineTextAlignment(.center) }
+            .accessibilityLabel("五行构成图")
+    }
+    private var legend: some View {
+        VStack(alignment: .leading, spacing: 6) { ForEach(0..<5) { i in HStack { Circle().fill(Self.colors[i]).frame(width: 8, height: 8); Text(Self.names[i]); Text(String(format: "%.1f%%", values[i])).monospacedDigit() }.font(.caption) } }
+    }
+}
+struct V3ModuleEntries: View {
+    let screen: String
+    var body: some View {
+        DisclosureGroup("全部功能与交互入口") {
+            ForEach(V3RouteRegistry.entries(screen)) { route in
+                V3RouteButton(id: route.id) { HStack { Text(route.label).font(.subheadline); Spacer(); Text("›") }.frame(maxWidth: .infinity, alignment: .leading) }
+            }
+        }.font(.caption).padding(.vertical, 8)
+    }
+}

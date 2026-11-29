@@ -1,0 +1,14 @@
+{
+  "materials_sha": "1296459bc9dd53319488ff4f302c236abdd50976",
+  "engineering_base": "acee726a93e9ef6c01f4e9be14aabf27b8ac53c9",
+  "parts": 14,
+  "files": 565,
+  "package_sha_checks": 564,
+  "verification": "PASS; visual approval excluded",
+  "references": {
+    "home.png": "33352976b6431ebdf2248871bb1b855380c42548491e78dc64a2e7d39942e7d2",
+    "bazi.png": "29368e7cbb476ac07dfc4772963c8018ea059053ee6ee6d16b7463325a4fa132",
+    "ziwei.png": "9f7f8813bb1dc6f1e01a657d39e60e560e09d3648f974d0d0134c8bff28bc935",
+    "fengshui.png": "880e3059009e0a50a101818951647be5a3e2d770ced0c3f72b741f6cb2807b6f"
+  }
+}

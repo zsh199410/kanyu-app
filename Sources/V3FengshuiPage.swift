@@ -1,0 +1,150 @@
+import SwiftUI
+import PhotosUI
+import ImageIO
+
+struct V3Floorplan: Codable {
+    let ownerID: UUID
+    var centerX: Double = 0.5
+    var centerY: Double = 0.5
+    var orientation: Double? = nil
+    var checked: Set<String> = []
+}
+actor V3FloorplanFiles {
+    static let shared = V3FloorplanFiles()
+    private func directory(_ id: UUID) throws -> URL {
+        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("V3Floorplans", isDirectory: true).appendingPathComponent(id.uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+    func load(_ id: UUID) throws -> (V3Floorplan, UIImage?) {
+        let dir = try directory(id)
+        let json = dir.appendingPathComponent("plan.json")
+        guard FileManager.default.fileExists(atPath: json.path) else { return (V3Floorplan(ownerID: id), nil) }
+        let plan = try JSONDecoder().decode(V3Floorplan.self, from: Data(contentsOf: json))
+        guard plan.ownerID == id else { throw CocoaError(.fileReadCorruptFile) }
+        return (plan, decode(try? Data(contentsOf: dir.appendingPathComponent("plan.png"))))
+    }
+    func decode(_ data: Data?) -> UIImage? {
+        guard let data, data.count <= 32 * 1024 * 1024, let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 1800, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { return nil }
+        return UIImage(cgImage: cg)
+    }
+    func save(_ plan: V3Floorplan, image: UIImage?) throws {
+        let dir = try directory(plan.ownerID)
+        if let image {
+            guard let png = image.pngData() else { throw CocoaError(.fileWriteUnknown) }
+            try png.write(to: dir.appendingPathComponent("plan.png"), options: [.atomic, .completeFileProtection])
+        }
+        try JSONEncoder().encode(plan).write(to: dir.appendingPathComponent("plan.json"), options: [.atomic, .completeFileProtection])
+    }
+}
+struct V3FengshuiPage: View {
+    @EnvironmentObject private var people: PeopleStore
+    @EnvironmentObject private var router: V5Router
+    @State private var plan: V3Floorplan?
+    @State private var image: UIImage?
+    @State private var selectedImage: PhotosPickerItem?
+    @State private var layer = 0
+    @State private var error: String?
+    @State private var saving = false
+    @State private var saved = false
+    private let improvements = ["保持采光与空气流通", "清理主要通道，避免绊倒风险", "保持工作与休息区域整洁", "按实际居住需要检查收纳与动线"]
+    var body: some View {
+        V3Page(module: .fengshui) {
+            V3Brand(module: .fengshui)
+            V3CurrentPersonCard()
+            ScrollView(.horizontal) { HStack { ForEach(["residence", "office", "shop", "site"], id: \.self) { key in V3RouteButton(id: "fengshui." + key) { Text(V3RouteRegistry.route("fengshui." + key)?.label ?? key).font(.caption).padding(.horizontal, 10) } } } }
+            V3Panel {
+                VStack(alignment: .leading, spacing: 8) {
+                    V3Heading(title: "朝向与坐向")
+                    if let orientation = plan?.orientation { Text("手动标注朝向 \(Int(orientation))°").font(V5Typography.song(.title3)) }
+                    else { Text("尚未标注朝向").font(.subheadline) }
+                    Text("导入本人的户型图后，点击图面设置中心；朝向由你确认，不生成虚构综合评分。").font(.caption)
+                    NavigationLink("打开原有罗盘与勘察记录") { V5SurveyPage() }.frame(minHeight: 48)
+                }
+            }
+            V3Heading(title: "户型九宫与八方分析")
+            if let image {
+                V3Panel {
+                    VStack(spacing: 8) {
+                        Picker("叠加图层", selection: $layer) { Text("九宫分区").tag(0); Text("八方方位").tag(1); Text("二十四山").tag(2) }.pickerStyle(.segmented)
+                        GeometryReader { geo in
+                            ZStack {
+                                Image(uiImage: image).resizable().scaledToFit()
+                                V3PlanOverlay(center: CGPoint(x: plan?.centerX ?? 0.5, y: plan?.centerY ?? 0.5), orientation: plan?.orientation ?? 0, layer: layer)
+                            }.contentShape(Rectangle()).onTapGesture { location in
+                                plan?.centerX = min(max(location.x / geo.size.width, 0), 1)
+                                plan?.centerY = min(max(location.y / geo.size.height, 0), 1)
+                                saved = false
+                            }
+                        }.aspectRatio(image.size.width / max(image.size.height, 1), contentMode: .fit)
+                            .accessibilityLabel("本人导入的户型图").accessibilityHint("点击图面设置中心；也可使用下方中心坐标调节")
+                        if let plan {
+                            Slider(value: Binding(get: { plan.centerX }, set: { self.plan?.centerX = $0; saved = false }), in: 0...1) { Text("中心横向位置") }
+                            Slider(value: Binding(get: { plan.centerY }, set: { self.plan?.centerY = $0; saved = false }), in: 0...1) { Text("中心纵向位置") }
+                            Slider(value: Binding(get: { plan.orientation ?? 0 }, set: { self.plan?.orientation = $0; saved = false }), in: 0...359, step: 1) { Text("朝向角度") }
+                        }
+                    }
+                }
+            } else { V3Panel { Text("尚未导入户型图。不会使用效果图中的示例户型代替你的房屋。").font(.subheadline) } }
+            PhotosPicker(selection: $selectedImage, matching: .images) { Text("导入本人授权户型图").frame(maxWidth: .infinity, minHeight: 48) }.disabled(people.currentPerson == nil).accessibilityIdentifier("locked.fengshui.plan_import")
+            V3Heading(title: "改善建议清单")
+            V3Panel {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("以下为现实生活建议，不承诺改运、消灾或治疗效果。").font(.caption)
+                    ForEach(improvements, id: \.self) { item in
+                        Toggle(item, isOn: Binding(get: { plan?.checked.contains(item) == true }, set: { value in if value { plan?.checked.insert(item) } else { plan?.checked.remove(item) }; saved = false })).font(.subheadline)
+                    }
+                }
+            }
+            Button {
+                guard let current = people.currentPerson, let plan, plan.ownerID == current.id else { return }
+                saving = true; error = nil
+                Task {
+                    do { try await V3FloorplanFiles.shared.save(plan, image: image); if people.currentPerson == current { saved = true } }
+                    catch { self.error = "保存失败：\(error.localizedDescription)" }
+                    saving = false
+                }
+            } label: { Text(saving ? "正在保存" : saved ? "已保存到当前人物" : "保存方案").frame(maxWidth: .infinity, minHeight: 48) }.disabled(plan == nil || saving).accessibilityIdentifier("locked.fengshui.save")
+            if let error { Text(error).font(.caption).foregroundStyle(.red) }
+            V3RouteButton(id: "fengshui.prompt") { V3Panel { Text("生成 AI 提示词") } }
+            V3ModuleEntries(screen: "fengshui")
+        }.accessibilityIdentifier("locked.fengshui.page")
+            .task(id: people.currentPerson?.id) {
+                plan = nil; image = nil; saved = false; error = nil; selectedImage = nil
+                guard let person = people.currentPerson else { return }
+                do {
+                    let loaded = try await V3FloorplanFiles.shared.load(person.id)
+                    guard !Task.isCancelled, people.currentPerson?.id == person.id else { return }
+                    plan = loaded.0; image = loaded.1
+                } catch { self.error = "无法读取该人物的户型资料：\(error.localizedDescription)" }
+            }
+            .task(id: selectedImage) {
+                guard let selectedImage, let owner = people.currentPerson?.id else { return }
+                do {
+                    guard let data = try await selectedImage.loadTransferable(type: Data.self), let decoded = await V3FloorplanFiles.shared.decode(data) else { error = "无法读取图片，支持不超过32MB的可解码图片。"; return }
+                    guard !Task.isCancelled, people.currentPerson?.id == owner, plan?.ownerID == owner else { return }
+                    image = decoded; saved = false
+                } catch { self.error = "导入失败：\(error.localizedDescription)" }
+            }
+    }
+}
+struct V3PlanOverlay: View {
+    let center: CGPoint
+    let orientation: Double
+    let layer: Int
+    var body: some View {
+        Canvas { context, size in
+            let c = CGPoint(x: center.x * size.width, y: center.y * size.height)
+            var path = Path()
+            if layer == 0 {
+                for n in 1...2 { let f = CGFloat(n) / 3; path.move(to: .init(x: c.x + size.width * (f - 0.5), y: 0)); path.addLine(to: .init(x: c.x + size.width * (f - 0.5), y: size.height)); path.move(to: .init(x: 0, y: c.y + size.height * (f - 0.5))); path.addLine(to: .init(x: size.width, y: c.y + size.height * (f - 0.5))) }
+            } else {
+                let count = layer == 1 ? 8 : 24
+                for n in 0..<count { let a = Double(n) * .pi * 2 / Double(count) + orientation * .pi / 180; path.move(to: c); path.addLine(to: .init(x: c.x + CGFloat(cos(a)) * size.width, y: c.y + CGFloat(sin(a)) * size.height)) }
+            }
+            context.stroke(path, with: .color(V3Module.fengshui.gold), lineWidth: 1)
+            context.fill(Path(ellipseIn: CGRect(x: c.x - 4, y: c.y - 4, width: 8, height: 8)), with: .color(.red))
+        }.clipped().allowsHitTesting(false).accessibilityHidden(true)
+    }
+}

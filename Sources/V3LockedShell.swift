@@ -1,0 +1,154 @@
+import SwiftUI
+
+struct V3LockedShell: View {
+    @StateObject private var router = V5Router(tabCount: 5)
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var module: V3Module { V3Module.allCases[min(max(router.tab, 0), 4)] }
+    var body: some View {
+        VStack(spacing: 0) {
+            TabView(selection: $router.tab) {
+                root(0) { V3HomePage() }.tag(0)
+                root(1) { V3BaziPage() }.tag(1)
+                root(2) { V3ZiweiPage() }.tag(2)
+                root(3) { V3QimenPage() }.tag(3)
+                root(4) { V3FengshuiPage() }.tag(4)
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            HStack(spacing: 0) {
+                ForEach(Array(V3Module.allCases.enumerated()), id: \.offset) { index, item in
+                    Button { router.tab = index } label: {
+                        VStack(spacing: 3) {
+                            if !typeSize.isAccessibilitySize { V3NavigationGlyph(module: item).frame(width: 25, height: 25).accessibilityHidden(true) }
+                            Text(item.title).font(V5Typography.song(.caption, emphasis: true))
+                        }.frame(maxWidth: .infinity, minHeight: typeSize.isAccessibilitySize ? 80 : 64)
+                            .foregroundStyle(router.tab == index ? module.ink : module.ink.opacity(0.65))
+                            .background { if router.tab == index { Capsule().fill(module.gold.opacity(0.13)).padding(.horizontal, 3).padding(.vertical, 6) } }
+                            .contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityIdentifier("locked.global.tab_" + item.rawValue)
+                        .accessibilityLabel(item.title).accessibilityAddTraits(router.tab == index ? .isSelected : [])
+                }
+            }.background(module.surface.ignoresSafeArea(edges: .bottom))
+                .overlay(alignment: .top) { Rectangle().fill(module.gold.opacity(0.4)).frame(height: 0.5) }
+        }
+        .environmentObject(router).tint(module.ink)
+        .preferredColorScheme(module.dark ? .dark : .light)
+    }
+    private func root<Content: View>(_ index: Int, @ViewBuilder content: @escaping () -> Content) -> some View {
+        V5NativeNavigationRoot(stack: router.stack(for: index), content: content)
+    }
+}
+/// Native line work, never an image containing a label or live chart data.
+struct V3NavigationGlyph: View {
+    let module: V3Module
+    var body: some View {
+        Canvas { context, size in
+            let w = size.width, h = size.height
+            var p = Path()
+            switch module {
+            case .home:
+                p.move(to: .init(x: 0, y: h * 0.4)); p.addLines([.init(x: w * 0.5, y: 0), .init(x: w, y: h * 0.4)])
+                p.addRect(.init(x: w * 0.15, y: h * 0.4, width: w * 0.7, height: h * 0.56)); p.addRect(.init(x: w * 0.42, y: h * 0.62, width: w * 0.16, height: h * 0.34))
+            case .bazi:
+                for n in 0..<3 { p.addRoundedRect(in: .init(x: 1, y: CGFloat(n) * h / 3 + 1, width: w - 2, height: h / 4), cornerSize: .init(width: 3, height: 3)) }
+                p.move(to: .init(x: w / 2, y: 0)); p.addLine(to: .init(x: w / 2, y: h))
+            case .ziwei:
+                p.addEllipse(in: .init(x: 1, y: 1, width: w * 0.75, height: h * 0.9))
+                p.move(to: .init(x: w * 0.72, y: 0)); p.addLine(to: .init(x: w * 0.72, y: h * 0.38))
+                p.move(to: .init(x: w * 0.53, y: h * 0.19)); p.addLine(to: .init(x: w * 0.92, y: h * 0.19))
+            case .qimen:
+                for y in 0..<3 { for x in 0..<3 { p.addEllipse(in: .init(x: CGFloat(x) * w / 3 + 1, y: CGFloat(y) * h / 3 + 1, width: w / 4, height: h / 4)) } }
+            case .fengshui:
+                p.addEllipse(in: .init(x: 1, y: 1, width: w - 2, height: h - 2))
+                p.move(to: .init(x: w * 0.65, y: h * 0.2)); p.addLines([.init(x: w * 0.35, y: h * 0.8), .init(x: w * 0.45, y: h * 0.45), .init(x: w * 0.65, y: h * 0.2)])
+            }
+            context.stroke(p, with: .foreground, style: StrokeStyle(lineWidth: 1.7, lineCap: .round, lineJoin: .round))
+        }
+    }
+}
+struct V3HomePage: View {
+    @EnvironmentObject private var people: PeopleStore
+    @EnvironmentObject private var router: V5Router
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var picker = false
+    private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 1 : 2) }
+    var body: some View {
+        V3Page(module: .home) {
+            V3Brand(module: .home)
+            V3Panel {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(people.currentPerson?.name ?? "建立命主档案").font(V5Typography.song(.title3, emphasis: true))
+                        if let person = people.currentPerson {
+                            Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption)
+                            Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced()).foregroundStyle(.secondary)
+                        } else { Text("使用真实生辰，保留每位家人的独立资料").font(.caption) }
+                    }
+                    Spacer(minLength: 0)
+                    Button("切换命主") { picker = true }.font(.subheadline).frame(minHeight: 48).accessibilityIdentifier("locked.home.switch")
+                }
+            }
+            V3RouteButton(id: "home.fortune") {
+                V3Panel { HStack { Text("今日运势").font(V5Typography.song(.headline, emphasis: true)); Spacer(); Text("查看详情 ›").font(.caption) } }
+            }
+            V3Heading(title: "核心排盘", detail: "四柱 · 斗数 · 奇门 · 风水")
+            LazyVGrid(columns: columns, spacing: 8) {
+                feature("home.bazi", title: "八字排盘", subtitle: "四柱五行分布\n命局格局分析", module: .bazi)
+                feature("home.ziwei", title: "紫微斗数", subtitle: "十二宫星盘\n四化大限流年", module: .ziwei)
+                feature("home.qimen", title: "奇门遁甲", subtitle: "时家九宫盘\n用事决策参考", module: .qimen)
+                feature("home.fengshui", title: "堪舆风水", subtitle: "环境布局分析\n居家办公优化", module: .fengshui)
+            }
+            V3Heading(title: "主题解读", detail: "趋势分析 · 化解建议")
+            LazyVGrid(columns: columns, spacing: 8) {
+                topic("general", "综合", "命局格局 · 人生趋势")
+                topic("career", "事业", "职业方向 · 发展机遇")
+                topic("wealth", "财富", "财运走势 · 理财参考")
+                topic("relation", "关系", "情感婚姻 · 人际相处")
+                topic("wellness", "身心", "情绪管理 · 生活调养")
+                topic("improvement", "化解与改善", "五行调和 · 环境布局")
+            }
+            V3Panel {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("✧ AI 智能解读").font(V5Typography.song(.title3, emphasis: true))
+                    Text("基于当前命主真实排盘 · 本地生成专业提示词").font(.caption)
+                    HStack { aiStep("home.ai_data", "读取\n排盘结果"); Text("›"); aiStep("home.ai_topic", "选择\n解读主题"); Text("›"); aiStep("home.ai_prompt", "生成\n专业提示词") }
+                    HStack { V3RouteButton(id: "home.ai_copy") { Text("复制提示词").frame(maxWidth: .infinity) }; V3RouteButton(id: "home.ai_run") { Text("内置 AI 解读").frame(maxWidth: .infinity) } }
+                }
+            }
+            V3Heading(title: "常用工具", detail: "命书 · 档案 · 设置")
+            ScrollView(.horizontal) {
+                HStack(spacing: 7) {
+                    ForEach(["star", "marriage", "finance", "reverse", "calendar", "classics", "more"], id: \.self) { key in
+                        V3RouteButton(id: "home." + key) { V3Panel { Text(V3RouteRegistry.route("home." + key)?.label ?? key).font(.caption).frame(minWidth: 55, minHeight: 32) } }
+                    }
+                }
+            }.scrollIndicators(.hidden)
+            HStack {
+                Button("人物档案") { router.open(.profileCenter) }.frame(minHeight: 48)
+                Spacer(); Button("个人命书") { router.open(.tool("reportcenter")) }.frame(minHeight: 48)
+                Spacer(); NavigationLink("全部入口") { V3RouteDirectory() }.frame(minHeight: 48)
+            }.font(.caption)
+            V3Heading(title: "最近使用")
+            V5HomeUtilityShelf()
+            Text("传统民俗参考，不构成疾病诊断、投资建议或保证性预测。").font(.caption2).foregroundStyle(.secondary)
+        }
+        .navigationTitle("").accessibilityIdentifier("locked.home")
+        .sheet(isPresented: $picker) { V5PersonPicker() }
+    }
+    private func feature(_ id: String, title: String, subtitle: String, module: V3Module) -> some View {
+        V3RouteButton(id: id) {
+            V3Panel {
+                VStack(alignment: .leading, spacing: 7) {
+                    V3NavigationGlyph(module: module).frame(width: 20, height: 20)
+                    Text(title).font(V5Typography.song(.headline, emphasis: true))
+                    Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
+                }.frame(maxWidth: .infinity, minHeight: 118, alignment: .leading)
+                    .background(alignment: .bottomTrailing) {
+                        V3Art(name: "lv_home_" + module.rawValue + "_repaired").frame(width: 104, height: 112).offset(x: 12, y: 8).accessibilityHidden(true)
+                    }
+            }
+        }
+    }
+    private func topic(_ key: String, _ title: String, _ detail: String) -> some View {
+        V3RouteButton(id: "home." + key) { V3Panel { VStack(alignment: .leading, spacing: 4) { Text(title).font(V5Typography.song(.headline, emphasis: true)); Text(detail).font(.caption2).fixedSize(horizontal: false, vertical: true) }.frame(maxWidth: .infinity, alignment: .leading) } }
+    }
+    private func aiStep(_ id: String, _ title: String) -> some View { V3RouteButton(id: id) { Text(title).font(.caption).multilineTextAlignment(.center).frame(maxWidth: .infinity) } }
+}
