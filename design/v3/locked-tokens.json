@@ -1,0 +1,49 @@
+{
+  "authority": "初始工程参数，非精确量测；以锁定图对照为准",
+  "base": {
+    "grid_pt": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "minimum_touch_pt": 44,
+    "card_radius_pt": 16,
+    "button_radius_pt": 20,
+    "content_margin_pt": 16,
+    "dynamic_type": true,
+    "reduce_motion": true
+  },
+  "themes": {
+    "home": {
+      "paper": "#F7EEDC",
+      "ink": "#123E48",
+      "gold": "#B78739",
+      "cinnabar": "#A44730"
+    },
+    "bazi": {
+      "paper": "#F6EAD5",
+      "ink": "#294F48",
+      "gold": "#B78A43"
+    },
+    "ziwei": {
+      "background": "#100D2D",
+      "surface": "#272044",
+      "gold": "#F0CA80",
+      "text": "#F9F3E6"
+    },
+    "qimen": {
+      "background": "#211810",
+      "gold": "#C59A57",
+      "cinnabar": "#A44132"
+    },
+    "fengshui": {
+      "paper": "#F7F2E6",
+      "green": "#215B47",
+      "gold": "#AE853C"
+    }
+  },
+  "font": "标题可用系统宋体风格或有授权的中文字体；正文系统中文，禁止未经授权打包字体；实际字号按截图校准"
+}

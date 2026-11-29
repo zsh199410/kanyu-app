@@ -127,7 +127,7 @@ private struct V5ObservationPage: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("先选择真实人物档案").font(V5Typography.title)
                     Text("照片测量记录按人物 UUID 归档。添加人物后即可开始测量，图解可直接阅读。")
-                    Button("前往档案") { router.tab = 3 }.buttonStyle(V5PrimaryButton())
+                    Button("前往档案") { router.open(.profileCenter) }.buttonStyle(V5PrimaryButton())
                 }
             }
         }
@@ -224,7 +224,7 @@ struct V5SurveyPage: View {
                 NavigationLink { KanyuWorkbenchTabView() } label: {
                     V5ObservationEntryLabel(title: "完整勘察工作台", detail: "全部案件管理与删除 · 现场采集 · 专业分析 · 设置", icon: "square.grid.2x2")
                 }.buttonStyle(.plain)
-                Button { router.tab = 3 } label: {
+                Button { router.open(.profileCenter) } label: {
                     V5ObservationEntryLabel(title: "人物档案管理", detail: "家人与客户生辰档案 · 独立于案件常住人资料", icon: "person.2")
                 }.buttonStyle(.plain)
                 NavigationLink { BackupView() } label: {
@@ -342,7 +342,7 @@ private struct V5ObservationPersonCard: View {
                                 Text("\(candidate.name) · \(candidate.relation) · 档案 \(candidate.id.uuidString.prefix(8))")
                             }
                         }
-                        Button("管理档案") { router.tab = 3 }
+                        Button("管理档案") { router.open(.profileCenter) }
                     } label: {
                         HStack {
                             Label(person.name, systemImage: "person.crop.circle")
@@ -353,7 +353,7 @@ private struct V5ObservationPersonCard: View {
                     Text("档案 \(person.id.uuidString.prefix(8)) · \(person.relation)").font(V5Typography.evidence)
                 } else {
                     Text("尚未选择人物").font(V5Typography.title)
-                    Button("添加或选择档案") { router.tab = 3 }.buttonStyle(V5PrimaryButton())
+                    Button("添加或选择档案") { router.open(.profileCenter) }.buttonStyle(V5PrimaryButton())
                 }
             }
         }

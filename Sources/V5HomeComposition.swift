@@ -120,14 +120,14 @@ struct V5HomeBookEntry: View {
             HStack {
                 Text("个人命书").font(V5Typography.section)
                 Spacer()
-                Button("全部命书") { router.tab = 2 }.font(.subheadline).frame(minHeight: V5Metric.target)
+                Button("全部命书") { router.open(.tool("reportcenter")) }.font(.subheadline).frame(minHeight: V5Metric.target)
             }
             if let person = people.currentPerson {
                 NavigationLink { PersonDetailView(person: person, store: people) } label: {
                     V5Card { content(person) }
                 }.buttonStyle(.plain).accessibilityLabel("\(person.name)的个人命书")
             } else {
-                Button { router.tab = 3 } label: {
+                Button { router.open(.profileCenter) } label: {
                     V5Card { HStack { V5BookCover(personName: nil, compact: true).frame(width: 72); Text("为家人留下一本命书").font(V5Typography.section) } }
                 }.buttonStyle(.plain)
             }
