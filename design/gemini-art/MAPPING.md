@@ -1,9 +1,10 @@
-# Sansu V3 Art Expansion — 合并资源映射（31 项，Batch 1 + 修订包 + Batch 2 + Batch 3）
+# Sansu V3 Art Expansion — 合并资源映射（42 项，Batch 1 + 修订包 + Batch 2 + Batch 3 + Batch 5）
 
-- 合并范围：Batch 1（11 项，H11/H15 已为修订版 v1.2）＋ Batch 2（10 项）＋ Batch 3（10 项），**累计 31 项独立素材，修订项不重复统计**。
-- 主题进度：**首页 24/24 已齐全**，八字 7/12（B01、B02、B04–B08；待第 4 批 B03、B09–B12、Z01–Z05）。
-- 入库分支：`muse/v3-gemini-art-batch1-20261129`（原 Gemini 独立素材分支）；Batch 1 文件在 `design/gemini-art/batch1/`，Batch 2 在 `design/gemini-art/batch2/`，Batch 3 在 `design/gemini-art/batch3/`，本合并清单在 `design/gemini-art/asset-manifest.json`，合并校验在 `design/gemini-art/SHA256SUMS.txt`。
-- 校验结论：三批外层 ZIP SHA256 均与预期一致；包内校验 Batch 1 14/14、修订包 4/4、Batch 2 13/13、Batch 3 13/13；各批 PNG 与清单逐项一致；三批与 130 组研发包素材逐项比对，字节级重复 0 项。
+- 合并范围：Batch 1（11 项，H11/H15 已为修订版 v1.2）＋ Batch 2（10 项）＋ Batch 3（10 项）＋ **Batch 5（11 项：Z06、Q01–Q10）**，**累计 42 项独立素材，修订项不重复统计**。
+- **第四批缺失（2026-11-30 05:33 核实）**：Batch 4（B03、B09–B12、Z01–Z05，共 10 项）从未作为文件交付、分支内无 `design/gemini-art/batch4/`（raw 404），**不在库内**。Batch 5 自身 manifest 称累计 52/80，系在生成侧把第 4 批计入；**库内实际累计 42/80**，52 须等第 4 批交付入库后才成立。本表及合并清单均按库内实数 42 计，不虚报 52。
+- 主题进度（库内实数）：**首页 24/24 已齐全**，八字 7/12（B01、B02、B04–B08；待第 4 批 B03、B09–B12），紫微 1/12（仅 Z06；待第 4 批 Z01–Z05），奇门 10/12（Q01–Q10；待第 6 批 Q11、Q12，Batch 5 manifest 称第 6 批已生成 Z07–Z12、Q11、Q12、F01、F02，尚未交付）。
+- 入库分支：`muse/v3-gemini-art-batch1-20261129`（原 Gemini 独立素材分支）；Batch 5 文件在 `design/gemini-art/batch5/`（03_Ziwei/、04_Qimen/、07_Previews/），本合并清单在 `design/gemini-art/asset-manifest.json`，合并校验在 `design/gemini-art/SHA256SUMS.txt`。
+- 校验结论：五批外层 ZIP SHA256 均与预期一致；包内校验 Batch 1 14/14、修订包 4/4、Batch 2 13/13、Batch 3 13/13、**Batch 5 14/14**；各批 PNG 与清单逐项一致；五批与 130 组研发包素材逐项比对，字节级重复 0 项。
 - 本表只作映射与取证，不作最终取舍；最终素材取舍、SwiftUI 布局、Design Tokens、资源加载器修改、核心代码与视觉终审归 GPT。Muse 不改核心代码、不改变锁版设计、不覆盖已有合格素材。
 - **首页素材已齐全（24/24），GPT 应立即实施完整首页视觉还原，不等待剩余素材。**
 
@@ -136,7 +137,55 @@
 
 **硬规则：五行数值及命盘数据必须由真实算法提供，不能写入静态图片。** B04–B08 仅为五行元素图标，不含任何数字、百分比或评分；五行分布数值、强弱、用神喜忌等一律由八字引擎实时计算后由 SwiftUI 原生文字呈现，绝不把数值烧进图片。接线位置：八字页「五行详解」页签的五行分布区（`Sources/V3ChartPages.swift`）。
 
-## 十五、需要 GPT 修改的具体文件和资源加载位置
+## 十七、紫微星纹卡片背景（新增，Batch 5）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Z06 | design/gemini-art/batch5/03_Ziwei/Z06_ziwei_star_card_bg.png | 1024×1024 RGB | 深紫星纹无缝平铺卡片底图；对边平均色差 左-右 4.11、上-下 2.14，纹理底无接缝感；低对比、深色，浅金/象牙白文字可读性好 | lv_gemini_ziwei_star_card_bg |
+
+用途：紫微卡片通用深紫星纹背景。接线位置待 GPT 定（紫微页卡片背景，`Sources/V3ZiweiPage.swift` 相关卡片）。
+
+## 十八、奇门页首与背景（新增，Batch 5）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Q01 | design/gemini-art/batch5/04_Qimen/Q01_qimen_bronze_cinnabar_banner.png | 2048×1024 RGB | 玄铜朱砂页首横幅：太极八卦＋山水亭台＋红云；目视确认无文字、无印章；中上部留白可叠标题 | lv_gemini_qimen_header_banner |
+| Q02 | design/gemini-art/batch5/04_Qimen/Q02_qimen_dark_bronze_bg.png | 1024×1024 RGB | 深色古铜 patina 无缝平铺底纹；对边平均色差 左-右 4.51、上-下 5.97 | lv_gemini_qimen_dark_bronze_bg |
+
+用途：Q01 用于奇门页首横幅，Q02 用于奇门模块深色古铜底纹。接线位置待 GPT 定（`Sources/V3QimenPage.swift` 页首与模块背景；headerArt 映射在 `Sources/V3DesignSystem.swift:14`，现行 qimen→`lv_qimen_header_redraw`）。
+
+## 十九、九宫装饰框（新增，Batch 5）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Q03 | design/gemini-art/batch5/04_Qimen/Q03_qimen_nine_grid_frame.png | 1024×1024 RGBA，透明 78.7% | 九宫装饰框：内外及九宫格视窗全透明，叠在原生九宫之上只露框线；内窗三等分实测：竖线 x≈406/615、横线 y≈401/634，内窗三格宽 204/213/214、221/228/226，基本等分；水平居中（左右边距各 114）；**整体框体较垂直中心下移约 15px（上边距 116、下边距 86），GPT 集成时按原生九宫锚定，勿直接按图居中** | lv_gemini_qimen_nine_grid_frame |
+
+**硬规则**：Q03 仅为装饰框线，九宫内容（宫位、八门、九星、八神、天干、值符值使）一律由真实排盘算法渲染，不得把任何排盘结果画进静态图；叠加时须与原生九宫布局逐格对齐，对不齐由 GPT 调整定位，Muse 不改代码。
+
+## 二十、罗盘 / 八卦 / 符纹装饰（新增，Batch 5，仅作装饰）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Q04 | design/gemini-art/batch5/04_Qimen/Q04_qimen_compass_decor.png | 1024×1024 RGBA，透明 33.6% | 古铜罗盘装饰：全分辨率裁切核实，盘面仅八卦卦爻与刻度纹样，**无可读文字** | lv_gemini_qimen_compass_decor |
+| Q05 | design/gemini-art/batch5/04_Qimen/Q05_qimen_gold_bagua_decor.png | 1024×1024 RGBA，透明 46.0% | 鎏金八卦装饰：八卦＋太极，全分辨率裁切核实，**无文字** | lv_gemini_qimen_gold_bagua_decor |
+| Q06 | design/gemini-art/batch5/04_Qimen/Q06_qimen_cinnabar_talisman_decor.png | 1024×1024 RGBA，透明 74.2% | 朱砂云钩符纹装饰：目视确认零文字、纯纹样 | lv_gemini_qimen_talisman_decor |
+
+**硬规则**：Q04–Q06 仅作为艺术装饰，**不得替代真实罗盘、八卦及排盘结果**；罗盘读数、八卦方位、排盘结论一律以真实算法与原生 UI 为准。
+
+## 二十一、奇门功能插画与古铜卡片背景（新增，Batch 5）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Q07 | design/gemini-art/batch5/04_Qimen/Q07_qimen_strategy_book.png | 1024×1024 RGBA，透明 66.2% | 兵书＋卷轴＋古铜钱，书签空白无字 | lv_gemini_qimen_strategy_book |
+| Q08 | design/gemini-art/batch5/04_Qimen/Q08_qimen_strategist_daoist.png | 1024×1024 RGBA，透明 58.9% | Q 版军师道童＋几案罗盘 | lv_gemini_qimen_strategist_daoist |
+| Q09 | design/gemini-art/batch5/04_Qimen/Q09_qimen_hour_fortune.png | 1024×1024 RGBA，透明 47.9% | 时辰运势：古铜罗盘＋青山云海 | lv_gemini_qimen_hour_fortune |
+| Q10 | design/gemini-art/batch5/04_Qimen/Q10_qimen_bronze_card_bg.png | 1024×1024 RGB | 暖古铜无缝平铺卡片底纹；对边平均色差 左-右 5.48、上-下 5.88 | lv_gemini_qimen_bronze_card_bg |
+
+用途：Q07–Q09 用于对应功能插画（兵书/军师/时辰运势，具体归属 GPT 定），Q10 用于古铜卡片背景。Q07–Q09 的插画内容不承载任何排盘数据。
+
+## 二十二、需要 GPT 修改的具体文件和资源加载位置
+
+新增（Batch 5）：`Sources/V3ArtCache.swift:29` 白名单须加 11 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录；奇门页首/背景接线 `Sources/V3QimenPage.swift`、headerArt 映射 `Sources/V3DesignSystem.swift:14`；紫微卡片背景 `Sources/V3ZiweiPage.swift`；Q03 九宫框叠加定位、Q04–Q06 装饰位均由 GPT 在 SwiftUI 侧定。
 
 1. `Sources/V3ArtCache.swift:29`（`V3AssetIndex.allowed`）：31 项新资源 ID 须先加入白名单，否则 `V3ArtCache.image(named:)` 直接返回 nil。现白名单 19 名，未含本批任何一项。
 2. `Resources/V3Art/`：运行时加载器从 Bundle `V3Art` 子目录读散文件 PNG。本批原图现位于 `design/gemini-art/batch1/`、`batch2/`、`batch3/`（仅入库，未进运行时目录）；GPT 选定后须将选中文件复制进 `Resources/V3Art/`（或扩展加载路径），并同步 `project.yml` 的 Resources folder 配置。
@@ -152,7 +201,7 @@
 12. `Sources/V3ChartPages.swift` 八字页：头图区接 B01、背景层接 B02、五行分布区接 B04–B08（图标 only，数值由引擎提供）。
 13. `design/v3/asset-audit.json` 与 `design/v3/checkpoint.json`：新素材的审计状态与接力 checkpoint 由 GPT 按既有流程更新（Muse 不改设计审计结论）。
 
-## 十六、批次状态
+## 二十三、批次状态
 
 - Batch 1：11/80（H01、H03–H06、H11–H16；H11/H15 已修订为 v1.2 去印章版，原版保留在 Git 历史）。
 - Batch 2：10/80（H02、H07–H10、H17–H20、H23）。
