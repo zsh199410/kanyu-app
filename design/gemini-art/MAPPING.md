@@ -1,10 +1,12 @@
-# Sansu V3 Art Expansion — 合并资源映射（42 项，Batch 1 + 修订包 + Batch 2 + Batch 3 + Batch 5）
+# Sansu V3 Art Expansion — 合并资源映射（49 项，Batch 1 + 修订包 + Batch 2 + Batch 3 + Batch 5 + Batch 6 修正版）
 
-- 合并范围：Batch 1（11 项，H11/H15 已为修订版 v1.2）＋ Batch 2（10 项）＋ Batch 3（10 项）＋ **Batch 5（11 项：Z06、Q01–Q10）**，**累计 42 项独立素材，修订项不重复统计**。
-- **第四批缺失（2026-11-30 05:33 核实）**：Batch 4（B03、B09–B12、Z01–Z05，共 10 项）从未作为文件交付、分支内无 `design/gemini-art/batch4/`（raw 404），**不在库内**。Batch 5 自身 manifest 称累计 52/80，系在生成侧把第 4 批计入；**库内实际累计 42/80**，52 须等第 4 批交付入库后才成立。本表及合并清单均按库内实数 42 计，不虚报 52。
-- 主题进度（库内实数）：**首页 24/24 已齐全**，八字 7/12（B01、B02、B04–B08；待第 4 批 B03、B09–B12），紫微 1/12（仅 Z06；待第 4 批 Z01–Z05），奇门 10/12（Q01–Q10；待第 6 批 Q11、Q12，Batch 5 manifest 称第 6 批已生成 Z07–Z12、Q11、Q12、F01、F02，尚未交付）。
-- 入库分支：`muse/v3-gemini-art-batch1-20261129`（原 Gemini 独立素材分支）；Batch 5 文件在 `design/gemini-art/batch5/`（03_Ziwei/、04_Qimen/、07_Previews/），本合并清单在 `design/gemini-art/asset-manifest.json`，合并校验在 `design/gemini-art/SHA256SUMS.txt`。
-- 校验结论：五批外层 ZIP SHA256 均与预期一致；包内校验 Batch 1 14/14、修订包 4/4、Batch 2 13/13、Batch 3 13/13、**Batch 5 14/14**；各批 PNG 与清单逐项一致；五批与 130 组研发包素材逐项比对，字节级重复 0 项。
+- 合并范围：Batch 1（11 项，H11/H15 已为修订版 v1.2）＋ Batch 2（10 项）＋ Batch 3（10 项）＋ Batch 5（11 项：Z06、Q01–Q10）＋ **Batch 6 修正版（7 项：Z07、F01、F02、F04–F07）**，**累计 49 项独立素材，修订项不重复统计**。
+- **第四批缺失（2026-11-30 05:50 再核实）**：Batch 4（B03、B09–B12、Z01–Z05，共 10 项）从未作为文件交付、分支内无 `design/gemini-art/batch4/`（raw 404），**不在库内**。Batch 6 自身 manifest 称累计 59/80，系在生成侧把第 4 批计入；**库内实际累计 49/80**，59 须等第 4 批交付入库后才成立。本表及合并清单均按库内实数 49 计，不虚报 59。
+- **F03 仍缺失**：F03 旧版因含数字乱码被驳回；Batch 6 manifest 注称本轮已同步重绘无字纯净版，但本批包内**没有 F03 文件**（包内恰 7 张 PNG，无 F03），含乱码的旧版本不得计入合格素材；F03 在干净文件交付前仍记缺失。
+- **堪舆正式主题已定（2026-11-30 任务书）**：青绿山水为堪舆正式主题，**不使用铜制瑞兽替代正式功能素材**。本批 F01/F02/F04–F07 均为青绿山水风格，无铜制瑞兽，符合该口径。
+- 主题进度（库内实数）：**首页 24/24 已齐全**，八字 7/12（B01、B02、B04–B08；待第 4 批 B03、B09–B12），紫微 2/12（Z06、Z07；待第 4 批 Z01–Z05、其余 Z08–Z12），奇门 10/12（Q01–Q10；待 Q11、Q12），堪舆 6/12（F01、F02、F04–F07；F03 缺失，其余 F08–F12 待交付）。
+- 入库分支：`muse/v3-gemini-art-batch1-20261129`（原 Gemini 独立素材分支）；Batch 6 文件在 `design/gemini-art/batch6/`（03_Ziwei/、05_Fengshui/、07_Previews/），本合并清单在 `design/gemini-art/asset-manifest.json`，合并校验在 `design/gemini-art/SHA256SUMS.txt`。
+- 校验结论：六批外层 ZIP SHA256 均与预期一致；包内校验 Batch 1 14/14、修订包 4/4、Batch 2 13/13、Batch 3 13/13、Batch 5 14/14、**Batch 6 9/9**；各批 PNG 与清单逐项一致；六批与 130 组研发包素材逐项比对，字节级重复 0 项。
 - 本表只作映射与取证，不作最终取舍；最终素材取舍、SwiftUI 布局、Design Tokens、资源加载器修改、核心代码与视觉终审归 GPT。Muse 不改核心代码、不改变锁版设计、不覆盖已有合格素材。
 - **首页素材已齐全（24/24），GPT 应立即实施完整首页视觉还原，不等待剩余素材。**
 
@@ -185,6 +187,8 @@
 
 ## 二十二、需要 GPT 修改的具体文件和资源加载位置
 
+新增（Batch 6）：`Sources/V3ArtCache.swift:29` 白名单须加 7 个新名（`lv_gemini_*` 体系，GPT 定）；堪舆页首/背景/功能卡片接线 `Sources/V3FengshuiPage.swift`、headerArt 映射 `Sources/V3DesignSystem.swift:14`（现行 fengshui→`lv_fengshui_header_redraw`）；紫微描金边角 `Sources/V3ZiweiPage.swift`。
+
 新增（Batch 5）：`Sources/V3ArtCache.swift:29` 白名单须加 11 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录；奇门页首/背景接线 `Sources/V3QimenPage.swift`、headerArt 映射 `Sources/V3DesignSystem.swift:14`；紫微卡片背景 `Sources/V3ZiweiPage.swift`；Q03 九宫框叠加定位、Q04–Q06 装饰位均由 GPT 在 SwiftUI 侧定。
 
 1. `Sources/V3ArtCache.swift:29`（`V3AssetIndex.allowed`）：31 项新资源 ID 须先加入白名单，否则 `V3ArtCache.image(named:)` 直接返回 nil。现白名单 19 名，未含本批任何一项。
@@ -209,3 +213,24 @@
 - 累计：**31/80**；首页 **24/24 已齐全**，八字 7/12，剩余 49 项待后续批次。
 - 下一批计划（见 Batch 3 `asset-manifest.json` 的 `batch4_generated_pending_pack`）：B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05。
 - 预览图：`design/gemini-art/batch1/07_Previews/Preview_01_Home_Batch1.png`、`design/gemini-art/batch2/07_Previews/Preview_01_Home_Batch2.png`、`design/gemini-art/batch3/07_Previews/Preview_Batch3_Home3_Bazi7.png`。
+
+## 二十四、紫微描金边角（新增，Batch 6）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| Z07 | design/gemini-art/batch6/03_Ziwei/Z07_ziwei_star_corner.png | 1024×1024 RGBA，透明 88.5% | 描金边角：金线星芒云纹；实测不透明区 x[187,837] y[184,839]，为沿对角线展开的大幅边角纹样，非小角标；GPT 按卡片角落锚定 | lv_gemini_ziwei_star_corner |
+
+用途：紫微卡片/面板描金星芒边角（修正版，修复此前错位文件）。接线位置待 GPT 定（`Sources/V3ZiweiPage.swift` 相关卡片）。
+
+## 二十五、堪舆青绿山水（新增，Batch 6）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| F01 | design/gemini-art/batch6/05_Fengshui/F01_fengshui_shanshui_banner.png | 2048×1024 RGB | 青绿山水主横幅：竹＋青山＋亭台＋溪流；中上部暖宣纸留白；强红像素占比 0.00000，目视无文字无印章 | lv_gemini_fengshui_header_banner |
+| F02 | design/gemini-art/batch6/05_Fengshui/F02_fengshui_light_shanshui_bg.png | 1536×3072 RGB | 淡青页面背景：中央 80% 区域 100% 浅色平坦像素（最小通道 >210、饱和度 <25，均值亮度约 236–240），留白可叠户型图与文字 | lv_gemini_fengshui_page_bg |
+| F04 | design/gemini-art/batch6/05_Fengshui/F04_fengshui_dragon_vein.png | 1024×1024 RGBA，透明 68.5% | 山水龙脉插画：青绿山脉环抱玉水与亭台 | lv_gemini_fengshui_dragon_vein |
+| F05 | design/gemini-art/batch6/05_Fengshui/F05_fengshui_classical_residence.png | 1024×1024 RGBA，透明 67.7% | 古典住宅插画：青瓦木构四合院落＋古松翠竹 | lv_gemini_fengshui_residence |
+| F06 | design/gemini-art/batch6/05_Fengshui/F06_fengshui_home_env.png | 1024×1024 RGBA，透明 64.2% | 家居环境插画：木格窗棂＋翠竹＋青瓷茶席＋中式客厅 | lv_gemini_fengshui_home_env |
+| F07 | design/gemini-art/batch6/05_Fengshui/F07_fengshui_office_env.png | 1024×1024 RGBA，透明 64.3% | 办公环境插画：中式文房书案＋松柏盆景＋青瓷富贵竹 | lv_gemini_fengshui_office_env |
+
+用途：F01 用于堪舆页首，F02 用于页面背景，F04–F07 用于对应功能卡片（龙脉/住宅/家居/办公，具体归属 GPT 定）。**硬规则**：堪舆正式主题为青绿山水，不使用铜制瑞兽替代正式功能素材；F04–F07 为功能示意插画，不承载任何户型、朝向或吉凶结论，真实数据一律由算法与原生 UI 提供。
