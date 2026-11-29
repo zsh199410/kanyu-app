@@ -21,12 +21,22 @@ struct V3BaziPage: View {
         ScrollViewReader { proxy in
             V3Page(module: .bazi) {
                 V3Brand(module: .bazi)
-                ScrollView(.horizontal) {
-                    HStack { ForEach(sections, id: \.0) { key, label in
-                        Button { section = key; proxy.scrollTo(key, anchor: .top) } label: { Text(label).font(.caption).padding(.horizontal, 12).frame(minHeight: 48).background(section == key ? V3Module.bazi.ink.opacity(0.12) : .clear, in: Capsule()) }
-                            .accessibilityIdentifier("locked.bazi." + key)
-                    } }
-                }.scrollIndicators(.hidden)
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(sections, id: \.0) { key, label in
+                            sectionButton(key, label: label, proxy: proxy)
+                        }
+                    }
+                } else {
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            ForEach(sections, id: \.0) { key, label in
+                                sectionButton(key, label: label, proxy: proxy)
+                            }
+                        }.padding(.bottom, 4)
+                    }.scrollIndicators(.visible)
+                    .accessibilityHint("左右滑动可查看全部六个页签")
+                }
                 V3CurrentPersonCard()
                 if let chart, owner == people.currentPerson {
                     V3Panel {
@@ -80,6 +90,24 @@ struct V3BaziPage: View {
             guard !Task.isCancelled, people.currentPerson == person else { return }
             owner = person; chart = value
         }
+    }
+    private func sectionButton(_ key: String, label: String, proxy: ScrollViewProxy) -> some View {
+        Button {
+            section = key
+            proxy.scrollTo(key, anchor: .top)
+        } label: {
+            Text(label)
+                .font(.caption)
+                .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 48)
+                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil, alignment: .leading)
+                .background(section == key ? V3Module.bazi.ink.opacity(0.12) : .clear, in: Capsule())
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("locked.bazi." + key)
+        .accessibilityAddTraits(section == key ? .isSelected : [])
     }
 }
 struct V3CurrentPersonCard: View {
