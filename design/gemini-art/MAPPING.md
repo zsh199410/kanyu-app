@@ -317,3 +317,20 @@
 - **真正剩余 13 项**：第 4 批 10 项（B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05，从未交付）＋S02、S03、S04（3 项，Batch 10 最终 3 项，核验中）；67＋13＝80。Batch 10 入库后将只剩第 4 批 10 项。
 - 接线位置（新增）：Q12 接 `Sources/V3QimenPage.swift`；F10–F12 接 `Sources/V3FengshuiPage.swift`；S01、S05–S08 共享装饰归属由 GPT 定；白名单 `Sources/V3ArtCache.swift:29` 须加 9 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录。最终取舍、SwiftUI 集成与视觉终审归 GPT。
 - 预览图：`design/gemini-art/batch9/07_Previews/preview.png`（1200×960，9 项浅/深双底拼图）。
+
+## 三十五、共享装饰 S02–S04（新增，Batch 10）
+
+| 素材 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| S02 | design/gemini-art/batch10/png/S02_shared_crane.png（原图：originals/S02_shared_crane.png） | 工程版 1024×1024 RGBA，透明 70.98%；原图 1254×1254 RGBA | 共享仙鹤装饰：白鹤展翅、红顶、金线描翅、青黛翼羽；工程版为原图等比缩小至 984px、四周各留 20px 透明边距，无放大无拉伸无裁切（像素差 0.000）；原图无 ICC 按 sRGB 解读，工程版嵌 sRGB ICC；两版须同时入库；无文字 | lv_gemini_shared_crane |
+| S03 | design/gemini-art/batch10/png/S03_shared_pine.png（原图：originals/S03_shared_pine.png） | 工程版 1024×1024 RGBA，透明 62.50%；原图 1254×1254 RGBA | 共享松树装饰：虬曲古松、青黛松针、盘根；两版对应关系同 S02（像素差 0.000）；无文字 | lv_gemini_shared_pine |
+| S04 | design/gemini-art/batch10/png/S04_shared_bamboo.png（原图：originals/S04_shared_bamboo.png） | 工程版 1024×1024 RGBA，透明 68.05%；原图 1254×1254 RGBA | 共享竹子装饰：两竿翠竹、金边竹叶；两版对应关系同 S02（像素差 0.000）；竹竿底部止于 y≈988，距下缘 36px 透明留白；无文字 | lv_gemini_shared_bamboo |
+
+用途：S02–S04 为 G03 公共装饰组合图 7 元素中仙鹤、古松、翠竹三项的独立高清版，S 类为全 App 通用装饰元素，使用页面由 GPT 定（首页 `Sources/V3LockedShell.swift`、各主题页装饰位为候选位置，不得替代任何真实排盘数据）。本批包内无 SVG 源文件与纹理渲染源码（只有 PNG 原图＋工程版＋清单＋预览图）。预览图：`design/gemini-art/batch10/07_Previews/preview.png`（960×690，3 项浅/深双底拼图）。
+
+## 三十六、累计收口（Batch 10 后，文件口径）
+
+- **真实累计：70/80**（67＋3）。分主题：首页 24/24、八字 7/12、紫微 7/12、奇门 **12/12**、堪舆 **12/12**、S **8/8（S01–S08 齐全）**。正式 80 项构成：首页 24＋八字 12＋紫微 12＋奇门 12＋堪舆 12＋S01–S08 8 项＝80。
+- **真正剩余仅第 4 批 10 项**：B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05（从未交付，逐项实测 404；batch4 目录不存在）；70＋10＝80。第 4 批一日不交付，累计一日停在 70/80，不得把未交付项计入。
+- 第八批调查结论（Batch 9/10 两路独立调查一致）：所谓“第八批低分辨率候选”在任何可核查记录中都不存在；任务书“替换第八批低分辨率候选”在库内是空操作——无文件可替换；S02–S04 是这些 ID 的首次交付，不构成重复统计。第八批文件一旦交付，须按同流程复核并重新去重。
+- 接线位置（新增）：S02–S04 白名单 `Sources/V3ArtCache.swift:29` 须加 3 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录。最终取舍、SwiftUI 集成与视觉终审归 GPT。

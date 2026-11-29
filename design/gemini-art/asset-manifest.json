@@ -1,7 +1,7 @@
 {
   "project": "三术合参 iOS 5.0 Pro｜完整原创艺术素材补强工程",
-  "package_name": "Sansu_V3_Art_Expansion_Merged_67",
-  "generated_at_utc": "2026-11-29T22:27:23Z",
+  "package_name": "Sansu_V3_Art_Expansion_Merged_70",
+  "generated_at_utc": "2026-11-29T22:34:46Z",
   "batch_status": {
     "batches_merged": [
       "batch1 (11 items, incl. H11/H15 revision v1.2)",
@@ -10,9 +10,10 @@
       "batch5 (11 items: Z06, Q01-Q10)",
       "batch6 rectified (7 items: Z07, F01, F02, F04-F07)",
       "batch7 (9 items: Z08-Z12, Q11, F03, F08, F09; Z08/F09 same-source as GPT candidates G04/G05, see same_source_note)",
-      "batch9 (9 items: Q12, F10-F12, S01, S05-S08; original SVG-rendered engineering candidates + procedural S08 texture)"
+      "batch9 (9 items: Q12, F10-F12, S01, S05-S08; original SVG-rendered engineering candidates + procedural S08 texture)",
+      "batch10 (3 items: S02, S03, S04; originals 1254x1254 + engineering 1024x1024, both kept)"
     ],
-    "cumulative_count": 67,
+    "cumulative_count": 70,
     "total_planned_count": 80,
     "home_theme": "24/24 complete",
     "bazi_theme": "7/12 in repo (B01, B02, B04-B08); B03, B09-B12 pending Batch 4 delivery",
@@ -26,10 +27,11 @@
     "fengshui_theme": "12/12 COMPLETE (F01-F12); F10-F12 added in Batch 9",
     "f03_status": "RESOLVED in Batch 7: clean no-text redraw F03_fengshui_luopan_decor.png delivered (1024x1024 RGBA, sha 9b848dfa...), verified by two full-resolution crops (center + top-left): only Bagua trigrams, Taiji and scale markings, NO readable text, NO digits, NO garbled characters. The previously rejected garbled version is NOT counted.",
     "same_source_note": "Z08 is the 1024x1024 downscale of GPT candidate G04 (a_detailed_ornate_celestial_astrological_illustrat.png, sha 617145a6...; manifest source_sha256 matches exactly; pixel comparison after LANCZOS downscale: mean abs diff 0.000, max 8.0). F09 is the 1024x1024 downscale of GPT candidate G05 (a_detailed_transparent_background_png_style_illust.png, sha b578baa5...; source_sha256 matches exactly; mean abs diff 0.000, max 5.0). Both fill formal ID slots, so the file/ID cumulative is 58/80; net new artwork is 56/80 (49+7). GPT to rule whether this is accepted or requires redrawn replacements.",
-    "shared_theme": "5/8 in repo (S01, S05-S08); S02-S04 pending (Batch 10 final 3, in verification)",
+    "shared_theme": "8/8 COMPLETE (S01-S08); S02-S04 added in Batch 10",
     "remaining_after_batch7": "22 items (file/ID count): Batch 4 (10: B03, B09-B12, Z01-Z05) + Q12, F10, F11, F12 (4) + S01-S08 (8); 58+22=80",
     "batch8_status": "NOT FOUND: the \"Batch 8 low-resolution candidates\" referenced in the Batch 9 task do not exist in any verifiable record - no ZIP in ~/workspace/user/files/, no mention in daily logs, Batch 7 INTAKE or merged 58 manifest, 0 batch8 paths in the full Gemini branch file tree (573 entries), raw 404 for design/gemini-art/batch8/asset-manifest.json on both branches. The task requirement \"do not double-count with Batch 8\" therefore could not be executed as a comparison; Batch 9 was verified as 0 duplicates against all 198 existing PNGs and 58 existing IDs. If Batch 8 is delivered later, re-verify each item against it before counting.",
-    "remaining_after_batch9": "13 items (file/ID count): Batch 4 (10: B03, B09-B12, Z01-Z05) + S02, S03, S04 (3, Batch 10 final 3, in verification); 67+13=80"
+    "remaining_after_batch9": "13 items (file/ID count): Batch 4 (10: B03, B09-B12, Z01-Z05) + S02, S03, S04 (3, Batch 10 final 3, in verification); 67+13=80",
+    "remaining_after_batch10": "Only Batch 4 (10 items: B03, B09, B10, B11, B12, Z01, Z02, Z03, Z04, Z05, never delivered); 70+10=80"
   },
   "assets": [
     {
@@ -1641,6 +1643,99 @@
       "notes": "1536x1024 RGB，全幅不透明（完整背景，按任务书要求不要求透明）。完整宣纸底纹，均匀米色纸纹、无印章、无文字；程序化纹理，源头为 source/render_assets.py（numpy 种子纹理），无 SVG 源文件，属设计而非缺失。",
       "batch": 9,
       "branch_path": "design/gemini-art/batch9/png/S08_shared_paper.png"
+    },
+    {
+      "id": "S02",
+      "filename": "S02_shared_crane.png",
+      "relative_path": "png/S02_shared_crane.png",
+      "theme": "共享装饰",
+      "name_zh": "仙鹤",
+      "usage": "共享仙鹤装饰",
+      "asset_type": "shared_decoration",
+      "native_width": 1024,
+      "native_height": 1024,
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "color_space": "sRGB",
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixel_ratio": 0.7098,
+      "file_size_bytes": 806877,
+      "sha256": "14446833ceb40c3edf18b8fca5c93b61c7963f5a82842730f1844477238cb616",
+      "original_path": "originals/S02_shared_crane.png",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "original_file_size_bytes": 1334145,
+      "original_sha256": "30f78c4d94fcf0d568343598e5ddc388732381f84cdaef88f05c828f08eb461a",
+      "source": "originals/S02_shared_crane.png",
+      "notes": "1024x1024 RGBA 工程版，透明 70.98%。白鹤展翅、红顶、金线描翅、青黛翼羽；原图 1254x1254（无 ICC，按 sRGB 解读）等比缩小至 984px、四周各留 20px 透明边距，无放大无拉伸无裁切（像素差 0.000）；原图与工程版须同时入库。G03 公共装饰组合图 7 元素之一的独立高清版。无文字。",
+      "batch": 10,
+      "branch_path": "design/gemini-art/batch10/png/S02_shared_crane.png"
+    },
+    {
+      "id": "S03",
+      "filename": "S03_shared_pine.png",
+      "relative_path": "png/S03_shared_pine.png",
+      "theme": "共享装饰",
+      "name_zh": "松树",
+      "usage": "共享松树装饰",
+      "asset_type": "shared_decoration",
+      "native_width": 1024,
+      "native_height": 1024,
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "color_space": "sRGB",
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixel_ratio": 0.625,
+      "file_size_bytes": 1136818,
+      "sha256": "73fba03a60b2d8a5077efc8144baf53158f67e872aef7bb200f404b829667e15",
+      "original_path": "originals/S03_shared_pine.png",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "original_file_size_bytes": 1955973,
+      "original_sha256": "aab91b2bfae27a09c6d665e234082fc095a1133b4517753be0268fe70682d03d",
+      "source": "originals/S03_shared_pine.png",
+      "notes": "1024x1024 RGBA 工程版，透明 62.50%。虬曲古松、青黛松针、盘根；原图 1254x1254 等比缩小至 984px、四周各留 20px 透明边距，无放大无拉伸无裁切（像素差 0.000）；原图与工程版须同时入库。G03 公共装饰组合图 7 元素之一的独立高清版。无文字。",
+      "batch": 10,
+      "branch_path": "design/gemini-art/batch10/png/S03_shared_pine.png"
+    },
+    {
+      "id": "S04",
+      "filename": "S04_shared_bamboo.png",
+      "relative_path": "png/S04_shared_bamboo.png",
+      "theme": "共享装饰",
+      "name_zh": "竹子",
+      "usage": "共享竹子装饰",
+      "asset_type": "shared_decoration",
+      "native_width": 1024,
+      "native_height": 1024,
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "color_space": "sRGB",
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixel_ratio": 0.6805,
+      "file_size_bytes": 907479,
+      "sha256": "d815590d9985078e0e71f547925815747a6c354ca8da9ceec93258b507f25758",
+      "original_path": "originals/S04_shared_bamboo.png",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "original_file_size_bytes": 1531417,
+      "original_sha256": "ea6d1510c94b5761847c33a6b2d67c0e252fccb201065ed727d84522836f2d09",
+      "source": "originals/S04_shared_bamboo.png",
+      "notes": "1024x1024 RGBA 工程版，透明 68.05%。两竿翠竹、金边竹叶；原图 1254x1254 等比缩小至 984px、四周各留 20px 透明边距，无放大无拉伸无裁切（像素差 0.000）；竹竿底部止于 y≈988，距下缘 36px 透明留白；原图与工程版须同时入库。G03 公共装饰组合图 7 元素之一的独立高清版。无文字。",
+      "batch": 10,
+      "branch_path": "design/gemini-art/batch10/png/S04_shared_bamboo.png"
     }
   ]
 }
