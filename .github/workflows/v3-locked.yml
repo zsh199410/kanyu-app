@@ -2,7 +2,7 @@ name: V3 locked native candidate
 on:
   workflow_dispatch:
   push:
-    branches: [codex/v3-locked-native-20261129]
+    branches: [codex/v3-locked-native-20261129, gpt/v3-relay-20261129]
     paths: ['Sources/**', 'Resources/V3*', 'Resources/V3Art/**', 'Tests/V3*', 'UITests/V3*', 'project.yml', '.github/workflows/v3-locked.yml']
 permissions:
   contents: read
