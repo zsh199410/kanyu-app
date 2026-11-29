@@ -1,0 +1,162 @@
+# Sansu V3 Art Expansion — 合并资源映射（31 项，Batch 1 + 修订包 + Batch 2 + Batch 3）
+
+- 合并范围：Batch 1（11 项，H11/H15 已为修订版 v1.2）＋ Batch 2（10 项）＋ Batch 3（10 项），**累计 31 项独立素材，修订项不重复统计**。
+- 主题进度：**首页 24/24 已齐全**，八字 7/12（B01、B02、B04–B08；待第 4 批 B03、B09–B12、Z01–Z05）。
+- 入库分支：`muse/v3-gemini-art-batch1-20261129`（原 Gemini 独立素材分支）；Batch 1 文件在 `design/gemini-art/batch1/`，Batch 2 在 `design/gemini-art/batch2/`，Batch 3 在 `design/gemini-art/batch3/`，本合并清单在 `design/gemini-art/asset-manifest.json`，合并校验在 `design/gemini-art/SHA256SUMS.txt`。
+- 校验结论：三批外层 ZIP SHA256 均与预期一致；包内校验 Batch 1 14/14、修订包 4/4、Batch 2 13/13、Batch 3 13/13；各批 PNG 与清单逐项一致；三批与 130 组研发包素材逐项比对，字节级重复 0 项。
+- 本表只作映射与取证，不作最终取舍；最终素材取舍、SwiftUI 布局、Design Tokens、资源加载器修改、核心代码与视觉终审归 GPT。Muse 不改核心代码、不改变锁版设计、不覆盖已有合格素材。
+- **首页素材已齐全（24/24），GPT 应立即实施完整首页视觉还原，不等待剩余素材。**
+
+## 一、首页标题（Header）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） | 优先级 |
+|------|------|------------|------|----------------------|--------|
+| H02 | design/gemini-art/batch2/01_Home/H02_home_shanshui_header_bg.png | 2048×1024 RGB | 无人物、无印章，中上部暖宣纸留白，标题可读性优先 | lv_gemini_home_header_bg | **优先作为首页标题背景候选** |
+| H01 | design/gemini-art/batch1/01_Home/H01_home_shanshui_banner.png | 2048×1024 RGB | 完整艺术横幅（含打坐道童、仙鹤、亭台、红日；左上 5 方印章，本次未修订） | lv_gemini_home_header | **保留作为完整艺术横幅**（非标题背景；标题区留白不足时不用作标题底） |
+| 现行 | Resources/V3Art/lv_bazi_header_redraw.png | 1536×480 | 经 V3Brand headerArt 调用，但 57fb0ee 五页截图标题区均不可见（待 GPT 诊断） | — | 待 GPT 诊断后决定是否替换 |
+
+## 二、四大排盘卡片（首页核心排盘 2×2）
+
+| 卡片 | 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------|------------|------|----------------------|
+| 八字 | H07 | design/gemini-art/batch2/01_Home/H07_home_card_bazi.png | 1024×1024 RGBA，透明 58.0% | 执笔道童＋竹＋书案，独立透明底 | lv_gemini_home_card_bazi |
+| 紫微 | H08 | design/gemini-art/batch2/01_Home/H08_home_card_ziwei.png | 1024×1024 RGBA，透明 44.3% | 浑天仪＋观星道童＋深紫星穹 | lv_gemini_home_card_ziwei |
+| 奇门 | H09 | design/gemini-art/batch2/01_Home/H09_home_card_qimen.png | 1024×1024 RGBA，透明 58.7% | 奇门几案＋香炉灵焰，无字 | lv_gemini_home_card_qimen |
+| 堪舆 | H10 | design/gemini-art/batch2/01_Home/H10_home_card_fengshui.png | 1024×1024 RGBA，透明 47.4% | 古亭＋池塘＋古松翠竹 | lv_gemini_home_card_fengshui |
+| 备选 | H03–H06 | design/gemini-art/batch1/01_Home/H03–H06_home_chibi_*.png | 1024×1024 RGBA，透明 57.8–78.1% | 四款 Q 版道家人物（打坐/古籍/罗盘/观星），与 H07–H10 同槽位候选，具体归属 GPT 定 | lv_gemini_chibi_* |
+| 现行 | lv_home_*_repaired | Resources/V3Art/ | 1254×1254 | 已渲染在 57fb0ee 首页四卡 | — |
+
+接线位置：`Sources/V3LockedShell.swift:145`（`feature()`），现用 `"lv_home_" + module.rawValue + "_repaired"`。
+
+## 三、六大主题解读卡片
+
+| 主题 | 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------|------------|------|----------------------|
+| 综合 | H11（修订版 v1.2） | design/gemini-art/batch1/01_Home/H11_home_theme_zonghe.png | 1536×1024 RGB | 去印章后入库；原版 SHA `b06972f0…` 见 REVISION.md | lv_gemini_home_theme_general |
+| 事业 | H12 | design/gemini-art/batch1/01_Home/H12_home_theme_shiye.png | 1536×1024 RGB | 亭台＋红日＋青山 | lv_gemini_home_theme_career |
+| 财富 | H13 | design/gemini-art/batch1/01_Home/H13_home_theme_caifu.png | 1536×1024 RGB | 红布袋＋金元宝 | lv_gemini_home_theme_wealth |
+| 关系 | H14 | design/gemini-art/batch1/01_Home/H14_home_theme_guanxi.png | 1536×1024 RGB | 仙鹤＋桃花＋同心结 | lv_gemini_home_theme_relation |
+| 身心 | H15（修订版 v1.2） | design/gemini-art/batch1/01_Home/H15_home_theme_shenxin.png | 1536×1024 RGB | 去印章后入库；原版 SHA `a9b35618…` 见 REVISION.md | lv_gemini_home_theme_wellness |
+| 化解 | H16 | design/gemini-art/batch1/01_Home/H16_home_theme_huajie.png | 1536×1024 RGB | 红葫芦＋太极＋海浪 | lv_gemini_home_theme_improvement |
+
+接线位置：`Sources/V3LockedShell.swift:150-152`（`topic()`），现为纯文字零插画调用；路由 home.general / career / wealth / relation / wellness / improvement 不变，文字、点击区域及数据仍由原生 SwiftUI 实现。
+
+## 四、AI 智能解读
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H17 | design/gemini-art/batch2/01_Home/H17_home_ai_sage.png | 1024×1024 RGBA，透明 53.4% | 执笔智者＋远景仙塔云雾，独立透明底 | lv_gemini_home_ai_sage |
+| 备选 | H06 | design/gemini-art/batch1/01_Home/H06_home_chibi_guanxing.png | 1024×1024 RGBA，透明 57.8% | 观星道童（清单注：紫微/AI 观星模块） | lv_gemini_chibi_guanxing |
+
+接线位置：`Sources/V3LockedShell.swift:108-115`（AI 区），现零插画调用。
+
+## 五、今日运势
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H18 | design/gemini-art/batch2/01_Home/H18_home_fortune_sunrise.png | 1024×1024 RGBA，透明 58.0% | 红日祥云青山红莲，无边框独立素材 | lv_gemini_home_fortune_sunrise |
+| 备选 | lv_home_fortune_lotus | 研发包 130 组内 | 768×512 | 未接入（见视觉差异专项回执） | — |
+
+接线位置：今日运势行（`Sources/V3LockedShell.swift` 今日运势区），现只有行标题＋「查看详情 ›」，无实际运势文案与插画；运势文案只能用已有真实传统历法/解读来源，缺数据时显示诚实状态。
+
+## 六、徽标（Pro Badge）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H20 | design/gemini-art/batch2/01_Home/H20_home_gold_pro_badge_bg.png | 1024×1024 RGBA，透明 72.8% | 空白鎏金祥云纹铭牌底板，无字，适配原生文字叠加（"5.0 Pro" 由 SwiftUI 原生绘制） | lv_gemini_home_gold_pro_badge_bg |
+
+说明：此前 130 组研发包与 04_asset_specs 六清单中均无 badge/logo/徽标条目，Pro 徽标曾是唯一确实缺失项；H20 以无字底板＋原生文字的方式补齐该槽位，徽标文字不由图片写死。
+
+## 七、印章
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H19 | design/gemini-art/batch2/01_Home/H19_home_cinnabar_seal_bg.png | 1024×1024 RGBA，透明 62.2% | 空白朱砂手刻印章底板，无字，适配 SwiftUI 原生文字叠加 | lv_gemini_home_cinnabar_seal_bg |
+| 现行 | lv_shared_seal | Resources/V3Art/（白名单有） | 256×256 | 朱红圆角方块、无可见印文，首页零调用；是否合用请 GPT 视觉裁决 |
+
+说明：H19 以无字底板＋原生文字的方式提供可复用的印章元素；四卡印章与 chevron 的接入位置由 GPT 定。
+
+## 八、头像
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H23 | design/gemini-art/batch2/01_Home/H23_home_avatar_frame.png | 1024×1024 RGBA，透明 71.0% | 描金云纹双环＋翠竹饰边；外围与中央圆形视窗双重真实透明（头像照片从中央圆孔露出） | lv_gemini_home_avatar_frame |
+
+接线位置：首页右上角圆形头像按钮（锁版无此按钮，现行为真实切换入口，保留入口、只换装饰框）。
+
+## 九、首页宣纸卡片（新增）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H21 | design/gemini-art/batch3/01_Home/H21_home_xuan_paper_card_bg.png | 1024×1024 RGB | 宣纸卡片通用纹理，无缝平铺边缘融合（对边平均色差 2.0/2.1，实测无缝），支持 SwiftUI `.tile`；均匀低噪点，深色文字可读 | lv_gemini_home_xuan_paper_card_bg |
+
+接线位置：首页各卡片通用宣纸纹理底图（`Sources/V3DesignSystem.swift` V3Panel / `Sources/V3LockedShell.swift` 卡片区）；与现行 V3Panel 纯色纸面为同一槽位的纹理候选，由 GPT 定是否替换。
+
+## 十、首页底部山水装饰（新增）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H22 | design/gemini-art/batch3/01_Home/H22_home_shanshui_bottom_decor.png | 1024×1024 RGBA，透明 60.6% | 青绿山峦＋描金祥云，上部透明留白自然衔接页面内容 | lv_gemini_home_shanshui_bottom_decor |
+
+接线位置：首页底部导航栏/页尾装饰区（`Sources/V3LockedShell.swift` 底部区）；锁版首页底部有山水波纹装饰，57fb0ee 截图中缺失，H22 为该槽位候选。
+
+## 十一、常用工具区域装饰（新增）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| H24 | design/gemini-art/batch3/01_Home/H24_home_tools_decor.png | 1024×1024 RGBA，透明 66.7% | 文房罗盘静物（卷轴、书、笔、香炉、罗盘），无文字无印章，竹叶与器物间封闭镂空已扣除 | lv_gemini_home_tools_decor |
+
+接线位置：首页「常用工具」横滚区装饰（`Sources/V3LockedShell.swift` 常用工具区）。
+
+## 十二、八字页首（新增）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| B01 | design/gemini-art/batch3/02_Bazi/B01_bazi_song_shanshui_banner.png | 2048×1024 RGB | 宋韵青绿山水横幅，无人物无印章，中上部暖宣纸留白 | lv_gemini_bazi_song_shanshui_banner |
+
+接线位置：八字排盘页顶部横幅（`Sources/V3ChartPages.swift` 八字页头图区；现 headerArt bazi→lv_bazi_header_redraw）。
+
+## 十三、八字古籍页面背景（新增）
+
+| 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------------|------|----------------------|
+| B02 | design/gemini-art/batch3/02_Bazi/B02_bazi_ancient_book_bg.png | 1536×3072 RGB | 竖版古籍宣纸全屏页底，中央 85% 以上高可读宣纸留白，四角淡墨竹山点缀 | lv_gemini_bazi_ancient_book_bg |
+
+接线位置：八字模块竖版全屏古籍页面背景（`Sources/V3ChartPages.swift` 八字页背景层）。
+
+## 十四、五行分析图标（新增）
+
+| 五行 | 候选 | 文件 | 尺寸 / 模式 | 现状 | 建议资源 ID（GPT 定） |
+|------|------|------|------------|------|----------------------|
+| 金 | B04 | design/gemini-art/batch3/02_Bazi/B04_bazi_wuxing_jin.png | 1024×1024 RGBA，透明 40.5% | 金钟＋水晶＋药钵，圆形徽章，双金环 | lv_gemini_bazi_wuxing_jin |
+| 木 | B05 | design/gemini-art/batch3/02_Bazi/B05_bazi_wuxing_mu.png | 1024×1024 RGBA，透明 31.6% | 古松＋翠竹＋笋，圆形徽章 | lv_gemini_bazi_wuxing_mu |
+| 水 | B06 | design/gemini-art/batch3/02_Bazi/B06_bazi_wuxing_shui.png | 1024×1024 RGBA，透明 26.0% | 海浪，圆形徽章 | lv_gemini_bazi_wuxing_shui |
+| 火 | B07 | design/gemini-art/batch3/02_Bazi/B07_bazi_wuxing_huo.png | 1024×1024 RGBA，透明 36.7% | 烈焰，圆形徽章 | lv_gemini_bazi_wuxing_huo |
+| 土 | B08 | design/gemini-art/batch3/02_Bazi/B08_bazi_wuxing_tu.png | 1024×1024 RGBA，透明 37.2% | 群山，圆形徽章 | lv_gemini_bazi_wuxing_tu |
+
+**硬规则：五行数值及命盘数据必须由真实算法提供，不能写入静态图片。** B04–B08 仅为五行元素图标，不含任何数字、百分比或评分；五行分布数值、强弱、用神喜忌等一律由八字引擎实时计算后由 SwiftUI 原生文字呈现，绝不把数值烧进图片。接线位置：八字页「五行详解」页签的五行分布区（`Sources/V3ChartPages.swift`）。
+
+## 十五、需要 GPT 修改的具体文件和资源加载位置
+
+1. `Sources/V3ArtCache.swift:29`（`V3AssetIndex.allowed`）：31 项新资源 ID 须先加入白名单，否则 `V3ArtCache.image(named:)` 直接返回 nil。现白名单 19 名，未含本批任何一项。
+2. `Resources/V3Art/`：运行时加载器从 Bundle `V3Art` 子目录读散文件 PNG。本批原图现位于 `design/gemini-art/batch1/`、`batch2/`、`batch3/`（仅入库，未进运行时目录）；GPT 选定后须将选中文件复制进 `Resources/V3Art/`（或扩展加载路径），并同步 `project.yml` 的 Resources folder 配置。
+3. `Sources/V3LockedShell.swift:145`（`feature()`）：首页四卡资源名，H07–H10 为主候选，H03–H06 为备选。
+4. `Sources/V3LockedShell.swift:150-152`（`topic()`）：六主题卡加插画调用（H11–H16）。
+5. `Sources/V3LockedShell.swift:108-115`（AI 区）：加 H17 插画调用。
+6. `Sources/V3LockedShell.swift` 今日运势区：加 H18 插画调用；文案只用已有真实来源。
+7. `Sources/V3DesignSystem.swift:14,69`（`V3Brand` / `headerArt`）：home 映射改 H02（优先）或 H01；复核 `.background` 无 `.frame` 的渲染问题（57fb0ee 截图标题区不可见，待 GPT 诊断）。
+8. `Sources/V3LockedShell.swift` 头像按钮：加 H23 装饰框（保留真实切换入口）。
+9. `Sources/V3DesignSystem.swift` V3Panel / 卡片区：H21 宣纸纹理（`.tile` 平铺）由 GPT 定是否替换现行纯色纸面。
+10. `Sources/V3LockedShell.swift` 底部区：加 H22 底部山水装饰；常用工具区：加 H24 装饰。
+11. 徽标与印章：H20、H19 为无字底板，文字由 SwiftUI 原生叠加；接入位置与样式由 GPT 定。
+12. `Sources/V3ChartPages.swift` 八字页：头图区接 B01、背景层接 B02、五行分布区接 B04–B08（图标 only，数值由引擎提供）。
+13. `design/v3/asset-audit.json` 与 `design/v3/checkpoint.json`：新素材的审计状态与接力 checkpoint 由 GPT 按既有流程更新（Muse 不改设计审计结论）。
+
+## 十六、批次状态
+
+- Batch 1：11/80（H01、H03–H06、H11–H16；H11/H15 已修订为 v1.2 去印章版，原版保留在 Git 历史）。
+- Batch 2：10/80（H02、H07–H10、H17–H20、H23）。
+- Batch 3：10/80（H21、H22、H24、B01、B02、B04–B08）。
+- 累计：**31/80**；首页 **24/24 已齐全**，八字 7/12，剩余 49 项待后续批次。
+- 下一批计划（见 Batch 3 `asset-manifest.json` 的 `batch4_generated_pending_pack`）：B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05。
+- 预览图：`design/gemini-art/batch1/07_Previews/Preview_01_Home_Batch1.png`、`design/gemini-art/batch2/07_Previews/Preview_01_Home_Batch2.png`、`design/gemini-art/batch3/07_Previews/Preview_Batch3_Home3_Bazi7.png`。
