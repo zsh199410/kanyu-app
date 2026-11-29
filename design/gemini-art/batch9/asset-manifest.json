@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Q12",
+    "path": "png/Q12_qimen_footer.png",
+    "source": "source/Q12_qimen_footer.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 915825,
+    "opaque_pixels": 129295,
+    "sha256": "73cea3ad1b00847e9ce7a7ad7ca14a8dd0ab1b8fd7134303bbe1a985f4fa26e3",
+    "method": "original SVG rendered at target resolution",
+    "notes": "奇门页脚：朱砂铜纹；对称横饰，不含排盘信息。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "F10",
+    "path": "png/F10_fengshui_improvement.png",
+    "source": "source/F10_fengshui_improvement.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 803878,
+    "opaque_pixels": 198164,
+    "sha256": "8d38e936757d889fef2dbfe5d61db68d7f7994d0a0e8d16b3a15e255bc224061",
+    "method": "original SVG rendered at target resolution",
+    "notes": "青瓷花器、绿植、书案；静物矢量插画候选。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "F11",
+    "path": "png/F11_fengshui_celadon_card.png",
+    "source": "source/F11_fengshui_celadon_card.svg",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 0,
+    "opaque_pixels": 1572864,
+    "sha256": "85a809bc1c1daad647e37152f6944b88b068df1a72a700de61652ec3edfbcc10",
+    "method": "original SVG rendered at target resolution",
+    "notes": "完整青瓷卡片背景；中心留白，可叠加原生文字。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "F12",
+    "path": "png/F12_fengshui_landscape_footer.png",
+    "source": "source/F12_fengshui_landscape_footer.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 702085,
+    "opaque_pixels": 216968,
+    "sha256": "2a6a0f466c8ff07131dd108ed3128d9550e7f29a98f3e5106ba0e1aa542dbaae",
+    "method": "original SVG rendered at target resolution",
+    "notes": "青绿山水页脚；透明上半区。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "S01",
+    "path": "png/S01_shared_cloud.png",
+    "source": "source/S01_shared_cloud.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 830666,
+    "opaque_pixels": 214863,
+    "sha256": "3d0b4182e2640b782e8ce4c8fc0ba5e32e342fb3a4d8dbd162c24bcbfe072c76",
+    "method": "original SVG rendered at target resolution",
+    "notes": "祥云装饰，金线青玉配色。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "S05",
+    "path": "png/S05_shared_corner.png",
+    "source": "source/S05_shared_corner.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 889715,
+    "opaque_pixels": 153031,
+    "sha256": "bc9989e222da480af4cde42446b0df45f2d3c859848f9bfd88b57a268b6ea76f",
+    "method": "original SVG rendered at target resolution",
+    "notes": "古典回纹角饰，可镜像复用。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "S06",
+    "path": "png/S06_shared_divider.png",
+    "source": "source/S06_shared_divider.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 1028644,
+    "opaque_pixels": 19432,
+    "sha256": "5c8fbd970431abff99b1f05cd106ad408831c9a963e22b941eea9c5a1d9640d9",
+    "method": "original SVG rendered at target resolution",
+    "notes": "金线如意结分隔线；透明画布。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "S07",
+    "path": "png/S07_shared_wave.png",
+    "source": "source/S07_shared_wave.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_pixels": 639592,
+    "opaque_pixels": 405724,
+    "sha256": "c18eda75c89b6867b0ecd7aaa21c517fcfc3f5eaae7df04d1a55e354fa907924",
+    "method": "original SVG rendered at target resolution",
+    "notes": "传统青海波纹；矢量图案。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  },
+  {
+    "id": "S08",
+    "path": "png/S08_shared_paper.png",
+    "source": "source/render_assets.py",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "transparent_pixels": 0,
+    "opaque_pixels": 1572864,
+    "sha256": "1a9b4b543aa7dd20325a60e3c0d715212d053dc855c23a4290671a75f1aedbfc",
+    "method": "native procedural texture, no upscaling",
+    "notes": "完整宣纸底纹，非贴片；无印章、文字。",
+    "status": "engineering candidate; native app visual acceptance pending"
+  }
+]

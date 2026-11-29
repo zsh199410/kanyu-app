@@ -1,0 +1,1 @@
+9 original engineering candidates. SVG assets rasterized at target dimensions; S08 native procedural texture. Not generated illustrations or final visual approval. S02–S04 not included. No upscaling. F11 and S08 intentionally opaque. Review against locked reference on device before integration.
