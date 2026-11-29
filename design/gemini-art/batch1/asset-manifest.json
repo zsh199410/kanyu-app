@@ -160,9 +160,9 @@
       "has_alpha": false,
       "transparent_pixel_ratio": 0.0,
       "antialiased_edge_ratio": 0.0,
-      "file_size_bytes": 2625193,
-      "sha256": "b06972f02c01c67b0600e3c8391641981f9ba45d3313f253efdbeef676ddb734",
-      "notes": "原始生成尺寸 1264x848，经 0.6% 居中微裁对齐 3:2 后 Lanczos 输出 1536x1024 PNG。注：左上角保留有古典朱砂印饰风格，若严格要求去印章可在下批快速替换。"
+      "file_size_bytes": 2608767,
+      "sha256": "95057a24f7c743f13d3923c8dbf3f11f497c23919ee377861be14b8a55376a8a",
+      "notes": "修订版 v1.2 Final（去印章）：已无痕移除左上角全部5枚无意义篆字印章，保留原始山水构图与宣纸纹理。 原版 SHA256 见 REVISION.md 与 Git 历史。"
     },
     {
       "id": "H12",
@@ -248,9 +248,9 @@
       "has_alpha": false,
       "transparent_pixel_ratio": 0.0,
       "antialiased_edge_ratio": 0.0,
-      "file_size_bytes": 2586598,
-      "sha256": "a9b35618737853679559bc03544314157179d6d47e74ff29eca13f1d931ca3b5",
-      "notes": "原始生成尺寸 1264x848，对齐 3:2 后 Lanczos 输出 1536x1024 PNG。注：左上角保留有古典朱砂印饰风格，若严格要求去印章可在下批快速替换。"
+      "file_size_bytes": 2566462,
+      "sha256": "afd2b5ad0f73213f2423ecfbe18f883ebb747374d91fbdce8ce6ca3a0197215c",
+      "notes": "修订版 v1.2 Final（去印章）：已无痕移除左上角全部5枚无意义篆字印章，完整保护柳枝与仙鹤细节并保留宣纸纹理。 原版 SHA256 见 REVISION.md 与 Git 历史。"
     },
     {
       "id": "H16",

@@ -1,0 +1,30 @@
+{
+  "patch": "H11 & H15 Seal Removal Patch (v1.2 Final)",
+  "generated_at_utc": "2026-11-29T15:39:13Z",
+  "assets": [
+    {
+      "id": "H11",
+      "filename": "H11_home_theme_zonghe.png",
+      "relative_path": "01_Home/H11_home_theme_zonghe.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "color_space": "sRGB",
+      "file_size_bytes": 2608767,
+      "sha256": "95057a24f7c743f13d3923c8dbf3f11f497c23919ee377861be14b8a55376a8a",
+      "notes": "已无痕移除左上角全部5枚无意义篆字印章，保留原始山水构图与宣纸纹理。"
+    },
+    {
+      "id": "H15",
+      "filename": "H15_home_theme_shenxin.png",
+      "relative_path": "01_Home/H15_home_theme_shenxin.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "color_space": "sRGB",
+      "file_size_bytes": 2566462,
+      "sha256": "afd2b5ad0f73213f2423ecfbe18f883ebb747374d91fbdce8ce6ca3a0197215c",
+      "notes": "已无痕移除左上角全部5枚无意义篆字印章，完整保护柳枝与仙鹤细节并保留宣纸纹理。"
+    }
+  ]
+}

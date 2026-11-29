@@ -18,11 +18,11 @@
 | H04 | H04_home_chibi_guji.png | design/gemini-art/batch1/01_Home/H04_home_chibi_guji.png | 1024×1024 RGBA，透明 72.1% | 1c247bb8b552 | Q版道家手持古籍人物 | 首页核心排盘卡片人物装饰（清单注：八字/古籍模块） | 同上 | lv_gemini_chibi_guji | 新候选，未接入 |
 | H05 | H05_home_chibi_luopan.png | design/gemini-art/batch1/01_Home/H05_home_chibi_luopan.png | 1024×1024 RGBA，透明 78.1% | 1345526f0998 | Q版道家手持罗盘人物 | 首页核心排盘卡片人物装饰（清单注：堪舆/奇门模块） | 同上 | lv_gemini_chibi_luopan | 新候选，未接入 |
 | H06 | H06_home_chibi_guanxing.png | design/gemini-art/batch1/01_Home/H06_home_chibi_guanxing.png | 1024×1024 RGBA，透明 57.8% | 727abee014dc | Q版道家观星人物 | 首页核心排盘卡片人物装饰（清单注：紫微/AI 观星模块） | 同上 | lv_gemini_chibi_guanxing | 新候选，未接入 |
-| H11 | H11_home_theme_zonghe.png | design/gemini-art/batch1/01_Home/H11_home_theme_zonghe.png | 1536×1024 RGB，sRGB | b06972f02c01 | 综合解读插画 | 首页主题解读·综合卡 | topic() 纯文字，零插画调用（Sources/V3LockedShell.swift:150-152，路由 home.general） | lv_gemini_home_theme_general | 新候选，未接入；见注 3（印章保留原文件，等 Gemini 修订版） |
+| H11 | H11_home_theme_zonghe.png | design/gemini-art/batch1/01_Home/H11_home_theme_zonghe.png | 1536×1024 RGB，sRGB | 95057a24f7c7 | 综合解读插画（修订版 v1.2，去印章） | 首页主题解读·综合卡 | topic() 纯文字，零插画调用（Sources/V3LockedShell.swift:150-152，路由 home.general） | lv_gemini_home_theme_general | 新候选，未接入；修订版已入库（原版见 Git 历史），见修订记录 |
 | H12 | H12_home_theme_shiye.png | design/gemini-art/batch1/01_Home/H12_home_theme_shiye.png | 1536×1024 RGB，sRGB | 90d77d99bfc3 | 事业解读插画 | 首页主题解读·事业卡 | topic() 纯文字（路由 home.career） | lv_gemini_home_theme_career | 新候选，未接入 |
 | H13 | H13_home_theme_caifu.png | design/gemini-art/batch1/01_Home/H13_home_theme_caifu.png | 1536×1024 RGB，sRGB | ae3e4ab759f1 | 财富解读插画 | 首页主题解读·财富卡 | topic() 纯文字（路由 home.wealth） | lv_gemini_home_theme_wealth | 新候选，未接入 |
 | H14 | H14_home_theme_guanxi.png | design/gemini-art/batch1/01_Home/H14_home_theme_guanxi.png | 1536×1024 RGB，sRGB | 815dbf54a804 | 关系解读插画 | 首页主题解读·关系卡 | topic() 纯文字（路由 home.relation） | lv_gemini_home_theme_relation | 新候选，未接入 |
-| H15 | H15_home_theme_shenxin.png | design/gemini-art/batch1/01_Home/H15_home_theme_shenxin.png | 1536×1024 RGB，sRGB | a9b356187378 | 身心解读插画 | 首页主题解读·身心卡 | topic() 纯文字（路由 home.wellness） | lv_gemini_home_theme_wellness | 新候选，未接入；见注 3（印章保留原文件，等 Gemini 修订版） |
+| H15 | H15_home_theme_shenxin.png | design/gemini-art/batch1/01_Home/H15_home_theme_shenxin.png | 1536×1024 RGB，sRGB | afd2b5ad0f73 | 身心解读插画（修订版 v1.2，去印章） | 首页主题解读·身心卡 | topic() 纯文字（路由 home.wellness） | lv_gemini_home_theme_wellness | 新候选，未接入；修订版已入库（原版见 Git 历史），见修订记录 |
 | H16 | H16_home_theme_huajie.png | design/gemini-art/batch1/01_Home/H16_home_theme_huajie.png | 1536×1024 RGB，sRGB | a62b47b19810 | 化解与改善插画 | 首页主题解读·化解与改善卡 | topic() 纯文字（路由 home.improvement） | lv_gemini_home_theme_improvement | 新候选，未接入 |
 
 注 1：H03–H06 与首页四卡（八字/紫微/奇门/堪舆）的具体一对一归属由 GPT 定；本表只列清单注明的模块指向，不擅自指定。
@@ -68,3 +68,12 @@
 - 下一批计划（见 `asset-manifest.json` 的 `next_batch_planned`）：B04、B05、B06、B07、B08、H02、H07、H08、H09、H10。
 - 预览图：`design/gemini-art/batch1/07_Previews/Preview_01_Home_Batch1.png`（2200×2030 RGB，4,190,629 字节，SHA256 `6574371a4167d9378196f76a3bb166706e9eca8c77a8e56981f6bc3918866c27`）。
 - 校验文件：`SHA256SUMS.txt`（14 项全通过）、`asset-manifest.json`（11 项逐项复核一致）。
+
+## 六、修订记录（H11、H15 去印章 v1.2 Final）
+
+- 修订包：`Sansu_V3_Patch_H11_H15_NoSeals_Final.zip`，ZIP SHA256 `b75ae9a2f423379952876797c18b72ca632f58b43bbd5e83b1e5d7e28e8a489b`，GPT 已技术核验及视觉审核批准使用修订版。
+- H11 综合解读：原版 SHA256 `b06972f02c01c67b0600e3c8391641981f9ba45d3313f253efdbeef676ddb734`（2,625,193 字节）→ 修订版 `95057a24f7c743f13d3923c8dbf3f11f497c23919ee377861be14b8a55376a8a`（2,608,767 字节）。改动像素 0.65%，范围 x[32,146] y[30,397]（左上印章区），其余画面未动；修订后左上已目视确认无印章、无涂抹痕迹。
+- H15 身心解读：原版 SHA256 `a9b35618737853679559bc03544314157179d6d47e74ff29eca13f1d931ca3b5`（2,586,598 字节）→ 修订版 `afd2b5ad0f73213f2423ecfbe18f883ebb747374d91fbdce8ce6ca3a0197215c`（2,566,462 字节）。改动像素 0.97%，范围 x[56,453] y[31,262]（左上印章区），其余画面未动；修订后左上已目视确认无印章，柳枝与仙鹤细节完整。
+- 对照图：`07_Previews/Preview_Patch_H11_H15_Compare.png`（1080×960，前后对比）；补丁清单：`patch-h11-h15-manifest.json`。
+- 本批仍为 11/80 项，不增加素材总数量。原版文件保留在 Git 历史中（入库提交），当前树内为修订版。
+- 注：H01 左上同样含 5 方朱砂篆印（见注 2），本次修订包未含 H01；是否修订 H01 请 GPT 定。
