@@ -1,0 +1,72 @@
+{
+  "batch": 10,
+  "assets": [
+    {
+      "id": "S02",
+      "name": "仙鹤",
+      "path": "png/S02_shared_crane.png",
+      "original": "originals/S02_shared_crane.png",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero_pixels": 744229,
+      "alpha_ge250_pixels": 254364,
+      "sha256": "14446833ceb40c3edf18b8fca5c93b61c7963f5a82842730f1844477238cb616",
+      "original_sha256": "30f78c4d94fcf0d568343598e5ddc388732381f84cdaef88f05c828f08eb461a",
+      "status": "candidate_pending_app_visual_QA",
+      "color": "sRGB assumed for untagged source; embedded in engineering PNG",
+      "processing": "downsample to 984px with 20px transparent padding, no upscaling"
+    },
+    {
+      "id": "S03",
+      "name": "松树",
+      "path": "png/S03_shared_pine.png",
+      "original": "originals/S03_shared_pine.png",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero_pixels": 655331,
+      "alpha_ge250_pixels": 245228,
+      "sha256": "73fba03a60b2d8a5077efc8144baf53158f67e872aef7bb200f404b829667e15",
+      "original_sha256": "aab91b2bfae27a09c6d665e234082fc095a1133b4517753be0268fe70682d03d",
+      "status": "candidate_pending_app_visual_QA",
+      "color": "sRGB assumed for untagged source; embedded in engineering PNG",
+      "processing": "downsample to 984px with 20px transparent padding, no upscaling"
+    },
+    {
+      "id": "S04",
+      "name": "竹子",
+      "path": "png/S04_shared_bamboo.png",
+      "original": "originals/S04_shared_bamboo.png",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero_pixels": 713592,
+      "alpha_ge250_pixels": 175022,
+      "sha256": "d815590d9985078e0e71f547925815747a6c354ca8da9ceec93258b507f25758",
+      "original_sha256": "ea6d1510c94b5761847c33a6b2d67c0e252fccb201065ed727d84522836f2d09",
+      "status": "candidate_pending_app_visual_QA",
+      "color": "sRGB assumed for untagged source; embedded in engineering PNG",
+      "processing": "downsample to 984px with 20px transparent padding, no upscaling"
+    }
+  ],
+  "note": "Three independent generated sources, not crops. Candidate only; repository and app verification pending."
+}
