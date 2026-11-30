@@ -11,7 +11,7 @@ enum V3Module: String, CaseIterable, Identifiable {
     var ink: Color { Color(rgb: dark ? 0xF9F3E6 : self == .fengshui ? 0x215B47 : self == .bazi ? 0x294F48 : 0x123E48) }
     var gold: Color { Color(rgb: self == .ziwei ? 0xF0CA80 : self == .qimen ? 0xC59A57 : 0xB78739) }
     var surface: Color { Color(rgb: self == .ziwei ? 0x272044 : self == .qimen ? 0x34251A : 0xFFF9EE) }
-    var headerArt: String? { switch self { case .home: return "lv_gemini_home_header_bg"; case .bazi: return "lv_bazi_header_redraw"; case .ziwei: return "lv_ziwei_armillary_redraw"; case .qimen: return "lv_qimen_header_redraw"; case .fengshui: return "lv_fengshui_header_redraw" } }
+    var headerArt: String? { switch self { case .home: return "lv_gemini_home_header_bg"; case .bazi: return "lv_gemini_bazi_song_shanshui_banner"; case .ziwei: return "lv_gemini_ziwei_armillary_header"; case .qimen: return "lv_gemini_qimen_header_banner"; case .fengshui: return "lv_gemini_fengshui_header_banner" } }
     static func forScreen(_ screen: String) -> V3Module { V3Module(rawValue: screen) ?? .home }
 }
 private struct V3ModuleKey: EnvironmentKey { static let defaultValue = V3Module.home }
