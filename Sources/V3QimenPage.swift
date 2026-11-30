@@ -9,11 +9,22 @@ struct V3QimenPage: View {
     var body: some View {
         V3Page(module: .qimen) {
             V3Brand(module: .qimen)
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_qimen_dark_bronze_bg").frame(height: 100).clipped().accessibilityHidden(true)
+                HStack { Spacer(minLength: 0); V3Art(name: "lv_gemini_shared_corner").frame(width: 40, height: 40).accessibilityHidden(true) }
+            }
             V3CurrentPersonCard()
-            V3Panel { DatePicker("日期时辰", selection: $date).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).accessibilityIdentifier("locked.qimen.time") }
+            V3Panel { VStack(alignment: .leading, spacing: 8) { DatePicker("日期时辰", selection: $date).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).accessibilityIdentifier("locked.qimen.time"); if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_hour_fortune").frame(height: 48).accessibilityHidden(true) } } }
             if let chart {
                 V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.lunarText).font(.caption); Text("\(chart.yang ? "阳遁" : "阴遁")\(chart.ju)局 · \(chart.sanyuan)").font(V5Typography.song(.title3, emphasis: true)); Text("值符 \(chart.zhiFuStar) · 值使 \(chart.zhiShiDoor)").font(.subheadline) } }
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 6) {
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_qimen_compass_decor").frame(height: 72).accessibilityHidden(true)
+                }
+                ZStack {
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_qimen_nine_grid_frame").opacity(0.9).accessibilityHidden(true)
+                    }
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 6) {
                     ForEach(order, id: \.self) { index in
                         Button { selected = index } label: {
                             V3Panel {
@@ -25,15 +36,32 @@ struct V3QimenPage: View {
                                         Text("\(palace.tianStem ?? "—") / \(palace.diStem)").font(.caption)
                                     }
                                 }.frame(maxWidth: .infinity, minHeight: 90, alignment: .leading)
+                                .background {
+                                    if !typeSize.isAccessibilitySize {
+                                        V3Art(name: "lv_gemini_qimen_bronze_card_bg").opacity(0.3).accessibilityHidden(true)
+                                    }
+                                }
                             }.overlay(RoundedRectangle(cornerRadius: 14).stroke(selected == index ? V3Module.qimen.gold : .clear, lineWidth: 2))
                         }.buttonStyle(.plain).accessibilityIdentifier("locked.qimen.cell.\(index)").accessibilityAddTraits(selected == index ? .isSelected : [])
                     }
+                    }
                 }
-                if let palace = chart.palaces[selected] { V3Panel { VStack(alignment: .leading, spacing: 8) { Text("\(selected)宫 · 宫位详解").font(V5Typography.song(.title3)); Text("天盘 \(palace.tianStem ?? "无") · 地盘 \(palace.diStem)"); Text("八门 \(palace.door ?? "无") · 九星 \(palace.star ?? "无") · 八神 \(palace.god ?? "无")"); Text("当前为拆补法、坤二寄宫；其他专业口径及完整格局仍在原工作台选择。").font(.caption) } } }
+                if let palace = chart.palaces[selected] { V3Panel { VStack(alignment: .leading, spacing: 8) { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_gold_bagua_decor").frame(maxWidth: .infinity, minHeight: 64, maxHeight: 64).accessibilityHidden(true) }; Text("\(selected)宫 · 宫位详解").font(V5Typography.song(.title3)); Text("天盘 \(palace.tianStem ?? "无") · 地盘 \(palace.diStem)"); Text("八门 \(palace.door ?? "无") · 九星 \(palace.star ?? "无") · 八神 \(palace.god ?? "无")"); Text("当前为拆补法、坤二寄宫；其他专业口径及完整格局仍在原工作台选择。").font(.caption) } } }
+                if !typeSize.isAccessibilitySize {
+                    HStack(spacing: 8) { V3Art(name: "lv_gemini_qimen_strategist_daoist").frame(height: 90).accessibilityHidden(true); V3Art(name: "lv_gemini_qimen_strategy_book").frame(height: 90).accessibilityHidden(true) }
+                }
             } else { ProgressView("正在按所选日期起局").frame(minHeight: 100) }
             NavigationLink("完整奇门专业工作台") { QimenHomeView() }.frame(minHeight: 48)
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_qimen_talisman_decor").frame(height: 56).accessibilityHidden(true)
+            }
             V3RouteButton(id: "qimen.prompt") { V3Panel { Text("生成奇门 AI 提示词") } }
             V3ModuleEntries(screen: "qimen")
+            if !typeSize.isAccessibilitySize {
+                HStack { Spacer(minLength: 0); V3Art(name: "lv_gemini_qimen_bronze_corner").frame(width: 48, height: 48).accessibilityHidden(true) }
+                V3Art(name: "lv_gemini_shared_wave").frame(height: 40).accessibilityHidden(true)
+                V3Art(name: "lv_gemini_qimen_footer").frame(height: 64).accessibilityHidden(true)
+            }
             Text("传统用事参考，不保证决策结果。").font(.caption2)
         }.accessibilityIdentifier("locked.qimen.page")
             .task(id: date) {
