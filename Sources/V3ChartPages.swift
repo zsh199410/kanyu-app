@@ -41,11 +41,13 @@ struct V3BaziPage: View {
                     .accessibilityHint("左右滑动可查看全部六个页签")
                 }
                 V3CurrentPersonCard()
-                if let chart, owner == people.currentPerson {
+                if let chart, let person = owner, person == people.currentPerson {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("命局概要 · 日主 \(chart.rizhu)").font(V5Typography.song(.headline, emphasis: true))
                             Text(chart.lunarText).font(.caption)
+                            Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
+                                .accessibilityIdentifier("locked.bazi.result.owner").accessibilityValue(person.id.uuidString)
                             Text(chart.longitude == nil ? "北京时间排盘" : "真太阳时排盘 · 按档案经度校正").font(.caption2)
                             Toggle("显示排盘原局", isOn: $showOriginal).font(.caption).accessibilityIdentifier("locked.bazi.original")
                         }
@@ -169,7 +171,7 @@ struct V3CurrentPersonCard: View {
                     Button("切换命主") { showingPicker = true }
                         .frame(minHeight: 48)
                         .accessibilityIdentifier("locked.chart.switch")
-                    Button("人物档案") { router.open(.profileCenter) }
+                    NavigationLink("人物档案") { V5ProfilesPage() }
                         .frame(minHeight: 48)
                         .accessibilityIdentifier("locked.chart.profiles")
                 }.font(.caption)
