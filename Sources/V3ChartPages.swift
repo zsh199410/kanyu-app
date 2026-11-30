@@ -21,6 +21,9 @@ struct V3BaziPage: View {
         ScrollViewReader { proxy in
             V3Page(module: .bazi) {
                 V3Brand(module: .bazi)
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_bazi_ancient_book_bg").frame(height: 120).clipped().accessibilityHidden(true)
+                }
                 if typeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 4) {
                         ForEach(sections, id: \.0) { key, label in
@@ -46,14 +49,31 @@ struct V3BaziPage: View {
                             Text(chart.longitude == nil ? "北京时间排盘" : "真太阳时排盘 · 按档案经度校正").font(.caption2)
                             Toggle("显示排盘原局", isOn: $showOriginal).font(.caption).accessibilityIdentifier("locked.bazi.original")
                         }
+                        .background {
+                            if !typeSize.isAccessibilitySize {
+                                V3Art(name: "lv_gemini_shared_paper").opacity(0.3).accessibilityHidden(true)
+                            }
+                        }
                     }.id("chart")
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_bazi_sizhu_frame").frame(height: 64).accessibilityHidden(true)
+                    }
                     if showOriginal { V3Panel { V3PillarTable(chart: chart) } }
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_shared_pine").frame(height: 48).accessibilityHidden(true)
+                    }
                     V3Heading(title: "五行分布").id("elements")
                     V3Panel { V3ElementRing(values: chart.wuxingPercents) }
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_bazi_shishen_decor").frame(height: 56).accessibilityHidden(true)
+                    }
                     V3Panel { V5TenGodLedger(chart: chart) }.id("gods")
                     V3Heading(title: "命局分析").id("pattern")
                     V3Panel {
                         VStack(alignment: .leading, spacing: 8) {
+                            if !typeSize.isAccessibilitySize {
+                                V3Art(name: "lv_gemini_bazi_mingju_daoist").frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72).accessibilityHidden(true)
+                            }
                             Text("胎元 \(chart.taiYuan) · 胎息 \(chart.taiXi)")
                             Text("命宫 \(chart.mingGong) · 身宫 \(chart.shenGong)")
                             Text("\(chart.prevJieQiText)\n\(chart.nextJieQiText)").font(.caption)
@@ -61,6 +81,9 @@ struct V3BaziPage: View {
                         }.font(.subheadline)
                     }
                     V3Heading(title: "大运流年").id("luck")
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_bazi_dayun_shanshui").frame(height: 80).accessibilityHidden(true)
+                    }
                     V3Panel {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("\(chart.qiyunDirection) · 起运 \(chart.qiyunDate)").font(.caption)
@@ -80,6 +103,9 @@ struct V3BaziPage: View {
                     V3RouteButton(id: "bazi.prompt") { V3Panel { Text("生成 AI 专业提示词 ›") } }
                 } else if people.currentPerson != nil { ProgressView("正在读取当前命主排盘").frame(minHeight: 100) }
                 V3ModuleEntries(screen: "bazi")
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_bazi_scroll_bottom_decor").frame(height: 64).accessibilityHidden(true)
+                }
                 Text("传统文化参考。比例为既有引擎的天干藏干权重，不代表人生评分。").font(.caption2)
             }.accessibilityIdentifier("locked.bazi.page")
         }
@@ -150,8 +176,10 @@ struct V3PillarTable: View {
 }
 struct V3ElementRing: View {
     let values: [Double]
+    @Environment(\.dynamicTypeSize) private var typeSize
     static let names = ["木", "火", "土", "金", "水"]
     static let colors = [Color(rgb: 0x618442), Color(rgb: 0xC66543), Color(rgb: 0xAF7D29), Color(rgb: 0xDCB967), Color(rgb: 0x39879B)]
+    static let art = ["lv_gemini_bazi_wuxing_mu", "lv_gemini_bazi_wuxing_huo", "lv_gemini_bazi_wuxing_tu", "lv_gemini_bazi_wuxing_jin", "lv_gemini_bazi_wuxing_shui"]
     var body: some View {
         if values.count == 5, values.allSatisfy({ $0.isFinite && $0 >= 0 }), values.reduce(0,+) > 0 {
             ViewThatFits(in: .horizontal) {
@@ -167,7 +195,7 @@ struct V3ElementRing: View {
             .accessibilityLabel("五行构成图")
     }
     private var legend: some View {
-        VStack(alignment: .leading, spacing: 6) { ForEach(0..<5) { i in HStack { Circle().fill(Self.colors[i]).frame(width: 8, height: 8); Text(Self.names[i]); Text(String(format: "%.1f%%", values[i])).monospacedDigit() }.font(.caption) } }
+        VStack(alignment: .leading, spacing: 6) { ForEach(0..<5) { i in HStack { Circle().fill(Self.colors[i]).frame(width: 8, height: 8); if !typeSize.isAccessibilitySize { V3Art(name: Self.art[i]).frame(width: 18, height: 18).accessibilityHidden(true) }; Text(Self.names[i]); Text(String(format: "%.1f%%", values[i])).monospacedDigit() }.font(.caption) } }
     }
 }
 struct V3ModuleEntries: View {
