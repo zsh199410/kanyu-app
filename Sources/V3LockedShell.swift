@@ -1,5 +1,6 @@
 import SwiftUI
 import QuickLook
+import UIKit
 
 struct V3LockedShell: View {
     @StateObject private var router = V5Router(tabCount: 5)
@@ -194,7 +195,7 @@ struct V3HomePage: View {
 struct V3OwnedReportsPage: View {
     @EnvironmentObject private var people: PeopleStore
     @State private var entries: [ReportHistoryEntry] = []
-    @State private var preview: URL?
+    @State private var preview: V3ReportPreviewRequest?
     @State private var loadedOwner: UUID?
     var body: some View {
         V3Page(module: .home) {
@@ -232,7 +233,7 @@ struct V3OwnedReportsPage: View {
                                     Button("预览") {
                                         if people.currentPerson?.id == entry.personID,
                                            FileManager.default.fileExists(atPath: entry.url.path) {
-                                            preview = entry.url
+                                            preview = V3ReportPreviewRequest(url: entry.url, owner: person.id)
                                         } else { reload() }
                                     }.frame(minHeight: 48)
                                         .accessibilityIdentifier("locked.reports.preview." + entry.url.lastPathComponent)
@@ -249,14 +250,36 @@ struct V3OwnedReportsPage: View {
             } else { Text("请先选择命主") }
         }
         .navigationTitle("个人命书")
-        .quickLookPreview($preview)
+        .sheet(item: $preview) { request in
+            NavigationStack {
+                Group {
+                    if people.currentPerson?.id == request.owner,
+                       FileManager.default.fileExists(atPath: request.url.path) {
+                        V3NativeReportPreview(url: request.url)
+                            .accessibilityIdentifier("locked.reports.native_preview")
+                    } else {
+                        Text("当前命主报告已不可用")
+                    }
+                }
+                .navigationTitle(request.url.lastPathComponent)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("完成") { preview = nil }
+                    }
+                }
+            }
+        }
         .task(id: people.currentPerson?.id) { reload() }
         .onAppear { reload() }
         .refreshable { reload() }
         .onChange(of: people.currentPerson?.id) { _, _ in preview = nil }
     }
     private func reload() {
-        preview = nil
+        if let request = preview,
+           request.owner != people.currentPerson?.id || !FileManager.default.fileExists(atPath: request.url.path) {
+            preview = nil
+        }
         entries = []
         loadedOwner = nil
         guard let id = people.currentPerson?.id else { return }
@@ -264,5 +287,42 @@ struct V3OwnedReportsPage: View {
             $0.personID == id && FileManager.default.fileExists(atPath: $0.url.path)
         }
         loadedOwner = id
+    }
+}
+
+
+/// The URL and selected owner are captured together, never inferred from a filename.
+private struct V3ReportPreviewRequest: Identifiable {
+    let url: URL
+    let owner: UUID
+    var id: String { owner.uuidString + ":" + url.path }
+}
+
+/// An explicit sheet hosts the system Quick Look controller for the real file.
+private struct V3NativeReportPreview: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeCoordinator() -> Coordinator { Coordinator(url: url) }
+
+    func makeUIViewController(context: Context) -> QLPreviewController {
+        let controller = QLPreviewController()
+        controller.dataSource = context.coordinator
+        return controller
+    }
+
+    func updateUIViewController(_ controller: QLPreviewController, context: Context) {
+        if context.coordinator.url != url {
+            context.coordinator.url = url
+            controller.reloadData()
+        }
+    }
+
+    final class Coordinator: NSObject, QLPreviewControllerDataSource {
+        var url: URL
+        init(url: URL) { self.url = url }
+        func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
+        func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+            url as NSURL
+        }
     }
 }
