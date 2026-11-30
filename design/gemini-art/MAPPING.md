@@ -334,3 +334,31 @@
 - **真正剩余仅第 4 批 10 项**：B03、B09、B10、B11、B12、Z01、Z02、Z03、Z04、Z05（从未交付，逐项实测 404；batch4 目录不存在）；70＋10＝80。第 4 批一日不交付，累计一日停在 70/80，不得把未交付项计入。
 - 第八批调查结论（Batch 9/10 两路独立调查一致）：所谓“第八批低分辨率候选”在任何可核查记录中都不存在；任务书“替换第八批低分辨率候选”在库内是空操作——无文件可替换；S02–S04 是这些 ID 的首次交付，不构成重复统计。第八批文件一旦交付，须按同流程复核并重新去重。
 - 接线位置（新增）：S02–S04 白名单 `Sources/V3ArtCache.swift:29` 须加 3 个新名（`lv_gemini_*` 体系，GPT 定）；`Resources/V3Art/` 为运行时散文件目录。最终取舍、SwiftUI 集成与视觉终审归 GPT。
+## 三十七、Batch 4 入库（2026-11-30，GPT 补制 10 项，第 4 批闭合）
+
+- 来源：用户 2026-11-30 10:54 直发 `Sansu_V3_Batch4_Muse.zip`（9,242,697 字节，外层 SHA256 `b0d357e11381aab60fbdfee47ded73db18b3707fdbffa090e8e2f731e96e22dc`，用户未给预期值、此为实测登记值）；包内 CRC 13/13 OK、包内 SHA256SUMS 10/10 OK、manifest 10/10 逐项一致。
+- 本批 9 项 1024×1024 RGBA＋Z01 1536×3072 RGB（整页不透明底）；10 项均无 sRGB ICC（与批 7/9/10 全带 sRGB 不同，iOS 无 ICC 按 sRGB 渲染，非阻塞，已记备注）；与 70 项已入库及 5 张候选原图比对，字节级重复 0 项。
+- 逐项视觉核验（深浅双底合成＋Alpha 图＋1:1 放大）：
+  - B03 中央透明区：初查框内 15,243 个非透明像素，定位后确认为右上／左下角竹叶设计本身（3×3 网格仅两角有值、中央行列为 0），中央 400×400 全透明，无残留；金框深色底无白边。PASS。
+  - B09 书页：空白无字；Alpha 图证顶部 128 行为全透明、无矩形残留白底；18,251 个纯白不透明像素均为书页／卷轴纸面／云纹本身。PASS。
+  - B10 雾气：山间雾气柔和过渡、无带状断层；深色底无白边。PASS。
+  - B11 衣袍：通用古风道人（非用户本人），袍纹边缘干净、无文字。PASS。
+  - B12 卷轴底饰：深浅底均干净。PASS。
+  - Z01 星空页背景：整页不透明底，星空＋远山＋云，无文字；1536×3072 为竖版整页尺寸，合用。PASS。
+  - Z02 浑仪头图：环带刻度有微小拟数字刻痕（1:1 可见，显示尺寸下不可读），判定为仪器刻度装饰、非可读乱码；已在 #20 回执向 GPT 反馈复审，如 GPT 要求重绘则替换。PASS（附注）。
+  - Z03 宫位中心：69.43% 半透明为圆形径向柔和衰减（中位 Alpha 252），非洗白；无文字。PASS。
+  - Z04/Z05 矢量转 PNG：金色星座连线与双环刻度，深色底清晰、浅色底淡雅，线条无锯齿断裂。PASS。
+- **真实累计：80/80**（70＋10）。第 4 批 10 项全部入库，80 项账闭合：70＋10＝80；八字 12/12、紫微 12/12、奇门 12/12、堪舆 12/12、首页 24/24、S 8/8。无重复、无遗漏。
+
+| ID | 目标文件 | 字节 | SHA256（前 12 位） | 建议运行时名 |
+|---|---|---|---|---|
+| B03 | `design/gemini-art/batch4/02_Bazi/B03_bazi_sizhu_frame.png` | 467,462 | 8a3ed5b08dfa | `lv_gemini_bazi_sizhu_frame` |
+| B09 | `design/gemini-art/batch4/02_Bazi/B09_bazi_shishen_decor.png` | 782,003 | 08f5001f46df | `lv_gemini_bazi_shishen_decor` |
+| B10 | `design/gemini-art/batch4/02_Bazi/B10_bazi_dayun_shanshui.png` | 1,042,619 | cabae363edf4 | `lv_gemini_bazi_dayun_shanshui` |
+| B11 | `design/gemini-art/batch4/02_Bazi/B11_bazi_mingju_daoist.png` | 735,196 | 8cbed7be97f7 | `lv_gemini_bazi_mingju_daoist` |
+| B12 | `design/gemini-art/batch4/02_Bazi/B12_bazi_scroll_bottom_decor.png` | 717,224 | 41b6851f01d2 | `lv_gemini_bazi_scroll_bottom_decor` |
+| Z01 | `design/gemini-art/batch4/03_Ziwei/Z01_ziwei_starry_page_bg.png` | 2,679,409 | e0d6c77afa7c | `lv_gemini_ziwei_starry_page_bg` |
+| Z02 | `design/gemini-art/batch4/03_Ziwei/Z02_ziwei_armillary_header.png` | 1,028,950 | 3d99d8f82418 | `lv_gemini_ziwei_armillary_header` |
+| Z03 | `design/gemini-art/batch4/03_Ziwei/Z03_ziwei_palace_center.png` | 1,637,113 | 8438cf9d5e1b | `lv_gemini_ziwei_palace_center` |
+| Z04 | `design/gemini-art/batch4/03_Ziwei/Z04_ziwei_stars_decor.png` | 26,799 | 03fe432424d2 | `lv_gemini_ziwei_stars_decor` |
+| Z05 | `design/gemini-art/batch4/03_Ziwei/Z05_ziwei_orbit_ring_decor.png` | 150,918 | bec740342ab3 | `lv_gemini_ziwei_orbit_ring_decor` |
