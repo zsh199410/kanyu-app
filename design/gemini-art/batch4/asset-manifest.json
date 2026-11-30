@@ -1,0 +1,129 @@
+[
+  {
+    "file": "B03_bazi_sizhu_frame.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "8a3ed5b08dfad2fb3c1e2f20912ec8e10c9007b0179022d2dafc71ff89534fb1"
+  },
+  {
+    "file": "B09_bazi_shishen_decor.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "08f5001f46df26fdcd7e1d9626f4449b902fe87978976efee5a0228fc47548db"
+  },
+  {
+    "file": "B10_bazi_dayun_shanshui.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "cabae363edf4d656b886af25b05c2adc00831552e85a8edac16d2fa5ae2fe832"
+  },
+  {
+    "file": "B11_bazi_mingju_daoist.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "8cbed7be97f724f9d4a459bc75ef72e3f03cfa2b1e342f6e685a8f304703e3ef"
+  },
+  {
+    "file": "B12_bazi_scroll_bottom_decor.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "41b6851f01d26b735d9f35f787876e6dd3e299218da53563120d8e4f234badde"
+  },
+  {
+    "file": "Z01_ziwei_starry_page_bg.png",
+    "size": [
+      1536,
+      3072
+    ],
+    "mode": "RGB",
+    "alpha_extrema": null,
+    "sha256": "e0d6c77afa7c7a83ed8192a8f66646eab7bc08c093a64c9664ec8b120082cbfa"
+  },
+  {
+    "file": "Z02_ziwei_armillary_header.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "3d99d8f824188b81231e67dbbb4d307d9e2110c183cca5fa30f8ac87461429ea"
+  },
+  {
+    "file": "Z03_ziwei_palace_center.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "8438cf9d5e1b9b11a5ce4bbc7bcf2e2f3d7dc2a0d049c508a972bf4073f36702"
+  },
+  {
+    "file": "Z04_ziwei_stars_decor.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "03fe432424d260cf83817f5c1fcc2760b5d9cb7f9f60c483ce73daa8e9246d4a"
+  },
+  {
+    "file": "Z05_ziwei_orbit_ring_decor.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "sha256": "bec740342ab33d25a53ee8af3a51be4c493224ea8de5048e93711224a18e4b05"
+  }
+]
