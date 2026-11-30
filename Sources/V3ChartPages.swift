@@ -101,7 +101,7 @@ struct V3BaziPage: View {
                     V3Heading(title: "综合论断").id("summary")
                     if let person = owner, person == people.currentPerson {
                         NavigationLink {
-                            PosterSheetView(chart: chart, name: person.name)
+                            PosterSheetView(chart: chart, name: person.name, personID: person.id)
                                 .id(person.id)
                         } label: {
                             V3Panel {
