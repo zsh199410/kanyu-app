@@ -139,6 +139,7 @@ struct V3BaziPage: View {
 struct V3CurrentPersonCard: View {
     @EnvironmentObject private var people: PeopleStore
     @EnvironmentObject private var router: V5Router
+    @State private var showingPicker = false
     var body: some View {
         V3Panel {
             HStack {
@@ -147,9 +148,17 @@ struct V3CurrentPersonCard: View {
                     if let person = people.currentPerson { Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption); Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced()).accessibilityIdentifier("locked.chart.owner").accessibilityValue(person.id.uuidString) }
                 }
                 Spacer(minLength: 4)
-                Button("人物档案") { router.open(.profileCenter) }.font(.caption).frame(minHeight: 48)
+                VStack(alignment: .trailing, spacing: 4) {
+                    Button("切换命主") { showingPicker = true }
+                        .frame(minHeight: 48)
+                        .accessibilityIdentifier("locked.chart.switch")
+                    Button("人物档案") { router.open(.profileCenter) }
+                        .frame(minHeight: 48)
+                        .accessibilityIdentifier("locked.chart.profiles")
+                }.font(.caption)
             }
         }
+        .sheet(isPresented: $showingPicker) { V5PersonPicker() }
     }
 }
 struct V3PillarTable: View {
