@@ -87,7 +87,7 @@ struct V3HomePage: View {
                 }
             }
             V3RouteButton(id: "home.fortune") {
-                V3Panel { HStack { Text("今日运势").font(V5Typography.song(.headline, emphasis: true)); Spacer(); Text("查看详情 ›").font(.caption) } }
+                V3Panel { HStack { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_home_fortune_sunrise").frame(width: 54, height: 54).accessibilityHidden(true) }; Text("今日运势").font(V5Typography.song(.headline, emphasis: true)); Spacer(); Text("查看详情 ›").font(.caption) } }
             }
             V3Heading(title: "核心排盘", detail: "四柱 · 斗数 · 奇门 · 风水")
             LazyVGrid(columns: columns, spacing: 8) {
@@ -107,7 +107,11 @@ struct V3HomePage: View {
             }
             V3Panel {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("✧ AI 智能解读").font(V5Typography.song(.title3, emphasis: true))
+                    HStack {
+                        Text("✧ AI 智能解读").font(V5Typography.song(.title3, emphasis: true))
+                        Spacer(minLength: 0)
+                        if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_home_ai_sage").frame(width: 72, height: 72).accessibilityHidden(true) }
+                    }
                     Text("基于当前命主真实排盘 · 本地生成专业提示词").font(.caption)
                     HStack { aiStep("home.ai_data", "读取\n排盘结果"); Text("›"); aiStep("home.ai_topic", "选择\n解读主题"); Text("›"); aiStep("home.ai_prompt", "生成\n专业提示词") }
                     HStack { V3RouteButton(id: "home.ai_copy") { Text("复制提示词").frame(maxWidth: .infinity) }; V3RouteButton(id: "home.ai_run") { Text("内置 AI 解读").frame(maxWidth: .infinity) } }
@@ -142,13 +146,26 @@ struct V3HomePage: View {
                     Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
                 }.frame(maxWidth: .infinity, minHeight: 118, alignment: .leading)
                     .background(alignment: .bottomTrailing) {
-                        V3Art(name: "lv_home_" + module.rawValue + "_repaired").frame(width: 104, height: 112).offset(x: 12, y: 8).accessibilityHidden(true)
+                        if !typeSize.isAccessibilitySize {
+                            V3Art(name: "lv_gemini_home_card_" + module.rawValue).frame(width: 104, height: 112).opacity(0.8).offset(x: 8, y: 4).accessibilityHidden(true)
+                        }
                     }
             }
         }
     }
     private func topic(_ key: String, _ title: String, _ detail: String) -> some View {
-        V3RouteButton(id: "home." + key) { V3Panel { VStack(alignment: .leading, spacing: 4) { Text(title).font(V5Typography.song(.headline, emphasis: true)); Text(detail).font(.caption2).fixedSize(horizontal: false, vertical: true) }.frame(maxWidth: .infinity, alignment: .leading) } }
+        V3RouteButton(id: "home." + key) {
+            V3Panel {
+                VStack(alignment: .leading, spacing: 6) {
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_home_theme_" + key)
+                            .frame(height: 76).frame(maxWidth: .infinity).clipped().accessibilityHidden(true)
+                    }
+                    Text(title).font(V5Typography.song(.headline, emphasis: true))
+                    Text(detail).font(.caption2).fixedSize(horizontal: false, vertical: true)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
     }
     private func aiStep(_ id: String, _ title: String) -> some View { V3RouteButton(id: id) { Text(title).font(.caption).multilineTextAlignment(.center).frame(maxWidth: .infinity) } }
 }
