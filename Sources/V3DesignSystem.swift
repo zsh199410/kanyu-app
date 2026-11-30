@@ -11,7 +11,7 @@ enum V3Module: String, CaseIterable, Identifiable {
     var ink: Color { Color(rgb: dark ? 0xF9F3E6 : self == .fengshui ? 0x215B47 : self == .bazi ? 0x294F48 : 0x123E48) }
     var gold: Color { Color(rgb: self == .ziwei ? 0xF0CA80 : self == .qimen ? 0xC59A57 : 0xB78739) }
     var surface: Color { Color(rgb: self == .ziwei ? 0x272044 : self == .qimen ? 0x34251A : 0xFFF9EE) }
-    var headerArt: String? { switch self { case .home: return "lv_bazi_header_redraw"; case .bazi: return "lv_bazi_header_redraw"; case .ziwei: return "lv_ziwei_armillary_redraw"; case .qimen: return "lv_qimen_header_redraw"; case .fengshui: return "lv_fengshui_header_redraw" } }
+    var headerArt: String? { switch self { case .home: return "lv_gemini_home_header_bg"; case .bazi: return "lv_bazi_header_redraw"; case .ziwei: return "lv_ziwei_armillary_redraw"; case .qimen: return "lv_qimen_header_redraw"; case .fengshui: return "lv_fengshui_header_redraw" } }
     static func forScreen(_ screen: String) -> V3Module { V3Module(rawValue: screen) ?? .home }
 }
 private struct V3ModuleKey: EnvironmentKey { static let defaultValue = V3Module.home }
@@ -57,16 +57,30 @@ struct V3Heading: View {
 }
 struct V3Brand: View {
     let module: V3Module
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         VStack(spacing: 4) {
             Text(module == .home ? "三术合参" : module.heading)
                 .font(V5Typography.song(module == .home ? .title : .largeTitle, emphasis: true))
             Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
                 .font(.caption).tracking(1)
+                .multilineTextAlignment(.center)
+            if module == .home {
+                Text("5.0 Pro")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 18).padding(.vertical, 6)
+                    .background {
+                        if !typeSize.isAccessibilitySize {
+                            V3Art(name: "lv_gemini_home_gold_pro_badge_bg").accessibilityHidden(true)
+                        }
+                    }
+            }
         }
         .padding(.top, 10).padding(.bottom, 18).frame(maxWidth: .infinity, minHeight: 100)
         .background(alignment: .bottom) {
-            if let name = module.headerArt { V3Art(name: name).opacity(module.dark ? 0.75 : 0.6).accessibilityHidden(true) }
+            if !typeSize.isAccessibilitySize, let name = module.headerArt {
+                V3Art(name: name).opacity(module == .home ? 0.32 : module.dark ? 0.75 : 0.6).accessibilityHidden(true)
+            }
         }
         .foregroundStyle(module.ink)
     }
