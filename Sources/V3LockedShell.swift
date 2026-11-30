@@ -4,6 +4,7 @@ struct V3LockedShell: View {
     @StateObject private var router = V5Router(tabCount: 5)
     @Environment(\.dynamicTypeSize) private var typeSize
     private var module: V3Module { V3Module.allCases[min(max(router.tab, 0), 4)] }
+    private var theme: V5Theme { V5ThemeStore.shared.theme }
     var body: some View {
         VStack(spacing: 0) {
             TabView(selection: $router.tab) {
@@ -30,7 +31,7 @@ struct V3LockedShell: View {
                 .overlay(alignment: .top) { Rectangle().fill(module.gold.opacity(0.4)).frame(height: 0.5) }
         }
         .environmentObject(router).tint(module.ink)
-        .preferredColorScheme(module.dark ? .dark : .light)
+        .preferredColorScheme(theme.scheme)
     }
     private func root<Content: View>(_ index: Int, @ViewBuilder content: @escaping () -> Content) -> some View {
         V5NativeNavigationRoot(stack: router.stack(for: index), content: content)
@@ -69,6 +70,7 @@ struct V3HomePage: View {
     @EnvironmentObject private var router: V5Router
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var picker = false
+    @State private var showingCreatePerson = false
     private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 1 : 2) }
     var body: some View {
         V3Page(module: .home) {
@@ -135,7 +137,20 @@ struct V3HomePage: View {
             Text("传统民俗参考，不构成疾病诊断、投资建议或保证性预测。").font(.caption2).foregroundStyle(.secondary)
         }
         .navigationTitle("").accessibilityIdentifier("locked.home")
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { showingCreatePerson = true } label: {
+                    Image(systemName: "person.badge.plus").frame(minWidth: 48, minHeight: 48)
+                }
+                .accessibilityLabel("快速新建档案")
+                .accessibilityHint("新建人物档案")
+                .accessibilityIdentifier("locked.home.create")
+            }
+        }
         .sheet(isPresented: $picker) { V5PersonPicker() }
+        .sheet(isPresented: $showingCreatePerson) {
+            PersonFormView(store: people, person: Person(name: "", birthEpoch: Date().timeIntervalSince1970))
+        }
     }
     private func feature(_ id: String, title: String, subtitle: String, module: V3Module) -> some View {
         V3RouteButton(id: id) {
