@@ -11,24 +11,54 @@ struct V3ZiweiPage: View {
     var body: some View {
         V3Page(module: .ziwei) {
             V3Brand(module: .ziwei)
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_ziwei_starry_page_bg").frame(height: 110).clipped().accessibilityHidden(true)
+            }
             V3CurrentPersonCard()
             HStack { ForEach([("ziwei.chart", "命盘"), ("ziwei.analysis", "盘面解析"), ("ziwei.year", "流年运势"), ("ziwei.combined", "三术合参")], id: \.0) { id, title in V3RouteButton(id: id) { Text(title).font(.caption).frame(maxWidth: .infinity) } } }
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_ziwei_luck_cycle").frame(height: 64).accessibilityHidden(true)
+            }
             if let chart, owner == people.currentPerson {
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_shared_cloud").frame(height: 48).accessibilityHidden(true)
+                }
                 V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_shared_crane").frame(height: 48).accessibilityHidden(true)
+                }
                 palaceDetail(chart)
                 V3Heading(title: "三方四正")
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_ziwei_three_harmony").frame(height: 64).accessibilityHidden(true)
+                }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 130))], spacing: 8) {
                     ForEach([0, 4, 8, 6], id: \.self) { offset in
                         let index = (selected + offset) % 12
-                        Button { selected = index } label: { V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.palaces[index].name + "宫").font(V5Typography.song(.headline)); Text(stars(chart.palaces[index].majors)).font(.caption) } } }
+                        Button { selected = index } label: { V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.palaces[index].name + "宫").font(V5Typography.song(.headline)); Text(stars(chart.palaces[index].majors)).font(.caption) }
+                            .background {
+                                if !typeSize.isAccessibilitySize {
+                                    V3Art(name: "lv_gemini_ziwei_star_card_bg").opacity(0.3).accessibilityHidden(true)
+                                }
+                            }
+                        } }
                             .buttonStyle(.plain).accessibilityIdentifier("locked.ziwei.triad.\(offset)")
                     }
                 }
-                V3Panel { VStack(alignment: .leading, spacing: 8) { Text("白话解读").font(V5Typography.song(.title3, emphasis: true)); Text("当前选中\(chart.palaces[selected].name)宫。主辅星、四化及对宫应合并参考，不以单星作保证性预测。").font(.subheadline); NavigationLink("进入原有专业解读与传统方盘") { ZiweiHomeView().id(people.currentPerson) } } }
+                V3Panel { HStack(alignment: .top, spacing: 10) { VStack(alignment: .leading, spacing: 8) { Text("白话解读").font(V5Typography.song(.title3, emphasis: true)); Text("当前选中\(chart.palaces[selected].name)宫。主辅星、四化及对宫应合并参考，不以单星作保证性预测。").font(.subheadline); NavigationLink("进入原有专业解读与传统方盘") { ZiweiHomeView().id(people.currentPerson) } }; if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_ziwei_star_interpretation").frame(width: 104, height: 104).accessibilityHidden(true) } } }
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_ziwei_ai_advisor").frame(height: 56).accessibilityHidden(true)
+                }
                 HStack { V3RouteButton(id: "ziwei.ai") { V3Panel { Text("AI 智能解读").font(.caption) } }; V3RouteButton(id: "ziwei.report") { V3Panel { Text("命书与导出").font(.caption) } } }
             } else if people.currentPerson != nil { ProgressView("正在安置真实十二宫星曜").frame(minHeight: 120) }
             NavigationLink("传统方盘与完整专业工作台") { ZiweiHomeView().id(people.currentPerson) }.frame(minHeight: 48).accessibilityIdentifier("locked.ziwei.square")
+            if !typeSize.isAccessibilitySize {
+                HStack { Spacer(minLength: 0); V3Art(name: "lv_gemini_ziwei_star_corner").frame(width: 48, height: 48).accessibilityHidden(true) }
+            }
             V3ModuleEntries(screen: "ziwei")
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_ziwei_footer").frame(height: 64).accessibilityHidden(true)
+            }
         }.accessibilityIdentifier("locked.ziwei.page")
             .task(id: people.currentPerson) {
                 chart = nil; owner = nil; centerArtwork = nil
@@ -36,7 +66,7 @@ struct V3ZiweiPage: View {
                 let value = await V3ChartWorker.shared.ziwei(person)
                 guard !Task.isCancelled, people.currentPerson == person else { return }
                 // Decode the pinned decorative art before revealing the chart, not on a second view task.
-                let artwork = await V3ArtCache.shared.image(named: "lv_ziwei_palace_center_redraw")
+                let artwork = await V3ArtCache.shared.image(named: "lv_gemini_ziwei_palace_center")
                 guard !Task.isCancelled, people.currentPerson == person else { return }
                 centerArtwork = artwork
                 selected = value.mingGong; owner = person; chart = value
@@ -46,6 +76,9 @@ struct V3ZiweiPage: View {
         let palace = chart.palaces[selected]
         return V3Panel {
             VStack(alignment: .leading, spacing: 9) {
+                if !typeSize.isAccessibilitySize {
+                    V3Art(name: "lv_gemini_ziwei_stars_decor").frame(height: 40).accessibilityHidden(true)
+                }
                 Text(palace.name + "宫详解").font(V5Typography.song(.title2, emphasis: true))
                 Divider().overlay(V3Module.ziwei.gold.opacity(0.3))
                 Text("主星　" + stars(palace.majors))
@@ -74,6 +107,9 @@ struct V3ZiweiCircle: View {
                 let radius = side * 0.39
                 let center = CGPoint(x: geo.size.width / 2, y: side / 2)
                 ZStack {
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_ziwei_orbit_ring_decor").frame(width: side * 0.98, height: side * 0.98).opacity(0.6).accessibilityHidden(true)
+                    }.position(center)
                     Circle().stroke(V3Module.ziwei.gold, lineWidth: 1).frame(width: side * 0.98, height: side * 0.98).position(center)
                     Circle().stroke(V3Module.ziwei.gold.opacity(0.65), lineWidth: 0.7).frame(width: side * 0.56, height: side * 0.56).position(center)
                     Group {
