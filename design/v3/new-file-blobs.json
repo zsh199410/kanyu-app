@@ -135,5 +135,6 @@
   "Resources/V3Routes.json": "a50a10ea3446a017011d72a7d4ed7431538b5583",
   "Tests/V3LockedContractTests.swift": "78b8085e597c611e2e10f31a8d0334b17fd7ab87",
   "UITests/V3LockedNavigationUITests.swift": "b8ac947a3bcacf127c021852736b16b4e2443cd0",
-  "UITests/V3P0ThemeUITests.swift": "198ce1bd767b1e70c0278389de7c86dcc9bb70ee"
+  "UITests/V3P0ThemeUITests.swift": "198ce1bd767b1e70c0278389de7c86dcc9bb70ee",
+  "UITests/V3P0QuickCreateUITests.swift": "52eab0f9f27082c0375d87eafa99549a7da13ae7"
 }
