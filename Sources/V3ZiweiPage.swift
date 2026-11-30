@@ -108,8 +108,8 @@ struct V3ZiweiCircle: View {
                 let center = CGPoint(x: geo.size.width / 2, y: side / 2)
                 ZStack {
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_ziwei_orbit_ring_decor").frame(width: side * 0.98, height: side * 0.98).opacity(0.6).accessibilityHidden(true)
-                    }.position(center)
+                        V3Art(name: "lv_gemini_ziwei_orbit_ring_decor").frame(width: side * 0.98, height: side * 0.98).opacity(0.6).accessibilityHidden(true).position(center)
+                    }
                     Circle().stroke(V3Module.ziwei.gold, lineWidth: 1).frame(width: side * 0.98, height: side * 0.98).position(center)
                     Circle().stroke(V3Module.ziwei.gold.opacity(0.65), lineWidth: 0.7).frame(width: side * 0.56, height: side * 0.56).position(center)
                     Group {
