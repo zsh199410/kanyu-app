@@ -99,6 +99,23 @@ struct V3BaziPage: View {
                         }
                     }
                     V3Heading(title: "综合论断").id("summary")
+                    if let person = owner, person == people.currentPerson {
+                        NavigationLink {
+                            PosterSheetView(chart: chart, name: person.name)
+                                .id(person.id)
+                        } label: {
+                            V3Panel {
+                                HStack {
+                                    Image(systemName: "photo.artframe")
+                                    Text("导出当前命主八字海报")
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                }.frame(minHeight: 48)
+                            }
+                        }
+                        .accessibilityIdentifier("locked.bazi.poster")
+                        .accessibilityValue(person.id.uuidString)
+                    }
                     V3RouteButton(id: "bazi.full") { V3Panel { Text("阅读当前命主的完整白话解读 ›") } }
                     V3RouteButton(id: "bazi.prompt") { V3Panel { Text("生成 AI 专业提示词 ›") } }
                 } else if people.currentPerson != nil { ProgressView("正在读取当前命主排盘").frame(minHeight: 100) }
