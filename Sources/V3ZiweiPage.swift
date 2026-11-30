@@ -19,7 +19,9 @@ struct V3ZiweiPage: View {
             if !typeSize.isAccessibilitySize {
                 V3Art(name: "lv_gemini_ziwei_luck_cycle").frame(height: 64).accessibilityHidden(true)
             }
-            if let chart, owner == people.currentPerson {
+            if let chart, let person = owner, person == people.currentPerson {
+                Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
+                    .accessibilityIdentifier("locked.ziwei.result.owner").accessibilityValue(person.id.uuidString)
                 if !typeSize.isAccessibilitySize {
                     V3Art(name: "lv_gemini_shared_cloud").frame(height: 48).accessibilityHidden(true)
                 }
