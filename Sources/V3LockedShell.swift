@@ -83,6 +83,7 @@ struct V3HomePage: View {
                         if let person = people.currentPerson {
                             Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption)
                             Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced()).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("locked.home.owner").accessibilityValue(person.id.uuidString)
                         } else { Text("使用真实生辰，保留每位家人的独立资料").font(.caption) }
                     }
                     Spacer(minLength: 0)
