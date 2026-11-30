@@ -130,7 +130,8 @@ struct V3HomePage: View {
                 }
             }.scrollIndicators(.hidden)
             HStack {
-                Button("人物档案") { router.open(.profileCenter) }.frame(minHeight: 48)
+                NavigationLink("人物档案") { V5ProfilesPage() }
+                    .frame(minHeight: 48).accessibilityIdentifier("locked.home.profiles")
                 Spacer(); NavigationLink("个人命书") { V3OwnedReportsPage() }
                     .frame(minHeight: 48).accessibilityIdentifier("locked.home.reports")
                 Spacer(); NavigationLink("全部入口") { V3RouteDirectory() }.frame(minHeight: 48)
@@ -206,7 +207,9 @@ struct V3OwnedReportsPage: View {
                             .accessibilityValue(person.id.uuidString)
                         NavigationLink("生成命书与管理档案") {
                             PersonDetailView(person: person, store: people).id(person.id)
-                        }.frame(minHeight: 48)
+                        }.frame(minHeight: 48).accessibilityIdentifier("locked.reports.generate")
+                        NavigationLink("四款正式海报设计") { PosterConceptGalleryView(person: person) }
+                            .frame(minHeight: 48).accessibilityIdentifier("locked.reports.gallery")
                     }
                 }
                 if loadedOwner == person.id {
@@ -214,9 +217,17 @@ struct V3OwnedReportsPage: View {
                     ForEach(entries) { entry in
                         V3Panel {
                             VStack(alignment: .leading, spacing: 8) {
+                                V5WorkThumbnail(url: entry.url, modifiedAt: entry.generatedAt)
+                                    .frame(maxWidth: 160)
+                                    .accessibilityLabel("真实报告文件缩略图")
                                 Text(entry.kind).font(.headline)
-                                Text(entry.url.lastPathComponent).font(.caption)
+                                Text(V5DisplayText.dateTime(entry.generatedAt)).font(.caption2)
                                 Text("\(entry.sizeKB) KB").font(.caption2)
+                                DisclosureGroup("文件信息") {
+                                    Text(entry.url.lastPathComponent).textSelection(.enabled)
+                                    if let id = entry.personID { Text(id.uuidString).textSelection(.enabled) }
+                                    if let hash = entry.hashShort { Text("内容版本：" + hash) }
+                                }.font(.caption)
                                 HStack {
                                     Button("预览") {
                                         if people.currentPerson?.id == entry.personID,
@@ -224,11 +235,12 @@ struct V3OwnedReportsPage: View {
                                             preview = entry.url
                                         } else { reload() }
                                     }.frame(minHeight: 48)
-                                        .accessibilityIdentifier("locked.reports.preview")
+                                        .accessibilityIdentifier("locked.reports.preview." + entry.url.lastPathComponent)
                                     Spacer()
                                     ShareLink(item: entry.url) {
                                         Label("分享文件", systemImage: "square.and.arrow.up")
                                     }.frame(minHeight: 48)
+                                        .accessibilityIdentifier("locked.reports.share." + entry.url.lastPathComponent)
                                 }
                             }
                         }
@@ -248,7 +260,7 @@ struct V3OwnedReportsPage: View {
         entries = []
         loadedOwner = nil
         guard let id = people.currentPerson?.id else { return }
-        entries = ReportHistory.scan().filter {
+        entries = ReportHistory.scan().map(V5ReportOwnership.verified).filter {
             $0.personID == id && FileManager.default.fileExists(atPath: $0.url.path)
         }
         loadedOwner = id
