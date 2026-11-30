@@ -1,4 +1,5 @@
 import SwiftUI
+import QuickLook
 
 struct V3LockedShell: View {
     @StateObject private var router = V5Router(tabCount: 5)
@@ -129,7 +130,8 @@ struct V3HomePage: View {
             }.scrollIndicators(.hidden)
             HStack {
                 Button("人物档案") { router.open(.profileCenter) }.frame(minHeight: 48)
-                Spacer(); Button("个人命书") { router.open(.tool("reportcenter")) }.frame(minHeight: 48)
+                Spacer(); NavigationLink("个人命书") { V3OwnedReportsPage() }
+                    .frame(minHeight: 48).accessibilityIdentifier("locked.home.reports")
                 Spacer(); NavigationLink("全部入口") { V3RouteDirectory() }.frame(minHeight: 48)
             }.font(.caption)
             V3Heading(title: "最近使用")
@@ -183,4 +185,71 @@ struct V3HomePage: View {
         }
     }
     private func aiStep(_ id: String, _ title: String) -> some View { V3RouteButton(id: id) { Text(title).font(.caption).multilineTextAlignment(.center).frame(maxWidth: .infinity) } }
+}
+
+
+/// Read-only access to actual report files, scoped to the selected UUID.
+struct V3OwnedReportsPage: View {
+    @EnvironmentObject private var people: PeopleStore
+    @State private var entries: [ReportHistoryEntry] = []
+    @State private var preview: URL?
+    @State private var loadedOwner: UUID?
+    var body: some View {
+        V3Page(module: .home) {
+            if let person = people.currentPerson {
+                V3Panel {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(person.name).font(.headline)
+                        Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption)
+                            .accessibilityIdentifier("locked.reports.owner")
+                            .accessibilityValue(person.id.uuidString)
+                        NavigationLink("生成命书与管理档案") {
+                            PersonDetailView(person: person, store: people).id(person.id)
+                        }.frame(minHeight: 48)
+                    }
+                }
+                if loadedOwner == person.id {
+                    if entries.isEmpty { Text("当前命主暂无已生成报告") }
+                    ForEach(entries) { entry in
+                        V3Panel {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(entry.kind).font(.headline)
+                                Text(entry.url.lastPathComponent).font(.caption)
+                                Text("\(entry.sizeKB) KB").font(.caption2)
+                                HStack {
+                                    Button("预览") {
+                                        if people.currentPerson?.id == entry.personID,
+                                           FileManager.default.fileExists(atPath: entry.url.path) {
+                                            preview = entry.url
+                                        } else { reload() }
+                                    }.frame(minHeight: 48)
+                                        .accessibilityIdentifier("locked.reports.preview")
+                                    Spacer()
+                                    ShareLink(item: entry.url) {
+                                        Label("分享文件", systemImage: "square.and.arrow.up")
+                                    }.frame(minHeight: 48)
+                                }
+                            }
+                        }
+                    }
+                } else { ProgressView("读取当前命主报告") }
+            } else { Text("请先选择命主") }
+        }
+        .navigationTitle("个人命书")
+        .quickLookPreview($preview)
+        .task(id: people.currentPerson?.id) { reload() }
+        .onAppear { reload() }
+        .refreshable { reload() }
+        .onChange(of: people.currentPerson?.id) { _, _ in preview = nil }
+    }
+    private func reload() {
+        preview = nil
+        entries = []
+        loadedOwner = nil
+        guard let id = people.currentPerson?.id else { return }
+        entries = ReportHistory.scan().filter {
+            $0.personID == id && FileManager.default.fileExists(atPath: $0.url.path)
+        }
+        loadedOwner = id
+    }
 }
