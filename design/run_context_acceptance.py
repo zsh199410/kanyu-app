@@ -30,7 +30,9 @@ def command(args, *, log=None, check=True):
         with log.open('w') as output:
             result = subprocess.run(list(map(str, args)), cwd=ROOT, stdout=output, stderr=subprocess.STDOUT)
         if check and result.returncode:
-            print('\n'.join(log.read_text(errors='replace').splitlines()[-60:]), flush=True)
+            lines = log.read_text(errors='replace').splitlines()
+            diagnostic = [line for line in lines if re.search(r'error:|fatal error:|CompileAssetCatalogVariant|actool', line, re.IGNORECASE)]
+            print('\n'.join(diagnostic[-80:] + lines[-60:]), flush=True)
             raise subprocess.CalledProcessError(result.returncode, args)
     else:
         result = subprocess.run(list(map(str, args)), cwd=ROOT, capture_output=True, text=True)
@@ -46,7 +48,12 @@ def specification(directory, suite="profile"):
         'name': 'KanyuContext',
         'targets': {
             'Kanyu': {
-                'sources:REPLACE': [{'path': str(ROOT / 'Sources'), 'excludes': ['Info.plist']}, str(ROOT / 'Resources')],
+                # Match production resource exclusions and folder-reference semantics.
+                'sources:REPLACE': [
+                    {'path': str(ROOT / 'Sources'), 'excludes': ['Info.plist']},
+                    {'path': str(ROOT / 'Resources'), 'excludes': ['V3Art', 'V3Artwork.xcassets']},
+                    {'path': str(ROOT / 'Resources/V3Art'), 'type': 'folder'},
+                ],
                 'settings': {'base': {'PRODUCT_BUNDLE_IDENTIFIER': BUNDLE}},
                 'info': {'path': str(directory / 'ContextApp-Info.plist'), 'properties': {'CFBundleDisplayName': '三术合参 QA'}},
             },
@@ -132,6 +139,7 @@ def main():
             app = directory / 'DD/Build/Products/Debug-iphonesimulator/Kanyu.app'
             info = plistlib.loads((app / 'Info.plist').read_bytes())
             assert info['CFBundleIdentifier'] == BUNDLE, 'Refuse to exercise the normal app bundle'
+            assert (app / 'V3Art').is_dir(), 'QA bundle lost production V3Art folder reference'
             font_manifest = ROOT / 'design/v5/font-provenance.json'
             if font_manifest.exists():
                 expected_fonts = [Path(font['path']).name for font in json.loads(font_manifest.read_text())['fonts']]
@@ -173,7 +181,9 @@ def main():
                 command(['xcrun', 'xcresulttool', 'export', 'attachments', '--path', result_bundle,
                          '--output-path', evidence / 'screenshots'], check=False)
                 # Keep the full result bundle: attachments alone carry no main-thread stack.
-            shutil.copytree(result_bundle, evidence / 'Results.xcresult', dirs_exist_ok=True)
+                shutil.copytree(result_bundle, evidence / 'Results.xcresult', dirs_exist_ok=True)
+            else:
+                report['resultBundleMissing'] = True
             # Sample the app once while it is still alive; best effort, never fails the run.
             found = command(['pgrep', '-x', 'Kanyu'], check=False)
             for pid in (found.stdout or '').split():
