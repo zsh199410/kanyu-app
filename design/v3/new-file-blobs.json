@@ -138,5 +138,7 @@
   "UITests/V3P0ThemeUITests.swift": "198ce1bd767b1e70c0278389de7c86dcc9bb70ee",
   "UITests/V3P0QuickCreateUITests.swift": "52eab0f9f27082c0375d87eafa99549a7da13ae7",
   "UITests/V3P0PersonLifecycleUITests.swift": "96a665d42d1c0e7ede8d8dd1cc7d289a7a7388ee",
-  "UITests/V3P0ExportUITests.swift": "9fccede80814f443a4fd84712b95945811fcda0a"
+  "UITests/V3P0ExportUITests.swift": "9fccede80814f443a4fd84712b95945811fcda0a",
+  "UITests/V3ReleaseCompatibilityUITests.swift": "490c613ec89e478226c580f1d1d89dc324194009",
+  "UITests/V3ReleaseEvidenceUITests.swift": "b7e52cdbefec494616b6bb5fe8f4aed6ecd17f54"
 }
