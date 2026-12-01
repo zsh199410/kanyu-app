@@ -1,5 +1,6 @@
 import SwiftUI
 import QuickLook
+import PDFKit
 import UIKit
 
 struct V3LockedShell: View {
@@ -255,8 +256,12 @@ struct V3OwnedReportsPage: View {
                 Group {
                     if people.currentPerson?.id == request.owner,
                        FileManager.default.fileExists(atPath: request.url.path) {
-                        V3NativeReportPreview(url: request.url)
-                            .accessibilityIdentifier("locked.reports.native_preview")
+                        if request.url.pathExtension.lowercased() == "pdf" {
+                            V3PDFReportPreview(url: request.url)
+                        } else {
+                            V3NativeReportPreview(url: request.url)
+                                .accessibilityIdentifier("locked.reports.native_preview")
+                        }
                     } else {
                         Text("当前命主报告已不可用")
                     }
@@ -323,6 +328,64 @@ private struct V3NativeReportPreview: UIViewControllerRepresentable {
         func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
         func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
             url as NSURL
+        }
+    }
+}
+
+
+/// PDF files are opened directly rather than relying on Quick Look presentation timing.
+private struct V3PDFReportPreview: View {
+    let url: URL
+    @State private var document: PDFDocument?
+    @State private var failed = false
+
+    var body: some View {
+        VStack(spacing: 4) {
+            if let document, document.pageCount > 0 {
+                Text("共 \(document.pageCount) 页")
+                    .font(.caption)
+                    .accessibilityIdentifier("locked.reports.pdf.page_count")
+                    .accessibilityValue(String(document.pageCount))
+                V3PDFDocumentView(document: document)
+                    .accessibilityIdentifier("locked.reports.native_preview")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if failed {
+                Text("无法读取 PDF 页面，请重新生成报告。")
+                    .accessibilityIdentifier("locked.reports.pdf.error")
+            } else {
+                ProgressView("正在读取 PDF 文件…")
+            }
+        }
+        .task(id: url) {
+            document = nil; failed = false
+            guard let loaded = PDFDocument(url: url), loaded.pageCount > 0,
+                  !loaded.isLocked, loaded.page(at: 0) != nil else {
+                failed = true
+                return
+            }
+            document = loaded
+        }
+    }
+}
+
+private struct V3PDFDocumentView: UIViewRepresentable {
+    let document: PDFDocument
+
+    func makeUIView(context: Context) -> PDFView {
+        let view = PDFView()
+        view.displayMode = .singlePageContinuous
+        view.displayDirection = .vertical
+        view.autoScales = true
+        view.document = document
+        if let page = document.page(at: 0) { view.go(to: page) }
+        return view
+    }
+
+    func updateUIView(_ view: PDFView, context: Context) {
+        if view.document !== document {
+            view.document = document
+            view.autoScales = true
+            if let page = document.page(at: 0) { view.go(to: page) }
         }
     }
 }
