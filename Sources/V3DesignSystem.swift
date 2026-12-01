@@ -65,8 +65,11 @@ struct V3Brand: View {
     let module: V3Module
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
+        if module == .home {
+            homeBrand
+        } else {
         VStack(spacing: 4) {
-            Text(module == .home ? "三术合参" : module.heading)
+            Text(module.heading)
                 .font(V5Typography.song(module == .home ? .title : .largeTitle, emphasis: true))
             Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
                 .font(.caption).tracking(1)
@@ -89,6 +92,38 @@ struct V3Brand: View {
             }
         }
         .foregroundStyle(module.ink)
+        }
+    }
+    private var homeBrand: some View {
+        VStack(spacing: 5) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 7) { brandTitle; proSeal }
+                VStack(spacing: 4) { brandTitle; proSeal }
+            }
+            Text("八字 · 紫微 · 奇门 · 堪舆 · 合参解读")
+                .font(V5Typography.song(.caption))
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity, minHeight: 80)
+        .padding(.vertical, 8)
+        .background(alignment: .bottom) {
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_home_header_bg")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityHidden(true)
+            }
+        }
+        .foregroundStyle(module.ink)
+    }
+    private var brandTitle: some View {
+        Text("三术合参").font(V5Typography.song(.title, emphasis: true))
+            .fixedSize(horizontal: true, vertical: false)
+    }
+    private var proSeal: some View {
+        Text("5.0 Pro").font(.system(.caption, design: .serif).weight(.semibold))
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 9).padding(.vertical, 4)
+            .background(Color(rgb: 0x982F26), in: Capsule())
     }
 }
 /// Only independently reviewed art IDs are accepted, never a locked reference image.
