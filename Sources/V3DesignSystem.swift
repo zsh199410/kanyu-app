@@ -62,8 +62,7 @@ struct V3Panel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         content().padding(9).frame(maxWidth: .infinity, alignment: .leading)
-            .background(module.surface, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(contrast == .increased ? module.ink : module.gold.opacity(0.45), lineWidth: contrast == .increased ? 1.4 : 0.6).allowsHitTesting(false))
+            .background { V3GildedSurface(module: module, radius: 14) }
             .shadow(color: reduceTransparency ? .clear : module.gold.opacity(module.dark ? 0.07 : 0.12), radius: 3, y: 2)
     }
 }
