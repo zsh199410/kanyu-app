@@ -22,9 +22,6 @@ struct V3BaziPage: View {
         ScrollViewReader { proxy in
             V3Page(module: .bazi) {
                 V3Brand(module: .bazi)
-                if !typeSize.isAccessibilitySize {
-                    V3Art(name: "lv_gemini_bazi_ancient_book_bg").frame(height: 120).clipped().accessibilityHidden(true)
-                }
                 if typeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 4) {
                         ForEach(sections, id: \.0) { key, label in
@@ -69,30 +66,45 @@ struct V3BaziPage: View {
                             }
                         }
                     }.id("chart")
-                    if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_bazi_sizhu_frame").frame(height: 64).accessibilityHidden(true)
+                    if showOriginal {
+                        V3VisualPair {
+                            V3Panel { V3PillarTable(chart: chart) }
+                        } trailing: {
+                            V3Panel {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    V3Heading(title: "五行分布")
+                                    V3ElementRing(values: chart.wuxingPercents)
+                                }
+                            }.id("elements")
+                        }
+                    } else {
+                        V3Panel {
+                            VStack(alignment: .leading, spacing: 6) {
+                                V3Heading(title: "五行分布")
+                                V3ElementRing(values: chart.wuxingPercents)
+                            }
+                        }.id("elements")
                     }
-                    if showOriginal { V3Panel { V3PillarTable(chart: chart) } }
-                    if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_shared_pine").frame(height: 48).accessibilityHidden(true)
-                    }
-                    V3Heading(title: "五行分布").id("elements")
-                    V3Panel { V3ElementRing(values: chart.wuxingPercents) }
-                    if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_bazi_shishen_decor").frame(height: 56).accessibilityHidden(true)
-                    }
-                    V3Panel { V5TenGodLedger(chart: chart) }.id("gods")
-                    V3Heading(title: "命局分析").id("pattern")
+                    V3VisualPair {
+                        V3Panel {
+                            VStack(alignment: .leading, spacing: 6) {
+                                V3Heading(title: "十神关系")
+                                V5TenGodLedger(chart: chart)
+                            }
+                        }.id("gods")
+                    } trailing: {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 8) {
                             if !typeSize.isAccessibilitySize {
                                 V3Art(name: "lv_gemini_bazi_mingju_daoist").frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72).accessibilityHidden(true)
                             }
+                            V3Heading(title: "命局分析")
                             Text("胎元 \(chart.taiYuan) · 胎息 \(chart.taiXi)")
                             Text("命宫 \(chart.mingGong) · 身宫 \(chart.shenGong)")
                             Text("\(chart.prevJieQiText)\n\(chart.nextJieQiText)").font(.caption)
                             NavigationLink("查看原有专业格局、强弱与用神分析") { BaziHomeView().id(people.currentPerson) }
                         }.font(.subheadline)
+                    }.id("pattern")
                     }
                     V3Heading(title: "大运流年").id("luck")
                     if !typeSize.isAccessibilitySize {
