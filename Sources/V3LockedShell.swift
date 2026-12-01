@@ -25,16 +25,14 @@ struct V3LockedShell: View {
                             Text(item.title).font(V5Typography.song(.caption, emphasis: true))
                         }.frame(maxWidth: .infinity, minHeight: typeSize.isAccessibilitySize ? 80 : 64)
                             .foregroundStyle(router.tab == index ? module.ink : module.ink.opacity(0.65))
-                            .background { if router.tab == index { Capsule().fill(module.gold.opacity(0.13)).padding(.horizontal, 3).padding(.vertical, 6) } }
+                            .background { if router.tab == index { V3RailSelection(module: module) } }
                             .contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityIdentifier("locked.global.tab_" + item.rawValue)
                         .accessibilityLabel(item.title).accessibilityAddTraits(router.tab == index ? .isSelected : [])
                 }
             }
             .padding(4)
-            .background(module.surface, in: Capsule())
-            .overlay { Capsule().strokeBorder(module.gold.opacity(0.45), lineWidth: 0.8).allowsHitTesting(false) }
-            .shadow(color: module.gold.opacity(0.16), radius: 5, y: 2)
+            .background { V3CapsuleRailSurface(module: module) }
             .padding(.horizontal, 10).padding(.vertical, 5)
             .background(module.paper.ignoresSafeArea(edges: .bottom))
         }
@@ -172,7 +170,10 @@ struct V3HomePage: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 7) {
                     ForEach(["star", "marriage", "finance", "reverse", "calendar", "classics", "more"], id: \.self) { key in
-                        V3RouteButton(id: "home." + key) { V3Panel { Text(V3RouteRegistry.route("home." + key)?.label ?? key).font(.caption).frame(minWidth: 55, minHeight: 32) } }
+                        V3RouteButton(id: "home." + key) {
+                            V3ToolTile(title: V3RouteRegistry.route("home." + key)?.label ?? key,
+                                       symbol: homeToolSymbol(key), module: .home)
+                        }
                     }
                 }
             }.scrollIndicators(.hidden)
@@ -222,6 +223,17 @@ struct V3HomePage: View {
             PersonFormView(store: people, person: Person(name: "", birthEpoch: Date().timeIntervalSince1970))
         }
     }
+    private func homeToolSymbol(_ key: String) -> String {
+        switch key {
+        case "star": return "sparkles"
+        case "marriage": return "heart"
+        case "finance": return "yensign.circle"
+        case "reverse": return "magnifyingglass"
+        case "calendar": return "calendar"
+        case "classics": return "book"
+        default: return "square.grid.2x2"
+        }
+    }
     private var fortuneBadge: some View {
         Text("✦ 今日运势").font(V5Typography.song(.subheadline, emphasis: true))
             .foregroundStyle(Color.white)
@@ -248,6 +260,9 @@ struct V3HomePage: View {
                         Spacer(minLength: 0)
                         V3Art(name: "lv_gemini_home_card_" + module.rawValue)
                             .frame(width: 66, height: 74).accessibilityHidden(true)
+                            .overlay(alignment: .topTrailing) {
+                                V3Seal(title: module.title, vertical: true)
+                            }
                             .overlay(alignment: .bottomTrailing) {
                                 Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
                                     .padding(5).background(.regularMaterial, in: Circle()).accessibilityHidden(true)
