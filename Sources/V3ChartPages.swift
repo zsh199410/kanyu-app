@@ -42,6 +42,17 @@ struct V3BaziPage: View {
                     .accessibilityHint("左右滑动可查看全部六个页签")
                 }
                 V3CurrentPersonCard()
+                // Preserve the established manual-entry workflow independently of
+                // whether the user has selected or created a persistent profile.
+                NavigationLink {
+                    BaziHomeView()
+                } label: {
+                    V3Panel {
+                        Label("手动录入生辰 · 临时排盘", systemImage: "calendar.badge.plus")
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    }
+                }.buttonStyle(.plain)
+                    .accessibilityIdentifier("locked.bazi.manual")
                 if let chart, let person = owner, person == people.currentPerson {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 6) {
