@@ -53,33 +53,21 @@ struct V3FengshuiPage: View {
     var body: some View {
         V3Page(module: .fengshui) {
             V3Brand(module: .fengshui)
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_fengshui_page_bg").frame(height: 100).clipped().accessibilityHidden(true)
-            }
             V3CurrentPersonCard()
             ScrollView(.horizontal) { HStack { ForEach(["residence", "office", "shop", "site"], id: \.self) { key in V3RouteButton(id: "fengshui." + key) { Text(V3RouteRegistry.route("fengshui." + key)?.label ?? key).font(.caption).padding(.horizontal, 10) } } } }
-            if !typeSize.isAccessibilitySize {
-                HStack(spacing: 8) { V3Art(name: "lv_gemini_fengshui_residence").frame(height: 84).accessibilityHidden(true); V3Art(name: "lv_gemini_fengshui_home_env").frame(height: 84).accessibilityHidden(true); V3Art(name: "lv_gemini_fengshui_office_env").frame(height: 84).accessibilityHidden(true) }
-            }
             V3Panel {
-                VStack(alignment: .leading, spacing: 8) {
-                    V3Heading(title: "朝向与坐向")
-                    if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_fengshui_luopan_decor").frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72).accessibilityHidden(true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: 9) {
+                        if !typeSize.isAccessibilitySize {
+                            V3Art(name: "lv_gemini_fengshui_luopan_decor")
+                                .frame(width: 76, height: 76).accessibilityHidden(true)
+                        }
+                        orientationDetails
                     }
-                    if let orientation = plan?.orientation { Text("手动标注朝向 \(Int(orientation))°").font(V5Typography.song(.title3)) }
-                    else { Text("尚未标注朝向").font(.subheadline) }
-                    Text("导入本人的户型图后，点击图面设置中心；朝向由你确认，不生成虚构综合评分。").font(.caption)
-                    NavigationLink("打开原有罗盘与勘察记录") { V5SurveyPage() }.frame(minHeight: 48)
+                    orientationDetails
                 }
             }
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_fengshui_direction_guide").frame(height: 56).accessibilityHidden(true)
-            }
             V3Heading(title: "户型九宫与八方分析")
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_fengshui_dragon_vein").frame(height: 72).accessibilityHidden(true)
-            }
             if let image {
                 V3Panel {
                     VStack(spacing: 8) {
@@ -104,10 +92,31 @@ struct V3FengshuiPage: View {
                 }
             } else { V3Panel { VStack(spacing: 8) { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_fengshui_floorplan_empty").frame(height: 120).accessibilityHidden(true) }; Text("尚未导入户型图。不会使用效果图中的示例户型代替你的房屋。").font(.subheadline) } } }
             PhotosPicker(selection: $selectedImage, matching: .images) { Text("导入本人授权户型图").frame(maxWidth: .infinity, minHeight: 48) }.disabled(people.currentPerson == nil).accessibilityIdentifier("locked.fengshui.plan_import")
-            V3Heading(title: "改善建议清单")
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_fengshui_improvement").frame(height: 64).accessibilityHidden(true)
+            V3VisualPair {
+                V3Panel {
+                    VStack(alignment: .leading, spacing: 6) {
+                        V3Heading(title: "户型概览")
+                        Text(image == nil ? "尚未导入户型" : "已导入本人户型图").font(.caption)
+                        if let orientation = plan?.orientation {
+                            Text("标注朝向 " + String(Int(orientation)) + "°").font(.caption)
+                        } else { Text("朝向待确认").font(.caption) }
+                        if let plan {
+                            Text("已勾选改善事项 " + String(plan.checked.count)).font(.caption)
+                        }
+                    }
+                }
+            } trailing: {
+                V3Panel {
+                    VStack(alignment: .leading, spacing: 6) {
+                        V3Heading(title: "环境布局分析")
+                        if !typeSize.isAccessibilitySize {
+                            V3Art(name: "lv_gemini_fengshui_home_env").frame(height: 72).accessibilityHidden(true)
+                        }
+                        Text("请按实际采光、通风及通道情况复核。").font(.caption)
+                    }
+                }
             }
+            V3Heading(title: "改善建议清单")
             V3Panel {
                 VStack(alignment: .leading, spacing: 6) {
                     if !typeSize.isAccessibilitySize {
@@ -158,6 +167,16 @@ struct V3FengshuiPage: View {
                     image = decoded; saved = false
                 } catch { self.error = "导入失败：\(error.localizedDescription)" }
             }
+    }
+    private var orientationDetails: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            V3Heading(title: "朝向与坐向")
+            if let orientation = plan?.orientation {
+                Text("手动标注朝向 " + String(Int(orientation)) + "°").font(V5Typography.song(.title3))
+            } else { Text("尚未标注朝向").font(.subheadline) }
+            Text("以本人导入户型和实际确认朝向为准。").font(.caption)
+            NavigationLink("原有罗盘与勘察记录") { V5SurveyPage() }.frame(minHeight: 44)
+        }
     }
 }
 struct V3PlanOverlay: View {
