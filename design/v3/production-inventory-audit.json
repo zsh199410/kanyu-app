@@ -1,0 +1,11 @@
+{
+  "engineeringCommit": "ee9d01c317820599ee58821f8d557f363911e7fa",
+  "indexedFiles": 442,
+  "uniquePaths": 440,
+  "blobOrSizeMismatches": [],
+  "originalCandidates": 80,
+  "missingCandidatePaths": [],
+  "referenceZipCount": 14,
+  "missingReferenceParts": [],
+  "scope": "Git tree/index metadata only; not visual approval or a newly built IPA."
+}
