@@ -48,7 +48,6 @@ struct V3QimenPage: View {
                                 V3Art(name: "lv_gemini_qimen_strategist_daoist").frame(height: 72).accessibilityHidden(true)
                             }
                             Text("依当前所选时辰和宫位查阅。").font(.caption)
-                            V3RouteButton(id: "qimen.prompt") { Text("生成专业提示词").font(.caption) }
                         }
                     }
                 } trailing: {
@@ -58,7 +57,7 @@ struct V3QimenPage: View {
                             if !typeSize.isAccessibilitySize {
                                 V3Art(name: "lv_gemini_qimen_strategy_book").frame(height: 72).accessibilityHidden(true)
                             }
-                            NavigationLink("完整奇门专业工作台") { QimenHomeView() }.font(.caption)
+                            Text("保留原有格局与专业口径入口。").font(.caption)
                         }
                     }
                 }
