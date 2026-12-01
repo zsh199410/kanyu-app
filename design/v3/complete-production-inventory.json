@@ -1,0 +1,3199 @@
+{
+  "schema": 1,
+  "engineeringCommit": "ee9d01c317820599ee58821f8d557f363911e7fa",
+  "referenceAuthority": {
+    "handoffCommit": "1296459bc9dd53319488ff4f302c236abdd50976",
+    "ownerReconfirmedJpegSHA256": {
+      "home": "8c34165ad5b6c7ecb62e39134d802ee3b6a3e3b4ab043a02a5b5f328bd251730",
+      "bazi": "a3b48c494503d80fdf18cf3f856bfc4dad9313624cffd24f7ff947b4a5319a03",
+      "ziwei": "03834f1c1a638f9a539ac25d830445dfa943d85105c74ae1b6b44ed0dd1e5e0b",
+      "fengshui": "2bddbc86b0ac37a0de26302171e3b6abe28cfe575e6312c5731dc45a3b7c3b33"
+    },
+    "referenceParts": [
+      "handoff/v3/parts/Kanyu_V3_01_Start_and_Locked_Refs.zip",
+      "handoff/v3/parts/Kanyu_V3_02_Start_and_Locked_Refs.zip",
+      "handoff/v3/parts/Kanyu_V3_03_Supporting_Refs.zip"
+    ]
+  },
+  "artAuthority": {
+    "commit": "5771db5494c234fbacadfbb4f14ecea3a74e33a9",
+    "count": 80,
+    "items": [
+      {
+        "id": "H01",
+        "path": "design/gemini-art/batch1/01_Home/H01_home_shanshui_banner.png",
+        "sha256": "a2b0aa9d73e062e90a859a169a743de7a5f1740c45ff5ebf7fd9ad698cd526aa",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "id": "H03",
+        "path": "design/gemini-art/batch1/01_Home/H03_home_chibi_dazuo.png",
+        "sha256": "d7604778d9aa7103847320f458d84ab94e2b7fae71e771bb00d576e49a3eaf7b",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H04",
+        "path": "design/gemini-art/batch1/01_Home/H04_home_chibi_guji.png",
+        "sha256": "1c247bb8b552602a258cb2071672437098269501bb798a6d408653e4d458e899",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H05",
+        "path": "design/gemini-art/batch1/01_Home/H05_home_chibi_luopan.png",
+        "sha256": "1345526f09981079dd200d8f8684df0ed8dfa92aa5ef4b1ae0c61501be906cff",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H06",
+        "path": "design/gemini-art/batch1/01_Home/H06_home_chibi_guanxing.png",
+        "sha256": "727abee014dccece7c29ac9bd69a7dea83c5fe099f0a70278162a616e7bd2d7c",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H11",
+        "path": "design/gemini-art/batch1/01_Home/H11_home_theme_zonghe.png",
+        "sha256": "95057a24f7c743f13d3923c8dbf3f11f497c23919ee377861be14b8a55376a8a",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "H12",
+        "path": "design/gemini-art/batch1/01_Home/H12_home_theme_shiye.png",
+        "sha256": "90d77d99bfc376d5e4df50c06ed8e62648655e825dc47d5385bbfbfa247864d8",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "H13",
+        "path": "design/gemini-art/batch1/01_Home/H13_home_theme_caifu.png",
+        "sha256": "ae3e4ab759f16453f80ee67be21c609b744be5313e8fd11fd2b61b60c93c8f14",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "H14",
+        "path": "design/gemini-art/batch1/01_Home/H14_home_theme_guanxi.png",
+        "sha256": "815dbf54a804a56f372b51bffaf4a196179452febaf3329128daf1c20872451a",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "H15",
+        "path": "design/gemini-art/batch1/01_Home/H15_home_theme_shenxin.png",
+        "sha256": "afd2b5ad0f73213f2423ecfbe18f883ebb747374d91fbdce8ce6ca3a0197215c",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "H16",
+        "path": "design/gemini-art/batch1/01_Home/H16_home_theme_huajie.png",
+        "sha256": "a62b47b19810c4ca34ec431790ae2c38010a7c1ad78d8c9e9c5c6613d6157c22",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "H02",
+        "path": "design/gemini-art/batch2/01_Home/H02_home_shanshui_header_bg.png",
+        "sha256": "7d1cf389b406ff6ec06ba6bc089b005546218f8fa01d790f07f3d74bc6accc23",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "id": "H07",
+        "path": "design/gemini-art/batch2/01_Home/H07_home_card_bazi.png",
+        "sha256": "37d50d6985102c005019b25fc4d62b68853870870b8c80876140b893bfa5195d",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H08",
+        "path": "design/gemini-art/batch2/01_Home/H08_home_card_ziwei.png",
+        "sha256": "636263ca9f11bd2cdb1d5fbf5d57ae6d6d44403d91b745b5b538edff9f6b2757",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H09",
+        "path": "design/gemini-art/batch2/01_Home/H09_home_card_qimen.png",
+        "sha256": "0346ecabccbb717c35e326b9d9da249ddf5cd7cd2fab4e748d2af83219b4d3c7",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H10",
+        "path": "design/gemini-art/batch2/01_Home/H10_home_card_fengshui.png",
+        "sha256": "5fe25b5a4c4a824c6f0a8514b727249699e7ece875f03cf2559ca09924960a20",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H17",
+        "path": "design/gemini-art/batch2/01_Home/H17_home_ai_sage.png",
+        "sha256": "13f3295a061c6dd48994bc924049f9b13be6a68f1dd408d8d26bee19d4302384",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H18",
+        "path": "design/gemini-art/batch2/01_Home/H18_home_fortune_sunrise.png",
+        "sha256": "628142c687f03029ca1a0612733aa0780356e6e7f02211566c51451bd8103822",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H19",
+        "path": "design/gemini-art/batch2/01_Home/H19_home_cinnabar_seal_bg.png",
+        "sha256": "2c960530ec2fa56bca108735f1c7b4de5b0add2c3d4fae08c72bd6d3692902cd",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H20",
+        "path": "design/gemini-art/batch2/01_Home/H20_home_gold_pro_badge_bg.png",
+        "sha256": "3ed1f3aeeea9475e9e4a6500ba3abd6b80e721cb6744efa1e384d02eda19acb6",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H23",
+        "path": "design/gemini-art/batch2/01_Home/H23_home_avatar_frame.png",
+        "sha256": "a8a6d3e9087aed1554d30dce7b35c727eee6f03f59d73155312fbfecae577a56",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H21",
+        "path": "design/gemini-art/batch3/01_Home/H21_home_xuan_paper_card_bg.png",
+        "sha256": "8692951d80223055f649a09fafae5cc84ea6346a84b59f7d3b07103ad920848a",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H22",
+        "path": "design/gemini-art/batch3/01_Home/H22_home_shanshui_bottom_decor.png",
+        "sha256": "23e758479448f1d9bea778f028851a5d0fc14f7b9696df69956878f13287eb03",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "H24",
+        "path": "design/gemini-art/batch3/01_Home/H24_home_tools_decor.png",
+        "sha256": "ac977fd4d74c9bd673301d7858c8234318d0de29e58356481f7864a49fec9bbe",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B01",
+        "path": "design/gemini-art/batch3/02_Bazi/B01_bazi_song_shanshui_banner.png",
+        "sha256": "91a0c47228345640dd56506bf2eed92760274a155a452a3f1e1d3b4253b75d50",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "id": "B02",
+        "path": "design/gemini-art/batch3/02_Bazi/B02_bazi_ancient_book_bg.png",
+        "sha256": "6882182b92c9b0a68c6fb6a64bf3ec283f259e4075e340d965b328564c50d101",
+        "width": 1536,
+        "height": 3072
+      },
+      {
+        "id": "B04",
+        "path": "design/gemini-art/batch3/02_Bazi/B04_bazi_wuxing_jin.png",
+        "sha256": "fae6b7d15d3bc512c83ed7ab9e61d4db532a233b088f57029389599443677c19",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B05",
+        "path": "design/gemini-art/batch3/02_Bazi/B05_bazi_wuxing_mu.png",
+        "sha256": "caffafe4afece277988e72ffe7c45dfeeff672c6b594210472b134bd48b76338",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B06",
+        "path": "design/gemini-art/batch3/02_Bazi/B06_bazi_wuxing_shui.png",
+        "sha256": "0f0f722a611059138ee3df19ce79d2c10e5d908a2dd5fcf8bd665d2701414ca5",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B07",
+        "path": "design/gemini-art/batch3/02_Bazi/B07_bazi_wuxing_huo.png",
+        "sha256": "3bbadffaadf6c1974a80cdaf3fc98b56f45aa3901996fdda7103288fd28efd37",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B08",
+        "path": "design/gemini-art/batch3/02_Bazi/B08_bazi_wuxing_tu.png",
+        "sha256": "83fb90f7863d25d35ad03a1434b9cf40b8ca5771927ba79ed991211ea3b124b6",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z06",
+        "path": "design/gemini-art/batch5/03_Ziwei/Z06_ziwei_star_card_bg.png",
+        "sha256": "f29821b3a4bf2ae6f862f6003b86e54b85af6ef759f3923abefaee20a0aca478",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q01",
+        "path": "design/gemini-art/batch5/04_Qimen/Q01_qimen_bronze_cinnabar_banner.png",
+        "sha256": "3ad1104e2f73a07fa4ef145098f3fa83ea1df798f1bc71f3ead80cc597f7a5c9",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "id": "Q02",
+        "path": "design/gemini-art/batch5/04_Qimen/Q02_qimen_dark_bronze_bg.png",
+        "sha256": "621d38cac61b5c73f2bac5eb7ac542e4bb7204bea5533100ad9702a14b2620c0",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q03",
+        "path": "design/gemini-art/batch5/04_Qimen/Q03_qimen_nine_grid_frame.png",
+        "sha256": "48aadc5a618fd878213a4efdb3eb5fe76f8cd8cb934e8cfd48621a18a811b5f1",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q04",
+        "path": "design/gemini-art/batch5/04_Qimen/Q04_qimen_compass_decor.png",
+        "sha256": "a01d945cc7c755b283d8c6ec318c0f4ad4f3b7245af194c011ac905b0296c67c",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q05",
+        "path": "design/gemini-art/batch5/04_Qimen/Q05_qimen_gold_bagua_decor.png",
+        "sha256": "84e6dcc1d35138cae2b390400db575f9bd586dd3d1ac9d6ece9828017f833633",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q06",
+        "path": "design/gemini-art/batch5/04_Qimen/Q06_qimen_cinnabar_talisman_decor.png",
+        "sha256": "abe710bfb2e2f119d90c9f00ac988ecb51841ab77a57ee5073ea7fa5a23e7414",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q07",
+        "path": "design/gemini-art/batch5/04_Qimen/Q07_qimen_strategy_book.png",
+        "sha256": "da9b97645227b177b063000b2f7569f89af76f9992a51b2e9e3b8e728ba974d1",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q08",
+        "path": "design/gemini-art/batch5/04_Qimen/Q08_qimen_strategist_daoist.png",
+        "sha256": "6bf8a59ba9cc30cdeeffcf7af0dfcf698dfaf903337f8b8d3757344625ea70cb",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q09",
+        "path": "design/gemini-art/batch5/04_Qimen/Q09_qimen_hour_fortune.png",
+        "sha256": "142e3e4dc9b4ad1336a5171eeaf8748363edc46f1ff00d8e65ecc4add687c468",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q10",
+        "path": "design/gemini-art/batch5/04_Qimen/Q10_qimen_bronze_card_bg.png",
+        "sha256": "4288894adb00bfa6b2460846dc9b46a0f9374bfc16e914188f44e9bfe848a85f",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z07",
+        "path": "design/gemini-art/batch6/03_Ziwei/Z07_ziwei_star_corner.png",
+        "sha256": "09723dfe93203179ea6e4f94d3803f2c07e62fe0449ec654f0aabe744b633f38",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F01",
+        "path": "design/gemini-art/batch6/05_Fengshui/F01_fengshui_shanshui_banner.png",
+        "sha256": "4dbe0c53299bab34e4760436e491a14b00165ac66db5fc02547cbfae3b53351e",
+        "width": 2048,
+        "height": 1024
+      },
+      {
+        "id": "F02",
+        "path": "design/gemini-art/batch6/05_Fengshui/F02_fengshui_light_shanshui_bg.png",
+        "sha256": "a6d89b0253b610537fd7316b1b6f502ab0ee3a1d54963c71b8bc7c44706611ff",
+        "width": 1536,
+        "height": 3072
+      },
+      {
+        "id": "F04",
+        "path": "design/gemini-art/batch6/05_Fengshui/F04_fengshui_dragon_vein.png",
+        "sha256": "22fb5e21e1af04ac92bad766343bf14f74290c09b0f38b055e871fd9f1878ca0",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F05",
+        "path": "design/gemini-art/batch6/05_Fengshui/F05_fengshui_classical_residence.png",
+        "sha256": "fcb6a8838b080dd70a5a4222e63b6df07afaab417b7e220902fdd4cf1b426879",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F06",
+        "path": "design/gemini-art/batch6/05_Fengshui/F06_fengshui_home_env.png",
+        "sha256": "25a9b44b1ddf608621f7228b565c5cbe487603e5061f67521323e18391cf58a6",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F07",
+        "path": "design/gemini-art/batch6/05_Fengshui/F07_fengshui_office_env.png",
+        "sha256": "fb4b093a9423dcbb6f60b3c4a9f666da7079bccda48fdef75284ceff15c77122",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z08",
+        "path": "design/gemini-art/batch7/03_Ziwei/Z08_ziwei_three_harmony.png",
+        "sha256": "8d52aaf33f610a94e00a806995af2b3a8e539768740f029efc6519f75fd44997",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z09",
+        "path": "design/gemini-art/batch7/03_Ziwei/Z09_ziwei_star_interpretation.png",
+        "sha256": "17b1d817c1359f32e91b4afd1cc766bedd53b418e7822fdd0d7cd3fc82a89ec9",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z10",
+        "path": "design/gemini-art/batch7/03_Ziwei/Z10_ziwei_luck_cycle.png",
+        "sha256": "d31240e1abafc596fb915b561dca8ec1890159c857d72e99302df16234db5bdf",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z11",
+        "path": "design/gemini-art/batch7/03_Ziwei/Z11_ziwei_ai_advisor.png",
+        "sha256": "a6e080fa461c7db42108ffd79320997757b0ef7c02c1d908062fd4cc9bc0ad89",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z12",
+        "path": "design/gemini-art/batch7/03_Ziwei/Z12_ziwei_footer.png",
+        "sha256": "b5c4d8dee93d457c26450652afe70bbd1b165e1fb5f4e7c50ee70df020393e5f",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q11",
+        "path": "design/gemini-art/batch7/04_Qimen/Q11_qimen_bronze_corner.png",
+        "sha256": "d6f14d4ec9f58d2d164def34a0c1ae20e0411f35b5f93d84341dc5f361ea7bfc",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F03",
+        "path": "design/gemini-art/batch7/05_Fengshui/F03_fengshui_luopan_decor.png",
+        "sha256": "9b848dfa93e1edbcce186f290fff25a45e6365dab96f01705e21435658c0db9e",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F08",
+        "path": "design/gemini-art/batch7/05_Fengshui/F08_fengshui_floorplan_empty.png",
+        "sha256": "8603e3fd24f32bb3e111b8be043da759d4c6d7c2957e45c7826954deb0c871bd",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F09",
+        "path": "design/gemini-art/batch7/05_Fengshui/F09_fengshui_direction_guide.png",
+        "sha256": "cd31b4a1905362e545089327ead355182771f89355b8ef72fea7b93fdf9f2d9b",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Q12",
+        "path": "design/gemini-art/batch9/png/Q12_qimen_footer.png",
+        "sha256": "73cea3ad1b00847e9ce7a7ad7ca14a8dd0ab1b8fd7134303bbe1a985f4fa26e3",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F10",
+        "path": "design/gemini-art/batch9/png/F10_fengshui_improvement.png",
+        "sha256": "8d38e936757d889fef2dbfe5d61db68d7f7994d0a0e8d16b3a15e255bc224061",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "F11",
+        "path": "design/gemini-art/batch9/png/F11_fengshui_celadon_card.png",
+        "sha256": "85a809bc1c1daad647e37152f6944b88b068df1a72a700de61652ec3edfbcc10",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "F12",
+        "path": "design/gemini-art/batch9/png/F12_fengshui_landscape_footer.png",
+        "sha256": "2a6a0f466c8ff07131dd108ed3128d9550e7f29a98f3e5106ba0e1aa542dbaae",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S01",
+        "path": "design/gemini-art/batch9/png/S01_shared_cloud.png",
+        "sha256": "3d0b4182e2640b782e8ce4c8fc0ba5e32e342fb3a4d8dbd162c24bcbfe072c76",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S05",
+        "path": "design/gemini-art/batch9/png/S05_shared_corner.png",
+        "sha256": "bc9989e222da480af4cde42446b0df45f2d3c859848f9bfd88b57a268b6ea76f",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S06",
+        "path": "design/gemini-art/batch9/png/S06_shared_divider.png",
+        "sha256": "5c8fbd970431abff99b1f05cd106ad408831c9a963e22b941eea9c5a1d9640d9",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S07",
+        "path": "design/gemini-art/batch9/png/S07_shared_wave.png",
+        "sha256": "c18eda75c89b6867b0ecd7aaa21c517fcfc3f5eaae7df04d1a55e354fa907924",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S08",
+        "path": "design/gemini-art/batch9/png/S08_shared_paper.png",
+        "sha256": "1a9b4b543aa7dd20325a60e3c0d715212d053dc855c23a4290671a75f1aedbfc",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "S02",
+        "path": "design/gemini-art/batch10/png/S02_shared_crane.png",
+        "sha256": "14446833ceb40c3edf18b8fca5c93b61c7963f5a82842730f1844477238cb616",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S03",
+        "path": "design/gemini-art/batch10/png/S03_shared_pine.png",
+        "sha256": "73fba03a60b2d8a5077efc8144baf53158f67e872aef7bb200f404b829667e15",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "S04",
+        "path": "design/gemini-art/batch10/png/S04_shared_bamboo.png",
+        "sha256": "d815590d9985078e0e71f547925815747a6c354ca8da9ceec93258b507f25758",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B03",
+        "path": "design/gemini-art/batch4/02_Bazi/B03_bazi_sizhu_frame.png",
+        "sha256": "8a3ed5b08dfad2fb3c1e2f20912ec8e10c9007b0179022d2dafc71ff89534fb1",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B09",
+        "path": "design/gemini-art/batch4/02_Bazi/B09_bazi_shishen_decor.png",
+        "sha256": "08f5001f46df26fdcd7e1d9626f4449b902fe87978976efee5a0228fc47548db",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B10",
+        "path": "design/gemini-art/batch4/02_Bazi/B10_bazi_dayun_shanshui.png",
+        "sha256": "cabae363edf4d656b886af25b05c2adc00831552e85a8edac16d2fa5ae2fe832",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B11",
+        "path": "design/gemini-art/batch4/02_Bazi/B11_bazi_mingju_daoist.png",
+        "sha256": "8cbed7be97f724f9d4a459bc75ef72e3f03cfa2b1e342f6e685a8f304703e3ef",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "B12",
+        "path": "design/gemini-art/batch4/02_Bazi/B12_bazi_scroll_bottom_decor.png",
+        "sha256": "41b6851f01d26b735d9f35f787876e6dd3e299218da53563120d8e4f234badde",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z01",
+        "path": "design/gemini-art/batch4/03_Ziwei/Z01_ziwei_starry_page_bg.png",
+        "sha256": "e0d6c77afa7c7a83ed8192a8f66646eab7bc08c093a64c9664ec8b120082cbfa",
+        "width": 1536,
+        "height": 3072
+      },
+      {
+        "id": "Z02",
+        "path": "design/gemini-art/batch4/03_Ziwei/Z02_ziwei_armillary_header.png",
+        "sha256": "3d99d8f824188b81231e67dbbb4d307d9e2110c183cca5fa30f8ac87461429ea",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z03",
+        "path": "design/gemini-art/batch4/03_Ziwei/Z03_ziwei_palace_center.png",
+        "sha256": "8438cf9d5e1b9b11a5ce4bbc7bcf2e2f3d7dc2a0d049c508a972bf4073f36702",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z04",
+        "path": "design/gemini-art/batch4/03_Ziwei/Z04_ziwei_stars_decor.png",
+        "sha256": "03fe432424d260cf83817f5c1fcc2760b5d9cb7f9f60c483ce73daa8e9246d4a",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "id": "Z05",
+        "path": "design/gemini-art/batch4/03_Ziwei/Z05_ziwei_orbit_ring_decor.png",
+        "sha256": "bec740342ab33d25a53ee8af3a51be4c493224ea8de5048e93711224a18e4b05",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "runtimeReferenced": [
+    {
+      "name": "lv_gemini_bazi_ancient_book_bg",
+      "path": "Resources/V3Art/lv_gemini_bazi_ancient_book_bg.png",
+      "blob": "094523e962ec2d36c021d650f1aff60369e43b6f",
+      "bytes": 3503717
+    },
+    {
+      "name": "lv_gemini_bazi_dayun_shanshui",
+      "path": "Resources/V3Art/lv_gemini_bazi_dayun_shanshui.png",
+      "blob": "4807ca57c892f7702a53cb50ffe2ca6622919592",
+      "bytes": 1042619
+    },
+    {
+      "name": "lv_gemini_bazi_mingju_daoist",
+      "path": "Resources/V3Art/lv_gemini_bazi_mingju_daoist.png",
+      "blob": "85f6bf075cb68f4721ce2aeb953e78cf196fc36d",
+      "bytes": 735196
+    },
+    {
+      "name": "lv_gemini_bazi_scroll_bottom_decor",
+      "path": "Resources/V3Art/lv_gemini_bazi_scroll_bottom_decor.png",
+      "blob": "a592e3fd535003c653ea3203ff4e4e6854cab05e",
+      "bytes": 717224
+    },
+    {
+      "name": "lv_gemini_bazi_song_shanshui_banner",
+      "path": "Resources/V3Art/lv_gemini_bazi_song_shanshui_banner.png",
+      "blob": "17cffeade86d3335ab570f873e56f861165596e1",
+      "bytes": 3271463
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_huo",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_huo.png",
+      "blob": "91184e085a20af86c20080e247bcdde451cd0b6f",
+      "bytes": 1201799
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_jin",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_jin.png",
+      "blob": "91854d5796a1b27c94302eb9b26fa6dfd7f03ced",
+      "bytes": 1174328
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_mu",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_mu.png",
+      "blob": "733c2e0622504b6872900e3bec11c5f9e4e1ab5a",
+      "bytes": 1332519
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_shui",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_shui.png",
+      "blob": "24a2fb4b11e86128afa2472a4fde6df3f77d53e6",
+      "bytes": 1484509
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_tu",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_tu.png",
+      "blob": "8fcdd275b8f84f386447b77dbc598f66ce18db9d",
+      "bytes": 1204261
+    },
+    {
+      "name": "lv_gemini_chibi_guanxing",
+      "path": "Resources/V3Art/lv_gemini_chibi_guanxing.png",
+      "blob": "801251b2fe911df133cba4702513e8e92fcb9cca",
+      "bytes": 834785
+    },
+    {
+      "name": "lv_gemini_fengshui_celadon_card",
+      "path": "Resources/V3Art/lv_gemini_fengshui_celadon_card.png",
+      "blob": "4da63bf3cbe7e933b4c75a7ff05fbb04d1aa527a",
+      "bytes": 347341
+    },
+    {
+      "name": "lv_gemini_fengshui_floorplan_empty",
+      "path": "Resources/V3Art/lv_gemini_fengshui_floorplan_empty.png",
+      "blob": "e574ae025a049cff9da338c7bd8773cfd279f72a",
+      "bytes": 1122676
+    },
+    {
+      "name": "lv_gemini_fengshui_header_banner",
+      "path": "Resources/V3Art/lv_gemini_fengshui_header_banner.png",
+      "blob": "ec8a64a23699ac335463212f525aa698dbe7c014",
+      "bytes": 3019209
+    },
+    {
+      "name": "lv_gemini_fengshui_home_env",
+      "path": "Resources/V3Art/lv_gemini_fengshui_home_env.png",
+      "blob": "c0315dd3236454116d2966c6eb78bc66c0928fe2",
+      "bytes": 740894
+    },
+    {
+      "name": "lv_gemini_fengshui_landscape_footer",
+      "path": "Resources/V3Art/lv_gemini_fengshui_landscape_footer.png",
+      "blob": "6a9099d8f7d342655095cd65b33fc716b5b8c652",
+      "bytes": 113699
+    },
+    {
+      "name": "lv_gemini_fengshui_luopan_decor",
+      "path": "Resources/V3Art/lv_gemini_fengshui_luopan_decor.png",
+      "blob": "cae2d6f934f61bb0a585a555bb4b829f07ad86bc",
+      "bytes": 1764868
+    },
+    {
+      "name": "lv_gemini_fengshui_page_bg",
+      "path": "Resources/V3Art/lv_gemini_fengshui_page_bg.png",
+      "blob": "78281c9e83bc13d9b796818592839ea27419ab12",
+      "bytes": 1872079
+    },
+    {
+      "name": "lv_gemini_home_ai_sage",
+      "path": "Resources/V3Art/lv_gemini_home_ai_sage.png",
+      "blob": "e8c1e8ce5ad18356bf7cc27f168cbae92302595f",
+      "bytes": 876355
+    },
+    {
+      "name": "lv_gemini_home_card_bazi",
+      "path": "Resources/V3Art/lv_gemini_home_card_bazi.png",
+      "blob": "39be199da7e350b0a34b29ebaacb2d82010867f3",
+      "bytes": 935202
+    },
+    {
+      "name": "lv_gemini_home_card_fengshui",
+      "path": "Resources/V3Art/lv_gemini_home_card_fengshui.png",
+      "blob": "6db40f6eb448bce7a2b192d9e87f9ae79930ab07",
+      "bytes": 1403017
+    },
+    {
+      "name": "lv_gemini_home_card_qimen",
+      "path": "Resources/V3Art/lv_gemini_home_card_qimen.png",
+      "blob": "45227d89753c6a719e57b6d60befb2789d447434",
+      "bytes": 847265
+    },
+    {
+      "name": "lv_gemini_home_card_ziwei",
+      "path": "Resources/V3Art/lv_gemini_home_card_ziwei.png",
+      "blob": "66f5d61f0a1aa62f034e59d84f3b2307c23efc27",
+      "bytes": 1180229
+    },
+    {
+      "name": "lv_gemini_home_fortune_sunrise",
+      "path": "Resources/V3Art/lv_gemini_home_fortune_sunrise.png",
+      "blob": "799bac326d24a98a27b2d50120c148c841755257",
+      "bytes": 905041
+    },
+    {
+      "name": "lv_gemini_home_gold_pro_badge_bg",
+      "path": "Resources/V3Art/lv_gemini_home_gold_pro_badge_bg.png",
+      "blob": "c7e40bfc68879295f1589caaab2156dee0f1fb70",
+      "bytes": 409361
+    },
+    {
+      "name": "lv_gemini_home_header_bg",
+      "path": "Resources/V3Art/lv_gemini_home_header_bg.png",
+      "blob": "e15c8571b3a2d04551182c46dc20851ca5d86f2a",
+      "bytes": 3263946
+    },
+    {
+      "name": "lv_gemini_home_shanshui_bottom_decor",
+      "path": "Resources/V3Art/lv_gemini_home_shanshui_bottom_decor.png",
+      "blob": "e8c1fb99ce9deb0128b81c2c8da22ebc9d667b8a",
+      "bytes": 947439
+    },
+    {
+      "name": "lv_gemini_home_theme_career",
+      "path": "Resources/V3Art/lv_gemini_home_theme_career.png",
+      "blob": "15fc636feaadcba9db8552889b2819197980e875",
+      "bytes": 2909969
+    },
+    {
+      "name": "lv_gemini_home_theme_general",
+      "path": "Resources/V3Art/lv_gemini_home_theme_general.png",
+      "blob": "08b31b92316d4567009fcf102a3247a676575de0",
+      "bytes": 2608767
+    },
+    {
+      "name": "lv_gemini_home_theme_improvement",
+      "path": "Resources/V3Art/lv_gemini_home_theme_improvement.png",
+      "blob": "0f638f1bb634462ce1344ef9200ed2bb78da257a",
+      "bytes": 2351368
+    },
+    {
+      "name": "lv_gemini_home_theme_relation",
+      "path": "Resources/V3Art/lv_gemini_home_theme_relation.png",
+      "blob": "1a3fa00943568ea66d0af071c6efc5b212e2e3cb",
+      "bytes": 2190482
+    },
+    {
+      "name": "lv_gemini_home_theme_wealth",
+      "path": "Resources/V3Art/lv_gemini_home_theme_wealth.png",
+      "blob": "dc1dadd145a547215230b540f8c017f734daad76",
+      "bytes": 2572413
+    },
+    {
+      "name": "lv_gemini_home_theme_wellness",
+      "path": "Resources/V3Art/lv_gemini_home_theme_wellness.png",
+      "blob": "59efd67ff6f834171fd5e75f4ba37cf5b3250035",
+      "bytes": 2566462
+    },
+    {
+      "name": "lv_gemini_qimen_bronze_card_bg",
+      "path": "Resources/V3Art/lv_gemini_qimen_bronze_card_bg.png",
+      "blob": "ea9b9d88b57af9ee83a85d82b8278c66070a4ee2",
+      "bytes": 1619484
+    },
+    {
+      "name": "lv_gemini_qimen_bronze_corner",
+      "path": "Resources/V3Art/lv_gemini_qimen_bronze_corner.png",
+      "blob": "f73060ca59e5e1f63c39bf96934497c52eaab36b",
+      "bytes": 456736
+    },
+    {
+      "name": "lv_gemini_qimen_dark_bronze_bg",
+      "path": "Resources/V3Art/lv_gemini_qimen_dark_bronze_bg.png",
+      "blob": "dbd56a59c51a58d987b3c3c2bdd3dee952083052",
+      "bytes": 1609355
+    },
+    {
+      "name": "lv_gemini_qimen_footer",
+      "path": "Resources/V3Art/lv_gemini_qimen_footer.png",
+      "blob": "bc7164f0256e802304e01cf21983e47dda784526",
+      "bytes": 96546
+    },
+    {
+      "name": "lv_gemini_qimen_gold_bagua_decor",
+      "path": "Resources/V3Art/lv_gemini_qimen_gold_bagua_decor.png",
+      "blob": "1698a1de4e6423e1bf7d13460a868e93bafd1a59",
+      "bytes": 1131699
+    },
+    {
+      "name": "lv_gemini_qimen_header_banner",
+      "path": "Resources/V3Art/lv_gemini_qimen_header_banner.png",
+      "blob": "89891c1ae8b5aa0bc0837396222cb24cb8fd38f2",
+      "bytes": 2745705
+    },
+    {
+      "name": "lv_gemini_qimen_hour_fortune",
+      "path": "Resources/V3Art/lv_gemini_qimen_hour_fortune.png",
+      "blob": "cc1eb9dc3eee971b27b49fe2f426817ac38206c8",
+      "bytes": 1316054
+    },
+    {
+      "name": "lv_gemini_qimen_nine_grid_frame",
+      "path": "Resources/V3Art/lv_gemini_qimen_nine_grid_frame.png",
+      "blob": "f6e21647cf2a99e24658ad41d4a5e97f4b63cc46",
+      "bytes": 455377
+    },
+    {
+      "name": "lv_gemini_qimen_strategist_daoist",
+      "path": "Resources/V3Art/lv_gemini_qimen_strategist_daoist.png",
+      "blob": "19e82b085a6433d2cd2397a0c024f04c34c7c429",
+      "bytes": 894220
+    },
+    {
+      "name": "lv_gemini_qimen_strategy_book",
+      "path": "Resources/V3Art/lv_gemini_qimen_strategy_book.png",
+      "blob": "8ea60a9073f3889bbe1708b2d567ff223d40e784",
+      "bytes": 854457
+    },
+    {
+      "name": "lv_gemini_qimen_talisman_decor",
+      "path": "Resources/V3Art/lv_gemini_qimen_talisman_decor.png",
+      "blob": "3daf8a25079cede7c01a4987d5e3d298e073f4a2",
+      "bytes": 711481
+    },
+    {
+      "name": "lv_gemini_shared_bamboo",
+      "path": "Resources/V3Art/lv_gemini_shared_bamboo.png",
+      "blob": "ae2f63641fdee59b2d19aec41875ece06a84c49d",
+      "bytes": 907479
+    },
+    {
+      "name": "lv_gemini_shared_divider",
+      "path": "Resources/V3Art/lv_gemini_shared_divider.png",
+      "blob": "07df1e050ca537b0234fd3f431933d568798db80",
+      "bytes": 16141
+    },
+    {
+      "name": "lv_gemini_shared_paper",
+      "path": "Resources/V3Art/lv_gemini_shared_paper.png",
+      "blob": "5613d3d2a8e72eb443342719fc7b0f913a8d95a6",
+      "bytes": 1371410
+    },
+    {
+      "name": "lv_gemini_shared_wave",
+      "path": "Resources/V3Art/lv_gemini_shared_wave.png",
+      "blob": "ec0b05eb4100567c40026776eaa103e770d162aa",
+      "bytes": 115969
+    },
+    {
+      "name": "lv_gemini_ziwei_ai_advisor",
+      "path": "Resources/V3Art/lv_gemini_ziwei_ai_advisor.png",
+      "blob": "6f744862e3d2cb15413cbd3bfa92e471d7c16ce0",
+      "bytes": 1335071
+    },
+    {
+      "name": "lv_gemini_ziwei_armillary_header",
+      "path": "Resources/V3Art/lv_gemini_ziwei_armillary_header.png",
+      "blob": "7a07a0a9a4c4f27249071568b0f13c77c7f6dc01",
+      "bytes": 1028950
+    },
+    {
+      "name": "lv_gemini_ziwei_footer",
+      "path": "Resources/V3Art/lv_gemini_ziwei_footer.png",
+      "blob": "f21f8185dc8397050fac8ba69ae65136d4570f85",
+      "bytes": 415921
+    },
+    {
+      "name": "lv_gemini_ziwei_orbit_ring_decor",
+      "path": "Resources/V3Art/lv_gemini_ziwei_orbit_ring_decor.png",
+      "blob": "a22f4f6952415d025215c1155a2fd3bdb37488d2",
+      "bytes": 150918
+    },
+    {
+      "name": "lv_gemini_ziwei_palace_center",
+      "path": "Resources/V3Art/lv_gemini_ziwei_palace_center.png",
+      "blob": "42f3298c66211c5fcef7b3cbd4959ae1bba545b9",
+      "bytes": 1637113
+    },
+    {
+      "name": "lv_gemini_ziwei_star_card_bg",
+      "path": "Resources/V3Art/lv_gemini_ziwei_star_card_bg.png",
+      "blob": "d0da35f2a5fb8c7bc708ed5251cc1f106dc71c92",
+      "bytes": 1009303
+    },
+    {
+      "name": "lv_gemini_ziwei_star_corner",
+      "path": "Resources/V3Art/lv_gemini_ziwei_star_corner.png",
+      "blob": "51aabb1f1806fe0ef5a9ec6ef2b67591c9fb0622",
+      "bytes": 406493
+    },
+    {
+      "name": "lv_gemini_ziwei_star_interpretation",
+      "path": "Resources/V3Art/lv_gemini_ziwei_star_interpretation.png",
+      "blob": "a286d3f3e2cf9be06d7e29e96e8cad5430ca8dd2",
+      "bytes": 1257320
+    },
+    {
+      "name": "lv_gemini_ziwei_starry_page_bg",
+      "path": "Resources/V3Art/lv_gemini_ziwei_starry_page_bg.png",
+      "blob": "aeb5afa0ba3184a639ea40321b41574604b011d1",
+      "bytes": 2679409
+    },
+    {
+      "name": "lv_gemini_ziwei_stars_decor",
+      "path": "Resources/V3Art/lv_gemini_ziwei_stars_decor.png",
+      "blob": "51a33497667561bbe69e57abddaacb4b5a80935c",
+      "bytes": 26799
+    }
+  ],
+  "groups": {
+    "nativeSource": {
+      "count": 110,
+      "bytes": 4397678,
+      "files": [
+        {
+          "path": "Sources/A11yErrorModule.swift",
+          "gitBlob": "0932846a89b91d0286b79da82f3f6e1b6a4d9ed4",
+          "bytes": 1822
+        },
+        {
+          "path": "Sources/AccessoryModule.swift",
+          "gitBlob": "88392691989442a6048b4854a65637bb54504fbb",
+          "bytes": 10790
+        },
+        {
+          "path": "Sources/AllToolsView.swift",
+          "gitBlob": "900febff5c22e779374d8566573394fc377c74a0",
+          "bytes": 21567
+        },
+        {
+          "path": "Sources/AlmanacModule.swift",
+          "gitBlob": "17d8d7497c5de0d90db4a01ae636ce6ddcfd7202",
+          "bytes": 35205
+        },
+        {
+          "path": "Sources/AnnualReportModule.swift",
+          "gitBlob": "a70d7f18258c46f34e7d68115bf0115b53eaf7f2",
+          "bytes": 15593
+        },
+        {
+          "path": "Sources/AppIcon.png",
+          "gitBlob": "df2d45eb58374a1be94d17f2e598cd0002bd5196",
+          "bytes": 1732982
+        },
+        {
+          "path": "Sources/AskModule.swift",
+          "gitBlob": "f3e1b2606c3b7ac349a788f5013076c5b2894e36",
+          "bytes": 16598
+        },
+        {
+          "path": "Sources/AstroModule.swift",
+          "gitBlob": "b305c865c3deed33409cc017f3d6d7629432d6ba",
+          "bytes": 15190
+        },
+        {
+          "path": "Sources/BacktestModule.swift",
+          "gitBlob": "119606c3258bb2ddeea1b8e717ab2c7c2d0c236e",
+          "bytes": 13943
+        },
+        {
+          "path": "Sources/BackupExportArchive.swift",
+          "gitBlob": "ad71c1ea019202ba154a7eb5b8eb3a6b3ed9b150",
+          "bytes": 4629
+        },
+        {
+          "path": "Sources/BackupIntegrity.swift",
+          "gitBlob": "a4c18b8bcf419736c67c27d2368e6b5fdf31a470",
+          "bytes": 5999
+        },
+        {
+          "path": "Sources/BackupModule.swift",
+          "gitBlob": "5b2ac1f8ba67ab018673896d89e54dc13ac5c8e4",
+          "bytes": 20978
+        },
+        {
+          "path": "Sources/BaziModule.swift",
+          "gitBlob": "6804194d1efd7f5e0f2fce8f8da9f77740434489",
+          "bytes": 111285
+        },
+        {
+          "path": "Sources/BaziZiweiCrossEngine.swift",
+          "gitBlob": "2ee4c663aaf7ec16eb8a2ec3a767732ea9ef9e2b",
+          "bytes": 18417
+        },
+        {
+          "path": "Sources/BirthClockInput.swift",
+          "gitBlob": "9d8e788d9d176f8a62fe606984c8d21cb04bd2cb",
+          "bytes": 449
+        },
+        {
+          "path": "Sources/BirthInputView.swift",
+          "gitBlob": "4ee62e73078c8d696ef995ee55eb78008af69bc5",
+          "bytes": 56151
+        },
+        {
+          "path": "Sources/BlindTestModule.swift",
+          "gitBlob": "b1ab749d92e14218f2aa022108e44a93e8cd2b03",
+          "bytes": 17122
+        },
+        {
+          "path": "Sources/CelebModule.swift",
+          "gitBlob": "0881e5136c1f81c484208aad45b073b75b82576a",
+          "bytes": 16973
+        },
+        {
+          "path": "Sources/ChartDepthModule.swift",
+          "gitBlob": "7a1f9b28195b63085b83bb572a26846831544167",
+          "bytes": 33403
+        },
+        {
+          "path": "Sources/ChengguModule.swift",
+          "gitBlob": "46c4fd89dab7d734b9fc8508bbbaa7b0ed7208c7",
+          "bytes": 18981
+        },
+        {
+          "path": "Sources/ClassicsModule.swift",
+          "gitBlob": "f5ea6365472932aa90fe2f007270206524434f22",
+          "bytes": 268404
+        },
+        {
+          "path": "Sources/CompassModule.swift",
+          "gitBlob": "254cf1e44d3653cbb882a792fab8516e5a469957",
+          "bytes": 50448
+        },
+        {
+          "path": "Sources/CompassWMMTable.swift",
+          "gitBlob": "611ba07c475782046f532b28281c4fd4e613e34c",
+          "bytes": 4928
+        },
+        {
+          "path": "Sources/ContextAcceptanceHost.swift",
+          "gitBlob": "128333208971025e11f9f504f36072fafd025614",
+          "bytes": 4948
+        },
+        {
+          "path": "Sources/DataProtection.swift",
+          "gitBlob": "97d912ce02bb33cda580784c0ccec47b5bb787f3",
+          "bytes": 1768
+        },
+        {
+          "path": "Sources/DesignSystemV2.swift",
+          "gitBlob": "caa40f345ead8f8427e1d83a3cbef1ae47e78e02",
+          "bytes": 20650
+        },
+        {
+          "path": "Sources/DesignSystemV6.swift",
+          "gitBlob": "5c05226c4bc6e2c03f32ae049452a3f5ff02f272",
+          "bytes": 10182
+        },
+        {
+          "path": "Sources/DesignSystemV6_Extensions.swift",
+          "gitBlob": "13d05c72ffb4f74018fd942c434ebb68ef508580",
+          "bytes": 23612
+        },
+        {
+          "path": "Sources/DisplayTimeReceipt.swift",
+          "gitBlob": "77edc13530a9b0da1b1cc35ffedf0f660938e262",
+          "bytes": 593
+        },
+        {
+          "path": "Sources/FamilyModule.swift",
+          "gitBlob": "16d5b14b6b40f3a63096248816ad4ed99769b585",
+          "bytes": 24670
+        },
+        {
+          "path": "Sources/FloorPlanOverlayView.swift",
+          "gitBlob": "7852a4b62da38f4ea580c4190592bd3ffb43c673",
+          "bytes": 16657
+        },
+        {
+          "path": "Sources/ForecastModule.swift",
+          "gitBlob": "f11ac702e91d11f1fceeb99f03e3c62c5b2b2a10",
+          "bytes": 10482
+        },
+        {
+          "path": "Sources/HomeTabs.swift",
+          "gitBlob": "3a7e9b4164f8699b5e8c39a6f52cbd232a409d1d",
+          "bytes": 45215
+        },
+        {
+          "path": "Sources/InsightModels.swift",
+          "gitBlob": "0e7a4b5f230b177f229bb57f24d40658c02b010d",
+          "bytes": 7030
+        },
+        {
+          "path": "Sources/InterpretModule.swift",
+          "gitBlob": "bb9df503ce0800056f98125547d9e0db679d30c5",
+          "bytes": 140808
+        },
+        {
+          "path": "Sources/InterpretNarrationControls.swift",
+          "gitBlob": "c7d65c340d3c94e09a5d75e6ee49c13c3369dc50",
+          "bytes": 2348
+        },
+        {
+          "path": "Sources/InterpretReadability.swift",
+          "gitBlob": "931b5b115813035d7b3d90d012e649b2a92c3adb",
+          "bytes": 5917
+        },
+        {
+          "path": "Sources/InterpretSourceLabelPolicy.swift",
+          "gitBlob": "de3256c026928372ed7cf1fc2dc8f69b3ec86c55",
+          "bytes": 1516
+        },
+        {
+          "path": "Sources/KanyuApp.swift",
+          "gitBlob": "86f59081bd5783e34f0f83d65f93cc3d217ce9e1",
+          "bytes": 217401
+        },
+        {
+          "path": "Sources/KanyuPosterPDFLayoutStudy.swift",
+          "gitBlob": "b1207acb2d306e13c2a7ed7d9230587a1733cedb",
+          "bytes": 18224
+        },
+        {
+          "path": "Sources/KanyuV6ComponentGallery.swift",
+          "gitBlob": "9a91544a871862ee9c4b74422ace37d178b1a7ab",
+          "bytes": 6795
+        },
+        {
+          "path": "Sources/LearningModule.swift",
+          "gitBlob": "77ffff7c2967e7b3065376debacaaa83302eaed7",
+          "bytes": 18636
+        },
+        {
+          "path": "Sources/LibraryModule.swift",
+          "gitBlob": "4b4d6fdb3e9087e9b519aaef8add9a0e549ebdd6",
+          "bytes": 72390
+        },
+        {
+          "path": "Sources/LocalizationModule.swift",
+          "gitBlob": "856184fe183a72164050e8faba58db9e54cde0c4",
+          "bytes": 19231
+        },
+        {
+          "path": "Sources/LuckyGuideModule.swift",
+          "gitBlob": "9846452d5e293bb09dd551c0abcad056f495ec09",
+          "bytes": 17968
+        },
+        {
+          "path": "Sources/MeihuaModule.swift",
+          "gitBlob": "252bdd9d6c1c1cdb63a726284144002c093f0521",
+          "bytes": 97706
+        },
+        {
+          "path": "Sources/PalmModule.swift",
+          "gitBlob": "98ba47fc0871cc45bb585c49aee68f7aa7f545a8",
+          "bytes": 84070
+        },
+        {
+          "path": "Sources/PeopleModule.swift",
+          "gitBlob": "ece53caae01138ea22b374e025b738a8f641ade5",
+          "bytes": 32970
+        },
+        {
+          "path": "Sources/PersonQuickBar.swift",
+          "gitBlob": "f184c0fe416a1c535c071e8028f7339bf7a29821",
+          "bytes": 2571
+        },
+        {
+          "path": "Sources/PhysiognomyGuideContent.swift",
+          "gitBlob": "775276416acd3fdc56fde9b99a8b5a79def0c269",
+          "bytes": 22031
+        },
+        {
+          "path": "Sources/PhysiognomyGuideView.swift",
+          "gitBlob": "1b9e5a658e5e4bfd04141c9d7acabc27f71ff0f3",
+          "bytes": 7709
+        },
+        {
+          "path": "Sources/PhysiognomyIllustration.swift",
+          "gitBlob": "2bb75abe0a9cafb45e075c2067b5fbf2471b3d80",
+          "bytes": 16498
+        },
+        {
+          "path": "Sources/PosterConceptGalleryView.swift",
+          "gitBlob": "0de953b9737ec358d8626d8b6cd2b0b1bc2db614",
+          "bytes": 13511
+        },
+        {
+          "path": "Sources/PosterDynamicTemplateView.swift",
+          "gitBlob": "d830bfafc8ab133286a40950926ec010a958e5b1",
+          "bytes": 23649
+        },
+        {
+          "path": "Sources/PosterEditorModule.swift",
+          "gitBlob": "22afa6cfaef05ba3b824030cb343f3435f465bb4",
+          "bytes": 10245
+        },
+        {
+          "path": "Sources/PosterEmbeddedThumbnails.swift",
+          "gitBlob": "75381a654c8e17394ff9b033beba7aeb19c3efcf",
+          "bytes": 10627
+        },
+        {
+          "path": "Sources/PosterFamilyExport.swift",
+          "gitBlob": "72c392aa110d91b06d1a9f38220dab82f585521a",
+          "bytes": 26930
+        },
+        {
+          "path": "Sources/PosterModule.swift",
+          "gitBlob": "bdfa73f121e8319b08ff5906d28dddbe1e40603e",
+          "bytes": 121672
+        },
+        {
+          "path": "Sources/PosterRasterizer.swift",
+          "gitBlob": "d5fc615d82937085db40e721ee73cadd31ed98a8",
+          "bytes": 4134
+        },
+        {
+          "path": "Sources/QimenModule.swift",
+          "gitBlob": "b84b88e0431f2a904c126a76d24c15aa5c1f72f6",
+          "bytes": 104976
+        },
+        {
+          "path": "Sources/QuizModule.swift",
+          "gitBlob": "e30e3b675a5c5555f0bc00d177e66ba66b57f399",
+          "bytes": 26478
+        },
+        {
+          "path": "Sources/ReportCenterView.swift",
+          "gitBlob": "9918b59362e8b438350939af3adedb675baff827",
+          "bytes": 26638
+        },
+        {
+          "path": "Sources/ReportExportArchive.swift",
+          "gitBlob": "4745b37b888ff94984b6dce731216234d0fe57f0",
+          "bytes": 1355
+        },
+        {
+          "path": "Sources/ReportModule.swift",
+          "gitBlob": "c670cb1bfd309732c87b74c2da11cbbd117dc728",
+          "bytes": 35530
+        },
+        {
+          "path": "Sources/SynastryModule.swift",
+          "gitBlob": "187258b1364962a212ea4adea308f8b7709cc4d9",
+          "bytes": 7836
+        },
+        {
+          "path": "Sources/ToolHelpModule.swift",
+          "gitBlob": "93640d01d42c411aa1cc665da273c11fec67133d",
+          "bytes": 12843
+        },
+        {
+          "path": "Sources/TrueSolarTime.swift",
+          "gitBlob": "960032b8ed25f29ea21a51f363831e6f70446a29",
+          "bytes": 1551
+        },
+        {
+          "path": "Sources/V3ArtCache.swift",
+          "gitBlob": "507198e8d2f3a6f060771a079143ba2b00f81667",
+          "bytes": 5177
+        },
+        {
+          "path": "Sources/V3ChartPages.swift",
+          "gitBlob": "4770861fa56012e4da5b08011d1deb74b7b63695",
+          "bytes": 22736
+        },
+        {
+          "path": "Sources/V3DataContracts.swift",
+          "gitBlob": "1e07715e0a666fa9e14c4f5656124b50166a84f2",
+          "bytes": 2587
+        },
+        {
+          "path": "Sources/V3DesignSystem.swift",
+          "gitBlob": "3f44e300b8432ee190870dfeb5f41db37f2e4469",
+          "bytes": 12168
+        },
+        {
+          "path": "Sources/V3FengshuiPage.swift",
+          "gitBlob": "083b586f4525c833d0762dd957fc36f5052168c4",
+          "bytes": 12775
+        },
+        {
+          "path": "Sources/V3LockedShell.swift",
+          "gitBlob": "d385b28889735201afcbeb71e7a34b5cd58e2c51",
+          "bytes": 26895
+        },
+        {
+          "path": "Sources/V3PromptCenter.swift",
+          "gitBlob": "370d28e267eb4dd001b3199afbbced25077ef0f6",
+          "bytes": 12862
+        },
+        {
+          "path": "Sources/V3QimenPage.swift",
+          "gitBlob": "4676ae0264b413bbd39b587ce26b4b7e241afee3",
+          "bytes": 6159
+        },
+        {
+          "path": "Sources/V3RouteRegistry.swift",
+          "gitBlob": "ac690f624fa2906333220aa61f438c63c0034444",
+          "bytes": 6219
+        },
+        {
+          "path": "Sources/V3ZiweiPage.swift",
+          "gitBlob": "4e15c5351eb7e55dfa854a4947457894b95856e4",
+          "bytes": 11546
+        },
+        {
+          "path": "Sources/V5AlmanacPage.swift",
+          "gitBlob": "9fb382522ea96d3a38211cf9341dc816c066c747",
+          "bytes": 4772
+        },
+        {
+          "path": "Sources/V5AppearancePage.swift",
+          "gitBlob": "7349c6c4b8e6a70612c7d66d2739635f22d84588",
+          "bytes": 3015
+        },
+        {
+          "path": "Sources/V5ArtworkRegistry.swift",
+          "gitBlob": "ca17329fe3ad36217ca258ca749b8a6418f9f24b",
+          "bytes": 4697
+        },
+        {
+          "path": "Sources/V5ArtworkStore.swift",
+          "gitBlob": "708e17819d8161ccddb22b07d0f70c6b77dc1ecf",
+          "bytes": 4912
+        },
+        {
+          "path": "Sources/V5BottomNavigation.swift",
+          "gitBlob": "c66c627dac642d4bdff837e8316da4cf27b9c674",
+          "bytes": 5620
+        },
+        {
+          "path": "Sources/V5CalculationPages.swift",
+          "gitBlob": "10e8998c312dd0f2000a225869e816f25cb0eef1",
+          "bytes": 25860
+        },
+        {
+          "path": "Sources/V5ChartComponents.swift",
+          "gitBlob": "3d736e3e527ef7b3d749e10bb7ece66dbf0c23e5",
+          "bytes": 12455
+        },
+        {
+          "path": "Sources/V5DesignSystem.swift",
+          "gitBlob": "a97bfe088293287f520acfcbf07f3b4bfa3a5af9",
+          "bytes": 5381
+        },
+        {
+          "path": "Sources/V5ElementChart.swift",
+          "gitBlob": "1ce71f797b4d98f00457dd2a513bdfc9fddec06c",
+          "bytes": 5107
+        },
+        {
+          "path": "Sources/V5HomeComposition.swift",
+          "gitBlob": "54d6c8ec5456cd92127c032617d41b754faa8a07",
+          "bytes": 9909
+        },
+        {
+          "path": "Sources/V5InterpretBookView.swift",
+          "gitBlob": "2f0aefdbdc5a44634fe9868e9ee37655fd37fe44",
+          "bytes": 8376
+        },
+        {
+          "path": "Sources/V5LibraryPages.swift",
+          "gitBlob": "76d485944c8a44eab007a1ff3af744b0ee151fb9",
+          "bytes": 19068
+        },
+        {
+          "path": "Sources/V5LibrarySettings.swift",
+          "gitBlob": "2035cd4d8c7661407101aa70f40eb9cb759dd560",
+          "bytes": 7623
+        },
+        {
+          "path": "Sources/V5LibraryUpdate.swift",
+          "gitBlob": "414aa1398b5773f90aaed48595c04ff27ce2e2a2",
+          "bytes": 13730
+        },
+        {
+          "path": "Sources/V5ObservationPages.swift",
+          "gitBlob": "da47f0fb5535830bca30fb80de26b95f65f3024a",
+          "bytes": 24220
+        },
+        {
+          "path": "Sources/V5PersonPicker.swift",
+          "gitBlob": "89754abc1c70d219cc6b7cc1a7a15a977606dcc7",
+          "bytes": 7032
+        },
+        {
+          "path": "Sources/V5PosterArtwork.swift",
+          "gitBlob": "2395165029fb97c0dfc97c7219df9555246e4a71",
+          "bytes": 1411
+        },
+        {
+          "path": "Sources/V5PosterPhotoAction.swift",
+          "gitBlob": "2d8979a28441438f2d1a1100b1fca95a1444b94e",
+          "bytes": 2758
+        },
+        {
+          "path": "Sources/V5PosterShareItem.swift",
+          "gitBlob": "4f3d52da6ab492b23117b12dd154681a6382ff61",
+          "bytes": 2325
+        },
+        {
+          "path": "Sources/V5ProShell.swift",
+          "gitBlob": "639ea240a4244bacbcadeebb86f052dda2a8234d",
+          "bytes": 14264
+        },
+        {
+          "path": "Sources/V5ProfileCenterView.swift",
+          "gitBlob": "d3770c648b4a59309885f702c7a42e7bbb035e9a",
+          "bytes": 4107
+        },
+        {
+          "path": "Sources/V5PublicationStyle.swift",
+          "gitBlob": "507078890be4b0fbc447a133df16e939371f7b91",
+          "bytes": 7655
+        },
+        {
+          "path": "Sources/V5ReportOwnership.swift",
+          "gitBlob": "77c4927ae781d4bcb1ec61996bda9fb8ee8afe33",
+          "bytes": 851
+        },
+        {
+          "path": "Sources/V5VisualComponents.swift",
+          "gitBlob": "84933bc953718d42b16150eefb17db5ee189718e",
+          "bytes": 11550
+        },
+        {
+          "path": "Sources/V5WorkThumbnail.swift",
+          "gitBlob": "ec385f92250874cd94bd29cd16493e8481209666",
+          "bytes": 10090
+        },
+        {
+          "path": "Sources/V6BackupQA.swift",
+          "gitBlob": "5690fa056fe46283972fb651eb4e35db2662958c",
+          "bytes": 10574
+        },
+        {
+          "path": "Sources/V6ExportQA.swift",
+          "gitBlob": "98e19b48857f228fe7b75981ad7ec6fcd556194e",
+          "bytes": 9821
+        },
+        {
+          "path": "Sources/V6ExportViews.swift",
+          "gitBlob": "64cdfe2b336ed8cd99da49b613b97fecc6a202b1",
+          "bytes": 894
+        },
+        {
+          "path": "Sources/V6ReadingViews.swift",
+          "gitBlob": "60d063798df7ffaf02dd972bd1e96e4cfecfe57c",
+          "bytes": 6767
+        },
+        {
+          "path": "Sources/YearlyModule.swift",
+          "gitBlob": "274699ad576444b63d2ba72fba4d765f1ad6b4e6",
+          "bytes": 32133
+        },
+        {
+          "path": "Sources/ZhuanwangModule.swift",
+          "gitBlob": "fa1c9fb11b4b99b998247b2567678fb97d9abe1e",
+          "bytes": 12137
+        },
+        {
+          "path": "Sources/ZiweiModule.swift",
+          "gitBlob": "cc709e99454a91a4007ae062bcfbff506ba44852",
+          "bytes": 87699
+        },
+        {
+          "path": "Sources/ZuogongModule.swift",
+          "gitBlob": "1bfef62b63b270eaf2ddb182c43efa4a8593b4cd",
+          "bytes": 31313
+        }
+      ]
+    },
+    "runtimeArt": {
+      "count": 94,
+      "bytes": 112920406,
+      "files": [
+        {
+          "path": "Resources/V3Art/lv_bazi_header_redraw.png",
+          "gitBlob": "82887659b1754b53b226aa1f1fae43209a286e17",
+          "bytes": 532199
+        },
+        {
+          "path": "Resources/V3Art/lv_fengshui_header_redraw.png",
+          "gitBlob": "a62bb1582700efb64781b0e6d65bca765cab0d7d",
+          "bytes": 876433
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_ancient_book_bg.png",
+          "gitBlob": "094523e962ec2d36c021d650f1aff60369e43b6f",
+          "bytes": 3503717
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_dayun_shanshui.png",
+          "gitBlob": "4807ca57c892f7702a53cb50ffe2ca6622919592",
+          "bytes": 1042619
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_mingju_daoist.png",
+          "gitBlob": "85f6bf075cb68f4721ce2aeb953e78cf196fc36d",
+          "bytes": 735196
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_scroll_bottom_decor.png",
+          "gitBlob": "a592e3fd535003c653ea3203ff4e4e6854cab05e",
+          "bytes": 717224
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_shishen_decor.png",
+          "gitBlob": "29bcda9f6e240229cf45464bc2191906c3288587",
+          "bytes": 782003
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_sizhu_frame.png",
+          "gitBlob": "0f4d6c83e67ca13119826a58c1a7850978a48b41",
+          "bytes": 467462
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_song_shanshui_banner.png",
+          "gitBlob": "17cffeade86d3335ab570f873e56f861165596e1",
+          "bytes": 3271463
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_wuxing_huo.png",
+          "gitBlob": "91184e085a20af86c20080e247bcdde451cd0b6f",
+          "bytes": 1201799
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_wuxing_jin.png",
+          "gitBlob": "91854d5796a1b27c94302eb9b26fa6dfd7f03ced",
+          "bytes": 1174328
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_wuxing_mu.png",
+          "gitBlob": "733c2e0622504b6872900e3bec11c5f9e4e1ab5a",
+          "bytes": 1332519
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_wuxing_shui.png",
+          "gitBlob": "24a2fb4b11e86128afa2472a4fde6df3f77d53e6",
+          "bytes": 1484509
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_bazi_wuxing_tu.png",
+          "gitBlob": "8fcdd275b8f84f386447b77dbc598f66ce18db9d",
+          "bytes": 1204261
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_chibi_guanxing.png",
+          "gitBlob": "801251b2fe911df133cba4702513e8e92fcb9cca",
+          "bytes": 834785
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_celadon_card.png",
+          "gitBlob": "4da63bf3cbe7e933b4c75a7ff05fbb04d1aa527a",
+          "bytes": 347341
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_direction_guide.png",
+          "gitBlob": "5919b470eecaa0e8e99c0a7ddf302c061cfd1ab7",
+          "bytes": 1319386
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_dragon_vein.png",
+          "gitBlob": "e55f826ee6f38532d19d9a9de4b3cbd9819d5932",
+          "bytes": 815671
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_floorplan_empty.png",
+          "gitBlob": "e574ae025a049cff9da338c7bd8773cfd279f72a",
+          "bytes": 1122676
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_header_banner.png",
+          "gitBlob": "ec8a64a23699ac335463212f525aa698dbe7c014",
+          "bytes": 3019209
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_home_env.png",
+          "gitBlob": "c0315dd3236454116d2966c6eb78bc66c0928fe2",
+          "bytes": 740894
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_improvement.png",
+          "gitBlob": "7cb7cee72075c10e64bd66868412b8891466923e",
+          "bytes": 128048
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_landscape_footer.png",
+          "gitBlob": "6a9099d8f7d342655095cd65b33fc716b5b8c652",
+          "bytes": 113699
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_luopan_decor.png",
+          "gitBlob": "cae2d6f934f61bb0a585a555bb4b829f07ad86bc",
+          "bytes": 1764868
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_office_env.png",
+          "gitBlob": "13c50b8e04be15ecd832362cb7c141dce86fbe48",
+          "bytes": 814698
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_page_bg.png",
+          "gitBlob": "78281c9e83bc13d9b796818592839ea27419ab12",
+          "bytes": 1872079
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_fengshui_residence.png",
+          "gitBlob": "76f845cafd58a46999c1dd81c0910fafe24b3778",
+          "bytes": 897689
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_ai_sage.png",
+          "gitBlob": "e8c1e8ce5ad18356bf7cc27f168cbae92302595f",
+          "bytes": 876355
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_avatar_frame.png",
+          "gitBlob": "4b4c2ba85d7c2fd4e507766726020c1c757b731f",
+          "bytes": 817012
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_card_bazi.png",
+          "gitBlob": "39be199da7e350b0a34b29ebaacb2d82010867f3",
+          "bytes": 935202
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_card_fengshui.png",
+          "gitBlob": "6db40f6eb448bce7a2b192d9e87f9ae79930ab07",
+          "bytes": 1403017
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_card_qimen.png",
+          "gitBlob": "45227d89753c6a719e57b6d60befb2789d447434",
+          "bytes": 847265
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_card_ziwei.png",
+          "gitBlob": "66f5d61f0a1aa62f034e59d84f3b2307c23efc27",
+          "bytes": 1180229
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_fortune_sunrise.png",
+          "gitBlob": "799bac326d24a98a27b2d50120c148c841755257",
+          "bytes": 905041
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_gold_pro_badge_bg.png",
+          "gitBlob": "c7e40bfc68879295f1589caaab2156dee0f1fb70",
+          "bytes": 409361
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_header_bg.png",
+          "gitBlob": "e15c8571b3a2d04551182c46dc20851ca5d86f2a",
+          "bytes": 3263946
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_shanshui_bottom_decor.png",
+          "gitBlob": "e8c1fb99ce9deb0128b81c2c8da22ebc9d667b8a",
+          "bytes": 947439
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_theme_career.png",
+          "gitBlob": "15fc636feaadcba9db8552889b2819197980e875",
+          "bytes": 2909969
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_theme_general.png",
+          "gitBlob": "08b31b92316d4567009fcf102a3247a676575de0",
+          "bytes": 2608767
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_theme_improvement.png",
+          "gitBlob": "0f638f1bb634462ce1344ef9200ed2bb78da257a",
+          "bytes": 2351368
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_theme_relation.png",
+          "gitBlob": "1a3fa00943568ea66d0af071c6efc5b212e2e3cb",
+          "bytes": 2190482
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_theme_wealth.png",
+          "gitBlob": "dc1dadd145a547215230b540f8c017f734daad76",
+          "bytes": 2572413
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_theme_wellness.png",
+          "gitBlob": "59efd67ff6f834171fd5e75f4ba37cf5b3250035",
+          "bytes": 2566462
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_tools_decor.png",
+          "gitBlob": "b0d42ddff23bfa561405954a84d4e38fc437e70f",
+          "bytes": 835959
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_home_xuan_paper_card_bg.png",
+          "gitBlob": "f77e020c175111977b0f74e20798ffb04e4d7501",
+          "bytes": 1106674
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_bronze_card_bg.png",
+          "gitBlob": "ea9b9d88b57af9ee83a85d82b8278c66070a4ee2",
+          "bytes": 1619484
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_bronze_corner.png",
+          "gitBlob": "f73060ca59e5e1f63c39bf96934497c52eaab36b",
+          "bytes": 456736
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_compass_decor.png",
+          "gitBlob": "cdc2c30a278544a8e69788a402002811764a467a",
+          "bytes": 1781153
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_dark_bronze_bg.png",
+          "gitBlob": "dbd56a59c51a58d987b3c3c2bdd3dee952083052",
+          "bytes": 1609355
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_footer.png",
+          "gitBlob": "bc7164f0256e802304e01cf21983e47dda784526",
+          "bytes": 96546
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_gold_bagua_decor.png",
+          "gitBlob": "1698a1de4e6423e1bf7d13460a868e93bafd1a59",
+          "bytes": 1131699
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_header_banner.png",
+          "gitBlob": "89891c1ae8b5aa0bc0837396222cb24cb8fd38f2",
+          "bytes": 2745705
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_hour_fortune.png",
+          "gitBlob": "cc1eb9dc3eee971b27b49fe2f426817ac38206c8",
+          "bytes": 1316054
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_nine_grid_frame.png",
+          "gitBlob": "f6e21647cf2a99e24658ad41d4a5e97f4b63cc46",
+          "bytes": 455377
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_strategist_daoist.png",
+          "gitBlob": "19e82b085a6433d2cd2397a0c024f04c34c7c429",
+          "bytes": 894220
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_strategy_book.png",
+          "gitBlob": "8ea60a9073f3889bbe1708b2d567ff223d40e784",
+          "bytes": 854457
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_qimen_talisman_decor.png",
+          "gitBlob": "3daf8a25079cede7c01a4987d5e3d298e073f4a2",
+          "bytes": 711481
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_bamboo.png",
+          "gitBlob": "ae2f63641fdee59b2d19aec41875ece06a84c49d",
+          "bytes": 907479
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_cloud.png",
+          "gitBlob": "616d656cf5fa906ced898feffc743359a4ce09f3",
+          "bytes": 123749
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_corner.png",
+          "gitBlob": "9ff746b9ee3dc2911c2f4ceed63e37edecf6e4a1",
+          "bytes": 84313
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_crane.png",
+          "gitBlob": "b86c9a7b93c38029a9c627596074dae4464792af",
+          "bytes": 806877
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_divider.png",
+          "gitBlob": "07df1e050ca537b0234fd3f431933d568798db80",
+          "bytes": 16141
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_paper.png",
+          "gitBlob": "5613d3d2a8e72eb443342719fc7b0f913a8d95a6",
+          "bytes": 1371410
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_pine.png",
+          "gitBlob": "24f9cf204ef6ea940430d7f3a178d9c09dd3e4e1",
+          "bytes": 1136818
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_shared_wave.png",
+          "gitBlob": "ec0b05eb4100567c40026776eaa103e770d162aa",
+          "bytes": 115969
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_ai_advisor.png",
+          "gitBlob": "6f744862e3d2cb15413cbd3bfa92e471d7c16ce0",
+          "bytes": 1335071
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_armillary_header.png",
+          "gitBlob": "7a07a0a9a4c4f27249071568b0f13c77c7f6dc01",
+          "bytes": 1028950
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_footer.png",
+          "gitBlob": "f21f8185dc8397050fac8ba69ae65136d4570f85",
+          "bytes": 415921
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_luck_cycle.png",
+          "gitBlob": "d822cfdf0a954903f07d436c7e0c0ba8cb4eac6b",
+          "bytes": 632828
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_orbit_ring_decor.png",
+          "gitBlob": "a22f4f6952415d025215c1155a2fd3bdb37488d2",
+          "bytes": 150918
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_palace_center.png",
+          "gitBlob": "42f3298c66211c5fcef7b3cbd4959ae1bba545b9",
+          "bytes": 1637113
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_star_card_bg.png",
+          "gitBlob": "d0da35f2a5fb8c7bc708ed5251cc1f106dc71c92",
+          "bytes": 1009303
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_star_corner.png",
+          "gitBlob": "51aabb1f1806fe0ef5a9ec6ef2b67591c9fb0622",
+          "bytes": 406493
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_star_interpretation.png",
+          "gitBlob": "a286d3f3e2cf9be06d7e29e96e8cad5430ca8dd2",
+          "bytes": 1257320
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_starry_page_bg.png",
+          "gitBlob": "aeb5afa0ba3184a639ea40321b41574604b011d1",
+          "bytes": 2679409
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_stars_decor.png",
+          "gitBlob": "51a33497667561bbe69e57abddaacb4b5a80935c",
+          "bytes": 26799
+        },
+        {
+          "path": "Resources/V3Art/lv_gemini_ziwei_three_harmony.png",
+          "gitBlob": "3b58d0fae4471d65694b4340aa1d5fb5f8b32950",
+          "bytes": 1348451
+        },
+        {
+          "path": "Resources/V3Art/lv_home_bazi_repaired.png",
+          "gitBlob": "0850ff8bf089fddb94eec15d0d8c67bafdf39e55",
+          "bytes": 2560306
+        },
+        {
+          "path": "Resources/V3Art/lv_home_fengshui_repaired.png",
+          "gitBlob": "ed4824bcf9edb7961edf5d2de5a28b1b0ad2ac79",
+          "bytes": 2470762
+        },
+        {
+          "path": "Resources/V3Art/lv_home_qimen_repaired.png",
+          "gitBlob": "fd484009443b3a2b1b6f7e2b581fd100ecc86b0e",
+          "bytes": 2667008
+        },
+        {
+          "path": "Resources/V3Art/lv_home_ziwei_repaired.png",
+          "gitBlob": "dcd581b7feb704e9e016b8c8185c0818c5e00621",
+          "bytes": 2538979
+        },
+        {
+          "path": "Resources/V3Art/lv_qimen_background.png",
+          "gitBlob": "7393c21109341da7292f7d446bf1a9f1ecb97eb7",
+          "bytes": 849393
+        },
+        {
+          "path": "Resources/V3Art/lv_qimen_header_redraw.png",
+          "gitBlob": "b868578acdce8aab0f4a2650cecb334028ff18b1",
+          "bytes": 522108
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_cloud.png",
+          "gitBlob": "454bf9f710eff9f17711d574a7bb691e18a97476",
+          "bytes": 146457
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_divider.png",
+          "gitBlob": "ffee62673faf5cd644812c895133b096578a9b6f",
+          "bytes": 1102
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_gold_corner.png",
+          "gitBlob": "2f08c00fa20001cbc7226a157a14029d100e171a",
+          "bytes": 8202
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_paper.png",
+          "gitBlob": "ad2dca4ca15b5087f260324d7fbca1db18a98e05",
+          "bytes": 849000
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_seal.png",
+          "gitBlob": "d454cd4095d4daf1f78bf4d989a07bfd36ab7f44",
+          "bytes": 2926
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_wave.png",
+          "gitBlob": "63686617f8e98354bf92096b6188f6bf375fc0ae",
+          "bytes": 489823
+        },
+        {
+          "path": "Resources/V3Art/lv_shared_wave_redraw.png",
+          "gitBlob": "59eff0b6a7977ecc7639d501431b8eea444cb4e7",
+          "bytes": 486215
+        },
+        {
+          "path": "Resources/V3Art/lv_ziwei_armillary_redraw.png",
+          "gitBlob": "7e888100ea360290303c8c1335212150b851210b",
+          "bytes": 988508
+        },
+        {
+          "path": "Resources/V3Art/lv_ziwei_palace_center_redraw.png",
+          "gitBlob": "14910c60ba2b844649f445377d78dd884d5c4ba4",
+          "bytes": 652755
+        },
+        {
+          "path": "Resources/V3Art/lv_ziwei_panel_texture.png",
+          "gitBlob": "45eab2458a06bf2837e757b73066bb764fa47991",
+          "bytes": 480384
+        },
+        {
+          "path": "Resources/V3Art/lv_ziwei_sky.png",
+          "gitBlob": "cab1872d9633a5d1a8a3c4c63a7e57394f87d460",
+          "bytes": 6199143
+        }
+      ]
+    },
+    "posterArt": {
+      "count": 60,
+      "bytes": 71593881,
+      "files": [
+        {
+          "path": "Resources/V5Artwork/v5-celadon-book-cover-art.png",
+          "gitBlob": "948c8f031033cc0dc83a21147141c27f28f58b3d",
+          "bytes": 2302325
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-emblem.png",
+          "gitBlob": "85b73799573c6bc7eb71868c35c90713986d2a51",
+          "bytes": 1778757
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-flourish.png",
+          "gitBlob": "96ec5b6c4a3ee6ccfeba573d226f02f808d03fa2",
+          "bytes": 48743
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-glyph-bazi.png",
+          "gitBlob": "1479852d21def41506ecf5df3be24b940910b163",
+          "bytes": 1445049
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-glyph-face.png",
+          "gitBlob": "5a356d20ea198d60de3a22303fe65871fe922fbc",
+          "bytes": 1348194
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-glyph-palm.png",
+          "gitBlob": "85e3a00421d091f0ea7db59d904a3b64381b697a",
+          "bytes": 885341
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-glyph-survey.png",
+          "gitBlob": "4af80af7779c301f42d5dd3001723fcf25e9b936",
+          "bytes": 1431590
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-glyph-ziwei.png",
+          "gitBlob": "ae4a192a05929ba2b73af2f2f0f16050f6529520",
+          "bytes": 1188404
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-landscape.png",
+          "gitBlob": "a36c3a5a20f17c99dfc6bd8f758a21523d1b7ad6",
+          "bytes": 1001717
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-nav-home.png",
+          "gitBlob": "2becdf66e02d7f774c6cc38dfe3b713e4324727c",
+          "bytes": 32479
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-nav-measure.png",
+          "gitBlob": "37e70f4ecffb6aaaf60798b72fc717ebec2c1bc5",
+          "bytes": 38641
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-nav-profiles.png",
+          "gitBlob": "f9e434d9def79ba7daf8a6ac548fb96b0a235b67",
+          "bytes": 35825
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-nav-reports.png",
+          "gitBlob": "f1d24ee10087b33d08e392f4014fc9341a11d2fb",
+          "bytes": 53743
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-person-object.png",
+          "gitBlob": "e6ab42f38d71b2aeec7284245b48ac0bec77ea76",
+          "bytes": 1852955
+        },
+        {
+          "path": "Resources/V5Artwork/v5-celadon-texture.png",
+          "gitBlob": "6b6b84d77fc75655d58848a1aaf61d3f43101eaa",
+          "bytes": 1810490
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-book-cover-art.png",
+          "gitBlob": "d8672b42f9f95a246740c862dfca09fc5e93747e",
+          "bytes": 3587614
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-emblem.png",
+          "gitBlob": "b133641081470f453276e02855007ab5c61c6a8a",
+          "bytes": 2727848
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-flourish.png",
+          "gitBlob": "21b43fb605db09d142a9d6f8925f2e41325125d2",
+          "bytes": 46006
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-glyph-bazi.png",
+          "gitBlob": "94fcebd6911a698390d79139fd2a619709f759ce",
+          "bytes": 1979716
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-glyph-face.png",
+          "gitBlob": "f8fa1f0718b9990031b24a4ecc1bdbd15c79433d",
+          "bytes": 1873129
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-glyph-palm.png",
+          "gitBlob": "bb2e31d79debdbfd90ab408bf9e9ed57c5a3c46c",
+          "bytes": 1578778
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-glyph-survey.png",
+          "gitBlob": "46e35d2804a6a4442b6d0b021a1c1227d53fdb3f",
+          "bytes": 1908132
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-glyph-ziwei.png",
+          "gitBlob": "6b73bc77b4adb2a59f344583b30f25ef13f175b4",
+          "bytes": 1999372
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-landscape.png",
+          "gitBlob": "3c2e552a0fc1ad4a724f9b53b37a326b159c66cd",
+          "bytes": 1263532
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-nav-home.png",
+          "gitBlob": "c29dc3a168c2608ed5f6c06b6c45269456fa1abd",
+          "bytes": 31052
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-nav-measure.png",
+          "gitBlob": "c2712b38671ebca7cd5040d97ea13e09873830ff",
+          "bytes": 41593
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-nav-profiles.png",
+          "gitBlob": "41d09e147985a1e0b313e15c93a6e79d9b80d6a8",
+          "bytes": 37444
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-nav-reports.png",
+          "gitBlob": "4b91cacf24b1d1b6f08a1f43433a3b9d4c5ad011",
+          "bytes": 46524
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-person-object.png",
+          "gitBlob": "8af5f3d77e1efc28fc81985ce9493c61636cce27",
+          "bytes": 2339164
+        },
+        {
+          "path": "Resources/V5Artwork/v5-collection-texture.png",
+          "gitBlob": "11997eede06963ef2f3fc5e8ad5a02aead4e44c5",
+          "bytes": 2969622
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-book-cover-art.png",
+          "gitBlob": "c4e234ea64eca937c8e785e68f965fd13dc15975",
+          "bytes": 2553118
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-emblem.png",
+          "gitBlob": "69f3beb47044a0113cc4ea9c0f40aaa82e32ac66",
+          "bytes": 1053092
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-flourish.png",
+          "gitBlob": "031ee14c661566f7d852b91202e73fd01df53447",
+          "bytes": 45248
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-glyph-bazi.png",
+          "gitBlob": "41ceb9505243119522551eee9848488938eba695",
+          "bytes": 1548671
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-glyph-face.png",
+          "gitBlob": "2e611bf79f2f842a5b310df93abcbaa92bc28dcb",
+          "bytes": 1303076
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-glyph-palm.png",
+          "gitBlob": "add2c998bcba1c2a7f2ad5c685b8fbb788cef14a",
+          "bytes": 1540294
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-glyph-survey.png",
+          "gitBlob": "a8042c38874d67f781782c55cd89d1c858987a90",
+          "bytes": 1420954
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-glyph-ziwei.png",
+          "gitBlob": "20a19ad9d45146ed8a91cfeba1138f1b138ab479",
+          "bytes": 1419810
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-landscape.png",
+          "gitBlob": "00c2dc3310b1098e1424f0265152e2ec34f8f827",
+          "bytes": 1079901
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-nav-home.png",
+          "gitBlob": "f6398a0662341da9cd22d5a30091680f75073c27",
+          "bytes": 26702
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-nav-measure.png",
+          "gitBlob": "36cda4f3927a08dcf98a02593ef100bbf90b2693",
+          "bytes": 39285
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-nav-profiles.png",
+          "gitBlob": "37f08ad81c0d61bc2c3af75e6f682cb311ef5d6c",
+          "bytes": 26294
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-nav-reports.png",
+          "gitBlob": "9d501086e1d8d083ce9aec8bb68e4a0ee7c86589",
+          "bytes": 36235
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-person-object.png",
+          "gitBlob": "451cf545a904c0a200b19990f2a3b84507a60f5d",
+          "bytes": 2231700
+        },
+        {
+          "path": "Resources/V5Artwork/v5-night-texture.png",
+          "gitBlob": "5063292212141eaf17ec4c5f89ca8de4366e0ce5",
+          "bytes": 3166492
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-book-cover-art.png",
+          "gitBlob": "3deee8c75cb99367caf12be33a34531ae15a123d",
+          "bytes": 2851418
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-emblem.png",
+          "gitBlob": "17f19b53dd9b81bba8c194f89d91a63b9444e87b",
+          "bytes": 1939545
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-flourish.png",
+          "gitBlob": "429038af89f2d0ca8c59eb66295347c39b524bf8",
+          "bytes": 47451
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-glyph-bazi.png",
+          "gitBlob": "d238bb91d4bf6f1ea027b0f4330545e7fd10d1b3",
+          "bytes": 1276006
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-glyph-face.png",
+          "gitBlob": "6f2c51e4caccf5b61451acdbaaf2d4c3e731f719",
+          "bytes": 1382263
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-glyph-palm.png",
+          "gitBlob": "ceb88b7fdc5f824944021ae575067f9898adecc2",
+          "bytes": 1046786
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-glyph-survey.png",
+          "gitBlob": "7b450735e727f02762a301c3027decdc7e12d171",
+          "bytes": 1327012
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-glyph-ziwei.png",
+          "gitBlob": "e8cd0b935164dac63a5913a734abd3f48a042d63",
+          "bytes": 804084
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-landscape.png",
+          "gitBlob": "efa9d020755d97009faca0d238c6ac3433bc1337",
+          "bytes": 982625
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-nav-home.png",
+          "gitBlob": "22c861f08cb0bd769bc1fd5a64796d493c1d1319",
+          "bytes": 35339
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-nav-measure.png",
+          "gitBlob": "bb736482f21ec28cefeead07d008c5fec5c40c2e",
+          "bytes": 40273
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-nav-profiles.png",
+          "gitBlob": "3e2d8d1eb3813186ccf11e467465d786759dba93",
+          "bytes": 35925
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-nav-reports.png",
+          "gitBlob": "6ba260973f941f9deb512e25e796acd13a471aa4",
+          "bytes": 30457
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-person-object.png",
+          "gitBlob": "bdeb0118473ba60e028b8a025bdfe8bf66b82ce8",
+          "bytes": 2273653
+        },
+        {
+          "path": "Resources/V5Artwork/v5-song-texture.png",
+          "gitBlob": "d08978f72a5c4d119c8c78d4f9662fd0404b26fb",
+          "bytes": 2346393
+        }
+      ]
+    },
+    "tests": {
+      "count": 70,
+      "bytes": 397812,
+      "files": [
+        {
+          "path": "Tests/AskConfidenceTests.swift",
+          "gitBlob": "50dcc0f9a595113066731a79e415624a6fe0639d",
+          "bytes": 1624
+        },
+        {
+          "path": "Tests/AstroTests.swift",
+          "gitBlob": "10b66fbe816a59d58d5e6365908f9db6e810971c",
+          "bytes": 1628
+        },
+        {
+          "path": "Tests/BackupIntegrityTests.swift",
+          "gitBlob": "0854bd9f85135c363ced5c0c8f7f41c6b226baa2",
+          "bytes": 6984
+        },
+        {
+          "path": "Tests/BackupRestoreTests.swift",
+          "gitBlob": "9f65869e6e3aa2c937f564f8b3323590f07c8f96",
+          "bytes": 9806
+        },
+        {
+          "path": "Tests/CompassBearingResolverTests.swift",
+          "gitBlob": "4a97a07c87d941b825f2ec4e42d11d6f0117abba",
+          "bytes": 8022
+        },
+        {
+          "path": "Tests/CompassSourceLabelTests.swift",
+          "gitBlob": "f35bf71f2cc7e524beddac90885aafabe8070ebb",
+          "bytes": 1230
+        },
+        {
+          "path": "Tests/ExportCompassRegressionTests.swift",
+          "gitBlob": "d69c657d81a7dc241ed7fdbd5fff371037efd64a",
+          "bytes": 2201
+        },
+        {
+          "path": "Tests/FaceFiveEyesTests.swift",
+          "gitBlob": "7070a29516e69f350abe02ccdb58a10238699aec",
+          "bytes": 9268
+        },
+        {
+          "path": "Tests/GoldenChartsTests.swift",
+          "gitBlob": "6871170b9480f991949d7da1969aa6e61b8af61d",
+          "bytes": 2726
+        },
+        {
+          "path": "Tests/InterpretExpansionTests.swift",
+          "gitBlob": "e5389c56dcd59058c8a0a30b493f8cc13d4cba42",
+          "bytes": 2044
+        },
+        {
+          "path": "Tests/PalmAnchorTests.swift",
+          "gitBlob": "002348f59042521cefe4aaa7fcf53907b328ea28",
+          "bytes": 5849
+        },
+        {
+          "path": "Tests/PeopleStoreTests.swift",
+          "gitBlob": "117f02ef7595c3163fa4b9bf9cb337c1bca944d8",
+          "bytes": 5537
+        },
+        {
+          "path": "Tests/PersonCascadeTests.swift",
+          "gitBlob": "c1d35f2c4ef1add97f12a6228060b5eed1cda261",
+          "bytes": 9177
+        },
+        {
+          "path": "Tests/PersonIsolationTests.swift",
+          "gitBlob": "ef72047459e4278a5bd466ad2836d6677c14a97e",
+          "bytes": 4266
+        },
+        {
+          "path": "Tests/PersonUUIDIsolationTests.swift",
+          "gitBlob": "04c05754a54393c0257631bda20d70415e5f04a8",
+          "bytes": 10365
+        },
+        {
+          "path": "Tests/PosterBatch2OwnershipTests.swift",
+          "gitBlob": "04a129c6bbac6b407e5779957ef2c6e20c1a3d2b",
+          "bytes": 14917
+        },
+        {
+          "path": "Tests/PosterCanvasMatteTests.swift",
+          "gitBlob": "54cfbde4618d5f7e4e5ec5148f5530174c21cbfd",
+          "bytes": 4189
+        },
+        {
+          "path": "Tests/PosterDynamicSnapshotTests.swift",
+          "gitBlob": "4bf2f9f9a43268ffa3a93966b7b8bfc764d21714",
+          "bytes": 2919
+        },
+        {
+          "path": "Tests/PosterFamilyBitmapRegressionTests.swift",
+          "gitBlob": "d4af33788334ccb77bf5cbe14043b929ba1fe93b",
+          "bytes": 3116
+        },
+        {
+          "path": "Tests/PosterFamilyExportPathTests.swift",
+          "gitBlob": "ee53f3951c496a881ae246d37881f5c92b8fe482",
+          "bytes": 4939
+        },
+        {
+          "path": "Tests/PosterFormalExportTests.swift",
+          "gitBlob": "442bce8a0e2f8f98e836084aa80152340085fa5e",
+          "bytes": 14971
+        },
+        {
+          "path": "Tests/PosterLayoutTests.swift",
+          "gitBlob": "c4f6fe084c05ec635114aa378db0a05770d7f977",
+          "bytes": 1288
+        },
+        {
+          "path": "Tests/PosterOwnershipGatesTests.swift",
+          "gitBlob": "c3f8a0379d0fa3281941d76c6fc74cc2725d9c5b",
+          "bytes": 12506
+        },
+        {
+          "path": "Tests/PosterRealDataBindingTests.swift",
+          "gitBlob": "c2882f8cbdd7de07538d7b8f03d341a7cf8d3e5c",
+          "bytes": 7192
+        },
+        {
+          "path": "Tests/QimenTests.swift",
+          "gitBlob": "766e781fc87c4b3d50213206d571478a3fe4177d",
+          "bytes": 24990
+        },
+        {
+          "path": "Tests/ReadableExperienceTests.swift",
+          "gitBlob": "524d4f7fa398a9137d2aff7d6c849dbcf633b844",
+          "bytes": 5818
+        },
+        {
+          "path": "Tests/TiandeTests.swift",
+          "gitBlob": "70c1db99fcbc9102e2d3824e46a7be2057df666f",
+          "bytes": 2882
+        },
+        {
+          "path": "Tests/V3LockedContractTests.swift",
+          "gitBlob": "78b8085e597c611e2e10f31a8d0334b17fd7ab87",
+          "bytes": 3580
+        },
+        {
+          "path": "Tests/V5ArchitectureTests.swift",
+          "gitBlob": "3a0ec127afd87615cd0acd857dc3912ebd31cc22",
+          "bytes": 2817
+        },
+        {
+          "path": "Tests/V5ArtworkStoreTests.swift",
+          "gitBlob": "f5754442804c258b10685e628c999d37375e1729",
+          "bytes": 5562
+        },
+        {
+          "path": "Tests/V5BottomNavigationTests.swift",
+          "gitBlob": "2f0a83c7adb6afcb65efa8ba7e5fad495dcda1c0",
+          "bytes": 2073
+        },
+        {
+          "path": "Tests/V5BundledArtworkTests.swift",
+          "gitBlob": "8cc07f0a8391429f7d233c2edcaba98979b430be",
+          "bytes": 1759
+        },
+        {
+          "path": "Tests/V5FormalPDFExportTests.swift",
+          "gitBlob": "8d3a2f094cda7f87d5a25322fd956307cdb03cda",
+          "bytes": 4344
+        },
+        {
+          "path": "Tests/V5IPAInspectionTests.swift",
+          "gitBlob": "4f484408fcf7d1ff15533177d8f34d84122efeca",
+          "bytes": 11851
+        },
+        {
+          "path": "Tests/V5NativeStackOwnershipTests.swift",
+          "gitBlob": "63e4c8eba52f0f92499af6c1141d7afefa7413a1",
+          "bytes": 1578
+        },
+        {
+          "path": "Tests/V5NavigationPathIsolationTests.swift",
+          "gitBlob": "a1c08bbcdcee1803835cfce7485960c259969bf9",
+          "bytes": 683
+        },
+        {
+          "path": "Tests/V5PosterShareItemTests.swift",
+          "gitBlob": "14025e7abfda2cf17a32a85b930b5c35d06ee992",
+          "bytes": 2106
+        },
+        {
+          "path": "Tests/V5PublicationArtworkOpacityTests.swift",
+          "gitBlob": "c571dabe6bda406add677b9f0664f6d2c484cc44",
+          "bytes": 2430
+        },
+        {
+          "path": "Tests/V5PublicationSealBoundsTests.swift",
+          "gitBlob": "37c3970e2c79d8d0dbcb6ab157de406fbeeebb7e",
+          "bytes": 4393
+        },
+        {
+          "path": "Tests/V5PublicationStyleTests.swift",
+          "gitBlob": "8b1b394fab0b986790e2033286f08b93e455b739",
+          "bytes": 8211
+        },
+        {
+          "path": "Tests/V5ReportOwnershipTests.swift",
+          "gitBlob": "d410caff7130929567b3aa8c1a5156c879e7f16f",
+          "bytes": 2714
+        },
+        {
+          "path": "Tests/V5ThemePreferenceTests.swift",
+          "gitBlob": "94dacaf509735536cd5ddf72b540ad1e4f97b1a3",
+          "bytes": 1430
+        },
+        {
+          "path": "Tests/V5TypographyTests.swift",
+          "gitBlob": "23e893251767b083e343f5f07b3aca165b4fcaae",
+          "bytes": 1093
+        },
+        {
+          "path": "Tests/V5WorkThumbnailTests.swift",
+          "gitBlob": "d24215c16216f3d25945968387c3f10a9e046632",
+          "bytes": 5779
+        },
+        {
+          "path": "Tests/VerificationIsolationTests.swift",
+          "gitBlob": "c1da9387a235df41e4bdf6b626d2aa880618a373",
+          "bytes": 1739
+        },
+        {
+          "path": "Tests/YangrenPatternTests.swift",
+          "gitBlob": "ccae438d63e24305cdca7e83cac03b84d40cfa80",
+          "bytes": 2444
+        },
+        {
+          "path": "Tests/ZhuanwangTests.swift",
+          "gitBlob": "d78385980e817d4c8490e9e00d977f9fc8ac8583",
+          "bytes": 6889
+        },
+        {
+          "path": "Tests/ZiweiGoldenTests.swift",
+          "gitBlob": "92d5ed908bed04558f6435a25c2d77148e387585",
+          "bytes": 2508
+        },
+        {
+          "path": "Tests/ZuogongTests.swift",
+          "gitBlob": "30421af443046510cb0e3d26cadb8c71f9e1ce8f",
+          "bytes": 10170
+        },
+        {
+          "path": "Tests/golden_charts.json",
+          "gitBlob": "f96acd9953b780a8e0bf8964d44468f418362c0c",
+          "bytes": 12219
+        },
+        {
+          "path": "Tests/ziwei_golden.json",
+          "gitBlob": "1049858cc6c996b85020f67286517e1a645c23cf",
+          "bytes": 23240
+        },
+        {
+          "path": "UITests/NavigationSmokeTests.swift",
+          "gitBlob": "994de2ed4d4025d6476b40a7c56c7ca51d69ee36",
+          "bytes": 1946
+        },
+        {
+          "path": "UITests/PosterExportAcceptanceUITests.swift",
+          "gitBlob": "b2581be6ea39110b1e1233ea181e10022ed6ad9c",
+          "bytes": 13618
+        },
+        {
+          "path": "UITests/V3LockedNavigationUITests.swift",
+          "gitBlob": "b8ac947a3bcacf127c021852736b16b4e2443cd0",
+          "bytes": 1392
+        },
+        {
+          "path": "UITests/V3P0ExportUITests.swift",
+          "gitBlob": "9fccede80814f443a4fd84712b95945811fcda0a",
+          "bytes": 5404
+        },
+        {
+          "path": "UITests/V3P0PersonLifecycleUITests.swift",
+          "gitBlob": "96a665d42d1c0e7ede8d8dd1cc7d289a7a7388ee",
+          "bytes": 3988
+        },
+        {
+          "path": "UITests/V3P0QuickCreateUITests.swift",
+          "gitBlob": "52eab0f9f27082c0375d87eafa99549a7da13ae7",
+          "bytes": 1507
+        },
+        {
+          "path": "UITests/V3P0ThemeUITests.swift",
+          "gitBlob": "198ce1bd767b1e70c0278389de7c86dcc9bb70ee",
+          "bytes": 1416
+        },
+        {
+          "path": "UITests/V3ReleaseCompatibilityUITests.swift",
+          "gitBlob": "490c613ec89e478226c580f1d1d89dc324194009",
+          "bytes": 6383
+        },
+        {
+          "path": "UITests/V3ReleaseEvidenceUITests.swift",
+          "gitBlob": "b7e52cdbefec494616b6bb5fe8f4aed6ecd17f54",
+          "bytes": 9957
+        },
+        {
+          "path": "UITests/V3ReleaseRemainingUITests.swift",
+          "gitBlob": "5ab30f4ebb4414770d7edcf6d75efd3e88c096b3",
+          "bytes": 4910
+        },
+        {
+          "path": "UITests/V5ArchiveCreationUITests.swift",
+          "gitBlob": "6aca4e99c4f51d5952787fb6fec9512c67a90500",
+          "bytes": 2394
+        },
+        {
+          "path": "UITests/V5HomeQuickCreateUITests.swift",
+          "gitBlob": "e0cbb2a53541329f4c78a470d5f19a4658eddb57",
+          "bytes": 1997
+        },
+        {
+          "path": "UITests/V5NavigationUITests.swift",
+          "gitBlob": "65b6d72b989bf883074118121ab9c6bd4b6434ba",
+          "bytes": 2199
+        },
+        {
+          "path": "UITests/V5PersonLifecycleUITests.swift",
+          "gitBlob": "2bb2c597b4d7678f6279f77ba8a012a155e6ea0c",
+          "bytes": 4255
+        },
+        {
+          "path": "UITests/V5PosterSharingUITests.swift",
+          "gitBlob": "ff197bcc4aa3b08a783bf7f6f943cd45345ea653",
+          "bytes": 4532
+        },
+        {
+          "path": "UITests/V5PublicationSharingUITests.swift",
+          "gitBlob": "93a9231c15fcfde6e1f8d63d2ca1278273cf728f",
+          "bytes": 2787
+        },
+        {
+          "path": "UITests/V5VisualAcceptanceTests.swift",
+          "gitBlob": "73db2e447be313d441f115f5430c83ca6a30a815",
+          "bytes": 3634
+        },
+        {
+          "path": "design/acceptance/PhysiognomyGuideTests.swift",
+          "gitBlob": "df5a15d4ecd7070736b01619f55f50046e72cf9d",
+          "bytes": 7298
+        },
+        {
+          "path": "design/acceptance/ProfileContextTests.swift",
+          "gitBlob": "21a7e12c025187130cc85a0fc68418acd0240bb0",
+          "bytes": 16129
+        }
+      ]
+    },
+    "buildAndQA": {
+      "count": 60,
+      "bytes": 816559,
+      "files": [
+        {
+          "path": ".github/workflows/build.yml",
+          "gitBlob": "c93a84b6c2f8106070c33bd9a64fe96b9db5adc8",
+          "bytes": 6975
+        },
+        {
+          "path": ".github/workflows/context-acceptance.yml",
+          "gitBlob": "919deb5fe62b9a0031375881f5ac8b7a2bfe1b57",
+          "bytes": 2238
+        },
+        {
+          "path": ".github/workflows/illustrated-acceptance.yml",
+          "gitBlob": "9bbe66c81bad9e19a01ddec20c7016d3070da7b0",
+          "bytes": 2271
+        },
+        {
+          "path": ".github/workflows/interpret-source-trust.yml",
+          "gitBlob": "8ab68ee0d44757415964880794ed460db78dec85",
+          "bytes": 1504
+        },
+        {
+          "path": ".github/workflows/ios-rc-acceptance.yml",
+          "gitBlob": "81bd4744fbb65c4a044cb71fc29d1d0ecb664539",
+          "bytes": 378
+        },
+        {
+          "path": ".github/workflows/p0-candidate.yml",
+          "gitBlob": "03437f5d2a512311518d6bb18dbcfd599e3d253f",
+          "bytes": 7078
+        },
+        {
+          "path": ".github/workflows/p0-guide-targeted.yml",
+          "gitBlob": "6b37ee9e3a58a823e21ee2424e789340536e0f29",
+          "bytes": 1509
+        },
+        {
+          "path": ".github/workflows/p0-profile-targeted.yml",
+          "gitBlob": "fbee4aae4b0185ab5e8b945b868012c9999145cb",
+          "bytes": 196
+        },
+        {
+          "path": ".github/workflows/p0-receipt-targeted.yml",
+          "gitBlob": "eda8f0968a167922b46a0eb1d4309fa92fad5958",
+          "bytes": 1462
+        },
+        {
+          "path": ".github/workflows/p0-share-targeted.yml",
+          "gitBlob": "a10c4671efcc41ae0a92ec238d0176547a8b3d49",
+          "bytes": 1979
+        },
+        {
+          "path": ".github/workflows/p1-native-poster-templates.yml",
+          "gitBlob": "5764c5551a23641506a482443056b4c6250f2ecb",
+          "bytes": 2791
+        },
+        {
+          "path": ".github/workflows/v3-full-visual.yml",
+          "gitBlob": "69c4e234a1e2454878f9fe391cf791dbff229e5e",
+          "bytes": 4571
+        },
+        {
+          "path": ".github/workflows/v3-locked.yml",
+          "gitBlob": "66e9b66b8d44b07acba9cdc4d940eb1359d08ab7",
+          "bytes": 3976
+        },
+        {
+          "path": ".github/workflows/v3-p0-candidate.yml",
+          "gitBlob": "c76b1aab225c4ae765cbd4505d90b40bee6658d3",
+          "bytes": 4258
+        },
+        {
+          "path": ".github/workflows/v3-release-compatibility.yml",
+          "gitBlob": "29b7839aca8f79e8a991c1a8c2cbed42bb76bacd",
+          "bytes": 4510
+        },
+        {
+          "path": ".github/workflows/v3-release-remaining.yml",
+          "gitBlob": "eba0bf693bcea5107fb373292f470a00cf5d71ac",
+          "bytes": 4297
+        },
+        {
+          "path": ".github/workflows/v3-visual-rebuild.yml",
+          "gitBlob": "677333b74e9e43be7515e10bd6f7ffe0127f6152",
+          "bytes": 4463
+        },
+        {
+          "path": ".github/workflows/v5-fidelity.yml",
+          "gitBlob": "e78a8d7cd23c5f077bebba58b9aebba285e25d09",
+          "bytes": 5354
+        },
+        {
+          "path": ".github/workflows/v5-native.yml",
+          "gitBlob": "e009fcc771bbda2d3f9b06f9fa172b2b9adf3360",
+          "bytes": 6477
+        },
+        {
+          "path": ".github/workflows/v5-visual.yml",
+          "gitBlob": "f9b525e5b84c0d40ff5c9ea45ecc5dd2fffba403",
+          "bytes": 6296
+        },
+        {
+          "path": "design/acceptance/PhysiognomyGuideTests.swift",
+          "gitBlob": "df5a15d4ecd7070736b01619f55f50046e72cf9d",
+          "bytes": 7298
+        },
+        {
+          "path": "design/acceptance/ProfileContextTests.swift",
+          "gitBlob": "21a7e12c025187130cc85a0fc68418acd0240bb0",
+          "bytes": 16129
+        },
+        {
+          "path": "design/ios-export-layout-study.json",
+          "gitBlob": "dfad0f07b2f2e9b360e8c6916b1095f82da34e35",
+          "bytes": 3285
+        },
+        {
+          "path": "design/ios-poster-dynamic-v1.json",
+          "gitBlob": "cc5a2d27c42152939a8e616a79235a8a5fa1308f",
+          "bytes": 2035
+        },
+        {
+          "path": "design/package_ui_evidence.py",
+          "gitBlob": "01ef51f9044f594987313feea5814312840ad577",
+          "bytes": 871
+        },
+        {
+          "path": "design/qa/InterpretSourceLabelPolicyCheck.swift",
+          "gitBlob": "b9db94e68d326f8de76af03aaca598c66845632b",
+          "bytes": 2615
+        },
+        {
+          "path": "design/run_context_acceptance.py",
+          "gitBlob": "c39860d754e3be51831adb80b6240b8d7688f1bb",
+          "bytes": 12645
+        },
+        {
+          "path": "design/run_poster_render_qa.py",
+          "gitBlob": "ed29b1f405bc8bec30b739e925ebbf80248cb36e",
+          "bytes": 3425
+        },
+        {
+          "path": "design/tokens-v6.json",
+          "gitBlob": "2c491ebb2c30a20d6df1f05676e704d463d31df4",
+          "bytes": 1622
+        },
+        {
+          "path": "design/ui-patches-v6.json",
+          "gitBlob": "3416d2966977c277c553b9a4edfadd9c2a69d252",
+          "bytes": 358315
+        },
+        {
+          "path": "design/v3/asset-audit.json",
+          "gitBlob": "505cdf5cf4a36f3afee542d079054135ba2025f4",
+          "bytes": 95158
+        },
+        {
+          "path": "design/v3/checkpoint.json",
+          "gitBlob": "34a497233feed6bb22ee9c09ef50fee622b41d44",
+          "bytes": 2369
+        },
+        {
+          "path": "design/v3/locked-tokens.json",
+          "gitBlob": "6dfa94b60909db5585fc428bc07e40865cdb4eb0",
+          "bytes": 1074
+        },
+        {
+          "path": "design/v3/locked-visual-rebuild-kit.json",
+          "gitBlob": "d16764c3634326abd88c20425cdb5e47d26e4547",
+          "bytes": 34085
+        },
+        {
+          "path": "design/v3/material-provenance.json",
+          "gitBlob": "a132a6c7cb0459054cf13ca8abe46f6f7e17d34b",
+          "bytes": 606
+        },
+        {
+          "path": "design/v3/new-file-blobs.json",
+          "gitBlob": "cba3e2cb7c99ea344966b917c8ee912be23bd991",
+          "bytes": 14645
+        },
+        {
+          "path": "design/v3/repaired-art.json",
+          "gitBlob": "365c6ab7d46feb17bdcc754fa6133a184debd634",
+          "bytes": 1990
+        },
+        {
+          "path": "design/v3/route-inventory.csv",
+          "gitBlob": "61a1ae32be76c7150fae8f69b7dfcf3d56d8de81",
+          "bytes": 37165
+        },
+        {
+          "path": "design/v3/verify_integration.py",
+          "gitBlob": "0b58921609d39281159f3531ea8f23a7a09caaf1",
+          "bytes": 1925
+        },
+        {
+          "path": "design/v5/artwork-source/audit_actual_alpha.py",
+          "gitBlob": "3c99f3c928c7cb0834546fa8d4283344c3e537a0",
+          "bytes": 1254
+        },
+        {
+          "path": "design/v5/artwork-source/generation-provenance.json",
+          "gitBlob": "3d5aed86e3c379ef38e5c2875a1c4330dbebfef4",
+          "bytes": 28937
+        },
+        {
+          "path": "design/v5/artwork-source/remaining-generation-specs.json",
+          "gitBlob": "3cc3bf8d4af583ef29826e8aafcecd52a4418d78",
+          "bytes": 9776
+        },
+        {
+          "path": "design/v5/artwork-source/render_original_navigation.py",
+          "gitBlob": "e16d0cb238e441caa80350d31780e89f00d199d6",
+          "bytes": 10521
+        },
+        {
+          "path": "design/v5/asset-manifest.json",
+          "gitBlob": "3a4deb3329900b0d894db29c5086df143036a01d",
+          "bytes": 21177
+        },
+        {
+          "path": "design/v5/font-provenance.json",
+          "gitBlob": "11c098fd930e1e9a751077e9ebc158ec27dc65e3",
+          "bytes": 2372
+        },
+        {
+          "path": "design/v5/inspect_pdfkit.swift",
+          "gitBlob": "d61de19a62e0417f0520b73af663db6c3056b03a",
+          "bytes": 1205
+        },
+        {
+          "path": "design/v5/package_visual_evidence.py",
+          "gitBlob": "4dd466ef12fc6cb7985fe6549f944a608f56520b",
+          "bytes": 2150
+        },
+        {
+          "path": "design/v5/png_artwork.py",
+          "gitBlob": "ef434e94cc0c9fa99ad0b94c62d5d7681931e2b3",
+          "bytes": 5006
+        },
+        {
+          "path": "design/v5/test_artwork_validation.py",
+          "gitBlob": "7a09edf1f0d0c0f4ac8cccbc209d0c19cb7912f4",
+          "bytes": 3110
+        },
+        {
+          "path": "design/v5/ui-bridges.json",
+          "gitBlob": "aefbd4f480f5bac2215e27b608265ed84126e4b6",
+          "bytes": 6255
+        },
+        {
+          "path": "design/v5/verify_artwork.py",
+          "gitBlob": "3ea8f06e27cc2fde1c8c186db8a918378b147579",
+          "bytes": 2647
+        },
+        {
+          "path": "design/v5/verify_ipa.py",
+          "gitBlob": "eee1f7d404968e7e27398573a89429d271f50eb7",
+          "bytes": 5228
+        },
+        {
+          "path": "design/v5/visual-fixture.json",
+          "gitBlob": "198ad883b119b32abf872e448c4e74ac50a87037",
+          "bytes": 265
+        },
+        {
+          "path": "design/verify_archive_outputs.py",
+          "gitBlob": "a40079aba1ff0a699de36eff7e90459fc8a7ce2c",
+          "bytes": 4948
+        },
+        {
+          "path": "design/verify_downloaded_release.py",
+          "gitBlob": "da3e9dbe5021aea946e99ac9a72e4e09281c182f",
+          "bytes": 8352
+        },
+        {
+          "path": "design/verify_report_receipts.swift",
+          "gitBlob": "8d6b7b251ce2c8437e35cc7e252952645abb2061",
+          "bytes": 1486
+        },
+        {
+          "path": "design/verify_report_text.swift",
+          "gitBlob": "e572d920fa35ac0f28ee65ee59ed8b98e0af202b",
+          "bytes": 4844
+        },
+        {
+          "path": "design/verify_v6.py",
+          "gitBlob": "9cbbe805f8e9cac1c95932c47ceb8ffdaaadc482",
+          "bytes": 23840
+        },
+        {
+          "path": "design/verify_web_source.py",
+          "gitBlob": "82b5f13410c9a25cbe7ed3c99959633006991fd2",
+          "bytes": 746
+        },
+        {
+          "path": "project.yml",
+          "gitBlob": "ea234dbda3fe247097bce3bac9fb7241345e4e81",
+          "bytes": 2600
+        }
+      ]
+    },
+    "otherResources": {
+      "count": 45,
+      "bytes": 28326264,
+      "files": [
+        {
+          "path": "Resources/PosterDesignPreviews/PosterConceptBazi.jpg",
+          "gitBlob": "530227d387a88685055dd801d9f1c92d16b4795c",
+          "bytes": 318474
+        },
+        {
+          "path": "Resources/PosterDesignPreviews/PosterConceptPalm.jpg",
+          "gitBlob": "90add3b72576d4fe3f893796dd23ed403e9c8e0d",
+          "bytes": 276977
+        },
+        {
+          "path": "Resources/PosterDesignPreviews/PosterConceptPremium.jpg",
+          "gitBlob": "0cbf272c127ff4e9c26e65757efdf83ad1c4a092",
+          "bytes": 279426
+        },
+        {
+          "path": "Resources/PosterDesignPreviews/PosterConceptZiwei.jpg",
+          "gitBlob": "ef4432dc0f9948ebf7922a14356e3d7207275357",
+          "bytes": 332493
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/Contents.json",
+          "gitBlob": "f223229d3bb31f7cb8bd5ca05dec684d49f13a18",
+          "bytes": 40
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_bazi_header_redraw.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_bazi_header_redraw.imageset/asset.png",
+          "gitBlob": "82887659b1754b53b226aa1f1fae43209a286e17",
+          "bytes": 532199
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_fengshui_header_redraw.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_fengshui_header_redraw.imageset/asset.png",
+          "gitBlob": "a62bb1582700efb64781b0e6d65bca765cab0d7d",
+          "bytes": 876433
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_bazi_repaired.imageset/Contents.json",
+          "gitBlob": "76d9212e1ad303e114fd4ca048e0db5a9c9edf28",
+          "bytes": 120
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_bazi_repaired.imageset/lv_home_bazi_repaired.png",
+          "gitBlob": "0850ff8bf089fddb94eec15d0d8c67bafdf39e55",
+          "bytes": 2560306
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_fengshui_repaired.imageset/Contents.json",
+          "gitBlob": "4f6c70289b95e2305a476694abee252ccbc42298",
+          "bytes": 124
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_fengshui_repaired.imageset/lv_home_fengshui_repaired.png",
+          "gitBlob": "ed4824bcf9edb7961edf5d2de5a28b1b0ad2ac79",
+          "bytes": 2470762
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_qimen_repaired.imageset/Contents.json",
+          "gitBlob": "cb14deacc53df1baa90c376b4f2f7a12aec974d1",
+          "bytes": 121
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_qimen_repaired.imageset/lv_home_qimen_repaired.png",
+          "gitBlob": "fd484009443b3a2b1b6f7e2b581fd100ecc86b0e",
+          "bytes": 2667008
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_ziwei_repaired.imageset/Contents.json",
+          "gitBlob": "7dfbe02e85a41dd1086a2cb362f12ba3a1757379",
+          "bytes": 121
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_home_ziwei_repaired.imageset/lv_home_ziwei_repaired.png",
+          "gitBlob": "dcd581b7feb704e9e016b8c8185c0818c5e00621",
+          "bytes": 2538979
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_qimen_background.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_qimen_background.imageset/asset.png",
+          "gitBlob": "7393c21109341da7292f7d446bf1a9f1ecb97eb7",
+          "bytes": 849393
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_qimen_header_redraw.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_qimen_header_redraw.imageset/asset.png",
+          "gitBlob": "b868578acdce8aab0f4a2650cecb334028ff18b1",
+          "bytes": 522108
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_cloud.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_cloud.imageset/asset.png",
+          "gitBlob": "454bf9f710eff9f17711d574a7bb691e18a97476",
+          "bytes": 146457
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_divider.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_divider.imageset/asset.png",
+          "gitBlob": "ffee62673faf5cd644812c895133b096578a9b6f",
+          "bytes": 1102
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_gold_corner.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_gold_corner.imageset/asset.png",
+          "gitBlob": "2f08c00fa20001cbc7226a157a14029d100e171a",
+          "bytes": 8202
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_paper.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_paper.imageset/asset.png",
+          "gitBlob": "ad2dca4ca15b5087f260324d7fbca1db18a98e05",
+          "bytes": 849000
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_seal.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_seal.imageset/asset.png",
+          "gitBlob": "d454cd4095d4daf1f78bf4d989a07bfd36ab7f44",
+          "bytes": 2926
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_wave.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_wave.imageset/asset.png",
+          "gitBlob": "63686617f8e98354bf92096b6188f6bf375fc0ae",
+          "bytes": 489823
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_wave_redraw.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_shared_wave_redraw.imageset/asset.png",
+          "gitBlob": "59eff0b6a7977ecc7639d501431b8eea444cb4e7",
+          "bytes": 486215
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_armillary_redraw.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_armillary_redraw.imageset/asset.png",
+          "gitBlob": "7e888100ea360290303c8c1335212150b851210b",
+          "bytes": 988508
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_palace_center_redraw.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_palace_center_redraw.imageset/asset.png",
+          "gitBlob": "14910c60ba2b844649f445377d78dd884d5c4ba4",
+          "bytes": 652755
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_panel_texture.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_panel_texture.imageset/asset.png",
+          "gitBlob": "45eab2458a06bf2837e757b73066bb764fa47991",
+          "bytes": 480384
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_sky.imageset/Contents.json",
+          "gitBlob": "0a25b652c22d5b85ea3915d63dbf838d17ab647d",
+          "bytes": 149
+        },
+        {
+          "path": "Resources/V3Artwork.xcassets/lv_ziwei_sky.imageset/asset.png",
+          "gitBlob": "cab1872d9633a5d1a8a3c4c63a7e57394f87d460",
+          "bytes": 6199143
+        },
+        {
+          "path": "Resources/V3Routes.json",
+          "gitBlob": "a50a10ea3446a017011d72a7d4ed7431538b5583",
+          "bytes": 35834
+        },
+        {
+          "path": "Resources/face_landmarker.task",
+          "gitBlob": "c50c845d113e02ac6e3627b8121db7fb9a35bb4b",
+          "bytes": 3758596
+        }
+      ]
+    },
+    "fontMetadataOnly": {
+      "count": 3,
+      "bytes": 49247637,
+      "files": [
+        {
+          "path": "Resources/Fonts/LICENSE-NotoSerifCJK.txt",
+          "gitBlob": "d952d62c065f3f35fb83a173496e90b21525aef3",
+          "bytes": 4301
+        },
+        {
+          "path": "Resources/Fonts/NotoSerifCJKsc-Regular.otf",
+          "gitBlob": "cba8a4783cc38574ac7cda52cae7d9b4241c07a5",
+          "bytes": 24543080
+        },
+        {
+          "path": "Resources/Fonts/NotoSerifCJKsc-SemiBold.otf",
+          "gitBlob": "41668d00fa67926d143544ddba2937b7d7f6fcf6",
+          "bytes": 24700256
+        }
+      ]
+    }
+  },
+  "status": {
+    "visualApproved": false,
+    "compiled": false,
+    "ipaAvailable": false
+  },
+  "notes": [
+    "Git tree metadata only, not full file downloads or decoder QA.",
+    "Font paths and hashes are inventory only; no separate distribution of font binaries.",
+    "Source dependencies require existing project.yml and full repository checkout.",
+    "Preserve frozen engines, old tests, golden data and 60 poster assets."
+  ]
+}
