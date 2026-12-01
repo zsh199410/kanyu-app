@@ -34,12 +34,14 @@ struct V3Panel<Content: View>: View {
 }
 struct V3Page<Content: View>: View {
     let module: V3Module
+    var scrollID: String? = nil
     @ViewBuilder let content: () -> Content
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12, content: content)
                 .padding(.horizontal, 14).padding(.bottom, 24)
         }
+        .modifier(V3ScrollIdentity(identifier: scrollID))
         .background(module.paper.ignoresSafeArea())
         .foregroundStyle(module.ink).tint(module.ink)
         .environment(\.v3Module, module)
@@ -102,5 +104,18 @@ struct V3Art: View {
                 guard !Task.isCancelled else { return }
                 image = decoded
             }
+    }
+}
+
+
+/// Identify the actual native scrolling surface, not a synthetic accessibility proxy.
+private struct V3ScrollIdentity: ViewModifier {
+    let identifier: String?
+    @ViewBuilder func body(content: Content) -> some View {
+        if let identifier {
+            content.accessibilityIdentifier(identifier)
+        } else {
+            content
+        }
     }
 }
