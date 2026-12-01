@@ -1,0 +1,73 @@
+{
+  "status": "PARTIAL_BINARY_TRANSFER_BLOCKED_NOT_RELEASE_READY",
+  "sourceCommit": "1f724ad17937132eba372ffe5b67bab9801483ee",
+  "recoveredArchives": [
+    {
+      "filename": "Sansu_V3_Precision_Production.zip",
+      "bytes": 10795460,
+      "sha256": "38dde8452beee6ffee78e8da7036418db83c44097ca5b546922a299b969441f8",
+      "entries": 158,
+      "zipCRC": "PASS",
+      "binaryTransfer": "PENDING"
+    },
+    {
+      "filename": "Sansu_V3_Reference_Closure.zip",
+      "bytes": 6005814,
+      "sha256": "583baf5833248d5fab1155f5b1bc6ebcb0a7b63b9044ef76adb1fb379bc86f73",
+      "entries": 16,
+      "zipCRC": "PASS",
+      "binaryTransfer": "PENDING"
+    },
+    {
+      "filename": "Sansu_V3_Ornament_Effects.zip",
+      "bytes": 599785,
+      "sha256": "7ee355d126fbb4f1ccdf5ae7c007f03c1126f0c1bacba05e355e3b88143c30bf",
+      "entries": 25,
+      "zipCRC": "PASS",
+      "binaryTransfer": "PENDING"
+    },
+    {
+      "filename": "Sansu_V3_Locked_References_20261201.zip",
+      "bytes": 1838198,
+      "sha256": "73851378d0825978d1a6c1e52235043a50f541c6e53dabce9b433ad3048ae8fc",
+      "entries": 7,
+      "zipCRC": "PASS",
+      "binaryTransfer": "PENDING"
+    }
+  ],
+  "verifiedAlreadyCommitted": [
+    {
+      "path": "Sources/V3PrecisionGeometry.swift",
+      "blob": "0ae315e3a955f23f24c9ff48700d39e1cc06ad88"
+    },
+    {
+      "path": "Sources/V3PrecisionPresentation.swift",
+      "blob": "231aeef52cf08e416514b4c58c6ade30aa4d1b10"
+    }
+  ],
+  "runtimeManifestMatching": 58,
+  "runtimeArtTreeCount": 94,
+  "missingNewArt": [
+    "R01_home_fan_chibi",
+    "R02_home_lotus",
+    "R03_home_plum_branch",
+    "R04_home_career_peak",
+    "R05_ziwei_moon_pavilion",
+    "R06_fengshui_interior",
+    "R07_cloud_corner_filigree",
+    "R08_nine_palace_overlay",
+    "R09_eight_direction_ring",
+    "R10_twentyfour_mountain_ring",
+    "R11_compass_dial_blank",
+    "R12_compass_needle",
+    "R13_celestial_sparkles",
+    "R14_relation_diamond",
+    "R15_celestial_inner_halo",
+    "R16_pro_badge_outline",
+    "R17_bazi_round_landscape",
+    "R18_bazi_blank_book_scroll",
+    "R19_home_golden_gourd",
+    "R20_ziwei_crane_cloudscape"
+  ],
+  "note": "New artwork blob hashes were not found in either ornament or material-refinement trees. Archive bytes not committed; do not mark all assets submitted. Source recovery and engineering-only packaging do not change formal release gates."
+}
