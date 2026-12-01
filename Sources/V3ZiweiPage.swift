@@ -16,9 +16,8 @@ struct V3ZiweiPage: View {
             if let chart, let person = owner, person == people.currentPerson {
                 Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
                     .accessibilityIdentifier("locked.ziwei.result.owner").accessibilityValue(person.id.uuidString)
-                V3VisualPair {
+                V3VisualPair(leadingRatio: 0.65) {
                     V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
-                        .frame(minWidth: typeSize.isAccessibilitySize ? 0 : 210)
                 } trailing: {
                     palaceDetail(chart)
                 }
@@ -96,7 +95,6 @@ struct V3ZiweiCircle: View {
         } else {
             GeometryReader { geo in
                 let side = min(geo.size.width, 440.0)
-                let radius = side * 0.39
                 let center = CGPoint(x: geo.size.width / 2, y: side / 2)
                 ZStack {
                     if !typeSize.isAccessibilitySize {
@@ -118,12 +116,43 @@ struct V3ZiweiCircle: View {
                         .allowsHitTesting(false)
                     ForEach(chart.palaces, id: \.branch) { palace in
                         let angle = Double(palace.branch - chart.mingGong) * .pi / 6 - .pi / 2
-                        choice(palace).frame(width: side * 0.22, height: side * 0.17)
-                            .position(x: center.x + radius * CGFloat(cos(angle)), y: center.y + radius * CGFloat(sin(angle)))
+                        sectorChoice(palace, angle: angle, side: side)
+                            .position(center)
                     }
                 }
             }.aspectRatio(1, contentMode: .fit)
         }
+    }
+    private func sectorChoice(_ palace: ZiweiPalace, angle: Double, side: CGFloat) -> some View {
+        let active = selected == palace.branch
+        let sector = V3PalaceSector(angle: angle)
+        let gold = V3Module.ziwei.gold
+        return Button { selected = palace.branch } label: {
+            ZStack {
+                sector
+                    .fill(active ? gold.opacity(0.26) : Color.clear)
+                sector
+                    .stroke(active ? gold : gold.opacity(0.55), lineWidth: active ? 1.7 : 0.6)
+                VStack(spacing: 1) {
+                    Text(palace.name + "宫")
+                        .font(.system(size: max(9, min(14, side * 0.052)), weight: .semibold, design: .serif))
+                    Text(palace.majors.isEmpty ? "无主星" : palace.majors.map(\.star).joined(separator: "·"))
+                        .font(.system(size: max(8, min(12, side * 0.044))))
+                        .lineLimit(2)
+                }
+                .multilineTextAlignment(.center)
+                .frame(width: side * 0.24)
+                .position(x: side * 0.5 + side * 0.38 * CGFloat(cos(angle)),
+                          y: side * 0.5 + side * 0.38 * CGFloat(sin(angle)))
+                .allowsHitTesting(false)
+            }
+            .frame(width: side, height: side)
+            .contentShape(sector)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(palace.name + "宫，" + (palace.majors.isEmpty ? "无主星" : palace.majors.map(\.star).joined(separator: "、")))
+        .accessibilityIdentifier("locked.ziwei.palace.\(palace.branch)")
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
     private func choice(_ palace: ZiweiPalace) -> some View {
         Button { selected = palace.branch } label: {
@@ -135,5 +164,23 @@ struct V3ZiweiCircle: View {
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityIdentifier("locked.ziwei.palace.\(palace.branch)")
             .accessibilityAddTraits(selected == palace.branch ? .isSelected : [])
+    }
+}
+
+
+/// Native annular hit region; real chart text remains separate from artwork.
+/// Twelve adjacent sectors share exact angular boundaries.
+private struct V3PalaceSector: Shape {
+    let angle: Double
+    func path(in rect: CGRect) -> Path {
+        let side = min(rect.width, rect.height)
+        let center = CGPoint(x: rect.midX, y: rect.midY)
+        let start = Angle(radians: angle - .pi / 12)
+        let end = Angle(radians: angle + .pi / 12)
+        var p = Path()
+        p.addArc(center: center, radius: side * 0.49, startAngle: start, endAngle: end, clockwise: false)
+        p.addArc(center: center, radius: side * 0.28, startAngle: end, endAngle: start, clockwise: true)
+        p.closeSubpath()
+        return p
     }
 }
