@@ -67,7 +67,7 @@ struct V3BaziPage: View {
                         }
                     }.id("chart")
                     if showOriginal {
-                        V3VisualPair {
+                        V3VisualPair(leadingRatio: 0.53) {
                             V3Panel { V3PillarTable(chart: chart) }
                         } trailing: {
                             V3Panel {
@@ -206,20 +206,58 @@ struct V3CurrentPersonCard: View {
 }
 struct V3PillarTable: View {
     let chart: BaziChart
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 6) {
             V3Heading(title: "四柱八字")
-            ScrollView(.horizontal) {
-                Grid(horizontalSpacing: 8, verticalSpacing: 9) {
-                    GridRow { Text("四柱"); ForEach(["年柱", "月柱", "日柱", "时柱"], id: \.self) { Text($0) } }.font(.caption.weight(.semibold))
-                    Divider()
-                    GridRow { Text("天干").font(.caption); ForEach(0..<4) { i in Text(String(chart.pillars[i].prefix(1))).font(V5Typography.song(.title, emphasis: true)).foregroundStyle(elementColor(String(chart.pillars[i].prefix(1)))) } }
-                    GridRow { Text("地支").font(.caption); ForEach(0..<4) { i in Text(String(chart.pillars[i].suffix(1))).font(V5Typography.song(.title, emphasis: true)) } }
-                    GridRow { Text("藏干").font(.caption); ForEach(0..<4) { i in Text(chart.hideGan[i].joined(separator: "\n")).font(.caption).multilineTextAlignment(.center) } }
-                    GridRow { Text("十神").font(.caption); ForEach(0..<4) { i in Text(chart.stemShiShen[i]).font(.caption) } }
-                }.frame(minWidth: 280).padding(.vertical, 6)
+            if typeSize.isAccessibilitySize {
+                ScrollView(.horizontal) { table(compact: false).frame(minWidth: 320) }
+            } else {
+                table(compact: true)
             }
         }
+    }
+    private func table(compact: Bool) -> some View {
+        Grid(horizontalSpacing: compact ? 2 : 8, verticalSpacing: compact ? 6 : 9) {
+            GridRow {
+                Text("四柱")
+                ForEach(["年柱", "月柱", "日柱", "时柱"], id: \.self) { Text($0) }
+            }.font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
+            Divider()
+            GridRow {
+                Text("天干").font(compact ? .caption2 : .caption)
+                ForEach(0..<4) { i in
+                    Text(String(chart.pillars[i].prefix(1)))
+                        .font(V5Typography.song(compact ? .title3 : .title, emphasis: true))
+                        .foregroundStyle(elementColor(String(chart.pillars[i].prefix(1))))
+                }
+            }
+            GridRow {
+                Text("地支").font(compact ? .caption2 : .caption)
+                ForEach(0..<4) { i in
+                    Text(String(chart.pillars[i].suffix(1)))
+                        .font(V5Typography.song(compact ? .title3 : .title, emphasis: true))
+                }
+            }
+            GridRow {
+                Text("藏干").font(compact ? .caption2 : .caption)
+                ForEach(0..<4) { i in
+                    Text(chart.hideGan[i].joined(separator: "\n"))
+                        .font(compact ? .caption2 : .caption)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            GridRow {
+                Text("十神").font(compact ? .caption2 : .caption)
+                ForEach(0..<4) { i in
+                    Text(chart.stemShiShen[i]).font(compact ? .caption2 : .caption)
+                        .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 5)
     }
     private func elementColor(_ stem: String) -> Color {
         guard let character = stem.first, let element = BaziTables.wx[character]?.0 else { return .primary }
@@ -235,15 +273,15 @@ struct V3ElementRing: View {
     var body: some View {
         if values.count == 5, values.allSatisfy({ $0.isFinite && $0 >= 0 }), values.reduce(0,+) > 0 {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) { ring; legend }
-                VStack(alignment: .leading) { ring; legend }
+                HStack(spacing: 6) { ring; legend }
+                VStack(alignment: .center, spacing: 5) { ring; legend }
             }
         } else { Text("五行数据暂不可用") }
     }
     private var ring: some View {
         Chart(0..<5, id: \.self) { i in
             SectorMark(angle: .value("占比", values[i]), innerRadius: .ratio(0.6), angularInset: 1).foregroundStyle(Self.colors[i])
-        }.frame(width: 130, height: 130).chartBackground { _ in Text("五行\n构成").font(V5Typography.song(.headline)).multilineTextAlignment(.center) }
+        }.frame(width: typeSize.isAccessibilitySize ? 130 : 92, height: typeSize.isAccessibilitySize ? 130 : 92).chartBackground { _ in Text("五行\n构成").font(V5Typography.song(.subheadline)).multilineTextAlignment(.center) }
             .accessibilityLabel("五行构成图")
     }
     private var legend: some View {
