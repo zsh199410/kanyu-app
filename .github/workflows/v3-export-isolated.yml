@@ -1,6 +1,8 @@
 name: V3 Export isolated method acceptance
 
 on:
+  push:
+    branches: [muse/v3-export-isolated-20261201]
   workflow_dispatch:
 
 permissions:
