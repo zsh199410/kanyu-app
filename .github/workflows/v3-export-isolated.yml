@@ -1,0 +1,158 @@
+name: V3 Export isolated method acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v3-export-isolated-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  export-poster:
+    name: poster testRealBaziPosterSaveAndRepeatedShare
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Product bytes identical to 1c41315
+        run: |
+          echo "product SHA: 1c41315c9a0c95f838be8f76340c6243bb64036f"
+          echo "verification HEAD: $(git rev-parse HEAD)"
+          git diff --exit-code 1c41315c9a0c95f838be8f76340c6243bb64036f -- . ':!.github/workflows/v3-export-isolated.yml'
+      - name: Frozen contracts and fixture integrity
+        run: |
+          python3 design/verify_v6.py
+          python3 design/v3/verify_integration.py
+          python3 design/verify_web_source.py
+          echo "f1cb1cac113924870d7cfd3f10778327ebfbf7be510e104804a6b48fb5c8ea68  design/v5/visual-fixture.json" | shasum -a 256 -c -
+      - name: Select toolchain and generate project
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+      - name: Compile all application and test targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          git rev-parse HEAD > build/commit.txt
+          xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/compile.log
+      - name: Run poster method on fresh simulator
+        shell: bash
+        run: |
+          set -uo pipefail
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print(next(x["identifier"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["identifier"].split(".")[-1].startswith("iOS-26")))')
+          DEST=$(xcrun simctl create "Kanyu Export poster" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$RUNTIME") || exit 1
+          xcrun simctl boot "$DEST" || exit 1
+          xcrun simctl bootstatus "$DEST" -b || exit 1
+          xcrun simctl install "$DEST" build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app || exit 1
+          CONTAINER=$(xcrun simctl get_app_container "$DEST" com.kanyu.survey data) || exit 1
+          test ! -f "$CONTAINER/Documents/people.json" || exit 1
+          mkdir -p "$CONTAINER/Documents"
+          cp design/v5/visual-fixture.json "$CONTAINER/Documents/people.json"
+          xcrun simctl privacy "$DEST" grant photos-add com.kanyu.survey || exit 1
+          rc=0
+          xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath "build/V3P0ExportPoster.xcresult" -parallel-testing-enabled NO "-only-testing:KanyuUITests/V3P0ExportUITests/testRealBaziPosterSaveAndRepeatedShare" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee "build/V3P0ExportPoster.log" || rc=$?
+          printf '%s %s\n' "KanyuUITests/V3P0ExportUITests/testRealBaziPosterSaveAndRepeatedShare" "$rc" >> build/suite-status.txt
+          xcrun simctl shutdown "$DEST" || true
+          xcrun simctl delete "$DEST" || true
+          exit "$rc"
+      - name: Preserve raw results and actual screenshots
+        if: always()
+        run: |
+          mkdir -p build/screenshots
+          for bundle in build/*.xcresult; do
+            [ -d "$bundle" ] || continue
+            name=$(basename "$bundle" .xcresult)
+            xcrun xcresulttool export attachments --path "$bundle" --output-path "build/screenshots/$name" || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-export-isolated-poster-${{ github.sha }}
+          path: |
+            build/*.log
+            build/*.txt
+            build/*.xcresult
+            build/screenshots
+          retention-days: 14
+
+  export-pdf:
+    name: pdf testRealPDFGenerationPreviewAndShare
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Product bytes identical to 1c41315
+        run: |
+          echo "product SHA: 1c41315c9a0c95f838be8f76340c6243bb64036f"
+          echo "verification HEAD: $(git rev-parse HEAD)"
+          git diff --exit-code 1c41315c9a0c95f838be8f76340c6243bb64036f -- . ':!.github/workflows/v3-export-isolated.yml'
+      - name: Frozen contracts and fixture integrity
+        run: |
+          python3 design/verify_v6.py
+          python3 design/v3/verify_integration.py
+          python3 design/verify_web_source.py
+          echo "f1cb1cac113924870d7cfd3f10778327ebfbf7be510e104804a6b48fb5c8ea68  design/v5/visual-fixture.json" | shasum -a 256 -c -
+      - name: Select toolchain and generate project
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+      - name: Compile all application and test targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          git rev-parse HEAD > build/commit.txt
+          xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/compile.log
+      - name: Run PDF method on fresh simulator
+        shell: bash
+        run: |
+          set -uo pipefail
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print(next(x["identifier"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["identifier"].split(".")[-1].startswith("iOS-26")))')
+          DEST=$(xcrun simctl create "Kanyu Export pdf" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$RUNTIME") || exit 1
+          xcrun simctl boot "$DEST" || exit 1
+          xcrun simctl bootstatus "$DEST" -b || exit 1
+          xcrun simctl install "$DEST" build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app || exit 1
+          CONTAINER=$(xcrun simctl get_app_container "$DEST" com.kanyu.survey data) || exit 1
+          test ! -f "$CONTAINER/Documents/people.json" || exit 1
+          mkdir -p "$CONTAINER/Documents"
+          cp design/v5/visual-fixture.json "$CONTAINER/Documents/people.json"
+          xcrun simctl privacy "$DEST" grant photos-add com.kanyu.survey || exit 1
+          rc=0
+          xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath "build/V3P0ExportPDF.xcresult" -parallel-testing-enabled NO "-only-testing:KanyuUITests/V3P0ExportUITests/testRealPDFGenerationPreviewAndShare" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee "build/V3P0ExportPDF.log" || rc=$?
+          printf '%s %s\n' "KanyuUITests/V3P0ExportUITests/testRealPDFGenerationPreviewAndShare" "$rc" >> build/suite-status.txt
+          xcrun simctl shutdown "$DEST" || true
+          xcrun simctl delete "$DEST" || true
+          exit "$rc"
+      - name: Preserve raw results and actual screenshots
+        if: always()
+        run: |
+          mkdir -p build/screenshots
+          for bundle in build/*.xcresult; do
+            [ -d "$bundle" ] || continue
+            name=$(basename "$bundle" .xcresult)
+            xcrun xcresulttool export attachments --path "$bundle" --output-path "build/screenshots/$name" || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-export-isolated-pdf-${{ github.sha }}
+          path: |
+            build/*.log
+            build/*.txt
+            build/*.xcresult
+            build/screenshots
+          retention-days: 14
