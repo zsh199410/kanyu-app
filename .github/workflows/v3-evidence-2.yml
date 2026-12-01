@@ -19,6 +19,16 @@ name: V3 Export evidence capture #2
 # fixture person UUID with the file's own metadata. If NO original file
 # is captured, the job FAILS on the evidence gate even when the test rc
 # is 0. people.json is never copied or uploaded.
+#
+# Fix 2026-12-01 (run 46590710672, GPT comment 7304311354): the bash
+# live poller died at poll-evidence.sh line 12 with
+# "syntax error: operand expected" on the first Chinese-named path.
+# Root cause: macOS /bin/bash is 3.2, which has no `declare -A`, so the
+# subscript in ${SEEN_SIZE[$f]} was evaluated as an arithmetic
+# expression. The poller is now Python3 (dict keys are plain strings)
+# and the post-test SHA dedup is a seen-file (grep -Fxq), so no Bash
+# associative array remains in this workflow. Poller validated twice
+# locally 2026-12-01 with synthetic Chinese/space-path samples.
 
 on:
   push:
@@ -108,36 +118,70 @@ jobs:
           cp design/v5/visual-fixture.json "$CONTAINER1/Documents/people.json"
           xcrun simctl privacy "$DEST" grant photos-add com.kanyu.survey || exit 1
           # --- live poller: re-resolve the container every 5s during the test ---
-          cat > build/poll-evidence.sh <<'POLL'
-          #!/bin/bash
-          DEST="$1"; STAGING="$2"; LOG="$3"
-          mkdir -p "$STAGING"
-          declare -A SEEN_SIZE SEEN_HASH
-          while true; do
-            C=$(xcrun simctl get_app_container "$DEST" com.kanyu.survey data 2>/dev/null) || { echo "$(date -u +%H:%M:%S) resolve-failed" >> "$LOG"; sleep 5; continue; }
-            echo "$(date -u +%H:%M:%S) container=$C" >> "$LOG"
-            while IFS= read -r -d '' f; do
-              [ -f "$f" ] || continue
-              sz=$(stat -f%z "$f" 2>/dev/null || echo 0)
-              h=$(shasum -a 256 "$f" 2>/dev/null | awk '{print $1}')
-              if [ "${SEEN_SIZE[$f]:-}" = "$sz" ] && [ "${SEEN_HASH[$f]:-}" = "$h" ] && [ "$sz" != "0" ]; then
-                base=$(basename "$f")
-                if [ ! -f "$STAGING/$base" ]; then
-                  cp "$f" "$STAGING/$base" && echo "$(date -u +%H:%M:%S) STABLE-COPIED $f size=$sz sha=$h" >> "$LOG"
-                fi
-              else
-                SEEN_SIZE[$f]="$sz"; SEEN_HASH[$f]="$h"
-                echo "$(date -u +%H:%M:%S) seen $f size=$sz sha=$h" >> "$LOG"
-              fi
-            done < <(find "$C/Documents" "$C/tmp" -type f \( -iname '*.pdf' -o -iname '*.png' \) -print0 2>/dev/null)
-            sleep 5
-          done
-          POLL
-          chmod +x build/poll-evidence.sh
+          cat > build/poll-evidence.py <<'PYEOF'
+          #!/usr/bin/env python3
+          import hashlib
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+          DEST, STAGING, LOG = sys.argv[1], sys.argv[2], sys.argv[3]
+          BUNDLE = "com.kanyu.survey"
+          SEEN = {}
+          STAGED = {}
+          def logline(msg):
+              ts = datetime.now(timezone.utc).strftime("%H:%M:%S")
+              with open(LOG, "a", encoding="utf-8") as f:
+                  f.write(f"{ts} {msg}\n")
+          def container():
+              r = subprocess.run(
+                  ["xcrun", "simctl", "get_app_container", DEST, BUNDLE, "data"],
+                  capture_output=True, text=True)
+              return r.stdout.strip() if r.returncode == 0 else None
+          def sha256(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+          os.makedirs(STAGING, exist_ok=True)
+          while True:
+              c = container()
+              if c is None:
+                  logline("resolve-failed")
+                  time.sleep(5)
+                  continue
+              logline(f"container={c}")
+              for root in (os.path.join(c, "Documents"), os.path.join(c, "tmp")):
+                  for dirpath, _dirs, files in os.walk(root):
+                      for name in files:
+                          if not name.lower().endswith((".pdf", ".png")):
+                              continue
+                          f = os.path.join(dirpath, name)
+                          try:
+                              sz = os.path.getsize(f)
+                              h = sha256(f)
+                          except OSError:
+                              continue
+                          prev = SEEN.get(f)
+                          if prev == (sz, h) and sz != 0:
+                              if STAGED.get(f) != h:
+                                  target = os.path.join(STAGING, os.path.basename(f))
+                                  verb = "STABLE-UPDATED" if os.path.exists(target) else "STABLE-COPIED"
+                                  shutil.copyfile(f, target)
+                                  STAGED[f] = h
+                                  logline(f"{verb} {f} size={sz} sha={h}")
+                          else:
+                              SEEN[f] = (sz, h)
+                              logline(f"seen {f} size={sz} sha={h}")
+              time.sleep(5)
+          PYEOF
           rc=0
           xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath "build/V3P0Evidence2Poster.xcresult" -parallel-testing-enabled NO "-only-testing:KanyuUITests/V3P0ExportUITests/testRealBaziPosterSaveAndRepeatedShare" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee "build/V3P0Evidence2Poster.log" &
           XB_PID=$!
-          ./build/poll-evidence.sh "$DEST" build/staging-live build/poll-poster.log &
+          python3 build/poll-evidence.py "$DEST" build/staging-live build/poll-poster.log &
           POLL_PID=$!
           wait $XB_PID || rc=$?
           kill $POLL_PID 2>/dev/null || true
@@ -171,12 +215,12 @@ jobs:
           echo "--- find stderr (post-test scan) ---" >> build/evidence/manifest.txt
           cat build/find-tree-stderr.txt >> build/evidence/manifest.txt 2>/dev/null || true
           FOUND=0
-          declare -A SEEN_SHA
+          : > build/seen-sha.txt
           for src in build/staging-live/*; do
             [ -f "$src" ] || continue
             h=$(shasum -a 256 "$src" | awk '{print $1}')
-            [ -n "${SEEN_SHA[$h]:-}" ] && continue
-            SEEN_SHA[$h]=1
+            if grep -Fxq "$h" build/seen-sha.txt; then continue; fi
+            echo "$h" >> build/seen-sha.txt
             FOUND=$((FOUND+1))
             {
               echo "file (live): $(basename "$src")"
@@ -196,8 +240,8 @@ jobs:
             mkdir -p "$(dirname "$dest")"
             cp "$f" "$dest" 2>build/cp-stderr.txt || { echo "cp failed: $f" >> build/evidence/manifest.txt; cat build/cp-stderr.txt >> build/evidence/manifest.txt; continue; }
             h=$(shasum -a 256 "$dest" | awk '{print $1}')
-            [ -n "${SEEN_SHA[$h]:-}" ] && continue
-            SEEN_SHA[$h]=1
+            if grep -Fxq "$h" build/seen-sha.txt; then continue; fi
+            echo "$h" >> build/seen-sha.txt
             FOUND=$((FOUND+1))
             {
               echo "file (post-test): $rel"
@@ -249,6 +293,8 @@ jobs:
             build/*.txt
             build/*.xcresult
             build/*.swift
+            build/*.py
+            build/*.py
             build/screenshots
             build/evidence
             build/staging-live
@@ -328,36 +374,70 @@ jobs:
           mkdir -p "$CONTAINER1/Documents"
           cp design/v5/visual-fixture.json "$CONTAINER1/Documents/people.json"
           xcrun simctl privacy "$DEST" grant photos-add com.kanyu.survey || exit 1
-          cat > build/poll-evidence.sh <<'POLL'
-          #!/bin/bash
-          DEST="$1"; STAGING="$2"; LOG="$3"
-          mkdir -p "$STAGING"
-          declare -A SEEN_SIZE SEEN_HASH
-          while true; do
-            C=$(xcrun simctl get_app_container "$DEST" com.kanyu.survey data 2>/dev/null) || { echo "$(date -u +%H:%M:%S) resolve-failed" >> "$LOG"; sleep 5; continue; }
-            echo "$(date -u +%H:%M:%S) container=$C" >> "$LOG"
-            while IFS= read -r -d '' f; do
-              [ -f "$f" ] || continue
-              sz=$(stat -f%z "$f" 2>/dev/null || echo 0)
-              h=$(shasum -a 256 "$f" 2>/dev/null | awk '{print $1}')
-              if [ "${SEEN_SIZE[$f]:-}" = "$sz" ] && [ "${SEEN_HASH[$f]:-}" = "$h" ] && [ "$sz" != "0" ]; then
-                base=$(basename "$f")
-                if [ ! -f "$STAGING/$base" ]; then
-                  cp "$f" "$STAGING/$base" && echo "$(date -u +%H:%M:%S) STABLE-COPIED $f size=$sz sha=$h" >> "$LOG"
-                fi
-              else
-                SEEN_SIZE[$f]="$sz"; SEEN_HASH[$f]="$h"
-                echo "$(date -u +%H:%M:%S) seen $f size=$sz sha=$h" >> "$LOG"
-              fi
-            done < <(find "$C/Documents" "$C/tmp" -type f \( -iname '*.pdf' -o -iname '*.png' \) -print0 2>/dev/null)
-            sleep 5
-          done
-          POLL
-          chmod +x build/poll-evidence.sh
+          cat > build/poll-evidence.py <<'PYEOF'
+          #!/usr/bin/env python3
+          import hashlib
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+          DEST, STAGING, LOG = sys.argv[1], sys.argv[2], sys.argv[3]
+          BUNDLE = "com.kanyu.survey"
+          SEEN = {}
+          STAGED = {}
+          def logline(msg):
+              ts = datetime.now(timezone.utc).strftime("%H:%M:%S")
+              with open(LOG, "a", encoding="utf-8") as f:
+                  f.write(f"{ts} {msg}\n")
+          def container():
+              r = subprocess.run(
+                  ["xcrun", "simctl", "get_app_container", DEST, BUNDLE, "data"],
+                  capture_output=True, text=True)
+              return r.stdout.strip() if r.returncode == 0 else None
+          def sha256(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+          os.makedirs(STAGING, exist_ok=True)
+          while True:
+              c = container()
+              if c is None:
+                  logline("resolve-failed")
+                  time.sleep(5)
+                  continue
+              logline(f"container={c}")
+              for root in (os.path.join(c, "Documents"), os.path.join(c, "tmp")):
+                  for dirpath, _dirs, files in os.walk(root):
+                      for name in files:
+                          if not name.lower().endswith((".pdf", ".png")):
+                              continue
+                          f = os.path.join(dirpath, name)
+                          try:
+                              sz = os.path.getsize(f)
+                              h = sha256(f)
+                          except OSError:
+                              continue
+                          prev = SEEN.get(f)
+                          if prev == (sz, h) and sz != 0:
+                              if STAGED.get(f) != h:
+                                  target = os.path.join(STAGING, os.path.basename(f))
+                                  verb = "STABLE-UPDATED" if os.path.exists(target) else "STABLE-COPIED"
+                                  shutil.copyfile(f, target)
+                                  STAGED[f] = h
+                                  logline(f"{verb} {f} size={sz} sha={h}")
+                          else:
+                              SEEN[f] = (sz, h)
+                              logline(f"seen {f} size={sz} sha={h}")
+              time.sleep(5)
+          PYEOF
           rc=0
           xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath "build/V3P0Evidence2PDF.xcresult" -parallel-testing-enabled NO "-only-testing:KanyuUITests/V3P0ExportUITests/testRealPDFGenerationPreviewAndShare" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee "build/V3P0Evidence2PDF.log" &
           XB_PID=$!
-          ./build/poll-evidence.sh "$DEST" build/staging-live build/poll-pdf.log &
+          python3 build/poll-evidence.py "$DEST" build/staging-live build/poll-pdf.log &
           POLL_PID=$!
           wait $XB_PID || rc=$?
           kill $POLL_PID 2>/dev/null || true
@@ -391,12 +471,12 @@ jobs:
           echo "--- find stderr (post-test scan) ---" >> build/evidence/manifest.txt
           cat build/find-tree-stderr.txt >> build/evidence/manifest.txt 2>/dev/null || true
           FOUND=0
-          declare -A SEEN_SHA
+          : > build/seen-sha.txt
           for src in build/staging-live/*; do
             [ -f "$src" ] || continue
             h=$(shasum -a 256 "$src" | awk '{print $1}')
-            [ -n "${SEEN_SHA[$h]:-}" ] && continue
-            SEEN_SHA[$h]=1
+            if grep -Fxq "$h" build/seen-sha.txt; then continue; fi
+            echo "$h" >> build/seen-sha.txt
             FOUND=$((FOUND+1))
             {
               echo "file (live): $(basename "$src")"
@@ -416,8 +496,8 @@ jobs:
             mkdir -p "$(dirname "$dest")"
             cp "$f" "$dest" 2>build/cp-stderr.txt || { echo "cp failed: $f" >> build/evidence/manifest.txt; cat build/cp-stderr.txt >> build/evidence/manifest.txt; continue; }
             h=$(shasum -a 256 "$dest" | awk '{print $1}')
-            [ -n "${SEEN_SHA[$h]:-}" ] && continue
-            SEEN_SHA[$h]=1
+            if grep -Fxq "$h" build/seen-sha.txt; then continue; fi
+            echo "$h" >> build/seen-sha.txt
             FOUND=$((FOUND+1))
             {
               echo "file (post-test): $rel"
