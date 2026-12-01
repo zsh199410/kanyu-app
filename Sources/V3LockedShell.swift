@@ -30,8 +30,13 @@ struct V3LockedShell: View {
                     }.buttonStyle(.plain).accessibilityIdentifier("locked.global.tab_" + item.rawValue)
                         .accessibilityLabel(item.title).accessibilityAddTraits(router.tab == index ? .isSelected : [])
                 }
-            }.background(module.surface.ignoresSafeArea(edges: .bottom))
-                .overlay(alignment: .top) { Rectangle().fill(module.gold.opacity(0.4)).frame(height: 0.5) }
+            }
+            .padding(4)
+            .background(module.surface, in: Capsule())
+            .overlay { Capsule().strokeBorder(module.gold.opacity(0.45), lineWidth: 0.8).allowsHitTesting(false) }
+            .shadow(color: module.gold.opacity(0.16), radius: 5, y: 2)
+            .padding(.horizontal, 10).padding(.vertical, 5)
+            .background(module.paper.ignoresSafeArea(edges: .bottom))
         }
         .environmentObject(router).tint(module.ink)
         .preferredColorScheme(theme.scheme)
@@ -80,8 +85,12 @@ struct V3HomePage: View {
             V3Brand(module: .home).accessibilityElement(children: .contain)
                 .accessibilityIdentifier("locked.home")
             V3Panel {
-                HStack(spacing: 10) {
-                    VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 8) {
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_chibi_guanxing")
+                            .frame(width: 70, height: 76).accessibilityHidden(true)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
                         Text(people.currentPerson?.name ?? "建立命主档案").font(V5Typography.song(.title3, emphasis: true))
                         if let person = people.currentPerson {
                             Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption)
@@ -106,7 +115,26 @@ struct V3HomePage: View {
             .accessibilityIdentifier("workspace.workbench")
             .accessibilityValue(people.currentPerson?.name ?? "未建档")
             V3RouteButton(id: "home.fortune") {
-                V3Panel { HStack { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_home_fortune_sunrise").frame(width: 54, height: 54).accessibilityHidden(true) }; Text("今日运势").font(V5Typography.song(.headline, emphasis: true)); Spacer(); Text("查看详情 ›").font(.caption) } }
+                V3Panel {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            fortuneBadge
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("今日宜忌与趋势").font(V5Typography.song(.subheadline, emphasis: true))
+                                Text("查看当日历法与传统参考").font(.caption2)
+                            }
+                            Spacer(minLength: 0)
+                            if !typeSize.isAccessibilitySize {
+                                V3Art(name: "lv_gemini_home_fortune_sunrise").frame(width: 42, height: 42).accessibilityHidden(true)
+                            }
+                            Text("详情 ›").font(.caption)
+                        }
+                        VStack(alignment: .leading, spacing: 6) {
+                            fortuneBadge
+                            Text("查看当日历法与传统参考 ›").font(.caption)
+                        }
+                    }
+                }
             }
             V3Heading(title: "核心排盘", detail: "四柱 · 斗数 · 奇门 · 风水")
             LazyVGrid(columns: columns, spacing: 8) {
@@ -169,6 +197,10 @@ struct V3HomePage: View {
             V3Heading(title: "最近使用")
             V5HomeUtilityShelf()
             Text("传统民俗参考，不构成疾病诊断、投资建议或保证性预测。").font(.caption2).foregroundStyle(.secondary)
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_home_shanshui_bottom_decor")
+                    .frame(maxWidth: .infinity).frame(height: 46).accessibilityHidden(true)
+            }
         }
         .navigationTitle("")
         .toolbar {
@@ -186,33 +218,56 @@ struct V3HomePage: View {
             PersonFormView(store: people, person: Person(name: "", birthEpoch: Date().timeIntervalSince1970))
         }
     }
+    private var fortuneBadge: some View {
+        Text("✦ 今日运势").font(V5Typography.song(.subheadline, emphasis: true))
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 10).padding(.vertical, 9)
+            .background(Color(rgb: 0x24574F), in: Capsule())
+            .overlay { Capsule().strokeBorder(Color(rgb: 0xC8A464), lineWidth: 1) }
+    }
     private func feature(_ id: String, title: String, subtitle: String, module: V3Module) -> some View {
         V3RouteButton(id: id) {
             V3Panel {
-                VStack(alignment: .leading, spacing: 7) {
-                    V3NavigationGlyph(module: module).frame(width: 20, height: 20)
-                    Text(title).font(V5Typography.song(.headline, emphasis: true))
-                    Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
-                }.frame(maxWidth: .infinity, minHeight: 118, alignment: .leading)
-                    .background(alignment: .bottomTrailing) {
-                        if !typeSize.isAccessibilitySize {
-                            V3Art(name: "lv_gemini_home_card_" + module.rawValue).frame(width: 104, height: 112).opacity(0.8).offset(x: 8, y: 4).accessibilityHidden(true)
-                        }
-                    }
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(title).font(V5Typography.song(.headline, emphasis: true))
+                        Text(subtitle).font(.caption).fixedSize(horizontal: false, vertical: true)
+                    }.frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                } else {
+                    HStack(alignment: .center, spacing: 2) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            V3NavigationGlyph(module: module).frame(width: 18, height: 18).accessibilityHidden(true)
+                            Text(title).font(V5Typography.song(.headline, emphasis: true))
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
+                        }.layoutPriority(1)
+                        Spacer(minLength: 0)
+                        V3Art(name: "lv_gemini_home_card_" + module.rawValue)
+                            .frame(width: 66, height: 74).accessibilityHidden(true)
+                            .overlay(alignment: .bottomTrailing) {
+                                Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
+                                    .padding(5).background(.regularMaterial, in: Circle()).accessibilityHidden(true)
+                            }
+                    }.frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
+                }
             }
         }
     }
     private func topic(_ key: String, _ title: String, _ detail: String) -> some View {
         V3RouteButton(id: "home." + key) {
             V3Panel {
-                VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 4) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(title).font(V5Typography.song(.subheadline, emphasis: true))
+                        Text(detail).font(.caption2).fixedSize(horizontal: false, vertical: true)
+                    }.layoutPriority(1)
+                    Spacer(minLength: 0)
                     if !typeSize.isAccessibilitySize {
                         V3Art(name: "lv_gemini_home_theme_" + key)
-                            .frame(height: 76).frame(maxWidth: .infinity).clipped().accessibilityHidden(true)
+                            .frame(width: 44, height: 40).accessibilityHidden(true)
                     }
-                    Text(title).font(V5Typography.song(.headline, emphasis: true))
-                    Text(detail).font(.caption2).fixedSize(horizontal: false, vertical: true)
-                }.frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
+                }.frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
             }
         }
     }
