@@ -153,15 +153,19 @@ struct V3HomePage: View {
                 topic("improvement", "化解与改善", "五行调和 · 环境布局")
             }
             V3Panel {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Text("✧ AI 智能解读").font(V5Typography.song(.title3, emphasis: true))
-                        Spacer(minLength: 0)
-                        if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_home_ai_sage").frame(width: 72, height: 72).accessibilityHidden(true) }
-                    }
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("✧ AI 智能解读").font(V5Typography.song(.title3, emphasis: true))
                     Text("基于当前命主真实排盘 · 本地生成专业提示词").font(.caption)
-                    HStack { aiStep("home.ai_data", "读取\n排盘结果"); Text("›"); aiStep("home.ai_topic", "选择\n解读主题"); Text("›"); aiStep("home.ai_prompt", "生成\n专业提示词") }
-                    HStack { V3RouteButton(id: "home.ai_copy") { Text("复制提示词").frame(maxWidth: .infinity) }; V3RouteButton(id: "home.ai_run") { Text("内置 AI 解读").frame(maxWidth: .infinity) } }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: 6) {
+                            if !typeSize.isAccessibilitySize {
+                                V3Art(name: "lv_gemini_home_ai_sage")
+                                    .frame(width: 88, height: 100).accessibilityHidden(true)
+                            }
+                            aiControls
+                        }
+                        aiControls
+                    }
                 }
             }
             V3Heading(title: "常用工具", detail: "命书 · 档案 · 设置")
@@ -269,6 +273,39 @@ struct V3HomePage: View {
                     Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
                 }.frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
             }
+        }
+    }
+    private var aiControls: some View {
+        VStack(spacing: 5) {
+            HStack(spacing: 3) {
+                aiStep("home.ai_data", "读取\n排盘结果")
+                Text("›").accessibilityHidden(true)
+                aiStep("home.ai_topic", "选择\n解读主题")
+                Text("›").accessibilityHidden(true)
+                aiStep("home.ai_prompt", "生成\n专业提示词")
+            }
+            .padding(3)
+            .background(modulePaper, in: RoundedRectangle(cornerRadius: 10))
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 5) { aiCopy; aiRun }
+                VStack(spacing: 5) { aiCopy; aiRun }
+            }
+        }
+    }
+    private var modulePaper: Color { V3Module.home.paper }
+    private var aiCopy: some View {
+        V3RouteButton(id: "home.ai_copy") {
+            Text("复制提示词").font(.caption.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(V3Module.home.gold.opacity(0.12), in: Capsule())
+        }
+    }
+    private var aiRun: some View {
+        V3RouteButton(id: "home.ai_run") {
+            Text("内置 AI 解读").font(.caption.weight(.semibold))
+                .foregroundStyle(Color.white)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Color(rgb: 0x24574F), in: Capsule())
         }
     }
     private func aiStep(_ id: String, _ title: String) -> some View { V3RouteButton(id: id) { Text(title).font(.caption).multilineTextAlignment(.center).frame(maxWidth: .infinity) } }
