@@ -76,8 +76,9 @@ struct V3HomePage: View {
     @State private var showingCreatePerson = false
     private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 1 : 2) }
     var body: some View {
-        V3Page(module: .home) {
-            V3Brand(module: .home)
+        V3Page(module: .home, scrollID: "home.scroll") {
+            V3Brand(module: .home).accessibilityElement(children: .contain)
+                .accessibilityIdentifier("locked.home")
             V3Panel {
                 HStack(spacing: 10) {
                     VStack(alignment: .leading, spacing: 5) {
@@ -86,12 +87,24 @@ struct V3HomePage: View {
                             Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption)
                             Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced()).foregroundStyle(.secondary)
                                 .accessibilityIdentifier("locked.home.owner").accessibilityValue(person.id.uuidString)
-                        } else { Text("使用真实生辰，保留每位家人的独立资料").font(.caption) }
+                        } else {
+                            Text("添加第一位家人或命主档案").font(.caption)
+                            Text("使用真实生辰，保留每位家人的独立资料").font(.caption)
+                        }
                     }
                     Spacer(minLength: 0)
-                    Button("切换命主") { picker = true }.font(.subheadline).frame(minHeight: 48).accessibilityIdentifier("locked.home.switch")
+                    if people.people.isEmpty {
+                        Button("新建档案") { showingCreatePerson = true }
+                            .font(.subheadline).frame(minHeight: 48)
+                    } else {
+                        Button("切换命主") { picker = true }.font(.subheadline)
+                            .frame(minHeight: 48).accessibilityIdentifier("locked.home.switch")
+                    }
                 }
             }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("workspace.workbench")
+            .accessibilityValue(people.currentPerson?.name ?? "未建档")
             V3RouteButton(id: "home.fortune") {
                 V3Panel { HStack { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_home_fortune_sunrise").frame(width: 54, height: 54).accessibilityHidden(true) }; Text("今日运势").font(V5Typography.song(.headline, emphasis: true)); Spacer(); Text("查看详情 ›").font(.caption) } }
             }
@@ -138,11 +151,26 @@ struct V3HomePage: View {
                     .frame(minHeight: 48).accessibilityIdentifier("locked.home.reports")
                 Spacer(); NavigationLink("全部入口") { V3RouteDirectory() }.frame(minHeight: 48)
             }.font(.caption)
+            V3Panel {
+                VStack(alignment: .leading, spacing: 8) {
+                    Button { router.open(.palm) } label: {
+                        Label("手相面相", systemImage: "hand.raised")
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                    Divider()
+                    Button { router.open(.tool("learning")) } label: {
+                        Label("白话使用指南", systemImage: "book.closed")
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityIdentifier("home.learning")
+                }
+            }
             V3Heading(title: "最近使用")
             V5HomeUtilityShelf()
             Text("传统民俗参考，不构成疾病诊断、投资建议或保证性预测。").font(.caption2).foregroundStyle(.secondary)
         }
-        .navigationTitle("").accessibilityIdentifier("locked.home")
+        .navigationTitle("")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button { showingCreatePerson = true } label: {
