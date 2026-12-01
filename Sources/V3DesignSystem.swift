@@ -9,11 +9,46 @@ enum V3Module: String, CaseIterable, Identifiable {
     // The persisted four-theme selection is the single palette authority.
     // Reading the observable store during view evaluation invalidates theme consumers.
     private var palette: V5Palette { V5ThemeStore.shared.theme.palette }
-    var dark: Bool { palette.isDark }
-    var paper: Color { V5Palette.color(palette.paper) }
-    var ink: Color { V5Palette.color(palette.ink) }
-    var gold: Color { V5Palette.color(palette.ornament) }
-    var surface: Color { V5Palette.color(palette.surface) }
+    // Module identity remains recognizable in every selected theme. The
+    // selected theme still supplies accents and the remaining light surfaces.
+    var dark: Bool { self == .ziwei || self == .qimen || palette.isDark }
+    var paper: Color {
+        switch self {
+        case .ziwei: return Color(rgb: 0x100D30)
+        case .qimen: return Color(rgb: 0x241B16)
+        default: return V5Palette.color(palette.paper)
+        }
+    }
+    var ink: Color {
+        switch self {
+        case .ziwei: return Color(rgb: 0xF3E5C9)
+        case .qimen: return Color(rgb: 0xF2DFBC)
+        default: return V5Palette.color(palette.ink)
+        }
+    }
+    var gold: Color {
+        switch self {
+        case .ziwei: return Color(rgb: 0xD9B56C)
+        case .qimen: return Color(rgb: 0xC9A36D)
+        default: return V5Palette.color(palette.ornament)
+        }
+    }
+    var surface: Color {
+        switch self {
+        case .ziwei: return Color(rgb: 0x272048)
+        case .qimen: return Color(rgb: 0x3A2A21)
+        default: return V5Palette.color(palette.surface)
+        }
+    }
+    var pageArt: String? {
+        switch self {
+        case .home: return "lv_gemini_shared_paper"
+        case .bazi: return "lv_gemini_bazi_ancient_book_bg"
+        case .ziwei: return "lv_gemini_ziwei_starry_page_bg"
+        case .qimen: return "lv_gemini_qimen_dark_bronze_bg"
+        case .fengshui: return "lv_gemini_fengshui_page_bg"
+        }
+    }
     var headerArt: String? { switch self { case .home: return "lv_gemini_home_header_bg"; case .bazi: return "lv_gemini_bazi_song_shanshui_banner"; case .ziwei: return "lv_gemini_ziwei_armillary_header"; case .qimen: return "lv_gemini_qimen_header_banner"; case .fengshui: return "lv_gemini_fengshui_header_banner" } }
     static func forScreen(_ screen: String) -> V3Module { V3Module(rawValue: screen) ?? .home }
 }
@@ -26,7 +61,7 @@ struct V3Panel<Content: View>: View {
     @Environment(\.colorSchemeContrast) private var contrast
     @ViewBuilder let content: () -> Content
     var body: some View {
-        content().padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        content().padding(9).frame(maxWidth: .infinity, alignment: .leading)
             .background(module.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(contrast == .increased ? module.ink : module.gold.opacity(0.45), lineWidth: contrast == .increased ? 1.4 : 0.6).allowsHitTesting(false))
             .shadow(color: reduceTransparency ? .clear : module.gold.opacity(module.dark ? 0.07 : 0.12), radius: 3, y: 2)
@@ -38,11 +73,23 @@ struct V3Page<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12, content: content)
-                .padding(.horizontal, 14).padding(.bottom, 24)
+            VStack(alignment: .leading, spacing: 8, content: content)
+                .padding(.horizontal, 10).padding(.bottom, 20)
         }
         .modifier(V3ScrollIdentity(identifier: scrollID))
-        .background(module.paper.ignoresSafeArea())
+        .background {
+            ZStack {
+                module.paper
+                if let name = module.pageArt {
+                    GeometryReader { geometry in
+                        V3Art(name: name, fill: true)
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped()
+                            .opacity(module.dark ? 0.65 : 0.18)
+                    }.accessibilityHidden(true)
+                }
+            }.ignoresSafeArea()
+        }
         .foregroundStyle(module.ink).tint(module.ink)
         .environment(\.v3Module, module)
         .navigationBarTitleDisplayMode(.inline)
@@ -129,9 +176,15 @@ struct V3Brand: View {
 /// Only independently reviewed art IDs are accepted, never a locked reference image.
 struct V3Art: View {
     let name: String
+    var fill = false
     @State private var image: UIImage?
     var body: some View {
-        Group { if let image { Image(uiImage: image).resizable().scaledToFit() } }
+        Group {
+            if let image {
+                if fill { Image(uiImage: image).resizable().scaledToFill() }
+                else { Image(uiImage: image).resizable().scaledToFit() }
+            }
+        }
             .task(id: name) {
                 image = nil
                 let selected = name
@@ -151,6 +204,27 @@ private struct V3ScrollIdentity: ViewModifier {
             content.accessibilityIdentifier(identifier)
         } else {
             content
+        }
+    }
+}
+
+
+/// Use compact two-panel compositions at ordinary text sizes and preserve
+/// full-width content when accessibility text or narrow geometry needs it.
+struct V3VisualPair<Leading: View, Trailing: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var leadingRatio: CGFloat = 0.54
+    @ViewBuilder let leading: () -> Leading
+    @ViewBuilder let trailing: () -> Trailing
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 8) { leading(); trailing() }
+        } else {
+            HStack(alignment: .top, spacing: 7) {
+                leading().frame(maxWidth: .infinity, alignment: .topLeading)
+                    .layoutPriority(leadingRatio >= 0.5 ? 1 : 0)
+                trailing().frame(maxWidth: .infinity, alignment: .topLeading)
+            }
         }
     }
 }
