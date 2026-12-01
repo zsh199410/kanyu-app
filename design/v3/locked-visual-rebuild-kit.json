@@ -7,13 +7,13 @@
     "ziwei": "03834f1c1a638f9a539ac25d830445dfa943d85105c74ae1b6b44ed0dd1e5e0b",
     "fengshui": "2bddbc86b0ac37a0de26302171e3b6abe28cfe575e6312c5731dc45a3b7c3b33"
   },
-  "sourceCommit": "ba17707cd545253b158932f6b94f861cabbf841c",
+  "sourceCommit": "e1d035482487f5dc98e158b129cdff20b094d8a5",
   "artSourceCommit": "5771db5494c234fbacadfbb4f14ecea3a74e33a9",
   "referencePackageCommit": "1296459bc9dd53319488ff4f302c236abdd50976",
   "sourceFiles": [
     {
       "path": "Sources/V3DesignSystem.swift",
-      "blob": "f7ec157695f10894480bcdfa9bdb2a36a754ac3b"
+      "blob": "3f44e300b8432ee190870dfeb5f41db37f2e4469"
     },
     {
       "path": "Sources/V3LockedShell.swift",
@@ -21,11 +21,11 @@
     },
     {
       "path": "Sources/V3ChartPages.swift",
-      "blob": "4f42149558ac552437dec85f27ba856d0e3214b0"
+      "blob": "4770861fa56012e4da5b08011d1deb74b7b63695"
     },
     {
       "path": "Sources/V3ZiweiPage.swift",
-      "blob": "11dfd3dd1269e1b2b3185280fb43903019997d17"
+      "blob": "4e15c5351eb7e55dfa854a4947457894b95856e4"
     },
     {
       "path": "Sources/V3QimenPage.swift",
@@ -1006,5 +1006,14 @@
     "count": 58,
     "missing": 0,
     "scope": "Pinned file existence in repository tree, not decoded pixels or runtime visibility; expanded dynamic home asset names included."
+  },
+  "precisionRevision": {
+    "status": "UNCOMPILED",
+    "scope": [
+      "Explicit width allocation with narrow-screen fallback",
+      "Compact real four-pillar table",
+      "Native annular Ziwei sectors with separate actual star text"
+    ],
+    "referenceImageVerification": "Four current user files 709x1536; byte SHA256 matches recorded reference hashes."
   }
 }
