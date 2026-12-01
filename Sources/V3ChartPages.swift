@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Charts
 
 /// Pure engine entry points on a serial worker. Never touch the legacy mutable
@@ -103,7 +104,7 @@ struct V3BaziPage: View {
                     V3Heading(title: "综合论断").id("summary")
                     if let person = owner, person == people.currentPerson {
                         NavigationLink {
-                            PosterSheetView(chart: chart, name: person.name, personID: person.id)
+                            V3BaziPosterExportPage(chart: chart, name: person.name, personID: person.id)
                                 .id(person.id)
                         } label: {
                             V3Panel {
@@ -234,5 +235,141 @@ struct V3ModuleEntries: View {
                 V3RouteButton(id: route.id) { HStack { Text(route.label).font(.subheadline); Spacer(); Text("›") }.frame(maxWidth: .infinity, alignment: .leading) }
             }
         }.font(.caption).padding(.vertical, 8)
+    }
+}
+
+
+/// V3 presentation only: uses the existing formal renderer, archive and editor.
+/// Export controls are outside the long preview scroll view.
+private struct V3BaziPosterExportPage: View {
+    let chart: BaziChart
+    let name: String
+    let personID: UUID
+    @EnvironmentObject private var people: PeopleStore
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var style: PosterStyle = .songQingdai
+    @State private var output: Export?
+    @State private var error: String?
+    @State private var receipt: String?
+    @State private var saving = false
+    @State private var editor = false
+    @State private var request = UUID()
+
+    private struct Export {
+        let image: UIImage
+        let url: URL
+        let style: PosterStyle
+    }
+
+    private var validExport: Export? {
+        guard people.currentPerson?.id == personID,
+              let output, output.style == style,
+              FileManager.default.fileExists(atPath: output.url.path) else { return nil }
+        return output
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                Picker("海报款式", selection: $style) {
+                    ForEach(PosterStyle.allCases, id: \.self) { option in
+                        Text(option.rawValue).tag(option)
+                    }
+                }.pickerStyle(.menu)
+                    .accessibilityIdentifier("海报款式")
+                    .disabled(saving)
+                Text(name + " · 档案 " + String(personID.uuidString.prefix(8)))
+                    .font(.caption)
+                    .accessibilityValue(personID.uuidString)
+                Button("打开海报编辑器（换字／换色）") { editor = true }
+                    .buttonStyle(KyPrimaryButton())
+                    .disabled(people.currentPerson?.id != personID || saving)
+                Text("高清 PNG · 宽 1080 像素").font(.caption)
+                if people.currentPerson?.id != personID {
+                    Text("命主已切换，请返回当前命盘重新生成。")
+                } else if let error {
+                    V6ExportFailureCard(message: error, retry: render)
+                } else if let result = validExport {
+                    Image(uiImage: result.image)
+                        .resizable().scaledToFit()
+                        .accessibilityLabel("当前命主正式海报预览")
+                } else {
+                    ProgressView("正在渲染海报…")
+                }
+            }.padding(20)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if let result = validExport {
+                VStack(spacing: 4) {
+                    if let receipt {
+                        Text(receipt).font(.caption).multilineTextAlignment(.center)
+                    }
+                    if typeSize.isAccessibilitySize {
+                        VStack(spacing: 4) { saveButton(result); shareButton(result) }
+                    } else {
+                        HStack(spacing: 8) { saveButton(result); shareButton(result) }
+                    }
+                }
+                .padding(12)
+                .background(.regularMaterial)
+            }
+        }
+        .navigationTitle("命盘海报")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $editor) {
+            PosterEditorView(chart: chart, name: name, initialStyle: style, personID: personID)
+        }
+        .task(id: style) { render() }
+        .onChange(of: people.currentPerson?.id) { _, _ in
+            request = UUID(); output = nil; receipt = nil; editor = false
+        }
+    }
+
+    private func shareButton(_ result: Export) -> some View {
+        ShareLink(item: result.url, preview: SharePreview("命盘海报")) {
+            Label("分享海报", systemImage: "square.and.arrow.up")
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityLabel("分享海报")
+    }
+
+    private func saveButton(_ result: Export) -> some View {
+        Button {
+            guard !saving, validExport?.url == result.url else { return }
+            saving = true
+            let token = request
+            PosterPhotoSaver.save(result.image) { message in
+                saving = false
+                if request == token && people.currentPerson?.id == personID { receipt = message }
+            }
+        } label: {
+            Label("保存到相册", systemImage: "photo.badge.plus")
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }.buttonStyle(.bordered).disabled(saving)
+            .accessibilityLabel("保存到相册")
+    }
+
+    @MainActor private func render() {
+        let token = UUID(), selectedStyle = style
+        request = token; output = nil; error = nil; receipt = nil
+        guard people.currentPerson?.id == personID else { return }
+        Task { @MainActor in
+            await Task.yield()
+            guard request == token, people.currentPerson?.id == personID, style == selectedStyle else { return }
+            do {
+                let scheme: ColorScheme = selectedStyle == .xuanye ? .dark : .light
+                let rendered = try PosterRasterizer.render(
+                    PosterView(chart: chart, name: name, style: selectedStyle)
+                        .environment(\.colorScheme, scheme).environment(\.dynamicTypeSize, .large),
+                    matte: selectedStyle.exportMatteColor)
+                let filename = "poster-\(ReportBuilder.exportName(name.isEmpty ? "chart" : name))\(selectedStyle.fileSuffix)\(PosterExportNaming.pidSuffix(personID: personID)).png"
+                let url = try ReportExportArchive.save(rendered.pngData, fileName: filename)
+                guard request == token, people.currentPerson?.id == personID, style == selectedStyle else { return }
+                output = Export(image: rendered.image, url: url, style: selectedStyle)
+            } catch {
+                if request == token { self.error = error.localizedDescription }
+            }
+        }
     }
 }
