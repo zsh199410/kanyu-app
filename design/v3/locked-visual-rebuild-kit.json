@@ -152,12 +152,6 @@
       "bytes": 876355
     },
     {
-      "name": "lv_gemini_home_card_",
-      "path": "Resources/V3Art/lv_gemini_home_card_.png",
-      "blob": null,
-      "bytes": null
-    },
-    {
       "name": "lv_gemini_home_card_bazi",
       "path": "Resources/V3Art/lv_gemini_home_card_bazi.png",
       "blob": "39be199da7e350b0a34b29ebaacb2d82010867f3",
@@ -204,12 +198,6 @@
       "path": "Resources/V3Art/lv_gemini_home_shanshui_bottom_decor.png",
       "blob": "e8c1fb99ce9deb0128b81c2c8da22ebc9d667b8a",
       "bytes": 947439
-    },
-    {
-      "name": "lv_gemini_home_theme_",
-      "path": "Resources/V3Art/lv_gemini_home_theme_.png",
-      "blob": null,
-      "bytes": null
     },
     {
       "name": "lv_gemini_home_theme_career",
@@ -1013,5 +1001,10 @@
       "checklist",
       "save and report routes"
     ]
+  },
+  "runtimeAssetAudit": {
+    "count": 58,
+    "missing": 0,
+    "scope": "Pinned file existence in repository tree, not decoded pixels or runtime visibility; expanded dynamic home asset names included."
   }
 }
