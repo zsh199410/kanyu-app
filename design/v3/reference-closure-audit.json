@@ -1,0 +1,62 @@
+{
+  "status": "NOT_VISUALLY_APPROVED",
+  "base": "426fff5fe66a5ff5eac232ab307e1ff1c1e26860",
+  "referenceFiles": 4,
+  "referenceRegionsReviewed": 42,
+  "referenceRegionBasis": "Original 709×1536 locked JPEGs; hashes verified, manually marked regions, not screenshot detection",
+  "original80": {
+    "previousLocal": 70,
+    "remoteVisuallyChecked": [
+      "B03",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "Z02",
+      "Z04",
+      "Z05"
+    ],
+    "totalReviewed": 78,
+    "notInspected": [
+      "Z01",
+      "Z03"
+    ],
+    "limitation": "Remote connector returned empty base64 content for larger files; present in manifest, not missing. Z02 scale-like marks restrict usage. B09 is already a blank book candidate."
+  },
+  "newSupplement": {
+    "filename": "Sansu_V3_Reference_Closure.zip",
+    "bytes": 6005814,
+    "sha256": "583baf5833248d5fab1155f5b1bc6ebcb0a7b63b9044ef76adb1fb379bc86f73",
+    "entries": 16,
+    "crc": "PASS",
+    "internalSHA256": "PASS",
+    "localOnly": true,
+    "assets": [
+      {
+        "id": "R17_bazi_round_landscape",
+        "width": 540,
+        "height": 528,
+        "sha256": "b4949c001a75ba634139a81bc6e4d1f600ef59c6da4ce0ec1c94e2a36cd4fcfa"
+      },
+      {
+        "id": "R18_bazi_blank_book_scroll",
+        "width": 740,
+        "height": 450,
+        "sha256": "8f9f1eeaba5d8863bd7b0c1dcbd0e370e9a848fc7191a1bb254d684623dc44d2"
+      },
+      {
+        "id": "R19_home_golden_gourd",
+        "width": 670,
+        "height": 494,
+        "sha256": "82060aae0ef499266d5e022ce6b628da652fd72f91f439d685801eaf745a3629"
+      },
+      {
+        "id": "R20_ziwei_crane_cloudscape",
+        "width": 886,
+        "height": 484,
+        "sha256": "48027739f83c16b1ab54d652a127024da83c0c6a6055ca190c4c71dc8c7b53a9"
+      }
+    ]
+  },
+  "qa": "Local screenshot comparator self-test same-reference yields zero differences, never approval. No actual latest screenshot. Prior native compile run46679400444 cancelled, no compile proof. No guarantee of exact pixels; material candidates, native integration and final approval separate."
+}
