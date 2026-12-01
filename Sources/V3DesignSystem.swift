@@ -220,11 +220,49 @@ struct V3VisualPair<Leading: View, Trailing: View>: View {
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 8) { leading(); trailing() }
         } else {
-            HStack(alignment: .top, spacing: 7) {
+            V3PairedLayout(leadingRatio: leadingRatio) {
                 leading().frame(maxWidth: .infinity, alignment: .topLeading)
-                    .layoutPriority(leadingRatio >= 0.5 ? 1 : 0)
                 trailing().frame(maxWidth: .infinity, alignment: .topLeading)
             }
+        }
+    }
+}
+
+
+/// Allocate the same column proportions as the locked composition instead of
+/// relying on HStack's intrinsic width negotiation. On very narrow surfaces,
+/// reflow to one column so neither panel is cropped.
+private struct V3PairedLayout: Layout {
+    var leadingRatio: CGFloat
+    private let gap: CGFloat = 7
+    private func widths(_ width: CGFloat) -> (CGFloat, CGFloat) {
+        let available = max(0, width - gap)
+        let ratio = min(0.68, max(0.32, leadingRatio))
+        return (available * ratio, available * (1 - ratio))
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 2 else { return .zero }
+        let width = max(0, proposal.width ?? 360)
+        if width < 310 {
+            let p = ProposedViewSize(width: width, height: nil)
+            return CGSize(width: width, height: subviews[0].sizeThatFits(p).height + gap + subviews[1].sizeThatFits(p).height)
+        }
+        let (a, b) = widths(width)
+        let h1 = subviews[0].sizeThatFits(ProposedViewSize(width: a, height: nil)).height
+        let h2 = subviews[1].sizeThatFits(ProposedViewSize(width: b, height: nil)).height
+        return CGSize(width: width, height: max(h1, h2))
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 2 else { return }
+        if bounds.width < 310 {
+            let p = ProposedViewSize(width: bounds.width, height: nil)
+            subviews[0].place(at: bounds.origin, anchor: .topLeading, proposal: p)
+            let h = subviews[0].sizeThatFits(p).height
+            subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + h + gap), anchor: .topLeading, proposal: p)
+        } else {
+            let (a, b) = widths(bounds.width)
+            subviews[0].place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(width: a, height: nil))
+            subviews[1].place(at: CGPoint(x: bounds.minX + a + gap, y: bounds.minY), anchor: .topLeading, proposal: ProposedViewSize(width: b, height: nil))
         }
     }
 }
