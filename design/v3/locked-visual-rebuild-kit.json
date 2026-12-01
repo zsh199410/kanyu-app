@@ -1,0 +1,1017 @@
+{
+  "status": "CANDIDATE_NOT_VISUALLY_APPROVED",
+  "authority": "Owner's four re-confirmed 709x1536 references; use original V3 handoff supporting Qimen reference; not old implementation or rejected space.",
+  "sourceReferenceSha256": {
+    "home": "8c34165ad5b6c7ecb62e39134d802ee3b6a3e3b4ab043a02a5b5f328bd251730",
+    "bazi": "a3b48c494503d80fdf18cf3f856bfc4dad9313624cffd24f7ff947b4a5319a03",
+    "ziwei": "03834f1c1a638f9a539ac25d830445dfa943d85105c74ae1b6b44ed0dd1e5e0b",
+    "fengshui": "2bddbc86b0ac37a0de26302171e3b6abe28cfe575e6312c5731dc45a3b7c3b33"
+  },
+  "sourceCommit": "ba17707cd545253b158932f6b94f861cabbf841c",
+  "artSourceCommit": "5771db5494c234fbacadfbb4f14ecea3a74e33a9",
+  "referencePackageCommit": "1296459bc9dd53319488ff4f302c236abdd50976",
+  "sourceFiles": [
+    {
+      "path": "Sources/V3DesignSystem.swift",
+      "blob": "f7ec157695f10894480bcdfa9bdb2a36a754ac3b"
+    },
+    {
+      "path": "Sources/V3LockedShell.swift",
+      "blob": "d385b28889735201afcbeb71e7a34b5cd58e2c51"
+    },
+    {
+      "path": "Sources/V3ChartPages.swift",
+      "blob": "4f42149558ac552437dec85f27ba856d0e3214b0"
+    },
+    {
+      "path": "Sources/V3ZiweiPage.swift",
+      "blob": "11dfd3dd1269e1b2b3185280fb43903019997d17"
+    },
+    {
+      "path": "Sources/V3QimenPage.swift",
+      "blob": "4676ae0264b413bbd39b587ce26b4b7e241afee3"
+    },
+    {
+      "path": "Sources/V3FengshuiPage.swift",
+      "blob": "083b586f4525c833d0762dd957fc36f5052168c4"
+    }
+  ],
+  "runtimeAssets": [
+    {
+      "name": "lv_gemini_bazi_ancient_book_bg",
+      "path": "Resources/V3Art/lv_gemini_bazi_ancient_book_bg.png",
+      "blob": "094523e962ec2d36c021d650f1aff60369e43b6f",
+      "bytes": 3503717
+    },
+    {
+      "name": "lv_gemini_bazi_dayun_shanshui",
+      "path": "Resources/V3Art/lv_gemini_bazi_dayun_shanshui.png",
+      "blob": "4807ca57c892f7702a53cb50ffe2ca6622919592",
+      "bytes": 1042619
+    },
+    {
+      "name": "lv_gemini_bazi_mingju_daoist",
+      "path": "Resources/V3Art/lv_gemini_bazi_mingju_daoist.png",
+      "blob": "85f6bf075cb68f4721ce2aeb953e78cf196fc36d",
+      "bytes": 735196
+    },
+    {
+      "name": "lv_gemini_bazi_scroll_bottom_decor",
+      "path": "Resources/V3Art/lv_gemini_bazi_scroll_bottom_decor.png",
+      "blob": "a592e3fd535003c653ea3203ff4e4e6854cab05e",
+      "bytes": 717224
+    },
+    {
+      "name": "lv_gemini_bazi_song_shanshui_banner",
+      "path": "Resources/V3Art/lv_gemini_bazi_song_shanshui_banner.png",
+      "blob": "17cffeade86d3335ab570f873e56f861165596e1",
+      "bytes": 3271463
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_huo",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_huo.png",
+      "blob": "91184e085a20af86c20080e247bcdde451cd0b6f",
+      "bytes": 1201799
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_jin",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_jin.png",
+      "blob": "91854d5796a1b27c94302eb9b26fa6dfd7f03ced",
+      "bytes": 1174328
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_mu",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_mu.png",
+      "blob": "733c2e0622504b6872900e3bec11c5f9e4e1ab5a",
+      "bytes": 1332519
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_shui",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_shui.png",
+      "blob": "24a2fb4b11e86128afa2472a4fde6df3f77d53e6",
+      "bytes": 1484509
+    },
+    {
+      "name": "lv_gemini_bazi_wuxing_tu",
+      "path": "Resources/V3Art/lv_gemini_bazi_wuxing_tu.png",
+      "blob": "8fcdd275b8f84f386447b77dbc598f66ce18db9d",
+      "bytes": 1204261
+    },
+    {
+      "name": "lv_gemini_chibi_guanxing",
+      "path": "Resources/V3Art/lv_gemini_chibi_guanxing.png",
+      "blob": "801251b2fe911df133cba4702513e8e92fcb9cca",
+      "bytes": 834785
+    },
+    {
+      "name": "lv_gemini_fengshui_celadon_card",
+      "path": "Resources/V3Art/lv_gemini_fengshui_celadon_card.png",
+      "blob": "4da63bf3cbe7e933b4c75a7ff05fbb04d1aa527a",
+      "bytes": 347341
+    },
+    {
+      "name": "lv_gemini_fengshui_floorplan_empty",
+      "path": "Resources/V3Art/lv_gemini_fengshui_floorplan_empty.png",
+      "blob": "e574ae025a049cff9da338c7bd8773cfd279f72a",
+      "bytes": 1122676
+    },
+    {
+      "name": "lv_gemini_fengshui_header_banner",
+      "path": "Resources/V3Art/lv_gemini_fengshui_header_banner.png",
+      "blob": "ec8a64a23699ac335463212f525aa698dbe7c014",
+      "bytes": 3019209
+    },
+    {
+      "name": "lv_gemini_fengshui_home_env",
+      "path": "Resources/V3Art/lv_gemini_fengshui_home_env.png",
+      "blob": "c0315dd3236454116d2966c6eb78bc66c0928fe2",
+      "bytes": 740894
+    },
+    {
+      "name": "lv_gemini_fengshui_landscape_footer",
+      "path": "Resources/V3Art/lv_gemini_fengshui_landscape_footer.png",
+      "blob": "6a9099d8f7d342655095cd65b33fc716b5b8c652",
+      "bytes": 113699
+    },
+    {
+      "name": "lv_gemini_fengshui_luopan_decor",
+      "path": "Resources/V3Art/lv_gemini_fengshui_luopan_decor.png",
+      "blob": "cae2d6f934f61bb0a585a555bb4b829f07ad86bc",
+      "bytes": 1764868
+    },
+    {
+      "name": "lv_gemini_fengshui_page_bg",
+      "path": "Resources/V3Art/lv_gemini_fengshui_page_bg.png",
+      "blob": "78281c9e83bc13d9b796818592839ea27419ab12",
+      "bytes": 1872079
+    },
+    {
+      "name": "lv_gemini_home_ai_sage",
+      "path": "Resources/V3Art/lv_gemini_home_ai_sage.png",
+      "blob": "e8c1e8ce5ad18356bf7cc27f168cbae92302595f",
+      "bytes": 876355
+    },
+    {
+      "name": "lv_gemini_home_card_",
+      "path": "Resources/V3Art/lv_gemini_home_card_.png",
+      "blob": null,
+      "bytes": null
+    },
+    {
+      "name": "lv_gemini_home_card_bazi",
+      "path": "Resources/V3Art/lv_gemini_home_card_bazi.png",
+      "blob": "39be199da7e350b0a34b29ebaacb2d82010867f3",
+      "bytes": 935202
+    },
+    {
+      "name": "lv_gemini_home_card_fengshui",
+      "path": "Resources/V3Art/lv_gemini_home_card_fengshui.png",
+      "blob": "6db40f6eb448bce7a2b192d9e87f9ae79930ab07",
+      "bytes": 1403017
+    },
+    {
+      "name": "lv_gemini_home_card_qimen",
+      "path": "Resources/V3Art/lv_gemini_home_card_qimen.png",
+      "blob": "45227d89753c6a719e57b6d60befb2789d447434",
+      "bytes": 847265
+    },
+    {
+      "name": "lv_gemini_home_card_ziwei",
+      "path": "Resources/V3Art/lv_gemini_home_card_ziwei.png",
+      "blob": "66f5d61f0a1aa62f034e59d84f3b2307c23efc27",
+      "bytes": 1180229
+    },
+    {
+      "name": "lv_gemini_home_fortune_sunrise",
+      "path": "Resources/V3Art/lv_gemini_home_fortune_sunrise.png",
+      "blob": "799bac326d24a98a27b2d50120c148c841755257",
+      "bytes": 905041
+    },
+    {
+      "name": "lv_gemini_home_gold_pro_badge_bg",
+      "path": "Resources/V3Art/lv_gemini_home_gold_pro_badge_bg.png",
+      "blob": "c7e40bfc68879295f1589caaab2156dee0f1fb70",
+      "bytes": 409361
+    },
+    {
+      "name": "lv_gemini_home_header_bg",
+      "path": "Resources/V3Art/lv_gemini_home_header_bg.png",
+      "blob": "e15c8571b3a2d04551182c46dc20851ca5d86f2a",
+      "bytes": 3263946
+    },
+    {
+      "name": "lv_gemini_home_shanshui_bottom_decor",
+      "path": "Resources/V3Art/lv_gemini_home_shanshui_bottom_decor.png",
+      "blob": "e8c1fb99ce9deb0128b81c2c8da22ebc9d667b8a",
+      "bytes": 947439
+    },
+    {
+      "name": "lv_gemini_home_theme_",
+      "path": "Resources/V3Art/lv_gemini_home_theme_.png",
+      "blob": null,
+      "bytes": null
+    },
+    {
+      "name": "lv_gemini_home_theme_career",
+      "path": "Resources/V3Art/lv_gemini_home_theme_career.png",
+      "blob": "15fc636feaadcba9db8552889b2819197980e875",
+      "bytes": 2909969
+    },
+    {
+      "name": "lv_gemini_home_theme_general",
+      "path": "Resources/V3Art/lv_gemini_home_theme_general.png",
+      "blob": "08b31b92316d4567009fcf102a3247a676575de0",
+      "bytes": 2608767
+    },
+    {
+      "name": "lv_gemini_home_theme_improvement",
+      "path": "Resources/V3Art/lv_gemini_home_theme_improvement.png",
+      "blob": "0f638f1bb634462ce1344ef9200ed2bb78da257a",
+      "bytes": 2351368
+    },
+    {
+      "name": "lv_gemini_home_theme_relation",
+      "path": "Resources/V3Art/lv_gemini_home_theme_relation.png",
+      "blob": "1a3fa00943568ea66d0af071c6efc5b212e2e3cb",
+      "bytes": 2190482
+    },
+    {
+      "name": "lv_gemini_home_theme_wealth",
+      "path": "Resources/V3Art/lv_gemini_home_theme_wealth.png",
+      "blob": "dc1dadd145a547215230b540f8c017f734daad76",
+      "bytes": 2572413
+    },
+    {
+      "name": "lv_gemini_home_theme_wellness",
+      "path": "Resources/V3Art/lv_gemini_home_theme_wellness.png",
+      "blob": "59efd67ff6f834171fd5e75f4ba37cf5b3250035",
+      "bytes": 2566462
+    },
+    {
+      "name": "lv_gemini_qimen_bronze_card_bg",
+      "path": "Resources/V3Art/lv_gemini_qimen_bronze_card_bg.png",
+      "blob": "ea9b9d88b57af9ee83a85d82b8278c66070a4ee2",
+      "bytes": 1619484
+    },
+    {
+      "name": "lv_gemini_qimen_bronze_corner",
+      "path": "Resources/V3Art/lv_gemini_qimen_bronze_corner.png",
+      "blob": "f73060ca59e5e1f63c39bf96934497c52eaab36b",
+      "bytes": 456736
+    },
+    {
+      "name": "lv_gemini_qimen_dark_bronze_bg",
+      "path": "Resources/V3Art/lv_gemini_qimen_dark_bronze_bg.png",
+      "blob": "dbd56a59c51a58d987b3c3c2bdd3dee952083052",
+      "bytes": 1609355
+    },
+    {
+      "name": "lv_gemini_qimen_footer",
+      "path": "Resources/V3Art/lv_gemini_qimen_footer.png",
+      "blob": "bc7164f0256e802304e01cf21983e47dda784526",
+      "bytes": 96546
+    },
+    {
+      "name": "lv_gemini_qimen_gold_bagua_decor",
+      "path": "Resources/V3Art/lv_gemini_qimen_gold_bagua_decor.png",
+      "blob": "1698a1de4e6423e1bf7d13460a868e93bafd1a59",
+      "bytes": 1131699
+    },
+    {
+      "name": "lv_gemini_qimen_header_banner",
+      "path": "Resources/V3Art/lv_gemini_qimen_header_banner.png",
+      "blob": "89891c1ae8b5aa0bc0837396222cb24cb8fd38f2",
+      "bytes": 2745705
+    },
+    {
+      "name": "lv_gemini_qimen_hour_fortune",
+      "path": "Resources/V3Art/lv_gemini_qimen_hour_fortune.png",
+      "blob": "cc1eb9dc3eee971b27b49fe2f426817ac38206c8",
+      "bytes": 1316054
+    },
+    {
+      "name": "lv_gemini_qimen_nine_grid_frame",
+      "path": "Resources/V3Art/lv_gemini_qimen_nine_grid_frame.png",
+      "blob": "f6e21647cf2a99e24658ad41d4a5e97f4b63cc46",
+      "bytes": 455377
+    },
+    {
+      "name": "lv_gemini_qimen_strategist_daoist",
+      "path": "Resources/V3Art/lv_gemini_qimen_strategist_daoist.png",
+      "blob": "19e82b085a6433d2cd2397a0c024f04c34c7c429",
+      "bytes": 894220
+    },
+    {
+      "name": "lv_gemini_qimen_strategy_book",
+      "path": "Resources/V3Art/lv_gemini_qimen_strategy_book.png",
+      "blob": "8ea60a9073f3889bbe1708b2d567ff223d40e784",
+      "bytes": 854457
+    },
+    {
+      "name": "lv_gemini_qimen_talisman_decor",
+      "path": "Resources/V3Art/lv_gemini_qimen_talisman_decor.png",
+      "blob": "3daf8a25079cede7c01a4987d5e3d298e073f4a2",
+      "bytes": 711481
+    },
+    {
+      "name": "lv_gemini_shared_bamboo",
+      "path": "Resources/V3Art/lv_gemini_shared_bamboo.png",
+      "blob": "ae2f63641fdee59b2d19aec41875ece06a84c49d",
+      "bytes": 907479
+    },
+    {
+      "name": "lv_gemini_shared_divider",
+      "path": "Resources/V3Art/lv_gemini_shared_divider.png",
+      "blob": "07df1e050ca537b0234fd3f431933d568798db80",
+      "bytes": 16141
+    },
+    {
+      "name": "lv_gemini_shared_paper",
+      "path": "Resources/V3Art/lv_gemini_shared_paper.png",
+      "blob": "5613d3d2a8e72eb443342719fc7b0f913a8d95a6",
+      "bytes": 1371410
+    },
+    {
+      "name": "lv_gemini_shared_wave",
+      "path": "Resources/V3Art/lv_gemini_shared_wave.png",
+      "blob": "ec0b05eb4100567c40026776eaa103e770d162aa",
+      "bytes": 115969
+    },
+    {
+      "name": "lv_gemini_ziwei_ai_advisor",
+      "path": "Resources/V3Art/lv_gemini_ziwei_ai_advisor.png",
+      "blob": "6f744862e3d2cb15413cbd3bfa92e471d7c16ce0",
+      "bytes": 1335071
+    },
+    {
+      "name": "lv_gemini_ziwei_armillary_header",
+      "path": "Resources/V3Art/lv_gemini_ziwei_armillary_header.png",
+      "blob": "7a07a0a9a4c4f27249071568b0f13c77c7f6dc01",
+      "bytes": 1028950
+    },
+    {
+      "name": "lv_gemini_ziwei_footer",
+      "path": "Resources/V3Art/lv_gemini_ziwei_footer.png",
+      "blob": "f21f8185dc8397050fac8ba69ae65136d4570f85",
+      "bytes": 415921
+    },
+    {
+      "name": "lv_gemini_ziwei_orbit_ring_decor",
+      "path": "Resources/V3Art/lv_gemini_ziwei_orbit_ring_decor.png",
+      "blob": "a22f4f6952415d025215c1155a2fd3bdb37488d2",
+      "bytes": 150918
+    },
+    {
+      "name": "lv_gemini_ziwei_palace_center",
+      "path": "Resources/V3Art/lv_gemini_ziwei_palace_center.png",
+      "blob": "42f3298c66211c5fcef7b3cbd4959ae1bba545b9",
+      "bytes": 1637113
+    },
+    {
+      "name": "lv_gemini_ziwei_star_card_bg",
+      "path": "Resources/V3Art/lv_gemini_ziwei_star_card_bg.png",
+      "blob": "d0da35f2a5fb8c7bc708ed5251cc1f106dc71c92",
+      "bytes": 1009303
+    },
+    {
+      "name": "lv_gemini_ziwei_star_corner",
+      "path": "Resources/V3Art/lv_gemini_ziwei_star_corner.png",
+      "blob": "51aabb1f1806fe0ef5a9ec6ef2b67591c9fb0622",
+      "bytes": 406493
+    },
+    {
+      "name": "lv_gemini_ziwei_star_interpretation",
+      "path": "Resources/V3Art/lv_gemini_ziwei_star_interpretation.png",
+      "blob": "a286d3f3e2cf9be06d7e29e96e8cad5430ca8dd2",
+      "bytes": 1257320
+    },
+    {
+      "name": "lv_gemini_ziwei_starry_page_bg",
+      "path": "Resources/V3Art/lv_gemini_ziwei_starry_page_bg.png",
+      "blob": "aeb5afa0ba3184a639ea40321b41574604b011d1",
+      "bytes": 2679409
+    },
+    {
+      "name": "lv_gemini_ziwei_stars_decor",
+      "path": "Resources/V3Art/lv_gemini_ziwei_stars_decor.png",
+      "blob": "51a33497667561bbe69e57abddaacb4b5a80935c",
+      "bytes": 26799
+    }
+  ],
+  "originalCandidates": [
+    {
+      "id": "H01",
+      "path": "design/gemini-art/batch1/01_Home/H01_home_shanshui_banner.png",
+      "sha256": "a2b0aa9d73e062e90a859a169a743de7a5f1740c45ff5ebf7fd9ad698cd526aa",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "id": "H03",
+      "path": "design/gemini-art/batch1/01_Home/H03_home_chibi_dazuo.png",
+      "sha256": "d7604778d9aa7103847320f458d84ab94e2b7fae71e771bb00d576e49a3eaf7b",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H04",
+      "path": "design/gemini-art/batch1/01_Home/H04_home_chibi_guji.png",
+      "sha256": "1c247bb8b552602a258cb2071672437098269501bb798a6d408653e4d458e899",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H05",
+      "path": "design/gemini-art/batch1/01_Home/H05_home_chibi_luopan.png",
+      "sha256": "1345526f09981079dd200d8f8684df0ed8dfa92aa5ef4b1ae0c61501be906cff",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H06",
+      "path": "design/gemini-art/batch1/01_Home/H06_home_chibi_guanxing.png",
+      "sha256": "727abee014dccece7c29ac9bd69a7dea83c5fe099f0a70278162a616e7bd2d7c",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H11",
+      "path": "design/gemini-art/batch1/01_Home/H11_home_theme_zonghe.png",
+      "sha256": "95057a24f7c743f13d3923c8dbf3f11f497c23919ee377861be14b8a55376a8a",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "H12",
+      "path": "design/gemini-art/batch1/01_Home/H12_home_theme_shiye.png",
+      "sha256": "90d77d99bfc376d5e4df50c06ed8e62648655e825dc47d5385bbfbfa247864d8",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "H13",
+      "path": "design/gemini-art/batch1/01_Home/H13_home_theme_caifu.png",
+      "sha256": "ae3e4ab759f16453f80ee67be21c609b744be5313e8fd11fd2b61b60c93c8f14",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "H14",
+      "path": "design/gemini-art/batch1/01_Home/H14_home_theme_guanxi.png",
+      "sha256": "815dbf54a804a56f372b51bffaf4a196179452febaf3329128daf1c20872451a",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "H15",
+      "path": "design/gemini-art/batch1/01_Home/H15_home_theme_shenxin.png",
+      "sha256": "afd2b5ad0f73213f2423ecfbe18f883ebb747374d91fbdce8ce6ca3a0197215c",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "H16",
+      "path": "design/gemini-art/batch1/01_Home/H16_home_theme_huajie.png",
+      "sha256": "a62b47b19810c4ca34ec431790ae2c38010a7c1ad78d8c9e9c5c6613d6157c22",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "H02",
+      "path": "design/gemini-art/batch2/01_Home/H02_home_shanshui_header_bg.png",
+      "sha256": "7d1cf389b406ff6ec06ba6bc089b005546218f8fa01d790f07f3d74bc6accc23",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "id": "H07",
+      "path": "design/gemini-art/batch2/01_Home/H07_home_card_bazi.png",
+      "sha256": "37d50d6985102c005019b25fc4d62b68853870870b8c80876140b893bfa5195d",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H08",
+      "path": "design/gemini-art/batch2/01_Home/H08_home_card_ziwei.png",
+      "sha256": "636263ca9f11bd2cdb1d5fbf5d57ae6d6d44403d91b745b5b538edff9f6b2757",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H09",
+      "path": "design/gemini-art/batch2/01_Home/H09_home_card_qimen.png",
+      "sha256": "0346ecabccbb717c35e326b9d9da249ddf5cd7cd2fab4e748d2af83219b4d3c7",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H10",
+      "path": "design/gemini-art/batch2/01_Home/H10_home_card_fengshui.png",
+      "sha256": "5fe25b5a4c4a824c6f0a8514b727249699e7ece875f03cf2559ca09924960a20",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H17",
+      "path": "design/gemini-art/batch2/01_Home/H17_home_ai_sage.png",
+      "sha256": "13f3295a061c6dd48994bc924049f9b13be6a68f1dd408d8d26bee19d4302384",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H18",
+      "path": "design/gemini-art/batch2/01_Home/H18_home_fortune_sunrise.png",
+      "sha256": "628142c687f03029ca1a0612733aa0780356e6e7f02211566c51451bd8103822",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H19",
+      "path": "design/gemini-art/batch2/01_Home/H19_home_cinnabar_seal_bg.png",
+      "sha256": "2c960530ec2fa56bca108735f1c7b4de5b0add2c3d4fae08c72bd6d3692902cd",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H20",
+      "path": "design/gemini-art/batch2/01_Home/H20_home_gold_pro_badge_bg.png",
+      "sha256": "3ed1f3aeeea9475e9e4a6500ba3abd6b80e721cb6744efa1e384d02eda19acb6",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H23",
+      "path": "design/gemini-art/batch2/01_Home/H23_home_avatar_frame.png",
+      "sha256": "a8a6d3e9087aed1554d30dce7b35c727eee6f03f59d73155312fbfecae577a56",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H21",
+      "path": "design/gemini-art/batch3/01_Home/H21_home_xuan_paper_card_bg.png",
+      "sha256": "8692951d80223055f649a09fafae5cc84ea6346a84b59f7d3b07103ad920848a",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H22",
+      "path": "design/gemini-art/batch3/01_Home/H22_home_shanshui_bottom_decor.png",
+      "sha256": "23e758479448f1d9bea778f028851a5d0fc14f7b9696df69956878f13287eb03",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "H24",
+      "path": "design/gemini-art/batch3/01_Home/H24_home_tools_decor.png",
+      "sha256": "ac977fd4d74c9bd673301d7858c8234318d0de29e58356481f7864a49fec9bbe",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B01",
+      "path": "design/gemini-art/batch3/02_Bazi/B01_bazi_song_shanshui_banner.png",
+      "sha256": "91a0c47228345640dd56506bf2eed92760274a155a452a3f1e1d3b4253b75d50",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "id": "B02",
+      "path": "design/gemini-art/batch3/02_Bazi/B02_bazi_ancient_book_bg.png",
+      "sha256": "6882182b92c9b0a68c6fb6a64bf3ec283f259e4075e340d965b328564c50d101",
+      "width": 1536,
+      "height": 3072
+    },
+    {
+      "id": "B04",
+      "path": "design/gemini-art/batch3/02_Bazi/B04_bazi_wuxing_jin.png",
+      "sha256": "fae6b7d15d3bc512c83ed7ab9e61d4db532a233b088f57029389599443677c19",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B05",
+      "path": "design/gemini-art/batch3/02_Bazi/B05_bazi_wuxing_mu.png",
+      "sha256": "caffafe4afece277988e72ffe7c45dfeeff672c6b594210472b134bd48b76338",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B06",
+      "path": "design/gemini-art/batch3/02_Bazi/B06_bazi_wuxing_shui.png",
+      "sha256": "0f0f722a611059138ee3df19ce79d2c10e5d908a2dd5fcf8bd665d2701414ca5",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B07",
+      "path": "design/gemini-art/batch3/02_Bazi/B07_bazi_wuxing_huo.png",
+      "sha256": "3bbadffaadf6c1974a80cdaf3fc98b56f45aa3901996fdda7103288fd28efd37",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B08",
+      "path": "design/gemini-art/batch3/02_Bazi/B08_bazi_wuxing_tu.png",
+      "sha256": "83fb90f7863d25d35ad03a1434b9cf40b8ca5771927ba79ed991211ea3b124b6",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z06",
+      "path": "design/gemini-art/batch5/03_Ziwei/Z06_ziwei_star_card_bg.png",
+      "sha256": "f29821b3a4bf2ae6f862f6003b86e54b85af6ef759f3923abefaee20a0aca478",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q01",
+      "path": "design/gemini-art/batch5/04_Qimen/Q01_qimen_bronze_cinnabar_banner.png",
+      "sha256": "3ad1104e2f73a07fa4ef145098f3fa83ea1df798f1bc71f3ead80cc597f7a5c9",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "id": "Q02",
+      "path": "design/gemini-art/batch5/04_Qimen/Q02_qimen_dark_bronze_bg.png",
+      "sha256": "621d38cac61b5c73f2bac5eb7ac542e4bb7204bea5533100ad9702a14b2620c0",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q03",
+      "path": "design/gemini-art/batch5/04_Qimen/Q03_qimen_nine_grid_frame.png",
+      "sha256": "48aadc5a618fd878213a4efdb3eb5fe76f8cd8cb934e8cfd48621a18a811b5f1",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q04",
+      "path": "design/gemini-art/batch5/04_Qimen/Q04_qimen_compass_decor.png",
+      "sha256": "a01d945cc7c755b283d8c6ec318c0f4ad4f3b7245af194c011ac905b0296c67c",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q05",
+      "path": "design/gemini-art/batch5/04_Qimen/Q05_qimen_gold_bagua_decor.png",
+      "sha256": "84e6dcc1d35138cae2b390400db575f9bd586dd3d1ac9d6ece9828017f833633",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q06",
+      "path": "design/gemini-art/batch5/04_Qimen/Q06_qimen_cinnabar_talisman_decor.png",
+      "sha256": "abe710bfb2e2f119d90c9f00ac988ecb51841ab77a57ee5073ea7fa5a23e7414",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q07",
+      "path": "design/gemini-art/batch5/04_Qimen/Q07_qimen_strategy_book.png",
+      "sha256": "da9b97645227b177b063000b2f7569f89af76f9992a51b2e9e3b8e728ba974d1",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q08",
+      "path": "design/gemini-art/batch5/04_Qimen/Q08_qimen_strategist_daoist.png",
+      "sha256": "6bf8a59ba9cc30cdeeffcf7af0dfcf698dfaf903337f8b8d3757344625ea70cb",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q09",
+      "path": "design/gemini-art/batch5/04_Qimen/Q09_qimen_hour_fortune.png",
+      "sha256": "142e3e4dc9b4ad1336a5171eeaf8748363edc46f1ff00d8e65ecc4add687c468",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q10",
+      "path": "design/gemini-art/batch5/04_Qimen/Q10_qimen_bronze_card_bg.png",
+      "sha256": "4288894adb00bfa6b2460846dc9b46a0f9374bfc16e914188f44e9bfe848a85f",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z07",
+      "path": "design/gemini-art/batch6/03_Ziwei/Z07_ziwei_star_corner.png",
+      "sha256": "09723dfe93203179ea6e4f94d3803f2c07e62fe0449ec654f0aabe744b633f38",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F01",
+      "path": "design/gemini-art/batch6/05_Fengshui/F01_fengshui_shanshui_banner.png",
+      "sha256": "4dbe0c53299bab34e4760436e491a14b00165ac66db5fc02547cbfae3b53351e",
+      "width": 2048,
+      "height": 1024
+    },
+    {
+      "id": "F02",
+      "path": "design/gemini-art/batch6/05_Fengshui/F02_fengshui_light_shanshui_bg.png",
+      "sha256": "a6d89b0253b610537fd7316b1b6f502ab0ee3a1d54963c71b8bc7c44706611ff",
+      "width": 1536,
+      "height": 3072
+    },
+    {
+      "id": "F04",
+      "path": "design/gemini-art/batch6/05_Fengshui/F04_fengshui_dragon_vein.png",
+      "sha256": "22fb5e21e1af04ac92bad766343bf14f74290c09b0f38b055e871fd9f1878ca0",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F05",
+      "path": "design/gemini-art/batch6/05_Fengshui/F05_fengshui_classical_residence.png",
+      "sha256": "fcb6a8838b080dd70a5a4222e63b6df07afaab417b7e220902fdd4cf1b426879",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F06",
+      "path": "design/gemini-art/batch6/05_Fengshui/F06_fengshui_home_env.png",
+      "sha256": "25a9b44b1ddf608621f7228b565c5cbe487603e5061f67521323e18391cf58a6",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F07",
+      "path": "design/gemini-art/batch6/05_Fengshui/F07_fengshui_office_env.png",
+      "sha256": "fb4b093a9423dcbb6f60b3c4a9f666da7079bccda48fdef75284ceff15c77122",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z08",
+      "path": "design/gemini-art/batch7/03_Ziwei/Z08_ziwei_three_harmony.png",
+      "sha256": "8d52aaf33f610a94e00a806995af2b3a8e539768740f029efc6519f75fd44997",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z09",
+      "path": "design/gemini-art/batch7/03_Ziwei/Z09_ziwei_star_interpretation.png",
+      "sha256": "17b1d817c1359f32e91b4afd1cc766bedd53b418e7822fdd0d7cd3fc82a89ec9",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z10",
+      "path": "design/gemini-art/batch7/03_Ziwei/Z10_ziwei_luck_cycle.png",
+      "sha256": "d31240e1abafc596fb915b561dca8ec1890159c857d72e99302df16234db5bdf",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z11",
+      "path": "design/gemini-art/batch7/03_Ziwei/Z11_ziwei_ai_advisor.png",
+      "sha256": "a6e080fa461c7db42108ffd79320997757b0ef7c02c1d908062fd4cc9bc0ad89",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z12",
+      "path": "design/gemini-art/batch7/03_Ziwei/Z12_ziwei_footer.png",
+      "sha256": "b5c4d8dee93d457c26450652afe70bbd1b165e1fb5f4e7c50ee70df020393e5f",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q11",
+      "path": "design/gemini-art/batch7/04_Qimen/Q11_qimen_bronze_corner.png",
+      "sha256": "d6f14d4ec9f58d2d164def34a0c1ae20e0411f35b5f93d84341dc5f361ea7bfc",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F03",
+      "path": "design/gemini-art/batch7/05_Fengshui/F03_fengshui_luopan_decor.png",
+      "sha256": "9b848dfa93e1edbcce186f290fff25a45e6365dab96f01705e21435658c0db9e",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F08",
+      "path": "design/gemini-art/batch7/05_Fengshui/F08_fengshui_floorplan_empty.png",
+      "sha256": "8603e3fd24f32bb3e111b8be043da759d4c6d7c2957e45c7826954deb0c871bd",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F09",
+      "path": "design/gemini-art/batch7/05_Fengshui/F09_fengshui_direction_guide.png",
+      "sha256": "cd31b4a1905362e545089327ead355182771f89355b8ef72fea7b93fdf9f2d9b",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Q12",
+      "path": "design/gemini-art/batch9/png/Q12_qimen_footer.png",
+      "sha256": "73cea3ad1b00847e9ce7a7ad7ca14a8dd0ab1b8fd7134303bbe1a985f4fa26e3",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F10",
+      "path": "design/gemini-art/batch9/png/F10_fengshui_improvement.png",
+      "sha256": "8d38e936757d889fef2dbfe5d61db68d7f7994d0a0e8d16b3a15e255bc224061",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "F11",
+      "path": "design/gemini-art/batch9/png/F11_fengshui_celadon_card.png",
+      "sha256": "85a809bc1c1daad647e37152f6944b88b068df1a72a700de61652ec3edfbcc10",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "F12",
+      "path": "design/gemini-art/batch9/png/F12_fengshui_landscape_footer.png",
+      "sha256": "2a6a0f466c8ff07131dd108ed3128d9550e7f29a98f3e5106ba0e1aa542dbaae",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S01",
+      "path": "design/gemini-art/batch9/png/S01_shared_cloud.png",
+      "sha256": "3d0b4182e2640b782e8ce4c8fc0ba5e32e342fb3a4d8dbd162c24bcbfe072c76",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S05",
+      "path": "design/gemini-art/batch9/png/S05_shared_corner.png",
+      "sha256": "bc9989e222da480af4cde42446b0df45f2d3c859848f9bfd88b57a268b6ea76f",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S06",
+      "path": "design/gemini-art/batch9/png/S06_shared_divider.png",
+      "sha256": "5c8fbd970431abff99b1f05cd106ad408831c9a963e22b941eea9c5a1d9640d9",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S07",
+      "path": "design/gemini-art/batch9/png/S07_shared_wave.png",
+      "sha256": "c18eda75c89b6867b0ecd7aaa21c517fcfc3f5eaae7df04d1a55e354fa907924",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S08",
+      "path": "design/gemini-art/batch9/png/S08_shared_paper.png",
+      "sha256": "1a9b4b543aa7dd20325a60e3c0d715212d053dc855c23a4290671a75f1aedbfc",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "S02",
+      "path": "design/gemini-art/batch10/png/S02_shared_crane.png",
+      "sha256": "14446833ceb40c3edf18b8fca5c93b61c7963f5a82842730f1844477238cb616",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S03",
+      "path": "design/gemini-art/batch10/png/S03_shared_pine.png",
+      "sha256": "73fba03a60b2d8a5077efc8144baf53158f67e872aef7bb200f404b829667e15",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "S04",
+      "path": "design/gemini-art/batch10/png/S04_shared_bamboo.png",
+      "sha256": "d815590d9985078e0e71f547925815747a6c354ca8da9ceec93258b507f25758",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B03",
+      "path": "design/gemini-art/batch4/02_Bazi/B03_bazi_sizhu_frame.png",
+      "sha256": "8a3ed5b08dfad2fb3c1e2f20912ec8e10c9007b0179022d2dafc71ff89534fb1",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B09",
+      "path": "design/gemini-art/batch4/02_Bazi/B09_bazi_shishen_decor.png",
+      "sha256": "08f5001f46df26fdcd7e1d9626f4449b902fe87978976efee5a0228fc47548db",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B10",
+      "path": "design/gemini-art/batch4/02_Bazi/B10_bazi_dayun_shanshui.png",
+      "sha256": "cabae363edf4d656b886af25b05c2adc00831552e85a8edac16d2fa5ae2fe832",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B11",
+      "path": "design/gemini-art/batch4/02_Bazi/B11_bazi_mingju_daoist.png",
+      "sha256": "8cbed7be97f724f9d4a459bc75ef72e3f03cfa2b1e342f6e685a8f304703e3ef",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "B12",
+      "path": "design/gemini-art/batch4/02_Bazi/B12_bazi_scroll_bottom_decor.png",
+      "sha256": "41b6851f01d26b735d9f35f787876e6dd3e299218da53563120d8e4f234badde",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z01",
+      "path": "design/gemini-art/batch4/03_Ziwei/Z01_ziwei_starry_page_bg.png",
+      "sha256": "e0d6c77afa7c7a83ed8192a8f66646eab7bc08c093a64c9664ec8b120082cbfa",
+      "width": 1536,
+      "height": 3072
+    },
+    {
+      "id": "Z02",
+      "path": "design/gemini-art/batch4/03_Ziwei/Z02_ziwei_armillary_header.png",
+      "sha256": "3d99d8f824188b81231e67dbbb4d307d9e2110c183cca5fa30f8ac87461429ea",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z03",
+      "path": "design/gemini-art/batch4/03_Ziwei/Z03_ziwei_palace_center.png",
+      "sha256": "8438cf9d5e1b9b11a5ce4bbc7bcf2e2f3d7dc2a0d049c508a972bf4073f36702",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z04",
+      "path": "design/gemini-art/batch4/03_Ziwei/Z04_ziwei_stars_decor.png",
+      "sha256": "03fe432424d260cf83817f5c1fcc2760b5d9cb7f9f60c483ce73daa8e9246d4a",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "Z05",
+      "path": "design/gemini-art/batch4/03_Ziwei/Z05_ziwei_orbit_ring_decor.png",
+      "sha256": "bec740342ab33d25a53ee8af3a51be4c493224ea8de5048e93711224a18e4b05",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "policy": {
+    "minimumTouchPt": 44,
+    "dynamicType": "responsive reflow",
+    "background": "separate art; never full reference screenshot",
+    "data": "real engine and UUID; missing inputs explicit",
+    "visualApproval": false,
+    "assetExistenceIsNotVisualApproval": true
+  },
+  "pages": {
+    "home": [
+      "masthead",
+      "person",
+      "fortune",
+      "2x2 feature cards",
+      "2x3 topics",
+      "AI",
+      "tools",
+      "recent",
+      "capsule tabs"
+    ],
+    "bazi": [
+      "landscape masthead",
+      "six tabs",
+      "person",
+      "pillars and elements",
+      "ten gods and analysis",
+      "luck",
+      "improvement and AI"
+    ],
+    "ziwei": [
+      "starfield",
+      "four tabs",
+      "ring and palace detail",
+      "three harmony",
+      "plain/professional",
+      "report actions"
+    ],
+    "qimen": [
+      "bronze scene",
+      "actual time receipt",
+      "native nine cells",
+      "selected palace",
+      "analysis actions"
+    ],
+    "fengshui": [
+      "courtyard header",
+      "compass",
+      "real floorplan",
+      "overview",
+      "environment",
+      "checklist",
+      "save and report routes"
+    ]
+  }
+}
