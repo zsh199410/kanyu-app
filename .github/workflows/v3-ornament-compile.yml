@@ -1,0 +1,49 @@
+name: V3 ornament kit native compile
+
+on:
+  push:
+    branches: [gpt/v3-ornament-production-20261201]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: v3-ornament-production-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate-acceptance:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen contracts and fixture integrity
+        run: |
+          python3 design/verify_v6.py
+          python3 design/v3/verify_integration.py
+          python3 design/verify_web_source.py
+          echo "f1cb1cac113924870d7cfd3f10778327ebfbf7be510e104804a6b48fb5c8ea68  design/v5/visual-fixture.json" | shasum -a 256 -c -
+      - name: Select toolchain and generate project
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+      - name: Compile all application and test targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          git rev-parse HEAD > build/commit.txt
+          xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/compile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-ornament-compile-${{ github.sha }}
+          path: |
+            build/compile.log
+            build/commit.txt
+          retention-days: 14
