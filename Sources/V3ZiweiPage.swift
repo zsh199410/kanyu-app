@@ -11,29 +11,19 @@ struct V3ZiweiPage: View {
     var body: some View {
         V3Page(module: .ziwei) {
             V3Brand(module: .ziwei)
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_ziwei_starry_page_bg").frame(height: 110).clipped().accessibilityHidden(true)
-            }
             V3CurrentPersonCard()
             HStack { ForEach([("ziwei.chart", "命盘"), ("ziwei.analysis", "盘面解析"), ("ziwei.year", "流年运势"), ("ziwei.combined", "三术合参")], id: \.0) { id, title in V3RouteButton(id: id) { Text(title).font(.caption).frame(maxWidth: .infinity) } } }
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_ziwei_luck_cycle").frame(height: 64).accessibilityHidden(true)
-            }
             if let chart, let person = owner, person == people.currentPerson {
                 Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
                     .accessibilityIdentifier("locked.ziwei.result.owner").accessibilityValue(person.id.uuidString)
-                if !typeSize.isAccessibilitySize {
-                    V3Art(name: "lv_gemini_shared_cloud").frame(height: 48).accessibilityHidden(true)
+                V3VisualPair {
+                    V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
+                        .frame(minWidth: typeSize.isAccessibilitySize ? 0 : 210)
+                } trailing: {
+                    palaceDetail(chart)
                 }
-                V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
-                if !typeSize.isAccessibilitySize {
-                    V3Art(name: "lv_gemini_shared_crane").frame(height: 48).accessibilityHidden(true)
-                }
-                palaceDetail(chart)
                 V3Heading(title: "三方四正")
-                if !typeSize.isAccessibilitySize {
-                    V3Art(name: "lv_gemini_ziwei_three_harmony").frame(height: 64).accessibilityHidden(true)
-                }
+
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 130))], spacing: 8) {
                     ForEach([0, 4, 8, 6], id: \.self) { offset in
                         let index = (selected + offset) % 12
@@ -79,7 +69,7 @@ struct V3ZiweiPage: View {
         return V3Panel {
             VStack(alignment: .leading, spacing: 9) {
                 if !typeSize.isAccessibilitySize {
-                    V3Art(name: "lv_gemini_ziwei_stars_decor").frame(height: 40).accessibilityHidden(true)
+                    V3Art(name: "lv_gemini_ziwei_stars_decor").frame(height: 24).accessibilityHidden(true)
                 }
                 Text(palace.name + "宫详解").font(V5Typography.song(.title2, emphasis: true))
                 Divider().overlay(V3Module.ziwei.gold.opacity(0.3))
@@ -132,7 +122,7 @@ struct V3ZiweiCircle: View {
                             .position(x: center.x + radius * CGFloat(cos(angle)), y: center.y + radius * CGFloat(sin(angle)))
                     }
                 }
-            }.frame(height: 360)
+            }.aspectRatio(1, contentMode: .fit)
         }
     }
     private func choice(_ palace: ZiweiPalace) -> some View {
