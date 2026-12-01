@@ -56,8 +56,11 @@ jobs:
             mkdir -p "$CONTAINER/Documents"
             cp design/v5/visual-fixture.json "$CONTAINER/Documents/people.json"
             xcrun simctl privacy "$DEST" grant photos-add com.kanyu.survey || exit 1
-            xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath "build/$name.xcresult" -parallel-testing-enabled NO "-only-testing:$suite" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee "build/$name.log"
-            rc=$?
+            if xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath "build/$name.xcresult" -parallel-testing-enabled NO "-only-testing:$suite" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee "build/$name.log"; then
+              rc=0
+            else
+              rc=$?
+            fi
             printf '%s %s\n' "$suite" "$rc" >> build/suite-status.txt
             if [ "$rc" -ne 0 ]; then failure=1; fi
             xcrun simctl shutdown "$DEST" || true
