@@ -100,8 +100,7 @@ struct V3ZiweiCircle: View {
                     if !typeSize.isAccessibilitySize {
                         V3Art(name: "lv_gemini_ziwei_orbit_ring_decor").frame(width: side * 0.98, height: side * 0.98).opacity(0.6).accessibilityHidden(true).position(center)
                     }
-                    Circle().stroke(V3Module.ziwei.gold, lineWidth: 1).frame(width: side * 0.98, height: side * 0.98).position(center)
-                    Circle().stroke(V3Module.ziwei.gold.opacity(0.65), lineWidth: 0.7).frame(width: side * 0.56, height: side * 0.56).position(center)
+                    V3CelestialRingDecoration().frame(width: side, height: side).position(center)
                     Group {
                         if let centerArtwork {
                             Image(uiImage: centerArtwork).resizable().scaledToFit()
@@ -126,13 +125,9 @@ struct V3ZiweiCircle: View {
     private func sectorChoice(_ palace: ZiweiPalace, angle: Double, side: CGFloat) -> some View {
         let active = selected == palace.branch
         let sector = V3PalaceSector(angle: angle)
-        let gold = V3Module.ziwei.gold
         return Button { selected = palace.branch } label: {
             ZStack {
-                sector
-                    .fill(active ? gold.opacity(0.26) : Color.clear)
-                sector
-                    .stroke(active ? gold : gold.opacity(0.55), lineWidth: active ? 1.7 : 0.6)
+                V3CelestialSelection(shape: sector, selected: active)
                 VStack(spacing: 1) {
                     Text(palace.name + "宫")
                         .font(.system(size: max(9, min(14, side * 0.052)), weight: .semibold, design: .serif))
