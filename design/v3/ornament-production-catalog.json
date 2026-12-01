@@ -1,0 +1,96 @@
+{
+  "status": "PRODUCTION_CANDIDATE_UNCOMPILED",
+  "referencePackage": "1296459bc9dd53319488ff4f302c236abdd50976",
+  "originalArtworkManifestCommit": "5771db5494c234fbacadfbb4f14ecea3a74e33a9",
+  "sourceCommit": "e51f9cd461eff1e1512b1df1fc884326f1cae74f",
+  "components": [
+    {
+      "path": "Sources/V3OrnamentKit.swift",
+      "blob": "f27ecf046fbb608117c3279868c251b1a12bca2f",
+      "types": [
+        "V3OrnamentPalette",
+        "V3OrnamentKind",
+        "V3CornerFiligree",
+        "V3PaperGrain",
+        "V3GildedSurface",
+        "V3Seal",
+        "V3GoldRule",
+        "V3JadePill",
+        "V3CapsuleRailSurface",
+        "V3RailSelection",
+        "V3CelestialRingDecoration",
+        "V3CelestialSelection",
+        "V3RelationshipNode",
+        "V3RelationshipDiagram",
+        "V3IllustratedTile",
+        "V3ToolTile",
+        "V3DataLine"
+      ]
+    },
+    {
+      "path": "Sources/V3ProfessionalVisualKit.swift",
+      "blob": "de094f7ac77d89780489fef05670069876110200",
+      "types": [
+        "V3SegmentOption",
+        "V3SegmentRail",
+        "V3DataChip",
+        "V3MeasuredBar",
+        "V3TimelineEntry",
+        "V3TimelineRail",
+        "V3AnalysisAction",
+        "V3CompassOrnament",
+        "V3IllustratedObservation",
+        "V3ObservationCarousel"
+      ]
+    }
+  ],
+  "integrated": [
+    {
+      "path": "Sources/V3DesignSystem.swift",
+      "blob": "9ac8fa65332d99dcfadae3b4265554a05cdf2be2",
+      "usage": "Shared V3Panel uses V3GildedSurface"
+    },
+    {
+      "path": "Sources/V3LockedShell.swift",
+      "blob": "06d3cf2cd78df17c1079cb9429d03bcc99daaadb",
+      "usage": "Home uses real route tool tiles, native seals and capsule rail selection"
+    },
+    {
+      "path": "Sources/V3ZiweiPage.swift",
+      "blob": "7ddcef02c0dae2cddba2910afbc214a9ae1712f7",
+      "usage": "Actual palace ring uses V3CelestialRingDecoration and V3CelestialSelection"
+    }
+  ],
+  "webOrnaments": {
+    "filename": "Sansu_V3_Ornament_Effects.zip",
+    "bytes": 599785,
+    "sha256": "7ee355d126fbb4f1ccdf5ae7c007f03c1126f0c1bacba05e355e3b88143c30bf",
+    "files": 25,
+    "svgCount": 10,
+    "pngCount": 10,
+    "verification": "Local full PNG decode, RGBA transparent pixels, SVG XML parse, SHA256 and ZIP CRC verified; binary not uploaded into GitHub",
+    "assets": [
+      "O01_gilded_frame",
+      "O02_vermilion_seal_blank",
+      "O03_jade_action_blank",
+      "O04_gold_action_blank",
+      "O05_celestial_panel_blank",
+      "O06_bronze_panel_blank",
+      "O07_celestial_ring_decoration",
+      "O08_selected_palace_overlay",
+      "O09_gold_diamond_rule",
+      "O10_paper_grain_tile"
+    ]
+  },
+  "remaining": [
+    "Integrate professional components into appropriate real data routes; not yet all call sites wired",
+    "Inspect actual illustrations against original references; new illustration gaps are not fully established",
+    "Finish native typography, page compositions, actual full-page screenshot comparison and final device/IPA gates"
+  ],
+  "constraints": [
+    "No reference screenshots used as page backgrounds",
+    "No fabricated scores or chart data",
+    "Preserve historical tests and original engine/data ownership",
+    "Candidate components need actual iOS compilation and real interaction/visual testing"
+  ]
+}
