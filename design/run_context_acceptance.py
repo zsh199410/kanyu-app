@@ -115,9 +115,13 @@ def main():
         result_bundle = directory / 'Results.xcresult'
         device = None
         try:
-            generated = directory / 'generated'
-            generated.mkdir(exist_ok=True)
+            # XcodeGen computes folder references relative to the spec directory.
+            # Keep the generated project there too; a deeper output directory
+            # shifts V3Art's path by one level (build/Resources/V3Art).
+            generated = spec.parent
+            assert (ROOT / 'Resources/V3Art').is_dir(), 'Missing source V3Art folder'
             command(['xcodegen', 'generate', '--spec', spec, '--project', generated])
+            assert (generated / 'KanyuContext.xcodeproj/project.pbxproj').is_file(), 'QA project not generated'
             devices = json.loads(command(['xcrun', 'simctl', 'list', 'devices', 'available', '-j']).stdout)['devices']
             phones = [(runtime, item) for runtime, group in devices.items() for item in group if 'iPhone' in item['name']]
             assert phones, 'No iPhone simulator'
