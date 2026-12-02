@@ -45,7 +45,12 @@ jobs:
           set -euo pipefail
           mkdir -p build
           git rev-parse HEAD > build/commit.txt
-          xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/compile.log
+          xcrun simctl list runtimes -j > build/runtimes.json
+          xcrun simctl list devicetypes -j > build/devicetypes.json
+          RUNTIME=$(python3 -c 'import json; print(next(x["identifier"] for x in json.load(open("build/runtimes.json"))["runtimes"] if x.get("isAvailable") and x["identifier"].split(".")[-1].startswith("iOS-26")))')
+          DEST=$(xcrun simctl create "Kanyu Compile" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$RUNTIME")
+          trap 'xcrun simctl delete "$DEST" || true' EXIT
+          xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/compile.log
       - name: Verify shipped native art bytes
         shell: bash
         run: |
