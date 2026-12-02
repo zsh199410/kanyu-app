@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "STAGED_FOR_VERIFICATION_NOT_RUNTIME_ACTIVE",
+  "status": "RUNTIME_CANDIDATE_ENABLED__NATIVE_VISUAL_AND_CI_PENDING",
   "sourceCommit": "89fa83afd6c601667ab3e33a153d18d8c96eafd2",
   "base": "5ca01c434721dc9e6153d00e8c7e4ae591ee6b34",
   "assets": [
@@ -198,5 +198,5 @@
     }
   ],
   "preserveExistingAssets": true,
-  "activationBlocker": "Frozen V3ExportIsolationAndRefinementTests asserts historical registry URL and eight active refinements. No activation until contract explicitly resolved and actual visual approval."
+  "selectionContract": "Original eight qualified refinements take priority; new sixteen remasters have a separate complete-set requirement; rejected legacy texture URLs stay inactive. Frozen tests remain unchanged."
 }

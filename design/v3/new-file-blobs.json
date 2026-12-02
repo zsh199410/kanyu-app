@@ -264,5 +264,6 @@
   "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-book-cover-art.png": "562a97ef5f64c402ff5c3ed0a36da193a472f4c8",
   "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-flourish.png": "002009ba5769b7ca3b63717d2e5085b524097e84",
   "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-flourish.png": "ae7fc886455119f0ce199e43e042fefd7ae85676",
-  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-flourish.png": "3d9289e31704f88279ea069ef7aaaaa4848644c3"
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-flourish.png": "3d9289e31704f88279ea069ef7aaaaa4848644c3",
+  "Tests/V3RemasteredArtworkTests.swift": "2e4af9a54f18b12cb0b164f3f65a1b01342c8f86"
 }
