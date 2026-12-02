@@ -1,0 +1,13 @@
+{
+  "status": "candidate mapping; do not replace a visually approved original automatically",
+  "original_80_source_commit": "5771db5494c234fbacadfbb4f14ecea3a74e33a9",
+  "original_reference_commit": "1296459bc9dd53319488ff4f302c236abdd50976",
+  "production_base": "e8979d952160b5a4eb925f5fc16e63187de6a77b",
+  "home": {"brand_emblem":"reused/brand/AppIcon.png","profile":"R01_home_fan_chibi","fortune":"R02_home_lotus","core":"H07-H10 original","topics":{"general":"H11 corrected","career":"R04_home_career_peak","wealth":"H13 original","relation":"R03_home_plum_branch","wellness":"R02_home_lotus","improvement":"H16 original"},"ai":"H17 original","header":"H02 original","badge":"R16_pro_badge_outline","ornament":"R07_cloud_corner_filigree"},
+  "bazi": {"header":"B01 original","paper":"B02 original","frame":"B03 original or O01/R07","element_icons":"B04-B08 original","gods":"B09 original","luck":"B10 original","analysis":"B11 original","footer":"B12 original","components":"V3PrecisionFacts, V3TimelineRail, V3DataChip, V3MeasuredBar, V3PrecisionFooter"},
+  "ziwei": {"background":"Z01 original","armillary":"Z02 original pending text check","center":"Z03 original","stars":"Z04 original plus R13_celestial_sparkles","ring":"Z05 original plus R15_celestial_inner_halo","surface":"Z06 original or V3GildedSurface","relationships":"R14_relation_diamond; native node labels and true edges","interpretation":"R05_ziwei_moon_pavilion","footer":"Z12 original"},
+  "qimen": {"art":"Q01-Q12 original","components":"V3SegmentRail, V3DataLine, V3GildedSurface bronze, V3PrecisionFooter","reference":"supporting reference, not a fifth owner-confirmed locked image"},
+  "fengshui": {"header":"F01 original","paper":"F02 original","compass":"R11_compass_dial_blank + R12_compass_needle or F03 decorative; real bearing supplied separately","overlay":"R08/R09/R10 candidate geometry; use native calculated position/labels","empty":"F08 original; never represent as actual user plan","environment":"R06_fengshui_interior","footer":"F12 original","components":"V3PrecisionPlanCanvas, V3ObservationCarousel, V3PrecisionFacts, V3PrecisionFooter"},
+  "shared": {"icons":"56 original SVG and 56 raster templates in reused/icons","ornaments":"O01-O10 prior package + R07/R13/R15/R16","rules":"no UI text or sample score baked into assets; only data-bound native labels, authorized font use, 44pt targets, reduced motion/transparency"},
+  "local_review_scope": {"original_unique_ids_reviewed":70,"remote_only_in_this_session":["B03","B09","B10","B11","B12","Z01","Z02","Z03","Z04","Z05"],"note":"These ten IDs are present in the pinned GitHub manifest; local image bytes not inspected. Not missing from repository."}
+}
