@@ -99,9 +99,15 @@
           "after": "app.progressIndicators[\"读取当前命主报告\"].firstMatch",
           "count": 1,
           "why": "V3实际加载状态"
+        },
+        {
+          "before": "let loading = app.progressIndicators[\"读取当前命主报告\"].firstMatch",
+          "after": "let reportLoading = app.progressIndicators[\"读取当前命主报告\"].firstMatch\n        XCTAssertTrue(reportLoading.waitForNonExistence(timeout: 10), \"Report list remained loading\")\n        let loading = app.progressIndicators[\"读取作品\"].firstMatch",
+          "count": 1,
+          "why": "保留原缩略图读取断言，同时检查新版报告列表加载状态"
         }
       ],
-      "newBlob": "0951d05ddea15b1a8c6a1235997514de969ff383"
+      "newBlob": "cf86fe680cd1f2e9feb3c3384a6d5c563f7e7475"
     },
     {
       "path": "UITests/V5HomeQuickCreateUITests.swift",

@@ -31,7 +31,9 @@ final class V5ArchiveCreationUITests: XCTestCase {
         let preview = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "locked.reports.preview.")).firstMatch
         reveal(preview)
         XCTAssertTrue(preview.exists && preview.isHittable, "The generated UUID-owned file must appear as a real saved work")
-        let loading = app.progressIndicators["读取当前命主报告"].firstMatch
+        let reportLoading = app.progressIndicators["读取当前命主报告"].firstMatch
+        XCTAssertTrue(reportLoading.waitForNonExistence(timeout: 10), "Report list remained loading")
+        let loading = app.progressIndicators["读取作品"].firstMatch
         XCTAssertTrue(loading.waitForNonExistence(timeout: 10), "Saved work preview remained loading")
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "v5-real-saved-publication-gallery";attachment.lifetime = .keepAlways;add(attachment)
