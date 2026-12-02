@@ -49,8 +49,8 @@ struct V3RefinementIllustration: View {
     var height: CGFloat = 64
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
-        if !typeSize.isAccessibilitySize, let image = asset.image() {
-            Image(uiImage: image).resizable().scaledToFit()
+        if !typeSize.isAccessibilitySize {
+            V3Art(name: asset.rawValue)
                 .frame(width: width, height: height)
                 .allowsHitTesting(false).accessibilityHidden(true)
         }

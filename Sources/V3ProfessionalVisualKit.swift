@@ -159,6 +159,7 @@ struct V3CompassOrnament: View {
                 Circle().fill(RadialGradient(colors: [
                     Color(rgb: 0xFAEBC7), Color(rgb: 0xCA9B4D)
                 ], center: .center, startRadius: 0, endRadius: side / 2))
+                V3Art(name: "R11_compass_dial_blank").frame(width: side, height: side)
                 Canvas { ctx, size in
                     let r = min(size.width, size.height) / 2
                     let center = CGPoint(x: size.width/2, y: size.height/2)
@@ -177,9 +178,8 @@ struct V3CompassOrnament: View {
                     }
                 }.accessibilityHidden(true)
                 if let bearing {
-                    Image(systemName: "location.north.fill")
-                        .font(.system(size: side * 0.36))
-                        .foregroundStyle(V3OrnamentPalette.cinnabar)
+                    V3Art(name: "R12_compass_needle")
+                        .frame(width: side * 0.26, height: side * 0.64)
                         .rotationEffect(.degrees(bearing))
                         .accessibilityHidden(true)
                     Circle().fill(V3OrnamentPalette.paleGold).frame(width: 5, height: 5)

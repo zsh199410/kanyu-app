@@ -75,7 +75,7 @@ struct V3ZiweiPage: View {
             }
             V3ModuleEntries(screen: "ziwei")
             if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_ziwei_footer").frame(height: 64).accessibilityHidden(true)
+                V3Art(name: "R20_ziwei_crane_cloudscape").frame(height: 64).accessibilityHidden(true)
             }
         }
             .task(id: people.currentPerson) {
@@ -84,7 +84,7 @@ struct V3ZiweiPage: View {
                 let value = await V3ChartWorker.shared.ziwei(person)
                 guard !Task.isCancelled, people.currentPerson == person else { return }
                 // Decode the pinned decorative art before revealing the chart, not on a second view task.
-                let artwork = await V3ArtCache.shared.image(named: "lv_gemini_ziwei_palace_center")
+                let artwork = await V3ArtCache.shared.image(named: "R05_ziwei_moon_pavilion")
                 guard !Task.isCancelled, people.currentPerson == person else { return }
                 centerArtwork = artwork
                 selected = value.mingGong; owner = person; chart = value
@@ -129,6 +129,8 @@ struct V3ZiweiCircle: View {
                     if !typeSize.isAccessibilitySize {
                         V3Art(name: "lv_gemini_ziwei_orbit_ring_decor").frame(width: side * 0.98, height: side * 0.98).opacity(0.6).accessibilityHidden(true).position(center)
                     }
+                    V3Art(name: "R13_celestial_sparkles").frame(width: side, height: side).opacity(0.65).position(center)
+                    V3Art(name: "O07_celestial_ring_decoration").frame(width: side, height: side).position(center)
                     V3CelestialRingDecoration().frame(width: side, height: side).position(center)
                     Group {
                         if let centerArtwork {
@@ -142,6 +144,7 @@ struct V3ZiweiCircle: View {
                     }.frame(width: side * 0.48, height: side * 0.48)
                         .clipShape(Circle()).position(center)
                         .allowsHitTesting(false)
+                    V3Art(name: "R15_celestial_inner_halo").frame(width: side, height: side).position(center)
                     ForEach(chart.palaces, id: \.branch) { palace in
                         let angle = Double(palace.branch - chart.mingGong) * .pi / 6 - .pi / 2
                         sectorChoice(palace, angle: angle, side: side)
@@ -157,6 +160,13 @@ struct V3ZiweiCircle: View {
         return Button { selected = palace.branch } label: {
             ZStack {
                 V3CelestialSelection(shape: sector, selected: active)
+                if active {
+                    V3Art(name: "O08_selected_palace_overlay")
+                        .frame(width: side, height: side)
+                        .rotationEffect(.radians(angle + .pi / 2))
+                        .mask(sector)
+                        .opacity(0.45)
+                }
                 VStack(spacing: 1) {
                     Text(palace.name + "宫")
                         .font(.system(size: max(9, min(14, side * 0.052)), weight: .semibold, design: .serif))

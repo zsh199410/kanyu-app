@@ -73,6 +73,14 @@ struct V3FengshuiPage: View {
                 V3Panel {
                     VStack(spacing: 8) {
                         Picker("叠加图层", selection: $layer) { Text("九宫分区").tag(0); Text("八方方位").tag(1); Text("二十四山").tag(2) }.pickerStyle(.segmented)
+                        if !typeSize.isAccessibilitySize {
+                            HStack(spacing: 5) {
+                                V3Art(name: ["R08_nine_palace_overlay", "R09_eight_direction_ring", "R10_twentyfour_mountain_ring"][min(max(layer, 0), 2)])
+                                    .frame(width: 32, height: 32)
+                                Text("图层示意 · 实际方位按已确认朝向绘制").font(.caption2)
+                                Spacer(minLength: 0)
+                            }
+                        }
                         GeometryReader { geo in
                             ZStack {
                                 if let fitted = V3PrecisionGeometry.fit(image: image.size, in: CGRect(origin: .zero, size: geo.size)) {
@@ -130,7 +138,7 @@ struct V3FengshuiPage: View {
             V3Heading(title: "环境布局分析", detail: "观察指引")
             V3Panel {
                 V3ObservationCarousel(entries: [
-                    V3IllustratedObservation(id: "home", title: "居住空间", description: "示意图：检查采光、通风和主要通道；未现场评估。", art: "lv_gemini_fengshui_home_env"),
+                    V3IllustratedObservation(id: "home", title: "居住空间", description: "示意图：检查采光、通风和主要通道；未现场评估。", art: "R06_fengshui_interior"),
                     V3IllustratedObservation(id: "office", title: "办公空间", description: "示意图：检查桌椅、照明和动线；未现场评估。", art: "lv_gemini_fengshui_office_env")
                 ], module: .fengshui, selection: $observationIndex)
             }

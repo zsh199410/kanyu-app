@@ -86,6 +86,7 @@ struct V3GildedSurface: View {
                         module.ink.opacity(0.035), module.gold.opacity(0.035), module.gold.opacity(0.12)
                     ], startPoint: .topLeading, endPoint: .bottomTrailing))
                     V3PaperGrain(color: module.gold)
+                    V3Art(name: "O10_paper_grain_tile", fill: true).opacity(0.11)
                 case .celestial:
                     outline.fill(LinearGradient(colors: [
                         Color(rgb: 0x6554A0).opacity(0.44),
@@ -95,11 +96,13 @@ struct V3GildedSurface: View {
                     outline.fill(RadialGradient(colors: [
                         Color(rgb: 0xB8A2FF).opacity(0.16), .clear
                     ], center: .topLeading, startRadius: 1, endRadius: 140))
+                    V3Art(name: "O05_celestial_panel_blank", stretch: true).opacity(0.20)
                 case .bronze:
                     outline.fill(LinearGradient(colors: [
                         Color(rgb: 0xA77A3B).opacity(0.16), .clear,
                         Color(rgb: 0x130B07).opacity(0.24)
                     ], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    V3Art(name: "O06_bronze_panel_blank", stretch: true).opacity(0.20)
                 }
             }
             outline.strokeBorder(
@@ -109,6 +112,13 @@ struct V3GildedSurface: View {
             if ornate && !reduce {
                 outline.inset(by: 2.5).stroke(module.gold.opacity(0.24), lineWidth: 0.5)
                 V3CornerFiligree(color: module.gold.opacity(0.75))
+                VStack {
+                    HStack {
+                        V3Art(name: "R07_cloud_corner_filigree").frame(width: 18, height: 18).opacity(0.55)
+                        Spacer(minLength: 0)
+                    }
+                    Spacer(minLength: 0)
+                }.padding(3)
             }
         }
         .clipShape(outline)
@@ -132,6 +142,9 @@ struct V3Seal: View {
             .background {
                 RoundedRectangle(cornerRadius: vertical ? 5 : 6)
                     .fill(V3OrnamentPalette.cinnabar)
+                if vertical && !reduce {
+                    V3Art(name: "O02_vermilion_seal_blank", stretch: true)
+                }
             }
             .overlay {
                 RoundedRectangle(cornerRadius: vertical ? 5 : 6)
@@ -284,6 +297,7 @@ struct V3RelationshipDiagram: View {
                     CGPoint(x: w * 0.80, y: h * 0.5), CGPoint(x: w * 0.5, y: h - 28)
                 ]
                 ZStack {
+                    V3Art(name: "R14_relation_diamond").frame(width: 30, height: 30).opacity(0.5)
                     Path { p in
                         for edge in edges {
                             if let a = nodes.firstIndex(where: { $0.id == edge.0 }),

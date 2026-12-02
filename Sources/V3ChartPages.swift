@@ -97,7 +97,7 @@ struct V3BaziPage: View {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 8) {
                             if !typeSize.isAccessibilitySize {
-                                V3Art(name: "lv_gemini_bazi_mingju_daoist").frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72).accessibilityHidden(true)
+                                V3Art(name: "R18_bazi_blank_book_scroll").frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72).accessibilityHidden(true)
                             }
                             V3Heading(title: "命局分析")
                             Text("胎元 \(chart.taiYuan) · 胎息 \(chart.taiXi)")
@@ -196,10 +196,14 @@ struct V3CurrentPersonCard: View {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .center, spacing: 7) {
                     if !typeSize.isAccessibilitySize {
-                        Image(systemName: "person.crop.circle")
-                            .font(.system(size: 34, weight: .light))
-                            .foregroundStyle(V3Module.home.gold)
-                            .accessibilityHidden(true)
+                        if showsManualBazi {
+                            V3Art(name: "R17_bazi_round_landscape").frame(width: 52, height: 52)
+                        } else {
+                            Image(systemName: "person.crop.circle")
+                                .font(.system(size: 34, weight: .light))
+                                .foregroundStyle(V3Module.home.gold)
+                                .accessibilityHidden(true)
+                        }
                     }
                     VStack(alignment: .leading, spacing: 3) {
                         Text(people.currentPerson?.name ?? "尚未建立命主档案").font(V5Typography.song(.headline, emphasis: true))

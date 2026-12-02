@@ -86,7 +86,7 @@ struct V3HomePage: View {
             V3Panel {
                 HStack(spacing: 8) {
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_chibi_guanxing")
+                        V3Art(name: "R01_home_fan_chibi")
                             .frame(width: 70, height: 76).accessibilityHidden(true)
                     }
                     VStack(alignment: .leading, spacing: 4) {
@@ -302,13 +302,22 @@ struct V3HomePage: View {
                     }.layoutPriority(1)
                     Spacer(minLength: 0)
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_home_theme_" + key, fill: true)
+                        V3Art(name: topicArt(key))
                             .frame(width: 52, height: 46)
                             .clipShape(RoundedRectangle(cornerRadius: 7)).accessibilityHidden(true)
                     }
                     Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
                 }.frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
             }
+        }
+    }
+    private func topicArt(_ key: String) -> String {
+        switch key {
+        case "general": return "R02_home_lotus"
+        case "career": return "R04_home_career_peak"
+        case "wealth": return "R19_home_golden_gourd"
+        case "relation": return "R03_home_plum_branch"
+        default: return "lv_gemini_home_theme_" + key
         }
     }
     private var aiControls: some View {
@@ -333,7 +342,11 @@ struct V3HomePage: View {
         V3RouteButton(id: "home.ai_copy") {
             Text("复制提示词").font(.caption.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(V3Module.home.gold.opacity(0.12), in: Capsule())
+                .foregroundStyle(Color(rgb: 0x3D2B12))
+                .background {
+                    Capsule().fill(Color(rgb: 0xE9CD86))
+                    V3Art(name: "O04_gold_action_blank", stretch: true).clipShape(Capsule())
+                }
         }
     }
     private var aiRun: some View {
@@ -341,7 +354,10 @@ struct V3HomePage: View {
             Text("内置 AI 解读").font(.caption.weight(.semibold))
                 .foregroundStyle(Color.white)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(Color(rgb: 0x24574F), in: Capsule())
+                .background {
+                    Capsule().fill(Color(rgb: 0x24574F))
+                    V3Art(name: "O03_jade_action_blank", stretch: true).clipShape(Capsule())
+                }
         }
     }
     private func aiStep(_ id: String, _ title: String) -> some View { V3RouteButton(id: id) { Text(title).font(.caption).multilineTextAlignment(.center).frame(maxWidth: .infinity) } }

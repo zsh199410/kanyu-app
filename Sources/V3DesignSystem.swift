@@ -129,16 +129,21 @@ struct V3Brand: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 12)
-        .frame(maxWidth: .infinity, minHeight: module == .home ? 94 : 104)
+        .frame(maxWidth: .infinity, minHeight: module == .home ? 84 : 88)
         .background {
             if !typeSize.isAccessibilitySize, let name = module.headerArt {
                 GeometryReader { geo in
                     V3Art(name: name, fill: true)
                         .frame(width: geo.size.width, height: geo.size.height)
                         .clipped()
-                        .overlay { module.paper.opacity(module.dark ? 0.27 : 0.22) }
+                        .overlay { module.paper.opacity(module.dark ? 0.20 : 0.12) }
                 }
                 .allowsHitTesting(false).accessibilityHidden(true)
+            }
+        }
+        .overlay {
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "O01_gilded_frame", stretch: true).opacity(0.55)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -153,18 +158,23 @@ struct V3Brand: View {
         Text("5.0 Pro").font(.system(.caption, design: .serif).weight(.semibold))
             .foregroundStyle(Color.white)
             .padding(.horizontal, 9).padding(.vertical, 4)
-            .background(Color(rgb: 0x982F26), in: Capsule())
+            .background {
+                Capsule().fill(Color(rgb: 0x982F26))
+                V3Art(name: "R16_pro_badge_outline", stretch: true)
+            }
     }
 }
 /// Only independently reviewed art IDs are accepted, never a locked reference image.
 struct V3Art: View {
     let name: String
     var fill = false
+    var stretch = false
     @State private var image: UIImage?
     var body: some View {
         Group {
             if let image {
-                if fill { Image(uiImage: image).resizable().scaledToFill() }
+                if stretch { Image(uiImage: image).resizable() }
+                else if fill { Image(uiImage: image).resizable().scaledToFill() }
                 else { Image(uiImage: image).resizable().scaledToFit() }
             }
         }
