@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "status": "LOCAL_BINARY_VALIDATED_NOT_UPLOADED",
+  "base": "5ca01c434721dc9e6153d00e8c7e4ae591ee6b34",
+  "notes": "Actual original 1254x1254 RGB masters resized to 512x512 Lanczos and 48px cosine edge overlap on both axes. All PNG CRC and decode checks passed locally; zero opposite-edge MAE is a numeric check, not independent visual or UI approval. No runtime activation or source pin change. Binary transfer pending.",
+  "assets": [
+    {
+      "theme": "song",
+      "role": "texture",
+      "path": "handoff/v3/texture-remaster-20261202/v5-song-texture.png",
+      "masterPixels": [
+        1254,
+        1254
+      ],
+      "masterSha256": "732e990ad669dc84e751b2c49274befed89735b616b72685a859c3224e794e9f",
+      "outputPixels": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "sha256": "d6dd7424f79645499f6023b05919d82d316713a715326a1bab667219b90b2f23",
+      "gitBlob": "da6af0e14d5be8a6573c914d6475c98e31db620a",
+      "bytes": 446646,
+      "beforeEdgeRatio": [
+        1.3375,
+        1.29433
+      ],
+      "afterEdgeRatio": [
+        0,
+        0
+      ],
+      "remoteBinaryVerified": false
+    },
+    {
+      "theme": "night",
+      "role": "texture",
+      "path": "handoff/v3/texture-remaster-20261202/v5-night-texture.png",
+      "masterPixels": [
+        1254,
+        1254
+      ],
+      "masterSha256": "ab7810c92acfc5e6673d8b5fa1d85c7cf843ca30f63df9ceb012cc682c9e4f37",
+      "outputPixels": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "sha256": "e499665490310c3efca179df7e1edf7b7fa8b11193e9c70f3ecdcce8f4438ac5",
+      "gitBlob": "6ed34a538c8068a53a6c765c58ae15d173b78ad4",
+      "bytes": 302433,
+      "beforeEdgeRatio": [
+        1.50679,
+        1.34956
+      ],
+      "afterEdgeRatio": [
+        0,
+        0
+      ],
+      "remoteBinaryVerified": false
+    },
+    {
+      "theme": "celadon",
+      "role": "texture",
+      "path": "handoff/v3/texture-remaster-20261202/v5-celadon-texture.png",
+      "masterPixels": [
+        1254,
+        1254
+      ],
+      "masterSha256": "d3a15ea2989f1203f71e3e2298892f52f8ac80949488b5d0dcc2b4fc934a383d",
+      "outputPixels": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "sha256": "16f35faeb1006dfabf7786a9747c0dc81fda1f2c4659fff7c0cafb39ee7b5d64",
+      "gitBlob": "dba677d3823f6b7c158aa66e8e58af60a2f3424b",
+      "bytes": 325558,
+      "beforeEdgeRatio": [
+        1.49543,
+        1.62381
+      ],
+      "afterEdgeRatio": [
+        0,
+        0
+      ],
+      "remoteBinaryVerified": false
+    },
+    {
+      "theme": "collection",
+      "role": "texture",
+      "path": "handoff/v3/texture-remaster-20261202/v5-collection-texture.png",
+      "masterPixels": [
+        1254,
+        1254
+      ],
+      "masterSha256": "321465eded4a1f1d19fa899f21149eaf32b27878e1724484be5b26cab0fab787",
+      "outputPixels": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "sha256": "3411e85a30648f4134245b5aa0f9906173e6ebb1b6d77b0ec351ff1d045989b0",
+      "gitBlob": "d8a36b16c87b6585abd4783e91a9cc0591929f25",
+      "bytes": 450274,
+      "beforeEdgeRatio": [
+        1.32758,
+        1.1653
+      ],
+      "afterEdgeRatio": [
+        0,
+        0
+      ],
+      "remoteBinaryVerified": false
+    }
+  ],
+  "remaining": [
+    {
+      "role": "landscape",
+      "themes": [
+        "song",
+        "night",
+        "celadon",
+        "collection"
+      ],
+      "pixels": [
+        1600,
+        800
+      ],
+      "alpha": true
+    },
+    {
+      "role": "person-object",
+      "themes": [
+        "song",
+        "night",
+        "collection"
+      ],
+      "pixels": [
+        900,
+        1000
+      ],
+      "alpha": true
+    },
+    {
+      "role": "book-cover-art",
+      "themes": [
+        "song",
+        "collection"
+      ],
+      "pixels": [
+        900,
+        1200
+      ],
+      "alpha": false
+    },
+    {
+      "role": "flourish",
+      "themes": [
+        "night",
+        "celadon",
+        "collection"
+      ],
+      "pixels": [
+        1200,
+        360
+      ],
+      "alpha": true
+    }
+  ]
+}
