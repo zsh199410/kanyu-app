@@ -69,6 +69,8 @@ struct V3Panel<Content: View>: View {
 struct V3Page<Content: View>: View {
     let module: V3Module
     var scrollID: String? = nil
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     @ViewBuilder let content: () -> Content
     var body: some View {
         ScrollView {
@@ -79,13 +81,28 @@ struct V3Page<Content: View>: View {
         .background {
             ZStack {
                 module.paper
-                if let name = module.pageArt {
-                    GeometryReader { geometry in
-                        V3Art(name: name, fill: true)
+                if !reduceTransparency && contrast != .increased {
+                    if let name = module.pageArt {
+                        GeometryReader { geometry in
+                            V3Art(name: name, fill: true)
+                                .frame(width: geometry.size.width, height: geometry.size.height)
+                                .clipped()
+                                .opacity(module.dark ? 0.65 : 0.18)
+                        }.accessibilityHidden(true)
+                    }
+                    // Retain the locked Song composition. The three alternative
+                    // themes use their actual independent texture, not recolored copies.
+                    let theme = V5ThemeStore.shared.theme
+                    if theme != .song {
+                        GeometryReader { geometry in
+                            V5ArtworkLayer(role: .texture, theme: theme) { image in
+                                Image(uiImage: image).resizable(resizingMode: .tile)
+                            }
                             .frame(width: geometry.size.width, height: geometry.size.height)
                             .clipped()
-                            .opacity(module.dark ? 0.65 : 0.18)
-                    }.accessibilityHidden(true)
+                            .opacity(module.dark ? 0.10 : 0.08)
+                        }.accessibilityHidden(true)
+                    }
                 }
             }.ignoresSafeArea()
         }
@@ -110,6 +127,10 @@ struct V3Heading: View {
 struct V3Brand: View {
     let module: V3Module
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+    private var theme: V5Theme { V5ThemeStore.shared.theme }
+    private var showArt: Bool { !typeSize.isAccessibilitySize && !reduceTransparency && contrast != .increased }
     var body: some View {
         VStack(spacing: 5) {
             ViewThatFits(in: .horizontal) {
@@ -119,31 +140,58 @@ struct V3Brand: View {
             Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
                 .font(V5Typography.song(.caption))
                 .multilineTextAlignment(.center)
-            if typeSize.isAccessibilitySize {
+            if !showArt {
                 V3GoldRule(color: module.gold).accessibilityHidden(true)
-            } else {
+            } else if theme == .song {
                 V3Art(name: "O09_gold_diamond_rule")
                     .frame(maxWidth: .infinity).frame(height: 10)
                     .accessibilityHidden(true)
+            } else {
+                // Real themed artwork decorates the original text and routes.
+                V5ArtworkLayer(role: .flourish, theme: theme) { image in
+                    Image(uiImage: image).resizable().scaledToFit()
+                }
+                .frame(maxWidth: .infinity).frame(height: 10)
+                .accessibilityHidden(true)
             }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, minHeight: module == .home ? 84 : 88)
         .background {
-            if !typeSize.isAccessibilitySize, let name = module.headerArt {
+            if showArt, let name = module.headerArt {
                 GeometryReader { geo in
-                    V3Art(name: name, fill: true)
-                        .frame(width: geo.size.width, height: geo.size.height)
-                        .clipped()
-                        .overlay { module.paper.opacity(module.dark ? 0.20 : 0.12) }
+                    ZStack {
+                        module.paper
+                        V3Art(name: name, fill: true)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .clipped()
+                        // Ziwei and Qimen keep their identifiable celestial/bronze
+                        // banners. Other modules receive the actual theme landscape
+                        // on the illustration side, leaving text native and readable.
+                        if theme != .song && module != .ziwei && module != .qimen {
+                            V5ArtworkLayer(role: .landscape, theme: theme) { image in
+                                Image(uiImage: image).resizable().scaledToFit()
+                            }
+                            .frame(width: geo.size.width * 0.50, height: geo.size.height)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .opacity(0.48)
+                        }
+                        module.paper.opacity(module.dark ? 0.20 : 0.12)
+                    }
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
                 }
                 .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
         .overlay {
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "O01_gilded_frame", stretch: true).opacity(0.55)
+            if showArt {
+                GeometryReader { geometry in
+                    V3Art(name: "O01_gilded_frame", stretch: true)
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped().opacity(0.55)
+                }.allowsHitTesting(false).accessibilityHidden(true)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -160,7 +208,13 @@ struct V3Brand: View {
             .padding(.horizontal, 9).padding(.vertical, 4)
             .background {
                 Capsule().fill(Color(rgb: 0x982F26))
-                V3Art(name: "R16_pro_badge_outline", stretch: true)
+                if showArt {
+                    GeometryReader { geometry in
+                        V3Art(name: "R16_pro_badge_outline", stretch: true)
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped()
+                    }
+                }
             }
     }
 }

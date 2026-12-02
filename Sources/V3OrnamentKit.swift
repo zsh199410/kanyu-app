@@ -79,14 +79,18 @@ struct V3GildedSurface: View {
     var body: some View {
         ZStack {
             outline.fill(module.surface)
-            if !reduce {
+            if !reduce && contrast != .increased {
                 switch kind {
                 case .paper:
                     outline.fill(LinearGradient(colors: [
                         module.ink.opacity(0.035), module.gold.opacity(0.035), module.gold.opacity(0.12)
                     ], startPoint: .topLeading, endPoint: .bottomTrailing))
                     V3PaperGrain(color: module.gold)
-                    V3Art(name: "O10_paper_grain_tile", fill: true).opacity(0.11)
+                    GeometryReader { geometry in
+                        V3Art(name: "O10_paper_grain_tile", fill: true)
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped().opacity(0.11)
+                    }.allowsHitTesting(false).accessibilityHidden(true)
                 case .celestial:
                     outline.fill(LinearGradient(colors: [
                         Color(rgb: 0x6554A0).opacity(0.44),
@@ -96,20 +100,28 @@ struct V3GildedSurface: View {
                     outline.fill(RadialGradient(colors: [
                         Color(rgb: 0xB8A2FF).opacity(0.16), .clear
                     ], center: .topLeading, startRadius: 1, endRadius: 140))
-                    V3Art(name: "O05_celestial_panel_blank", stretch: true).opacity(0.20)
+                    GeometryReader { geometry in
+                        V3Art(name: "O05_celestial_panel_blank", stretch: true)
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped().opacity(0.20)
+                    }.allowsHitTesting(false).accessibilityHidden(true)
                 case .bronze:
                     outline.fill(LinearGradient(colors: [
                         Color(rgb: 0xA77A3B).opacity(0.16), .clear,
                         Color(rgb: 0x130B07).opacity(0.24)
                     ], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    V3Art(name: "O06_bronze_panel_blank", stretch: true).opacity(0.20)
+                    GeometryReader { geometry in
+                        V3Art(name: "O06_bronze_panel_blank", stretch: true)
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped().opacity(0.20)
+                    }.allowsHitTesting(false).accessibilityHidden(true)
                 }
             }
             outline.strokeBorder(
                 contrast == .increased ? module.ink : module.gold.opacity(module.dark ? 0.52 : 0.36),
                 lineWidth: contrast == .increased ? 1.5 : 0.75
             )
-            if ornate && !reduce {
+            if ornate && !reduce && contrast != .increased {
                 outline.inset(by: 2.5).stroke(module.gold.opacity(0.24), lineWidth: 0.5)
                 V3CornerFiligree(color: module.gold.opacity(0.75))
                 VStack {
