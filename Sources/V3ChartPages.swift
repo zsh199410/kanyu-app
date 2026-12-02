@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import Charts
+import Photos
 
 /// Pure engine entry points on a serial worker. Never touch the legacy mutable
 /// cache dictionaries from this worker. Store results against the full Person.
@@ -227,6 +228,8 @@ struct V3CurrentPersonCard: View {
         Button("切换命主") { showingPicker = true }
             .frame(minHeight: 44)
             .accessibilityIdentifier("locked.chart.switch")
+            .accessibilityValue(people.currentPerson?.name ?? "未建档")
+            .accessibilityHint("选择档案后更新当前排盘命主")
         NavigationLink("人物档案") { V5ProfilesPage() }
             .frame(minHeight: 44)
             .accessibilityIdentifier("locked.chart.profiles")
@@ -443,10 +446,32 @@ private struct V3BaziPosterExportPage: View {
         Button {
             guard !saving, validExport?.url == result.url else { return }
             saving = true
+            receipt = nil
             let token = request
-            PosterPhotoSaver.save(result.image) { message in
-                saving = false
-                if request == token && people.currentPerson?.id == personID { receipt = message }
+            let file = result.url
+            Task { @MainActor in
+                let authorization = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+                guard request == token, people.currentPerson?.id == personID,
+                      validExport?.url == file else {
+                    saving = false
+                    return
+                }
+                guard authorization == .authorized || authorization == .limited else {
+                    receipt = "保存失败：请在系统设置中允许添加照片后重试。"
+                    saving = false
+                    return
+                }
+                // Import the exact archived PNG, not a re-encoded UIImage.
+                // Keep the durable archive intact; Photos owns its copied resource.
+                PHPhotoLibrary.shared().performChanges({
+                    PHAssetCreationRequest.forAsset().addResource(with: .photo, fileURL: file, options: nil)
+                }) { success, error in
+                    DispatchQueue.main.async {
+                        saving = false
+                        guard request == token, people.currentPerson?.id == personID else { return }
+                        receipt = success ? "已存入相册" : "保存失败：\(error?.localizedDescription ?? "未知原因，请检查相册权限后重试")"
+                    }
+                }
             }
         } label: {
             Label("保存到相册", systemImage: "photo.badge.plus")
