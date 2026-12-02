@@ -7,7 +7,7 @@ struct V3QimenPage: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     private let order = [4, 9, 2, 3, 5, 7, 8, 1, 6]
     var body: some View {
-        V3Page(module: .qimen) {
+        V3Page(module: .qimen, scrollID: "locked.qimen.page") {
             V3Brand(module: .qimen)
             V3CurrentPersonCard()
             V3Panel { VStack(alignment: .leading, spacing: 8) { DatePicker("日期时辰", selection: $date).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).accessibilityIdentifier("locked.qimen.time"); if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_hour_fortune").frame(height: 48).accessibilityHidden(true) } } }
@@ -89,7 +89,7 @@ struct V3QimenPage: View {
                 V3Art(name: "lv_gemini_qimen_footer").frame(height: 64).accessibilityHidden(true)
             }
             Text("传统用事参考，不保证决策结果。").font(.caption2)
-        }.accessibilityIdentifier("locked.qimen.page")
+        }
             .task(id: date) {
                 chart = nil
                 let requested = date

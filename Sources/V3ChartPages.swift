@@ -20,7 +20,7 @@ struct V3BaziPage: View {
     private let sections = [("chart", "八字排盘"), ("pattern", "命局分析"), ("luck", "大运流年"), ("gods", "十神关系"), ("elements", "五行详解"), ("summary", "综合论断")]
     var body: some View {
         ScrollViewReader { proxy in
-            V3Page(module: .bazi) {
+            V3Page(module: .bazi, scrollID: "locked.bazi.page") {
                 V3Brand(module: .bazi)
                 if typeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 4) {
@@ -157,7 +157,7 @@ struct V3BaziPage: View {
                     V3Art(name: "lv_gemini_bazi_scroll_bottom_decor").frame(height: 64).accessibilityHidden(true)
                 }
                 Text("传统文化参考。比例为既有引擎的天干藏干权重，不代表人生评分。").font(.caption2)
-            }.accessibilityIdentifier("locked.bazi.page")
+            }
         }
         .task(id: people.currentPerson) {
             chart = nil; owner = nil
@@ -228,7 +228,7 @@ struct V3CurrentPersonCard: View {
             .accessibilityIdentifier("locked.chart.profiles")
         if showsManualBazi {
             NavigationLink {
-                BaziHomeView()
+                V3ManualBaziPage()
             } label: {
                 Label("临时排盘", systemImage: "calendar.badge.plus")
                     .frame(minHeight: 44)
@@ -472,5 +472,85 @@ private struct V3BaziPosterExportPage: View {
                 if request == token { self.error = error.localizedDescription }
             }
         }
+    }
+}
+
+/// Temporary real calculation: no PeopleStore writes and no profile switch.
+/// The primary action is outside the scrolling form and remains available above the keyboard.
+private struct V3ManualBaziPage: View {
+    @State private var name = ""
+    @State private var gender = "M"
+    @State private var birth = Date()
+    @State private var useLongitude = false
+    @State private var longitudeText = "107.8"
+    @State private var chart: BaziChart?
+    @State private var resultName = ""
+    @FocusState private var nameFocused: Bool
+
+    private var longitudeValid: Bool {
+        guard useLongitude else { return true }
+        guard let value = Double(longitudeText), value.isFinite else { return false }
+        return (-180.0...180.0).contains(value)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let chart {
+                V3Page(module: .bazi) {
+                    V3Panel {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(resultName).font(V5Typography.song(.title3, emphasis: true))
+                            Text("临时排盘 · 未修改当前命主档案").font(.caption)
+                            Button("修改生辰") { self.chart = nil }.frame(minHeight: 44)
+                        }
+                    }
+                    BaziResultView(chart: chart, name: resultName)
+                }
+            } else {
+                V3Page(module: .bazi) {
+                    V3Heading(title: "临时排盘", detail: "独立于当前命主")
+                    V3Panel {
+                        VStack(alignment: .leading, spacing: 10) {
+                            TextField("命主姓名（可留空）", text: $name)
+                                .textFieldStyle(.roundedBorder)
+                                .focused($nameFocused)
+                                .submitLabel(.done)
+                                .onSubmit { nameFocused = false }
+                            Picker("性别", selection: $gender) {
+                                Text("乾造（男）").tag("M")
+                                Text("坤造（女）").tag("F")
+                            }.pickerStyle(.segmented)
+                            BirthInputView(clock: $birth, useLongitude: $useLongitude, longitudeText: $longitudeText)
+                            if !longitudeValid { Text("请输入 -180° 至 180° 的有效经度。").font(.caption).foregroundStyle(.red) }
+                            Text("临时计算不会保存、切换或覆盖任何人物档案。").font(.caption)
+                        }
+                    }
+                }
+                .scrollDismissesKeyboard(.interactively)
+                Button {
+                    nameFocused = false
+                    guard longitudeValid else { return }
+                    let entered = name.trimmingCharacters(in: .whitespacesAndNewlines)
+                    resultName = entered.isEmpty ? "临时命盘" : entered
+                    chart = BaziEngine.paipan(clock: birth, gender: gender,
+                                             longitude: useLongitude ? Double(longitudeText) : nil)
+                } label: {
+                    Text("立即排盘")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(Color(rgb: 0x24574F), in: Capsule())
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("立即排盘")
+                .disabled(!longitudeValid)
+                .opacity(longitudeValid ? 1 : 0.5)
+                .padding(.horizontal, 14).padding(.vertical, 6)
+                .background(V3Module.bazi.paper)
+            }
+        }
+        .navigationTitle("临时排盘")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

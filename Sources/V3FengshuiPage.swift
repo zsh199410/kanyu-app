@@ -52,7 +52,7 @@ struct V3FengshuiPage: View {
     @State private var saved = false
     private let improvements = ["保持采光与空气流通", "清理主要通道，避免绊倒风险", "保持工作与休息区域整洁", "按实际居住需要检查收纳与动线"]
     var body: some View {
-        V3Page(module: .fengshui) {
+        V3Page(module: .fengshui, scrollID: "locked.fengshui.page") {
             V3Brand(module: .fengshui)
             V3CurrentPersonCard()
             ScrollView(.horizontal) { HStack { ForEach(["residence", "office", "shop", "site"], id: \.self) { key in V3RouteButton(id: "fengshui." + key) { Text(V3RouteRegistry.route("fengshui." + key)?.label ?? key).font(.caption).padding(.horizontal, 10) } } } }
@@ -167,7 +167,7 @@ struct V3FengshuiPage: View {
                 V3Art(name: "lv_gemini_shared_divider").frame(height: 32).accessibilityHidden(true)
                 V3Art(name: "lv_gemini_fengshui_landscape_footer").frame(height: 64).accessibilityHidden(true)
             }
-        }.accessibilityIdentifier("locked.fengshui.page")
+        }
             .task(id: people.currentPerson?.id) {
                 plan = nil; image = nil; saved = false; error = nil; selectedImage = nil; observationIndex = 0
                 guard let person = people.currentPerson else { return }

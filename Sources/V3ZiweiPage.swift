@@ -9,7 +9,7 @@ struct V3ZiweiPage: View {
     @State private var selected = 0
     @State private var centerArtwork: UIImage?
     var body: some View {
-        V3Page(module: .ziwei) {
+        V3Page(module: .ziwei, scrollID: "locked.ziwei.page") {
             V3Brand(module: .ziwei)
             V3CurrentPersonCard()
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: typeSize.isAccessibilitySize ? 2 : 4), spacing: 4) {
@@ -77,7 +77,7 @@ struct V3ZiweiPage: View {
             if !typeSize.isAccessibilitySize {
                 V3Art(name: "lv_gemini_ziwei_footer").frame(height: 64).accessibilityHidden(true)
             }
-        }.accessibilityIdentifier("locked.ziwei.page")
+        }
             .task(id: people.currentPerson) {
                 chart = nil; owner = nil; centerArtwork = nil
                 guard let person = people.currentPerson else { return }
