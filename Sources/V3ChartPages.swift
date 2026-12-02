@@ -38,23 +38,24 @@ struct V3BaziPage: View {
                     }.scrollIndicators(.visible)
                     .accessibilityHint("左右滑动可查看全部六个页签")
                 }
-                V3CurrentPersonCard()
-                // Preserve the established manual-entry workflow independently of
-                // whether the user has selected or created a persistent profile.
-                NavigationLink {
-                    BaziHomeView()
-                } label: {
-                    V3Panel {
-                        Label("手动录入生辰 · 临时排盘", systemImage: "calendar.badge.plus")
-                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                    }
-                }.buttonStyle(.plain)
-                    .accessibilityIdentifier("locked.bazi.manual")
+                V3CurrentPersonCard(showsManualBazi: true)
                 if let chart, let person = owner, person == people.currentPerson {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("命局概要 · 日主 \(chart.rizhu)").font(V5Typography.song(.headline, emphasis: true))
+                            HStack(alignment: .firstTextBaseline) {
+                                Text("命局概要").font(V5Typography.song(.headline, emphasis: true))
+                                Spacer(minLength: 4)
+                                Text("日主 " + chart.rizhu).font(V5Typography.song(.subheadline, emphasis: true))
+                                    .padding(.horizontal, 8).padding(.vertical, 4)
+                                    .background(V3Module.bazi.gold.opacity(0.13), in: Capsule())
+                            }
                             Text(chart.lunarText).font(.caption)
+                            V3PrecisionFacts(facts: [
+                                V3PrecisionFact(id: "taiyuan", label: "胎元", value: chart.taiYuan),
+                                V3PrecisionFact(id: "taixi", label: "胎息", value: chart.taiXi),
+                                V3PrecisionFact(id: "minggong", label: "命宫", value: chart.mingGong),
+                                V3PrecisionFact(id: "shengong", label: "身宫", value: chart.shenGong)
+                            ])
                             Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
                                 .accessibilityIdentifier("locked.bazi.result.owner").accessibilityValue(person.id.uuidString)
                             Text(chart.longitude == nil ? "北京时间排盘" : "真太阳时排盘 · 按档案经度校正").font(.caption2)
@@ -117,7 +118,13 @@ struct V3BaziPage: View {
                                 HStack(spacing: 8) {
                                     ForEach(Array(chart.dayunGanZhi.enumerated()), id: \.offset) { index, ganZhi in
                                         NavigationLink { BaziHomeView().id(people.currentPerson) } label: {
-                                            VStack(spacing: 5) { Text("\(String(chart.dayunStartYear(index))) 年起").font(.caption2); Text(ganZhi).font(V5Typography.song(.title2, emphasis: true)) }.padding(10)
+                                            VStack(spacing: 5) {
+                                                Text("\(String(chart.dayunStartYear(index))) 年起").font(.caption2)
+                                                Text(ganZhi).font(V5Typography.song(.title2, emphasis: true))
+                                                Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
+                                            }.padding(8)
+                                                .frame(minWidth: 64, minHeight: 72)
+                                                .background { V3GildedSurface(module: .bazi, radius: 8) }
                                         }.accessibilityIdentifier("locked.bazi.decade.\(index)")
                                     }
                                 }
@@ -180,28 +187,55 @@ struct V3BaziPage: View {
     }
 }
 struct V3CurrentPersonCard: View {
+    var showsManualBazi = false
     @EnvironmentObject private var people: PeopleStore
-    @EnvironmentObject private var router: V5Router
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showingPicker = false
     var body: some View {
         V3Panel {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(people.currentPerson?.name ?? "尚未建立命主档案").font(V5Typography.song(.headline, emphasis: true))
-                    if let person = people.currentPerson { Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption); Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced()).accessibilityIdentifier("locked.chart.owner").accessibilityValue(person.id.uuidString) }
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(alignment: .center, spacing: 7) {
+                    if !typeSize.isAccessibilitySize {
+                        Image(systemName: "person.crop.circle")
+                            .font(.system(size: 34, weight: .light))
+                            .foregroundStyle(V3Module.home.gold)
+                            .accessibilityHidden(true)
+                    }
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(people.currentPerson?.name ?? "尚未建立命主档案").font(V5Typography.song(.headline, emphasis: true))
+                        if let person = people.currentPerson {
+                            Text(DisplayTimeReceipt.beijing(person.birthDate)).font(.caption)
+                            Text("档案 " + String(person.id.uuidString.prefix(8))).font(.caption2.monospaced())
+                                .accessibilityIdentifier("locked.chart.owner").accessibilityValue(person.id.uuidString)
+                        }
+                    }
+                    Spacer(minLength: 0)
                 }
-                Spacer(minLength: 4)
-                VStack(alignment: .trailing, spacing: 4) {
-                    Button("切换命主") { showingPicker = true }
-                        .frame(minHeight: 48)
-                        .accessibilityIdentifier("locked.chart.switch")
-                    NavigationLink("人物档案") { V5ProfilesPage() }
-                        .frame(minHeight: 48)
-                        .accessibilityIdentifier("locked.chart.profiles")
-                }.font(.caption)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 5) { personActions }
+                    VStack(alignment: .leading, spacing: 5) { personActions }
+                }
             }
         }
         .sheet(isPresented: $showingPicker) { V5PersonPicker() }
+    }
+    @ViewBuilder private var personActions: some View {
+        Button("切换命主") { showingPicker = true }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("locked.chart.switch")
+        NavigationLink("人物档案") { V5ProfilesPage() }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("locked.chart.profiles")
+        if showsManualBazi {
+            NavigationLink {
+                BaziHomeView()
+            } label: {
+                Label("临时排盘", systemImage: "calendar.badge.plus")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityLabel("手动录入生辰 · 临时排盘")
+            .accessibilityIdentifier("locked.bazi.manual")
+        }
     }
 }
 struct V3PillarTable: View {

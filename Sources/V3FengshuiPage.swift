@@ -46,6 +46,7 @@ struct V3FengshuiPage: View {
     @State private var image: UIImage?
     @State private var selectedImage: PhotosPickerItem?
     @State private var layer = 0
+    @State private var observationIndex = 0
     @State private var error: String?
     @State private var saving = false
     @State private var saved = false
@@ -56,15 +57,15 @@ struct V3FengshuiPage: View {
             V3CurrentPersonCard()
             ScrollView(.horizontal) { HStack { ForEach(["residence", "office", "shop", "site"], id: \.self) { key in V3RouteButton(id: "fengshui." + key) { Text(V3RouteRegistry.route("fengshui." + key)?.label ?? key).font(.caption).padding(.horizontal, 10) } } } }
             V3Panel {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .center, spacing: 9) {
-                        if !typeSize.isAccessibilitySize {
-                            V3CompassOrnament(heading: plan?.orientation)
-                                .frame(width: 130, height: 130)
-                        }
+                if typeSize.isAccessibilitySize {
+                    orientationDetails
+                } else {
+                    V3VisualPair(leadingRatio: 0.49) {
+                        V3CompassOrnament(heading: plan?.orientation)
+                            .frame(maxWidth: .infinity)
+                    } trailing: {
                         orientationDetails
                     }
-                    orientationDetails
                 }
             }
             V3Heading(title: "户型九宫与八方分析")
@@ -74,11 +75,19 @@ struct V3FengshuiPage: View {
                         Picker("叠加图层", selection: $layer) { Text("九宫分区").tag(0); Text("八方方位").tag(1); Text("二十四山").tag(2) }.pickerStyle(.segmented)
                         GeometryReader { geo in
                             ZStack {
-                                Image(uiImage: image).resizable().scaledToFit()
-                                V3PlanOverlay(center: CGPoint(x: plan?.centerX ?? 0.5, y: plan?.centerY ?? 0.5), orientation: plan?.orientation, layer: layer)
+                                if let fitted = V3PrecisionGeometry.fit(image: image.size, in: CGRect(origin: .zero, size: geo.size)) {
+                                    Image(uiImage: image).resizable().scaledToFit()
+                                        .frame(width: fitted.width, height: fitted.height)
+                                        .position(x: fitted.midX, y: fitted.midY)
+                                    V3PlanOverlay(center: CGPoint(x: plan?.centerX ?? 0.5, y: plan?.centerY ?? 0.5), orientation: plan?.orientation, layer: layer)
+                                        .frame(width: fitted.width, height: fitted.height)
+                                        .position(x: fitted.midX, y: fitted.midY)
+                                }
                             }.contentShape(Rectangle()).onTapGesture { location in
-                                plan?.centerX = min(max(location.x / geo.size.width, 0), 1)
-                                plan?.centerY = min(max(location.y / geo.size.height, 0), 1)
+                                guard let fitted = V3PrecisionGeometry.fit(image: image.size, in: CGRect(origin: .zero, size: geo.size)),
+                                      let point = V3PrecisionGeometry.normalized(location, in: fitted) else { return }
+                                plan?.centerX = Double(point.x)
+                                plan?.centerY = Double(point.y)
                                 saved = false
                             }
                         }.aspectRatio(image.size.width / max(image.size.height, 1), contentMode: .fit)
@@ -111,13 +120,19 @@ struct V3FengshuiPage: View {
             } trailing: {
                 V3Panel {
                     VStack(alignment: .leading, spacing: 6) {
-                        V3Heading(title: "环境布局分析")
-                        if !typeSize.isAccessibilitySize {
-                            V3Art(name: "lv_gemini_fengshui_home_env").frame(height: 72).accessibilityHidden(true)
-                        }
-                        Text("请按实际采光、通风及通道情况复核。").font(.caption)
+                        V3Heading(title: "资料状态")
+                        V3DataLine(title: "户型", value: image == nil ? nil : "本人导入")
+                        V3DataLine(title: "朝向", value: plan?.orientation.map { String(format: "%.0f°", $0) })
+                        Text("未测项目不评分").font(.caption2)
                     }
                 }
+            }
+            V3Heading(title: "环境布局分析", detail: "观察指引")
+            V3Panel {
+                V3ObservationCarousel(entries: [
+                    V3IllustratedObservation(id: "home", title: "居住空间", description: "示意图：检查采光、通风和主要通道；未现场评估。", art: "lv_gemini_fengshui_home_env"),
+                    V3IllustratedObservation(id: "office", title: "办公空间", description: "示意图：检查桌椅、照明和动线；未现场评估。", art: "lv_gemini_fengshui_office_env")
+                ], module: .fengshui, selection: $observationIndex)
             }
             V3Heading(title: "改善建议清单")
             V3Panel {
@@ -154,7 +169,7 @@ struct V3FengshuiPage: View {
             }
         }.accessibilityIdentifier("locked.fengshui.page")
             .task(id: people.currentPerson?.id) {
-                plan = nil; image = nil; saved = false; error = nil; selectedImage = nil
+                plan = nil; image = nil; saved = false; error = nil; selectedImage = nil; observationIndex = 0
                 guard let person = people.currentPerson else { return }
                 do {
                     let loaded = try await V3FloorplanFiles.shared.load(person.id)

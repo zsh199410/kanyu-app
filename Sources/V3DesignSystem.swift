@@ -119,8 +119,13 @@ struct V3Brand: View {
             Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
                 .font(V5Typography.song(.caption))
                 .multilineTextAlignment(.center)
-            V3GoldRule(color: module.gold)
-                .accessibilityHidden(true)
+            if typeSize.isAccessibilitySize {
+                V3GoldRule(color: module.gold).accessibilityHidden(true)
+            } else {
+                V3Art(name: "O09_gold_diamond_rule")
+                    .frame(maxWidth: .infinity).frame(height: 10)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 12)

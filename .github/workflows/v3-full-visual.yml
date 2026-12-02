@@ -2,7 +2,7 @@ name: V3 full locked visual rebuild evidence
 
 on:
   push:
-    branches: [gpt/v3-visual-full-kit-20261201, gpt/v3-native-closure-20261202]
+    branches: [gpt/v3-visual-full-kit-20261201, gpt/v3-native-closure-20261202, gpt/v3-reference-layout-20261202]
   workflow_dispatch:
 
 permissions:
@@ -44,8 +44,8 @@ jobs:
           python3 - <<'PY'
           import pathlib,re,hashlib
           source=pathlib.Path("Sources/V3ArtCache.swift").read_text()
-          names=set(re.findall(r'"(lv_[^"]+)"',source))
-          assert len(names)==94, len(names)
+          names=set(re.findall(r'"(lv_[^"]+|O09_gold_diamond_rule)"',source))
+          assert len(names)==95, len(names)
           app=pathlib.Path("build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app")
           assert app.is_dir(), app
           for name in sorted(names):
@@ -53,7 +53,8 @@ jobs:
               bundled=app/"V3Art"/original.name
               assert original.is_file() and bundled.is_file(), name
               assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256(bundled.read_bytes()).digest(), name
-          pathlib.Path("build/native-art-receipt.txt").write_text(f"{len(names)} registered native PNGs match source bytes; new R/O intake remains separate.\n")
+          assert hashlib.sha256((pathlib.Path("Resources/V3Art")/"O09_gold_diamond_rule.png").read_bytes()).hexdigest()=="0733c84a66e2f339d3c74a8611c476ce5f1eec4d806bfea8d70c70690c88a08a"
+          pathlib.Path("build/native-art-receipt.txt").write_text(f"{len(names)} registered native PNGs match source bytes; O09 original verified, 29 R/O originals still outstanding.\n")
           PY
       - name: Run native navigation, theme layouts, quick-create and remaining business checks
         shell: bash

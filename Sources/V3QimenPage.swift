@@ -13,22 +13,25 @@ struct V3QimenPage: View {
             V3Panel { VStack(alignment: .leading, spacing: 8) { DatePicker("日期时辰", selection: $date).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).accessibilityIdentifier("locked.qimen.time"); if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_hour_fortune").frame(height: 48).accessibilityHidden(true) } } }
             if let chart {
                 V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.lunarText).font(.caption); Text("\(chart.yang ? "阳遁" : "阴遁")\(chart.ju)局 · \(chart.sanyuan)").font(V5Typography.song(.title3, emphasis: true)); Text("值符 \(chart.zhiFuStar) · 值使 \(chart.zhiShiDoor)").font(.subheadline) } }
-                ZStack {
+                VStack(spacing: 5) {
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_qimen_nine_grid_frame", fill: true).opacity(0.9).clipped().accessibilityHidden(true)
+                        Text("南").font(V5Typography.song(.caption, emphasis: true))
+                            .foregroundStyle(V3Module.qimen.gold)
                     }
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 6) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 3) {
                     ForEach(order, id: \.self) { index in
                         Button { selected = index } label: {
                             V3Panel {
-                                VStack(alignment: .leading, spacing: 5) {
-                                    Text("\(index)宫").font(.caption2)
+                                VStack(alignment: .center, spacing: 5) {
+                                    Text("\(index)宫").font(.caption2.weight(.semibold))
+                                        .foregroundStyle(V3Module.qimen.gold)
                                     if let palace = chart.palaces[index] {
                                         Text([palace.god, palace.star].compactMap { $0 }.joined(separator: " · ")).font(.caption)
                                         Text(palace.door ?? "中宫").font(V5Typography.song(.title3, emphasis: true))
                                         Text("\(palace.tianStem ?? "—") / \(palace.diStem)").font(.caption)
                                     }
-                                }.frame(maxWidth: .infinity, minHeight: 90, alignment: .leading)
+                                }.frame(maxWidth: .infinity, minHeight: 82, alignment: .center)
+                                .multilineTextAlignment(.center)
                                 .background {
                                     if !typeSize.isAccessibilitySize {
                                         V3Art(name: "lv_gemini_qimen_bronze_card_bg", fill: true).opacity(0.35).clipped().accessibilityHidden(true)
@@ -38,7 +41,19 @@ struct V3QimenPage: View {
                         }.buttonStyle(.plain).accessibilityIdentifier("locked.qimen.cell.\(index)").accessibilityAddTraits(selected == index ? .isSelected : [])
                     }
                     }
+                    if !typeSize.isAccessibilitySize {
+                        Text("北").font(V5Typography.song(.caption, emphasis: true))
+                            .foregroundStyle(V3Module.qimen.gold)
+                    }
                 }
+                .padding(6)
+                .background {
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_qimen_nine_grid_frame", fill: true)
+                            .clipped().opacity(0.5)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 12))
                 if let palace = chart.palaces[selected] { V3Panel { VStack(alignment: .leading, spacing: 8) { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_gold_bagua_decor").frame(maxWidth: .infinity, minHeight: 64, maxHeight: 64).accessibilityHidden(true) }; Text("\(selected)宫 · 宫位详解").font(V5Typography.song(.title3)); Text("天盘 \(palace.tianStem ?? "无") · 地盘 \(palace.diStem)"); Text("八门 \(palace.door ?? "无") · 九星 \(palace.star ?? "无") · 八神 \(palace.god ?? "无")"); Text("当前为拆补法、坤二寄宫；其他专业口径及完整格局仍在原工作台选择。").font(.caption) } } }
                 V3VisualPair {
                     V3Panel {

@@ -77,7 +77,8 @@ struct V3HomePage: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var picker = false
     @State private var showingCreatePerson = false
-    private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 1 : 2) }
+    private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 6), count: typeSize.isAccessibilitySize ? 1 : 2) }
+    private var toolColumns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 5), count: typeSize.isAccessibilitySize ? 2 : 4) }
     var body: some View {
         V3Page(module: .home, scrollID: "home.scroll") {
             V3Brand(module: .home).accessibilityElement(children: .contain)
@@ -167,16 +168,26 @@ struct V3HomePage: View {
                 }
             }
             V3Heading(title: "常用工具", detail: "命书 · 档案 · 设置")
-            ScrollView(.horizontal) {
-                HStack(spacing: 7) {
-                    ForEach(["star", "marriage", "finance", "reverse", "calendar", "classics", "more"], id: \.self) { key in
-                        V3RouteButton(id: "home." + key) {
-                            V3ToolTile(title: V3RouteRegistry.route("home." + key)?.label ?? key,
-                                       symbol: homeToolSymbol(key), module: .home)
+            LazyVGrid(columns: toolColumns, spacing: 5) {
+                ForEach(["star", "marriage", "finance", "reverse", "calendar", "classics", "more"], id: \.self) { key in
+                    V3RouteButton(id: "home." + key) {
+                        VStack(spacing: 4) {
+                            Image(systemName: homeToolSymbol(key))
+                                .font(.system(size: 17, weight: .medium))
+                                .frame(width: 30, height: 30)
+                                .background(V3Module.home.gold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                                .accessibilityHidden(true)
+                            Text(V3RouteRegistry.route("home." + key)?.label ?? key)
+                                .font(.caption2).multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .padding(4)
+                        .background { V3GildedSurface(module: .home, radius: 8) }
+                        .contentShape(Rectangle())
                     }
                 }
-            }.scrollIndicators(.hidden)
+            }
             HStack {
                 NavigationLink("人物档案") { V5ProfilesPage() }
                     .frame(minHeight: 48).accessibilityIdentifier("locked.home.profiles")
@@ -250,25 +261,33 @@ struct V3HomePage: View {
                         Text(subtitle).font(.caption).fixedSize(horizontal: false, vertical: true)
                     }.frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                 } else {
-                    HStack(alignment: .center, spacing: 2) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            V3NavigationGlyph(module: module).frame(width: 18, height: 18).accessibilityHidden(true)
-                            Text(title).font(V5Typography.song(.headline, emphasis: true))
-                                .fixedSize(horizontal: false, vertical: true)
-                            Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
-                        }.layoutPriority(1)
-                        Spacer(minLength: 0)
-                        V3Art(name: "lv_gemini_home_card_" + module.rawValue, fill: true)
-                            .frame(width: 76, height: 84)
-                            .clipShape(RoundedRectangle(cornerRadius: 8)).accessibilityHidden(true)
-                            .overlay(alignment: .topTrailing) {
-                                V3Seal(title: module.title, vertical: true)
-                            }
-                            .overlay(alignment: .bottomTrailing) {
-                                Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
-                                    .padding(5).background(.regularMaterial, in: Circle()).accessibilityHidden(true)
-                            }
-                    }.frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 4) {
+                            V3NavigationGlyph(module: module).frame(width: 17, height: 17).accessibilityHidden(true)
+                            V3Seal(title: module.title)
+                                .accessibilityHidden(true)
+                        }
+                        Text(title).font(V5Typography.song(.headline, emphasis: true))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.trailing, 62)
+                    .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
+                    .background(alignment: .trailing) {
+                        GeometryReader { geo in
+                            V3Art(name: "lv_gemini_home_card_" + module.rawValue, fill: true)
+                                .frame(width: min(88, geo.size.width * 0.48), height: geo.size.height)
+                                .clipped()
+                                .mask { LinearGradient(colors: [.clear, .black, .black], startPoint: .leading, endPoint: .trailing) }
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                        }
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
+                            .padding(5).background(.regularMaterial, in: Circle()).accessibilityHidden(true)
+                    }
+
                 }
             }
         }

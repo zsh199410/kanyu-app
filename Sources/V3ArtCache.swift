@@ -118,5 +118,6 @@ enum V3AssetIndex {
         "lv_gemini_shared_wave",
         // Home chibi (1, whitelisted; placement pending GPT decision)
         "lv_gemini_chibi_guanxing",
+        "O09_gold_diamond_rule",
     ]
 }

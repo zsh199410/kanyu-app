@@ -12,12 +12,27 @@ struct V3ZiweiPage: View {
         V3Page(module: .ziwei) {
             V3Brand(module: .ziwei)
             V3CurrentPersonCard()
-            HStack { ForEach([("ziwei.chart", "命盘"), ("ziwei.analysis", "盘面解析"), ("ziwei.year", "流年运势"), ("ziwei.combined", "三术合参")], id: \.0) { id, title in V3RouteButton(id: id) { Text(title).font(.caption).frame(maxWidth: .infinity) } } }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: typeSize.isAccessibilitySize ? 2 : 4), spacing: 4) {
+                ForEach([("ziwei.chart", "命盘"), ("ziwei.analysis", "盘面解析"), ("ziwei.year", "流年运势"), ("ziwei.combined", "三术合参")], id: \.0) { id, title in
+                    V3RouteButton(id: id) {
+                        Text(title).font(.caption2.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background { V3GildedSurface(module: .ziwei, radius: 9) }
+                    }
+                }
+            }
             if let chart, let person = owner, person == people.currentPerson {
                 Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
                     .accessibilityIdentifier("locked.ziwei.result.owner").accessibilityValue(person.id.uuidString)
-                V3VisualPair(leadingRatio: 0.68) {
+                V3VisualPair(leadingRatio: 0.66) {
                     V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
+                        .background {
+                            if !typeSize.isAccessibilitySize {
+                                V3Art(name: "lv_gemini_ziwei_starry_page_bg", fill: true)
+                                    .clipped().opacity(0.7)
+                            }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                 } trailing: {
                     palaceDetail(chart)
                 }
@@ -82,13 +97,15 @@ struct V3ZiweiPage: View {
                 if !typeSize.isAccessibilitySize {
                     V3Art(name: "lv_gemini_ziwei_stars_decor").frame(height: 24).accessibilityHidden(true)
                 }
-                Text(palace.name + "宫详解").font(V5Typography.song(.title2, emphasis: true))
-                Divider().overlay(V3Module.ziwei.gold.opacity(0.3))
-                Text("主星　" + stars(palace.majors))
-                Text("辅星　" + stars(palace.minors))
-                Text("宫位　\(palace.stem)\(ZiweiCore.DZ[palace.branch])\(palace.isBody ? " · 身宫" : "")")
-                Text("五行局　" + chart.juName)
-                if let first = palace.decadal.first, let last = palace.decadal.last { Text("大限　\(first)至\(last)岁") }
+                Text(palace.name + "宫详解").font(V5Typography.song(.headline, emphasis: true))
+                V3GoldRule(color: V3Module.ziwei.gold)
+                V3DataLine(title: "主星", value: stars(palace.majors), symbol: "star")
+                V3DataLine(title: "辅星", value: stars(palace.minors), symbol: "sparkles")
+                V3DataLine(title: "宫位", value: "\(palace.stem)\(ZiweiCore.DZ[palace.branch])\(palace.isBody ? " · 身宫" : "")")
+                V3DataLine(title: "五行局", value: chart.juName)
+                if let first = palace.decadal.first, let last = palace.decadal.last {
+                    V3DataLine(title: "大限", value: "\(first)至\(last)岁")
+                }
             }.font(.subheadline)
         }.accessibilityIdentifier("locked.ziwei.palace_detail")
     }
