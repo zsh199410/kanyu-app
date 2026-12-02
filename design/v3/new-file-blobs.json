@@ -248,5 +248,21 @@
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-celadon-texture.png": "e63f8290e970e7b154cd7e1ee7c5d2c1d045e1c5",
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-collection-emblem.png": "261523e05681c8a5944ab904880dfff5da4399b1",
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-collection-texture.png": "dd009dc18d031e08cbffb5a8a9d9634ce825d217",
-  "Tests/V3ExportIsolationAndRefinementTests.swift": "f49545a6a596c042a045b6972f01ace0a856daa3"
+  "Tests/V3ExportIsolationAndRefinementTests.swift": "f49545a6a596c042a045b6972f01ace0a856daa3",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-texture.png": "da6af0e14d5be8a6573c914d6475c98e31db620a",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-texture.png": "6ed34a538c8068a53a6c765c58ae15d173b78ad4",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-texture.png": "dba677d3823f6b7c158aa66e8e58af60a2f3424b",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-texture.png": "d8a36b16c87b6585abd4783e91a9cc0591929f25",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-landscape.png": "600cff6097c6ed06bded667fc268161c355f7457",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-landscape.png": "99bcbbdeaa7eeacfd14c103793c369783b710238",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-landscape.png": "036a1b5a1c1eff85c1aa66a79545f62268988e47",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-landscape.png": "cd239879ce4b818f2c83dfad692eb2e4eb4ff01f",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-person-object.png": "8ce3d20e6739443aa964afedfe372d2c9e033141",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-person-object.png": "c60e5b6da994e0cc0924783d0539aea00b4ce745",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-person-object.png": "3379a20292774f8b082d6b08c3905a350113c4d2",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-book-cover-art.png": "f8e630bb05301b9d78295db6c3c31acc5569a342",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-book-cover-art.png": "562a97ef5f64c402ff5c3ed0a36da193a472f4c8",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-flourish.png": "002009ba5769b7ca3b63717d2e5085b524097e84",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-flourish.png": "ae7fc886455119f0ce199e43e042fefd7ae85676",
+  "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-flourish.png": "3d9289e31704f88279ea069ef7aaaaa4848644c3"
 }
