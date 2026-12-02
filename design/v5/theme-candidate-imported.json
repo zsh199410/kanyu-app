@@ -1,0 +1,1912 @@
+{
+  "schema": 1,
+  "approval": "PENDING; do not replace existing approved or pinned files without visual review",
+  "assets": [
+    {
+      "theme": "song",
+      "role": "landscape",
+      "path": "Resources/V5Artwork/v5-song-landscape.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        12,
+        10,
+        1106,
+        280
+      ],
+      "nativePixels": [
+        1094,
+        270
+      ],
+      "outputPixels": [
+        1600,
+        800
+      ],
+      "scale": 1.4113,
+      "alphaRequired": true,
+      "alphaZeroPixels": 874771,
+      "alphaPartialPixels": 404937,
+      "bytes": 956559,
+      "sha256": "b5b0b420974b822e503899d71d6ed1b6178ba228b3f0ed1040b999fdf61f9996",
+      "gitBlob": "f21edafbc956abd79a60e9026869cdb017b01a8c",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "emblem",
+      "path": "Resources/V5Artwork/v5-song-emblem.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        59,
+        301,
+        467,
+        678
+      ],
+      "nativePixels": [
+        408,
+        377
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.1667,
+      "alphaRequired": true,
+      "alphaZeroPixels": 127012,
+      "alphaPartialPixels": 135057,
+      "bytes": 337489,
+      "sha256": "d428559ae3b1e8387b11b03bfc2ad29580f39df8287199ee6ecac739815a0448",
+      "gitBlob": "ee0d70efd8400bf98d86c4440fa4fb505dbc126f",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "person-object",
+      "path": "Resources/V5Artwork/v5-song-person-object.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        492,
+        303,
+        1087,
+        668
+      ],
+      "nativePixels": [
+        595,
+        365
+      ],
+      "outputPixels": [
+        900,
+        1000
+      ],
+      "scale": 1.405,
+      "alphaRequired": true,
+      "alphaZeroPixels": 646661,
+      "alphaPartialPixels": 252873,
+      "bytes": 645369,
+      "sha256": "a2d530eed53254a612df0971d4f3f25e3f1efecfa9c176c3753685cea448cd25",
+      "gitBlob": "34dcef3812212b56defbfd2c7f79205859196bf4",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "book-cover-art",
+      "path": "Resources/V5Artwork/v5-song-book-cover-art.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        53,
+        697,
+        500,
+        1093
+      ],
+      "nativePixels": [
+        447,
+        396
+      ],
+      "outputPixels": [
+        900,
+        1200
+      ],
+      "scale": 1.8702,
+      "alphaRequired": false,
+      "alphaZeroPixels": 592743,
+      "alphaPartialPixels": 486586,
+      "bytes": 994535,
+      "sha256": "3cfdaff7902c6f5fef7b0b55877573b894a667d20ed83349d7cc8f2dcefc91b8",
+      "gitBlob": "b09390a13f89246838cd0427cbf98de2683610c8",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "texture",
+      "path": "Resources/V5Artwork/v5-song-texture.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        605,
+        694,
+        1028,
+        1080
+      ],
+      "nativePixels": [
+        423,
+        386
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.3838,
+      "alphaRequired": false,
+      "alphaZeroPixels": 0,
+      "alphaPartialPixels": 262144,
+      "bytes": 518542,
+      "sha256": "78d3703f9207335f0fe0e7b64b488dc0d48e97fc9d6ea339aff2635184642e0e",
+      "gitBlob": "3ccebc7b736d64d9b94fbd570fb2f53ee134ee47",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "seamless_repeat_not_verified"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "flourish",
+      "path": "Resources/V5Artwork/v5-song-flourish.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        13,
+        1175,
+        377,
+        1305
+      ],
+      "nativePixels": [
+        364,
+        130
+      ],
+      "outputPixels": [
+        1200,
+        360
+      ],
+      "scale": 2.5692,
+      "alphaRequired": true,
+      "alphaZeroPixels": 288939,
+      "alphaPartialPixels": 142749,
+      "bytes": 298102,
+      "sha256": "6556f9099bd07b9379b35be33f8931e9f76f789ac72d3790c9ba97ddb31cde41",
+      "gitBlob": "b5b15bf9562cb64aac9611b888643e40212f42a2",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "glyph-bazi",
+      "path": "Resources/V5Artwork/v5-song-glyph-bazi.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        396,
+        1121,
+        720,
+        1337
+      ],
+      "nativePixels": [
+        324,
+        216
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.7346,
+      "alphaRequired": true,
+      "alphaZeroPixels": 41383,
+      "alphaPartialPixels": 24074,
+      "bytes": 69033,
+      "sha256": "4a09c0c85a8c148011bcb7ed8e02c947b898765b2d7d1ef59d1a9be1820173fb",
+      "gitBlob": "d6cad74083be8bce3a2491e9cf5793314097b302",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "glyph-ziwei",
+      "path": "Resources/V5Artwork/v5-song-glyph-ziwei.png",
+      "source": "originals/song-1.png",
+      "sourceSha256": "0a62844a4cc184ade4e4d84a3e46518a7d81b2245602b5744957ea1f21f68192",
+      "cropBox": [
+        752,
+        1106,
+        1098,
+        1351
+      ],
+      "nativePixels": [
+        346,
+        245
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.6879,
+      "alphaRequired": true,
+      "alphaZeroPixels": 41378,
+      "alphaPartialPixels": 24079,
+      "bytes": 69989,
+      "sha256": "bbe459b6030813d48211b8acfd329b99407d3e5a46a47da738872f264b3833a7",
+      "gitBlob": "2b244594a0b002bca02ca8632799a6f98d04be55",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "glyph-palm",
+      "path": "Resources/V5Artwork/v5-song-glyph-palm.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        9,
+        15,
+        531,
+        647
+      ],
+      "nativePixels": [
+        522,
+        632
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.3766,
+      "alphaRequired": true,
+      "alphaZeroPixels": 39548,
+      "alphaPartialPixels": 25617,
+      "bytes": 74997,
+      "sha256": "9f679c4881658348141692945e091786ca054058ff859e6e9619d2a001ce092c",
+      "gitBlob": "b74aa4f21884be1c2bd02601f1b325babe6ba307",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "glyph-face",
+      "path": "Resources/V5Artwork/v5-song-glyph-face.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        569,
+        21,
+        1111,
+        522
+      ],
+      "nativePixels": [
+        542,
+        501
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4391,
+      "alphaRequired": true,
+      "alphaZeroPixels": 27608,
+      "alphaPartialPixels": 37521,
+      "bytes": 102840,
+      "sha256": "d6dffcde7185e8af0ea1b8469d4c637964f72ba2619eb8d5d6b9bdf5bb904c1e",
+      "gitBlob": "1feb482cd8bacf36dc20d6f606c754c25cc1fc09",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "glyph-survey",
+      "path": "Resources/V5Artwork/v5-song-glyph-survey.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        239,
+        477,
+        841,
+        1029
+      ],
+      "nativePixels": [
+        602,
+        552
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.3953,
+      "alphaRequired": true,
+      "alphaZeroPixels": 27071,
+      "alphaPartialPixels": 38035,
+      "bytes": 107148,
+      "sha256": "56aac34f85441f537a352599041e6536756b44919c069b510c2307a8e9d9caab",
+      "gitBlob": "a323e834b240e7e7089c69212072752f14221dbd",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "nav-home",
+      "path": "Resources/V5Artwork/v5-song-nav-home.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        20,
+        1054,
+        291,
+        1332
+      ],
+      "nativePixels": [
+        271,
+        278
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6403,
+      "alphaRequired": true,
+      "alphaZeroPixels": 13149,
+      "alphaPartialPixels": 23574,
+      "bytes": 65524,
+      "sha256": "af0b5a836f3472c8df4adfaf45eabeb11ce4d7dd4007218b47dd2d62bad7fe43",
+      "gitBlob": "7668a1f2152f0a8c0105df51d0ed40e66f0c2d85",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "song",
+      "role": "nav-measure",
+      "path": "Resources/V5Artwork/v5-song-nav-measure.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        294,
+        1055,
+        561,
+        1332
+      ],
+      "nativePixels": [
+        267,
+        277
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6426,
+      "alphaRequired": true,
+      "alphaZeroPixels": 13644,
+      "alphaPartialPixels": 23124,
+      "bytes": 61030,
+      "sha256": "f6dd92858122e86917e2d563864745a582ab6f95b488d774a085f18890301c24",
+      "gitBlob": "16b80fcfb899753306a5bc7d6821b1dbc50b6340",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "song",
+      "role": "nav-reports",
+      "path": "Resources/V5Artwork/v5-song-nav-reports.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        561,
+        1055,
+        833,
+        1333
+      ],
+      "nativePixels": [
+        272,
+        278
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6403,
+      "alphaRequired": true,
+      "alphaZeroPixels": 13257,
+      "alphaPartialPixels": 23528,
+      "bytes": 63799,
+      "sha256": "42b80aa2d0c1c8c5c0c85e486757d1c25aef1a90d7df4448eba52df58b8faac0",
+      "gitBlob": "92a795a4e310fb8f6416392bc37b4dc28a01d423",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "song",
+      "role": "nav-profiles",
+      "path": "Resources/V5Artwork/v5-song-nav-profiles.png",
+      "source": "originals/song-2.png",
+      "sourceSha256": "37c8dfe0c80c87d025e22a4328677bc6cdf2c20e9c724a058158bc901fbdc9da",
+      "cropBox": [
+        833,
+        1051,
+        1102,
+        1332
+      ],
+      "nativePixels": [
+        269,
+        281
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6335,
+      "alphaRequired": true,
+      "alphaZeroPixels": 13904,
+      "alphaPartialPixels": 22867,
+      "bytes": 56807,
+      "sha256": "7e04ef858c66968582c734e6fb1b152f8fd2c7cb80d5105ae1e44048bf78f0b7",
+      "gitBlob": "f8eea6b860092546bfff56057d44934807b16d43",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "night",
+      "role": "landscape",
+      "path": "Resources/V5Artwork/v5-night-landscape.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        11,
+        14,
+        1110,
+        319
+      ],
+      "nativePixels": [
+        1099,
+        305
+      ],
+      "outputPixels": [
+        1600,
+        800
+      ],
+      "scale": 1.4049,
+      "alphaRequired": true,
+      "alphaZeroPixels": 799460,
+      "alphaPartialPixels": 480040,
+      "bytes": 1112125,
+      "sha256": "b9a7b01d07fad09cc46bcb336832b2e0a45a8f3b240de24a7643383b6b3a2d11",
+      "gitBlob": "45f1b7e345fdd975f475218d779319c28fa94603",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "emblem",
+      "path": "Resources/V5Artwork/v5-night-emblem.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        88,
+        314,
+        479,
+        709
+      ],
+      "nativePixels": [
+        391,
+        395
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.2051,
+      "alphaRequired": true,
+      "alphaZeroPixels": 129810,
+      "alphaPartialPixels": 132249,
+      "bytes": 365359,
+      "sha256": "80d2e799dbb2cc4745956b2819fb136a30403ce8dcc008331be6aa80ee7eed39",
+      "gitBlob": "a70b8f519f1f170f375419c74cd16743de1bfa7c",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "person-object",
+      "path": "Resources/V5Artwork/v5-night-person-object.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        504,
+        321,
+        1085,
+        709
+      ],
+      "nativePixels": [
+        581,
+        388
+      ],
+      "outputPixels": [
+        900,
+        1000
+      ],
+      "scale": 1.4389,
+      "alphaRequired": true,
+      "alphaZeroPixels": 560295,
+      "alphaPartialPixels": 339484,
+      "bytes": 804412,
+      "sha256": "2e85b30e676a17419f3b78173caec3c653dc6c08be74e90f425ee5502aa0b25b",
+      "gitBlob": "8401a1851b3650f95b5bdad881adb420106114af",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "book-cover-art",
+      "path": "Resources/V5Artwork/v5-night-book-cover-art.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        38,
+        712,
+        319,
+        1100
+      ],
+      "nativePixels": [
+        281,
+        388
+      ],
+      "outputPixels": [
+        900,
+        1200
+      ],
+      "scale": 2.9278,
+      "alphaRequired": false,
+      "alphaZeroPixels": 350023,
+      "alphaPartialPixels": 727727,
+      "bytes": 1207145,
+      "sha256": "c608b3709fd76c77ff5d3b2c1dfa3e1d942425bb86dd7615cde6412ccbd43a9b",
+      "gitBlob": "28f3d37672bebd0aa062726f8203f72e22b2a813",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "texture",
+      "path": "Resources/V5Artwork/v5-night-texture.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        363,
+        726,
+        700,
+        1024
+      ],
+      "nativePixels": [
+        337,
+        298
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.8156,
+      "alphaRequired": false,
+      "alphaZeroPixels": 0,
+      "alphaPartialPixels": 262144,
+      "bytes": 473932,
+      "sha256": "1d01ef113df5e011d85a0eddd1354e1edc9ca048d63ba82e3f625a8752d20526",
+      "gitBlob": "93d51f198c43a60eef9e8019f09ac5dad395e324",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "seamless_repeat_not_verified"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "flourish",
+      "path": "Resources/V5Artwork/v5-night-flourish.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        709,
+        746,
+        1104,
+        988
+      ],
+      "nativePixels": [
+        395,
+        242
+      ],
+      "outputPixels": [
+        1200,
+        360
+      ],
+      "scale": 1.3802,
+      "alphaRequired": true,
+      "alphaZeroPixels": 372080,
+      "alphaPartialPixels": 59805,
+      "bytes": 174191,
+      "sha256": "156724f70edab1f66582fd5f88e4d3639406d8b2e221af98dbf2624a18744484",
+      "gitBlob": "5f60c79f99cf14587c9b56d7adc4cca6d7d5f766",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "glyph-bazi",
+      "path": "Resources/V5Artwork/v5-night-glyph-bazi.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        153,
+        1048,
+        531,
+        1372
+      ],
+      "nativePixels": [
+        378,
+        324
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.6296,
+      "alphaRequired": true,
+      "alphaZeroPixels": 33157,
+      "alphaPartialPixels": 32267,
+      "bytes": 94878,
+      "sha256": "c1622f3d7ec65cfdfe21094e4e69755621d6a763091b63edbb757f7ff3b414f4",
+      "gitBlob": "5f7c586f0aa538bb44a0b4eda97efd864b67a652",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "glyph-ziwei",
+      "path": "Resources/V5Artwork/v5-night-glyph-ziwei.png",
+      "source": "originals/night-1.png",
+      "sourceSha256": "1c46694c60f7540654ce1ade5505ea5ceaafdfb63f2897b3b8d3a55a6f076191",
+      "cropBox": [
+        610,
+        1042,
+        934,
+        1375
+      ],
+      "nativePixels": [
+        324,
+        333
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.7147,
+      "alphaRequired": true,
+      "alphaZeroPixels": 25944,
+      "alphaPartialPixels": 39451,
+      "bytes": 110081,
+      "sha256": "2b5b4185697a989e43daca3730a66ea5755408420fdc114a106558b592173121",
+      "gitBlob": "17ceb48d2bb9102a80617f65e73a794c5b17fa54",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "glyph-palm",
+      "path": "Resources/V5Artwork/v5-night-glyph-palm.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        305,
+        4,
+        797,
+        493
+      ],
+      "nativePixels": [
+        492,
+        489
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4837,
+      "alphaRequired": true,
+      "alphaZeroPixels": 26205,
+      "alphaPartialPixels": 39028,
+      "bytes": 111493,
+      "sha256": "00f7ba4646fe87205edc52cb7a0dcc60ff0368a54bb55433c543620b0ed2251f",
+      "gitBlob": "2984584c47eca85599ef4b9420f1f639cbc24d5f",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "glyph-face",
+      "path": "Resources/V5Artwork/v5-night-glyph-face.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        62,
+        436,
+        533,
+        933
+      ],
+      "nativePixels": [
+        471,
+        497
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4789,
+      "alphaRequired": true,
+      "alphaZeroPixels": 27116,
+      "alphaPartialPixels": 38071,
+      "bytes": 110782,
+      "sha256": "725caffc5c2d51ea33fb2da381ec0ba2acb7b32b33efa7e0483c5bcd6482747f",
+      "gitBlob": "8dc39f1d629e1c7076136b20295fcc0d2d3f3b5a",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "glyph-survey",
+      "path": "Resources/V5Artwork/v5-night-glyph-survey.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        551,
+        455,
+        1071,
+        931
+      ],
+      "nativePixels": [
+        520,
+        476
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4577,
+      "alphaRequired": true,
+      "alphaZeroPixels": 30887,
+      "alphaPartialPixels": 34332,
+      "bytes": 106059,
+      "sha256": "4d4faad290ed657308709cfaf689e16a7edda3c1b2c2c7d01450d0ccf0f1856e",
+      "gitBlob": "d8a492b4a9ed625a65ece9cf75184dd5286d4eba",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "nav-home",
+      "path": "Resources/V5Artwork/v5-night-nav-home.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        11,
+        1003,
+        275,
+        1305
+      ],
+      "nativePixels": [
+        264,
+        302
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.5894,
+      "alphaRequired": true,
+      "alphaZeroPixels": 17465,
+      "alphaPartialPixels": 19251,
+      "bytes": 57608,
+      "sha256": "28f61476691485be2ceaeec8a933c38409f6426acb5b6a91f28e8599b806e5d8",
+      "gitBlob": "e3a46ae5c09b3f40f314a9cfca4b23ded9a2440d",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "night",
+      "role": "nav-measure",
+      "path": "Resources/V5Artwork/v5-night-nav-measure.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        288,
+        999,
+        542,
+        1305
+      ],
+      "nativePixels": [
+        254,
+        306
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.5817,
+      "alphaRequired": true,
+      "alphaZeroPixels": 17537,
+      "alphaPartialPixels": 19154,
+      "bytes": 57557,
+      "sha256": "5227e92cac87f9f2b99221de6613f19a8262fbfa01c7e386c055b8bf9808307c",
+      "gitBlob": "82d6f7b9b4a6bdf861c22b663fb21f9fc1cf6754",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "night",
+      "role": "nav-reports",
+      "path": "Resources/V5Artwork/v5-night-nav-reports.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        549,
+        1004,
+        824,
+        1305
+      ],
+      "nativePixels": [
+        275,
+        301
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.5914,
+      "alphaRequired": true,
+      "alphaZeroPixels": 15122,
+      "alphaPartialPixels": 21581,
+      "bytes": 62395,
+      "sha256": "5461ed93737d69fae9598a6999fd718e2612c5bdf3d4634b525a4f3eb08dadeb",
+      "gitBlob": "2ccc9e565beb3ad57864b2c591a70f032bc9951e",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "night",
+      "role": "nav-profiles",
+      "path": "Resources/V5Artwork/v5-night-nav-profiles.png",
+      "source": "originals/night-2.png",
+      "sourceSha256": "f3549247dc3aef30c405fb9887c38dbc829c4f36de9cdcdaf402a7697e6eae01",
+      "cropBox": [
+        849,
+        1005,
+        1107,
+        1305
+      ],
+      "nativePixels": [
+        258,
+        300
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.5933,
+      "alphaRequired": true,
+      "alphaZeroPixels": 16960,
+      "alphaPartialPixels": 19753,
+      "bytes": 56239,
+      "sha256": "70a62a77da4a46d0bcae7a6dd7190369a1b1bb637ef46712e26ba1be307de141",
+      "gitBlob": "76359e730031e7b63992a25d12a686b65613f56e",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "celadon",
+      "role": "landscape",
+      "path": "Resources/V5Artwork/v5-celadon-landscape.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        9,
+        13,
+        1110,
+        370
+      ],
+      "nativePixels": [
+        1101,
+        357
+      ],
+      "outputPixels": [
+        1600,
+        800
+      ],
+      "scale": 1.4024,
+      "alphaRequired": true,
+      "alphaZeroPixels": 746510,
+      "alphaPartialPixels": 533370,
+      "bytes": 1082488,
+      "sha256": "a28296dc570cbecbd8116be583b047b5867071f20c3fc57483ed103cb6bee183",
+      "gitBlob": "173d1837b6fc35dc33bd2e65bd7a016b959940b2",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "emblem",
+      "path": "Resources/V5Artwork/v5-celadon-emblem.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        14,
+        404,
+        350,
+        739
+      ],
+      "nativePixels": [
+        336,
+        335
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.4167,
+      "alphaRequired": true,
+      "alphaZeroPixels": 100702,
+      "alphaPartialPixels": 161350,
+      "bytes": 323732,
+      "sha256": "7e43019f16c58d10aad1145a8ae22851e19dbaab2a87b2cf2c32f95b762c58f0",
+      "gitBlob": "7b53d62e1b1d278bb3ede48e00c6fe5abab9faf3",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "person-object",
+      "path": "Resources/V5Artwork/v5-celadon-person-object.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        368,
+        392,
+        792,
+        756
+      ],
+      "nativePixels": [
+        424,
+        364
+      ],
+      "outputPixels": [
+        900,
+        1000
+      ],
+      "scale": 1.9717,
+      "alphaRequired": true,
+      "alphaZeroPixels": 512763,
+      "alphaPartialPixels": 387125,
+      "bytes": 769589,
+      "sha256": "66951209a38a7fa16dbb2843d30a51a30bf869e3975b818551cb024e2a11f7ee",
+      "gitBlob": "939b351af8025d07f342260e65edcf57ecadac37",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "book-cover-art",
+      "path": "Resources/V5Artwork/v5-celadon-book-cover-art.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        796,
+        389,
+        1107,
+        741
+      ],
+      "nativePixels": [
+        311,
+        352
+      ],
+      "outputPixels": [
+        900,
+        1200
+      ],
+      "scale": 2.6881,
+      "alphaRequired": false,
+      "alphaZeroPixels": 441652,
+      "alphaPartialPixels": 637575,
+      "bytes": 840630,
+      "sha256": "c8a7d6bcde87c3c5138f447bfa532eafa4619d9e98ee1d2b8f58b9cba8c341e0",
+      "gitBlob": "ce0088192aefa101c70578fb2095863b411cf427",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "texture",
+      "path": "Resources/V5Artwork/v5-celadon-texture.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        14,
+        783,
+        352,
+        1125
+      ],
+      "nativePixels": [
+        338,
+        342
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.5901,
+      "alphaRequired": false,
+      "alphaZeroPixels": 0,
+      "alphaPartialPixels": 262144,
+      "bytes": 390579,
+      "sha256": "5b2013ea7f72f2215ef00974a8e247207a8ad5b2d51fc39405371ddf2ce851df",
+      "gitBlob": "8b12fd06a276cb9c7a53dc7bf43e391e39a92ec5",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "seamless_repeat_not_verified"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "flourish",
+      "path": "Resources/V5Artwork/v5-celadon-flourish.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        389,
+        788,
+        1096,
+        1069
+      ],
+      "nativePixels": [
+        707,
+        281
+      ],
+      "outputPixels": [
+        1200,
+        360
+      ],
+      "scale": 1.1886,
+      "alphaRequired": true,
+      "alphaZeroPixels": 350205,
+      "alphaPartialPixels": 81753,
+      "bytes": 202823,
+      "sha256": "c6876446cfd05491230fa089c3b550dd355f9e0f718952add1af9bbea740fa4b",
+      "gitBlob": "0f31d6b300d7a348af9d875a0e5e78018cb9adcd",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "glyph-bazi",
+      "path": "Resources/V5Artwork/v5-celadon-glyph-bazi.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        371,
+        1040,
+        719,
+        1358
+      ],
+      "nativePixels": [
+        348,
+        318
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.6839,
+      "alphaRequired": true,
+      "alphaZeroPixels": 26158,
+      "alphaPartialPixels": 39284,
+      "bytes": 92727,
+      "sha256": "d3262ee45e7d013aaf2317e4f994421009fcc783481b80e8b706d355c0061d00",
+      "gitBlob": "0a50d76c3369affd43dc9bd4d7594f4b6d09e2dd",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "glyph-ziwei",
+      "path": "Resources/V5Artwork/v5-celadon-glyph-ziwei.png",
+      "source": "originals/celadon-1.png",
+      "sourceSha256": "abde350a6b7e3ade5f8db4e7846c4f20131cda75079cbc54a526c4e9e8934782",
+      "cropBox": [
+        743,
+        1032,
+        1089,
+        1359
+      ],
+      "nativePixels": [
+        346,
+        327
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.6879,
+      "alphaRequired": true,
+      "alphaZeroPixels": 24741,
+      "alphaPartialPixels": 40674,
+      "bytes": 98571,
+      "sha256": "5229010cfaaad28953a6001072c97d68d250459928554f24f95524dd07cf702e",
+      "gitBlob": "5c8916d4226494cb7d04409475bc4ae57b9c0f8a",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "glyph-palm",
+      "path": "Resources/V5Artwork/v5-celadon-glyph-palm.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        23,
+        23,
+        561,
+        544
+      ],
+      "nativePixels": [
+        538,
+        521
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4424,
+      "alphaRequired": true,
+      "alphaZeroPixels": 29208,
+      "alphaPartialPixels": 35979,
+      "bytes": 98935,
+      "sha256": "3c994dc50940dc6490311b1b8d3a17271fc825f38b6074f2de357604dd14d179",
+      "gitBlob": "365016b67ff1f959f61fbf9d5fe5d089ebab323a",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "touching_neighbour_manual_separation_needs_visual_review",
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "glyph-face",
+      "path": "Resources/V5Artwork/v5-celadon-glyph-face.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        560,
+        22,
+        1097,
+        544
+      ],
+      "nativePixels": [
+        537,
+        522
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4432,
+      "alphaRequired": true,
+      "alphaZeroPixels": 28896,
+      "alphaPartialPixels": 36280,
+      "bytes": 105013,
+      "sha256": "d53c30edfd55486808a26409167d8d6295dc4cc0b25a451ba99257f3bff147d4",
+      "gitBlob": "aa905c188c6d930dacf7b77d2f55128738e52332",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "touching_neighbour_manual_separation_needs_visual_review",
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "glyph-survey",
+      "path": "Resources/V5Artwork/v5-celadon-glyph-survey.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        196,
+        465,
+        894,
+        1037
+      ],
+      "nativePixels": [
+        698,
+        572
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.341,
+      "alphaRequired": true,
+      "alphaZeroPixels": 33747,
+      "alphaPartialPixels": 31393,
+      "bytes": 92279,
+      "sha256": "39e02a4f8b01f2769118fa2fba6862a533d4bef0089c12b1ebf19893b39c4bc0",
+      "gitBlob": "f3fc5898c2f327d4109ef2c8eff6e402ac674118",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "nav-home",
+      "path": "Resources/V5Artwork/v5-celadon-nav-home.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        16,
+        1061,
+        291,
+        1338
+      ],
+      "nativePixels": [
+        275,
+        277
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6426,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14268,
+      "alphaPartialPixels": 22509,
+      "bytes": 62844,
+      "sha256": "749c60b688f2b55442eaaa1ddf2de51884bb181917a9fc75c5f5edc95e557de6",
+      "gitBlob": "1d4a4953def5e23aade51587ad7ee4361c6c9586",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "celadon",
+      "role": "nav-measure",
+      "path": "Resources/V5Artwork/v5-celadon-nav-measure.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        290,
+        1061,
+        561,
+        1338
+      ],
+      "nativePixels": [
+        271,
+        277
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6426,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14483,
+      "alphaPartialPixels": 22276,
+      "bytes": 62426,
+      "sha256": "95cb85ba19087d5a8ffaf1478c4aea8ac8a77d071047cfc1c9cbdcf53653eaaa",
+      "gitBlob": "2fb8d3349eaec37cf249ecba342b88c3cdc77e4e",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "celadon",
+      "role": "nav-reports",
+      "path": "Resources/V5Artwork/v5-celadon-nav-reports.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        561,
+        1061,
+        831,
+        1338
+      ],
+      "nativePixels": [
+        270,
+        277
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6426,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14297,
+      "alphaPartialPixels": 22465,
+      "bytes": 60141,
+      "sha256": "78f70206f133af398b8dca4b58c04d164f0b3192070ce019c526756c8509c505",
+      "gitBlob": "7e3aa2384b065ac3d76e06215c804d4648573c6c",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "celadon",
+      "role": "nav-profiles",
+      "path": "Resources/V5Artwork/v5-celadon-nav-profiles.png",
+      "source": "originals/celadon-2.png",
+      "sourceSha256": "90e7b2783227f1130504d91eaf481ec95ecb5194737efbf8d101f8922e2cadd4",
+      "cropBox": [
+        831,
+        1061,
+        1105,
+        1337
+      ],
+      "nativePixels": [
+        274,
+        276
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6449,
+      "alphaRequired": true,
+      "alphaZeroPixels": 13920,
+      "alphaPartialPixels": 22838,
+      "bytes": 61835,
+      "sha256": "b9e71d7eef3b3fa4ac92cc11d8b1b72bd444a5bbec76a3c50e33c20903e4bdec",
+      "gitBlob": "b9d8f6bbf02b790aa84ef2977512c0179414c8b3",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "collection",
+      "role": "landscape",
+      "path": "Resources/V5Artwork/v5-collection-landscape.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        28,
+        11,
+        634,
+        384
+      ],
+      "nativePixels": [
+        606,
+        373
+      ],
+      "outputPixels": [
+        1600,
+        800
+      ],
+      "scale": 1.9946,
+      "alphaRequired": true,
+      "alphaZeroPixels": 541726,
+      "alphaPartialPixels": 738018,
+      "bytes": 1460415,
+      "sha256": "9f2d0ba15920885489a44218b93ffabee5a06f63a31ac6c7e98ab58c2a1f5e2c",
+      "gitBlob": "712879369df4c1620f60e314c7adf7672df7215a",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "emblem",
+      "path": "Resources/V5Artwork/v5-collection-emblem.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        669,
+        6,
+        1060,
+        385
+      ],
+      "nativePixels": [
+        391,
+        379
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 1.2174,
+      "alphaRequired": true,
+      "alphaZeroPixels": 114546,
+      "alphaPartialPixels": 147372,
+      "bytes": 393946,
+      "sha256": "fe5d7042914de296dd253a40e06c1441c041b6ac96dd2cf246185133aa322a4a",
+      "gitBlob": "b3fbd701c9eecd078676cd61fbbcad6bf6c6d7cc",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "person-object",
+      "path": "Resources/V5Artwork/v5-collection-person-object.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        41,
+        377,
+        600,
+        764
+      ],
+      "nativePixels": [
+        559,
+        387
+      ],
+      "outputPixels": [
+        900,
+        1000
+      ],
+      "scale": 1.4955,
+      "alphaRequired": true,
+      "alphaZeroPixels": 586392,
+      "alphaPartialPixels": 313061,
+      "bytes": 723757,
+      "sha256": "f8ba0ae81bdd17f8148f79f271d8a55c13a3012787f75c42446440c447649fe2",
+      "gitBlob": "1443520c483711976e76acd0adacaeec02144f7a",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "book-cover-art",
+      "path": "Resources/V5Artwork/v5-collection-book-cover-art.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        668,
+        397,
+        1094,
+        801
+      ],
+      "nativePixels": [
+        426,
+        404
+      ],
+      "outputPixels": [
+        900,
+        1200
+      ],
+      "scale": 1.9624,
+      "alphaRequired": false,
+      "alphaZeroPixels": 548280,
+      "alphaPartialPixels": 530773,
+      "bytes": 1007854,
+      "sha256": "9b1f05c6ad4acf8d6ba0365569daf268f4dd4338ccdb3dbb1dc84c62c4aa7a19",
+      "gitBlob": "0a2e005ce32c8de87127f9a7eb20642adb5b2c11",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "texture",
+      "path": "Resources/V5Artwork/v5-collection-texture.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        99,
+        780,
+        448,
+        1045
+      ],
+      "nativePixels": [
+        349,
+        265
+      ],
+      "outputPixels": [
+        512,
+        512
+      ],
+      "scale": 2.0562,
+      "alphaRequired": false,
+      "alphaZeroPixels": 0,
+      "alphaPartialPixels": 262144,
+      "bytes": 498849,
+      "sha256": "8897a2e40d6463073f781a63996cc9a6d5e0446c0441c9f75b6e0fda5aa7692f",
+      "gitBlob": "824f0898ef86ef9733b2a1f8f6b30014354f724b",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution",
+        "seamless_repeat_not_verified"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "flourish",
+      "path": "Resources/V5Artwork/v5-collection-flourish.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        527,
+        834,
+        1084,
+        971
+      ],
+      "nativePixels": [
+        557,
+        137
+      ],
+      "outputPixels": [
+        1200,
+        360
+      ],
+      "scale": 2.1077,
+      "alphaRequired": true,
+      "alphaZeroPixels": 263471,
+      "alphaPartialPixels": 168010,
+      "bytes": 371558,
+      "sha256": "6a0c6db90ab9e37b1028312731c3813d915b728555b090dfcb0bf94c0716b9ca",
+      "gitBlob": "1d91085ed09ab877b631e8543bc2f0bd81e90a99",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "upscaled_from_sheet_not_native_resolution"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "glyph-bazi",
+      "path": "Resources/V5Artwork/v5-collection-glyph-bazi.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        114,
+        1062,
+        499,
+        1373
+      ],
+      "nativePixels": [
+        385,
+        311
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.6182,
+      "alphaRequired": true,
+      "alphaZeroPixels": 33229,
+      "alphaPartialPixels": 32145,
+      "bytes": 91127,
+      "sha256": "c37998aacdcf6b6a4180005908d2e6ab78b4710f730a8ffccb02081e966aa5c1",
+      "gitBlob": "4569d1bd423fcb38fcdf2d8d0c21682c583ffec9",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "glyph-ziwei",
+      "path": "Resources/V5Artwork/v5-collection-glyph-ziwei.png",
+      "source": "originals/collection-1.png",
+      "sourceSha256": "91ca999ea87e3d05a526307d6e1d644760b332eaf51c5a1bc6da47012c5bda28",
+      "cropBox": [
+        585,
+        1027,
+        980,
+        1378
+      ],
+      "nativePixels": [
+        395,
+        351
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.6025,
+      "alphaRequired": true,
+      "alphaZeroPixels": 31401,
+      "alphaPartialPixels": 33941,
+      "bytes": 96101,
+      "sha256": "c88e54dbe69b68b17fcd6789cc5aeb9eb0d61e6dd65ac73562ddc2f9c687fd3d",
+      "gitBlob": "d66a98fd53da6690174dd8ab43f8844099492d32",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "glyph-palm",
+      "path": "Resources/V5Artwork/v5-collection-glyph-palm.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        34,
+        10,
+        537,
+        588
+      ],
+      "nativePixels": [
+        503,
+        578
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4118,
+      "alphaRequired": true,
+      "alphaZeroPixels": 33280,
+      "alphaPartialPixels": 31871,
+      "bytes": 95978,
+      "sha256": "303a8b71f98864209a48671a2961359cc1325d0fd7c2eeeecadd730a6ac37871",
+      "gitBlob": "074d8623bf13fcdc8a67fcf597c92756e8e9ed2b",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "glyph-face",
+      "path": "Resources/V5Artwork/v5-collection-glyph-face.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        562,
+        11,
+        1090,
+        534
+      ],
+      "nativePixels": [
+        528,
+        523
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.4508,
+      "alphaRequired": true,
+      "alphaZeroPixels": 23259,
+      "alphaPartialPixels": 41904,
+      "bytes": 124736,
+      "sha256": "b916b369e57f087f08ac638e6083314b1c31adba20f626b0658faf1279ad81a2",
+      "gitBlob": "39df86a9c15e4f9bd711695ce9386d94f0e81821",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "glyph-survey",
+      "path": "Resources/V5Artwork/v5-collection-glyph-survey.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        142,
+        493,
+        921,
+        1031
+      ],
+      "nativePixels": [
+        779,
+        538
+      ],
+      "outputPixels": [
+        256,
+        256
+      ],
+      "scale": 0.3055,
+      "alphaRequired": true,
+      "alphaZeroPixels": 39245,
+      "alphaPartialPixels": 25793,
+      "bytes": 83510,
+      "sha256": "02df5588bfb03e0e491967d36a3521e18c3c2b253340d256e10b05f054e59ddb",
+      "gitBlob": "bf6d739acbf5a81a98f8d48ec54bc2f154162ddb",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "nav-home",
+      "path": "Resources/V5Artwork/v5-collection-nav-home.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        11,
+        1066,
+        274,
+        1334
+      ],
+      "nativePixels": [
+        263,
+        268
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6642,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14282,
+      "alphaPartialPixels": 22467,
+      "bytes": 65438,
+      "sha256": "75bbdcc6ff20c5676fd5136e926cfe10c86e0c1c06122aba4af69e071898aee5",
+      "gitBlob": "8353388aa0d414c09fec68b43702675b54c1a6a2",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "collection",
+      "role": "nav-measure",
+      "path": "Resources/V5Artwork/v5-collection-nav-measure.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        292,
+        1067,
+        548,
+        1333
+      ],
+      "nativePixels": [
+        256,
+        266
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6692,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14399,
+      "alphaPartialPixels": 22368,
+      "bytes": 66302,
+      "sha256": "3f260edd08c613b78109bce6db34abee2ea1902a601d135b1072720de138bb1b",
+      "gitBlob": "9d750ae73994aa60ba5004e7bcfb5b736e1bb9d9",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    },
+    {
+      "theme": "collection",
+      "role": "nav-reports",
+      "path": "Resources/V5Artwork/v5-collection-nav-reports.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        567,
+        1067,
+        821,
+        1333
+      ],
+      "nativePixels": [
+        254,
+        266
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6692,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14726,
+      "alphaPartialPixels": 22054,
+      "bytes": 65190,
+      "sha256": "02872d7b227a59a871c08648472bd84351f1e91a29d156434ca9170b39e921d4",
+      "gitBlob": "31e9a9eeb5b654063a393e1fa1523168a31e17a0",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": [
+        "review_decorative_marks_for_no_baked_data_contract"
+      ]
+    },
+    {
+      "theme": "collection",
+      "role": "nav-profiles",
+      "path": "Resources/V5Artwork/v5-collection-nav-profiles.png",
+      "source": "originals/collection-2.png",
+      "sourceSha256": "336a6828ec12a55ee2b125f7a531b445358d75c223380a41f54a42f512754d22",
+      "cropBox": [
+        844,
+        1066,
+        1111,
+        1340
+      ],
+      "nativePixels": [
+        267,
+        274
+      ],
+      "outputPixels": [
+        192,
+        192
+      ],
+      "scale": 0.6496,
+      "alphaRequired": true,
+      "alphaZeroPixels": 14911,
+      "alphaPartialPixels": 21827,
+      "bytes": 62430,
+      "sha256": "eda31f4771c85a8e59aa7d79b0efdfe876a150727e1683db58afe9ddaf51d011",
+      "gitBlob": "7fbe6014861f7e2be5af32234e5ccdfc4000cd77",
+      "status": "CANDIDATE_PENDING_VISUAL_APPROVAL",
+      "flags": []
+    }
+  ]
+}
