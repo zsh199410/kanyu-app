@@ -1,5 +1,5 @@
 {
-  "status": "ALL_NINE_PATCHED_PENDING_CONTRACT_PIN_AND_NATIVE_VALIDATION",
+  "status": "AUTHORIZED_NINE_MIGRATIONS_PENDING_NATIVE_VALIDATION",
   "base": "3e5eab2df338ccf8a77672e8d55571d91eaf34af",
   "helperBlob": "08a4f5476714a06ad86538b0e00fcb8eae32bd19",
   "records": [
@@ -294,5 +294,6 @@
       ],
       "newBlob": "cc194afa5c897140f6945580eb15c488fea59172"
     }
-  ]
+  ],
+  "authorization": "2026-12-02 owner authorized formal migration of exactly nine historical navigation test paths/locators; preserve business assertions and all nine original test methods."
 }

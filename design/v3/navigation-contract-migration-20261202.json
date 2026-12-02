@@ -1,6 +1,6 @@
 {
   "version": "V3_NAVIGATION_CONTRACT_20261202",
-  "status": "CANDIDATE_EVIDENCE_PENDING_NOT_GATE_APPROVAL",
+  "status": "AUTHORIZED_MIGRATION_IMPLEMENTED_PENDING_NINE_NATIVE_RESULTS",
   "product": "V3 five visible entrances: 合参/八字/紫微/奇门/堪舆",
   "defaultShell": "V3LockedShell",
   "legacyTestsRetained": true,
@@ -101,5 +101,7 @@
       "coverage": "Manual chart -> actual unowned PNG -> premium style -> system share -> same snapshot and selected UUID; candidate pending native test."
     }
   ],
-  "release": "Blocked until all applicable contractual requirements are resolved explicitly and the unchanged full gate succeeds; no legacy failure relabeled PASS."
+  "release": "All nine migrated historical test methods and unchanged full release regression must execute and pass on final integrated HEAD. No failures are relabeled as successes.",
+  "authorization": "2026-12-02 owner authorized formal migration of exactly nine historical navigation test paths/locators; preserve business assertions and all nine original test methods.",
+  "exactPatchManifest": "design/v3/navigation-migration-exact-patches.json"
 }

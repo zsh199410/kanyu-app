@@ -2352,5 +2352,19 @@
     "count": 1,
     "contract": "V3_PDF_EXPORT_ISOLATION_V1",
     "reason": "Keep original report filename, bytes, pagination and ownership; isolate each temporary export path"
+  },
+  {
+    "path": "UITests/NavigationSmokeTests.swift",
+    "before": "let workspaces = [(\"合参\", \"workbench\"), (\"八字\", \"bazi\"), (\"紫微\", \"ziwei\"),\n                          (\"奇门\", \"qimen\"), (\"堪舆\", \"survey\"), (\"合参\", \"workbench\")]\n        for (title, workspace) in workspaces {\n            let tab = app.tabBars.buttons[title]",
+    "after": "let workspaces = [(\"home\", \"home\"), (\"bazi\", \"bazi.page\"), (\"ziwei\", \"ziwei.page\"),\n                          (\"qimen\", \"qimen.page\"), (\"fengshui\", \"fengshui.page\"), (\"home\", \"home\")]\n        for (title, workspace) in workspaces {\n            let tab = app.buttons[\"locked.global.tab_\" + title]",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_NAVIGATION_MIGRATION_20261202"
+  },
+  {
+    "path": "UITests/NavigationSmokeTests.swift",
+    "before": "matching(identifier: \"workspace.\" + workspace)",
+    "after": "matching(identifier: \"locked.\" + workspace)",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_NAVIGATION_MIGRATION_20261202"
   }
 ]
