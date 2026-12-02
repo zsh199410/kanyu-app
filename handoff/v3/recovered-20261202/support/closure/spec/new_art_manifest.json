@@ -1,0 +1,69 @@
+{
+  "source_sha256": "b547ef0e806566b5acda1c6fbc7654ebd250fde8c9b047315d363d758b52afb7",
+  "assets": [
+    {
+      "id": "R17_bazi_round_landscape",
+      "path": "art/R17_bazi_round_landscape.png",
+      "source_crop": [
+        100,
+        12,
+        640,
+        540
+      ],
+      "width": 540,
+      "height": 528,
+      "sha256": "b4949c001a75ba634139a81bc6e4d1f600ef59c6da4ce0ec1c94e2a36cd4fcfa",
+      "alpha_zero_fraction": 0.3476,
+      "upscaled": false,
+      "status": "candidate_not_approved"
+    },
+    {
+      "id": "R18_bazi_blank_book_scroll",
+      "path": "art/R18_bazi_blank_book_scroll.png",
+      "source_crop": [
+        770,
+        70,
+        1510,
+        520
+      ],
+      "width": 740,
+      "height": 450,
+      "sha256": "8f9f1eeaba5d8863bd7b0c1dcbd0e370e9a848fc7191a1bb254d684623dc44d2",
+      "alpha_zero_fraction": 0.4854,
+      "upscaled": false,
+      "status": "candidate_not_approved"
+    },
+    {
+      "id": "R19_home_golden_gourd",
+      "path": "art/R19_home_golden_gourd.png",
+      "source_crop": [
+        0,
+        530,
+        670,
+        1024
+      ],
+      "width": 670,
+      "height": 494,
+      "sha256": "82060aae0ef499266d5e022ce6b628da652fd72f91f439d685801eaf745a3629",
+      "alpha_zero_fraction": 0.58526,
+      "upscaled": false,
+      "status": "candidate_not_approved"
+    },
+    {
+      "id": "R20_ziwei_crane_cloudscape",
+      "path": "art/R20_ziwei_crane_cloudscape.png",
+      "source_crop": [
+        650,
+        540,
+        1536,
+        1024
+      ],
+      "width": 886,
+      "height": 484,
+      "sha256": "48027739f83c16b1ab54d652a127024da83c0c6a6055ca190c4c71dc8c7b53a9",
+      "alpha_zero_fraction": 0.45508,
+      "upscaled": false,
+      "status": "candidate_not_approved"
+    }
+  ]
+}

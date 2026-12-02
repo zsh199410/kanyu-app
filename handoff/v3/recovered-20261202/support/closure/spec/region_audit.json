@@ -1,0 +1,659 @@
+{
+  "status": "NOT_VISUALLY_APPROVED",
+  "references": {
+    "home": {
+      "sha256": "8c34165ad5b6c7ecb62e39134d802ee3b6a3e3b4ab043a02a5b5f328bd251730",
+      "size": [
+        709,
+        1536
+      ],
+      "filename": "B2FE158C-4C49-47C0-B92B-271BEB93D230.jpeg"
+    },
+    "bazi": {
+      "sha256": "a3b48c494503d80fdf18cf3f856bfc4dad9313624cffd24f7ff947b4a5319a03",
+      "size": [
+        709,
+        1536
+      ],
+      "filename": "3C3A988D-ADCD-4D7C-B7CA-7082142380CE.jpeg"
+    },
+    "ziwei": {
+      "sha256": "03834f1c1a638f9a539ac25d830445dfa943d85105c74ae1b6b44ed0dd1e5e0b",
+      "size": [
+        709,
+        1536
+      ],
+      "filename": "5E66279F-4BD0-4BB4-94C1-02452D825EC0.jpeg"
+    },
+    "fengshui": {
+      "sha256": "2bddbc86b0ac37a0de26302171e3b6abe28cfe575e6312c5731dc45a3b7c3b33",
+      "size": [
+        709,
+        1536
+      ],
+      "filename": "63B1CCEA-55B8-401F-8637-19AF16A0040F.jpeg"
+    }
+  },
+  "regions": [
+    {
+      "page": "home",
+      "id": "brand",
+      "referenceRect": [
+        0,
+        28,
+        709,
+        108
+      ],
+      "candidateSources": "H02 + AppIcon + R03 + S02 + R16",
+      "remainingVerification": "Exact ornamental placement and title typography; no title baked into scenery",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "profile",
+      "referenceRect": [
+        20,
+        135,
+        670,
+        77
+      ],
+      "candidateSources": "R01 + H23",
+      "remainingVerification": "Actual owner name/birth; reference card and fan pose; keep UUID semantics",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "fortune",
+      "referenceRect": [
+        20,
+        212,
+        670,
+        80
+      ],
+      "candidateSources": "R02 + O03 + R07",
+      "remainingVerification": "Actual date-based source; compact row, not fictional fortune text",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "core-grid",
+      "referenceRect": [
+        24,
+        344,
+        660,
+        276
+      ],
+      "candidateSources": "H07–H10 + native V3Seal + V3IllustratedTile",
+      "remainingVerification": "Four card compositions, illustration occupancy and text wrapping; original character poses differ",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "topics",
+      "referenceRect": [
+        24,
+        670,
+        660,
+        228
+      ],
+      "candidateSources": "H11 revised + R04 + H13 + R03 + R02 + R19",
+      "remainingVerification": "Six illustrated rows; H13 original money bag and H11 landscape need compositional crop",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "ai",
+      "referenceRect": [
+        20,
+        915,
+        670,
+        201
+      ],
+      "candidateSources": "H17 + R18 + native real prompt actions",
+      "remainingVerification": "Illustration position, 3-step rail and actual copy/generate behavior",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "tools",
+      "referenceRect": [
+        24,
+        1155,
+        660,
+        78
+      ],
+      "candidateSources": "56 existing icon templates + V3ToolTile",
+      "remainingVerification": "Seven compact tiles; exact glyph/color and touch sizing",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "recent",
+      "referenceRect": [
+        24,
+        1280,
+        660,
+        64
+      ],
+      "candidateSources": "V5 real history + shared card style",
+      "remainingVerification": "Owner-scoped timestamps, four compact tiles, no fabricated history",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "home",
+      "id": "nav",
+      "referenceRect": [
+        18,
+        1376,
+        674,
+        104
+      ],
+      "candidateSources": "V3CapsuleRailSurface + V3RailSelection + H22/S07",
+      "remainingVerification": "Five live tabs, original glyph contours and bottom scenery",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "header",
+      "referenceRect": [
+        0,
+        24,
+        709,
+        158
+      ],
+      "candidateSources": "B01 + R03 + S03 + R16 + AppIcon",
+      "remainingVerification": "Typography, reference landscape framing, live title and seal",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "sections",
+      "referenceRect": [
+        10,
+        188,
+        690,
+        40
+      ],
+      "candidateSources": "V3SegmentRail / sectionButton",
+      "remainingVerification": "Six section controls; selected pill and accessible horizontal scrolling",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "person-overview",
+      "referenceRect": [
+        12,
+        240,
+        685,
+        150
+      ],
+      "candidateSources": "R17 + V3PrecisionFacts",
+      "remainingVerification": "Real owner identity and actual summary fields; combined card not yet integrated",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "mode",
+      "referenceRect": [
+        14,
+        402,
+        682,
+        44
+      ],
+      "candidateSources": "V3SegmentRail + native toggle",
+      "remainingVerification": "Professional/plain modes must change actual content",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "pillars",
+      "referenceRect": [
+        10,
+        452,
+        362,
+        292
+      ],
+      "candidateSources": "B03 + V3PillarTable",
+      "remainingVerification": "Actual four pillars and hidden stems; border not stretched over data",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "elements",
+      "referenceRect": [
+        384,
+        452,
+        314,
+        170
+      ],
+      "candidateSources": "B04–B08 + V3ElementRing",
+      "remainingVerification": "Real proportions, native legend; no illustrative fake values",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "strength",
+      "referenceRect": [
+        384,
+        633,
+        314,
+        110
+      ],
+      "candidateSources": "V3MeasuredBar + V3DataChip",
+      "remainingVerification": "Only verified engine metric; sample 35% not usable as result",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "gods",
+      "referenceRect": [
+        12,
+        756,
+        310,
+        320
+      ],
+      "candidateSources": "B09 + existing V5TenGodLedger",
+      "remainingVerification": "Table headings/counts/meaning and text fit",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "analysis",
+      "referenceRect": [
+        333,
+        756,
+        365,
+        320
+      ],
+      "candidateSources": "R18 + S04 + V3PrecisionFacts",
+      "remainingVerification": "Actual pattern/favorable elements and source explanation; missing engine output explicit",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "luck",
+      "referenceRect": [
+        12,
+        1090,
+        685,
+        178
+      ],
+      "candidateSources": "B10 + V3TimelineRail",
+      "remainingVerification": "Actual luck data, real selected-period logic, no fake current period",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "improvement-ai",
+      "referenceRect": [
+        12,
+        1280,
+        685,
+        130
+      ],
+      "candidateSources": "R18 + native icon/AI controls",
+      "remainingVerification": "Real routes and reference two-card composition",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "bazi",
+      "id": "actions",
+      "referenceRect": [
+        12,
+        1432,
+        685,
+        61
+      ],
+      "candidateSources": "O03/O04 + V3PrecisionFooter",
+      "remainingVerification": "Actual copy/generate/full-reading actions and safe area",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "header",
+      "referenceRect": [
+        0,
+        24,
+        709,
+        99
+      ],
+      "candidateSources": "Z02 restricted + legacy redraw alternative + gold rule",
+      "remainingVerification": "Z02 has tiny scale-like marks; decorative only; exact celestial placement",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "tabs",
+      "referenceRect": [
+        20,
+        129,
+        670,
+        50
+      ],
+      "candidateSources": "V3SegmentRail + existing routes",
+      "remainingVerification": "Four live controls, no placeholder declared implemented",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "palaces",
+      "referenceRect": [
+        20,
+        191,
+        451,
+        421
+      ],
+      "candidateSources": "Z03 remote unreviewed + Z04/Z05 + R15 + V3CelestialRingDecoration",
+      "remainingVerification": "Verify central PNG; twelve native sectors, actual labels and accurate hit regions",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "details",
+      "referenceRect": [
+        473,
+        200,
+        221,
+        369
+      ],
+      "candidateSources": "Z06 + V3DataLine + celestial surface",
+      "remainingVerification": "Actual selected palace, transformations and star lists",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "periods",
+      "referenceRect": [
+        42,
+        628,
+        626,
+        56
+      ],
+      "candidateSources": "V3SegmentRail",
+      "remainingVerification": "Real chart period controls; data binding still needed",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "triad",
+      "referenceRect": [
+        18,
+        700,
+        351,
+        249
+      ],
+      "candidateSources": "R14 + V3RelationshipDiagram",
+      "remainingVerification": "Use real chart relationship edges and native labels; no illustrative stars as result",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "pattern",
+      "referenceRect": [
+        384,
+        700,
+        310,
+        249
+      ],
+      "candidateSources": "V3PrecisionFacts + existing engine output",
+      "remainingVerification": "Real pattern notes only, gold markers and spacing",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "reading",
+      "referenceRect": [
+        18,
+        967,
+        676,
+        231
+      ],
+      "candidateSources": "R05 + Z06 + native mode switch",
+      "remainingVerification": "Full plain/professional actual content and moon-pavilion placement",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "actions",
+      "referenceRect": [
+        18,
+        1222,
+        676,
+        91
+      ],
+      "candidateSources": "V3PrecisionFooter + existing report/AI/encyclopedia routes",
+      "remainingVerification": "Three real actions; no placeholder declared complete",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "ziwei",
+      "id": "nav",
+      "referenceRect": [
+        18,
+        1348,
+        676,
+        108
+      ],
+      "candidateSources": "V3CapsuleRailSurface + R20 + V3RailSelection",
+      "remainingVerification": "Actual tabs and night glow; purple crane cloudscape placement",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "header",
+      "referenceRect": [
+        0,
+        25,
+        709,
+        153
+      ],
+      "candidateSources": "F01 + S04 + AppIcon",
+      "remainingVerification": "Reference courtyard framing and title",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "sections",
+      "referenceRect": [
+        17,
+        186,
+        676,
+        51
+      ],
+      "candidateSources": "V3SegmentRail",
+      "remainingVerification": "Four real categories or explicit unavailable state",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "orientation",
+      "referenceRect": [
+        18,
+        245,
+        673,
+        130
+      ],
+      "candidateSources": "R11/R12 + V3CompassOrnament",
+      "remainingVerification": "Known bearing only; 86-point sample never used as real score",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "plan",
+      "referenceRect": [
+        18,
+        385,
+        450,
+        410
+      ],
+      "candidateSources": "R08–R10 + V3PrecisionPlanCanvas + geometry",
+      "remainingVerification": "Real imported plan; north calibration, colored nine cells and live labels still need integration",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "facts",
+      "referenceRect": [
+        480,
+        385,
+        214,
+        188
+      ],
+      "candidateSources": "V3PrecisionFacts + real plan metadata",
+      "remainingVerification": "Unknown area/floor/year shown unknown; no example values",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "observations",
+      "referenceRect": [
+        480,
+        579,
+        214,
+        216
+      ],
+      "candidateSources": "native V3DataLine + checklist",
+      "remainingVerification": "Actual observations or clearly labeled general advice",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "analysis-tabs",
+      "referenceRect": [
+        18,
+        810,
+        674,
+        60
+      ],
+      "candidateSources": "V3SegmentRail + real routes",
+      "remainingVerification": "Actual environment sections and source navigation",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "environment",
+      "referenceRect": [
+        17,
+        883,
+        678,
+        216
+      ],
+      "candidateSources": "R06 + V3ObservationCarousel",
+      "remainingVerification": "Illustration not actual home photo; real user observations, if any",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "classics",
+      "referenceRect": [
+        16,
+        1113,
+        333,
+        260
+      ],
+      "candidateSources": "R18 + S03/S04 + real source links",
+      "remainingVerification": "Verified source references; no invented quotation",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "checklist",
+      "referenceRect": [
+        360,
+        1113,
+        335,
+        260
+      ],
+      "candidateSources": "V3GildedSurface + existing owner-bound toggles",
+      "remainingVerification": "Persist true UUID-specific checks; original typography",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    },
+    {
+      "page": "fengshui",
+      "id": "actions",
+      "referenceRect": [
+        20,
+        1403,
+        670,
+        70
+      ],
+      "candidateSources": "V3PrecisionFooter + existing save/prompt/report route",
+      "remainingVerification": "PDF capability still needs real evidence; no fake report",
+      "materialStatus": "candidate_available_or_component_identified",
+      "visualApproved": false
+    }
+  ],
+  "qimen": "Supporting reference only, not one of four owner-locked images",
+  "original80Review": {
+    "previous_local_review": 70,
+    "new_remote_visual_review": {
+      "B03": "Frame with bamboo and clear center; use with scaling control; do not assume alpha from preview",
+      "B09": "Book, scroll, brushes; no visible pseudo-text; R18 more compact alternative",
+      "B10": "Landscape vignette usable as decorative candidate",
+      "B11": "Seated adult Taoist; not same illustration as reference, avoid inserting large portrait into compact panel",
+      "B12": "Scroll footer landscape; requires fit/crop",
+      "Z02": "Armillary decorative; scale-like pseudo-marks visible at original resolution; restricted",
+      "Z04": "Independent star lines; decorative only",
+      "Z05": "Independent gold orbit ring; no labels"
+    },
+    "total_reviewed": 78,
+    "not_inspected": [
+      "Z01",
+      "Z03"
+    ],
+    "reason": "Connector returns empty content for larger remote PNGs. Paths present; not missing."
+  },
+  "newSupplement": [
+    "R17",
+    "R18",
+    "R19",
+    "R20"
+  ],
+  "limitations": [
+    "Manual reference region estimates, not detected screenshot coordinates",
+    "Candidate asset coverage not proof of pixel match, full integration, or final completeness",
+    "Generated images are stylistic alternatives, not exact originals",
+    "No matching latest native screenshot available in this audit"
+  ]
+}
