@@ -10,15 +10,16 @@ final class V5HomeQuickCreateUITests: XCTestCase {
             "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
             "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
-        let selector = app.buttons["v5.person.switch"]
+        let selector = app.buttons["locked.home.switch"]
+        let ownerReceipt = app.staticTexts["locked.home.owner"]
         XCTAssertTrue(selector.waitForExistence(timeout: 10))
-        XCTAssertTrue((selector.value as? String ?? "").contains("00000000-0000-4000-8000-000000005000"))
+        XCTAssertTrue((ownerReceipt.value as? String ?? "").contains("00000000-0000-4000-8000-000000005000"))
         let scroll = app.scrollViews["home.scroll"]
         XCTAssertTrue(scroll.exists)
         scroll.swipeUp()
         // A partially visible card must not make its covered/offscreen controls
         // appear usable. The frequent create action must remain truly hittable.
-        let create = app.buttons["快速新建档案"]
+        let create = app.buttons["locked.home.create"]
         XCTAssertTrue(create.exists && create.isHittable)
         create.tap()
         XCTAssertTrue(app.navigationBars["新建人物"].waitForExistence(timeout: 10))
@@ -27,9 +28,9 @@ final class V5HomeQuickCreateUITests: XCTestCase {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "v5-quick-create-after-home-scroll";shot.lifetime = .keepAlways;add(shot)
         app.buttons["person.form.cancel"].tap()
-        XCTAssertTrue(app.navigationBars["首页"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollViews["home.scroll"].waitForExistence(timeout: 10))
         scroll.swipeDown()
         XCTAssertTrue(selector.waitForExistence(timeout: 10))
-        XCTAssertTrue((selector.value as? String ?? "").contains("00000000-0000-4000-8000-000000005000"), "Cancelling creation must preserve the actual selected UUID")
+        XCTAssertTrue((ownerReceipt.value as? String ?? "").contains("00000000-0000-4000-8000-000000005000"), "Cancelling creation must preserve the actual selected UUID")
     }
 }

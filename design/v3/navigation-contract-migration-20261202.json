@@ -1,0 +1,107 @@
+{
+  "version": "V3_NAVIGATION_CONTRACT_20261202",
+  "status": "AUTHORIZED_MIGRATION_IMPLEMENTED_PENDING_NINE_NATIVE_RESULTS",
+  "product": "V3 five visible entrances: 合参/八字/紫微/奇门/堪舆",
+  "defaultShell": "V3LockedShell",
+  "legacyTestsRetained": true,
+  "legacyGateUnchanged": true,
+  "knownConflict": "Historical suites require native four-tab and five-tab structures simultaneously; these assertions cannot all hold on the locked custom five-entry rail. The proposed semantic mapping is additive evidence, not permission to skip any historical suite.",
+  "mapping": [
+    {
+      "legacy": "NavigationSmokeTests",
+      "path": "UITests/NavigationSmokeTests.swift",
+      "blob": "994de2ed4d4025d6476b40a7c56c7ca51d69ee36",
+      "newSuites": [
+        "V3LockedNavigationUITests",
+        "V3ReleaseCompatibilityUITests/testInAppThemePersistenceAndLearningGuide",
+        "V3NavigationContractMigrationUITests"
+      ],
+      "coverage": "Five visible entrances, selection, page identity, learning guide"
+    },
+    {
+      "legacy": "V5NavigationUITests",
+      "path": "UITests/V5NavigationUITests.swift",
+      "blob": "65b6d72b989bf883074118121ab9c6bd4b6434ba",
+      "newSuites": [
+        "V3LockedNavigationUITests",
+        "V3ReleaseCompatibilityUITests/testInAppThemePersistenceAndLearningGuide"
+      ],
+      "coverage": "Real navigation and persisted theme; former four labels are incompatible with locked five entrances"
+    },
+    {
+      "legacy": "V5VisualAcceptanceTests",
+      "path": "UITests/V5VisualAcceptanceTests.swift",
+      "blob": "73db2e447be313d441f115f5430c83ca6a30a815",
+      "newSuites": [
+        "V3IntegratedFidelityUITests",
+        "V3ReleaseEvidenceUITests/testFourThemeNativeLayoutReceipts",
+        "V3NavigationContractMigrationUITests"
+      ],
+      "coverage": "Four themes, real owner UUID, five screens and actual frame evidence"
+    },
+    {
+      "legacy": "V5ArchiveCreationUITests",
+      "path": "UITests/V5ArchiveCreationUITests.swift",
+      "blob": "6aca4e99c4f51d5952787fb6fec9512c67a90500",
+      "newSuites": [
+        "V3P0ExportUITests/testRealPDFGenerationPreviewAndShare",
+        "V3ReleaseEvidenceUITests/testSavedPDFGalleryPageCountAndRelaunch"
+      ],
+      "coverage": "Generate, saved file gallery, preview, page count and relaunch"
+    },
+    {
+      "legacy": "V5HomeQuickCreateUITests",
+      "path": "UITests/V5HomeQuickCreateUITests.swift",
+      "blob": "e0cbb2a53541329f4c78a470d5f19a4658eddb57",
+      "newSuites": [
+        "V3P0QuickCreateUITests"
+      ],
+      "coverage": "Scroll, create, invalid empty form, cancel and preserve owner"
+    },
+    {
+      "legacy": "V5PersonLifecycleUITests",
+      "path": "UITests/V5PersonLifecycleUITests.swift",
+      "blob": "2bb2c597b4d7678f6279f77ba8a012a155e6ea0c",
+      "newSuites": [
+        "V3P0PersonLifecycleUITests",
+        "V3NavigationContractMigrationUITests"
+      ],
+      "coverage": "Same-name UUID identity, genuine picker, charts, relaunch and deletion"
+    },
+    {
+      "legacy": "V5PosterSharingUITests",
+      "path": "UITests/V5PosterSharingUITests.swift",
+      "blob": "ff197bcc4aa3b08a783bf7f6f943cd45345ea653",
+      "newSuites": [
+        "V3ReleaseCompatibilityUITests/testFormalBaziGalleryPhotoAndRepeatedShare",
+        "V3P0ExportUITests/testRealBaziPosterSaveAndRepeatedShare"
+      ],
+      "coverage": "Formal gallery, photo permission, real system share actions and owner"
+    },
+    {
+      "legacy": "V5PublicationSharingUITests",
+      "path": "UITests/V5PublicationSharingUITests.swift",
+      "blob": "93a9231c15fcfde6e1f8d63d2ca1278273cf728f",
+      "newSuites": [
+        "V3ReleaseRemainingUITests/testDirectGeneratedPDFSharingReturnsToPublicationAndOwner"
+      ],
+      "coverage": "Real PDF share dismissal returns to same publication and UUID"
+    },
+    {
+      "legacy": "PosterExportAcceptanceUITests",
+      "path": "UITests/PosterExportAcceptanceUITests.swift",
+      "blob": "b2581be6ea39110b1e1233ea181e10022ed6ad9c",
+      "newSuites": [
+        "V3ReleaseRemainingUITests/testManualBaziCalculationPreservesSelectedProfile",
+        "V3P0ExportUITests/testRealBaziPosterSaveAndRepeatedShare",
+        "V3ReleaseEvidenceUITests/testPremiumPosterReRenderAndRealShare",
+        "V3LockedNavigationUITests",
+        "V3ManualPosterChainUITests/testTemporaryChartExportsItsOwnPosterAndPreservesProfile"
+      ],
+      "coverage": "Manual chart -> actual unowned PNG -> premium style -> system share -> same snapshot and selected UUID; candidate pending native test."
+    }
+  ],
+  "release": "All nine migrated historical test methods and unchanged full release regression must execute and pass on final integrated HEAD. No failures are relabeled as successes.",
+  "authorization": "2026-12-02 owner authorized formal migration of exactly nine historical navigation test paths/locators; preserve business assertions and all nine original test methods.",
+  "exactPatchManifest": "design/v3/navigation-migration-exact-patches.json"
+}

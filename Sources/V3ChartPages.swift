@@ -1,6 +1,8 @@
 import SwiftUI
 import UIKit
 import Charts
+import Photos
+import CryptoKit
 
 /// Pure engine entry points on a serial worker. Never touch the legacy mutable
 /// cache dictionaries from this worker. Store results against the full Person.
@@ -227,6 +229,8 @@ struct V3CurrentPersonCard: View {
         Button("切换命主") { showingPicker = true }
             .frame(minHeight: 44)
             .accessibilityIdentifier("locked.chart.switch")
+            .accessibilityValue(people.currentPerson?.name ?? "未建档")
+            .accessibilityHint("选择档案后更新当前排盘命主")
         NavigationLink("人物档案") { V5ProfilesPage() }
             .frame(minHeight: 44)
             .accessibilityIdentifier("locked.chart.profiles")
@@ -349,7 +353,7 @@ struct V3ModuleEntries: View {
 private struct V3BaziPosterExportPage: View {
     let chart: BaziChart
     let name: String
-    let personID: UUID
+    let personID: UUID?
     @EnvironmentObject private var people: PeopleStore
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var style: PosterStyle = .songQingdai
@@ -364,10 +368,18 @@ private struct V3BaziPosterExportPage: View {
         let image: UIImage
         let url: URL
         let style: PosterStyle
+        let digest: String
+        let byteCount: Int
+    }
+
+    // A manual snapshot is deliberately unowned. It never enters a person's archive.
+    private var contextValid: Bool {
+        guard let personID else { return true }
+        return people.currentPerson?.id == personID
     }
 
     private var validExport: Export? {
-        guard people.currentPerson?.id == personID,
+        guard contextValid,
               let output, output.style == style,
               FileManager.default.fileExists(atPath: output.url.path) else { return nil }
         return output
@@ -383,21 +395,28 @@ private struct V3BaziPosterExportPage: View {
                 }.pickerStyle(.menu)
                     .accessibilityIdentifier("海报款式")
                     .disabled(saving)
-                Text(name + " · 档案 " + String(personID.uuidString.prefix(8)))
-                    .font(.caption)
-                    .accessibilityValue(personID.uuidString)
-                Button("打开海报编辑器（换字／换色）") { editor = true }
-                    .buttonStyle(KyPrimaryButton())
-                    .disabled(people.currentPerson?.id != personID || saving)
+                if let personID {
+                    Text(name + " · 档案 " + String(personID.uuidString.prefix(8)))
+                        .font(.caption)
+                        .accessibilityValue(personID.uuidString)
+                    Button("打开海报编辑器（换字／换色）") { editor = true }
+                        .buttonStyle(KyPrimaryButton())
+                        .disabled(!contextValid || saving)
+                } else {
+                    Text(name + " · 临时海报（不归入人物档案）")
+                        .font(.caption)
+                        .accessibilityIdentifier("locked.manual.poster.subject")
+                        .accessibilityValue(chart.pillars.joined(separator: " "))
+                }
                 Text("高清 PNG · 宽 1080 像素").font(.caption)
-                if people.currentPerson?.id != personID {
+                if !contextValid {
                     Text("命主已切换，请返回当前命盘重新生成。")
                 } else if let error {
                     V6ExportFailureCard(message: error, retry: render)
                 } else if let result = validExport {
                     Image(uiImage: result.image)
                         .resizable().scaledToFit()
-                        .accessibilityLabel("当前命主正式海报预览")
+                        .accessibilityLabel(personID == nil ? "临时命盘海报预览" : "当前命主正式海报预览")
                 } else {
                     ProgressView("正在渲染海报…")
                 }
@@ -406,6 +425,11 @@ private struct V3BaziPosterExportPage: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let result = validExport {
                 VStack(spacing: 4) {
+                    Text("已生成 · " + result.style.rawValue + " · " +
+                         ByteCountFormatter.string(fromByteCount: Int64(result.byteCount), countStyle: .file))
+                        .font(.caption2)
+                        .accessibilityIdentifier("locked.poster.export.receipt")
+                        .accessibilityValue(result.digest)
                     if let receipt {
                         Text(receipt).font(.caption).multilineTextAlignment(.center)
                     }
@@ -426,6 +450,7 @@ private struct V3BaziPosterExportPage: View {
         }
         .task(id: style) { render() }
         .onChange(of: people.currentPerson?.id) { _, _ in
+            guard personID != nil else { return }
             request = UUID(); output = nil; receipt = nil; editor = false
         }
     }
@@ -437,16 +462,39 @@ private struct V3BaziPosterExportPage: View {
         }
         .buttonStyle(.borderedProminent)
         .accessibilityLabel("分享海报")
+        .accessibilityValue(result.style.rawValue)
     }
 
     private func saveButton(_ result: Export) -> some View {
         Button {
             guard !saving, validExport?.url == result.url else { return }
             saving = true
+            receipt = nil
             let token = request
-            PosterPhotoSaver.save(result.image) { message in
-                saving = false
-                if request == token && people.currentPerson?.id == personID { receipt = message }
+            let file = result.url
+            Task { @MainActor in
+                let authorization = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+                guard request == token, contextValid,
+                      validExport?.url == file else {
+                    saving = false
+                    return
+                }
+                guard authorization == .authorized || authorization == .limited else {
+                    receipt = "保存失败：请在系统设置中允许添加照片后重试。"
+                    saving = false
+                    return
+                }
+                // Import the exact archived PNG, not a re-encoded UIImage.
+                // Keep the durable archive intact; Photos owns its copied resource.
+                PHPhotoLibrary.shared().performChanges({
+                    PHAssetCreationRequest.forAsset().addResource(with: .photo, fileURL: file, options: nil)
+                }) { success, error in
+                    DispatchQueue.main.async {
+                        saving = false
+                        guard request == token, contextValid else { return }
+                        receipt = success ? "已存入相册" : "保存失败：\(error?.localizedDescription ?? "未知原因，请检查相册权限后重试")"
+                    }
+                }
             }
         } label: {
             Label("保存到相册", systemImage: "photo.badge.plus")
@@ -458,10 +506,10 @@ private struct V3BaziPosterExportPage: View {
     @MainActor private func render() {
         let token = UUID(), selectedStyle = style
         request = token; output = nil; error = nil; receipt = nil
-        guard people.currentPerson?.id == personID else { return }
+        guard contextValid else { return }
         Task { @MainActor in
             await Task.yield()
-            guard request == token, people.currentPerson?.id == personID, style == selectedStyle else { return }
+            guard request == token, contextValid, style == selectedStyle else { return }
             do {
                 let scheme: ColorScheme = selectedStyle == .xuanye ? .dark : .light
                 let rendered = try PosterRasterizer.render(
@@ -469,9 +517,32 @@ private struct V3BaziPosterExportPage: View {
                         .environment(\.colorScheme, scheme).environment(\.dynamicTypeSize, .large),
                     matte: selectedStyle.exportMatteColor)
                 let filename = "poster-\(ReportBuilder.exportName(name.isEmpty ? "chart" : name))\(selectedStyle.fileSuffix)\(PosterExportNaming.pidSuffix(personID: personID)).png"
-                let url = try ReportExportArchive.save(rendered.pngData, fileName: filename)
-                guard request == token, people.currentPerson?.id == personID, style == selectedStyle else { return }
-                output = Export(image: rendered.image, url: url, style: selectedStyle)
+                let url: URL
+                if personID == nil {
+                    // Distinct temporary output; never associate a manual chart with a saved profile.
+                    let directory = FileManager.default.temporaryDirectory
+                        .appendingPathComponent("kanyu-manual-" + token.uuidString, isDirectory: true)
+                    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+                    let target = directory.appendingPathComponent(filename)
+                    do {
+                        try rendered.pngData.write(to: target, options: .atomic)
+                    } catch {
+                        try? FileManager.default.removeItem(at: directory)
+                        throw error
+                    }
+                    url = target
+                } else {
+                    url = try ReportExportArchive.save(rendered.pngData, fileName: filename)
+                }
+                guard request == token, contextValid, style == selectedStyle else { return }
+                // Verify the exact file that ShareLink will present, not a synthetic receipt.
+                let stored = try Data(contentsOf: url, options: .mappedIfSafe)
+                guard !stored.isEmpty, stored == rendered.pngData else {
+                    throw CocoaError(.fileReadCorruptFile)
+                }
+                let digest = SHA256.hash(data: stored).map { String(format: "%02x", $0) }.joined()
+                output = Export(image: rendered.image, url: url, style: selectedStyle,
+                                digest: digest, byteCount: stored.count)
             } catch {
                 if request == token { self.error = error.localizedDescription }
             }
@@ -505,6 +576,17 @@ private struct V3ManualBaziPage: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(resultName).font(V5Typography.song(.title3, emphasis: true))
                             Text("临时排盘 · 未修改当前命主档案").font(.caption)
+                            Text(chart.pillars.joined(separator: " "))
+                                .font(.caption.monospaced())
+                                .accessibilityIdentifier("locked.manual.result.pillars")
+                            NavigationLink {
+                                V3BaziPosterExportPage(chart: chart, name: resultName, personID: nil)
+                            } label: {
+                                Label("命盘海报导出", systemImage: "photo.artframe")
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("locked.manual.poster")
                             Button("修改生辰") { self.chart = nil }.frame(minHeight: 44)
                         }
                     }

@@ -12,15 +12,15 @@ final class NavigationSmokeTests: XCTestCase {
             return false
         }
         app.launch()
-        let workspaces = [("合参", "workbench"), ("八字", "bazi"), ("紫微", "ziwei"),
-                          ("奇门", "qimen"), ("堪舆", "survey"), ("合参", "workbench")]
+        let workspaces = [("home", "home"), ("bazi", "bazi.page"), ("ziwei", "ziwei.page"),
+                          ("qimen", "qimen.page"), ("fengshui", "fengshui.page"), ("home", "home")]
         for (title, workspace) in workspaces {
-            let tab = app.tabBars.buttons[title]
+            let tab = app.buttons["locked.global.tab_" + title]
             XCTAssertTrue(tab.waitForExistence(timeout: 30), title)
             tab.tap()
             if !tab.isSelected { tab.tap() }
             XCTAssertTrue(tab.isSelected, title)
-            let heading = app.descendants(matching: .any).matching(identifier: "workspace." + workspace).firstMatch
+            let heading = app.descendants(matching: .any).matching(identifier: "locked." + workspace).firstMatch
             XCTAssertTrue(heading.waitForExistence(timeout: 10), title)
             let shot = XCTAttachment(screenshot: app.screenshot())
             shot.name = "tab-" + title

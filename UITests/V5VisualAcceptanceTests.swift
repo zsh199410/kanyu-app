@@ -23,33 +23,38 @@ final class V5VisualAcceptanceTests: XCTestCase {
                 "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
             app.launch()
-            let selected = app.buttons["v5.person.switch"]
+            XCTAssertTrue(app.buttons["locked.home.switch"].waitForExistence(timeout: 10))
+            let selected = app.staticTexts["locked.home.owner"]
             XCTAssertTrue(selected.waitForExistence(timeout: 10))
             XCTAssertTrue((selected.value as? String ?? "").contains(owner))
             screenshot("v5-visual-" + theme + "-home")
             let layout: [String: Any] = ["theme": theme, "fixtureOwner": owner,
                 "screen": ["width": app.frame.width, "height": app.frame.height],
                 "person": frame("workspace.workbench") ?? [:],
-                "brand": frame("v5.home") ?? [:],
-                "features": frame("v5.home.features") ?? [:],
-                "baziEntry": frame("v5.home.entry.bazi") ?? [:],
-                "surveyEntry": frame("v5.home.entry.survey") ?? [:],
+                "brand": frame("locked.home") ?? [:],
+                "features": v3FeatureBounds(app),
+                "baziEntry": frame("locked.home.bazi") ?? [:],
+                "surveyEntry": frame("locked.home.fengshui") ?? [:],
                 "visualApproval": false, "metricStatus": "Awaiting GPT reviewed bounds; no 98% claim"]
             let receipt = XCTAttachment(data: try JSONSerialization.data(withJSONObject: layout, options: [.prettyPrinted, .sortedKeys]), uniformTypeIdentifier: "public.json")
             receipt.name = "v5-layout-" + theme;receipt.lifetime = .keepAlways;add(receipt)
-            for title in ["测算", "命书", "档案"] {
-                let tab = app.tabBars.buttons[title];XCTAssertTrue(tab.exists);tab.tap()
-                XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10))
-                screenshot("v5-visual-" + theme + "-" + ["测算":"measure", "命书":"library", "档案":"profiles"][title]!)
-            }
-            app.tabBars.buttons["测算"].tap()
-            for kind in ["bazi", "ziwei"] {
-                let entry = app.buttons["v5.measure." + kind]
-                XCTAssertTrue(entry.waitForExistence(timeout: 10));entry.tap()
-                let result = app.staticTexts["v5." + kind + ".result.owner"]
-                XCTAssertTrue(result.waitForExistence(timeout: 10));XCTAssertEqual(result.value as? String, owner)
+            for kind in ["bazi", "ziwei", "qimen", "fengshui"] {
+                v3SelectTab(app, kind)
+                XCTAssertTrue(app.scrollViews["locked." + kind + ".page"].waitForExistence(timeout: 10))
                 screenshot("v5-visual-" + theme + "-" + kind)
-                app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()
+            }
+            v3OpenHomeDestination(app, "locked.home.reports")
+            XCTAssertTrue(app.navigationBars["个人命书"].waitForExistence(timeout: 10))
+            screenshot("v5-visual-" + theme + "-library")
+            v3OpenHomeDestination(app, "locked.home.profiles")
+            XCTAssertTrue(app.navigationBars["档案"].waitForExistence(timeout: 10))
+            screenshot("v5-visual-" + theme + "-profiles")
+            v3ReturnHome(app)
+            for kind in ["bazi", "ziwei"] {
+                v3SelectTab(app, kind)
+                let result = app.staticTexts["locked." + kind + ".result.owner"]
+                XCTAssertTrue(result.waitForExistence(timeout: 10));XCTAssertEqual(result.value as? String, owner)
+                screenshot("v5-visual-" + theme + "-" + kind + "-owner")
             }
             app.terminate()
         }

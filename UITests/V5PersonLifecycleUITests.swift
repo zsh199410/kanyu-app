@@ -7,7 +7,7 @@ final class V5PersonLifecycleUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-onboardingDone", "YES", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
         app.launch()
-        app.tabBars.buttons["档案"].tap()
+        v3OpenHomeDestination(app, "locked.home.profiles")
         let name = "归属回归" + UUID().uuidString.prefix(6)
         func create() {
             let button = app.buttons["v5.profile.create"]
@@ -51,27 +51,26 @@ final class V5PersonLifecycleUITests: XCTestCase {
             if !select.isHittable { app.scrollViews.firstMatch.swipeDown() }
             reveal(select)
             if select.isEnabled { select.tap() }
-            app.tabBars.buttons["测算"].tap()
-            let owner = app.staticTexts["v5.calculation.owner"]
+            v3ReturnHome(app)
+            let owner = app.staticTexts["locked.home.owner"]
             XCTAssertTrue(owner.waitForExistence(timeout: 10))
             XCTAssertEqual(owner.value as? String, id)
             for kind in ["bazi", "ziwei"] {
-                let entry = app.buttons["v5.measure." + kind]
-                reveal(entry); entry.tap()
-                let resultOwner = app.staticTexts["v5." + kind + ".result.owner"]
+                v3SelectTab(app, kind)
+                let resultOwner = app.staticTexts["locked." + kind + ".result.owner"]
                 XCTAssertTrue(resultOwner.waitForExistence(timeout: 10), "Actual chart did not finish loading")
                 XCTAssertEqual(resultOwner.value as? String, id, "Rendered chart belongs to a different profile")
-                app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()
+                v3ReturnHome(app)
             }
-            app.tabBars.buttons["档案"].tap()
+            v3OpenHomeDestination(app, "locked.home.profiles")
         }
         app.terminate(); app.launch()
-        app.tabBars.buttons["测算"].tap()
-        let owner = app.staticTexts["v5.calculation.owner"]
+        v3ReturnHome(app)
+        let owner = app.staticTexts["locked.home.owner"]
         XCTAssertTrue(owner.waitForExistence(timeout: 10))
         XCTAssertEqual(owner.value as? String, first)
         // Delete only the two UUIDs created by this test, through the public UI.
-        app.tabBars.buttons["档案"].tap()
+        v3OpenHomeDestination(app, "locked.home.profiles")
         for id in [first, second] {
             let manage = app.buttons["v5.profile.manage." + id]
             app.scrollViews.firstMatch.swipeDown()

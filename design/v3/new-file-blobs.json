@@ -265,5 +265,8 @@
   "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-flourish.png": "002009ba5769b7ca3b63717d2e5085b524097e84",
   "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-flourish.png": "ae7fc886455119f0ce199e43e042fefd7ae85676",
   "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-flourish.png": "3d9289e31704f88279ea069ef7aaaaa4848644c3",
-  "Tests/V3RemasteredArtworkTests.swift": "2e4af9a54f18b12cb0b164f3f65a1b01342c8f86"
+  "Tests/V3RemasteredArtworkTests.swift": "2e4af9a54f18b12cb0b164f3f65a1b01342c8f86",
+  "UITests/V3NavigationContractMigrationUITests.swift": "26de75051d41769fd53f7b37ed2590407f4c3bf9",
+  "UITests/V3ManualPosterChainUITests.swift": "b3df801047f18ae6a77644b06e7e2164b0fa3736",
+  "UITests/V3HistoricalNavigation.swift": "500b72cd4de7ae5587b20851b60149e218b80a33"
 }
