@@ -1,0 +1,30 @@
+[
+  {
+    "file": "01_home.jpeg",
+    "sha256": "8c34165ad5b6c7ecb62e39134d802ee3b6a3e3b4ab043a02a5b5f328bd251730",
+    "bytes": 466290,
+    "width": 709,
+    "height": 1536
+  },
+  {
+    "file": "02_bazi.jpeg",
+    "sha256": "a3b48c494503d80fdf18cf3f856bfc4dad9313624cffd24f7ff947b4a5319a03",
+    "bytes": 485955,
+    "width": 709,
+    "height": 1536
+  },
+  {
+    "file": "03_ziwei.jpeg",
+    "sha256": "03834f1c1a638f9a539ac25d830445dfa943d85105c74ae1b6b44ed0dd1e5e0b",
+    "bytes": 433779,
+    "width": 709,
+    "height": 1536
+  },
+  {
+    "file": "04_fengshui.jpeg",
+    "sha256": "2bddbc86b0ac37a0de26302171e3b6abe28cfe575e6312c5731dc45a3b7c3b33",
+    "bytes": 457300,
+    "width": 709,
+    "height": 1536
+  }
+]
