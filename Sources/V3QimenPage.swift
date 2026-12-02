@@ -6,6 +6,12 @@ struct V3QimenPage: View {
     @State private var selected = 5
     @Environment(\.dynamicTypeSize) private var typeSize
     private let order = [4, 9, 2, 3, 5, 7, 8, 1, 6]
+    private var palaceRows: [[Int]] {
+        let columns = typeSize.isAccessibilitySize ? 1 : 3
+        return stride(from: 0, to: order.count, by: columns).map { start in
+            Array(order[start..<min(start + columns, order.count)])
+        }
+    }
     var body: some View {
         V3Page(module: .qimen, scrollID: "locked.qimen.page") {
             V3Brand(module: .qimen)
@@ -18,28 +24,41 @@ struct V3QimenPage: View {
                         Text("南").font(V5Typography.song(.caption, emphasis: true))
                             .foregroundStyle(V3Module.qimen.gold)
                     }
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 3) {
-                    ForEach(order, id: \.self) { index in
-                        Button { selected = index } label: {
-                            V3Panel {
-                                VStack(alignment: .center, spacing: 5) {
-                                    Text("\(index)宫").font(.caption2.weight(.semibold))
-                                        .foregroundStyle(V3Module.qimen.gold)
-                                    if let palace = chart.palaces[index] {
-                                        Text([palace.god, palace.star].compactMap { $0 }.joined(separator: " · ")).font(.caption)
-                                        Text(palace.door ?? "中宫").font(V5Typography.song(.title3, emphasis: true))
-                                        Text("\(palace.tianStem ?? "—") / \(palace.diStem)").font(.caption)
-                                    }
-                                }.frame(maxWidth: .infinity, minHeight: 82, alignment: .center)
-                                .multilineTextAlignment(.center)
-                                .background {
-                                    if !typeSize.isAccessibilitySize {
-                                        V3Art(name: "lv_gemini_qimen_bronze_card_bg", fill: true).opacity(0.35).clipped().accessibilityHidden(true)
-                                    }
+                    // Nine fixed palaces are small enough to realize eagerly. Keep the
+                    // whole board in the accessibility tree even below the viewport.
+                    VStack(spacing: 3) {
+                        ForEach(palaceRows, id: \.self) { row in
+                            HStack(alignment: .top, spacing: 3) {
+                                ForEach(row, id: \.self) { index in
+                                    Button { selected = index } label: {
+                                        V3Panel {
+                                            VStack(alignment: .center, spacing: 5) {
+                                                Text("\(index)宫").font(.caption2.weight(.semibold))
+                                                    .foregroundStyle(V3Module.qimen.gold)
+                                                if let palace = chart.palaces[index] {
+                                                    Text([palace.god, palace.star].compactMap { $0 }.joined(separator: " · ")).font(.caption)
+                                                    Text(palace.door ?? "中宫").font(V5Typography.song(.title3, emphasis: true))
+                                                    Text("\(palace.tianStem ?? "—") / \(palace.diStem)").font(.caption)
+                                                }
+                                            }.frame(maxWidth: .infinity, minHeight: 82, alignment: .center)
+                                            .multilineTextAlignment(.center)
+                                            .background {
+                                                if !typeSize.isAccessibilitySize {
+                                                    GeometryReader { geometry in
+                                                        V3Art(name: "lv_gemini_qimen_bronze_card_bg", fill: true)
+                                                            .frame(width: geometry.size.width, height: geometry.size.height)
+                                                            .clipped().opacity(0.35)
+                                                    }.allowsHitTesting(false).accessibilityHidden(true)
+                                                }
+                                            }
+                                        }
+                                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected == index ? V3Module.qimen.gold : .clear, lineWidth: 2).allowsHitTesting(false).accessibilityHidden(true))
+                                        .contentShape(Rectangle())
+                                    }.buttonStyle(.plain).accessibilityIdentifier("locked.qimen.cell.\(index)").accessibilityAddTraits(selected == index ? .isSelected : [])
+                                        .frame(maxWidth: .infinity)
                                 }
-                            }.overlay(RoundedRectangle(cornerRadius: 14).stroke(selected == index ? V3Module.qimen.gold : .clear, lineWidth: 2))
-                        }.buttonStyle(.plain).accessibilityIdentifier("locked.qimen.cell.\(index)").accessibilityAddTraits(selected == index ? .isSelected : [])
-                    }
+                            }
+                        }
                     }
                     if !typeSize.isAccessibilitySize {
                         Text("北").font(V5Typography.song(.caption, emphasis: true))
@@ -49,8 +68,11 @@ struct V3QimenPage: View {
                 .padding(6)
                 .background {
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_qimen_nine_grid_frame", fill: true)
-                            .clipped().opacity(0.5)
+                        GeometryReader { geometry in
+                            V3Art(name: "lv_gemini_qimen_nine_grid_frame", fill: true)
+                                .frame(width: geometry.size.width, height: geometry.size.height)
+                                .clipped().opacity(0.5)
+                        }.allowsHitTesting(false).accessibilityHidden(true)
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12))
