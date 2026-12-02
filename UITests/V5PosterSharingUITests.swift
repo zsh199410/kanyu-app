@@ -8,12 +8,13 @@ final class V5PosterSharingUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-onboardingDone", "YES", "-v5.theme", "song", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch(); defer { app.terminate() }
-        let selected = app.buttons["v5.person.switch"]
+        XCTAssertTrue(app.buttons["locked.home.switch"].waitForExistence(timeout: 10))
+        let selected = app.staticTexts["locked.home.owner"]
         XCTAssertTrue(selected.waitForExistence(timeout: 10))
         let owner = try XCTUnwrap(selected.value as? String)
         XCTAssertTrue(owner.contains("00000000-0000-4000-8000-000000005000"))
-        app.tabBars.buttons["命书"].tap()
-        let gallery = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "海报设计")).firstMatch
+        v3OpenHomeDestination(app, "locked.home.reports")
+        let gallery = app.buttons["locked.reports.gallery"]
         for _ in 0..<8 {
             if gallery.exists && gallery.isHittable { break }
             app.swipeUp()
@@ -68,7 +69,8 @@ final class V5PosterSharingUITests: XCTestCase {
         waitForSystemContent()
         close.tap()
         XCTAssertTrue(activity.waitForNonExistence(timeout: 5))
-        app.tabBars.buttons["首页"].tap()
+        v3ReturnHome(app)
+        v3Reveal(app, selected)
         XCTAssertTrue(selected.waitForExistence(timeout: 10))
         XCTAssertEqual(selected.value as? String, owner)
     }

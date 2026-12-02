@@ -107,6 +107,8 @@ struct V3HomePage: View {
                     } else {
                         Button("切换命主") { picker = true }.font(.subheadline)
                             .frame(minHeight: 48).accessibilityIdentifier("locked.home.switch")
+                            .accessibilityValue(people.currentPerson?.name ?? "未建档")
+                            .accessibilityHint("选择本次测算使用的人物档案")
                     }
                 }
             }

@@ -248,5 +248,8 @@
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-celadon-texture.png": "e63f8290e970e7b154cd7e1ee7c5d2c1d045e1c5",
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-collection-emblem.png": "261523e05681c8a5944ab904880dfff5da4399b1",
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-collection-texture.png": "dd009dc18d031e08cbffb5a8a9d9634ce825d217",
-  "Tests/V3ExportIsolationAndRefinementTests.swift": "f49545a6a596c042a045b6972f01ace0a856daa3"
+  "Tests/V3ExportIsolationAndRefinementTests.swift": "f49545a6a596c042a045b6972f01ace0a856daa3",
+  "UITests/V3NavigationContractMigrationUITests.swift": "1e899007ba3bd221db6038c5d9472bc16237c366",
+  "UITests/V3ManualPosterChainUITests.swift": "b3df801047f18ae6a77644b06e7e2164b0fa3736",
+  "UITests/V3HistoricalNavigation.swift": "08a4f5476714a06ad86538b0e00fcb8eae32bd19"
 }
