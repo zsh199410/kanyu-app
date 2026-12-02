@@ -165,15 +165,43 @@ final class PosterExportAcceptanceUITests: XCTestCase {
             app.swipeDown()
         }
         XCTAssertTrue(stylePicker.waitForExistence(timeout: 10), "海报款式选择器未出现")
+        // Identify the actual old exported PNG and its real share control before switching.
+        let exportReceipt = app.staticTexts["locked.poster.export.receipt"]
+        XCTAssertTrue(exportReceipt.waitForExistence(timeout: 10))
+        guard let oldStyle = shareButton.value as? String,
+              let oldDigest = exportReceipt.value as? String else {
+            XCTFail("旧海报缺少真实款式或文件摘要"); return
+        }
+        XCTAssertFalse(oldStyle.isEmpty)
+        XCTAssertNotEqual(oldStyle, "尊享预测单")
+        XCTAssertTrue(oldDigest.count == 64 && oldDigest.allSatisfy(\.isHexDigit))
+        XCTAssertTrue(exportReceipt.label.contains(oldStyle))
+        let oldShare = app.buttons.matching(NSPredicate(format: "label == %@ AND value == %@", "分享海报", oldStyle)).firstMatch
+        XCTAssertTrue(oldShare.exists && oldShare.isEnabled)
+        print("POSTER_FILE_BEFORE style=\(oldStyle) sha256=\(oldDigest)")
         stylePicker.tap()
         let premiumOption = app.buttons["尊享预测单"]
         XCTAssertTrue(premiumOption.waitForExistence(timeout: 10), "尊享预测单选项未出现")
         premiumOption.tap()
         // 先等旧分享按钮消失（重渲染已开始），再等新渲染完成，避免误认旧图。
-        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: shareButton, handler: nil)
+        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: oldShare, handler: nil)
         wait(for: [gone], timeout: 10)
         waitForPosterRender(app)
         XCTAssertTrue(shareButton.exists, "尊享款式重渲染后分享按钮未出现")
+        XCTAssertTrue(shareButton.isEnabled)
+        XCTAssertEqual(shareButton.value as? String, "尊享预测单")
+        XCTAssertTrue(exportReceipt.waitForExistence(timeout: 10))
+        XCTAssertTrue(exportReceipt.label.contains("尊享预测单"))
+        guard let newDigest = exportReceipt.value as? String else {
+            XCTFail("尊享海报缺少真实文件摘要"); return
+        }
+        XCTAssertTrue(newDigest.count == 64 && newDigest.allSatisfy(\.isHexDigit))
+        XCTAssertNotEqual(newDigest, oldDigest, "尊享款式必须生成不同的实际PNG")
+        let evidence = "old=\(oldStyle) sha256=\(oldDigest)\nnew=尊享预测单 sha256=\(newDigest)"
+        print("POSTER_FILE_AFTER " + evidence)
+        let attachment = XCTAttachment(string: evidence)
+        attachment.name = "actual-poster-file-identity"; attachment.lifetime = .keepAlways
+        add(attachment)
         shot(app, name: "sheet-premium-yucedan")
 
         // 返回后依次截图紫微、合参业务入口（不深入填表流程）。

@@ -211,7 +211,7 @@ new_test_blobs = {
     'Tests/PosterFormalExportTests.swift': '442bce8a0e2f8f98e836084aa80152340085fa5e',
     'Tests/PosterFamilyExportPathTests.swift': 'ee53f3951c496a881ae246d37881f5c92b8fe482',
     'Tests/PosterOwnershipGatesTests.swift': 'c3f8a0379d0fa3281941d76c6fc74cc2725d9c5b',
-    'UITests/PosterExportAcceptanceUITests.swift': 'cc194afa5c897140f6945580eb15c488fea59172',
+    'UITests/PosterExportAcceptanceUITests.swift': '4ebaf8d79500d949e4e776d0418041d74c93b43a',
     'Resources/PosterDesignPreviews/PosterConceptBazi.jpg': '530227d387a88685055dd801d9f1c92d16b4795c',
     'Resources/PosterDesignPreviews/PosterConceptPalm.jpg': '90add3b72576d4fe3f893796dd23ed403e9c8e0d',
     'Resources/PosterDesignPreviews/PosterConceptPremium.jpg': '0cbf272c127ff4e9c26e65757efdf83ad1c4a092',

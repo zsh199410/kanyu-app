@@ -290,9 +290,21 @@
           "after": "app.buttons[\"locked.global.tab_home\"]",
           "count": 1,
           "why": "迁移到真实V3入口；业务检查保留"
+        },
+        {
+          "before": "        stylePicker.tap()\n        let premiumOption = app.buttons[\"尊享预测单\"]",
+          "after": "        // Identify the actual old exported PNG and its real share control before switching.\n        let exportReceipt = app.staticTexts[\"locked.poster.export.receipt\"]\n        XCTAssertTrue(exportReceipt.waitForExistence(timeout: 10))\n        guard let oldStyle = shareButton.value as? String,\n              let oldDigest = exportReceipt.value as? String else {\n            XCTFail(\"旧海报缺少真实款式或文件摘要\"); return\n        }\n        XCTAssertFalse(oldStyle.isEmpty)\n        XCTAssertNotEqual(oldStyle, \"尊享预测单\")\n        XCTAssertTrue(oldDigest.count == 64 && oldDigest.allSatisfy(\\.isHexDigit))\n        XCTAssertTrue(exportReceipt.label.contains(oldStyle))\n        let oldShare = app.buttons.matching(NSPredicate(format: \"label == %@ AND value == %@\", \"分享海报\", oldStyle)).firstMatch\n        XCTAssertTrue(oldShare.exists && oldShare.isEnabled)\n        print(\"POSTER_FILE_BEFORE style=\\(oldStyle) sha256=\\(oldDigest)\")\n        stylePicker.tap()\n        let premiumOption = app.buttons[\"尊享预测单\"]",
+          "count": 1,
+          "why": "授权修正同名分享控件定位；实际旧文件身份取证"
+        },
+        {
+          "before": "        let gone = expectation(for: NSPredicate(format: \"exists == false\"), evaluatedWith: shareButton, handler: nil)\n        wait(for: [gone], timeout: 10)\n        waitForPosterRender(app)\n        XCTAssertTrue(shareButton.exists, \"尊享款式重渲染后分享按钮未出现\")\n        shot(app, name: \"sheet-premium-yucedan\")",
+          "after": "        let gone = expectation(for: NSPredicate(format: \"exists == false\"), evaluatedWith: oldShare, handler: nil)\n        wait(for: [gone], timeout: 10)\n        waitForPosterRender(app)\n        XCTAssertTrue(shareButton.exists, \"尊享款式重渲染后分享按钮未出现\")\n        XCTAssertTrue(shareButton.isEnabled)\n        XCTAssertEqual(shareButton.value as? String, \"尊享预测单\")\n        XCTAssertTrue(exportReceipt.waitForExistence(timeout: 10))\n        XCTAssertTrue(exportReceipt.label.contains(\"尊享预测单\"))\n        guard let newDigest = exportReceipt.value as? String else {\n            XCTFail(\"尊享海报缺少真实文件摘要\"); return\n        }\n        XCTAssertTrue(newDigest.count == 64 && newDigest.allSatisfy(\\.isHexDigit))\n        XCTAssertNotEqual(newDigest, oldDigest, \"尊享款式必须生成不同的实际PNG\")\n        let evidence = \"old=\\(oldStyle) sha256=\\(oldDigest)\\nnew=尊享预测单 sha256=\\(newDigest)\"\n        print(\"POSTER_FILE_AFTER \" + evidence)\n        let attachment = XCTAttachment(string: evidence)\n        attachment.name = \"actual-poster-file-identity\"; attachment.lifetime = .keepAlways\n        add(attachment)\n        shot(app, name: \"sheet-premium-yucedan\")",
+          "count": 1,
+          "why": "保留原10秒旧按钮消失断言及新按钮出现断言，额外验证真实文件SHA256变化，不引入延时"
         }
       ],
-      "newBlob": "cc194afa5c897140f6945580eb15c488fea59172"
+      "newBlob": "4ebaf8d79500d949e4e776d0418041d74c93b43a"
     }
   ],
   "authorization": "2026-12-02 owner authorized formal migration of exactly nine historical navigation test paths/locators; preserve business assertions and all nine original test methods.",
@@ -313,5 +325,14 @@
       }
     ],
     "originalNineTestPatchesUnchanged": true
+  },
+  "premiumShareIdentity": {
+    "sourceRun": 46849445285,
+    "sourceJob": 143350048230,
+    "oldSha": "cc194afa5c897140f6945580eb15c488fea59172",
+    "newSha": "4ebaf8d79500d949e4e776d0418041d74c93b43a",
+    "sourceBlob": "30114cb49c83b1950073e541414fb08d05f05848",
+    "status": "CANDIDATE_PENDING_NATIVE_FILE_RECEIPTS",
+    "reason": "XCTest first sampled same-name button after tap and idle; previous run has no per-file identity. Require exact old share to disappear and new real PNG digest to differ. Original timeout and business conditions retained."
   }
 }

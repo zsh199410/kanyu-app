@@ -14,7 +14,7 @@ migration_pins = {
     "UITests/V5PersonLifecycleUITests.swift": ("2bb2c597b4d7678f6279f77ba8a012a155e6ea0c", "4ceb7551ba01147f200882cea4c13e5bacb6a8ef"),
     "UITests/V5PosterSharingUITests.swift": ("ff197bcc4aa3b08a783bf7f6f943cd45345ea653", "4689abd64a433c564478416b3071e735f9ac1694"),
     "UITests/V5PublicationSharingUITests.swift": ("93a9231c15fcfde6e1f8d63d2ca1278273cf728f", "ae7b99b05001e1149d58446c3706337a9df48695"),
-    "UITests/PosterExportAcceptanceUITests.swift": ("b2581be6ea39110b1e1233ea181e10022ed6ad9c", "cc194afa5c897140f6945580eb15c488fea59172"),
+    "UITests/PosterExportAcceptanceUITests.swift": ("b2581be6ea39110b1e1233ea181e10022ed6ad9c", "4ebaf8d79500d949e4e776d0418041d74c93b43a"),
 }
 migration = json.loads((root/'design/v3/navigation-migration-exact-patches.json').read_text())
 migration_rows = {r['path']:r for r in migration['records']}

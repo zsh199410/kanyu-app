@@ -2,6 +2,7 @@ import SwiftUI
 import UIKit
 import Charts
 import Photos
+import CryptoKit
 
 /// Pure engine entry points on a serial worker. Never touch the legacy mutable
 /// cache dictionaries from this worker. Store results against the full Person.
@@ -367,6 +368,8 @@ private struct V3BaziPosterExportPage: View {
         let image: UIImage
         let url: URL
         let style: PosterStyle
+        let digest: String
+        let byteCount: Int
     }
 
     // A manual snapshot is deliberately unowned. It never enters a person's archive.
@@ -422,6 +425,11 @@ private struct V3BaziPosterExportPage: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let result = validExport {
                 VStack(spacing: 4) {
+                    Text("已生成 · " + result.style.rawValue + " · " +
+                         ByteCountFormatter.string(fromByteCount: Int64(result.byteCount), countStyle: .file))
+                        .font(.caption2)
+                        .accessibilityIdentifier("locked.poster.export.receipt")
+                        .accessibilityValue(result.digest)
                     if let receipt {
                         Text(receipt).font(.caption).multilineTextAlignment(.center)
                     }
@@ -454,6 +462,7 @@ private struct V3BaziPosterExportPage: View {
         }
         .buttonStyle(.borderedProminent)
         .accessibilityLabel("分享海报")
+        .accessibilityValue(result.style.rawValue)
     }
 
     private func saveButton(_ result: Export) -> some View {
@@ -526,7 +535,14 @@ private struct V3BaziPosterExportPage: View {
                     url = try ReportExportArchive.save(rendered.pngData, fileName: filename)
                 }
                 guard request == token, contextValid, style == selectedStyle else { return }
-                output = Export(image: rendered.image, url: url, style: selectedStyle)
+                // Verify the exact file that ShareLink will present, not a synthetic receipt.
+                let stored = try Data(contentsOf: url, options: .mappedIfSafe)
+                guard !stored.isEmpty, stored == rendered.pngData else {
+                    throw CocoaError(.fileReadCorruptFile)
+                }
+                let digest = SHA256.hash(data: stored).map { String(format: "%02x", $0) }.joined()
+                output = Export(image: rendered.image, url: url, style: selectedStyle,
+                                digest: digest, byteCount: stored.count)
             } catch {
                 if request == token { self.error = error.localizedDescription }
             }
