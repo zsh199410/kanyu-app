@@ -260,8 +260,19 @@ enum ReportBuilder {
         do {
             let data = try Data(contentsOf: url)
             _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)
-            published = true
-            return url
+            // Preserve the historical tmp-root URL when the public filename is free.
+            // Link a fully rendered file without replacing an existing destination;
+            // a same-name collision retains this invocation's private staging URL.
+            let legacyURL = fm.temporaryDirectory.appendingPathComponent(url.lastPathComponent)
+            do {
+                try fm.linkItem(at: url, to: legacyURL)
+                try? fm.removeItem(at: directory)
+                published = true
+                return legacyURL
+            } catch {
+                published = true
+                return url
+            }
         } catch { return nil }
     }
 

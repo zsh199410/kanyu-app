@@ -2348,7 +2348,7 @@
   {
     "path": "Sources/ReportModule.swift",
     "before": "            _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)\n            return url\n        } catch { return nil }",
-    "after": "            _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)\n            published = true\n            return url\n        } catch { return nil }",
+    "after": "            _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)\n            // Preserve the historical tmp-root URL when the public filename is free.\n            // Link a fully rendered file without replacing an existing destination;\n            // a same-name collision retains this invocation's private staging URL.\n            let legacyURL = fm.temporaryDirectory.appendingPathComponent(url.lastPathComponent)\n            do {\n                try fm.linkItem(at: url, to: legacyURL)\n                try? fm.removeItem(at: directory)\n                published = true\n                return legacyURL\n            } catch {\n                published = true\n                return url\n            }\n        } catch { return nil }",
     "count": 1,
     "contract": "V3_PDF_EXPORT_ISOLATION_V1",
     "reason": "Keep original report filename, bytes, pagination and ownership; isolate each temporary export path"
