@@ -29,13 +29,17 @@ actor V3ArtCache {
             log.error("Missing or undecodable art: \(name, privacy: .public)")
             return nil
         }
+        // A view may have disappeared during the decode. Do not displace
+        // useful visible artwork or deliver the obsolete bitmap to that view.
+        guard !Task.isCancelled else { return nil }
         let cost = cg.bytesPerRow * cg.height
+        let image = UIImage(cgImage: cg)
+        guard cost <= limit else { return image }
         while bytes + cost > limit, let oldest = order.first {
             order.removeFirst()
             if let old = cache.removeValue(forKey: oldest)?.cgImage { bytes -= old.bytesPerRow * old.height }
         }
-        let image = UIImage(cgImage: cg)
-        if cost <= limit { cache[name] = image; order.append(name); bytes += cost }
+        cache[name] = image; order.append(name); bytes += cost
         return image
     }
 }

@@ -11,8 +11,12 @@ enum V5ArtworkRole: String, CaseIterable {
         case .landscape: return 2048
         case .bookCoverArt: return 1600
         case .personObject: return 1200
-        case .texture, .flourish: return 768
-        default: return 192
+        // Preserve the authored emblem and flourish resolution for 3x poster
+        // rasterization and large native ornaments, rather than upscaling thumbnails.
+        case .emblem, .texture: return 512
+        case .flourish: return 1200
+        case .bazi, .ziwei, .palm, .face, .survey: return 256
+        case .navHome, .navMeasure, .navReports, .navProfiles: return 192
         }
     }
     func name(for theme: V5Theme) -> String { "v5-\(theme.rawValue)-\(rawValue)" }

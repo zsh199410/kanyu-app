@@ -234,5 +234,6 @@
   "Resources/V3Art/R19_home_golden_gourd.png": "a9411f51cc2038d63da9c39f9d9680b1bc4d8742",
   "Resources/V3Art/R20_ziwei_crane_cloudscape.png": "a81a950b0e25fb33b965135a6a062b0e2593df21",
   "Tests/V3IntegratedArtworkTests.swift": "1a71f9ab046ffd0b02d201063b7b057ebbde5209",
-  "UITests/V3IntegratedFidelityUITests.swift": "2fdd9a073a1f7336d85edac9dd373af32cde6ad7"
+  "UITests/V3IntegratedFidelityUITests.swift": "2fdd9a073a1f7336d85edac9dd373af32cde6ad7",
+  "Tests/V3FinalArtworkPublicationTests.swift": "b69643dcba187079f8b6855085add8142bd3da0f"
 }
