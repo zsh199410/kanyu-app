@@ -34,8 +34,26 @@ enum V5ArtworkRegistry {
         guard let url = url(role, theme: theme) else { return nil }
         return V5ArtworkStore.shared.image(at: url, maximumPixelSize: role.displayPixelSize)
     }
+    // Isolated V3 candidate import: use the new artwork only when all sixty
+    // actual bundle resources are present. Never mix two generations of a theme.
+    // The separate CI verifies the exact bytes; frozen V5 artwork remains intact.
+    private static func candidateURL(_ role: V5ArtworkRole, theme: V5Theme, bundle: Bundle) -> URL? {
+        bundle.url(forResource: role.name(for: theme), withExtension: "png", subdirectory: "V3ThemeArtwork")
+    }
+    static let usesCompleteCandidateSet: Bool = {
+        let bundle = Bundle.main
+        return V5Theme.allCases.allSatisfy { theme in
+            V5ArtworkRole.allCases.allSatisfy { role in
+                candidateURL(role, theme: theme, bundle: bundle) != nil
+            }
+        }
+    }()
     static func url(_ role: V5ArtworkRole, theme: V5Theme, bundle: Bundle = .main) -> URL? {
-        bundle.url(forResource: role.name(for: theme), withExtension: "png", subdirectory: "V5Artwork")
+        if bundle.bundleURL == Bundle.main.bundleURL, usesCompleteCandidateSet,
+           let candidate = candidateURL(role, theme: theme, bundle: bundle) {
+            return candidate
+        }
+        return bundle.url(forResource: role.name(for: theme), withExtension: "png", subdirectory: "V5Artwork")
             ?? bundle.url(forResource: role.name(for: theme), withExtension: "png")
     }
     static func missing(theme: V5Theme) -> [String] {

@@ -1,0 +1,33 @@
+name: V5 four-theme candidate artwork evidence
+on:
+  push:
+    branches: [gpt/v5-theme-candidate-intake-20261202]
+    paths: ['Resources/V3ThemeArtwork/*.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify exact complete candidate set and frozen contracts
+        run: |
+          python3 design/v5/stage-theme-candidate.py --verify-tree
+          python3 design/verify_v6.py
+          python3 design/v3/verify_integration.py
+      - name: Compile native candidate
+        run: |
+          set -euo pipefail
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Verify actual bundled candidate bytes
+        run: python3 design/v5/stage-theme-candidate.py --verify-tree --bundle build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app
+      - name: Explicitly retain visual gate
+        run: echo "Native candidate evidence only; no final visual approval or IPA packaging"

@@ -6,6 +6,14 @@ struct V5AppearancePage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 V5ArtHeader(eyebrow: "四时外观 · 随心切换", title: "四境同源", subtitle: "一份真实命盘，四种东方意境。切换外观不会更改档案或测算口径。")
+                Text(V5ArtworkRegistry.usesCompleteCandidateSet ? "新版四主题候选素材已接入 · 待视觉验收" : "当前使用原有主题资源 · 新版素材尚未完整接入")
+                    .font(.caption).foregroundStyle(.secondary)
+                NavigationLink {
+                    V3ThemeArtworkInspectionPage(theme: selected)
+                } label: {
+                    Label("查看当前主题全部 15 项素材", systemImage: "photo.on.rectangle.angled")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
                 ForEach(V5Theme.allCases) { theme in
                     Button { V5Motion.selectionFeedback();V5ThemeStore.shared.select(theme) } label: {
                         preview(theme)
@@ -48,5 +56,34 @@ struct V5AppearancePage: View {
         case .celadon: return "白玉流光 · 青瓷云水"
         case .collection: return "玄黑锦纹 · 朱漆金册"
         }
+    }
+}
+
+private struct V3ThemeArtworkInspectionPage: View {
+    let theme: V5Theme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(V5ArtworkRegistry.usesCompleteCandidateSet ? "新候选素材 · 未完成视觉验收" : "原有主题素材 · 新候选尚未接入")
+                    .font(.caption).foregroundStyle(.secondary)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 260 : 142))], spacing: 10) {
+                    ForEach(V5ArtworkRole.allCases, id: \.rawValue) { role in
+                        VStack(spacing: 6) {
+                            V5ArtworkLayer(role: role, theme: theme) { image in
+                                Image(uiImage: image).resizable().scaledToFit()
+                            }.frame(height: 118)
+                            Text(role.rawValue).font(.caption).multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 152)
+                        .padding(8)
+                        .background(V5Palette.color(theme.palette.surface), in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityIdentifier("theme.artwork." + role.rawValue)
+                    }
+                }
+            }.padding(V5Metric.page)
+        }
+        .navigationTitle(theme.title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

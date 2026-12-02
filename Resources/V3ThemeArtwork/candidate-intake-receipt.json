@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "candidate-not-approved",
+  "sourceArchive": "V5_Theme_Artwork_Candidate_60.zip",
+  "archiveBytes": 54180646,
+  "archiveSha256": "360b73458ce31d63d353e8af7b9cf67bf1b2c73b094847cd3e5a6221ff418aba",
+  "manifestSha256": "782e2c2924ec7dcbd398a0dce408d6b7019cf22d1fe71e209d3beaba7119310e",
+  "expectedCount": 60,
+  "upscaledCount": 24,
+  "localAlphaRequiredPassed": 52,
+  "remoteCandidatePngCountAtScaffold": 0,
+  "approval": "PENDING: image boundaries, source-resolution quality, repeating textures, decorative marks, native screenshots and formal export review. No final IPA."
+}
