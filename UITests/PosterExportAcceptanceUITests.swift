@@ -71,9 +71,11 @@ final class PosterExportAcceptanceUITests: XCTestCase {
         app.launch()
 
         // 业务入口：八字 tab → 输入虚构人名 → 立即排盘。
-        let baziTab = app.tabBars.buttons["八字"]
+        let baziTab = app.buttons["locked.global.tab_bazi"]
         XCTAssertTrue(baziTab.waitForExistence(timeout: 30), "八字 tab 未出现")
         baziTab.tap()
+        let manualEntry = app.buttons["locked.bazi.manual"]
+        v3Reveal(app, manualEntry); manualEntry.tap()
         let nameField = app.textFields["命主姓名（可留空）"]
         for _ in 0..<5 {
             if nameField.isHittable { break }
@@ -85,14 +87,14 @@ final class PosterExportAcceptanceUITests: XCTestCase {
         let calcButton = app.buttons["立即排盘"]
         XCTAssertTrue(calcButton.waitForExistence(timeout: 10), "立即排盘按钮未出现")
         calcButton.tap()
-        let baziWorkspace = app.descendants(matching: .any).matching(identifier: "workspace.bazi").firstMatch
+        let baziWorkspace = app.descendants(matching: .any).matching(identifier: "locked.manual.result.pillars").firstMatch
         XCTAssertTrue(baziWorkspace.waitForExistence(timeout: 30), "八字排盘结果未出现")
         shot(app, name: "entry-bazi-result")
 
         // 海报页：hub 卡“命盘海报导出”（找不到时回落速览链接“出预测单海报 ›”）。
-        let posterEntry = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "命盘海报导出")).firstMatch
+        let posterEntry = app.buttons["locked.manual.poster"]
         if posterEntry.waitForExistence(timeout: 30) {
-            posterEntry.tap()
+            v3Reveal(app, posterEntry); posterEntry.tap()
         } else {
             let altEntry = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "出预测单海报")).firstMatch
             XCTAssertTrue(altEntry.waitForExistence(timeout: 10), "海报入口未出现")
@@ -142,7 +144,7 @@ final class PosterExportAcceptanceUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(baziWorkspace.waitForExistence(timeout: 30), "返回后八字排盘结果未出现")
         if posterEntry.waitForExistence(timeout: 30) {
-            posterEntry.tap()
+            v3Reveal(app, posterEntry); posterEntry.tap()
         } else {
             let altEntry = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "出预测单海报")).firstMatch
             XCTAssertTrue(altEntry.waitForExistence(timeout: 10), "海报入口未出现")
@@ -176,12 +178,12 @@ final class PosterExportAcceptanceUITests: XCTestCase {
 
         // 返回后依次截图紫微、合参业务入口（不深入填表流程）。
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        let ziweiTab = app.tabBars.buttons["紫微"]
+        let ziweiTab = app.buttons["locked.global.tab_ziwei"]
         XCTAssertTrue(ziweiTab.waitForExistence(timeout: 30), "紫微 tab 未出现")
         ziweiTab.tap()
-        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "workspace.ziwei").firstMatch.waitForExistence(timeout: 10), "紫微页未出现")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "locked.ziwei.page").firstMatch.waitForExistence(timeout: 10), "紫微页未出现")
         shot(app, name: "entry-ziwei")
-        let hecanTab = app.tabBars.buttons["合参"]
+        let hecanTab = app.buttons["locked.global.tab_home"]
         XCTAssertTrue(hecanTab.waitForExistence(timeout: 30), "合参 tab 未出现")
         hecanTab.tap()
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "workspace.workbench").firstMatch.waitForExistence(timeout: 10), "合参页未出现")

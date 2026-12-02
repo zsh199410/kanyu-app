@@ -8,13 +8,14 @@ final class V5PublicationSharingUITests: XCTestCase {
         app.launchArguments = ["-onboardingDone", "YES", "-v5.theme", "song", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
         defer { app.terminate() }
-        let selected = app.buttons["v5.person.switch"]
+        XCTAssertTrue(app.buttons["locked.home.switch"].waitForExistence(timeout: 10))
+        let selected = app.staticTexts["locked.home.owner"]
         XCTAssertTrue(selected.waitForExistence(timeout: 10))
         let owner = try XCTUnwrap(selected.value as? String)
         XCTAssertTrue(owner.contains("00000000-0000-4000-8000-000000005000"))
-        app.tabBars.buttons["命书"].tap()
-        let entry = app.buttons["v5.library.generate"]
-        XCTAssertTrue(entry.waitForExistence(timeout: 10)); entry.tap()
+        v3OpenHomeDestination(app, "locked.home.reports")
+        let entry = app.buttons["locked.reports.generate"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 10)); v3Reveal(app, entry); entry.tap()
         let generate = app.buttons["生成命书文件"]
         for _ in 0..<10 {
             if generate.exists && generate.isHittable { break }
@@ -41,7 +42,8 @@ final class V5PublicationSharingUITests: XCTestCase {
         XCTAssertTrue(popover.waitForNonExistence(timeout: 5))
         XCTAssertTrue(sheet.waitForNonExistence(timeout: 5))
         XCTAssertTrue(share.exists && share.isHittable, "Share dismissal must restore the real publication page")
-        app.tabBars.buttons["首页"].tap()
+        v3ReturnHome(app)
+        v3Reveal(app, selected)
         XCTAssertTrue(selected.waitForExistence(timeout: 10))
         XCTAssertEqual(selected.value as? String, owner, "Sharing must not replace the selected person")
     }
