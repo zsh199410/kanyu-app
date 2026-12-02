@@ -77,12 +77,44 @@ enum V5ArtworkRegistry {
     static func isRefinedActive(_ role: V5ArtworkRole, theme: V5Theme) -> Bool {
         usesCompleteCandidateSet && usesCompleteRefinementSet && role != .texture && refinedNames.contains(role.name(for: theme))
     }
+    // New-generation remasters are separate from the original 12-item refinement contract.
+    // Never select the four rejected legacy texture blobs. Require the complete new set.
+    static let remasteredNames: Set<String> = [
+        "v5-celadon-flourish",
+        "v5-celadon-landscape",
+        "v5-celadon-texture",
+        "v5-collection-book-cover-art",
+        "v5-collection-flourish",
+        "v5-collection-landscape",
+        "v5-collection-person-object",
+        "v5-collection-texture",
+        "v5-night-flourish",
+        "v5-night-landscape",
+        "v5-night-person-object",
+        "v5-night-texture",
+        "v5-song-book-cover-art",
+        "v5-song-landscape",
+        "v5-song-person-object",
+        "v5-song-texture",
+    ]
+    private static func remasteredURL(_ name: String, bundle: Bundle) -> URL? {
+        bundle.url(forResource: name, withExtension: "png", subdirectory: "V3ThemeArtwork/Remastered/V3ThemeArtwork")
+    }
+    static let usesCompleteRemasterSet = remasteredNames.allSatisfy { remasteredURL($0, bundle: .main) != nil }
+    static func isRemasteredActive(_ role: V5ArtworkRole, theme: V5Theme) -> Bool {
+        usesCompleteCandidateSet && usesCompleteRefinementSet && usesCompleteRemasterSet &&
+            remasteredNames.contains(role.name(for: theme)) && !isRefinedActive(role, theme: theme)
+    }
     static func url(_ role: V5ArtworkRole, theme: V5Theme, bundle: Bundle = .main) -> URL? {
         if bundle.bundleURL == Bundle.main.bundleURL, usesCompleteCandidateSet,
            let candidate = candidateURL(role, theme: theme, bundle: bundle) {
             if isRefinedActive(role, theme: theme),
                let refinement = refinedURL(role.name(for: theme), bundle: bundle) {
                 return refinement
+            }
+            if isRemasteredActive(role, theme: theme),
+               let remaster = remasteredURL(role.name(for: theme), bundle: bundle) {
+                return remaster
             }
             return candidate
         }

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "status": "RUNTIME_CANDIDATE_ENABLED__NATIVE_VISUAL_AND_CI_PENDING",
+  "sourceCommit": "89fa83afd6c601667ab3e33a153d18d8c96eafd2",
+  "base": "5ca01c434721dc9e6153d00e8c7e4ae591ee6b34",
+  "assets": [
+    {
+      "name": "v5-song-texture.png",
+      "blob": "da6af0e14d5be8a6573c914d6475c98e31db620a",
+      "bytes": 446646,
+      "sha256": "d6dd7424f79645499f6023b05919d82d316713a715326a1bab667219b90b2f23",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha": false,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-texture.png"
+    },
+    {
+      "name": "v5-night-texture.png",
+      "blob": "6ed34a538c8068a53a6c765c58ae15d173b78ad4",
+      "bytes": 302433,
+      "sha256": "e499665490310c3efca179df7e1edf7b7fa8b11193e9c70f3ecdcce8f4438ac5",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha": false,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-texture.png"
+    },
+    {
+      "name": "v5-celadon-texture.png",
+      "blob": "dba677d3823f6b7c158aa66e8e58af60a2f3424b",
+      "bytes": 325558,
+      "sha256": "16f35faeb1006dfabf7786a9747c0dc81fda1f2c4659fff7c0cafb39ee7b5d64",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha": false,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-texture.png"
+    },
+    {
+      "name": "v5-collection-texture.png",
+      "blob": "d8a36b16c87b6585abd4783e91a9cc0591929f25",
+      "bytes": 450274,
+      "sha256": "3411e85a30648f4134245b5aa0f9906173e6ebb1b6d77b0ec351ff1d045989b0",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha": false,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-texture.png"
+    },
+    {
+      "name": "v5-song-landscape.png",
+      "blob": "600cff6097c6ed06bded667fc268161c355f7457",
+      "bytes": 2188922,
+      "sha256": "e011be897490cb4d576f4dbd3db37c757532e864ef254d43d7851180537f98f5",
+      "pixels": [
+        1600,
+        800
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-landscape.png"
+    },
+    {
+      "name": "v5-night-landscape.png",
+      "blob": "99bcbbdeaa7eeacfd14c103793c369783b710238",
+      "bytes": 1808204,
+      "sha256": "9d888d43f5f669157e2783f6cb238676dcb4b641a5b8b068dad728863490d50e",
+      "pixels": [
+        1600,
+        800
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-landscape.png"
+    },
+    {
+      "name": "v5-celadon-landscape.png",
+      "blob": "036a1b5a1c1eff85c1aa66a79545f62268988e47",
+      "bytes": 2027340,
+      "sha256": "fddda6303a98e69d6e64973718c699e7a67bc33e3cf1384a39d31c29a1c42697",
+      "pixels": [
+        1600,
+        800
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-landscape.png"
+    },
+    {
+      "name": "v5-collection-landscape.png",
+      "blob": "cd239879ce4b818f2c83dfad692eb2e4eb4ff01f",
+      "bytes": 2683129,
+      "sha256": "a76368abf9ca868c5a7768d3a5d6476edac985909bb8b7cdcc9c527ac98c19c4",
+      "pixels": [
+        1600,
+        800
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-landscape.png"
+    },
+    {
+      "name": "v5-song-person-object.png",
+      "blob": "8ce3d20e6739443aa964afedfe372d2c9e033141",
+      "bytes": 1182895,
+      "sha256": "2b44ad5d907ac2dda583b6e6bbf21249a04d689625ec2e601e54729bbf88eb63",
+      "pixels": [
+        900,
+        1000
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-person-object.png"
+    },
+    {
+      "name": "v5-night-person-object.png",
+      "blob": "c60e5b6da994e0cc0924783d0539aea00b4ce745",
+      "bytes": 1271974,
+      "sha256": "a40d978f21a362be287c93261ac137787cea105868bbe297e67eacf4033296c3",
+      "pixels": [
+        900,
+        1000
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-person-object.png"
+    },
+    {
+      "name": "v5-collection-person-object.png",
+      "blob": "3379a20292774f8b082d6b08c3905a350113c4d2",
+      "bytes": 1612270,
+      "sha256": "29d1eb4f2869d2b1b04594aa2f970cbed671ebf46158a42bf1ef026f111f4829",
+      "pixels": [
+        900,
+        1000
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-person-object.png"
+    },
+    {
+      "name": "v5-song-book-cover-art.png",
+      "blob": "f8e630bb05301b9d78295db6c3c31acc5569a342",
+      "bytes": 2070695,
+      "sha256": "ce2df28b5bd3d4167c6c976c61750d3b327ed648db08573a6d0bd9a05ac13a86",
+      "pixels": [
+        900,
+        1200
+      ],
+      "alpha": false,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-song-book-cover-art.png"
+    },
+    {
+      "name": "v5-collection-book-cover-art.png",
+      "blob": "562a97ef5f64c402ff5c3ed0a36da193a472f4c8",
+      "bytes": 2536950,
+      "sha256": "b8035212c7cbf8e87f8c1a3fadb5bd6744210b435d0a9dce62a884e7ef04c4dc",
+      "pixels": [
+        900,
+        1200
+      ],
+      "alpha": false,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-book-cover-art.png"
+    },
+    {
+      "name": "v5-night-flourish.png",
+      "blob": "002009ba5769b7ca3b63717d2e5085b524097e84",
+      "bytes": 430388,
+      "sha256": "c99fb680dccbfeed1eb4dbdd18a0191a702609905a3bba8446a264ddae042ffb",
+      "pixels": [
+        1200,
+        360
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-night-flourish.png"
+    },
+    {
+      "name": "v5-celadon-flourish.png",
+      "blob": "ae7fc886455119f0ce199e43e042fefd7ae85676",
+      "bytes": 308371,
+      "sha256": "a859deb945a0902404e1f4b9c236275e285728765215293136bd8d1e4bada990",
+      "pixels": [
+        1200,
+        360
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-celadon-flourish.png"
+    },
+    {
+      "name": "v5-collection-flourish.png",
+      "blob": "3d9289e31704f88279ea069ef7aaaaa4848644c3",
+      "bytes": 500209,
+      "sha256": "76dfbd332953edd4a715caba01f2574ef9e3a8949e523f0264901b2686abc466",
+      "pixels": [
+        1200,
+        360
+      ],
+      "alpha": true,
+      "path": "Resources/V3ThemeArtwork/Remastered/V3ThemeArtwork/v5-collection-flourish.png"
+    }
+  ],
+  "preserveExistingAssets": true,
+  "selectionContract": "Original eight qualified refinements take priority; new sixteen remasters have a separate complete-set requirement; rejected legacy texture URLs stay inactive. Frozen tests remain unchanged."
+}
