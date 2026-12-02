@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "approval": "PENDING_VISUAL_REVIEW",
+  "primaryThemeArchive": "V5_Theme_Artwork_Candidate_60.zip",
+  "primaryRefinementArchive": "Sansu_V3_Native_Resource_Patch_20261202.zip",
+  "alternateCropArchive": "Sansu_4Theme_60_Candidate_Artwork_20261202.zip",
+  "latestSheets": [
+    {
+      "theme": "song",
+      "path": "latest-alternate-sheets/song-15-role-sheet.png",
+      "originalName": "宋韵雅集_十五款文人雅集图标.png",
+      "bytes": 2844845,
+      "sha256": "1572e50ac5782a351f4dea0dbeeec3f853dd43eb4075af2e36d56d01c275bc17",
+      "gitBlob": "d0de3c718dba5808206f60b361c364e15220c8a2",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "status": "ALTERNATE_SOURCE_NOT_RUNTIME"
+    },
+    {
+      "theme": "night",
+      "path": "latest-alternate-sheets/night-15-role-sheet.png",
+      "originalName": "玄夜星河_紫金星象图标集.png",
+      "bytes": 2477726,
+      "sha256": "aefa64734f2844c53f8bf54f0abfec58e44f77009b441036c20e375c1f9182d6",
+      "gitBlob": "66766fef39879e5a657b38137c52544a8c79f68c",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "status": "ALTERNATE_SOURCE_NOT_RUNTIME"
+    },
+    {
+      "theme": "celadon",
+      "path": "latest-alternate-sheets/celadon-15-role-sheet.png",
+      "originalName": "玉瓷国风命理图标资产集.png",
+      "bytes": 2806850,
+      "sha256": "f22170cc7c2db91793313b8f1bf447532f94643e2af430acbf89712296a578aa",
+      "gitBlob": "4e313eb84f65c9c27c9622cbadf958298550b34c",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "status": "ALTERNATE_SOURCE_NOT_RUNTIME"
+    },
+    {
+      "theme": "collection",
+      "path": "latest-alternate-sheets/collection-15-role-sheet.png",
+      "originalName": "东方典藏_鎏金宫廷图标集.png",
+      "bytes": 2642540,
+      "sha256": "a6ea78e934fdda3d405d94627eb9ada2da5ea3f6ba699d39a88ad4e9d432e4ef",
+      "gitBlob": "362959ac049ad4e9ff910a67d675b851269a584f",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "status": "ALTERNATE_SOURCE_NOT_RUNTIME"
+    }
+  ],
+  "archives": [
+    {
+      "name": "V5_Theme_Artwork_Candidate_60.zip",
+      "bytes": 54180646,
+      "sha256": "360b73458ce31d63d353e8af7b9cf67bf1b2c73b094847cd3e5a6221ff418aba",
+      "entries": 130
+    },
+    {
+      "name": "Sansu_V3_Native_Resource_Patch_20261202.zip",
+      "bytes": 5297388,
+      "sha256": "563f400cc7d9e7cec142cecab5d7c6cc43f8b13ef26bcc2e05840277ad16fd28",
+      "entries": 36
+    },
+    {
+      "name": "Sansu_V3_GitHub_Intake_20261202.zip",
+      "bytes": 26434442,
+      "sha256": "4538bef5fa01e29d4924fbd1960a1706ff2e092caa4f3f5548cd4251fa8bff5b",
+      "entries": 85
+    },
+    {
+      "name": "Sansu_4Theme_60_Candidate_Artwork_20261202.zip",
+      "bytes": 36549354,
+      "sha256": "5a41ac7c42daa1f2107177ae268d55be0bd3dcdcf7cbdf37a769072f0615f3a6",
+      "entries": 71
+    }
+  ],
+  "expectedRuntimePNGCount": 90,
+  "newRuntimePNGCountToUploadAtBaseline": 89,
+  "notes": "Newest sheets are alternate sources, not 60 additional runtime assets. Preserve frozen V5 originals. Do not auto-approve or silently switch source set."
+}

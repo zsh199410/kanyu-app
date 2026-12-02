@@ -1,0 +1,19 @@
+{
+  "status": "BINARY_UPLOAD_PENDING",
+  "bundle": "Sansu_All_Artwork_Transfer_20261202.zip",
+  "bytes": 133238434,
+  "sha256": "bd5dd0d0c96710842a5a2e8b0437431e1264edd756e2daddf88f02e3ea308b5e",
+  "base": "4fc6e49188dd54d823fc733644fc8144c947ebd4",
+  "localVerified": {
+    "themePNG": 60,
+    "refinementPNG": 30,
+    "alternateSheets": 4,
+    "archives": 4
+  },
+  "remoteAtBase": {
+    "newThemePNG": 0,
+    "refinementPNG": 1,
+    "latestAlternateSheets": 0
+  },
+  "note": "Do not commit the aggregate ZIP (>100 MB); extract and upload its verified members individually. Text receipt is not binary evidence."
+}
