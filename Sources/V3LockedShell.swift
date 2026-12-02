@@ -258,8 +258,9 @@ struct V3HomePage: View {
                             Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
                         }.layoutPriority(1)
                         Spacer(minLength: 0)
-                        V3Art(name: "lv_gemini_home_card_" + module.rawValue)
-                            .frame(width: 66, height: 74).accessibilityHidden(true)
+                        V3Art(name: "lv_gemini_home_card_" + module.rawValue, fill: true)
+                            .frame(width: 76, height: 84)
+                            .clipShape(RoundedRectangle(cornerRadius: 8)).accessibilityHidden(true)
                             .overlay(alignment: .topTrailing) {
                                 V3Seal(title: module.title, vertical: true)
                             }
@@ -282,8 +283,9 @@ struct V3HomePage: View {
                     }.layoutPriority(1)
                     Spacer(minLength: 0)
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_home_theme_" + key)
-                            .frame(width: 44, height: 40).accessibilityHidden(true)
+                        V3Art(name: "lv_gemini_home_theme_" + key, fill: true)
+                            .frame(width: 52, height: 46)
+                            .clipShape(RoundedRectangle(cornerRadius: 7)).accessibilityHidden(true)
                     }
                     Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
                 }.frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)

@@ -15,7 +15,7 @@ struct V3QimenPage: View {
                 V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.lunarText).font(.caption); Text("\(chart.yang ? "阳遁" : "阴遁")\(chart.ju)局 · \(chart.sanyuan)").font(V5Typography.song(.title3, emphasis: true)); Text("值符 \(chart.zhiFuStar) · 值使 \(chart.zhiShiDoor)").font(.subheadline) } }
                 ZStack {
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "lv_gemini_qimen_nine_grid_frame").opacity(0.9).accessibilityHidden(true)
+                        V3Art(name: "lv_gemini_qimen_nine_grid_frame", fill: true).opacity(0.9).clipped().accessibilityHidden(true)
                     }
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: typeSize.isAccessibilitySize ? 1 : 3), spacing: 6) {
                     ForEach(order, id: \.self) { index in
@@ -31,7 +31,7 @@ struct V3QimenPage: View {
                                 }.frame(maxWidth: .infinity, minHeight: 90, alignment: .leading)
                                 .background {
                                     if !typeSize.isAccessibilitySize {
-                                        V3Art(name: "lv_gemini_qimen_bronze_card_bg").opacity(0.3).accessibilityHidden(true)
+                                        V3Art(name: "lv_gemini_qimen_bronze_card_bg", fill: true).opacity(0.35).clipped().accessibilityHidden(true)
                                     }
                                 }
                             }.overlay(RoundedRectangle(cornerRadius: 14).stroke(selected == index ? V3Module.qimen.gold : .clear, lineWidth: 2))

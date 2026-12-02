@@ -2,7 +2,7 @@ name: V3 full locked visual rebuild evidence
 
 on:
   push:
-    branches: [gpt/v3-visual-full-kit-20261201]
+    branches: [gpt/v3-visual-full-kit-20261201, gpt/v3-native-closure-20261202]
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,22 @@ jobs:
           mkdir -p build
           git rev-parse HEAD > build/commit.txt
           xcodebuild build-for-testing -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/compile.log
+      - name: Verify shipped native art bytes
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,hashlib
+          source=pathlib.Path("Sources/V3ArtCache.swift").read_text()
+          names=set(re.findall(r'"(lv_[^"]+)"',source))
+          assert len(names)==94, len(names)
+          app=pathlib.Path("build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app")
+          assert app.is_dir(), app
+          for name in sorted(names):
+              original=pathlib.Path("Resources/V3Art")/(name+".png")
+              bundled=app/"V3Art"/original.name
+              assert original.is_file() and bundled.is_file(), name
+              assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256(bundled.read_bytes()).digest(), name
+          pathlib.Path("build/native-art-receipt.txt").write_text(f"{len(names)} registered native PNGs match source bytes; new R/O intake remains separate.\n")
+          PY
       - name: Run native navigation, theme layouts, quick-create and remaining business checks
         shell: bash
         run: |

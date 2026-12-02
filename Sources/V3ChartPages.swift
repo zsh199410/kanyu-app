@@ -67,7 +67,7 @@ struct V3BaziPage: View {
                         }
                     }.id("chart")
                     if showOriginal {
-                        V3VisualPair(leadingRatio: 0.53) {
+                        V3VisualPair(leadingRatio: 0.60) {
                             V3Panel { V3PillarTable(chart: chart) }
                         } trailing: {
                             V3Panel {
@@ -258,6 +258,12 @@ struct V3PillarTable: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 5)
+        .background {
+            if !typeSize.isAccessibilitySize {
+                V3Art(name: "lv_gemini_bazi_sizhu_frame", fill: true)
+                    .opacity(0.13).clipped().allowsHitTesting(false).accessibilityHidden(true)
+            }
+        }
     }
     private func elementColor(_ stem: String) -> Color {
         guard let character = stem.first, let element = BaziTables.wx[character]?.0 else { return .primary }
@@ -281,7 +287,7 @@ struct V3ElementRing: View {
     private var ring: some View {
         Chart(0..<5, id: \.self) { i in
             SectorMark(angle: .value("占比", values[i]), innerRadius: .ratio(0.6), angularInset: 1).foregroundStyle(Self.colors[i])
-        }.frame(width: typeSize.isAccessibilitySize ? 130 : 92, height: typeSize.isAccessibilitySize ? 130 : 92).chartBackground { _ in Text("五行\n构成").font(V5Typography.song(.subheadline)).multilineTextAlignment(.center) }
+        }.frame(width: typeSize.isAccessibilitySize ? 130 : 104, height: typeSize.isAccessibilitySize ? 130 : 104).chartBackground { _ in Text("五行\n构成").font(V5Typography.song(.subheadline)).multilineTextAlignment(.center) }
             .accessibilityLabel("五行构成图")
     }
     private var legend: some View {

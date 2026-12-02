@@ -62,7 +62,7 @@ struct V3Panel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         content().padding(9).frame(maxWidth: .infinity, alignment: .leading)
-            .background { V3GildedSurface(module: module, radius: 14) }
+            .background { V3GildedSurface(module: module, radius: 12, ornate: true).allowsHitTesting(false).accessibilityHidden(true) }
             .shadow(color: reduceTransparency ? .clear : module.gold.opacity(module.dark ? 0.07 : 0.12), radius: 3, y: 2)
     }
 }
@@ -111,59 +111,38 @@ struct V3Brand: View {
     let module: V3Module
     @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
-        if module == .home {
-            homeBrand
-        } else {
-        VStack(spacing: 4) {
-            Text(module.heading)
-                .font(V5Typography.song(module == .home ? .title : .largeTitle, emphasis: true))
-            Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
-                .font(.caption).tracking(1)
-                .multilineTextAlignment(.center)
-            if module == .home {
-                Text("5.0 Pro")
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 18).padding(.vertical, 6)
-                    .background {
-                        if !typeSize.isAccessibilitySize {
-                            V3Art(name: "lv_gemini_home_gold_pro_badge_bg").accessibilityHidden(true)
-                        }
-                    }
-            }
-        }
-        .padding(.top, 10).padding(.bottom, 18).frame(maxWidth: .infinity, minHeight: 100)
-        .background(alignment: .bottom) {
-            if !typeSize.isAccessibilitySize, let name = module.headerArt {
-                V3Art(name: name).opacity(module == .home ? 0.32 : module.dark ? 0.75 : 0.6).accessibilityHidden(true)
-            }
-        }
-        .foregroundStyle(module.ink)
-        }
-    }
-    private var homeBrand: some View {
         VStack(spacing: 5) {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 7) { brandTitle; proSeal }
-                VStack(spacing: 4) { brandTitle; proSeal }
+                HStack(spacing: 7) { brandTitle; if module == .home { proSeal } }
+                VStack(spacing: 4) { brandTitle; if module == .home { proSeal } }
             }
-            Text("八字 · 紫微 · 奇门 · 堪舆 · 合参解读")
+            Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
                 .font(V5Typography.song(.caption))
                 .multilineTextAlignment(.center)
+            V3GoldRule(color: module.gold)
+                .accessibilityHidden(true)
         }
-        .frame(maxWidth: .infinity, minHeight: 80)
-        .padding(.vertical, 8)
-        .background(alignment: .bottom) {
-            if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_home_header_bg")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .accessibilityHidden(true)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, minHeight: module == .home ? 94 : 104)
+        .background {
+            if !typeSize.isAccessibilitySize, let name = module.headerArt {
+                GeometryReader { geo in
+                    V3Art(name: name, fill: true)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                        .clipped()
+                        .overlay { module.paper.opacity(module.dark ? 0.27 : 0.22) }
+                }
+                .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
+        .clipShape(RoundedRectangle(cornerRadius: 12))
         .foregroundStyle(module.ink)
     }
     private var brandTitle: some View {
-        Text("三术合参").font(V5Typography.song(.title, emphasis: true))
-            .fixedSize(horizontal: true, vertical: false)
+        Text(module.heading).font(V5Typography.song(module == .home ? .title : .largeTitle, emphasis: true))
+            .multilineTextAlignment(.center)
+            .accessibilityAddTraits(.isHeader)
     }
     private var proSeal: some View {
         Text("5.0 Pro").font(.system(.caption, design: .serif).weight(.semibold))
@@ -184,6 +163,8 @@ struct V3Art: View {
                 else { Image(uiImage: image).resizable().scaledToFit() }
             }
         }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
             .task(id: name) {
                 image = nil
                 let selected = name

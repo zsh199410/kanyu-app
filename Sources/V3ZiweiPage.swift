@@ -16,12 +16,24 @@ struct V3ZiweiPage: View {
             if let chart, let person = owner, person == people.currentPerson {
                 Text("排盘归属 " + String(person.id.uuidString.prefix(8))).font(.caption2)
                     .accessibilityIdentifier("locked.ziwei.result.owner").accessibilityValue(person.id.uuidString)
-                V3VisualPair(leadingRatio: 0.65) {
+                V3VisualPair(leadingRatio: 0.68) {
                     V3ZiweiCircle(chart: chart, selected: $selected, centerArtwork: centerArtwork)
                 } trailing: {
                     palaceDetail(chart)
                 }
                 V3Heading(title: "三方四正")
+                V3Panel {
+                    V3RelationshipDiagram(
+                        nodes: [0, 4, 8, 6].map { offset in
+                            let index = (selected + offset) % 12
+                            return V3RelationshipNode(id: index, title: chart.palaces[index].name + "宫",
+                                subtitle: chart.palaces[index].majors.map(\.star).joined(separator: "·"))
+                        },
+                        edges: [4, 8, 6].map { (selected, (selected + $0) % 12) },
+                        selected: selected,
+                        select: { selected = $0 }
+                    )
+                }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 130))], spacing: 8) {
                     ForEach([0, 4, 8, 6], id: \.self) { offset in

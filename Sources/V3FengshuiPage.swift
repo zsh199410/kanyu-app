@@ -59,8 +59,8 @@ struct V3FengshuiPage: View {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .center, spacing: 9) {
                         if !typeSize.isAccessibilitySize {
-                            V3Art(name: "lv_gemini_fengshui_luopan_decor")
-                                .frame(width: 76, height: 76).accessibilityHidden(true)
+                            V3CompassOrnament(heading: plan?.orientation)
+                                .frame(width: 130, height: 130)
                         }
                         orientationDetails
                     }
@@ -75,7 +75,7 @@ struct V3FengshuiPage: View {
                         GeometryReader { geo in
                             ZStack {
                                 Image(uiImage: image).resizable().scaledToFit()
-                                V3PlanOverlay(center: CGPoint(x: plan?.centerX ?? 0.5, y: plan?.centerY ?? 0.5), orientation: plan?.orientation ?? 0, layer: layer)
+                                V3PlanOverlay(center: CGPoint(x: plan?.centerX ?? 0.5, y: plan?.centerY ?? 0.5), orientation: plan?.orientation, layer: layer)
                             }.contentShape(Rectangle()).onTapGesture { location in
                                 plan?.centerX = min(max(location.x / geo.size.width, 0), 1)
                                 plan?.centerY = min(max(location.y / geo.size.height, 0), 1)
@@ -83,6 +83,9 @@ struct V3FengshuiPage: View {
                             }
                         }.aspectRatio(image.size.width / max(image.size.height, 1), contentMode: .fit)
                             .accessibilityLabel("本人导入的户型图").accessibilityHint("点击图面设置中心；也可使用下方中心坐标调节")
+                        if layer != 0 && plan?.orientation == nil {
+                            Text("尚未确认朝向，暂不绘制方位扇区。").font(.caption)
+                        }
                         if let plan {
                             Slider(value: Binding(get: { plan.centerX }, set: { self.plan?.centerX = $0; saved = false }), in: 0...1) { Text("中心横向位置") }
                             Slider(value: Binding(get: { plan.centerY }, set: { self.plan?.centerY = $0; saved = false }), in: 0...1) { Text("中心纵向位置") }
@@ -181,7 +184,7 @@ struct V3FengshuiPage: View {
 }
 struct V3PlanOverlay: View {
     let center: CGPoint
-    let orientation: Double
+    let orientation: Double?
     let layer: Int
     var body: some View {
         Canvas { context, size in
@@ -189,7 +192,7 @@ struct V3PlanOverlay: View {
             var path = Path()
             if layer == 0 {
                 for n in 1...2 { let f = CGFloat(n) / 3; path.move(to: .init(x: c.x + size.width * (f - 0.5), y: 0)); path.addLine(to: .init(x: c.x + size.width * (f - 0.5), y: size.height)); path.move(to: .init(x: 0, y: c.y + size.height * (f - 0.5))); path.addLine(to: .init(x: size.width, y: c.y + size.height * (f - 0.5))) }
-            } else {
+            } else if let orientation = V3PrecisionGeometry.bearing(orientation) {
                 let count = layer == 1 ? 8 : 24
                 for n in 0..<count { let a = Double(n) * .pi * 2 / Double(count) + orientation * .pi / 180; path.move(to: c); path.addLine(to: .init(x: c.x + CGFloat(cos(a)) * size.width, y: c.y + CGFloat(sin(a)) * size.height)) }
             }

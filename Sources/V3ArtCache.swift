@@ -1,5 +1,6 @@
 import UIKit
 import ImageIO
+import OSLog
 
 /// Asset-catalog lookup is intentionally avoided for large art: bounded downsampled
 /// decoding happens off the main actor and cancelled views never receive old images.
@@ -9,12 +10,21 @@ actor V3ArtCache {
     private var order: [String] = []
     private var bytes = 0
     private let limit = 20 * 1024 * 1024
+    private let log = Logger(subsystem: "com.kanyu.survey", category: "V3Art")
     func image(named name: String) -> UIImage? {
-        guard V3AssetIndex.allowed.contains(name) else { return nil }
+        guard V3AssetIndex.allowed.contains(name) else {
+            log.error("Rejected unregistered art: \(name, privacy: .public)")
+            return nil
+        }
         if let hit = cache[name] { order.removeAll { $0 == name }; order.append(name); return hit }
-        guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "V3Art"),
+        guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "V3Art")
+            ?? Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Resources/V3Art")
+            ?? Bundle.main.url(forResource: name, withExtension: "png"),
               let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 1200, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { return nil }
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 1200, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {
+            log.error("Missing or undecodable art: \(name, privacy: .public)")
+            return nil
+        }
         let cost = cg.bytesPerRow * cg.height
         while bytes + cost > limit, let oldest = order.first {
             order.removeFirst()
