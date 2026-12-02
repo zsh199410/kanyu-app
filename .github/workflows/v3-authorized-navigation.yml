@@ -2,7 +2,7 @@ name: V3 authorized nine historical navigation regressions
 
 on:
   push:
-    branches: [gpt/v3-authorized-navigation-migration-20261202]
+    branches: [gpt/v3-navigation-rebased-4bafcbc-20261202]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
           python3 design/verify_v6.py
           python3 design/v3/verify_integration.py
           python3 design/verify_web_source.py
-          if [[ "$GITHUB_REF_NAME" == "gpt/v3-authorized-navigation-migration-20261202" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "gpt/v3-navigation-rebased-4bafcbc-20261202" ]]; then
             python3 design/v5/stage-theme-candidate.py --verify-tree
             python3 design/v5/verify-refined-candidates.py
             python3 handoff/v3/recovered-20261202/verify.py
@@ -54,7 +54,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF_NAME" == "gpt/v3-authorized-navigation-migration-20261202" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "gpt/v3-navigation-rebased-4bafcbc-20261202" ]]; then
             APP=build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app
             python3 design/v3/verify-integrated-art.py --bundle "$APP" | tee build/native-art-receipt.txt
             python3 design/v5/stage-theme-candidate.py --verify-tree --bundle "$APP" | tee -a build/native-art-receipt.txt
@@ -82,7 +82,7 @@ jobs:
           set -uo pipefail
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print(next(x["identifier"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["identifier"].split(".")[-1].startswith("iOS-26")))')
           failure=0
-          for suite in KanyuUITests/NavigationSmokeTests KanyuUITests/V5NavigationUITests KanyuUITests/V5VisualAcceptanceTests KanyuUITests/V5ArchiveCreationUITests KanyuUITests/V5HomeQuickCreateUITests KanyuUITests/V5PersonLifecycleUITests KanyuUITests/V5PosterSharingUITests KanyuUITests/V5PublicationSharingUITests KanyuUITests/PosterExportAcceptanceUITests; do
+          for suite in KanyuUITests/V3NavigationContractMigrationUITests KanyuUITests/NavigationSmokeTests KanyuUITests/V5NavigationUITests KanyuUITests/V5VisualAcceptanceTests KanyuUITests/V5ArchiveCreationUITests KanyuUITests/V5HomeQuickCreateUITests KanyuUITests/V5PersonLifecycleUITests KanyuUITests/V5PosterSharingUITests KanyuUITests/V5PublicationSharingUITests KanyuUITests/PosterExportAcceptanceUITests; do
             name="${suite##*/}"
             DEST=$(xcrun simctl create "Kanyu Release $name" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$RUNTIME") || exit 1
             xcrun simctl boot "$DEST" || exit 1

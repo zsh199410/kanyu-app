@@ -1,7 +1,7 @@
 {
   "status": "AUTHORIZED_NINE_MIGRATIONS_PENDING_NATIVE_VALIDATION",
   "base": "3e5eab2df338ccf8a77672e8d55571d91eaf34af",
-  "helperBlob": "08a4f5476714a06ad86538b0e00fcb8eae32bd19",
+  "helperBlob": "500b72cd4de7ae5587b20851b60149e218b80a33",
   "records": [
     {
       "path": "UITests/NavigationSmokeTests.swift",
@@ -295,5 +295,23 @@
       "newBlob": "cc194afa5c897140f6945580eb15c488fea59172"
     }
   ],
-  "authorization": "2026-12-02 owner authorized formal migration of exactly nine historical navigation test paths/locators; preserve business assertions and all nine original test methods."
+  "authorization": "2026-12-02 owner authorized formal migration of exactly nine historical navigation test paths/locators; preserve business assertions and all nine original test methods.",
+  "followupNavigationEvidence": {
+    "run": 46846008996,
+    "job": 143338339463,
+    "reason": "Search Close was tapped instead of the real BackButton; explicit root arrival is now asserted.",
+    "changes": [
+      {
+        "path": "UITests/V3HistoricalNavigation.swift",
+        "oldBlob": "08a4f5476714a06ad86538b0e00fcb8eae32bd19",
+        "newBlob": "500b72cd4de7ae5587b20851b60149e218b80a33"
+      },
+      {
+        "path": "UITests/V3NavigationContractMigrationUITests.swift",
+        "oldBlob": "1e899007ba3bd221db6038c5d9472bc16237c366",
+        "newBlob": "26de75051d41769fd53f7b37ed2590407f4c3bf9"
+      }
+    ],
+    "originalNineTestPatchesUnchanged": true
+  }
 }

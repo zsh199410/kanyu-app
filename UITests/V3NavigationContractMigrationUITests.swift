@@ -66,8 +66,10 @@ final class V3NavigationContractMigrationUITests: XCTestCase {
         XCTAssertTrue(uuid.waitForExistence(timeout: 10))
         let second = try XCTUnwrap(uuid.value as? String)
         XCTAssertNotEqual(second, fixture)
-        app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()
+        v3ReturnHome(app)
+        owner("locked.home.owner", fixture)
         let picker = app.buttons["locked.home.switch"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
         for id in [second, fixture, second] {
             reveal(picker); picker.tap()
             XCTAssertTrue(app.navigationBars["切换命主"].waitForExistence(timeout: 10))
