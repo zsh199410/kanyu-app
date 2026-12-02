@@ -169,10 +169,11 @@ struct V3Art: View {
     let name: String
     var fill = false
     var stretch = false
-    @State private var image: UIImage?
+    @State private var loaded: (name: String, image: UIImage)?
     var body: some View {
         Group {
-            if let image {
+            if let loaded, loaded.name == name {
+                let image = loaded.image
                 if stretch { Image(uiImage: image).resizable() }
                 else if fill { Image(uiImage: image).resizable().scaledToFill() }
                 else { Image(uiImage: image).resizable().scaledToFit() }
@@ -181,11 +182,10 @@ struct V3Art: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
             .task(id: name) {
-                image = nil
                 let selected = name
-                let decoded = await V3ArtCache.shared.image(named: selected)
-                guard !Task.isCancelled else { return }
-                image = decoded
+                guard let decoded = await V3ArtCache.shared.image(named: selected),
+                      !Task.isCancelled else { return }
+                loaded = (selected, decoded)
             }
     }
 }

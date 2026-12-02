@@ -25,22 +25,30 @@ struct V5PublicationStyle {
     var pageAccent: UIColor { Self.color(palette.readingAccent) }
 
     func drawCoverArtwork(in context: CGContext, pageRect: CGRect) {
-        guard let cover = V5ArtworkRegistry.image(.bookCoverArt, theme: theme) else { return }
         // Illustration and typography remain separate. The body paginator, cover
         // text metrics, searchable Chinese fonts and ownership metadata are untouched.
+        guard pageRect.width.isFinite, pageRect.height.isFinite,
+              pageRect.minX.isFinite, pageRect.minY.isFinite,
+              pageRect.width > 64, pageRect.height > 80 else { return }
         let area = pageRect.insetBy(dx: 24, dy: 32)
-        let scale = min(area.width / cover.size.width, area.height / cover.size.height)
-        let size = CGSize(width: cover.size.width * scale, height: cover.size.height * scale)
         context.saveGState()
         UIGraphicsPushContext(context)
-        // UIImage's convenience draw uses alpha=1 and overrides a prior CGContext
-        // alpha. Pass the intended artwork opacity into the drawing operation.
-        cover.draw(in: CGRect(x: area.midX-size.width/2, y: area.midY-size.height/2, width: size.width, height: size.height),
-                   blendMode: .normal, alpha: palette.isDark ? 0.22 : 0.38)
+        defer { UIGraphicsPopContext(); context.restoreGState() }
+        if let cover = V5ArtworkRegistry.image(.bookCoverArt, theme: theme),
+           cover.size.width > 0, cover.size.height > 0 {
+            let scale = min(area.width / cover.size.width, area.height / cover.size.height)
+            let size = CGSize(width: cover.size.width * scale, height: cover.size.height * scale)
+            context.saveGState()
+            context.clip(to: area)
+            // Explicit alpha preserves the reserved text field's contrast.
+            cover.draw(in: CGRect(x: area.midX-size.width/2, y: area.midY-size.height/2, width: size.width, height: size.height),
+                       blendMode: .normal, alpha: palette.isDark ? 0.22 : 0.38)
+            context.restoreGState()
+        }
+        // Keep the native frame even if the decorative bitmap cannot decode.
         context.setAlpha(0.65)
         context.setStrokeColor(coverAccent.cgColor);context.setLineWidth(0.7)
         context.stroke(pageRect.insetBy(dx: 32, dy: 40))
-        UIGraphicsPopContext();context.restoreGState()
     }
 
     // Match the existing ReportBuilder metrics exactly so a style-only adoption cannot repaginate.

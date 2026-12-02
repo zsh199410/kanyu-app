@@ -14,7 +14,7 @@ struct V5PosterBrandMark: View {
     var body: some View {
         if let image = V5ArtworkRegistry.image(.emblem, theme: V5PosterArtworkTheme.theme(for: kind)) {
             Image(uiImage: image).resizable().scaledToFit().frame(width: 72, height: 72)
-                .accessibilityHidden(true)
+                .accessibilityHidden(true).allowsHitTesting(false)
         }
     }
 }

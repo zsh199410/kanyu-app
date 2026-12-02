@@ -12,6 +12,8 @@ actor V3ArtCache {
     private let limit = 20 * 1024 * 1024
     private let log = Logger(subsystem: "com.kanyu.survey", category: "V3Art")
     func image(named name: String) -> UIImage? {
+        // A cancelled view must not enqueue another expensive decode behind current artwork.
+        guard !Task.isCancelled else { return nil }
         guard V3AssetIndex.allowed.contains(name) else {
             log.error("Rejected unregistered art: \(name, privacy: .public)")
             return nil
@@ -20,8 +22,10 @@ actor V3ArtCache {
         guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "V3Art")
             ?? Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Resources/V3Art")
             ?? Bundle.main.url(forResource: name, withExtension: "png"),
-              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 1200, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {
+              let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+              CGImageSourceGetStatus(source) == .statusComplete,
+              CGImageSourceGetType(source) as String? == "public.png",
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1200, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {
             log.error("Missing or undecodable art: \(name, privacy: .public)")
             return nil
         }
