@@ -8,15 +8,22 @@ final class V5NavigationUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-onboardingDone", "YES", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
         app.launch()
-        let entries = [("首页", "v5.home"), ("测算", "v5.measure"), ("命书", "v5.reports"), ("档案", "v5.people")]
+        let entries = [("home", "locked.home"), ("bazi", "locked.bazi.page"), ("ziwei", "locked.ziwei.page"),
+                       ("qimen", "locked.qimen.page"), ("fengshui", "locked.fengshui.page")]
         for (title, identity) in entries {
-            let tab = app.tabBars.buttons[title]
+            let tab = app.buttons["locked.global.tab_" + title]
             XCTAssertTrue(tab.waitForExistence(timeout: 15), title)
             tab.tap()
-            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10), "Native tab title did not attach: \(title)")
+            XCTAssertTrue(tab.isSelected, "Native rail selection did not attach: \(title)")
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: identity).firstMatch.waitForExistence(timeout: 10), identity)
         }
-        app.tabBars.buttons["首页"].tap()
+        v3OpenHomeDestination(app, "locked.home.reports")
+        XCTAssertTrue(app.navigationBars["个人命书"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["locked.reports.owner"].waitForExistence(timeout: 10))
+        v3OpenHomeDestination(app, "locked.home.profiles")
+        XCTAssertTrue(app.navigationBars["档案"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["v5.profile.create"].waitForExistence(timeout: 10))
+        v3ReturnHome(app)
         func appearance() {
             let menu = app.buttons["全局设置与功能"]
             XCTAssertTrue(menu.waitForExistence(timeout: 10))

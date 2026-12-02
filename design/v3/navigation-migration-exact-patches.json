@@ -1,0 +1,107 @@
+{
+  "status": "PARTIAL_NOT_FOR_CI",
+  "base": "3e5eab2df338ccf8a77672e8d55571d91eaf34af",
+  "helperBlob": "08a4f5476714a06ad86538b0e00fcb8eae32bd19",
+  "records": [
+    {
+      "path": "UITests/NavigationSmokeTests.swift",
+      "oldBlob": "994de2ed4d4025d6476b40a7c56c7ca51d69ee36",
+      "changes": [
+        {
+          "before": "let workspaces = [(\"合参\", \"workbench\"), (\"八字\", \"bazi\"), (\"紫微\", \"ziwei\"),\n                          (\"奇门\", \"qimen\"), (\"堪舆\", \"survey\"), (\"合参\", \"workbench\")]\n        for (title, workspace) in workspaces {\n            let tab = app.tabBars.buttons[title]",
+          "after": "let workspaces = [(\"home\", \"home\"), (\"bazi\", \"bazi.page\"), (\"ziwei\", \"ziwei.page\"),\n                          (\"qimen\", \"qimen.page\"), (\"fengshui\", \"fengshui.page\"), (\"home\", \"home\")]\n        for (title, workspace) in workspaces {\n            let tab = app.buttons[\"locked.global.tab_\" + title]",
+          "count": 1,
+          "why": "迁移到V3真实可见入口，保留业务断言"
+        },
+        {
+          "before": "matching(identifier: \"workspace.\" + workspace)",
+          "after": "matching(identifier: \"locked.\" + workspace)",
+          "count": 1,
+          "why": "迁移到V3真实可见入口，保留业务断言"
+        }
+      ],
+      "newBlob": "f67bf3378a52faae650bfdcfc7ed605ec5d8e30c"
+    },
+    {
+      "path": "UITests/V5NavigationUITests.swift",
+      "oldBlob": "65b6d72b989bf883074118121ab9c6bd4b6434ba",
+      "changes": [
+        {
+          "before": "let entries = [(\"首页\", \"v5.home\"), (\"测算\", \"v5.measure\"), (\"命书\", \"v5.reports\"), (\"档案\", \"v5.people\")]\n        for (title, identity) in entries {\n            let tab = app.tabBars.buttons[title]\n            XCTAssertTrue(tab.waitForExistence(timeout: 15), title)\n            tab.tap()\n            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10), \"Native tab title did not attach: \\(title)\")\n            XCTAssertTrue(app.descendants(matching: .any).matching(identifier: identity).firstMatch.waitForExistence(timeout: 10), identity)\n        }\n        app.tabBars.buttons[\"首页\"].tap()",
+          "after": "let entries = [(\"home\", \"locked.home\"), (\"bazi\", \"locked.bazi.page\"), (\"ziwei\", \"locked.ziwei.page\"),\n                       (\"qimen\", \"locked.qimen.page\"), (\"fengshui\", \"locked.fengshui.page\")]\n        for (title, identity) in entries {\n            let tab = app.buttons[\"locked.global.tab_\" + title]\n            XCTAssertTrue(tab.waitForExistence(timeout: 15), title)\n            tab.tap()\n            XCTAssertTrue(tab.isSelected, \"Native rail selection did not attach: \\(title)\")\n            XCTAssertTrue(app.descendants(matching: .any).matching(identifier: identity).firstMatch.waitForExistence(timeout: 10), identity)\n        }\n        v3OpenHomeDestination(app, \"locked.home.reports\")\n        XCTAssertTrue(app.navigationBars[\"个人命书\"].waitForExistence(timeout: 10))\n        XCTAssertTrue(app.staticTexts[\"locked.reports.owner\"].waitForExistence(timeout: 10))\n        v3OpenHomeDestination(app, \"locked.home.profiles\")\n        XCTAssertTrue(app.navigationBars[\"档案\"].waitForExistence(timeout: 10))\n        XCTAssertTrue(app.buttons[\"v5.profile.create\"].waitForExistence(timeout: 10))\n        v3ReturnHome(app)",
+          "count": 1,
+          "why": "四旧标签迁移五真实入口，保留命书档案、主题持久化"
+        }
+      ],
+      "newBlob": "9e316edc7465f347a6eabc8ededcbfae31e51910"
+    },
+    {
+      "path": "UITests/V5VisualAcceptanceTests.swift",
+      "oldBlob": "73db2e447be313d441f115f5430c83ca6a30a815",
+      "changes": [
+        {
+          "before": "let selected = app.buttons[\"v5.person.switch\"]",
+          "after": "XCTAssertTrue(app.buttons[\"locked.home.switch\"].waitForExistence(timeout: 10))\n            let selected = app.staticTexts[\"locked.home.owner\"]",
+          "count": 1,
+          "why": "真实切换控件及UUID回执"
+        },
+        {
+          "before": "\"brand\": frame(\"v5.home\") ?? [:],\n                \"features\": frame(\"v5.home.features\") ?? [:],\n                \"baziEntry\": frame(\"v5.home.entry.bazi\") ?? [:],\n                \"surveyEntry\": frame(\"v5.home.entry.survey\") ?? [:],",
+          "after": "\"brand\": frame(\"locked.home\") ?? [:],\n                \"features\": v3FeatureBounds(app),\n                \"baziEntry\": frame(\"locked.home.bazi\") ?? [:],\n                \"surveyEntry\": frame(\"locked.home.fengshui\") ?? [:],",
+          "count": 1,
+          "why": "真实V3入口坐标"
+        },
+        {
+          "before": "for title in [\"测算\", \"命书\", \"档案\"] {\n                let tab = app.tabBars.buttons[title];XCTAssertTrue(tab.exists);tab.tap()\n                XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10))\n                screenshot(\"v5-visual-\" + theme + \"-\" + [\"测算\":\"measure\", \"命书\":\"library\", \"档案\":\"profiles\"][title]!)\n            }\n            app.tabBars.buttons[\"测算\"].tap()\n            for kind in [\"bazi\", \"ziwei\"] {\n                let entry = app.buttons[\"v5.measure.\" + kind]\n                XCTAssertTrue(entry.waitForExistence(timeout: 10));entry.tap()\n                let result = app.staticTexts[\"v5.\" + kind + \".result.owner\"]\n                XCTAssertTrue(result.waitForExistence(timeout: 10));XCTAssertEqual(result.value as? String, owner)\n                screenshot(\"v5-visual-\" + theme + \"-\" + kind)\n                app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()\n            }",
+          "after": "for kind in [\"bazi\", \"ziwei\", \"qimen\", \"fengshui\"] {\n                v3SelectTab(app, kind)\n                XCTAssertTrue(app.scrollViews[\"locked.\" + kind + \".page\"].waitForExistence(timeout: 10))\n                screenshot(\"v5-visual-\" + theme + \"-\" + kind)\n            }\n            v3OpenHomeDestination(app, \"locked.home.reports\")\n            XCTAssertTrue(app.navigationBars[\"个人命书\"].waitForExistence(timeout: 10))\n            screenshot(\"v5-visual-\" + theme + \"-library\")\n            v3OpenHomeDestination(app, \"locked.home.profiles\")\n            XCTAssertTrue(app.navigationBars[\"档案\"].waitForExistence(timeout: 10))\n            screenshot(\"v5-visual-\" + theme + \"-profiles\")\n            v3ReturnHome(app)\n            for kind in [\"bazi\", \"ziwei\"] {\n                v3SelectTab(app, kind)\n                let result = app.staticTexts[\"locked.\" + kind + \".result.owner\"]\n                XCTAssertTrue(result.waitForExistence(timeout: 10));XCTAssertEqual(result.value as? String, owner)\n                screenshot(\"v5-visual-\" + theme + \"-\" + kind + \"-owner\")\n            }",
+          "count": 1,
+          "why": "保留四主题、真实UUID及所有截图要求，扩展到五屏"
+        }
+      ],
+      "newBlob": "6eff006f7f83356f33b9bd717b78a3420c1a3f66"
+    },
+    {
+      "path": "UITests/V5ArchiveCreationUITests.swift",
+      "oldBlob": "6aca4e99c4f51d5952787fb6fec9512c67a90500",
+      "changes": [
+        {
+          "before": "let selected = app.buttons[\"v5.person.switch\"]",
+          "after": "XCTAssertTrue(app.buttons[\"locked.home.switch\"].waitForExistence(timeout: 10))\n        let selected = app.staticTexts[\"locked.home.owner\"]",
+          "count": 1,
+          "why": "真实控件及UUID"
+        },
+        {
+          "before": "app.tabBars.buttons[\"命书\"].tap()",
+          "after": "v3OpenHomeDestination(app, \"locked.home.reports\")",
+          "count": 1,
+          "why": "迁移到V3真实可见入口，保留业务断言"
+        },
+        {
+          "before": "let generateEntry = app.buttons[\"v5.library.generate\"]\n        XCTAssertTrue(generateEntry.waitForExistence(timeout: 10));generateEntry.tap()",
+          "after": "let generateEntry = app.buttons[\"locked.reports.generate\"]\n        XCTAssertTrue(generateEntry.waitForExistence(timeout: 10));v3Reveal(app, generateEntry);generateEntry.tap()",
+          "count": 1,
+          "why": "迁移到V3真实可见入口，保留业务断言"
+        },
+        {
+          "before": "app.navigationBars[\"命书\"]",
+          "after": "app.navigationBars[\"个人命书\"]",
+          "count": 1,
+          "why": "迁移到V3真实可见入口，保留业务断言"
+        },
+        {
+          "before": "\"v5.work.preview.\"",
+          "after": "\"locked.reports.preview.\"",
+          "count": 1,
+          "why": "迁移到V3真实可见入口，保留业务断言"
+        },
+        {
+          "before": "app.progressIndicators[\"读取作品\"].firstMatch",
+          "after": "app.progressIndicators[\"读取当前命主报告\"].firstMatch",
+          "count": 1,
+          "why": "V3实际加载状态"
+        }
+      ],
+      "newBlob": "0951d05ddea15b1a8c6a1235997514de969ff383"
+    }
+  ]
+}
