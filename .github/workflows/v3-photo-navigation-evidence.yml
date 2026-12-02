@@ -2,7 +2,7 @@ name: V3 native photo and navigation contract evidence
 
 on:
   push:
-    branches: [gpt/v3-native-photo-file-fix-20261202]
+    branches: [gpt/v3-manual-poster-rebased-4bafcbc-20261202]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
           python3 design/verify_v6.py
           python3 design/v3/verify_integration.py
           python3 design/verify_web_source.py
-          if [[ "$GITHUB_REF_NAME" == "gpt/v3-native-photo-file-fix-20261202" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "gpt/v3-manual-poster-rebased-4bafcbc-20261202" ]]; then
             python3 design/v5/stage-theme-candidate.py --verify-tree
             python3 design/v5/verify-refined-candidates.py
             python3 handoff/v3/recovered-20261202/verify.py
@@ -54,7 +54,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF_NAME" == "gpt/v3-native-photo-file-fix-20261202" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "gpt/v3-manual-poster-rebased-4bafcbc-20261202" ]]; then
             APP=build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app
             python3 design/v3/verify-integrated-art.py --bundle "$APP" | tee build/native-art-receipt.txt
             python3 design/v5/stage-theme-candidate.py --verify-tree --bundle "$APP" | tee -a build/native-art-receipt.txt
