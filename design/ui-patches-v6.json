@@ -2328,5 +2328,29 @@
     "after": "      - path: Resources\n        excludes: [V3Art, V3Artwork.xcassets, V3ThemeArtwork]\n      - path: Resources/V3Art\n        type: folder\n      - path: Resources/V3ThemeArtwork\n        type: folder\n",
     "count": 1,
     "reason": "Preserve exact candidate PNG bytes in an independent V3ThemeArtwork bundle folder without changing existing resource or build settings."
+  },
+  {
+    "path": "Sources/ReportModule.swift",
+    "before": "    static func makePDF(for person: Person, tier: ReportTier = .professional) -> URL? {\n        let lines = lines(for: person, tier: tier)",
+    "after": "    static func makePDF(for person: Person, tier: ReportTier = .professional) -> URL? {\n        makePDF(for: person, tier: tier, generatedAt: Date())\n    }\n\n    /// Internal date injection makes same-second export collision regression deterministic.\n    static func makePDF(for person: Person, tier: ReportTier, generatedAt: Date) -> URL? {\n        let lines = lines(for: person, tier: tier)",
+    "count": 1,
+    "contract": "V3_PDF_EXPORT_ISOLATION_V1",
+    "reason": "Keep original report filename, bytes, pagination and ownership; isolate each temporary export path"
+  },
+  {
+    "path": "Sources/ReportModule.swift",
+    "before": "        let stamp = stampFormatter.string(from: Date())\n        let url = FileManager.default.temporaryDirectory\n            .appendingPathComponent(\"命书-\\(exportName(person.name))-\\(tier.displayName)-\\(stamp)-\\(hashShort).pdf\")",
+    "after": "        let stamp = stampFormatter.string(from: generatedAt)\n        // Isolate the staging URL for every invocation, even if two owners have\n        // the same name, content, theme and timestamp. Preserve the public filename.\n        let fm = FileManager.default\n        let directory = fm.temporaryDirectory.appendingPathComponent(\"KanyuPDF-\" + UUID().uuidString, isDirectory: true)\n        do { try fm.createDirectory(at: directory, withIntermediateDirectories: false) }\n        catch { return nil }\n        var published = false\n        defer { if !published { try? fm.removeItem(at: directory) } }\n        let url = directory\n            .appendingPathComponent(\"命书-\\(exportName(person.name))-\\(tier.displayName)-\\(stamp)-\\(hashShort).pdf\")",
+    "count": 1,
+    "contract": "V3_PDF_EXPORT_ISOLATION_V1",
+    "reason": "Keep original report filename, bytes, pagination and ownership; isolate each temporary export path"
+  },
+  {
+    "path": "Sources/ReportModule.swift",
+    "before": "            _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)\n            return url\n        } catch { return nil }",
+    "after": "            _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)\n            published = true\n            return url\n        } catch { return nil }",
+    "count": 1,
+    "contract": "V3_PDF_EXPORT_ISOLATION_V1",
+    "reason": "Keep original report filename, bytes, pagination and ownership; isolate each temporary export path"
   }
 ]

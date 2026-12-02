@@ -52,9 +52,38 @@ enum V5ArtworkRegistry {
             }
         }
     }()
+    // The independently pinned refinement subset lives beside, not over, the
+    // intact sixty-image candidate set. Four texture tiles remain review-only
+    // until their seam behavior is approved. All other qualified refinements
+    // are evaluated through the actual native and publication renderers.
+    static let refinedNames: Set<String> = [
+        "v5-celadon-book-cover-art",
+        "v5-celadon-emblem",
+        "v5-celadon-person-object",
+        "v5-celadon-texture",
+        "v5-collection-emblem",
+        "v5-collection-texture",
+        "v5-night-book-cover-art",
+        "v5-night-emblem",
+        "v5-night-texture",
+        "v5-song-emblem",
+        "v5-song-flourish",
+        "v5-song-texture",
+    ]
+    private static func refinedURL(_ name: String, bundle: Bundle) -> URL? {
+        bundle.url(forResource: name, withExtension: "png", subdirectory: "V3ThemeArtwork/Refined/V3ThemeArtwork")
+    }
+    static let usesCompleteRefinementSet = refinedNames.allSatisfy { refinedURL($0, bundle: .main) != nil }
+    static func isRefinedActive(_ role: V5ArtworkRole, theme: V5Theme) -> Bool {
+        usesCompleteCandidateSet && usesCompleteRefinementSet && role != .texture && refinedNames.contains(role.name(for: theme))
+    }
     static func url(_ role: V5ArtworkRole, theme: V5Theme, bundle: Bundle = .main) -> URL? {
         if bundle.bundleURL == Bundle.main.bundleURL, usesCompleteCandidateSet,
            let candidate = candidateURL(role, theme: theme, bundle: bundle) {
+            if isRefinedActive(role, theme: theme),
+               let refinement = refinedURL(role.name(for: theme), bundle: bundle) {
+                return refinement
+            }
             return candidate
         }
         return bundle.url(forResource: role.name(for: theme), withExtension: "png", subdirectory: "V5Artwork")

@@ -180,6 +180,11 @@ enum ReportBuilder {
     /// PDF 元数据 Keywords 内写全量 contentHash（64 位 hex）＋档位码＋引擎口径版本。
     /// P0-4：Keywords 再加 personID=<uuid>（命书按人物 UUID 归属；文件名不动，G1 解析口径不变）。
     static func makePDF(for person: Person, tier: ReportTier = .professional) -> URL? {
+        makePDF(for: person, tier: tier, generatedAt: Date())
+    }
+
+    /// Internal date injection makes same-second export collision regression deterministic.
+    static func makePDF(for person: Person, tier: ReportTier, generatedAt: Date) -> URL? {
         let lines = lines(for: person, tier: tier)
         let hash = contentHash(lines: lines, tier: tier)
         let hashShort = String(hash.prefix(12))
@@ -194,8 +199,16 @@ enum ReportBuilder {
         let stampFormatter = DateFormatter()
         stampFormatter.dateFormat = "yyyyMMdd-HHmmss"
         stampFormatter.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
-        let stamp = stampFormatter.string(from: Date())
-        let url = FileManager.default.temporaryDirectory
+        let stamp = stampFormatter.string(from: generatedAt)
+        // Isolate the staging URL for every invocation, even if two owners have
+        // the same name, content, theme and timestamp. Preserve the public filename.
+        let fm = FileManager.default
+        let directory = fm.temporaryDirectory.appendingPathComponent("KanyuPDF-" + UUID().uuidString, isDirectory: true)
+        do { try fm.createDirectory(at: directory, withIntermediateDirectories: false) }
+        catch { return nil }
+        var published = false
+        defer { if !published { try? fm.removeItem(at: directory) } }
+        let url = directory
             .appendingPathComponent("命书-\(exportName(person.name))-\(tier.displayName)-\(stamp)-\(hashShort).pdf")
         // P0-4 fix: write the PDF in a single pass via CGPDFContext so /Keywords
         // lands in the file. UIGraphicsPDFRenderer drops Keywords, and PDFKit
@@ -247,6 +260,7 @@ enum ReportBuilder {
         do {
             let data = try Data(contentsOf: url)
             _ = try ReportExportArchive.save(data, fileName: url.lastPathComponent)
+            published = true
             return url
         } catch { return nil }
     }

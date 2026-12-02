@@ -26,6 +26,7 @@ jobs:
           python3 design/verify_web_source.py
           if [[ "$GITHUB_REF_NAME" == "gpt/v3-integrated-fidelity-20261202" ]]; then
             python3 design/v5/stage-theme-candidate.py --verify-tree
+            python3 design/v5/verify-refined-candidates.py
             python3 handoff/v3/recovered-20261202/verify.py
             python3 design/v3/verify-integrated-art.py
           fi
@@ -52,6 +53,7 @@ jobs:
             APP=build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app
             python3 design/v3/verify-integrated-art.py --bundle "$APP" | tee build/native-art-receipt.txt
             python3 design/v5/stage-theme-candidate.py --verify-tree --bundle "$APP" | tee -a build/native-art-receipt.txt
+            python3 design/v5/verify-refined-candidates.py --bundle "$APP" | tee -a build/native-art-receipt.txt
             exit 0
           fi
           python3 - <<'PY'
