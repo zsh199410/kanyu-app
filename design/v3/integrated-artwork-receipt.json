@@ -1,0 +1,10 @@
+{
+  "base": "15aab514375a33a9259ebb1f2144e95f483239a0",
+  "refinement": "bb0304ba85aa4b04d7168a29037942db83f180a5",
+  "archive": "b693b4735623c9f102c3723d3a328d0f2cd37fa8",
+  "themePNG": 60,
+  "refinementPNG": 30,
+  "archiveFiles": 85,
+  "resourcePins": 234,
+  "scope": "Exact existing blob reuse only; no visual approval, no formal IPA."
+}

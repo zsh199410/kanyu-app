@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "status": "CANDIDATE_NOT_VISUALLY_APPROVED",
+  "source_sheet": {
+    "path": "art/R00_source_sheet.png",
+    "sha256": "6849ec3cebac0fff9285d7995270823481fbeb617c0b6c9312318b6ec9af8b34",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "assets": [
+    {
+      "id": "R01_home_fan_chibi",
+      "kind": "generated independent illustration candidate",
+      "source": "R00_source_sheet.png",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "d53418093fbc23dd4cc7ed4c3c2acc8aa7695d25de028c8aee35d6ae021d4075",
+      "zero_alpha_fraction": 0.4532,
+      "upscaled": false,
+      "visual_approval": false,
+      "notes": "Alpha <=3 removed"
+    },
+    {
+      "id": "R02_home_lotus",
+      "kind": "generated independent illustration candidate",
+      "source": "R00_source_sheet.png",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "1ffccad2f23d4a6362fdb073d03b22533780cdbe2450144603e36aab2b281d3f",
+      "zero_alpha_fraction": 0.5234,
+      "upscaled": false,
+      "visual_approval": false,
+      "notes": "Alpha <=3 removed"
+    },
+    {
+      "id": "R03_home_plum_branch",
+      "kind": "generated independent illustration candidate",
+      "source": "R00_source_sheet.png",
+      "source_crop": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "cd4f3d919aa6fbe165038bc90693744872e27164d274e145f91e91a6f7b8b1d9",
+      "zero_alpha_fraction": 0.6151,
+      "upscaled": false,
+      "visual_approval": false,
+      "notes": "Alpha <=3 removed"
+    },
+    {
+      "id": "R04_home_career_peak",
+      "kind": "generated independent illustration candidate",
+      "source": "R00_source_sheet.png",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "777a9470eb66fa1618503a0f78ab4d9d32ac2cf5642cbda72bae77abcb1b22b8",
+      "zero_alpha_fraction": 0.2875,
+      "upscaled": false,
+      "visual_approval": false,
+      "notes": "Lower row: 12px edge alpha taper"
+    },
+    {
+      "id": "R05_ziwei_moon_pavilion",
+      "kind": "generated independent illustration candidate",
+      "source": "R00_source_sheet.png",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "0d26f3e1030cbcffb79306740ac06b1e33f16b3be09a54c2066b7f4e0e6c3967",
+      "zero_alpha_fraction": 0.225,
+      "upscaled": false,
+      "visual_approval": false,
+      "notes": "Lower row: 12px edge alpha taper"
+    },
+    {
+      "id": "R06_fengshui_interior",
+      "kind": "generated independent illustration candidate",
+      "source": "R00_source_sheet.png",
+      "source_crop": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "2fccdece0d5f44a73ade9c2a525402f15bb9fe576bd898330b503bfbb0db194d",
+      "zero_alpha_fraction": 0.2134,
+      "upscaled": false,
+      "visual_approval": false,
+      "notes": "Lower row: 12px edge alpha taper"
+    },
+    {
+      "id": "R07_cloud_corner_filigree",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R07_cloud_corner_filigree.svg",
+      "svg_sha256": "4814c6b35739c38a8140a892b5b0524e356b37fbbf39abae856bfc137674384b",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "b4e694c4b0c7b141521dac3945cc7dbb5328a357765577c8fd8c2f0803e65e33",
+      "zero_alpha_fraction": 0.9499,
+      "visual_approval": false
+    },
+    {
+      "id": "R08_nine_palace_overlay",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R08_nine_palace_overlay.svg",
+      "svg_sha256": "267452f5745562065952ab59861d3fa65685caeb6334b394d98009d1ec5eec3d",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "2fa2c8ec93a9469681200921301931a0dfde2d0509a0acd0debcf676d2f241ba",
+      "zero_alpha_fraction": 0.4316,
+      "visual_approval": false
+    },
+    {
+      "id": "R09_eight_direction_ring",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R09_eight_direction_ring.svg",
+      "svg_sha256": "0b49230c62a0c4be9a60930a55fa6fd0afc9a65414d7fffedd84ab5440067239",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "96e500b318d39aff5c8b05ee1363a1c54e639cc2be288493de153df4388061da",
+      "zero_alpha_fraction": 0.9545,
+      "visual_approval": false
+    },
+    {
+      "id": "R10_twentyfour_mountain_ring",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R10_twentyfour_mountain_ring.svg",
+      "svg_sha256": "70e8f30ca4eae3a2697c657d7c486b07bb43a5a6be3c1743915ead3b2175cd99",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "297072f277059a1ba09395a5641ecd50ed2107dfc4a91662e79f76849f7d5e95",
+      "zero_alpha_fraction": 0.9425,
+      "visual_approval": false
+    },
+    {
+      "id": "R11_compass_dial_blank",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R11_compass_dial_blank.svg",
+      "svg_sha256": "3b3b5602515d3432f1fde1482d5dbe7c2ee0328329112317c34e80ddd0d13d7f",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "22aedb8df0b23fce181ff4dd330babb642004cb05dcbeef1ba804d7fe1623a37",
+      "zero_alpha_fraction": 0.2613,
+      "visual_approval": false
+    },
+    {
+      "id": "R12_compass_needle",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R12_compass_needle.svg",
+      "svg_sha256": "126f960300071982c480ae3fae471155c694744a9fbe9cfb87480e6eb8dd8095",
+      "width": 256,
+      "height": 512,
+      "mode": "RGBA",
+      "sha256": "03bfb6f4dcb0204bad38b9da2616caf398042f19915d2cbde041df05f63db1b7",
+      "zero_alpha_fraction": 0.8044,
+      "visual_approval": false
+    },
+    {
+      "id": "R13_celestial_sparkles",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R13_celestial_sparkles.svg",
+      "svg_sha256": "e4f3285af2ada8b94be292c0a9db06908f02d2650d248adfa3eb5228c5ff0fc3",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "6724f14e71ee11b4025637fe7fddb55dd7252be85888468fe0a47b33c5de6b57",
+      "zero_alpha_fraction": 0.9955,
+      "visual_approval": false
+    },
+    {
+      "id": "R14_relation_diamond",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R14_relation_diamond.svg",
+      "svg_sha256": "44b5f91a5fbecfa39f5a7398bc751899cd2d26a7e308a191f913eaf9a40ba92f",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "5f1bd9087de4465187a6c5810340b61b5dc465e4a80642fdb3b615d5c8ae0ccf",
+      "zero_alpha_fraction": 0.9883,
+      "visual_approval": false
+    },
+    {
+      "id": "R15_celestial_inner_halo",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R15_celestial_inner_halo.svg",
+      "svg_sha256": "88fa549b3268e8600c996dabfdcea649b8231429c7d26ed6ed2a0899d2508de7",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "e39d6fc7a0f70b139dc92626bf947a988495bfb36e8fb657e5aec983deabbdd9",
+      "zero_alpha_fraction": 0.889,
+      "visual_approval": false
+    },
+    {
+      "id": "R16_pro_badge_outline",
+      "kind": "deterministic vector geometry",
+      "svg": "svg/R16_pro_badge_outline.svg",
+      "svg_sha256": "d06e3fc3a38f3f24c4001fa609463b49e1625e564536007de593a666dd5fe4d2",
+      "width": 640,
+      "height": 224,
+      "mode": "RGBA",
+      "sha256": "9a858b3e68da938cb872fd3ecf399632806adaf591602b9ccb4a2dcdad417927",
+      "zero_alpha_fraction": 0.1739,
+      "visual_approval": false
+    }
+  ],
+  "note": "6 generated crops plus 10 supplemental vector ornaments; no new counts added to original 80. No static sample scores or chart text. Native-size art crops; SVG raster copies 2x."
+}

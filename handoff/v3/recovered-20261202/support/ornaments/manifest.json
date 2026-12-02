@@ -1,0 +1,216 @@
+{
+  "status": "engineering vector candidates; not visual approval",
+  "count": 10,
+  "assets": [
+    {
+      "id": "O01_gilded_frame",
+      "size": [
+        1200,
+        480
+      ],
+      "alpha": true,
+      "transparent_pixels": 558458,
+      "files": [
+        {
+          "path": "01_svg/O01_gilded_frame.svg",
+          "sha256": "968edc3868c682b54726196ad31694bf4bacc44b29be63712745788676ae8a56",
+          "bytes": 1338
+        },
+        {
+          "path": "02_png/O01_gilded_frame.png",
+          "sha256": "27c8d864ae79af6d68bacbf94914029bba53bbc45b5fb10aa84b0ad92533ec4c",
+          "bytes": 22766
+        }
+      ]
+    },
+    {
+      "id": "O02_vermilion_seal_blank",
+      "size": [
+        168,
+        264
+      ],
+      "alpha": true,
+      "transparent_pixels": 1422,
+      "files": [
+        {
+          "path": "01_svg/O02_vermilion_seal_blank.svg",
+          "sha256": "dcaa5dbcf7f9542de079b4df3bad63d8fed0adb986037d79dc636a5a13f8a8f9",
+          "bytes": 510
+        },
+        {
+          "path": "02_png/O02_vermilion_seal_blank.png",
+          "sha256": "2dd99d1d00f4bbbcbde597aeba20900879be3b9125008c948f486473dc15369b",
+          "bytes": 13077
+        }
+      ]
+    },
+    {
+      "id": "O03_jade_action_blank",
+      "size": [
+        960,
+        200
+      ],
+      "alpha": true,
+      "transparent_pixels": 10829,
+      "files": [
+        {
+          "path": "01_svg/O03_jade_action_blank.svg",
+          "sha256": "f1b8067d014b52945ec9243f5abf0fdb5493c9a1e9daebbca187be1ea5ceac50",
+          "bytes": 512
+        },
+        {
+          "path": "02_png/O03_jade_action_blank.png",
+          "sha256": "a7b2ddded0e92dfd4b9ba94d4cd03599a581fefc1cce61071afe5a2042e58119",
+          "bytes": 31498
+        }
+      ]
+    },
+    {
+      "id": "O04_gold_action_blank",
+      "size": [
+        960,
+        200
+      ],
+      "alpha": true,
+      "transparent_pixels": 10829,
+      "files": [
+        {
+          "path": "01_svg/O04_gold_action_blank.svg",
+          "sha256": "0985daf4375f916bc03b885010d35ad738d22200ef34850037b50ee1e7244e72",
+          "bytes": 411
+        },
+        {
+          "path": "02_png/O04_gold_action_blank.png",
+          "sha256": "6debb131cf72208cfb2dcff030356508e02d1811a7231fb3d3edbec5f8806d2d",
+          "bytes": 34389
+        }
+      ]
+    },
+    {
+      "id": "O05_celestial_panel_blank",
+      "size": [
+        1200,
+        680
+      ],
+      "alpha": true,
+      "transparent_pixels": 5760,
+      "files": [
+        {
+          "path": "01_svg/O05_celestial_panel_blank.svg",
+          "sha256": "bf07e805b3fcfbe8654658a2463ee942bf24be68cb9e21fd5783bc159b1366ae",
+          "bytes": 659
+        },
+        {
+          "path": "02_png/O05_celestial_panel_blank.png",
+          "sha256": "4ec03879ac19769464372dabdbc80c0fa4db0a890ef147346b4f53bcd061d2a9",
+          "bytes": 125920
+        }
+      ]
+    },
+    {
+      "id": "O06_bronze_panel_blank",
+      "size": [
+        1200,
+        680
+      ],
+      "alpha": true,
+      "transparent_pixels": 5760,
+      "files": [
+        {
+          "path": "01_svg/O06_bronze_panel_blank.svg",
+          "sha256": "981f1a5e5949c81fd702d086a23c76ea558762afd596aaaccf386a8fb8866cc1",
+          "bytes": 518
+        },
+        {
+          "path": "02_png/O06_bronze_panel_blank.png",
+          "sha256": "03dcb264099a6ceea086bccc014b86c93fe1e0a7ab68d4cdaeb04c3ca94bec4c",
+          "bytes": 67298
+        }
+      ]
+    },
+    {
+      "id": "O07_celestial_ring_decoration",
+      "size": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "transparent_pixels": 1007568,
+      "files": [
+        {
+          "path": "01_svg/O07_celestial_ring_decoration.svg",
+          "sha256": "d440ed18b9bff03ff021e27d4d7be67590a5cd7897786a7430b600deb79ea227",
+          "bytes": 8792
+        },
+        {
+          "path": "02_png/O07_celestial_ring_decoration.png",
+          "sha256": "fe94cb2b7297effdcdf65c8e14d592b739f508d51d2564f3ead2b55c43c9bd53",
+          "bytes": 138361
+        }
+      ]
+    },
+    {
+      "id": "O08_selected_palace_overlay",
+      "size": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "transparent_pixels": 997666,
+      "files": [
+        {
+          "path": "01_svg/O08_selected_palace_overlay.svg",
+          "sha256": "18db91b1b348f73ba96134e9819463f666efbdc1668dc01dc2b08821fbafaaae",
+          "bytes": 621
+        },
+        {
+          "path": "02_png/O08_selected_palace_overlay.png",
+          "sha256": "9fd96ac1339a4d431ea175e81e351665121a3f94a8bdfc3c84c3b16c84a8c976",
+          "bytes": 25953
+        }
+      ]
+    },
+    {
+      "id": "O09_gold_diamond_rule",
+      "size": [
+        960,
+        40
+      ],
+      "alpha": true,
+      "transparent_pixels": 38048,
+      "files": [
+        {
+          "path": "01_svg/O09_gold_diamond_rule.svg",
+          "sha256": "623d6a8d307bd2864ab7c2f0fbfd530849bafba205ad5f74ad5b0ce68e70f5b2",
+          "bytes": 489
+        },
+        {
+          "path": "02_png/O09_gold_diamond_rule.png",
+          "sha256": "0733c84a66e2f339d3c74a8611c476ce5f1eec4d806bfea8d70c70690c88a08a",
+          "bytes": 863
+        }
+      ]
+    },
+    {
+      "id": "O10_paper_grain_tile",
+      "size": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "transparent_pixels": 1043008,
+      "files": [
+        {
+          "path": "01_svg/O10_paper_grain_tile.svg",
+          "sha256": "8566a697b99020534a385667c9475ab02d739a2b1de65b58e045355199b3243f",
+          "bytes": 79827
+        },
+        {
+          "path": "02_png/O10_paper_grain_tile.png",
+          "sha256": "8ee6085cd27e1041ac59046fc7fd9154ce6aea3b290e571f7bb599aaf42530ce",
+          "bytes": 42310
+        }
+      ]
+    }
+  ]
+}

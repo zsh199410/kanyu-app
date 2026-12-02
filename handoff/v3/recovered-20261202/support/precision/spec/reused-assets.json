@@ -1,0 +1,683 @@
+{
+  "status": "Existing original icon candidates, not newly generated or visually approved",
+  "files": [
+    {
+      "path": "reused/icons/ai.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/ai.svg",
+      "sha256": "0687667c6b76507c1e991cdad5486c51021e3b7d6375f83b03c8698234d34ecc"
+    },
+    {
+      "path": "reused/icons/archive.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/archive.svg",
+      "sha256": "aa2d177e0e71ec3106ed5980c1344154956cfb94d27ab6ad8e6d4d3b56e05b77"
+    },
+    {
+      "path": "reused/icons/back.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/back.svg",
+      "sha256": "0024ed76c0066365c67fbfb229c1fc6a4e91ccf876635c30ecd0bafe12cb10b0"
+    },
+    {
+      "path": "reused/icons/backup.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/backup.svg",
+      "sha256": "a459b51725c5789e2f6e7c816ab4f2ee0d280682ca9cd55fbc6115c3c770e8de"
+    },
+    {
+      "path": "reused/icons/bazi.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/bazi.svg",
+      "sha256": "317dab2c39f2e3870623823a627932146f7ef8de0106d2c0ff3877aa8c964a7d"
+    },
+    {
+      "path": "reused/icons/book.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/book.svg",
+      "sha256": "f529e3db8e0ee313eb969e7561b3d5f4ab7020afcc87269883afb9cb2cc16f74"
+    },
+    {
+      "path": "reused/icons/branch.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/branch.svg",
+      "sha256": "db63667af2baa5b57a234963fbfc711ea0e53ebb93f1e16dc66c63ed3f5a4a0b"
+    },
+    {
+      "path": "reused/icons/building.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/building.svg",
+      "sha256": "113bb3d81b430d03999aeb9d5df25c1657eea1e1239fd51dc107d8e9ca3b996c"
+    },
+    {
+      "path": "reused/icons/calendar.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/calendar.svg",
+      "sha256": "c70e90a192a430eba249d60b645a8e69d8d33d4da493fb6e650299fe4f22206b"
+    },
+    {
+      "path": "reused/icons/career.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/career.svg",
+      "sha256": "d1cc08736963d1e45d47c5f84d8a6b4c7a73ace70e1abda558dd9cc6a018495f"
+    },
+    {
+      "path": "reused/icons/check.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/check.svg",
+      "sha256": "d78a680886926617b53d14a9a6031dd224942dae06f116f330e5b84a45a340c2"
+    },
+    {
+      "path": "reused/icons/chevron.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/chevron.svg",
+      "sha256": "2c9e1bc88bb5d720f8e2504a936a229f5d6198c5d28a9e75068b82fe2e150cb0"
+    },
+    {
+      "path": "reused/icons/cloud.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/cloud.svg",
+      "sha256": "54fb4e88e11095d5cf6f938a8a87db8630feeb30fc0f1947586061c39a702947"
+    },
+    {
+      "path": "reused/icons/compare.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/compare.svg",
+      "sha256": "4051bf1cf368a6011d13e97d5fbd71a56b40932ff7eaf311d7d3d8158b5a4f47"
+    },
+    {
+      "path": "reused/icons/compass.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/compass.svg",
+      "sha256": "1e4fbc8d8d5e161cb62589c192831515d81e804ede161c532242f82481865f8b"
+    },
+    {
+      "path": "reused/icons/copy.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/copy.svg",
+      "sha256": "0683ae8a1ee591b68f7a12e0ec97addca3f05e8cab9ac58c8521addb95410671"
+    },
+    {
+      "path": "reused/icons/database.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/database.svg",
+      "sha256": "344970382c155f28d74db7374de3759005adfa3f9cd05369ce91b51c7fc76fbd"
+    },
+    {
+      "path": "reused/icons/edit.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/edit.svg",
+      "sha256": "35c7939431174921e47622bbd45e2fe6bb10374f8e182c67576548031ea07f21"
+    },
+    {
+      "path": "reused/icons/export.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/export.svg",
+      "sha256": "f436690df8e625106b4d178cae49ed87c7404b7840e9238c4f4de66e09581e59"
+    },
+    {
+      "path": "reused/icons/favorites.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/favorites.svg",
+      "sha256": "3b2223d3c864f71a7fe88893fe3af8349e02976284fb0d6871014f2102219a0c"
+    },
+    {
+      "path": "reused/icons/fengshui.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/fengshui.svg",
+      "sha256": "732f9a0d731659923a2851284f2298465b258e89b1894a63049393c30d425062"
+    },
+    {
+      "path": "reused/icons/fortune.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/fortune.svg",
+      "sha256": "1a4ec18ec8598a9fb82c372dcf58eb373bc43ccae137e2edd7e90109e4e697b3"
+    },
+    {
+      "path": "reused/icons/general.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/general.svg",
+      "sha256": "825e870783ee81ef00dea902ae59c8305a63ad85c2b188280fbcc4c620662dfa"
+    },
+    {
+      "path": "reused/icons/history.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/history.svg",
+      "sha256": "da915a13ce68f4f23e5b05fd17e73a029bde6b3b4d0a576969a2404988a2b176"
+    },
+    {
+      "path": "reused/icons/home.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/home.svg",
+      "sha256": "82f8247b0a2b3ad1d96322e9d4249448788e1d5690a14ffceae51a4a8cb9dbea"
+    },
+    {
+      "path": "reused/icons/improvement.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/improvement.svg",
+      "sha256": "cc027f575187372f8fe3debeb8f4f26a94755fd09a4ba06665e859678a3d726c"
+    },
+    {
+      "path": "reused/icons/info.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/info.svg",
+      "sha256": "b665674d5f8d5a306e0689436cb3a353cbd39c44e728f8bfb0a9d832cdacf603"
+    },
+    {
+      "path": "reused/icons/layers.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/layers.svg",
+      "sha256": "584bd16b7ebd6da473155e71d0de7d299a53e86d8ec4c784c10d5abc0925b653"
+    },
+    {
+      "path": "reused/icons/location.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/location.svg",
+      "sha256": "6f5f9fd6fb18f6786d9aa2d2b62cbdda376926d5e2a9e29b047d07d79b69aac7"
+    },
+    {
+      "path": "reused/icons/more.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/more.svg",
+      "sha256": "04c233915975292f21324e2d6fa1a47dc23fe81e5d36ceab62e479e310a6502d"
+    },
+    {
+      "path": "reused/icons/palm.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/palm.svg",
+      "sha256": "a2aeda9d7b03ed1decd1cfbb94078abdeded1e3dc1a471597d38ecc07be8aed4"
+    },
+    {
+      "path": "reused/icons/pdf.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/pdf.svg",
+      "sha256": "e721b348419236c8a055155c92a76935bb332348302a2b566f179839fff0b36c"
+    },
+    {
+      "path": "reused/icons/poster.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/poster.svg",
+      "sha256": "62bce843e18d6e3c9706980ff52e5d4e54ba7d12557fdbdd2523f8af7e0ac42b"
+    },
+    {
+      "path": "reused/icons/profile.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/profile.svg",
+      "sha256": "ceda47a08d407b4171a287968f751b335422134014b9440cf4e786561cbfba20"
+    },
+    {
+      "path": "reused/icons/prompt.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/prompt.svg",
+      "sha256": "596f98b6e6c45cd7327b567f13c105a0a20db92231185e1836fee24f2ef6c992"
+    },
+    {
+      "path": "reused/icons/qimen.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/qimen.svg",
+      "sha256": "eae52cc5bb0c14f443b1258a92216f1c83bdabe862f711e2eceddc6d730257e4"
+    },
+    {
+      "path": "reused/icons/relationship.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/relationship.svg",
+      "sha256": "c04835ee224585df811ffb822ec51e3fb21f0790a30de96236386afb47867a4f"
+    },
+    {
+      "path": "reused/icons/report.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/report.svg",
+      "sha256": "a3973caf30117662f6b59beee9d61f2a99479067b1118fc64351652b62c28ecd"
+    },
+    {
+      "path": "reused/icons/route.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/route.svg",
+      "sha256": "3f69405e78ac96b63dcfcbe9cc7d22d57e2e929b07cb4a64c07b2c0aba6156e3"
+    },
+    {
+      "path": "reused/icons/save.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/save.svg",
+      "sha256": "51ee9309a88fbbf1dfc892c38715e7114decec7fc9f29684333811c90addd8fe"
+    },
+    {
+      "path": "reused/icons/search.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/search.svg",
+      "sha256": "c25a48beb6c2292032d681600fe72efad68f3c268d892144f0f50fbb137afca7"
+    },
+    {
+      "path": "reused/icons/settings.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/settings.svg",
+      "sha256": "e1c4d30ea8e1249ed8bd0d01d525ef4d8a29eb3cbc4643fee0886777126fbba7"
+    },
+    {
+      "path": "reused/icons/share.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/share.svg",
+      "sha256": "9cc06f3f61b281268e6b1555e1b2c3ce1b5268d7b90ce03ef5f5cec8f7e9b1ea"
+    },
+    {
+      "path": "reused/icons/shield.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/shield.svg",
+      "sha256": "b4ec9937108b824c80609005ade3892d9bbbe97cf6239034c9c5e9dc6cbe3120"
+    },
+    {
+      "path": "reused/icons/shop.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/shop.svg",
+      "sha256": "ef7317911698da6c2c6175c157486e64e5f94eba72d9982e325abb21a298ed56"
+    },
+    {
+      "path": "reused/icons/star.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/star.svg",
+      "sha256": "656db3f687bb38cccbd8d8ff47e4bdfc1250d42e019bacb7dcbb7e89dcf2aae8"
+    },
+    {
+      "path": "reused/icons/sun.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/sun.svg",
+      "sha256": "c0082bded67200e1fe21de4af0b72bedf9c9fbadc804739586f627ae9570bc2f"
+    },
+    {
+      "path": "reused/icons/switch.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/switch.svg",
+      "sha256": "65d0c5d2b8bb3f11cbb76ebbd8cb5e8fbd1dc43bbd10e0b9ec5b6f40cb29d0d5"
+    },
+    {
+      "path": "reused/icons/ai@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/ai@3x.png",
+      "sha256": "34e78a211de4159152a7eb50c400a8d622b23541bbdc7fceeb1b5b3618cd5056"
+    },
+    {
+      "path": "reused/icons/archive@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/archive@3x.png",
+      "sha256": "c2f136b48b7a909675720ffa40ad7fd87f929086bfa59200f20529738fde3cf9"
+    },
+    {
+      "path": "reused/icons/back@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/back@3x.png",
+      "sha256": "91238eb80f352824111a1c817bb605129f1a2c9ca6b1efa07314d9902340e3a2"
+    },
+    {
+      "path": "reused/icons/backup@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/backup@3x.png",
+      "sha256": "2e07a150eb25d91181038d128990d0a5072f3ad55be7d69a4e9141b453da02fd"
+    },
+    {
+      "path": "reused/icons/bazi@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/bazi@3x.png",
+      "sha256": "03fd2628fd6a2c56e8cea6762daccb92f58952183d58dc56d74c522f5f4fe58a"
+    },
+    {
+      "path": "reused/icons/book@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/book@3x.png",
+      "sha256": "0715eb5c706b69d1535749f75f5d84c9671bfe0695b6e7b62da0394d0a519850"
+    },
+    {
+      "path": "reused/icons/branch@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/branch@3x.png",
+      "sha256": "11ec542d3c59aee6f698393a04ebcc2d50afdc1c2612bb51ab1e11278341a8ee"
+    },
+    {
+      "path": "reused/icons/building@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/building@3x.png",
+      "sha256": "ea13ace60a82039928d3d4d3729cc3b3373a49a186992c6fe6353cabc6cb600a"
+    },
+    {
+      "path": "reused/icons/calendar@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/calendar@3x.png",
+      "sha256": "e9868aa44e33b9b61644c76a60c790363ea012e89955a85b198dc74126ac9882"
+    },
+    {
+      "path": "reused/icons/career@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/career@3x.png",
+      "sha256": "3a2f3cc46554e60e00ae8cccf730b322c4e6de3f1b162e25bb26501b873a7e6f"
+    },
+    {
+      "path": "reused/icons/check@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/check@3x.png",
+      "sha256": "8119ceb3f41e3fe57d61194a320858c0440ff1863a054bbd91803e0de6fe7a6c"
+    },
+    {
+      "path": "reused/icons/chevron@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/chevron@3x.png",
+      "sha256": "b41819a5685184f68b867435c2b401aa6f2dc0d923a6d07d36e03087b4749699"
+    },
+    {
+      "path": "reused/icons/cloud@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/cloud@3x.png",
+      "sha256": "5a1a7160e7c621fe1bf05d7cb613a7c063300e4300db9b258f39a320fe8dfb0a"
+    },
+    {
+      "path": "reused/icons/compare@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/compare@3x.png",
+      "sha256": "8bde4f81bd07c08de8963f3a762e94b9c0ea55de2dbbad0c0cf8b1313803053a"
+    },
+    {
+      "path": "reused/icons/compass@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/compass@3x.png",
+      "sha256": "ec9e1e5dbf2e94090f16e2691594e797ebf537b275b26c3d2dc455a580994f0c"
+    },
+    {
+      "path": "reused/icons/copy@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/copy@3x.png",
+      "sha256": "8d345960873b641132accb7f15b3e60993e62b33a249f169add5650d43fe29b7"
+    },
+    {
+      "path": "reused/icons/database@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/database@3x.png",
+      "sha256": "b82737a7963f9ca9b005ea971246916589ae305fb7c7e37c1ec3739b237d0db9"
+    },
+    {
+      "path": "reused/icons/edit@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/edit@3x.png",
+      "sha256": "8e2049d5e863786886c62155a07ddac90e99e8acaa9c0feb8aac2cd902fa1424"
+    },
+    {
+      "path": "reused/icons/export@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/export@3x.png",
+      "sha256": "c140095fe12b10cb9dc17617ef0da9cdb4d98644433bc3f9ad544be002f9d45f"
+    },
+    {
+      "path": "reused/icons/favorites@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/favorites@3x.png",
+      "sha256": "b71ecc26334ff577ba99c86fef4c45b40c04de8a9d374fe4127ca2f9d9ce311b"
+    },
+    {
+      "path": "reused/icons/fengshui@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/fengshui@3x.png",
+      "sha256": "caa8241f8b39f2a586b632a093690bd389c39439e4c3a4602596c4f45cb11e76"
+    },
+    {
+      "path": "reused/icons/fortune@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/fortune@3x.png",
+      "sha256": "d85e4fa1c5ea87d8d7a48df940172ff89005f1eac1efe4dca30f3969e8658aca"
+    },
+    {
+      "path": "reused/icons/general@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/general@3x.png",
+      "sha256": "8716a3797c85d944bf2e3c893dc1e7a489b3d7e09b7fc4d9b33fef66c1165558"
+    },
+    {
+      "path": "reused/icons/history@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/history@3x.png",
+      "sha256": "2bf4dfef801333521883166194d29581b5fd3b423eb61daa83296c81ed5dc13c"
+    },
+    {
+      "path": "reused/icons/home@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/home@3x.png",
+      "sha256": "3010999091c55db3f63b9b49445891a86de2254fa58adb689e1c58085dfb1ec2"
+    },
+    {
+      "path": "reused/icons/improvement@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/improvement@3x.png",
+      "sha256": "78cd422fe61ad8f3de14c09a6e80bb47f41588fb80bb90cf4322b2c6dc3adfdd"
+    },
+    {
+      "path": "reused/icons/info@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/info@3x.png",
+      "sha256": "cedb17062e1330b06844e5ba7e74b40589d28a5576368af7688d88a47be93031"
+    },
+    {
+      "path": "reused/icons/layers@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/layers@3x.png",
+      "sha256": "f4501b107f21035ffa6dbbd18a018ecd6177da7e5d16a970ac9c78aaf38a92e9"
+    },
+    {
+      "path": "reused/icons/location@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/location@3x.png",
+      "sha256": "f3f16e91db744f5a2939da5bd0045edd7150c4977ea42741f04b279391c61b26"
+    },
+    {
+      "path": "reused/icons/more@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/more@3x.png",
+      "sha256": "7fa9288a4e83e6ec9cf4afe4a95e0cde5298817733bf24e24b02116e318720fb"
+    },
+    {
+      "path": "reused/icons/palm@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/palm@3x.png",
+      "sha256": "00b18e9c5e80c20ad0992fe2a02b39d8e888d75c9f3d9b8f1239c91e1eba496d"
+    },
+    {
+      "path": "reused/icons/pdf@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/pdf@3x.png",
+      "sha256": "946910405123a3280dd1f9b996b743a91eb68314cbae3a06326039f48a2c4d7e"
+    },
+    {
+      "path": "reused/icons/poster@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/poster@3x.png",
+      "sha256": "5137008d05889a606f1495b57b5d2d66e56303c1a2a14624e6ed73b5ed38bdeb"
+    },
+    {
+      "path": "reused/icons/profile@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/profile@3x.png",
+      "sha256": "1686bcbb0210009970741f72cbabc654f278ee4ea5d8b4b011188e85af94de94"
+    },
+    {
+      "path": "reused/icons/prompt@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/prompt@3x.png",
+      "sha256": "de3489fdef5f17efc3af52d6b0664342c2a0916ccd81a287ee4233d2a95104a6"
+    },
+    {
+      "path": "reused/icons/qimen@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/qimen@3x.png",
+      "sha256": "1644020df79a7a34795f812d76ee2626a3c1f95b45ea0458ebc0a86fce27a832"
+    },
+    {
+      "path": "reused/icons/relationship@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/relationship@3x.png",
+      "sha256": "0543ebd2167983c91fd04a440a4585113b5f61afabadf6c43d3f08c86b73ad66"
+    },
+    {
+      "path": "reused/icons/report@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/report@3x.png",
+      "sha256": "c280cc1b326e8d8d3b6742b15439bd0e80b8a98bd7ae9f5ad3e06bad7397ea5c"
+    },
+    {
+      "path": "reused/icons/route@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/route@3x.png",
+      "sha256": "28fea4444fa33d005b8e73d6f332b4fac9a7922d8e768167336ab610f2651455"
+    },
+    {
+      "path": "reused/icons/save@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/save@3x.png",
+      "sha256": "363d3eb90dc39ba757247c822c8522b191fbe8007f1bb3ece1eabf2f65db0e0f"
+    },
+    {
+      "path": "reused/icons/search@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/search@3x.png",
+      "sha256": "61f7c55a8f293451e2a1ba06362f391aa4df5aa05892a0ce37c3c4579c404385"
+    },
+    {
+      "path": "reused/icons/settings@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/settings@3x.png",
+      "sha256": "5dc710ffb4fe85a479be9be688742ba777e53283924ac35281af28c17be47164"
+    },
+    {
+      "path": "reused/icons/share@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/share@3x.png",
+      "sha256": "185dd2fba284de586921184054dd4f12b38b0c7a726008a5aa527b86fb756415"
+    },
+    {
+      "path": "reused/icons/shield@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/shield@3x.png",
+      "sha256": "af9bc9c4915f37776b9dbec2679ffd762fd1da690da4c4542c517b272bfa2e72"
+    },
+    {
+      "path": "reused/icons/shop@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/shop@3x.png",
+      "sha256": "602617b9f287d8432990404a97f649f56e0f2c7f154cf01c479d1303a10ccb28"
+    },
+    {
+      "path": "reused/icons/star@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/star@3x.png",
+      "sha256": "a401b637685bde5378d1e5bded89802cdd1f8cb593a10b148883f0ffad6e2b79"
+    },
+    {
+      "path": "reused/icons/sun@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/sun@3x.png",
+      "sha256": "ec7f36667760bfc2fc140aac064d3906da9fc165bda0009cdba81fe764767617"
+    },
+    {
+      "path": "reused/icons/switch@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/switch@3x.png",
+      "sha256": "abda4c878d9bca036cc959079b9cac3201c75296654481ec4d63eedf47bbc2e1"
+    },
+    {
+      "path": "reused/icons/time@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/time@3x.png",
+      "sha256": "466dd529bfa2573e82a046af671f9b4e345968fdea29a7d1db0488421bffbfa0"
+    },
+    {
+      "path": "reused/icons/tools@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/tools@3x.png",
+      "sha256": "e6afe5467e4f07c2149dc1f1aa1838e4c8a7bcd6e48e00af6390ce3f14cfb8a6"
+    },
+    {
+      "path": "reused/icons/topic@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/topic@3x.png",
+      "sha256": "6ef62bf289e5778eecf42ed024473979a2364de8de47fbdc6efb8c61ae0aa1ac"
+    },
+    {
+      "path": "reused/icons/voice@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/voice@3x.png",
+      "sha256": "da0310bad3cca032a5e3117eee6e9233add826b50c63fb646fb004ce0559ca71"
+    },
+    {
+      "path": "reused/icons/warning@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/warning@3x.png",
+      "sha256": "495e47146b800965af8838f8d178b9ad9c4121e66268d54f10ffe75e1a5ab371"
+    },
+    {
+      "path": "reused/icons/wealth@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/wealth@3x.png",
+      "sha256": "a2b32b9fc9317ba67c1aafe0cc43a85a39ad68b5186a975daef5ae1fb06a06fe"
+    },
+    {
+      "path": "reused/icons/wellness@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/wellness@3x.png",
+      "sha256": "6e06277a5dfc489ab4c12537eb89ad24cf56291fe9e11624ce6e669d938cad23"
+    },
+    {
+      "path": "reused/icons/ziwei@3x.png",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/template_png/ziwei@3x.png",
+      "sha256": "300c3524e8efc335222ea4db69a3051e4b6e49114ee0e59a76e647ca50ebbb98"
+    },
+    {
+      "path": "reused/icons/time.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/time.svg",
+      "sha256": "e672c96ff5b6177ac1405c0395f0d196bcaaacb16c105e23fd23006825fcb5a6"
+    },
+    {
+      "path": "reused/icons/tools.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/tools.svg",
+      "sha256": "7b763e7ffe6144b6ad3b4f8834426f2ab48552b420ba40d0497f45feaef6dc9e"
+    },
+    {
+      "path": "reused/icons/topic.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/topic.svg",
+      "sha256": "5e0ff52cc4735a83a3f648050fb491b5c4aa034e41799abf27951274396aa654"
+    },
+    {
+      "path": "reused/icons/voice.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/voice.svg",
+      "sha256": "998fcf69708dff2df2de56ab871aafe00bc8f7169dcd5bdd822f82212685a42b"
+    },
+    {
+      "path": "reused/icons/warning.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/warning.svg",
+      "sha256": "1dbd6f64b9b2101a0f3ff47076e08e0b6c819049352ad226c807170bcf3cd747"
+    },
+    {
+      "path": "reused/icons/wealth.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/wealth.svg",
+      "sha256": "7d9b7f23d221ecdb4600d92cb36547c26f64da38f3dbb8b12d8abe9f8507abaa"
+    },
+    {
+      "path": "reused/icons/wellness.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/wellness.svg",
+      "sha256": "1d752f72c805602214f42e604c1e20e819268bf264461febc7822d393fe5d914"
+    },
+    {
+      "path": "reused/icons/ziwei.svg",
+      "source_zip": "Kanyu_V3_09_New_Art_and_Icons.zip",
+      "source_entry": "07_candidate_assets/icon/ziwei.svg",
+      "sha256": "639755c7cb3ca75642f3589973dbd4d560b5069c829d8ceee19e028fbd6c48a6"
+    },
+    {
+      "path": "reused/brand/AppIcon.png",
+      "source_zip": "Kanyu_V3_04_Existing_Art.zip",
+      "source_entry": "03_existing_assets/AppIcon.png",
+      "sha256": "763e644e79e83e79f5d6c0c12827a4abd3557b7059bbf0c2d43edb4edbf594a8"
+    }
+  ]
+}

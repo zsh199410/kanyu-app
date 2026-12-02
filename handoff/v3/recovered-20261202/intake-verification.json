@@ -1,0 +1,381 @@
+{
+  "status": "LOCAL_INTAKE_VERIFIED_NOT_PUSHED_NOT_RELEASE_APPROVED",
+  "last_verified_remote_base": "b99a65c1a14a58d16d95dc6de021cce94a03507c",
+  "archives": [
+    {
+      "file": "Sansu_V3_Locked_References_20261201.zip",
+      "bytes": 1838198,
+      "sha256": "73851378d0825978d1a6c1e52235043a50f541c6e53dabce9b433ad3048ae8fc",
+      "members": 7,
+      "crc": "PASS"
+    },
+    {
+      "file": "Sansu_V3_Ornament_Effects.zip",
+      "bytes": 599785,
+      "sha256": "7ee355d126fbb4f1ccdf5ae7c007f03c1126f0c1bacba05e355e3b88143c30bf",
+      "members": 25,
+      "crc": "PASS"
+    },
+    {
+      "file": "Sansu_V3_Precision_Production.zip",
+      "bytes": 10795460,
+      "sha256": "38dde8452beee6ffee78e8da7036418db83c44097ca5b546922a299b969441f8",
+      "members": 158,
+      "crc": "PASS"
+    },
+    {
+      "file": "Sansu_V3_Reference_Closure.zip",
+      "bytes": 6005814,
+      "sha256": "583baf5833248d5fab1155f5b1bc6ebcb0a7b63b9044ef76adb1fb379bc86f73",
+      "members": 16,
+      "crc": "PASS"
+    }
+  ],
+  "source_members": 206,
+  "sha256sum_entries_verified": 176,
+  "png_decoded": 90,
+  "jpeg_decoded": 12,
+  "svg_parsed": 76,
+  "individual_rgba_candidates": 30,
+  "independent_precision_png": 20,
+  "ornament_png": 10,
+  "geometry_test": "PASS: 17/17 independent geometry checks; Foundation only, not iOS UI validation",
+  "swift_syntax_parse": "PASS (Linux Swift parser only)",
+  "assets": [
+    {
+      "id": "R01_home_fan_chibi",
+      "path": "candidates/precision/png/R01_home_fan_chibi.png",
+      "sha256": "d53418093fbc23dd4cc7ed4c3c2acc8aa7695d25de028c8aee35d6ae021d4075",
+      "git_blob_sha1": "021edbc89a7f5cc6198bd97edca47254bfcd03ce",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 118792,
+      "alpha_zero_fraction": 0.453156,
+      "visual_approval": false
+    },
+    {
+      "id": "R02_home_lotus",
+      "path": "candidates/precision/png/R02_home_lotus.png",
+      "sha256": "1ffccad2f23d4a6362fdb073d03b22533780cdbe2450144603e36aab2b281d3f",
+      "git_blob_sha1": "cba83883d957a8954ac95e051a69c3e13d6f11f8",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 137198,
+      "alpha_zero_fraction": 0.523369,
+      "visual_approval": false
+    },
+    {
+      "id": "R03_home_plum_branch",
+      "path": "candidates/precision/png/R03_home_plum_branch.png",
+      "sha256": "cd4f3d919aa6fbe165038bc90693744872e27164d274e145f91e91a6f7b8b1d9",
+      "git_blob_sha1": "af99a14859b1cfb453db75b70733a5e5a56424ff",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 161235,
+      "alpha_zero_fraction": 0.615063,
+      "visual_approval": false
+    },
+    {
+      "id": "R04_home_career_peak",
+      "path": "candidates/precision/png/R04_home_career_peak.png",
+      "sha256": "777a9470eb66fa1618503a0f78ab4d9d32ac2cf5642cbda72bae77abcb1b22b8",
+      "git_blob_sha1": "6aa03c03b528ec0063f452bad921fc42c7f966a4",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 75365,
+      "alpha_zero_fraction": 0.287495,
+      "visual_approval": false
+    },
+    {
+      "id": "R05_ziwei_moon_pavilion",
+      "path": "candidates/precision/png/R05_ziwei_moon_pavilion.png",
+      "sha256": "0d26f3e1030cbcffb79306740ac06b1e33f16b3be09a54c2066b7f4e0e6c3967",
+      "git_blob_sha1": "27e409e4d04088d3a8bb5bb9c4f631d4d70cc9ab",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 58991,
+      "alpha_zero_fraction": 0.225033,
+      "visual_approval": false
+    },
+    {
+      "id": "R06_fengshui_interior",
+      "path": "candidates/precision/png/R06_fengshui_interior.png",
+      "sha256": "2fccdece0d5f44a73ade9c2a525402f15bb9fe576bd898330b503bfbb0db194d",
+      "git_blob_sha1": "663cd2d1b15e32fc2af46c7479d8d67614757a80",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 55945,
+      "alpha_zero_fraction": 0.213413,
+      "visual_approval": false
+    },
+    {
+      "id": "R07_cloud_corner_filigree",
+      "path": "candidates/precision/png/R07_cloud_corner_filigree.png",
+      "sha256": "b4e694c4b0c7b141521dac3945cc7dbb5328a357765577c8fd8c2f0803e65e33",
+      "git_blob_sha1": "72b9f78327c2b13090239b62a5f82ea045abcfa8",
+      "width": 512,
+      "height": 512,
+      "transparent_pixels": 249018,
+      "alpha_zero_fraction": 0.949928,
+      "visual_approval": false
+    },
+    {
+      "id": "R08_nine_palace_overlay",
+      "path": "candidates/precision/png/R08_nine_palace_overlay.png",
+      "sha256": "2fa2c8ec93a9469681200921301931a0dfde2d0509a0acd0debcf676d2f241ba",
+      "git_blob_sha1": "059872b44f133ade6eaf3f608163a5b859354836",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 452616,
+      "alpha_zero_fraction": 0.431648,
+      "visual_approval": false
+    },
+    {
+      "id": "R09_eight_direction_ring",
+      "path": "candidates/precision/png/R09_eight_direction_ring.png",
+      "sha256": "96e500b318d39aff5c8b05ee1363a1c54e639cc2be288493de153df4388061da",
+      "git_blob_sha1": "ce6da2c3fe0e5079f1ea264d2eb8b8fc277eb73d",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 1000885,
+      "alpha_zero_fraction": 0.954518,
+      "visual_approval": false
+    },
+    {
+      "id": "R10_twentyfour_mountain_ring",
+      "path": "candidates/precision/png/R10_twentyfour_mountain_ring.png",
+      "sha256": "297072f277059a1ba09395a5641ecd50ed2107dfc4a91662e79f76849f7d5e95",
+      "git_blob_sha1": "efcd43c355dc14ae12a7eb6164628da522524ec1",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 988325,
+      "alpha_zero_fraction": 0.94254,
+      "visual_approval": false
+    },
+    {
+      "id": "R11_compass_dial_blank",
+      "path": "candidates/precision/png/R11_compass_dial_blank.png",
+      "sha256": "22aedb8df0b23fce181ff4dd330babb642004cb05dcbeef1ba804d7fe1623a37",
+      "git_blob_sha1": "48a7c092191336e0f116bbd8e6686b1dcdcd5b61",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 273984,
+      "alpha_zero_fraction": 0.261292,
+      "visual_approval": false
+    },
+    {
+      "id": "R12_compass_needle",
+      "path": "candidates/precision/png/R12_compass_needle.png",
+      "sha256": "03bfb6f4dcb0204bad38b9da2616caf398042f19915d2cbde041df05f63db1b7",
+      "git_blob_sha1": "b77b636b7214da502806a40cc5ccbc6f23c68e97",
+      "width": 256,
+      "height": 512,
+      "transparent_pixels": 105428,
+      "alpha_zero_fraction": 0.804352,
+      "visual_approval": false
+    },
+    {
+      "id": "R13_celestial_sparkles",
+      "path": "candidates/precision/png/R13_celestial_sparkles.png",
+      "sha256": "6724f14e71ee11b4025637fe7fddb55dd7252be85888468fe0a47b33c5de6b57",
+      "git_blob_sha1": "8f5893c507641c8711c7408696f9f1b09e15a9bf",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 1043860,
+      "alpha_zero_fraction": 0.995502,
+      "visual_approval": false
+    },
+    {
+      "id": "R14_relation_diamond",
+      "path": "candidates/precision/png/R14_relation_diamond.png",
+      "sha256": "5f1bd9087de4465187a6c5810340b61b5dc465e4a80642fdb3b615d5c8ae0ccf",
+      "git_blob_sha1": "bfc6c626fd9786516eaba85a00ae72697904ebd0",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 1036287,
+      "alpha_zero_fraction": 0.98828,
+      "visual_approval": false
+    },
+    {
+      "id": "R15_celestial_inner_halo",
+      "path": "candidates/precision/png/R15_celestial_inner_halo.png",
+      "sha256": "e39d6fc7a0f70b139dc92626bf947a988495bfb36e8fb657e5aec983deabbdd9",
+      "git_blob_sha1": "96b6960544083191cb28265bf11845426cc8797b",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 932212,
+      "alpha_zero_fraction": 0.889027,
+      "visual_approval": false
+    },
+    {
+      "id": "R16_pro_badge_outline",
+      "path": "candidates/precision/png/R16_pro_badge_outline.png",
+      "sha256": "9a858b3e68da938cb872fd3ecf399632806adaf591602b9ccb4a2dcdad417927",
+      "git_blob_sha1": "feacd3d0aac421535441a708e1d4686ed14acaca",
+      "width": 640,
+      "height": 224,
+      "transparent_pixels": 24936,
+      "alpha_zero_fraction": 0.17394,
+      "visual_approval": false
+    },
+    {
+      "id": "R17_bazi_round_landscape",
+      "path": "candidates/precision/png/R17_bazi_round_landscape.png",
+      "sha256": "b4949c001a75ba634139a81bc6e4d1f600ef59c6da4ce0ec1c94e2a36cd4fcfa",
+      "git_blob_sha1": "96b4d17119c62e3eea08fd15bedb361d069ff0a0",
+      "width": 540,
+      "height": 528,
+      "transparent_pixels": 99108,
+      "alpha_zero_fraction": 0.347601,
+      "visual_approval": false
+    },
+    {
+      "id": "R18_bazi_blank_book_scroll",
+      "path": "candidates/precision/png/R18_bazi_blank_book_scroll.png",
+      "sha256": "8f9f1eeaba5d8863bd7b0c1dcbd0e370e9a848fc7191a1bb254d684623dc44d2",
+      "git_blob_sha1": "531ff601b0db4efa8f7eb0d7ff1be2f709d3d96c",
+      "width": 740,
+      "height": 450,
+      "transparent_pixels": 161637,
+      "alpha_zero_fraction": 0.485396,
+      "visual_approval": false
+    },
+    {
+      "id": "R19_home_golden_gourd",
+      "path": "candidates/precision/png/R19_home_golden_gourd.png",
+      "sha256": "82060aae0ef499266d5e022ce6b628da652fd72f91f439d685801eaf745a3629",
+      "git_blob_sha1": "a9411f51cc2038d63da9c39f9d9680b1bc4d8742",
+      "width": 670,
+      "height": 494,
+      "transparent_pixels": 193710,
+      "alpha_zero_fraction": 0.585262,
+      "visual_approval": false
+    },
+    {
+      "id": "R20_ziwei_crane_cloudscape",
+      "path": "candidates/precision/png/R20_ziwei_crane_cloudscape.png",
+      "sha256": "48027739f83c16b1ab54d652a127024da83c0c6a6055ca190c4c71dc8c7b53a9",
+      "git_blob_sha1": "a81a950b0e25fb33b965135a6a062b0e2593df21",
+      "width": 886,
+      "height": 484,
+      "transparent_pixels": 195150,
+      "alpha_zero_fraction": 0.455082,
+      "visual_approval": false
+    },
+    {
+      "id": "O01_gilded_frame",
+      "path": "candidates/ornaments/png/O01_gilded_frame.png",
+      "sha256": "27c8d864ae79af6d68bacbf94914029bba53bbc45b5fb10aa84b0ad92533ec4c",
+      "git_blob_sha1": "4ea197c39ecde650d68bd74476ad3fc1cad04d4b",
+      "width": 1200,
+      "height": 480,
+      "transparent_pixels": 558458,
+      "alpha_zero_fraction": 0.969545,
+      "visual_approval": false
+    },
+    {
+      "id": "O02_vermilion_seal_blank",
+      "path": "candidates/ornaments/png/O02_vermilion_seal_blank.png",
+      "sha256": "2dd99d1d00f4bbbcbde597aeba20900879be3b9125008c948f486473dc15369b",
+      "git_blob_sha1": "e2d016bc22835e2031d273439dbf9f032f68d285",
+      "width": 168,
+      "height": 264,
+      "transparent_pixels": 1422,
+      "alpha_zero_fraction": 0.032062,
+      "visual_approval": false
+    },
+    {
+      "id": "O03_jade_action_blank",
+      "path": "candidates/ornaments/png/O03_jade_action_blank.png",
+      "sha256": "a7b2ddded0e92dfd4b9ba94d4cd03599a581fefc1cce61071afe5a2042e58119",
+      "git_blob_sha1": "ba240485c077df3aaabce9ad01d99546b14b5660",
+      "width": 960,
+      "height": 200,
+      "transparent_pixels": 10829,
+      "alpha_zero_fraction": 0.056401,
+      "visual_approval": false
+    },
+    {
+      "id": "O04_gold_action_blank",
+      "path": "candidates/ornaments/png/O04_gold_action_blank.png",
+      "sha256": "6debb131cf72208cfb2dcff030356508e02d1811a7231fb3d3edbec5f8806d2d",
+      "git_blob_sha1": "27f83a2e63dba1794717916437692d4a7611dc4e",
+      "width": 960,
+      "height": 200,
+      "transparent_pixels": 10829,
+      "alpha_zero_fraction": 0.056401,
+      "visual_approval": false
+    },
+    {
+      "id": "O05_celestial_panel_blank",
+      "path": "candidates/ornaments/png/O05_celestial_panel_blank.png",
+      "sha256": "4ec03879ac19769464372dabdbc80c0fa4db0a890ef147346b4f53bcd061d2a9",
+      "git_blob_sha1": "3909ab2ba76c20d1f32d6f37de71355e518fa6bc",
+      "width": 1200,
+      "height": 680,
+      "transparent_pixels": 5760,
+      "alpha_zero_fraction": 0.007059,
+      "visual_approval": false
+    },
+    {
+      "id": "O06_bronze_panel_blank",
+      "path": "candidates/ornaments/png/O06_bronze_panel_blank.png",
+      "sha256": "03dcb264099a6ceea086bccc014b86c93fe1e0a7ab68d4cdaeb04c3ca94bec4c",
+      "git_blob_sha1": "1923bb26392bf926caeeefb49f1705f5d9e09549",
+      "width": 1200,
+      "height": 680,
+      "transparent_pixels": 5760,
+      "alpha_zero_fraction": 0.007059,
+      "visual_approval": false
+    },
+    {
+      "id": "O07_celestial_ring_decoration",
+      "path": "candidates/ornaments/png/O07_celestial_ring_decoration.png",
+      "sha256": "fe94cb2b7297effdcdf65c8e14d592b739f508d51d2564f3ead2b55c43c9bd53",
+      "git_blob_sha1": "7d8f1fbc4c17c2d8b0923762285a188b9fb1931b",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 1007568,
+      "alpha_zero_fraction": 0.960892,
+      "visual_approval": false
+    },
+    {
+      "id": "O08_selected_palace_overlay",
+      "path": "candidates/ornaments/png/O08_selected_palace_overlay.png",
+      "sha256": "9fd96ac1339a4d431ea175e81e351665121a3f94a8bdfc3c84c3b16c84a8c976",
+      "git_blob_sha1": "e4f934688bbb8755d3ab8e65bee0c91b6c167cd5",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 997666,
+      "alpha_zero_fraction": 0.951448,
+      "visual_approval": false
+    },
+    {
+      "id": "O09_gold_diamond_rule",
+      "path": "candidates/ornaments/png/O09_gold_diamond_rule.png",
+      "sha256": "0733c84a66e2f339d3c74a8611c476ce5f1eec4d806bfea8d70c70690c88a08a",
+      "git_blob_sha1": "4c3badedb0361502a43994fb0e547a086eaecf0a",
+      "width": 960,
+      "height": 40,
+      "transparent_pixels": 38048,
+      "alpha_zero_fraction": 0.990833,
+      "visual_approval": false
+    },
+    {
+      "id": "O10_paper_grain_tile",
+      "path": "candidates/ornaments/png/O10_paper_grain_tile.png",
+      "sha256": "8ee6085cd27e1041ac59046fc7fd9154ce6aea3b290e571f7bb599aaf42530ce",
+      "git_blob_sha1": "cf9771a0cbb39bc748f4c372828cbc5b452dfa34",
+      "width": 1024,
+      "height": 1024,
+      "transparent_pixels": 1043008,
+      "alpha_zero_fraction": 0.99469,
+      "visual_approval": false
+    }
+  ],
+  "limits": [
+    "No live GitHub access; no remote commit, no IPA, no Xcode native compile.",
+    "Do not automatically put candidate assets into Resources/V3Art; review and bind approved assets.",
+    "All original ZIPs preserved; original 80-item artwork set not regenerated."
+  ]
+}
