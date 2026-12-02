@@ -2352,5 +2352,12 @@
     "count": 1,
     "contract": "V3_PDF_EXPORT_ISOLATION_V1",
     "reason": "Keep original report filename, bytes, pagination and ownership; isolate each temporary export path"
+  },
+  {
+    "path": ".github/workflows/build.yml",
+    "before": "          cp design/v5/visual-fixture.json \"$CONTAINER/Documents/people.json\"\n          xcodebuild test-without-building",
+    "after": "          cp design/v5/visual-fixture.json \"$CONTAINER/Documents/people.json\"\n          # Match the independently validated V3 simulator setup; exercise the real Photos API.\n          xcrun simctl privacy \"$DEST\" grant photos-add com.kanyu.survey\n          xcodebuild test-without-building",
+    "count": 1,
+    "contract": "V3_PHOTOS_ADD_ONLY_REGRESSION_FIXTURE_V1"
   }
 ]
