@@ -249,5 +249,6 @@
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-collection-emblem.png": "261523e05681c8a5944ab904880dfff5da4399b1",
   "Resources/V3ThemeArtwork/Refined/V3ThemeArtwork/v5-collection-texture.png": "dd009dc18d031e08cbffb5a8a9d9634ce825d217",
   "Tests/V3ExportIsolationAndRefinementTests.swift": "f49545a6a596c042a045b6972f01ace0a856daa3",
-  "UITests/V3NavigationContractMigrationUITests.swift": "1e899007ba3bd221db6038c5d9472bc16237c366"
+  "UITests/V3NavigationContractMigrationUITests.swift": "1e899007ba3bd221db6038c5d9472bc16237c366",
+  "UITests/V3ManualPosterChainUITests.swift": "b3df801047f18ae6a77644b06e7e2164b0fa3736"
 }

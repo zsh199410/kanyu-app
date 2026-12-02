@@ -82,7 +82,7 @@ jobs:
           set -uo pipefail
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print(next(x["identifier"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["identifier"].split(".")[-1].startswith("iOS-26")))')
           failure=0
-          for suite in KanyuUITests/V3NavigationContractMigrationUITests KanyuUITests/V3P0ExportUITests KanyuUITests/V3ReleaseCompatibilityUITests KanyuUITests/V3ReleaseEvidenceUITests KanyuUITests/V3ReleaseRemainingUITests KanyuUITests/V3LockedNavigationUITests KanyuUITests/V3P0QuickCreateUITests KanyuUITests/V3P0PersonLifecycleUITests KanyuUITests/V3IntegratedFidelityUITests; do
+          for suite in KanyuUITests/V3ManualPosterChainUITests KanyuUITests/V3NavigationContractMigrationUITests KanyuUITests/V3P0ExportUITests KanyuUITests/V3ReleaseCompatibilityUITests KanyuUITests/V3ReleaseEvidenceUITests KanyuUITests/V3ReleaseRemainingUITests KanyuUITests/V3LockedNavigationUITests KanyuUITests/V3P0QuickCreateUITests KanyuUITests/V3P0PersonLifecycleUITests KanyuUITests/V3IntegratedFidelityUITests; do
             name="${suite##*/}"
             DEST=$(xcrun simctl create "Kanyu Release $name" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$RUNTIME") || exit 1
             xcrun simctl boot "$DEST" || exit 1

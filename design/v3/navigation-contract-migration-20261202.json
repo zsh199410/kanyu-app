@@ -95,9 +95,10 @@
         "V3ReleaseRemainingUITests/testManualBaziCalculationPreservesSelectedProfile",
         "V3P0ExportUITests/testRealBaziPosterSaveAndRepeatedShare",
         "V3ReleaseEvidenceUITests/testPremiumPosterReRenderAndRealShare",
-        "V3LockedNavigationUITests"
+        "V3LockedNavigationUITests",
+        "V3ManualPosterChainUITests/testTemporaryChartExportsItsOwnPosterAndPreservesProfile"
       ],
-      "coverage": "Manual chart, standard and premium poster rendering, share and navigation; manual-chart-to-poster linkage needs separately verified equivalence"
+      "coverage": "Manual chart -> actual unowned PNG -> premium style -> system share -> same snapshot and selected UUID; candidate pending native test."
     }
   ],
   "release": "Blocked until all applicable contractual requirements are resolved explicitly and the unchanged full gate succeeds; no legacy failure relabeled PASS."
