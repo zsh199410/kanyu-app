@@ -268,5 +268,6 @@
   "Tests/V3RemasteredArtworkTests.swift": "2e4af9a54f18b12cb0b164f3f65a1b01342c8f86",
   "UITests/V3NavigationContractMigrationUITests.swift": "26de75051d41769fd53f7b37ed2590407f4c3bf9",
   "UITests/V3ManualPosterChainUITests.swift": "b3df801047f18ae6a77644b06e7e2164b0fa3736",
-  "UITests/V3HistoricalNavigation.swift": "500b72cd4de7ae5587b20851b60149e218b80a33"
+  "UITests/V3HistoricalNavigation.swift": "500b72cd4de7ae5587b20851b60149e218b80a33",
+  "UITests/V3LowerScrollEvidenceUITests.swift": "987c8023c973fb4f71afe97ad1218cc1c650ce7a"
 }
