@@ -77,11 +77,54 @@ final class V3BaziStrengthCardsUITests: XCTestCase {
                 XCTFail("Missing real terminal decade year"); throw Missing.checkpoint("dayun")
             }
             XCTAssertGreaterThanOrEqual(year, 2058)
-            for _ in 0..<15 {
-                if visible(last, in: dayun) { break }
-                dayun.swipeLeft()
+            // A horizontal HStack has no vertical 8pt gutter or trailing 1pt
+            // gutter. The generic vertical seek inset can reject a fully
+            // displayed terminal tile even at the true right content edge.
+            // Test against the real clipped viewport, with only 1pt rounding
+            // tolerance, and require the real terminal button to be hittable.
+            func dayunViewport() -> CGRect {
+                dayun.frame.intersection(scroll.frame).intersection(app.frame)
             }
-            XCTAssertTrue(visible(last, in: dayun), "\(theme): terminal \(year) decade must be reachable")
+            func terminalVisible() -> Bool {
+                guard last.exists else { return false }
+                let viewport = dayunViewport()
+                let frame = last.frame
+                guard !viewport.isNull, !viewport.isEmpty,
+                      !frame.isNull, !frame.isEmpty else { return false }
+                return viewport.insetBy(dx: -1, dy: -1).contains(frame)
+                    && viewport.contains(CGPoint(x: frame.midX, y: frame.midY))
+                    && last.isHittable
+            }
+
+            // Use actual on-screen horizontal drags instead of an element
+            // swipe which can invoke AX scroll-to-visible on a nested scroller.
+            // Keep the original finite 15-gesture budget and terminal-year gate.
+            var trace: [String] = ["theme=\(theme) terminalYear=\(year)"]
+            for attempt in 0..<15 {
+                let viewport = dayunViewport()
+                trace.append("attempt=\(attempt) viewport=\(viewport) terminal=\(last.frame) visible=\(terminalVisible())")
+                if terminalVisible() { break }
+                guard !viewport.isNull, viewport.width > 40, viewport.height > 12 else {
+                    XCTFail("\(theme): horizontal viewport not on screen: \(viewport)")
+                    throw Missing.checkpoint("dayun-viewport")
+                }
+                let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+                let start = origin.withOffset(CGVector(
+                    dx: viewport.minX - app.frame.minX + viewport.width * 0.84,
+                    dy: viewport.midY - app.frame.minY))
+                let end = origin.withOffset(CGVector(
+                    dx: viewport.minX - app.frame.minX + viewport.width * 0.16,
+                    dy: viewport.midY - app.frame.minY))
+                start.press(forDuration: 0.05, thenDragTo: end)
+                capture(app, "\(theme)-dayun-drag-\(attempt+1)")
+            }
+            let reached = terminalVisible()
+            trace.append("final viewport=\(dayunViewport()) terminal=\(last.frame) visible=\(reached)")
+            let receipt = XCTAttachment(string: trace.joined(separator: "\n"))
+            receipt.name = "\(theme)-dayun-reachability-\(year)"
+            receipt.lifetime = .keepAlways
+            add(receipt)
+            XCTAssertTrue(reached, "\(theme): terminal \(year) decade must be fully visible and hittable; \(trace.last ?? "")")
             capture(app, "\(theme)-dayun-latest-\(year)")
 
             try seek(app.staticTexts["locked.bazi.actions.card.heading"], scroll: scroll,
