@@ -331,7 +331,7 @@ func rotationRows(of matrix: TransformMatrix) -> [[Double]]? {
     var rows: [[Double]] = []
     for row in 0..<3 {
         var line: [Double] = []
-        for col in 0..<3 { line.append(Double(matrix.value(atRow: UInt(row), column: UInt(col)))) }
+        for col in 0..<3 { line.append(Double(matrix.value(atRow: row, column: col))) }
         rows.append(line)
     }
     return rows
@@ -776,7 +776,7 @@ struct FaceMeasureView: View {
                 return
             }
             do {
-                let options = FaceLandmarkerOptions()
+                var options = FaceLandmarkerOptions()
                 options.baseOptions.modelAssetPath = modelPath
                 options.runningMode = .image
                 options.numFaces = 1
