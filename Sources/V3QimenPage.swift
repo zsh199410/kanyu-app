@@ -16,9 +16,38 @@ struct V3QimenPage: View {
         V3Page(module: .qimen, scrollID: "locked.qimen.page") {
             V3Brand(module: .qimen)
             V3CurrentPersonCard()
-            V3Panel { VStack(alignment: .leading, spacing: 8) { DatePicker("日期时辰", selection: $date).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).accessibilityIdentifier("locked.qimen.time"); if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_hour_fortune").frame(height: 48).accessibilityHidden(true) } } }
+            V3Panel {
+                VStack(alignment: .leading, spacing: 8) {
+                    DatePicker("日期时辰", selection: $date)
+                        .datePickerStyle(.compact)
+                        // Qimen has a dark surface in all four themes, independent
+                        // of the global scheme. Keep the native picker legible there.
+                        .environment(\.colorScheme, .dark)
+                        .foregroundStyle(V3Module.qimen.ink)
+                        .tint(V3Module.qimen.ink)
+                        .environment(\.locale, Locale(identifier: "zh_CN"))
+                        .environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!)
+                        .accessibilityIdentifier("locked.qimen.time")
+                    if !typeSize.isAccessibilitySize {
+                        V3Art(name: "lv_gemini_qimen_hour_fortune").frame(height: 48).accessibilityHidden(true)
+                    }
+                }
+            }
             if let chart {
-                V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.lunarText).font(.caption); Text("\(chart.yang ? "阳遁" : "阴遁")\(chart.ju)局 · \(chart.sanyuan)").font(V5Typography.song(.title3, emphasis: true)); Text("值符 \(chart.zhiFuStar) · 值使 \(chart.zhiShiDoor)").font(.subheadline) } }
+                V3Panel {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(chart.lunarText).font(.caption)
+                        Text("\(chart.yang ? "阳遁" : "阴遁")\(chart.ju)局 · \(chart.sanyuan)")
+                            .font(V5Typography.song(.title3, emphasis: true))
+                        Text("值符 \(chart.zhiFuStar) · 值使 \(chart.zhiShiDoor)").font(.subheadline)
+                    }
+                    // The ornate border reaches 24pt from either edge.
+                    // V3Panel already supplies 9pt; reserve another 16pt locally.
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 3)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
                 VStack(spacing: 5) {
                     if !typeSize.isAccessibilitySize {
                         Text("南").font(V5Typography.song(.caption, emphasis: true))
