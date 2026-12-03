@@ -972,7 +972,7 @@ HStack(alignment:.top, spacing: 12) {
 
 // (B) 大运走势：✓/×（调候优先口径）＋运干十神＋干支＋岁数区间
 VStack(alignment:.leading, spacing: 3) {
-Text("终身大运")
+Text("终身大运（运干标记）")
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 if !chart.dayunGanZhi.isEmpty {
@@ -1074,7 +1074,7 @@ yuceSection(num: "七", title: "破局调理五行通关指南", rows: [
 ("4. 幸运色彩", V3PosterConsistentCopy(chart: chart).colorsAndNumbers),
 ("5. 贵人属相", guiRenShengXiao),
 ("6. 手机尾号参考", xj.xi.isEmpty ? "流通为要，不拘固定数" : "传统数字参考：\(xiNums)"),
-("7. 修心建议", conclusion("如何化解（破局调理）")),
+("7. 修心建议", V3PosterConsistentCopy(chart: chart).remedy),
 ("8. 传统补五行", buXingInline),
 ], note: "传统应用参考", goldKeys: qiGoldKeys)
 .padding(.horizontal, 32)

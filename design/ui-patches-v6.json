@@ -2471,5 +2471,19 @@
     "after": ".navigationTitle((record.kind + \"鉴定海报\").scriptConverted)",
     "count": 1,
     "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"7. 修心建议\", conclusion(\"如何化解（破局调理）\")),",
+    "after": "(\"7. 修心建议\", V3PosterConsistentCopy(chart: chart).remedy),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D8_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"终身大运\")",
+    "after": "Text(\"终身大运（运干标记）\")",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D8_PRESENTATION_20261203"
   }
 ]

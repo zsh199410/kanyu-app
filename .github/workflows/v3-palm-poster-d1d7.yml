@@ -57,7 +57,7 @@ jobs:
           set -uo pipefail
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print(next(x["identifier"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["identifier"].split(".")[-1].startswith("iOS-26")))')
           failure=0
-          for suite in KanyuTests/PosterFormalExportTests KanyuTests/V5FormalPDFExportTests/testSongFormalPDF KanyuTests/V3PosterPresentationD1D7Tests; do
+          for suite in KanyuTests/PosterFormalExportTests KanyuTests/V5FormalPDFExportTests/testSongFormalPDF KanyuTests/V3PosterPresentationD1D7Tests KanyuTests/V3PosterRemedyD8Tests; do
             name="${suite##*/}"
             DEST=$(xcrun simctl create "Kanyu Release $name" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$RUNTIME") || exit 1
             xcrun simctl boot "$DEST" || exit 1
