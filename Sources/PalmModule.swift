@@ -1198,7 +1198,7 @@ struct PalmPosterView: View {
             LinearGradient(colors: [cardBg, paper], startPoint: .top, endPoint: .bottom)
             RoundedRectangle(cornerRadius: 4).stroke(cin.opacity(0.55), lineWidth: 1.1).padding(18)
             VStack(spacing: 0) {
-                Text("手 相 面 相 鉴 定".scriptConverted)
+                Text((record.kind == "手相" ? "手 相 鉴 定" : "面 相 鉴 定").scriptConverted)
                     .font(.system(size: 12, weight: .medium))
                     .tracking(4)
                     .foregroundStyle(cin)
@@ -1217,52 +1217,27 @@ struct PalmPosterView: View {
                     Rectangle().fill(cin).frame(width: 5, height: 5).rotationEffect(.degrees(45))
                     Rectangle().fill(cin.opacity(0.35)).frame(width: 140, height: 0.8)
                 }.padding(.vertical, 16)
-                if let img = image {
-                    FittedImage(image: img) { rect in
-                        Canvas { ctx, _ in
-                            let flatN = record.linesFlat.count / 2 * 2
-                            let pts = stride(from: 0, to: flatN, by: 2).map {
-                                CGPoint(x: record.linesFlat[$0], y: record.linesFlat[$0 + 1])
-                            }
-                            for li in 0..<3 {
-                                let seg = Array(pts.dropFirst(li * 4).prefix(4))
-                                guard seg.count == 4 else { continue }
-                                var path = Path()
-                                for (k, pt) in seg.enumerated() {
-                                    let v = CGPoint(x: rect.minX + pt.x * rect.width, y: rect.minY + pt.y * rect.height)
-                                    if k == 0 { path.move(to: v) } else { path.addLine(to: v) }
-                                }
-                                ctx.stroke(path, with: .color(gold), lineWidth: 2.0)
-                            }
-                        }
-                    }
-                    .frame(width: 444, height: 300)
-                    .background(cardBg)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(cin.opacity(0.35), lineWidth: 0.8))
+                if record.kind == "手相" {
+                    V3PalmPosterEvidence(record: record, image: image)
+                        .frame(width: 444, alignment: .leading)
                 } else {
-                    VStack(spacing: 10) {
-                        Image(systemName: "photo").font(.system(size: 30)).foregroundStyle(sub)
-                        Text("未附原始照片".scriptConverted)
-                            .font(.system(size: 13, weight: .semibold)).foregroundStyle(ink)
-                        Text("本页展示已保存的测量摘要与解读，未包含原始照片。".scriptConverted)
-                            .font(.system(size: 11.5)).foregroundStyle(sub)
-                            .multilineTextAlignment(.center).lineSpacing(3)
-                            .fixedSize(horizontal: false, vertical: true)
+                    if let img = image {
+                        FittedImage(image: img) { _ in Color.clear }
+                            .frame(width: 444, height: 300)
+                            .background(cardBg)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                    } else {
+                        Text("未附原始面相照片").font(.system(size: 13))
+                            .foregroundStyle(sub).frame(width: 444)
                     }
-                    .padding(18).frame(width: 444)
-                    .background(cardBg, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(cin.opacity(0.35), lineWidth: 0.8))
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("测量数据".scriptConverted)
+                            .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(cin)
+                        Text(record.summary.scriptConverted)
+                            .font(.system(size: 12.5)).foregroundStyle(ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }.frame(width: 444, alignment: .leading).padding(.top, 18)
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("测量数据".scriptConverted)
-                        .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(cin)
-                    Text(record.summary.scriptConverted)
-                        .font(.system(size: 12.5)).foregroundStyle(ink)
-                        .lineSpacing(3.5).fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(width: 444, alignment: .leading)
-                .padding(.top, 18)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(record.kind == "手相" ? "三线断语".scriptConverted : "三停断语".scriptConverted)
                         .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(cin)
@@ -1371,7 +1346,7 @@ struct PalmPosterSheetView: View {
                     KyLoadingState(title: "正在渲染鉴定海报…")
                 }
                 if renderError == nil, fileURL != nil, let img = previewImage {
-                    ShareLink(item: Image(uiImage: img), preview: SharePreview("手相面相鉴定海报", image: Image(uiImage: img))) {
+                    ShareLink(item: Image(uiImage: img), preview: SharePreview(record.kind + "鉴定海报", image: Image(uiImage: img))) {
                         Label("保存 / 分享鉴定海报（1080宽 · 自适应长图）".scriptConverted, systemImage: "square.and.arrow.down")
                             .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
                     }
@@ -1394,7 +1369,7 @@ struct PalmPosterSheetView: View {
             .padding(20)
         }
         .background(Ky.bg)
-        .navigationTitle("手相面相鉴定海报".scriptConverted).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle((record.kind + "鉴定海报").scriptConverted).navigationBarTitleDisplayMode(.inline)
         .task { render() }
     }
     private func render() {

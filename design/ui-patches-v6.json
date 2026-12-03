@@ -2373,5 +2373,117 @@
     "after": "matching(identifier: \"locked.\" + workspace)",
     "count": 1,
     "contract": "V3_AUTHORIZED_NAVIGATION_MIGRATION_20261202"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(d.conclusion).font(.system(size: 13)).foregroundStyle(pal.main).lineSpacing(4).fixedSize(horizontal: false, vertical: true)",
+    "after": "Text(V3PosterConsistentCopy(chart: chart).display(title: d.title, original: d.conclusion)).font(.system(size: 13)).foregroundStyle(pal.main).lineSpacing(4).fixedSize(horizontal: false, vertical: true)",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"2. 主导十神心性\", \"主导十神为\\(BaziTables.dominantShiShen(chart: chart))——\\(conclusion(\"性格性情\"))\"),",
+    "after": "(\"2. 十神心性\", conclusion(\"性格性情\")),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"4. 发展方位\", conclusion(\"适合方位\", \"事业方向\")),",
+    "after": "(\"4. 发展方位\", V3PosterConsistentCopy(chart: chart).directions),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"2. 适宜方位\", conclusion(\"适合方位\")),",
+    "after": "(\"2. 适宜方位\", V3PosterConsistentCopy(chart: chart).directions),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"4. 幸运色彩\", lucky.isVerified ? (lucky.text + (jiNames.isEmpty ? \"\" : \"；忌\\(jiNames)色系（\\(jiColors)）\")) : \"来源待核对\"),",
+    "after": "(\"4. 幸运色彩\", V3PosterConsistentCopy(chart: chart).colorsAndNumbers),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "/// 七·补五行五项：真迹原文＋按喜忌打 ✓/×（中性按可用打 ✓）\nprivate var buXingRows: [(String, String)] {\n(0..<5).map { i in\nlet (g, _) = markGlyph(i)\nreturn (\"补\\(Self.wxNames[i])大吉\", \"\\(Self.buTexts[i]) \\(g)\")\n}\n}",
+    "after": "/// 七·补五行：只显示现有喜忌口径允许的传统参考，不给中性或忌向加“大吉”。\nprivate var buXingRows: [(String, String)] {\n    let copy = V3PosterConsistentCopy(chart: chart)\n    return (0..<5).map { i in\n        (copy.supplementTitle(i), copy.supplementBody(i, original: Self.buTexts[i]))\n    }\n}",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "private var xiNums: String {\n    if lucky.isVerified { return lucky.numbers }\n    return \"来源待核对\"\n}",
+    "after": "private var xiNums: String {\n    V3PosterConsistentCopy(chart: chart).numbers\n}",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "private var floors: String {\n    if lucky.isVerified {\n        let base = lucky.numbersList\n        let all = (base + base.map { $0 + 10 }).sorted()\n        return all.map { String($0) }.joined(separator: \"、\") + \" 层\"\n    }\n    return \"来源待核对\"\n}",
+    "after": "private var floors: String {\n    V3PosterConsistentCopy(chart: chart).floors\n}",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"3. 吉祥数字\", xj.xi.isEmpty ? \"流通为要，不拘固定数\" : (lucky.isVerified ? \"宜含 \\(xiNums)；楼层宜选 \\(floors)\" : \"来源待核对\")),",
+    "after": "(\"3. 吉祥数字\", xj.xi.isEmpty ? \"流通为要，不拘固定数\" : \"传统数字参考：\\(xiNums)；楼层参考：\\(floors)\"),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"6. 手机尾号吉数\", xj.xi.isEmpty ? \"流通为要，不拘固定数\" : (lucky.isVerified ? \"宜含 \\(xiNums)\" : \"来源待核对\")),",
+    "after": "(\"6. 手机尾号参考\", xj.xi.isEmpty ? \"流通为要，不拘固定数\" : \"传统数字参考：\\(xiNums)\"),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                if let img = image {\n                    FittedImage(image: img) { rect in\n                        Canvas { ctx, _ in\n                            let flatN = record.linesFlat.count / 2 * 2\n                            let pts = stride(from: 0, to: flatN, by: 2).map {\n                                CGPoint(x: record.linesFlat[$0], y: record.linesFlat[$0 + 1])\n                            }\n                            for li in 0..<3 {\n                                let seg = Array(pts.dropFirst(li * 4).prefix(4))\n                                guard seg.count == 4 else { continue }\n                                var path = Path()\n                                for (k, pt) in seg.enumerated() {\n                                    let v = CGPoint(x: rect.minX + pt.x * rect.width, y: rect.minY + pt.y * rect.height)\n                                    if k == 0 { path.move(to: v) } else { path.addLine(to: v) }\n                                }\n                                ctx.stroke(path, with: .color(gold), lineWidth: 2.0)\n                            }\n                        }\n                    }\n                    .frame(width: 444, height: 300)\n                    .background(cardBg)\n                    .clipShape(RoundedRectangle(cornerRadius: 10))\n                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(cin.opacity(0.35), lineWidth: 0.8))\n                } else {\n                    VStack(spacing: 10) {\n                        Image(systemName: \"photo\").font(.system(size: 30)).foregroundStyle(sub)\n                        Text(\"未附原始照片\".scriptConverted)\n                            .font(.system(size: 13, weight: .semibold)).foregroundStyle(ink)\n                        Text(\"本页展示已保存的测量摘要与解读，未包含原始照片。\".scriptConverted)\n                            .font(.system(size: 11.5)).foregroundStyle(sub)\n                            .multilineTextAlignment(.center).lineSpacing(3)\n                            .fixedSize(horizontal: false, vertical: true)\n                    }\n                    .padding(18).frame(width: 444)\n                    .background(cardBg, in: RoundedRectangle(cornerRadius: 10))\n                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(cin.opacity(0.35), lineWidth: 0.8))\n                }\n                VStack(alignment: .leading, spacing: 8) {\n                    Text(\"测量数据\".scriptConverted)\n                        .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(cin)\n                    Text(record.summary.scriptConverted)\n                        .font(.system(size: 12.5)).foregroundStyle(ink)\n                        .lineSpacing(3.5).fixedSize(horizontal: false, vertical: true)\n                }\n                .frame(width: 444, alignment: .leading)\n                .padding(.top, 18)\n",
+    "after": "                if record.kind == \"手相\" {\n                    V3PalmPosterEvidence(record: record, image: image)\n                        .frame(width: 444, alignment: .leading)\n                } else {\n                    if let img = image {\n                        FittedImage(image: img) { _ in Color.clear }\n                            .frame(width: 444, height: 300)\n                            .background(cardBg)\n                            .clipShape(RoundedRectangle(cornerRadius: 10))\n                    } else {\n                        Text(\"未附原始面相照片\").font(.system(size: 13))\n                            .foregroundStyle(sub).frame(width: 444)\n                    }\n                    VStack(alignment: .leading, spacing: 8) {\n                        Text(\"测量数据\".scriptConverted)\n                            .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(cin)\n                        Text(record.summary.scriptConverted)\n                            .font(.system(size: 12.5)).foregroundStyle(ink)\n                            .fixedSize(horizontal: false, vertical: true)\n                    }.frame(width: 444, alignment: .leading).padding(.top, 18)\n                }\n",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "Text(\"手 相 面 相 鉴 定\".scriptConverted)",
+    "after": "Text((record.kind == \"手相\" ? \"手 相 鉴 定\" : \"面 相 鉴 定\").scriptConverted)",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "SharePreview(\"手相面相鉴定海报\", image: Image(uiImage: img))",
+    "after": "SharePreview(record.kind + \"鉴定海报\", image: Image(uiImage: img))",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": ".navigationTitle(\"手相面相鉴定海报\".scriptConverted)",
+    "after": ".navigationTitle((record.kind + \"鉴定海报\").scriptConverted)",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D1_D7_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "(\"7. 修心建议\", conclusion(\"如何化解（破局调理）\")),",
+    "after": "(\"7. 修心建议\", V3PosterConsistentCopy(chart: chart).remedy),",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D8_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"终身大运\")",
+    "after": "Text(\"终身大运（运干标记）\")",
+    "count": 1,
+    "contract": "V3_AUTHORIZED_POSTER_D8_PRESENTATION_20261203"
   }
 ]

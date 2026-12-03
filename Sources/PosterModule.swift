@@ -571,7 +571,7 @@ struct PosterView: View {
                             ForEach(detailDimensions, id: \.title) { d in
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(d.title).font(.system(size: 11, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
-                                    Text(d.conclusion).font(.system(size: 13)).foregroundStyle(pal.main).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                                    Text(V3PosterConsistentCopy(chart: chart).display(title: d.title, original: d.conclusion)).font(.system(size: 13)).foregroundStyle(pal.main).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(12)
@@ -702,19 +702,13 @@ return (br, y, y - chart.birthYear, g, c)
 /// Batch 2 P0：吉祥数字改走幸运单一权威（InterpretEngine 的“幸运颜色与数字”条），
 /// 不再由 posterXiJi 经静态 numMap 推导。未验证时提示“来源待核对”，不静默回落旧映射。
 private var xiNums: String {
-    if lucky.isVerified { return lucky.numbers }
-    return "来源待核对"
+    V3PosterConsistentCopy(chart: chart).numbers
 }
 private var xiNames: String { xj.xi.map { Self.wxNames[$0]}.joined(separator: "、")}
 private var jiNames: String { xj.ji.map { Self.wxNames[$0]}.joined(separator: "、")}
 /// Batch 2 P0：楼层由幸运数字本数＋10 推导（与旧口径一致），来源同为幸运权威。
 private var floors: String {
-    if lucky.isVerified {
-        let base = lucky.numbersList
-        let all = (base + base.map { $0 + 10 }).sorted()
-        return all.map { String($0) }.joined(separator: "、") + " 层"
-    }
-    return "来源待核对"
+    V3PosterConsistentCopy(chart: chart).floors
 }
 
     private func yuceReceiptRow(_ left: String, _ right: String) -> some View {
@@ -935,7 +929,7 @@ Rectangle().fill(pal.cardStroke).frame(height: 0.7).padding(.horizontal, 24).pad
 VStack(alignment:.leading, spacing: 8) {
 yuceSection(num: "一", title: "性格天赋", rows: [
 ("1. 日主五行底色", "\(chart.rizhu)日主，\(BaziTables.wx[chart.rizhu.first!]?.0 ?? "")行，身\(xj.level)（同党约\(Int(xj.tongDang.rounded()))%）"),
-("2. 主导十神心性", "主导十神为\(BaziTables.dominantShiShen(chart: chart))——\(conclusion("性格性情"))"),
+("2. 十神心性", conclusion("性格性情")),
 ("3. 天赋取向", conclusion("天赋能力")),
 ("4. 十神做功", conclusion("十神做功")),
 ("5. 优点特长", conclusion("命局风景")),
@@ -948,7 +942,7 @@ yuceSection(num: "三", title: "事业赛道", rows: [
 ("1. 适合行业", conclusion("行业赛道深断", "事业方向")),
 ("2. 五阶段路线", conclusion("事业方向")),
 ("3. 工作形态", conclusion("工作形态")),
-("4. 发展方位", conclusion("适合方位", "事业方向")),
+("4. 发展方位", V3PosterConsistentCopy(chart: chart).directions),
 ("5. 贵人指引", conclusion("贵人与人际")),
 ])
 yuceSection(num: "四", title: "财富蓄水池", rows: [
@@ -978,7 +972,7 @@ HStack(alignment:.top, spacing: 12) {
 
 // (B) 大运走势：✓/×（调候优先口径）＋运干十神＋干支＋岁数区间
 VStack(alignment:.leading, spacing: 3) {
-Text("终身大运")
+Text("终身大运（运干标记）")
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 if !chart.dayunGanZhi.isEmpty {
@@ -1075,12 +1069,12 @@ Text(row.1)
 // ⑧ 破局调理五行通关指南（生旺五行＋适宜方位＋吉祥数字＋幸运色彩＋贵人属相＋修心建议）
 yuceSection(num: "七", title: "破局调理五行通关指南", rows: [
 ("1. 生旺五行", xj.xi.isEmpty ? "流通为要，不拘固定五行" : "喜用 \(xiNames)（✓）；忌 \(jiNames.isEmpty ? "无" : jiNames + "（×）")"),
-("2. 适宜方位", conclusion("适合方位")),
-("3. 吉祥数字", xj.xi.isEmpty ? "流通为要，不拘固定数" : (lucky.isVerified ? "宜含 \(xiNums)；楼层宜选 \(floors)" : "来源待核对")),
-("4. 幸运色彩", lucky.isVerified ? (lucky.text + (jiNames.isEmpty ? "" : "；忌\(jiNames)色系（\(jiColors)）")) : "来源待核对"),
+("2. 适宜方位", V3PosterConsistentCopy(chart: chart).directions),
+("3. 吉祥数字", xj.xi.isEmpty ? "流通为要，不拘固定数" : "传统数字参考：\(xiNums)；楼层参考：\(floors)"),
+("4. 幸运色彩", V3PosterConsistentCopy(chart: chart).colorsAndNumbers),
 ("5. 贵人属相", guiRenShengXiao),
-("6. 手机尾号吉数", xj.xi.isEmpty ? "流通为要，不拘固定数" : (lucky.isVerified ? "宜含 \(xiNums)" : "来源待核对")),
-("7. 修心建议", conclusion("如何化解（破局调理）")),
+("6. 手机尾号参考", xj.xi.isEmpty ? "流通为要，不拘固定数" : "传统数字参考：\(xiNums)"),
+("7. 修心建议", V3PosterConsistentCopy(chart: chart).remedy),
 ("8. 传统补五行", buXingInline),
 ], note: "传统应用参考", goldKeys: qiGoldKeys)
 .padding(.horizontal, 32)
@@ -1311,12 +1305,12 @@ return zip(BaziTables.cangGan[br] ?? [], chart.hideShiShen[i]).enumerated().map 
 }.joined(separator: "\n")
 }
 }
-/// 七·补五行五项：真迹原文＋按喜忌打 ✓/×（中性按可用打 ✓）
+/// 七·补五行：只显示现有喜忌口径允许的传统参考，不给中性或忌向加“大吉”。
 private var buXingRows: [(String, String)] {
-(0..<5).map { i in
-let (g, _) = markGlyph(i)
-return ("补\(Self.wxNames[i])大吉", "\(Self.buTexts[i]) \(g)")
-}
+    let copy = V3PosterConsistentCopy(chart: chart)
+    return (0..<5).map { i in
+        (copy.supplementTitle(i), copy.supplementBody(i, original: Self.buTexts[i]))
+    }
 }
 
 /// 七·金钥（核心提炼词高亮用：喜用五行字、吉祥数、方位词、幸运色字、贵人属相字）
