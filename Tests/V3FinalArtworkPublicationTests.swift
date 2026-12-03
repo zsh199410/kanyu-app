@@ -48,7 +48,7 @@ final class V3FinalArtworkPublicationTests: XCTestCase {
         for theme in V5Theme.allCases {
             store.select(theme)
             var person = Person(name: "出版归档验证", relation: "本人", birthEpoch: 946684800, useLongitude: false)
-            person.id = UUID()
+            person.id = UUID(uuidString: "00000000-0000-4000-8000-000000005001")!
             let url = try XCTUnwrap(ReportBuilder.makePDF(for: person, tier: .concise))
             let bytes = try Data(contentsOf: url)
             let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
