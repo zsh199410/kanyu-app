@@ -272,5 +272,6 @@
   "UITests/V3LowerScrollEvidenceUITests.swift": "987c8023c973fb4f71afe97ad1218cc1c650ce7a",
   "UITests/V3BaziStrengthCardsUITests.swift": "1d9172df060b337ba0326fc727d77f2243ac8b0d",
   "Tests/V3PosterPresentationD1D7Tests.swift": "301fa9a411c3adb449a3a03b299086b372e6134b",
-  "Tests/V3PosterRemedyD8Tests.swift": "f269c625cfaa7c1e687d52c1f4681e131e04b244"
+  "Tests/V3PosterRemedyD8Tests.swift": "f269c625cfaa7c1e687d52c1f4681e131e04b244",
+  "Tests/V3PDFRemedyD9Tests.swift": "c16dbf709d8b196fa8c1a42e3bd757cde43bd6fc"
 }

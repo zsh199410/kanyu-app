@@ -41,15 +41,15 @@ for folder in ['Tests', 'UITests', 'Resources/V5Artwork', 'design/acceptance']:
 for path in ['Sources/BaziModule.swift', 'Sources/ZiweiModule.swift', 'Sources/QimenModule.swift', 'Sources/PeopleModule.swift', 'Sources/PosterFamilyExport.swift', 'Sources/ReportModule.swift']:
     expected = subprocess.check_output(['git', 'show', base+':'+path], cwd=root)
     if path == 'Sources/ReportModule.swift':
-        # The only permitted change to this frozen source is the three exact
-        # filename-preserving, per-invocation temporary-directory patches.
-        patches = [p for p in json.loads((root/'design/ui-patches-v6.json').read_text())
-                   if p.get('contract') == 'V3_PDF_EXPORT_ISOLATION_V1']
-        if patches:
+        # Preserve the three original PDF isolation patches; authorize only
+        # the three exact D9 presentation anchors as an additional contract.
+        all_patches = json.loads((root/'design/ui-patches-v6.json').read_text())
+        for contract in ['V3_PDF_EXPORT_ISOLATION_V1', 'V3_PDF_D9_PRESENTATION_V1']:
+            patches = [p for p in all_patches if p.get('contract') == contract]
             assert len(patches) == 3 and all(p['path'] == path and p['count'] == 1 for p in patches)
             for p in patches:
                 before, after = p['before'].encode(), p['after'].encode()
-                assert expected.count(before) == 1, 'PDF isolation anchor drift'
+                assert expected.count(before) == 1, 'PDF protected anchor drift: ' + contract
                 expected = expected.replace(before, after)
     assert (root/path).read_bytes() == expected, 'Protected engine/data/export changed: '+path
 routes = json.loads((root/'Resources/V3Routes.json').read_text())

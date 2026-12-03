@@ -2485,5 +2485,26 @@
     "after": "Text(\"终身大运（运干标记）\")",
     "count": 1,
     "contract": "V3_AUTHORIZED_POSTER_D8_PRESENTATION_20261203"
+  },
+  {
+    "path": "Sources/ReportModule.swift",
+    "before": "enum ReportBuilder {",
+    "after": "/// D9: projection for the professional and complete PDF only.\n/// Preserve the original InterpretEngine and the concise report verbatim.\nenum ReportD9Copy {\n    static let consistentTitles: Set<String> = [\n        \"如何化解（破局调理）\", \"修心建议\", \"幸运颜色与数字\", \"适合方位\"\n    ]\n\n    static func project(_ item: InterpretItem, copy: V3PosterConsistentCopy) -> InterpretItem {\n        let title = item.title\n        let isRemedy = title == \"如何化解（破局调理）\" || title == \"修心建议\"\n        let consistent = consistentTitles.contains(title)\n        let conclusion = consistent ? copy.display(title: title, original: item.conclusion) : item.conclusion\n        let advice: String?\n        if isRemedy {\n            advice = copy.realityAdvice\n        } else if let oldAdvice = item.advice,\n                  oldAdvice.contains(\"【时间表】\") || oldAdvice.contains(\"回血期\") {\n            // G2's legacy guideHint may embed the old D9 remedy verbatim.\n            advice = copy.realityAdvice\n        } else {\n            advice = item.advice\n        }\n        let mechanism = consistent\n            ? \"PDF 展示口径：预测单喜忌（调候优先）；运干及运支本气分别核对。\"\n            : item.mechanism\n        let timeRange = isRemedy ? copy.timeWindowSummary : item.timeRange\n        return InterpretItem(title: title, conclusion: conclusion,\n            links: item.links, mechanism: mechanism, confidence: item.confidence,\n            timeRange: timeRange, advice: advice)\n    }\n\n    static func evidenceLines(for item: InterpretItem) -> [(label: String, text: String)] {\n        // Historic dimension links reflect an older heuristic, not the D9\n        // projection. Retain provenance explicitly without claiming agreement.\n        guard consistentTitles.contains(item.title) else { return item.links }\n        return [\n            (\"展示依据\", \"预测单喜忌（调候优先）；运干与运支本气按原排盘和大运序列逐运核对。\"),\n            (\"来源边界\", \"原始扶抑推断保留在解盘引擎，PDF 此处采用统一展示口径；不作为现实决策依据。\")\n        ]\n    }\n}\n\nenum ReportBuilder {",
+    "count": 1,
+    "contract": "V3_PDF_D9_PRESENTATION_V1"
+  },
+  {
+    "path": "Sources/ReportModule.swift",
+    "before": "        let dims = InterpretEngine.interpret(chart: ch)\n        let shownDims = tier == .concise ? dims.filter { InterpretEngine.coreTitles.contains($0.title) } : dims",
+    "after": "        let rawDims = InterpretEngine.interpret(chart: ch)\n        let dims: [InterpretItem]\n        if tier == .concise {\n            dims = rawDims\n        } else {\n            let consistentCopy = V3PosterConsistentCopy(chart: ch)\n            dims = rawDims.map { ReportD9Copy.project($0, copy: consistentCopy) }\n        }\n        let shownDims = tier == .concise ? dims.filter { InterpretEngine.coreTitles.contains($0.title) } : dims",
+    "count": 1,
+    "contract": "V3_PDF_D9_PRESENTATION_V1"
+  },
+  {
+    "path": "Sources/ReportModule.swift",
+    "before": "                for link in it.links {\n                    L.append(\"  \\(link.label)：\\(link.text)\")\n                }",
+    "after": "                for link in ReportD9Copy.evidenceLines(for: it) {\n                    L.append(\"  \\(link.label)：\\(link.text)\")\n                }",
+    "count": 1,
+    "contract": "V3_PDF_D9_PRESENTATION_V1"
   }
 ]

@@ -31,6 +31,48 @@ enum ReportTier: String, CaseIterable {
     }
 }
 
+/// D9: projection for the professional and complete PDF only.
+/// Preserve the original InterpretEngine and the concise report verbatim.
+enum ReportD9Copy {
+    static let consistentTitles: Set<String> = [
+        "如何化解（破局调理）", "修心建议", "幸运颜色与数字", "适合方位"
+    ]
+
+    static func project(_ item: InterpretItem, copy: V3PosterConsistentCopy) -> InterpretItem {
+        let title = item.title
+        let isRemedy = title == "如何化解（破局调理）" || title == "修心建议"
+        let consistent = consistentTitles.contains(title)
+        let conclusion = consistent ? copy.display(title: title, original: item.conclusion) : item.conclusion
+        let advice: String?
+        if isRemedy {
+            advice = copy.realityAdvice
+        } else if let oldAdvice = item.advice,
+                  oldAdvice.contains("【时间表】") || oldAdvice.contains("回血期") {
+            // G2's legacy guideHint may embed the old D9 remedy verbatim.
+            advice = copy.realityAdvice
+        } else {
+            advice = item.advice
+        }
+        let mechanism = consistent
+            ? "PDF 展示口径：预测单喜忌（调候优先）；运干及运支本气分别核对。"
+            : item.mechanism
+        let timeRange = isRemedy ? copy.timeWindowSummary : item.timeRange
+        return InterpretItem(title: title, conclusion: conclusion,
+            links: item.links, mechanism: mechanism, confidence: item.confidence,
+            timeRange: timeRange, advice: advice)
+    }
+
+    static func evidenceLines(for item: InterpretItem) -> [(label: String, text: String)] {
+        // Historic dimension links reflect an older heuristic, not the D9
+        // projection. Retain provenance explicitly without claiming agreement.
+        guard consistentTitles.contains(item.title) else { return item.links }
+        return [
+            ("展示依据", "预测单喜忌（调候优先）；运干与运支本气按原排盘和大运序列逐运核对。"),
+            ("来源边界", "原始扶抑推断保留在解盘引擎，PDF 此处采用统一展示口径；不作为现实决策依据。")
+        ]
+    }
+}
+
 enum ReportBuilder {
     /// 引擎口径版本（G1）：随口径变更才递增；进入 contentHash 口径与 PDF 元数据，
     /// 同一版本同一输入哈希相同。
@@ -104,7 +146,14 @@ enum ReportBuilder {
         // 此处补一页「维度摘要」：30 条逐条标题＋该维首行结论（首句按「。」切分），不改已验证的排盘字段引用。
         // G1：实际条目数为 InterpretEngine.interpret 全量（5 总纲＋25 维，十神看点为条件项，
         // 有则 30 条、无则 29 条，按实际报数不凑数）；简洁档只列 5 总纲首行。
-        let dims = InterpretEngine.interpret(chart: ch)
+        let rawDims = InterpretEngine.interpret(chart: ch)
+        let dims: [InterpretItem]
+        if tier == .concise {
+            dims = rawDims
+        } else {
+            let consistentCopy = V3PosterConsistentCopy(chart: ch)
+            dims = rawDims.map { ReportD9Copy.project($0, copy: consistentCopy) }
+        }
         let shownDims = tier == .concise ? dims.filter { InterpretEngine.coreTitles.contains($0.title) } : dims
         L.append(tier == .concise ? "【解盘维度摘要（\(shownDims.count)维）】" : "【逐项解盘详解（\(shownDims.count)维）】")
         for (i, it) in shownDims.enumerated() {
@@ -147,7 +196,7 @@ enum ReportBuilder {
             for (i, it) in dims.enumerated() {
                 L.append("附录 \(i + 1) · \(it.title)")
                 L.append(it.conclusion)
-                for link in it.links {
+                for link in ReportD9Copy.evidenceLines(for: it) {
                     L.append("  \(link.label)：\(link.text)")
                 }
                 if let mechanism = it.mechanism {

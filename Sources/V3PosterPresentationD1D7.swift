@@ -80,6 +80,20 @@ struct V3PosterConsistentCopy {
                          branchElement: branch, stemTone: tone(stem), branchTone: tone(branch))
     }
 
+    /// PDF D9 shares the same decade classifications as the formal D8 poster.
+    var timeWindowSummary: String {
+        let favored = decadeRows.filter(\.hasFavor)
+        if favored.isEmpty { return "现有大运无明确喜用成分，不指定有利年份。" }
+        return favored.map { $0.label + ($0.hasAvoid ? "（喜忌并见）" : "") }
+            .joined(separator: "、") + "。含喜用不等于整个十年皆吉。"
+    }
+
+    /// G2 PDF reality advice never repeats the historic D9 time-window claim.
+    var realityAdvice: String {
+        "明确目标、预算、合作及借贷边界；职业、居住、婚嫁与投资以现实条件为准；" +
+        "健康问题依据正规医学评估；颜色、数字、方位仅作民俗象征参考。"
+    }
+
     var remedy: String {
         func namesFor(_ indices: [Int]) -> String {
             indices.map { Self.names[$0] }.joined(separator: "、")
