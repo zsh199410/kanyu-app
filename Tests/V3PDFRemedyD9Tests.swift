@@ -3,7 +3,7 @@ import XCTest
 
 /// D9 PDF projection regression: no algorithm or golden fixture changes.
 final class V3PDFRemedyD9Tests: XCTestCase {
-    private let sentinel = "旧引擎化解时间表：回血期"
+    private let sentinel = "【时间表】旧引擎回血期"
 
     private func fixture() -> (Person, BaziChart, V3PosterConsistentCopy) {
         let person = Person(name: "D9回归", birthEpoch: 946684800)
@@ -16,8 +16,7 @@ final class V3PDFRemedyD9Tests: XCTestCase {
         let (person, _, copy) = fixture()
         for tier in [ReportTier.professional, .complete] {
             let lines = ReportBuilder.lines(for: person, tier: tier)
-            let head = try! XCTUnwrap(lines.firstIndex(where: { $0.contains("如何化解（破局调理）") }))
-            XCTAssertTrue(lines[head].contains(copy.remedy), "\(tier)")
+            XCTAssertTrue(lines.contains(where: { $0.contains("如何化解（破局调理）：" + copy.remedy) }), "\(tier)")
             XCTAssertTrue(lines.contains("时间范围：" + copy.timeWindowSummary))
             XCTAssertTrue(lines.contains("现实建议：" + copy.realityAdvice))
             XCTAssertFalse(lines.joined(separator: "\n").contains("回血期"))
