@@ -17,6 +17,7 @@ struct V3BaziPage: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var chart: BaziChart?
     @State private var owner: Person?
+    @State private var reading: V3BaziReadingSnapshot?
     @State private var section = "chart"
     @State private var showOriginal = true
     private let sections = [("chart", "八字排盘"), ("pattern", "命局分析"), ("luck", "大运流年"), ("gods", "十神关系"), ("elements", "五行详解"), ("summary", "综合论断")]
@@ -41,7 +42,7 @@ struct V3BaziPage: View {
                     .accessibilityHint("左右滑动可查看全部六个页签")
                 }
                 V3CurrentPersonCard(showsManualBazi: true)
-                if let chart, let person = owner, person == people.currentPerson {
+                if let chart, let person = owner, person == people.currentPerson, let reading {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .firstTextBaseline) {
@@ -73,12 +74,15 @@ struct V3BaziPage: View {
                         V3VisualPair(leadingRatio: 0.60) {
                             V3Panel { V3PillarTable(chart: chart) }
                         } trailing: {
-                            V3Panel {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    V3Heading(title: "五行分布")
-                                    V3ElementRing(values: chart.wuxingPercents)
-                                }
-                            }.id("elements")
+                            VStack(alignment: .leading, spacing: 8) {
+                                V3Panel {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        V3Heading(title: "五行分布")
+                                        V3ElementRing(values: chart.wuxingPercents)
+                                    }
+                                }.id("elements")
+                                V3BaziStrengthCard(reading: reading)
+                            }
                         }
                     } else {
                         V3Panel {
@@ -87,6 +91,7 @@ struct V3BaziPage: View {
                                 V3ElementRing(values: chart.wuxingPercents)
                             }
                         }.id("elements")
+                        V3BaziStrengthCard(reading: reading)
                     }
                     V3VisualPair {
                         V3Panel {
@@ -109,6 +114,7 @@ struct V3BaziPage: View {
                         }.font(.subheadline)
                     }.id("pattern")
                     }
+                    V3BaziCoreReadingCard(reading: reading)
                     V3Heading(title: "大运流年").id("luck")
                     if !typeSize.isAccessibilitySize {
                         V3Art(name: "lv_gemini_bazi_dayun_shanshui").frame(height: 80).accessibilityHidden(true)
@@ -128,11 +134,13 @@ struct V3BaziPage: View {
                                                 .frame(minWidth: 64, minHeight: 72)
                                                 .background { V3GildedSurface(module: .bazi, radius: 8) }
                                         }.accessibilityIdentifier("locked.bazi.decade.\(index)")
+                                            .accessibilityValue(String(chart.dayunStartYear(index)))
                                     }
                                 }
-                            }
+                            }.accessibilityIdentifier("locked.bazi.dayun.scroll")
                         }
                     }
+                    V3BaziActionsCard(reading: reading).id(person.id)
                     V3Heading(title: "综合论断").id("summary")
                     if let person = owner, person == people.currentPerson {
                         NavigationLink {
@@ -154,7 +162,7 @@ struct V3BaziPage: View {
                     V3RouteButton(id: "bazi.full") { V3Panel { Text("阅读当前命主的完整白话解读 ›") } }
                     V3RouteButton(id: "bazi.prompt") { V3Panel { Text("生成 AI 专业提示词 ›") } }
                 } else if people.currentPerson != nil { ProgressView("正在读取当前命主排盘").frame(minHeight: 100) }
-                V3ModuleEntries(screen: "bazi")
+                V3ModuleEntries(screen: "bazi", baziReading: owner == people.currentPerson ? reading : nil)
                 if !typeSize.isAccessibilitySize {
                     V3Art(name: "lv_gemini_bazi_scroll_bottom_decor").frame(height: 64).accessibilityHidden(true)
                 }
@@ -162,11 +170,13 @@ struct V3BaziPage: View {
             }
         }
         .task(id: people.currentPerson) {
-            chart = nil; owner = nil
+            chart = nil; owner = nil; reading = nil
             guard let person = people.currentPerson else { return }
             let value = await V3ChartWorker.shared.bazi(person)
             guard !Task.isCancelled, people.currentPerson == person else { return }
-            owner = person; chart = value
+            let snapshot = V3BaziReadingSnapshot(chart: value, personID: person.id)
+            guard !Task.isCancelled, people.currentPerson == person else { return }
+            reading = snapshot; owner = person; chart = value
         }
     }
     private func sectionButton(_ key: String, label: String, proxy: ScrollViewProxy) -> some View {
@@ -338,10 +348,23 @@ struct V3ElementRing: View {
 }
 struct V3ModuleEntries: View {
     let screen: String
+    var baziReading: V3BaziReadingSnapshot? = nil
     var body: some View {
         DisclosureGroup("全部功能与交互入口") {
             ForEach(V3RouteRegistry.entries(screen)) { route in
-                V3RouteButton(id: route.id) { HStack { Text(route.label).font(.subheadline); Spacer(); Text("›") }.frame(maxWidth: .infinity, alignment: .leading) }
+                if let baziReading, let detail = baziReading.detail(for: route.id) {
+                    NavigationLink {
+                        V3BaziReadingDetail(detail: detail)
+                    } label: {
+                        HStack { Text(route.label).font(.subheadline); Spacer(); Text("›") }
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier(route.accessibilityID)
+                } else {
+                    V3RouteButton(id: route.id) { HStack { Text(route.label).font(.subheadline); Spacer(); Text("›") }.frame(maxWidth: .infinity, alignment: .leading) }
+                }
             }
         }.font(.caption).padding(.vertical, 8)
     }
