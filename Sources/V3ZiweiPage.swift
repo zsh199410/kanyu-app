@@ -1,6 +1,11 @@
 import SwiftUI
 import UIKit
 
+// The engine keeps its canonical palace names; normalize only the V3 presentation.
+private extension ZiweiPalace {
+    var v3DisplayName: String { name.hasSuffix("宫") ? name : name + "宫" }
+}
+
 struct V3ZiweiPage: View {
     @EnvironmentObject private var people: PeopleStore
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -41,7 +46,7 @@ struct V3ZiweiPage: View {
                     V3RelationshipDiagram(
                         nodes: [0, 4, 8, 6].map { offset in
                             let index = (selected + offset) % 12
-                            return V3RelationshipNode(id: index, title: chart.palaces[index].name + "宫",
+                            return V3RelationshipNode(id: index, title: chart.palaces[index].v3DisplayName,
                                 subtitle: chart.palaces[index].majors.map(\.star).joined(separator: "·"))
                         },
                         edges: [4, 8, 6].map { (selected, (selected + $0) % 12) },
@@ -53,7 +58,7 @@ struct V3ZiweiPage: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 130))], spacing: 8) {
                     ForEach([0, 4, 8, 6], id: \.self) { offset in
                         let index = (selected + offset) % 12
-                        Button { selected = index } label: { V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.palaces[index].name + "宫").font(V5Typography.song(.headline)); Text(stars(chart.palaces[index].majors)).font(.caption) }
+                        Button { selected = index } label: { V3Panel { VStack(alignment: .leading, spacing: 6) { Text(chart.palaces[index].v3DisplayName).font(V5Typography.song(.headline)); Text(stars(chart.palaces[index].majors)).font(.caption) }
                             .background {
                                 if !typeSize.isAccessibilitySize {
                                     V3Art(name: "lv_gemini_ziwei_star_card_bg").opacity(0.3).accessibilityHidden(true)
@@ -63,7 +68,7 @@ struct V3ZiweiPage: View {
                             .buttonStyle(.plain).accessibilityIdentifier("locked.ziwei.triad.\(offset)")
                     }
                 }
-                V3Panel { HStack(alignment: .top, spacing: 10) { VStack(alignment: .leading, spacing: 8) { Text("白话解读").font(V5Typography.song(.title3, emphasis: true)); Text("当前选中\(chart.palaces[selected].name)宫。主辅星、四化及对宫应合并参考，不以单星作保证性预测。").font(.subheadline); NavigationLink("进入原有专业解读与传统方盘") { ZiweiHomeView().id(people.currentPerson) } }; if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_ziwei_star_interpretation").frame(width: 104, height: 104).accessibilityHidden(true) } } }
+                V3Panel { HStack(alignment: .top, spacing: 10) { VStack(alignment: .leading, spacing: 8) { Text("白话解读").font(V5Typography.song(.title3, emphasis: true)); Text("当前选中\(chart.palaces[selected].v3DisplayName)。主辅星、四化及对宫应合并参考，不以单星作保证性预测。").font(.subheadline); NavigationLink("进入原有专业解读与传统方盘") { ZiweiHomeView().id(people.currentPerson) } }; if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_ziwei_star_interpretation").frame(width: 104, height: 104).accessibilityHidden(true) } } }
                 if !typeSize.isAccessibilitySize {
                     V3Art(name: "lv_gemini_ziwei_ai_advisor").frame(height: 56).accessibilityHidden(true)
                 }
@@ -97,7 +102,7 @@ struct V3ZiweiPage: View {
                 if !typeSize.isAccessibilitySize {
                     V3Art(name: "lv_gemini_ziwei_stars_decor").frame(height: 24).accessibilityHidden(true)
                 }
-                Text(palace.name + "宫详解").font(V5Typography.song(.headline, emphasis: true))
+                Text(palace.v3DisplayName + "详解").font(V5Typography.song(.headline, emphasis: true))
                 V3GoldRule(color: V3Module.ziwei.gold)
                 V3DataLine(title: "主星", value: stars(palace.majors), symbol: "star")
                 V3DataLine(title: "辅星", value: stars(palace.minors), symbol: "sparkles")
@@ -157,6 +162,13 @@ struct V3ZiweiCircle: View {
     private func sectorChoice(_ palace: ZiweiPalace, angle: Double, side: CGFloat) -> some View {
         let active = selected == palace.branch
         let sector = V3PalaceSector(angle: angle)
+        // Keep the text inside the wheel, including the extreme left/right sectors.
+        // The annular selection geometry and star data remain unchanged.
+        let labelWidth = side * 0.24
+        let edgeInset = side * 0.045
+        let labelMinX = labelWidth / 2 + edgeInset
+        let labelMaxX = side - labelMinX
+        let labelX = min(labelMaxX, max(labelMinX, side * 0.5 + side * 0.38 * CGFloat(cos(angle))))
         return Button { selected = palace.branch } label: {
             ZStack {
                 V3CelestialSelection(shape: sector, selected: active)
@@ -168,15 +180,17 @@ struct V3ZiweiCircle: View {
                         .opacity(0.45)
                 }
                 VStack(spacing: 1) {
-                    Text(palace.name + "宫")
+                    Text(palace.v3DisplayName)
                         .font(.system(size: max(9, min(14, side * 0.052)), weight: .semibold, design: .serif))
                     Text(palace.majors.isEmpty ? "无主星" : palace.majors.map(\.star).joined(separator: "·"))
                         .font(.system(size: max(8, min(12, side * 0.044))))
                         .lineLimit(2)
+                        .minimumScaleFactor(0.75)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .multilineTextAlignment(.center)
-                .frame(width: side * 0.24)
-                .position(x: side * 0.5 + side * 0.38 * CGFloat(cos(angle)),
+                .frame(width: labelWidth)
+                .position(x: labelX,
                           y: side * 0.5 + side * 0.38 * CGFloat(sin(angle)))
                 .allowsHitTesting(false)
             }
@@ -184,14 +198,14 @@ struct V3ZiweiCircle: View {
             .contentShape(sector)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(palace.name + "宫，" + (palace.majors.isEmpty ? "无主星" : palace.majors.map(\.star).joined(separator: "、")))
+        .accessibilityLabel(palace.v3DisplayName + "，" + (palace.majors.isEmpty ? "无主星" : palace.majors.map(\.star).joined(separator: "、")))
         .accessibilityIdentifier("locked.ziwei.palace.\(palace.branch)")
         .accessibilityAddTraits(active ? .isSelected : [])
     }
     private func choice(_ palace: ZiweiPalace) -> some View {
         Button { selected = palace.branch } label: {
             VStack(spacing: 2) {
-                Text(palace.name + "宫").font(V5Typography.song(.caption, emphasis: true))
+                Text(palace.v3DisplayName).font(V5Typography.song(.caption, emphasis: true))
                 Text(palace.majors.isEmpty ? "无主星" : palace.majors.map(\.star).joined(separator: "·")).font(.caption2).lineLimit(typeSize.isAccessibilitySize ? nil : 2)
             }.padding(3).frame(maxWidth: .infinity, minHeight: 48)
                 .background(selected == palace.branch ? V3Module.ziwei.gold.opacity(0.22) : .clear, in: RoundedRectangle(cornerRadius: 9))
