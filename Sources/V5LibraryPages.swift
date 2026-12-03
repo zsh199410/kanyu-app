@@ -1,5 +1,6 @@
 import SwiftUI
 import QuickLook
+import UIKit
 
 struct V5LibraryRow: View {
     let title: String
@@ -191,7 +192,7 @@ struct V5ProfilesPage: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text("本机人物 · \(people.people.count) 位").font(.subheadline).foregroundStyle(V5Palette.color(V5Palette.current.secondary))
                     Spacer(minLength: 8)
-                    Button { editing = Person(name: "", birthEpoch: Date().timeIntervalSince1970) } label: {
+                    Button { presentEditor(Person(name: "", birthEpoch: Date().timeIntervalSince1970)) } label: {
                         Label("添加人物", systemImage: "plus").font(.subheadline.weight(.medium)).frame(minHeight: V5Metric.target)
                     }.accessibilityIdentifier("v5.profile.create")
                 }
@@ -232,6 +233,21 @@ struct V5ProfilesPage: View {
             Text("将删除 \(pendingDelete?.name ?? "此人物")（档案 \(pendingDelete.map { String($0.id.uuidString.prefix(8)) } ?? "")）及原有级联规则归属的前瞻、手相、命书与海报。此操作无法撤销，建议先导出备份。")
         }
     }
+    /// End the list/search keyboard session before the form's own navigation
+    /// stack is presented. Keep the search query so returning from the editor
+    /// still shows the same filtered people. No automatic focus or test hooks.
+    @MainActor private func presentEditor(_ person: Person) {
+        guard editing == nil else { return }
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                        to: nil, from: nil, for: nil)
+        // Separate the responder resignation from the sheet state update.
+        // This yields a main-queue turn, not a fixed keyboard-animation delay.
+        DispatchQueue.main.async {
+            guard editing == nil else { return }
+            editing = person
+        }
+    }
+
     private func profileCard(_ person: Person) -> some View {
         let current = people.currentPerson?.id == person.id
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
@@ -264,7 +280,7 @@ struct V5ProfilesPage: View {
                     }.disabled(current).accessibilityLabel(current ? "已选为当前命主" : "设为当前命主")
                         .accessibilityIdentifier("v5.profile.select.\(person.id.uuidString)")
                     Menu {
-                        Button("编辑档案", systemImage: "pencil") { editing = person }
+                        Button("编辑档案", systemImage: "pencil") { presentEditor(person) }
                         Button("删除档案与归属记录", systemImage: "trash", role: .destructive) { pendingDelete = person }
                     } label: {
                         Image(systemName: "ellipsis").font(.body.weight(.semibold)).frame(width: V5Metric.target, height: V5Metric.target)
