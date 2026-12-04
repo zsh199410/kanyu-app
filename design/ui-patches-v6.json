@@ -904,5 +904,17 @@
     "before": "    private func importFiles(from dir: URL) throws -> String {\n        let fm = FileManager.default\n        return try BackupRestoreTransaction.perform(",
     "after": "    private func importFiles(from dir: URL) throws -> String {\n        let fm = FileManager.default\n        guard try BackupExportArchive.hasRestorablePayload(in: dir, fileManager: fm) else {\n            throw BackupExportArchive.Failure.noData\n        }\n        return try BackupRestoreTransaction.perform(",
     "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "for col in 0..<3 { line.append(Double(matrix.value(atRow: UInt(row), column: UInt(col)))) }",
+    "after": "for col in 0..<3 { line.append(Double(matrix.value(atRow: row, column: col))) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "let options = FaceLandmarkerOptions()",
+    "after": "var options = FaceLandmarkerOptions()",
+    "count": 1
   }
 ]
