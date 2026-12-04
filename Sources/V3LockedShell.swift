@@ -7,7 +7,6 @@ struct V3LockedShell: View {
     @StateObject private var router = V5Router(tabCount: 5)
     @Environment(\.dynamicTypeSize) private var typeSize
     private var module: V3Module { V3Module.allCases[min(max(router.tab, 0), 4)] }
-    private var theme: V5Theme { V5ThemeStore.shared.theme }
     var body: some View {
         VStack(spacing: 0) {
             TabView(selection: $router.tab) {
@@ -37,7 +36,7 @@ struct V3LockedShell: View {
             .background(module.paper.ignoresSafeArea(edges: .bottom))
         }
         .environmentObject(router).tint(module.ink)
-        .preferredColorScheme(theme.scheme)
+        .preferredColorScheme(module.dark ? .dark : .light)
     }
     private func root<Content: View>(_ index: Int, @ViewBuilder content: @escaping () -> Content) -> some View {
         V5NativeNavigationRoot(stack: router.stack(for: index), content: content)
@@ -126,7 +125,7 @@ struct V3HomePage: View {
                             }
                             Spacer(minLength: 0)
                             if !typeSize.isAccessibilitySize {
-                                V3Art(name: "lv_gemini_home_fortune_sunrise").frame(width: 42, height: 42).accessibilityHidden(true)
+                                V3Art(name: "R02_home_lotus").frame(width: 48, height: 42).accessibilityHidden(true)
                             }
                             Text("详情 ›").font(.caption)
                         }
@@ -298,6 +297,14 @@ struct V3HomePage: View {
         V3RouteButton(id: "home." + key) {
             V3Panel {
                 HStack(spacing: 4) {
+                    if !typeSize.isAccessibilitySize {
+                        Image(systemName: topicSymbol(key))
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(topicColor(key))
+                            .frame(width: 23, height: 26)
+                            .background(topicColor(key).opacity(0.10), in: RoundedRectangle(cornerRadius: 6))
+                            .accessibilityHidden(true)
+                    }
                     VStack(alignment: .leading, spacing: 3) {
                         Text(title).font(V5Typography.song(.subheadline, emphasis: true))
                         Text(detail).font(.caption2).fixedSize(horizontal: false, vertical: true)
@@ -305,7 +312,7 @@ struct V3HomePage: View {
                     Spacer(minLength: 0)
                     if !typeSize.isAccessibilitySize {
                         V3Art(name: topicArt(key))
-                            .frame(width: 52, height: 46)
+                            .frame(width: 43, height: 42)
                             .clipShape(RoundedRectangle(cornerRadius: 7)).accessibilityHidden(true)
                     }
                     Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
@@ -315,11 +322,30 @@ struct V3HomePage: View {
     }
     private func topicArt(_ key: String) -> String {
         switch key {
-        case "general": return "R02_home_lotus"
+        case "general": return "lv_gemini_home_theme_general"
         case "career": return "R04_home_career_peak"
-        case "wealth": return "R19_home_golden_gourd"
+        case "wealth": return "lv_gemini_home_theme_wealth"
         case "relation": return "R03_home_plum_branch"
-        default: return "lv_gemini_home_theme_" + key
+        case "wellness": return "R02_home_lotus"
+        case "improvement": return "R19_home_golden_gourd"
+        default: return "lv_gemini_home_theme_general"
+        }
+    }
+    private func topicSymbol(_ key: String) -> String {
+        switch key {
+        case "general": return "circle.lefthalf.filled"
+        case "career": return "briefcase"
+        case "wealth": return "cylinder.split.1x2"
+        case "relation": return "heart"
+        case "wellness": return "leaf"
+        default: return "circle.righthalf.filled"
+        }
+    }
+    private func topicColor(_ key: String) -> Color {
+        switch key {
+        case "relation": return V3OrnamentPalette.cinnabar
+        case "wealth", "career": return V3OrnamentPalette.antiqueGold
+        default: return V3OrnamentPalette.jade
         }
     }
     private var aiControls: some View {
@@ -362,7 +388,19 @@ struct V3HomePage: View {
                 }
         }
     }
-    private func aiStep(_ id: String, _ title: String) -> some View { V3RouteButton(id: id) { Text(title).font(.caption).multilineTextAlignment(.center).frame(maxWidth: .infinity) } }
+    private func aiStep(_ id: String, _ title: String) -> some View {
+        V3RouteButton(id: id) {
+            VStack(spacing: 4) {
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: id == "home.ai_data" ? "cylinder" : id == "home.ai_topic" ? "square.grid.2x2" : "doc.text")
+                        .font(.system(size: 17, weight: .medium))
+                        .foregroundStyle(V3OrnamentPalette.jade)
+                        .accessibilityHidden(true)
+                }
+                Text(title).font(.caption).multilineTextAlignment(.center)
+            }.frame(maxWidth: .infinity)
+        }
+    }
 }
 
 

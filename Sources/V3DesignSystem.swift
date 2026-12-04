@@ -6,12 +6,9 @@ enum V3Module: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String { switch self { case .home: return "合参"; case .bazi: return "八字"; case .ziwei: return "紫微"; case .qimen: return "奇门"; case .fengshui: return "堪舆" } }
     var heading: String { switch self { case .home: return "三术合参"; case .bazi: return "八字排盘"; case .ziwei: return "紫微斗数"; case .qimen: return "奇门遁甲"; case .fengshui: return "堪舆风水" } }
-    // The persisted four-theme selection is the single palette authority.
-    // Reading the observable store during view evaluation invalidates theme consumers.
-    private var palette: V5Palette { V5ThemeStore.shared.theme.palette }
-    // Module identity remains recognizable in every selected theme. The
-    // selected theme still supplies accents and the remaining light surfaces.
-    var dark: Bool { self == .ziwei || self == .qimen || palette.isDark }
+    // One official theme; page colors are fixed identities, not selectable themes.
+    private var palette: V5Palette { V5Theme.song.palette }
+    var dark: Bool { self == .ziwei || self == .qimen }
     var paper: Color {
         switch self {
         case .ziwei: return Color(rgb: 0x100D30)
@@ -90,24 +87,13 @@ struct V3Page<Content: View>: View {
                                 .opacity(module.dark ? 0.65 : 0.18)
                         }.accessibilityHidden(true)
                     }
-                    // Retain the locked Song composition. The three alternative
-                    // themes use their actual independent texture, not recolored copies.
-                    let theme = V5ThemeStore.shared.theme
-                    if theme != .song {
-                        GeometryReader { geometry in
-                            V5ArtworkLayer(role: .texture, theme: theme) { image in
-                                Image(uiImage: image).resizable(resizingMode: .tile)
-                            }
-                            .frame(width: geometry.size.width, height: geometry.size.height)
-                            .clipped()
-                            .opacity(module.dark ? 0.10 : 0.08)
-                        }.accessibilityHidden(true)
-                    }
+
                 }
             }.ignoresSafeArea()
         }
         .foregroundStyle(module.ink).tint(module.ink)
         .environment(\.v3Module, module)
+        .environment(\.colorScheme, module.dark ? .dark : .light)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -129,7 +115,6 @@ struct V3Brand: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
-    private var theme: V5Theme { V5ThemeStore.shared.theme }
     private var showArt: Bool { !typeSize.isAccessibilitySize && !reduceTransparency && contrast != .increased }
     var body: some View {
         VStack(spacing: 5) {
@@ -137,22 +122,16 @@ struct V3Brand: View {
                 HStack(spacing: 7) { brandTitle; if module == .home { proSeal } }
                 VStack(spacing: 4) { brandTitle; if module == .home { proSeal } }
             }
-            Text(module == .home ? "八字 · 紫微 · 奇门 · 堪舆 · 合参解读" : "三术合参 · 传统文化参考")
+            Text(subtitle)
                 .font(V5Typography.song(.caption))
                 .multilineTextAlignment(.center)
             if !showArt {
                 V3GoldRule(color: module.gold).accessibilityHidden(true)
-            } else if theme == .song {
+            } else {
                 V3Art(name: "O09_gold_diamond_rule")
                     .frame(maxWidth: .infinity).frame(height: 10)
                     .accessibilityHidden(true)
-            } else {
-                // Real themed artwork decorates the original text and routes.
-                V5ArtworkLayer(role: .flourish, theme: theme) { image in
-                    Image(uiImage: image).resizable().scaledToFit()
-                }
-                .frame(maxWidth: .infinity).frame(height: 10)
-                .accessibilityHidden(true)
+
             }
         }
         .padding(.horizontal, 8)
@@ -166,17 +145,6 @@ struct V3Brand: View {
                         V3Art(name: name, fill: true)
                             .frame(width: geo.size.width, height: geo.size.height)
                             .clipped()
-                        // Ziwei and Qimen keep their identifiable celestial/bronze
-                        // banners. Other modules receive the actual theme landscape
-                        // on the illustration side, leaving text native and readable.
-                        if theme != .song && module != .ziwei && module != .qimen {
-                            V5ArtworkLayer(role: .landscape, theme: theme) { image in
-                                Image(uiImage: image).resizable().scaledToFit()
-                            }
-                            .frame(width: geo.size.width * 0.50, height: geo.size.height)
-                            .frame(maxWidth: .infinity, alignment: .trailing)
-                            .opacity(0.48)
-                        }
                         module.paper.opacity(module.dark ? 0.20 : 0.12)
                     }
                     .frame(width: geo.size.width, height: geo.size.height)
@@ -197,10 +165,21 @@ struct V3Brand: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .foregroundStyle(module.ink)
     }
+    private var subtitle: String {
+        switch module {
+        case .home, .bazi: return "八字 · 紫微 · 奇门 · 堪舆 · 合参解读"
+        case .ziwei: return "十二宫 · 四化 · 岁运"
+        case .qimen: return "时局推演 · 排吉布局 · 运筹决策"
+        case .fengshui: return "居住环境 · 空间规划 · 方位分析 · 优化建议"
+        }
+    }
     private var brandTitle: some View {
-        Text(module.heading).font(V5Typography.song(module == .home ? .title : .largeTitle, emphasis: true))
-            .multilineTextAlignment(.center)
-            .accessibilityAddTraits(.isHeader)
+        HStack(spacing: 6) {
+            if module == .home && showArt { AppLogoView(size: 26).accessibilityHidden(true) }
+            Text(module.heading).font(V5Typography.song(module == .home ? .title : .largeTitle, emphasis: true))
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+        }
     }
     private var proSeal: some View {
         Text("5.0 Pro").font(.system(.caption, design: .serif).weight(.semibold))

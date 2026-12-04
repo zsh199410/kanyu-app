@@ -20,6 +20,7 @@ struct V3BaziPage: View {
     @State private var reading: V3BaziReadingSnapshot?
     @State private var section = "chart"
     @State private var showOriginal = true
+    @State private var professionalReading = true
     private let sections = [("chart", "八字排盘"), ("pattern", "命局分析"), ("luck", "大运流年"), ("gods", "十神关系"), ("elements", "五行详解"), ("summary", "综合论断")]
     var body: some View {
         ScrollViewReader { proxy in
@@ -70,6 +71,10 @@ struct V3BaziPage: View {
                             }
                         }
                     }.id("chart")
+                    Picker("解读方式", selection: $professionalReading) {
+                        Text("专业解读").tag(true)
+                        Text("白话解读").tag(false)
+                    }.pickerStyle(.segmented).accessibilityIdentifier("locked.bazi.reading.mode")
                     if showOriginal {
                         V3VisualPair(leadingRatio: 0.60) {
                             V3Panel { V3PillarTable(chart: chart) }
@@ -114,7 +119,7 @@ struct V3BaziPage: View {
                         }.font(.subheadline)
                     }.id("pattern")
                     }
-                    V3BaziCoreReadingCard(reading: reading)
+                    V3BaziCoreReadingCard(reading: reading, professional: professionalReading)
                     V3Heading(title: "大运流年").id("luck")
                     if !typeSize.isAccessibilitySize {
                         V3Art(name: "lv_gemini_bazi_dayun_shanshui").frame(height: 80).accessibilityHidden(true)

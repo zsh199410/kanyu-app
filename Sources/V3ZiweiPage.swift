@@ -13,6 +13,7 @@ struct V3ZiweiPage: View {
     @State private var owner: Person?
     @State private var selected = 0
     @State private var centerArtwork: UIImage?
+    @State private var professionalReading = false
     var body: some View {
         V3Page(module: .ziwei, scrollID: "locked.ziwei.page") {
             V3Brand(module: .ziwei)
@@ -42,6 +43,7 @@ struct V3ZiweiPage: View {
                     palaceDetail(chart)
                 }
                 V3Heading(title: "三方四正")
+                V3VisualPair(leadingRatio: 0.52) {
                 V3Panel {
                     V3RelationshipDiagram(
                         nodes: [0, 4, 8, 6].map { offset in
@@ -53,6 +55,18 @@ struct V3ZiweiPage: View {
                         selected: selected,
                         select: { selected = $0 }
                     )
+                }
+                } trailing: {
+                    V3Panel {
+                        VStack(alignment: .leading, spacing: 8) {
+                            V3Heading(title: "格局要点")
+                            ForEach([0, 4, 8, 6], id: \.self) { offset in
+                                let palace = chart.palaces[(selected + offset) % 12]
+                                V3DataLine(title: palace.v3DisplayName, value: stars(palace.majors), symbol: "star")
+                            }
+                            Text("以上为实际联动宫位，格局需结合完整专业盘判断。").font(.caption2)
+                        }
+                    }
                 }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 130))], spacing: 8) {
@@ -68,7 +82,33 @@ struct V3ZiweiPage: View {
                             .buttonStyle(.plain).accessibilityIdentifier("locked.ziwei.triad.\(offset)")
                     }
                 }
-                V3Panel { HStack(alignment: .top, spacing: 10) { VStack(alignment: .leading, spacing: 8) { Text("白话解读").font(V5Typography.song(.title3, emphasis: true)); Text("当前选中\(chart.palaces[selected].v3DisplayName)。主辅星、四化及对宫应合并参考，不以单星作保证性预测。").font(.subheadline); NavigationLink("进入原有专业解读与传统方盘") { ZiweiHomeView().id(people.currentPerson) } }; if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_ziwei_star_interpretation").frame(width: 104, height: 104).accessibilityHidden(true) } } }
+                V3Panel {
+                    VStack(alignment: .leading, spacing: 8) {
+                        V3Heading(title: "白话解读")
+                        Picker("解读方式", selection: $professionalReading) {
+                            Text("白话版").tag(false)
+                            Text("专业版").tag(true)
+                        }.pickerStyle(.segmented).accessibilityIdentifier("locked.ziwei.reading.mode")
+                        HStack(alignment: .top, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                let palace = chart.palaces[selected]
+                                if professionalReading {
+                                    V3DataLine(title: "主星", value: stars(palace.majors))
+                                    V3DataLine(title: "辅星", value: stars(palace.minors))
+                                    V3DataLine(title: "五行局", value: chart.juName)
+                                } else {
+                                    Text("你选中的是" + palace.v3DisplayName + "。主星：" + stars(palace.majors) + "。").font(.subheadline)
+                                    Text("应把这一宫与对宫、其他联动宫位一起理解，不能仅凭一颗星判断吉凶。").font(.caption)
+                                }
+                                NavigationLink("进入原有专业解读与传统方盘") { ZiweiHomeView().id(people.currentPerson) }
+                                    .frame(minHeight: 44)
+                            }
+                            if !typeSize.isAccessibilitySize {
+                                V3Art(name: "R05_ziwei_moon_pavilion").frame(width: 82, height: 104)
+                            }
+                        }
+                    }
+                }
                 if !typeSize.isAccessibilitySize {
                     V3Art(name: "lv_gemini_ziwei_ai_advisor").frame(height: 56).accessibilityHidden(true)
                 }
@@ -106,6 +146,8 @@ struct V3ZiweiPage: View {
                 V3GoldRule(color: V3Module.ziwei.gold)
                 V3DataLine(title: "主星", value: stars(palace.majors), symbol: "star")
                 V3DataLine(title: "辅星", value: stars(palace.minors), symbol: "sparkles")
+                let transformations = (palace.majors + palace.minors).compactMap { item in item.mutagen.map { item.star + "（" + $0 + "）" } }
+                V3DataLine(title: "四化", value: transformations.isEmpty ? "本宫未显示四化" : transformations.joined(separator: "、"), symbol: "flame")
                 V3DataLine(title: "宫位", value: "\(palace.stem)\(ZiweiCore.DZ[palace.branch])\(palace.isBody ? " · 身宫" : "")")
                 V3DataLine(title: "五行局", value: chart.juName)
                 if let first = palace.decadal.first, let last = palace.decadal.last {

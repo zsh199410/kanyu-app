@@ -6,6 +6,7 @@ struct V3QimenPage: View {
     @State private var selected = 5
     @Environment(\.dynamicTypeSize) private var typeSize
     private let order = [4, 9, 2, 3, 5, 7, 8, 1, 6]
+    private let palaceNames = [1: "坎一宫", 2: "坤二宫", 3: "震三宫", 4: "巽四宫", 5: "中五宫", 6: "乾六宫", 7: "兑七宫", 8: "艮八宫", 9: "离九宫"]
     private var palaceRows: [[Int]] {
         let columns = typeSize.isAccessibilitySize ? 1 : 3
         return stride(from: 0, to: order.count, by: columns).map { start in
@@ -20,8 +21,7 @@ struct V3QimenPage: View {
                 VStack(alignment: .leading, spacing: 8) {
                     DatePicker("日期时辰", selection: $date)
                         .datePickerStyle(.compact)
-                        // Qimen has a dark surface in all four themes, independent
-                        // of the global scheme. Keep the native picker legible there.
+                        // The official Qimen page has a fixed bronze surface.
                         .environment(\.colorScheme, .dark)
                         .foregroundStyle(V3Module.qimen.ink)
                         .tint(V3Module.qimen.ink)
@@ -62,7 +62,7 @@ struct V3QimenPage: View {
                                     Button { selected = index } label: {
                                         V3Panel {
                                             VStack(alignment: .center, spacing: 5) {
-                                                Text("\(index)宫").font(.caption2.weight(.semibold))
+                                                Text(palaceNames[index] ?? "\(index)宫").font(.caption2.weight(.semibold))
                                                     .foregroundStyle(V3Module.qimen.gold)
                                                 if let palace = chart.palaces[index] {
                                                     Text([palace.god, palace.star].compactMap { $0 }.joined(separator: " · ")).font(.caption)
@@ -94,7 +94,18 @@ struct V3QimenPage: View {
                             .foregroundStyle(V3Module.qimen.gold)
                     }
                 }
-                .padding(6)
+                .padding(.horizontal, typeSize.isAccessibilitySize ? 6 : 15)
+                .padding(.vertical, 6)
+                .overlay(alignment: .leading) {
+                    if !typeSize.isAccessibilitySize {
+                        Text("东").font(V5Typography.song(.caption, emphasis: true)).foregroundStyle(V3Module.qimen.gold).allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }
+                .overlay(alignment: .trailing) {
+                    if !typeSize.isAccessibilitySize {
+                        Text("西").font(V5Typography.song(.caption, emphasis: true)).foregroundStyle(V3Module.qimen.gold).allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }
                 .background {
                     if !typeSize.isAccessibilitySize {
                         GeometryReader { geometry in

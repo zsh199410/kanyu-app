@@ -135,12 +135,30 @@ struct V3FengshuiPage: View {
                     }
                 }
             }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 4) {
+                ForEach(Array(["环境布局", "采光通风", "动线建议", "传统依据"].enumerated()), id: \.offset) { index, title in
+                    Button { observationIndex = index } label: {
+                        V3JadePill(title: title, symbol: ["house", "sun.max", "arrow.triangle.branch", "book"][index], selected: observationIndex == index, module: .fengshui)
+                    }.buttonStyle(.plain)
+                        .accessibilityIdentifier("locked.fengshui.observation.\(index)")
+                        .accessibilityAddTraits(observationIndex == index ? .isSelected : [])
+                }
+            }
             V3Heading(title: "环境布局分析", detail: "观察指引")
             V3Panel {
                 V3ObservationCarousel(entries: [
-                    V3IllustratedObservation(id: "home", title: "居住空间", description: "示意图：检查采光、通风和主要通道；未现场评估。", art: "R06_fengshui_interior"),
-                    V3IllustratedObservation(id: "office", title: "办公空间", description: "示意图：检查桌椅、照明和动线；未现场评估。", art: "lv_gemini_fengshui_office_env")
+                    V3IllustratedObservation(id: "layout", title: "整体格局", description: "示意图：检查空间功能、家具布置和主要通道；未现场评估。", art: "R06_fengshui_interior"),
+                    V3IllustratedObservation(id: "light", title: "采光通风", description: "检查主要房间自然采光、窗户通风及潮湿问题；实际情况需现场确认。", art: "lv_gemini_fengshui_home_env"),
+                    V3IllustratedObservation(id: "movement", title: "动线建议", description: "检查主要通道是否畅通，避免堆放物品遮挡出入口；不从示意图推断实际房屋。", art: "lv_gemini_fengshui_office_env"),
+                    V3IllustratedObservation(id: "basis", title: "传统依据", description: "方位与形势是传统文化解释框架；实际安全、通风、采光应独立评估。", art: "lv_gemini_fengshui_residence")
                 ], module: .fengshui, selection: $observationIndex)
+            }
+            V3Panel {
+                V3Heading(title: "传统风水依据")
+                Text("传统典籍与实地观察分开呈现，不使用未经核实的古籍原句。").font(.caption)
+                V3RouteButton(id: "tools.classics") {
+                    Label("查看古籍参考", systemImage: "book").frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             V3Heading(title: "改善建议清单")
             V3Panel {

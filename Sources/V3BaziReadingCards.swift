@@ -19,6 +19,7 @@ struct V3BaziReadingSnapshot {
     let dayMaster: String
     let level: String
     let support: String
+    let supportFraction: Double
     let direction: String
     let plainStrength: String
     let strengthEvidence: String
@@ -34,6 +35,7 @@ struct V3BaziReadingSnapshot {
         dayMaster = "日主 " + chart.rizhu + element
         level = "身势 " + xj.level + "（初判）"
         support = "同党约 " + String(format: "%.0f", xj.tongDang) + "%"
+        supportFraction = min(1.0, max(0.0, Double(xj.tongDang) / 100.0))
         let favored = xj.xi.compactMap { names.indices.contains($0) ? names[$0] : nil }.joined(separator: "、")
         direction = "喜用方向 " + (favored.isEmpty ? "不预设固定喜忌" : favored)
         switch xj.level {
@@ -107,6 +109,10 @@ struct V3BaziStrengthCard: View {
                     .accessibilityIdentifier("locked.bazi.strength.card.daymaster")
                 Text(reading.level).font(.subheadline.weight(.semibold))
                     .accessibilityIdentifier("locked.bazi.strength.card.level")
+                ProgressView(value: reading.supportFraction)
+                    .tint(V3OrnamentPalette.jade)
+                    .accessibilityLabel("既有引擎同党比例")
+                    .accessibilityValue(reading.support)
                 Text(reading.support).font(.caption).monospacedDigit()
                 Text(reading.direction).font(.subheadline.weight(.medium))
                     .accessibilityIdentifier("locked.bazi.strength.card.direction")
@@ -123,12 +129,14 @@ struct V3BaziStrengthCard: View {
 
 struct V3BaziCoreReadingCard: View {
     let reading: V3BaziReadingSnapshot
+    var professional: Bool = true
     var body: some View {
         V3Panel {
             VStack(alignment: .leading, spacing: 12) {
                 Text("命局解读").font(V5Typography.song(.headline, emphasis: true))
                     .accessibilityAddTraits(.isHeader).accessibilityIdentifier("locked.bazi.core.card.heading")
-                Text("原有解读引擎 · 传统文化初断").font(.caption)
+                Text(professional ? "专业依据 · 原有解读引擎" : "简明显示 · 原有结论与日常理解").font(.caption)
+                if !professional { Text(reading.plainStrength).font(.subheadline) }
                 if reading.coreItems.isEmpty {
                     Text("暂无可展示的原有解读。").font(.subheadline)
                 }
@@ -137,7 +145,7 @@ struct V3BaziCoreReadingCard: View {
                         Text(item.title).font(.subheadline.weight(.semibold))
                         Text(item.conclusion).font(.subheadline)
                             .accessibilityIdentifier("locked.bazi.core.card.item.\(index)")
-                        if let fact = item.links.first(where: { $0.label == "盘面" }) {
+                        if professional, let fact = item.links.first(where: { $0.label == "盘面" }) {
                             Text("依据：" + fact.text).font(.caption)
                         }
                     }
