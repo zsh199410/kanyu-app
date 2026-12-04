@@ -46,7 +46,7 @@ enum V3Module: String, CaseIterable, Identifiable {
         case .fengshui: return "lv_gemini_fengshui_page_bg"
         }
     }
-    var headerArt: String? { switch self { case .home: return "lv_gemini_home_header_bg"; case .bazi: return "lv_gemini_bazi_song_shanshui_banner"; case .ziwei: return "lv_gemini_ziwei_armillary_header"; case .qimen: return "lv_gemini_qimen_header_banner"; case .fengshui: return "lv_gemini_fengshui_header_banner" } }
+    var headerArt: String? { switch self { case .home: return "lv_pro_HeaderHomeLandscape"; case .bazi: return "lv_gemini_bazi_song_shanshui_banner"; case .ziwei: return "lv_gemini_ziwei_armillary_header"; case .qimen: return "lv_gemini_qimen_header_banner"; case .fengshui: return "lv_gemini_fengshui_header_banner" } }
     static func forScreen(_ screen: String) -> V3Module { V3Module(rawValue: screen) ?? .home }
 }
 private struct V3ModuleKey: EnvironmentKey { static let defaultValue = V3Module.home }

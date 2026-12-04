@@ -46,6 +46,11 @@ actor V3ArtCache {
 enum V3AssetIndex {
     static let allowed: Set<String> = ["lv_home_bazi_repaired", "lv_home_ziwei_repaired", "lv_home_qimen_repaired", "lv_home_fengshui_repaired", "lv_shared_paper", "lv_shared_gold_corner", "lv_shared_cloud", "lv_shared_seal", "lv_shared_divider", "lv_shared_wave", "lv_ziwei_sky", "lv_ziwei_panel_texture", "lv_qimen_background", "lv_bazi_header_redraw", "lv_fengshui_header_redraw", "lv_ziwei_armillary_redraw", "lv_ziwei_palace_center_redraw", "lv_qimen_header_redraw", "lv_shared_wave_redraw",
         "lv_gemini_home_header_bg",
+        "lv_pro_HeaderHomeLandscape",
+        "lv_pro_HomeLotus",
+        "lv_pro_HomeCoreZiwei",
+        "lv_pro_HomeCoreQimen",
+        "lv_pro_MascotDaoistFan",
         "lv_gemini_home_card_bazi",
         "lv_gemini_home_card_ziwei",
         "lv_gemini_home_card_qimen",

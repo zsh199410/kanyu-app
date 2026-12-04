@@ -85,7 +85,7 @@ struct V3HomePage: View {
             V3Panel {
                 HStack(spacing: 8) {
                     if !typeSize.isAccessibilitySize {
-                        V3Art(name: "R01_home_fan_chibi")
+                        V3Art(name: "lv_pro_MascotDaoistFan")
                             .frame(width: 70, height: 76).accessibilityHidden(true)
                     }
                     VStack(alignment: .leading, spacing: 4) {
@@ -125,7 +125,7 @@ struct V3HomePage: View {
                             }
                             Spacer(minLength: 0)
                             if !typeSize.isAccessibilitySize {
-                                V3Art(name: "R02_home_lotus").frame(width: 48, height: 42).accessibilityHidden(true)
+                                V3Art(name: "lv_pro_HomeLotus").frame(width: 48, height: 42).accessibilityHidden(true)
                             }
                             Text("详情 ›").font(.caption)
                         }
@@ -272,12 +272,12 @@ struct V3HomePage: View {
                             .fixedSize(horizontal: false, vertical: true)
                         Text(subtitle).font(.caption2).fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.trailing, 62)
-                    .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
+                    .padding(.trailing, 64)
+                    .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
                     .background(alignment: .trailing) {
                         GeometryReader { geo in
-                            V3Art(name: "lv_gemini_home_card_" + module.rawValue, fill: true)
-                                .frame(width: min(88, geo.size.width * 0.48), height: geo.size.height)
+                            V3Art(name: featureArt(module), fill: true)
+                                .frame(width: min(98, geo.size.width * 0.53), height: geo.size.height)
                                 .clipped()
                                 .mask { LinearGradient(colors: [.clear, .black, .black], startPoint: .leading, endPoint: .trailing) }
                                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -291,6 +291,13 @@ struct V3HomePage: View {
 
                 }
             }
+        }
+    }
+    private func featureArt(_ module: V3Module) -> String {
+        switch module {
+        case .ziwei: return "lv_pro_HomeCoreZiwei"
+        case .qimen: return "lv_pro_HomeCoreQimen"
+        default: return "lv_gemini_home_card_" + module.rawValue
         }
     }
     private func topic(_ key: String, _ title: String, _ detail: String) -> some View {
@@ -326,7 +333,7 @@ struct V3HomePage: View {
         case "career": return "R04_home_career_peak"
         case "wealth": return "lv_gemini_home_theme_wealth"
         case "relation": return "R03_home_plum_branch"
-        case "wellness": return "R02_home_lotus"
+        case "wellness": return "lv_pro_HomeLotus"
         case "improvement": return "R19_home_golden_gourd"
         default: return "lv_gemini_home_theme_general"
         }

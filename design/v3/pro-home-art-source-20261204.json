@@ -1,0 +1,68 @@
+{
+  "archive": "design/v3/SanShuHeCan_5.0_Pro_iOS27_Final.zip",
+  "archive_git_blob": "41fe3f4fc102eb92d18d3cdc0e661a780c392064",
+  "scale": "2x",
+  "notes": "Original PNG bytes, ZIP CRC verified; native visual acceptance pending",
+  "assets": [
+    {
+      "name": "HeaderHomeLandscape",
+      "id": "lv_pro_HeaderHomeLandscape",
+      "path": "Resources/V3Art/lv_pro_HeaderHomeLandscape.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/HeaderHomeLandscape.imageset/HeaderHomeLandscape@2x.png",
+      "width": 860,
+      "height": 480,
+      "colorType": 2,
+      "crc": "d9fa0ebf",
+      "sha": "3bf88a49338ba1fe2e89576bfeb468da55334f15",
+      "bytes": 565449
+    },
+    {
+      "name": "HomeLotus",
+      "id": "lv_pro_HomeLotus",
+      "path": "Resources/V3Art/lv_pro_HomeLotus.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/HomeLotus.imageset/HomeLotus@2x.png",
+      "width": 320,
+      "height": 238,
+      "colorType": 6,
+      "crc": "7547f780",
+      "sha": "5f66dc2871f197254a0bcdab68e4b6cf06c4dd87",
+      "bytes": 85309
+    },
+    {
+      "name": "HomeCoreZiwei",
+      "id": "lv_pro_HomeCoreZiwei",
+      "path": "Resources/V3Art/lv_pro_HomeCoreZiwei.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/HomeCoreZiwei.imageset/HomeCoreZiwei@2x.png",
+      "width": 440,
+      "height": 459,
+      "colorType": 6,
+      "crc": "334c2940",
+      "sha": "30f44064c602cbbaa359325d7a16eb72c3675cf8",
+      "bytes": 369773
+    },
+    {
+      "name": "HomeCoreQimen",
+      "id": "lv_pro_HomeCoreQimen",
+      "path": "Resources/V3Art/lv_pro_HomeCoreQimen.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/HomeCoreQimen.imageset/HomeCoreQimen@2x.png",
+      "width": 440,
+      "height": 511,
+      "colorType": 6,
+      "crc": "12613938",
+      "sha": "40d1a6fb9bbd8ed46aed6a5aca8683e323a62f87",
+      "bytes": 323601
+    },
+    {
+      "name": "MascotDaoistFan",
+      "id": "lv_pro_MascotDaoistFan",
+      "path": "Resources/V3Art/lv_pro_MascotDaoistFan.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/MascotDaoistFan.imageset/MascotDaoistFan@2x.png",
+      "width": 360,
+      "height": 324,
+      "colorType": 6,
+      "crc": "72ee5774",
+      "sha": "c5471e83806fde2206bfa6705badf708b7186a7a",
+      "bytes": 100983
+    }
+  ]
+}
