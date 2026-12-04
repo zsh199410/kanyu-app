@@ -88,6 +88,7 @@ enum V3AssetIndex {
         "lv_gemini_ziwei_star_interpretation",
         "lv_gemini_ziwei_starry_page_bg",
         "lv_gemini_ziwei_stars_decor",
+        "lv_muse_ziwei_night_flourish",
         "lv_gemini_ziwei_three_harmony",
         // Qimen (12)
         "lv_gemini_qimen_bronze_card_bg",
