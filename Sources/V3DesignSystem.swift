@@ -46,7 +46,7 @@ enum V3Module: String, CaseIterable, Identifiable {
         case .fengshui: return "lv_gemini_fengshui_page_bg"
         }
     }
-    var headerArt: String? { switch self { case .home: return "lv_pro_HeaderHomeLandscape"; case .bazi: return "lv_gemini_bazi_song_shanshui_banner"; case .ziwei: return "lv_gemini_ziwei_armillary_header"; case .qimen: return "lv_gemini_qimen_header_banner"; case .fengshui: return "lv_gemini_fengshui_header_banner" } }
+    var headerArt: String? { switch self { case .home: return "lv_pro_HeaderHomeLandscape"; case .bazi: return "lv_gemini_bazi_song_shanshui_banner"; case .ziwei: return "lv_pro_ZiweiCosmicPavilion"; case .qimen: return "lv_gemini_qimen_header_banner"; case .fengshui: return "lv_pro_HeaderFengshuiBamboo" } }
     static func forScreen(_ screen: String) -> V3Module { V3Module(rawValue: screen) ?? .home }
 }
 private struct V3ModuleKey: EnvironmentKey { static let defaultValue = V3Module.home }
@@ -204,12 +204,21 @@ struct V3Art: View {
     var stretch = false
     @State private var loaded: (name: String, image: UIImage)?
     var body: some View {
-        Group {
+        // A real host exists even before the asynchronous decode completes.
+        // An empty conditional Group can lose its task/view identity.
+        ZStack {
             if let loaded, loaded.name == name {
-                let image = loaded.image
-                if stretch { Image(uiImage: image).resizable() }
-                else if fill { Image(uiImage: image).resizable().scaledToFill() }
-                else { Image(uiImage: image).resizable().scaledToFit() }
+                renderedImage(loaded.image)
+                    .onAppear {
+                        #if DEBUG
+                        if ProcessInfo.processInfo.arguments.contains("-v3ArtDiagnostics") {
+                            let renderedName = name
+                            Task { @MainActor in V3ArtRenderProbe.shared.mark(renderedName) }
+                        }
+                        #endif
+                    }
+            } else {
+                Color.clear
             }
         }
             .allowsHitTesting(false)
@@ -221,7 +230,37 @@ struct V3Art: View {
                 loaded = (selected, decoded)
             }
     }
+    @ViewBuilder private func renderedImage(_ image: UIImage) -> some View {
+        if stretch { Image(uiImage: image).resizable() }
+        else if fill { Image(uiImage: image).resizable().scaledToFill() }
+        else { Image(uiImage: image).resizable().scaledToFit() }
+    }
 }
+
+#if DEBUG
+/// Diagnostic-only readiness signal emitted by the real Image branch, not a timer.
+@MainActor final class V3ArtRenderProbe: ObservableObject {
+    static let shared = V3ArtRenderProbe()
+    @Published private(set) var rendered: Set<String> = []
+    func mark(_ name: String) {
+        guard name.hasPrefix("lv_pro_"), !rendered.contains(name) else { return }
+        rendered.insert(name)
+    }
+}
+struct V3ArtProbeBadge: View {
+    @ObservedObject private var probe = V3ArtRenderProbe.shared
+    var body: some View {
+        Text("Art diagnostic")
+            .font(.system(size: 8))
+            .padding(2)
+            .background(Color.white.opacity(0.9))
+            .foregroundStyle(Color.black)
+            .accessibilityIdentifier("v3.art.rendered")
+            .accessibilityValue(probe.rendered.sorted().joined(separator: ","))
+            .allowsHitTesting(false)
+    }
+}
+#endif
 
 
 /// Identify the actual native scrolling surface, not a synthetic accessibility proxy.

@@ -214,7 +214,7 @@ struct V3CurrentPersonCard: View {
                 HStack(alignment: .center, spacing: 7) {
                     if !typeSize.isAccessibilitySize {
                         if showsManualBazi {
-                            V3Art(name: "R17_bazi_round_landscape").frame(width: 52, height: 52)
+                            V3Art(name: "lv_pro_BaziMedallion").frame(width: 52, height: 52)
                         } else {
                             Image(systemName: "person.crop.circle")
                                 .font(.system(size: 34, weight: .light))

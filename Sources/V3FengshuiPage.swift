@@ -147,7 +147,7 @@ struct V3FengshuiPage: View {
             V3Heading(title: "环境布局分析", detail: "观察指引")
             V3Panel {
                 V3ObservationCarousel(entries: [
-                    V3IllustratedObservation(id: "layout", title: "整体格局", description: "示意图：检查空间功能、家具布置和主要通道；未现场评估。", art: "R06_fengshui_interior"),
+                    V3IllustratedObservation(id: "layout", title: "整体格局", description: "示意图：检查空间功能、家具布置和主要通道；未现场评估。", art: "lv_pro_FengshuiCourtyardInterior"),
                     V3IllustratedObservation(id: "light", title: "采光通风", description: "检查主要房间自然采光、窗户通风及潮湿问题；实际情况需现场确认。", art: "lv_gemini_fengshui_home_env"),
                     V3IllustratedObservation(id: "movement", title: "动线建议", description: "检查主要通道是否畅通，避免堆放物品遮挡出入口；不从示意图推断实际房屋。", art: "lv_gemini_fengshui_office_env"),
                     V3IllustratedObservation(id: "basis", title: "传统依据", description: "方位与形势是传统文化解释框架；实际安全、通风、采光应独立评估。", art: "lv_gemini_fengshui_residence")
@@ -190,6 +190,8 @@ struct V3FengshuiPage: View {
             V3RouteButton(id: "fengshui.prompt") { V3Panel { Text("生成 AI 提示词") } }
             V3ModuleEntries(screen: "fengshui")
             if !typeSize.isAccessibilitySize {
+                // Decorative reference only; the actual compass above remains native.
+                V3Art(name: "lv_pro_FengshuiLuopan").frame(height: 68).accessibilityHidden(true)
                 V3Art(name: "lv_gemini_shared_divider").frame(height: 32).accessibilityHidden(true)
                 V3Art(name: "lv_gemini_fengshui_landscape_footer").frame(height: 64).accessibilityHidden(true)
             }

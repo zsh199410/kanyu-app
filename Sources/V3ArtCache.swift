@@ -22,13 +22,18 @@ actor V3ArtCache {
         guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "V3Art")
             ?? Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Resources/V3Art")
             ?? Bundle.main.url(forResource: name, withExtension: "png"),
-              let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetStatus(source) == .statusComplete,
-              CGImageSourceGetType(source) as String? == "public.png",
-              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1200, kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {
-            log.error("Missing or undecodable art: \(name, privacy: .public)")
+              FileManager.default.fileExists(atPath: url.path) else {
+            log.error("Missing bundled art: \(name, privacy: .public)")
             return nil
         }
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+              CGImageSourceGetType(source) as String? == "public.png",
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1200, kCGImageSourceShouldCacheImmediately: true] as CFDictionary),
+              CGImageSourceGetStatus(source) == .statusComplete else {
+            log.error("ImageIO decode failed: \(name, privacy: .public)")
+            return nil
+        }
+        if name.hasPrefix("lv_pro_") { log.notice("Decoded pro art: \(name, privacy: .public)") }
         // A view may have disappeared during the decode. Do not displace
         // useful visible artwork or deliver the obsolete bitmap to that view.
         guard !Task.isCancelled else { return nil }
@@ -51,6 +56,20 @@ enum V3AssetIndex {
         "lv_pro_HomeCoreZiwei",
         "lv_pro_HomeCoreQimen",
         "lv_pro_MascotDaoistFan",
+        "lv_pro_MascotDaoistWriting",
+        "lv_pro_HomeFooterWaves",
+        "lv_pro_ThemeCaifu",
+        "lv_pro_ThemeGuanxi",
+        "lv_pro_ThemeHuajie",
+        "lv_pro_ThemeShiye",
+        "lv_pro_BaziMedallion",
+        "lv_pro_ZiweiCosmicPavilion",
+        "lv_pro_ZiweiCrane",
+        "lv_pro_ZiweiMoonPavilion",
+        "lv_pro_QimenMasterDragon",
+        "lv_pro_FengshuiCourtyardInterior",
+        "lv_pro_FengshuiLuopan",
+        "lv_pro_HeaderFengshuiBamboo",
         "lv_gemini_home_card_bazi",
         "lv_gemini_home_card_ziwei",
         "lv_gemini_home_card_qimen",

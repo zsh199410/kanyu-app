@@ -40,6 +40,26 @@ jobs:
           APP=build/DD/Build/Products/Debug-iphonesimulator/Kanyu.app
           cmp Resources/V3Art/lv_muse_ziwei_night_flourish.png "$APP/V3Art/lv_muse_ziwei_night_flourish.png"
           shasum -a 256 "$APP/V3Art/lv_muse_ziwei_night_flourish.png" | tee build/native-art.txt
+          python3 - "$APP" <<'PY' | tee -a build/native-art.txt
+          import hashlib, json, pathlib, sys, zipfile
+          app = pathlib.Path(sys.argv[1])
+          archive = pathlib.Path("design/v3/SanShuHeCan_5.0_Pro_iOS27_Final.zip")
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "4f5d5e3e819f58036054a20ae2dd203b306ddd0772cb17f5f346136e6f17e103"
+          manifests = ["design/v3/pro-home-art-source-20261204.json", "design/v3/remaining-art-source-20261204.json"]
+          with zipfile.ZipFile(archive) as z:
+              for manifest in manifests:
+                  for a in json.loads(pathlib.Path(manifest).read_text())["assets"]:
+                      source = z.read(a["source"])
+                      checked = pathlib.Path(a["path"]).read_bytes()
+                      bundled = (app / "V3Art" / pathlib.Path(a["path"]).name).read_bytes()
+                      digest = hashlib.sha256(source).hexdigest()
+                      assert source == checked == bundled, a["id"]
+                      assert len(source) == a["bytes"], a["id"]
+                      assert digest == a.get("sha256", digest), a["id"]
+                      blob = hashlib.sha1(f"blob {len(source)}".encode() + bytes([0]) + source).hexdigest()
+                      assert blob == a.get("blob", a.get("sha")), a["id"]
+                      print(a["id"], digest, len(source), "bundle byte-identical")
+          PY
       - name: Five-page screenshots across four legacy launch preferences
         run: |
           set -euo pipefail
@@ -53,7 +73,8 @@ jobs:
           test ! -f "$CONTAINER/Documents/people.json"
           mkdir -p "$CONTAINER/Documents"
           cp design/v5/visual-fixture.json "$CONTAINER/Documents/people.json"
-          xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath build/five-pages.xcresult -parallel-testing-enabled NO -only-testing:KanyuUITests/V3P0ThemeUITests/testFourThemesFiveNativePages CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/five-pages.log
+          xcodebuild test-without-building -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/DD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath build/five-pages.xcresult -parallel-testing-enabled NO -only-testing:KanyuUITests/V3P0ThemeUITests/testFourThemesFiveNativePages -only-testing:KanyuUITests/V3ProArtDiagnosticUITests/testHomeArtReadyAndScroll CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/five-pages.log
+          xcrun simctl spawn "$DEST" log show --last 45m --style compact --predicate 'subsystem == "com.kanyu.survey" AND category == "V3Art"' > build/art-decode.log
       - name: Export evidence
         if: always()
         run: |

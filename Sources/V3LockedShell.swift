@@ -37,6 +37,13 @@ struct V3LockedShell: View {
         }
         .environmentObject(router).tint(module.ink)
         .preferredColorScheme(module.dark ? .dark : .light)
+        #if DEBUG
+        .overlay(alignment: .topTrailing) {
+            if ProcessInfo.processInfo.arguments.contains("-v3ArtDiagnostics") {
+                V3ArtProbeBadge()
+            }
+        }
+        #endif
     }
     private func root<Content: View>(_ index: Int, @ViewBuilder content: @escaping () -> Content) -> some View {
         V5NativeNavigationRoot(stack: router.stack(for: index), content: content)
@@ -159,7 +166,7 @@ struct V3HomePage: View {
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .center, spacing: 6) {
                             if !typeSize.isAccessibilitySize {
-                                V3Art(name: "lv_gemini_home_ai_sage")
+                                V3Art(name: "lv_pro_MascotDaoistWriting")
                                     .frame(width: 88, height: 100).accessibilityHidden(true)
                             }
                             aiControls
@@ -215,7 +222,7 @@ struct V3HomePage: View {
             V5HomeUtilityShelf()
             Text("传统民俗参考，不构成疾病诊断、投资建议或保证性预测。").font(.caption2).foregroundStyle(.secondary)
             if !typeSize.isAccessibilitySize {
-                V3Art(name: "lv_gemini_home_shanshui_bottom_decor")
+                V3Art(name: "lv_pro_HomeFooterWaves")
                     .frame(maxWidth: .infinity).frame(height: 46).accessibilityHidden(true)
             }
         }
@@ -276,7 +283,7 @@ struct V3HomePage: View {
                     .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
                     .background(alignment: .trailing) {
                         GeometryReader { geo in
-                            V3Art(name: featureArt(module), fill: true)
+                            V3Art(name: featureArt(module))
                                 .frame(width: min(98, geo.size.width * 0.53), height: geo.size.height)
                                 .clipped()
                                 .mask { LinearGradient(colors: [.clear, .black, .black], startPoint: .leading, endPoint: .trailing) }
@@ -330,11 +337,11 @@ struct V3HomePage: View {
     private func topicArt(_ key: String) -> String {
         switch key {
         case "general": return "lv_gemini_home_theme_general"
-        case "career": return "R04_home_career_peak"
-        case "wealth": return "lv_gemini_home_theme_wealth"
-        case "relation": return "R03_home_plum_branch"
+        case "career": return "lv_pro_ThemeShiye"
+        case "wealth": return "lv_pro_ThemeCaifu"
+        case "relation": return "lv_pro_ThemeGuanxi"
         case "wellness": return "lv_pro_HomeLotus"
-        case "improvement": return "R19_home_golden_gourd"
+        case "improvement": return "lv_pro_ThemeHuajie"
         default: return "lv_gemini_home_theme_general"
         }
     }

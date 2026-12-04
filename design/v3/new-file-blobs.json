@@ -296,5 +296,21 @@
   "Resources/V3Art/lv_pro_HomeCoreZiwei.png": "30f44064c602cbbaa359325d7a16eb72c3675cf8",
   "Resources/V3Art/lv_pro_HomeCoreQimen.png": "40d1a6fb9bbd8ed46aed6a5aca8683e323a62f87",
   "Resources/V3Art/lv_pro_MascotDaoistFan.png": "c5471e83806fde2206bfa6705badf708b7186a7a",
-  "design/v3/pro-home-art-source-20261204.json": "03f79729af8d5014408d0981e8081deb43f78059"
+  "design/v3/pro-home-art-source-20261204.json": "03f79729af8d5014408d0981e8081deb43f78059",
+  "Resources/V3Art/lv_pro_MascotDaoistWriting.png": "f31a1f38c8219eaadda414b278c64257fe71892c",
+  "Resources/V3Art/lv_pro_HomeFooterWaves.png": "cb297b9c4fe343d4febe17d00daa78c5013913e8",
+  "Resources/V3Art/lv_pro_ThemeCaifu.png": "64094b84e729664a756e775b75385dc8d5cbafcf",
+  "Resources/V3Art/lv_pro_ThemeGuanxi.png": "182253eccd0b78c184100a84128da49ee4a5c1d5",
+  "Resources/V3Art/lv_pro_ThemeHuajie.png": "354989f57faedf6833281bbe5ca14c1804819f98",
+  "Resources/V3Art/lv_pro_ThemeShiye.png": "a1aaad206dac12b0ad3246e8c4d7db2b9c29fc32",
+  "Resources/V3Art/lv_pro_BaziMedallion.png": "0b08cf7af4d50ce19e3fccecd0c0832fb1e7ce90",
+  "Resources/V3Art/lv_pro_ZiweiCosmicPavilion.png": "dc7e23ad383f125ede67e296d4d6fe4dbd2f63d4",
+  "Resources/V3Art/lv_pro_ZiweiCrane.png": "36456b11f9660f66d1170f556bc574e786495a6f",
+  "Resources/V3Art/lv_pro_ZiweiMoonPavilion.png": "132344e0f98f5459835566ee1adefca86753d35b",
+  "Resources/V3Art/lv_pro_QimenMasterDragon.png": "2efd4bbd016ef402deb0343875eab678bc4f0d74",
+  "Resources/V3Art/lv_pro_FengshuiCourtyardInterior.png": "e920b1f6849a8bc6ebe0ef7d3ccf5785ec77f618",
+  "Resources/V3Art/lv_pro_FengshuiLuopan.png": "8ecbfb34721656206fcc909f29d21a905b0829df",
+  "Resources/V3Art/lv_pro_HeaderFengshuiBamboo.png": "cd481bf4ef7e3bf2bb80cccee2a2156284f01bb6",
+  "design/v3/remaining-art-source-20261204.json": "b048b8234ae9d7e2706699c5e49cd292a0e8b604",
+  "UITests/V3ProArtDiagnosticUITests.swift": "1db78c6790b18b5f10b65bb00671d3821c8ef754"
 }

@@ -1,0 +1,148 @@
+{
+  "archive": "design/v3/SanShuHeCan_5.0_Pro_iOS27_Final.zip",
+  "archive_git_blob": "41fe3f4fc102eb92d18d3cdc0e661a780c392064",
+  "scale": "2x",
+  "notes": "Original ZIP bytes extracted and CRC verified; SHA256 values from Muse review, independently checked by diagnostic. Example floorplan stays in source archive only; native compass and user floorplan are unchanged.",
+  "assets": [
+    {
+      "name": "MascotDaoistWriting",
+      "id": "lv_pro_MascotDaoistWriting",
+      "path": "Resources/V3Art/lv_pro_MascotDaoistWriting.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/MascotDaoistWriting.imageset/MascotDaoistWriting@2x.png",
+      "blob": "f31a1f38c8219eaadda414b278c64257fe71892c",
+      "sha256": "18ff7bcee95e53775d422129fc9f9d6ce2a9b29bf995490d0c2b23e73d3d5a65",
+      "bytes": 207819,
+      "crc": "b8521e7c"
+    },
+    {
+      "name": "HomeFooterWaves",
+      "id": "lv_pro_HomeFooterWaves",
+      "path": "Resources/V3Art/lv_pro_HomeFooterWaves.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/HomeFooterWaves.imageset/HomeFooterWaves@2x.png",
+      "blob": "cb297b9c4fe343d4febe17d00daa78c5013913e8",
+      "sha256": "65db63f19cf94b98e6d09051e1845134e7d234c8a054672249a6c667a82ffba0",
+      "bytes": 431690,
+      "crc": "2bff2e35"
+    },
+    {
+      "name": "ThemeCaifu",
+      "id": "lv_pro_ThemeCaifu",
+      "path": "Resources/V3Art/lv_pro_ThemeCaifu.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ThemeCaifu.imageset/ThemeCaifu@2x.png",
+      "blob": "64094b84e729664a756e775b75385dc8d5cbafcf",
+      "sha256": "8ecdef52e9dd010c57411441261932871c615df0736af304f9bba981891d767f",
+      "bytes": 59671,
+      "crc": "09c78ab9"
+    },
+    {
+      "name": "ThemeGuanxi",
+      "id": "lv_pro_ThemeGuanxi",
+      "path": "Resources/V3Art/lv_pro_ThemeGuanxi.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ThemeGuanxi.imageset/ThemeGuanxi@2x.png",
+      "blob": "182253eccd0b78c184100a84128da49ee4a5c1d5",
+      "sha256": "407ed27125920f4a01bcf7934b479245b0702b5e677708e8c8463029eb2b0bd0",
+      "bytes": 32059,
+      "crc": "eedee96e"
+    },
+    {
+      "name": "ThemeHuajie",
+      "id": "lv_pro_ThemeHuajie",
+      "path": "Resources/V3Art/lv_pro_ThemeHuajie.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ThemeHuajie.imageset/ThemeHuajie@2x.png",
+      "blob": "354989f57faedf6833281bbe5ca14c1804819f98",
+      "sha256": "820227ae9ab9d5c55d02ebd087fcaf6fc07e396ac6a8ca74d24e33b3490cc410",
+      "bytes": 79752,
+      "crc": "84e5896e"
+    },
+    {
+      "name": "ThemeShiye",
+      "id": "lv_pro_ThemeShiye",
+      "path": "Resources/V3Art/lv_pro_ThemeShiye.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ThemeShiye.imageset/ThemeShiye@2x.png",
+      "blob": "a1aaad206dac12b0ad3246e8c4d7db2b9c29fc32",
+      "sha256": "bf84f8265188074505a563340e757afe44321a5110fdee036b206cbc22cc2fa8",
+      "bytes": 115581,
+      "crc": "5159e923"
+    },
+    {
+      "name": "BaziMedallion",
+      "id": "lv_pro_BaziMedallion",
+      "path": "Resources/V3Art/lv_pro_BaziMedallion.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/BaziMedallion.imageset/BaziMedallion@2x.png",
+      "blob": "0b08cf7af4d50ce19e3fccecd0c0832fb1e7ce90",
+      "sha256": "a4b54ce4b0d9f97c733d6e461ce89d26f1d8cc5edfc123236d69072a7e43a1c7",
+      "bytes": 249738,
+      "crc": "1e811875"
+    },
+    {
+      "name": "ZiweiCosmicPavilion",
+      "id": "lv_pro_ZiweiCosmicPavilion",
+      "path": "Resources/V3Art/lv_pro_ZiweiCosmicPavilion.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ZiweiCosmicPavilion.imageset/ZiweiCosmicPavilion@2x.png",
+      "blob": "dc7e23ad383f125ede67e296d4d6fe4dbd2f63d4",
+      "sha256": "02ed89fdba8b3471a136db95b0a65f653013717b151f9f341e875b0c3e777944",
+      "bytes": 391429,
+      "crc": "9ad95e8e"
+    },
+    {
+      "name": "ZiweiCrane",
+      "id": "lv_pro_ZiweiCrane",
+      "path": "Resources/V3Art/lv_pro_ZiweiCrane.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ZiweiCrane.imageset/ZiweiCrane@2x.png",
+      "blob": "36456b11f9660f66d1170f556bc574e786495a6f",
+      "sha256": "0cfb27b47c2d6e8e80d62e65626c35a173cff5657ac9db05c20e1b1745fa251e",
+      "bytes": 91639,
+      "crc": "f60dcbb9"
+    },
+    {
+      "name": "ZiweiMoonPavilion",
+      "id": "lv_pro_ZiweiMoonPavilion",
+      "path": "Resources/V3Art/lv_pro_ZiweiMoonPavilion.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/ZiweiMoonPavilion.imageset/ZiweiMoonPavilion@2x.png",
+      "blob": "132344e0f98f5459835566ee1adefca86753d35b",
+      "sha256": "ee099fa6fb03178c661d0d24331d8bb4f361cdc55fe5e71f9c615956ba8edb7c",
+      "bytes": 219442,
+      "crc": "a93eadcc"
+    },
+    {
+      "name": "QimenMasterDragon",
+      "id": "lv_pro_QimenMasterDragon",
+      "path": "Resources/V3Art/lv_pro_QimenMasterDragon.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/QimenMasterDragon.imageset/QimenMasterDragon@2x.png",
+      "blob": "2efd4bbd016ef402deb0343875eab678bc4f0d74",
+      "sha256": "3a386c3abb8989b05e2444d0b37346da9321276645221f4dcfa64e6c339bd6a8",
+      "bytes": 235432,
+      "crc": "6e4c4531"
+    },
+    {
+      "name": "FengshuiCourtyardInterior",
+      "id": "lv_pro_FengshuiCourtyardInterior",
+      "path": "Resources/V3Art/lv_pro_FengshuiCourtyardInterior.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/FengshuiCourtyardInterior.imageset/FengshuiCourtyardInterior@2x.png",
+      "blob": "e920b1f6849a8bc6ebe0ef7d3ccf5785ec77f618",
+      "sha256": "e90625a177bb5c3c489573a56b3f7e35c5f3110650e6138f31475a177404425d",
+      "bytes": 376719,
+      "crc": "b12ac4b0"
+    },
+    {
+      "name": "FengshuiLuopan",
+      "id": "lv_pro_FengshuiLuopan",
+      "path": "Resources/V3Art/lv_pro_FengshuiLuopan.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/FengshuiLuopan.imageset/FengshuiLuopan@2x.png",
+      "blob": "8ecbfb34721656206fcc909f29d21a905b0829df",
+      "sha256": "106fc099b1e39cbba28a5a694b406aca0b1f936f7147077d15863f8d32655d2a",
+      "bytes": 286689,
+      "crc": "b56d7546"
+    },
+    {
+      "name": "HeaderFengshuiBamboo",
+      "id": "lv_pro_HeaderFengshuiBamboo",
+      "path": "Resources/V3Art/lv_pro_HeaderFengshuiBamboo.png",
+      "source": "SanShuTheme5ProKit/Resources/Assets.xcassets/HeaderFengshuiBamboo.imageset/HeaderFengshuiBamboo@2x.png",
+      "blob": "cd481bf4ef7e3bf2bb80cccee2a2156284f01bb6",
+      "sha256": "a2716f114cf3a9c75cc6fd3f3320d981d8aa32fb8a3dcc442c389cd7bda514e9",
+      "bytes": 760400,
+      "crc": "1b3bbb2c"
+    }
+  ]
+}

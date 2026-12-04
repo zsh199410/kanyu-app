@@ -116,7 +116,7 @@ struct V3QimenPage: View {
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-                if let palace = chart.palaces[selected] { V3Panel { VStack(alignment: .leading, spacing: 8) { if !typeSize.isAccessibilitySize { V3Art(name: "lv_gemini_qimen_gold_bagua_decor").frame(maxWidth: .infinity, minHeight: 64, maxHeight: 64).accessibilityHidden(true) }; Text("\(selected)宫 · 宫位详解").font(V5Typography.song(.title3)); Text("天盘 \(palace.tianStem ?? "无") · 地盘 \(palace.diStem)"); Text("八门 \(palace.door ?? "无") · 九星 \(palace.star ?? "无") · 八神 \(palace.god ?? "无")"); Text("当前为拆补法、坤二寄宫；其他专业口径及完整格局仍在原工作台选择。").font(.caption) } } }
+                if let palace = chart.palaces[selected] { V3Panel { VStack(alignment: .leading, spacing: 8) { if !typeSize.isAccessibilitySize { V3Art(name: "lv_pro_QimenMasterDragon").frame(maxWidth: .infinity, minHeight: 64, maxHeight: 64).accessibilityHidden(true) }; Text("\(selected)宫 · 宫位详解").font(V5Typography.song(.title3)); Text("天盘 \(palace.tianStem ?? "无") · 地盘 \(palace.diStem)"); Text("八门 \(palace.door ?? "无") · 九星 \(palace.star ?? "无") · 八神 \(palace.god ?? "无")"); Text("当前为拆补法、坤二寄宫；其他专业口径及完整格局仍在原工作台选择。").font(.caption) } } }
                 V3VisualPair {
                     V3Panel {
                         VStack(alignment: .leading, spacing: 6) {

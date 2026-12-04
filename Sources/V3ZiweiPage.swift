@@ -104,7 +104,7 @@ struct V3ZiweiPage: View {
                                     .frame(minHeight: 44)
                             }
                             if !typeSize.isAccessibilitySize {
-                                V3Art(name: "R05_ziwei_moon_pavilion").frame(width: 82, height: 104)
+                                V3Art(name: "lv_pro_ZiweiMoonPavilion").frame(width: 82, height: 104)
                             }
                         }
                     }
@@ -120,7 +120,7 @@ struct V3ZiweiPage: View {
             }
             V3ModuleEntries(screen: "ziwei")
             if !typeSize.isAccessibilitySize {
-                V3Art(name: "R20_ziwei_crane_cloudscape").frame(height: 64).accessibilityHidden(true)
+                V3Art(name: "lv_pro_ZiweiCrane").frame(height: 64).accessibilityHidden(true)
             }
         }
             .task(id: people.currentPerson) {
