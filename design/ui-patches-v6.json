@@ -2506,5 +2506,19 @@
     "after": "                for link in ReportD9Copy.evidenceLines(for: it) {\n                    L.append(\"  \\(link.label)：\\(link.text)\")\n                }",
     "count": 1,
     "contract": "V3_PDF_D9_PRESENTATION_V1"
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "for col in 0..<3 { line.append(Double(matrix.value(atRow: UInt(row), column: UInt(col)))) }",
+    "after": "for col in 0..<3 { line.append(Double(matrix.value(atRow: row, column: col))) }",
+    "count": 1,
+    "contract": "V3_P0_MEDIAPIPE_COMPILE_COMPAT_V1"
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "let options = FaceLandmarkerOptions()",
+    "after": "var options = FaceLandmarkerOptions()",
+    "count": 1,
+    "contract": "V3_P0_MEDIAPIPE_COMPILE_COMPAT_V1"
   }
 ]
