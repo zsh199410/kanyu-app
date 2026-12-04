@@ -1,0 +1,148 @@
+{
+  "status": "reference-derived review crops only; not transparent, not new original artwork, not runtime approved",
+  "source_sha256": {
+    "home": "04c1c241e5293d9860e93365e1e8f3d937faf5319cf9712816322f4cfe394e6c",
+    "bazi": "16b15f3e4fafcd42a27e45321064cc4453782ef07c5947127c123aa86a4216fd",
+    "ziwei": "6ce02713eade92c28f73fa85bb810cffd6d1d32c1544160e2f02dc7c28dc2429",
+    "fengshui": "db70b1d3df2b030317c773e7c398e47eecd74f1337865d9528293f9bfa4c1edf",
+    "overview": "087bc71913ffc76fc7adebb7e3a56b40cca31523d60b5e91fb52c2e7e5aaaffd"
+  },
+  "assets": [
+    {
+      "name": "home_lotus.png",
+      "source": "home",
+      "crop": [
+        463,
+        225,
+        547,
+        286
+      ],
+      "width": 84,
+      "height": 61,
+      "sha256": "e890c84d227de75efe5bbb0027f377b3d2dadf64769ae06bdfc7fdbe10fef93c",
+      "git_blob": "eb75d0f96d4005316676d3a2b83fb5fa847e64c7",
+      "alpha": false
+    },
+    {
+      "name": "home_plum.png",
+      "source": "home",
+      "crop": [
+        568,
+        752,
+        655,
+        805
+      ],
+      "width": 87,
+      "height": 53,
+      "sha256": "0f6b168f9758f5f0546b8f76f060ef4b4bf08105da6e0afe1828a295a57d13cd",
+      "git_blob": "9aaf4ec6ba314649ce1aaca802c4d739f0f94760",
+      "alpha": false
+    },
+    {
+      "name": "home_mountains.png",
+      "source": "home",
+      "crop": [
+        235,
+        678,
+        320,
+        730
+      ],
+      "width": 85,
+      "height": 52,
+      "sha256": "d19aacaf395948074dd53923e66fff581fb45c2360f0a6c7af56d1057852f0ba",
+      "git_blob": "b34e89a48839e309f379c3bc78633fd28b387579",
+      "alpha": false
+    },
+    {
+      "name": "home_footer.png",
+      "source": "home",
+      "crop": [
+        0,
+        1492,
+        709,
+        1536
+      ],
+      "width": 709,
+      "height": 44,
+      "sha256": "71b834b77c16baca551e8a674987210e8dca18c2f016dbbea47d98c57d874d0c",
+      "git_blob": "064d0790419f1a528fc9a58378453cf62c8fbea0",
+      "alpha": false
+    },
+    {
+      "name": "bazi_footer.png",
+      "source": "bazi",
+      "crop": [
+        0,
+        1496,
+        709,
+        1536
+      ],
+      "width": 709,
+      "height": 40,
+      "sha256": "71a0995c8975a7d0c007495e0ecf53d1d62d8df65aafeab92ea7184b17ecaf02",
+      "git_blob": "055a9c60822f7096daf63939677a4e78ec8f85f6",
+      "alpha": false
+    },
+    {
+      "name": "fengshui_interior.png",
+      "source": "fengshui",
+      "crop": [
+        32,
+        944,
+        323,
+        1087
+      ],
+      "width": 291,
+      "height": 143,
+      "sha256": "de28ad16fe59d06f7b0fe1125d3a6c90dbf462c2e1b0af0410e2d4c3f10050cc",
+      "git_blob": "238c097c98fe23fcaf6a8e6795a263a9c485ac89",
+      "alpha": false
+    },
+    {
+      "name": "fengshui_footer.png",
+      "source": "fengshui",
+      "crop": [
+        0,
+        1477,
+        709,
+        1536
+      ],
+      "width": 709,
+      "height": 59,
+      "sha256": "3571cb602ea276fa411ff2f619100ed8052e38f932ff642a1758169794cfa133",
+      "git_blob": "a006040dd4fa7112c6f2d29a08c2f2bdb11c27b8",
+      "alpha": false
+    },
+    {
+      "name": "ziwei_pavilion.png",
+      "source": "ziwei",
+      "crop": [
+        551,
+        1017,
+        692,
+        1192
+      ],
+      "width": 141,
+      "height": 175,
+      "sha256": "41f7372bb3886ee828eecefe0765855d8dd284559158f3b343a544702632a986",
+      "git_blob": "8fec13e285d8efea86b24db779e55d86840d72f5",
+      "alpha": false
+    },
+    {
+      "name": "ziwei_footer.png",
+      "source": "ziwei",
+      "crop": [
+        0,
+        1505,
+        709,
+        1536
+      ],
+      "width": 709,
+      "height": 31,
+      "sha256": "57327f971848bf23da9f619d98c622c08f866496ccb10739c2c5c8db1765ad3d",
+      "git_blob": "195b597f56b05564a4544347d684704b6a972ad5",
+      "alpha": false
+    }
+  ],
+  "limitations": "Qimen only overview; no independent high-resolution image. Existing runtime 124 PNGs remain separate; do not promote crops to runtime without review."
+}
