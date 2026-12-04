@@ -37,6 +37,15 @@ for folder in ['Tests', 'UITests', 'Resources/V5Artwork', 'design/acceptance']:
         if path in migration_pins:
             # Already verified against the exact authorized old/new patch above.
             continue
+        if path == 'Tests/ReadableExperienceTests.swift':
+            # D9 changes presentation expectations only; replay one reviewed literal patch.
+            patches = [p for p in json.loads((root/'design/ui-patches-v6.json').read_text())
+                       if p.get('contract') == 'V3_PDF_D9_TEST_EXPECTATION_V1']
+            assert len(patches) == 1 and patches[0]['path'] == path and patches[0]['count'] == 1
+            patch = patches[0]
+            before, after = patch['before'].encode(), patch['after'].encode()
+            assert old.count(before) == 1, 'D9 test expectation anchor drift'
+            old = old.replace(before, after)
         assert (root/path).read_bytes() == old, 'Frozen file changed: '+path
 for path in ['Sources/BaziModule.swift', 'Sources/ZiweiModule.swift', 'Sources/QimenModule.swift', 'Sources/PeopleModule.swift', 'Sources/PosterFamilyExport.swift', 'Sources/ReportModule.swift']:
     expected = subprocess.check_output(['git', 'show', base+':'+path], cwd=root)

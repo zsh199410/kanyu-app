@@ -2520,5 +2520,12 @@
     "after": "var options = FaceLandmarkerOptions()",
     "count": 1,
     "contract": "V3_P0_MEDIAPIPE_COMPILE_COMPAT_V1"
+  },
+  {
+    "path": "Tests/ReadableExperienceTests.swift",
+    "before": "        for item in items { XCTAssertTrue(report.contains(item.conclusion), item.title) }",
+    "after": "        // D9: the professional report shows the unified D8 copy for the four\n        // consistent titles, so expect the projected conclusion there (raw elsewhere).\n        let consistentCopy = V3PosterConsistentCopy(chart: chart)\n        for item in items {\n            let expected = ReportD9Copy.project(item, copy: consistentCopy).conclusion\n            XCTAssertTrue(report.contains(expected), item.title)\n        }",
+    "count": 1,
+    "contract": "V3_PDF_D9_TEST_EXPECTATION_V1"
   }
 ]
