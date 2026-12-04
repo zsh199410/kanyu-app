@@ -28,7 +28,13 @@ final class ReadableExperienceTests: XCTestCase {
                                            longitude: person.useLongitude ? person.longitude : nil)
         let items = InterpretEngine.interpret(chart: chart)
         let report = ReportBuilder.lines(for: person, tier: .professional).joined(separator: "\n")
-        for item in items { XCTAssertTrue(report.contains(item.conclusion), item.title) }
+        // D9: the professional report shows the unified D8 copy for the four
+        // consistent titles, so expect the projected conclusion there (raw elsewhere).
+        let consistentCopy = V3PosterConsistentCopy(chart: chart)
+        for item in items {
+            let expected = ReportD9Copy.project(item, copy: consistentCopy).conclusion
+            XCTAssertTrue(report.contains(expected), item.title)
+        }
         let complete = ReportBuilder.lines(for: person, tier: .complete)
         XCTAssertTrue(complete.contains("【白话阅读指南】"))
     }
