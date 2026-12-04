@@ -8,16 +8,16 @@ enum V5Theme: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .song: return "宋韵雅集 Pro"
+        case .song: return "东方国风"
         case .night: return "玄夜星河 Pro"
         case .celadon: return "白玉青瓷 Pro"
         case .collection: return "东方典藏 Pro"
         }
     }
     static func initialTheme(in defaults: UserDefaults = .standard) -> V5Theme {
-        if let saved = defaults.string(forKey: "v5.theme"), let theme = V5Theme(rawValue: saved) { return theme }
-        // Read the existing display preference without rewriting or migrating user defaults.
-        return defaults.string(forKey: "uiStyle") == "dark" ? .night : .song
+        // The owner approved exactly one application theme. Preserve unrelated settings.
+        defaults.removeObject(forKey: "v5.theme")
+        return .song
     }
     var scheme: ColorScheme { self == .night || self == .collection ? .dark : .light }
     var palette: V5Palette {
@@ -31,10 +31,10 @@ enum V5Theme: String, CaseIterable, Identifiable {
 }
 @Observable final class V5ThemeStore {
     static let shared = V5ThemeStore()
-    private(set) var theme = V5Theme.initialTheme()
+    let theme = V5Theme.initialTheme()
+    // Legacy callers cannot change the official theme or persist a selection.
     @MainActor func select(_ value: V5Theme) {
-        theme = value
-        UserDefaults.standard.set(value.rawValue, forKey: "v5.theme")
+        UserDefaults.standard.removeObject(forKey: "v5.theme")
     }
 }
 struct V5Palette {

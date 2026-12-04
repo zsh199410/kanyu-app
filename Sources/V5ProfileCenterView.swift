@@ -15,10 +15,6 @@ struct V5ProfileCenterView: View {
                 }
                 V5Card {
                     VStack(alignment: .leading, spacing: 20) {
-                        NavigationLink { V5AppearanceView() } label: {
-                            V5LibraryRow(title: "外观", detail: V5ThemeStore.shared.theme.title, icon: "circle.lefthalf.filled")
-                        }.accessibilityIdentifier("外观")
-                        Divider()
                         NavigationLink { V5SettingsPage() } label: {
                             V5LibraryRow(title: "设置与研习", detail: "口径、AI、语音、通知、备份与古籍", icon: "slider.horizontal.3")
                         }
