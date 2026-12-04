@@ -140,7 +140,7 @@ struct V3ZiweiPage: View {
         return V3Panel {
             VStack(alignment: .leading, spacing: 9) {
                 if !typeSize.isAccessibilitySize {
-                    V3Art(name: "lv_gemini_ziwei_stars_decor").frame(height: 24).accessibilityHidden(true)
+                    V3Art(name: "lv_muse_ziwei_night_flourish").frame(height: 36).accessibilityHidden(true)
                 }
                 Text(palace.v3DisplayName + "详解").font(V5Typography.song(.headline, emphasis: true))
                 V3GoldRule(color: V3Module.ziwei.gold)
