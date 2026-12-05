@@ -1,0 +1,65 @@
+name: Xuanli round31 D lifecycle
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/NativeGGUF/AppleHarness/Sources/Lifecycle.swift'
+      - 'XuanliEngineering/NativeGGUF/AppleHarness/Tests/LifecycleTests.swift'
+      - '.github/workflows/xuanli-round31-d.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios-gguf:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact engine and legal test model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/XL31DEvidence" "$RUNNER_TEMP/llama-pin"
+          git -C "$RUNNER_TEMP/llama-pin" init
+          git -C "$RUNNER_TEMP/llama-pin" remote add origin https://github.com/ggml-org/llama.cpp.git
+          git -C "$RUNNER_TEMP/llama-pin" fetch --depth=1 origin 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          git -C "$RUNNER_TEMP/llama-pin" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/llama-pin" rev-parse HEAD)" = 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          git -C "$RUNNER_TEMP/llama-pin" rev-parse HEAD > XL31DEvidence/engine-commit.txt
+          cp "$RUNNER_TEMP/llama-pin/LICENSE" XL31DEvidence/llama-LICENSE.txt
+          H="$GITHUB_WORKSPACE/XuanliEngineering/NativeGGUF/AppleHarness"
+          mkdir -p "$H/Fixture"
+          curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 300 \
+            -o "$H/Fixture/smollm.gguf" 'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/d255afaffd3441b95abca9b5cc4c819b93f66936/SmolLM2-135M-Instruct-Q4_K_M.gguf'
+          echo "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d  $H/Fixture/smollm.gguf" | shasum -a 256 -c
+          shasum -a 256 "$H/Fixture/smollm.gguf" > XL31DEvidence/model-sha256.txt
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version | tee XL31DEvidence/xcode.txt
+      - name: Build same-source iOS XCFramework
+        shell: bash
+        run: |
+          set -euo pipefail
+          H="$GITHUB_WORKSPACE/XuanliEngineering/NativeGGUF/AppleHarness"
+          bash "$H/build-xcframework.sh" "$RUNNER_TEMP/llama-pin" "$RUNNER_TEMP/xl20-build" 2>&1 | tee XL31DEvidence/xcframework.log
+      - name: Compile device and execute simulator inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          H="$GITHUB_WORKSPACE/XuanliEngineering/NativeGGUF/AppleHarness"
+          E="$GITHUB_WORKSPACE/XL31DEvidence"
+          cd "$H"
+          xcodegen generate
+          xcodebuild -project XLNativeHarness.xcodeproj -scheme XLNativeHarness -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/xl20-device" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$E/device-build.log"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          xcodebuild -project XLNativeHarness.xcodeproj -scheme XLNativeHarness -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl20-sim" -resultBundlePath "$E/tests.xcresult" CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO test 2>&1 | tee "$E/test.log"
+          grep 'XL20_REAL_INFERENCE_RECEIPT' "$E/test.log" > "$E/inference-receipt.log"
+          grep 'XL31_D_' "$E/test.log" > "$E/lifecycle-receipts.log"
+          grep 'XL31_D_STRESS cycles=10 switches=5 cancellations=20' "$E/lifecycle-receipts.log"
+          grep 'XL31_D_MEMORY_GATE' "$E/lifecycle-receipts.log"
+          shasum -a 256 "$E/lifecycle-receipts.log" "$E/inference-receipt.log" > "$E/receipt-sha256.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-d-lifecycle-evidence
+          path: XL31DEvidence/

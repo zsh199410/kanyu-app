@@ -18,6 +18,9 @@ struct XL20NativeReceipt: Codable {
 private final class XL20Collector {
     var data = Data()
     var stopAfterFirst = false
+    var firstToken: (() -> Void)?
+    var shouldCancel: (() -> Bool)?
+    var receivedFirst = false
     let handle: OpaquePointer
     init(handle: OpaquePointer, stopAfterFirst: Bool) {
         self.handle = handle; self.stopAfterFirst = stopAfterFirst
@@ -27,7 +30,8 @@ private let xl20Receive: @convention(c) (UnsafePointer<CChar>?, Int, UnsafeMutab
     guard let bytes, let user, count > 0 else { return }
     let sink = Unmanaged<XL20Collector>.fromOpaque(user).takeUnretainedValue()
     sink.data.append(UnsafeRawBufferPointer(start: bytes, count: count).bindMemory(to: UInt8.self))
-    if sink.stopAfterFirst { xl_cancel(sink.handle) }
+    if !sink.receivedFirst { sink.receivedFirst = true; sink.firstToken?() }
+    if sink.stopAfterFirst || sink.shouldCancel?() == true { xl_cancel(sink.handle) }
 }
 
 // Independent validation harness. Synchronous native calls must be on a worker,
@@ -86,16 +90,19 @@ final class XL20NativeSession {
         let rc = url.path.withCString { xl_load(handle, $0, budget) }
         guard rc == XL_OK else { throw XL20NativeError(code: rc) }
     }
-    func generate(prompt: String, limit: Int32 = 32, stopAfterFirst: Bool = false) throws -> XL20NativeReceipt {
+    func generate(prompt: String, limit: Int32 = 32, stopAfterFirst: Bool = false, firstToken: (() -> Void)? = nil, shouldCancel: (() -> Bool)? = nil) throws -> XL20NativeReceipt {
         lock.lock(); defer { lock.unlock() }
         guard !prompt.utf8.contains(0) else { throw XL20NativeError(code: Int32(XL_INVALID)) }
         let sink = XL20Collector(handle: handle, stopAfterFirst: stopAfterFirst)
+        sink.firstToken = firstToken; sink.shouldCancel = shouldCancel
+        if shouldCancel?() == true { throw XL20NativeError(code: Int32(XL_CANCELLED)) }
         var tokens: Int32 = 0
         let start = ProcessInfo.processInfo.systemUptime
         let code = prompt.withCString { p in
             xl_generate(handle, p, limit, xl20Receive, Unmanaged.passUnretained(sink).toOpaque(), &tokens)
         }
         let elapsed = ProcessInfo.processInfo.systemUptime - start
+        if shouldCancel?() == true { throw XL20NativeError(code: Int32(XL_CANCELLED)) }
         guard code == XL_OK else { throw XL20NativeError(code: code) }
         guard let text = String(data: sink.data, encoding: .utf8), !text.isEmpty else { throw XL20NativeError(code: Int32(XL_OUTPUT)) }
         return XL20NativeReceipt(prompt: prompt, tokens: Int(tokens), output: text, seconds: elapsed,
