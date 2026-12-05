@@ -1,0 +1,41 @@
+name: Xuanli round32 B cross calculations
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Sources/XL32CrossCalculation.swift'
+      - 'XuanliEngineering/Tests/XL32CrossCalculationTests.swift'
+      - 'XuanliEngineering/Round32/B/**'
+      - '.github/workflows/xuanli-round32-b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cross:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify locked legacy source and candidate scope
+        run: |
+          set -euo pipefail
+          mkdir -p XL32BEvidence
+          test "$(git hash-object Sources/BaziZiweiCrossEngine.swift)" = "2ee4c663aaf7ec16eb8a2ec3a767732ea9ef9e2b"
+          git hash-object Sources/BaziZiweiCrossEngine.swift | tee XL32BEvidence/legacy-blob.txt
+          xcodebuild -version | tee XL32BEvidence/xcode.txt
+          xcrun simctl list devices available -j > XL32BEvidence/devices.json
+          command -v xcodegen || brew install xcodegen
+          cd XuanliEngineering
+          xcodegen generate
+      - name: Test candidate numeric features and owner boundaries
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL32BEvidence"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd XuanliEngineering
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl32b" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL32CrossCalculationTests test 2>&1 | tee "$E/test.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl32-b-candidate-evidence
+          path: XL32BEvidence/
