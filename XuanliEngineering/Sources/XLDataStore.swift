@@ -1,0 +1,140 @@
+import Foundation
+
+enum XLDataError: Error, LocalizedError {
+    case invalidRecord, corrupt, capacity, unknownOwner
+    var errorDescription: String? {
+        switch self {
+        case .invalidRecord: return "资料格式或长度不合规"
+        case .corrupt: return "本地资料损坏，已停止读写"
+        case .capacity: return "本地资料超过容量限制，请先整理"
+        case .unknownOwner: return "档案不存在"
+        }
+    }
+}
+
+struct XLProfile: Codable, Identifiable, Equatable {
+    let id: UUID
+    let name: String
+}
+
+struct XLHistoryRecord: Codable, Identifiable, Equatable {
+    let id: UUID
+    let owner: UUID
+    let createdAt: Date
+    let question: String
+    let answer: String
+    let provider: String
+    let sourceIDs: [String]
+}
+
+// One actor instance per application. No implicit writes during inference.
+actor XLDataStore {
+    private let root: URL
+    private let fm = FileManager.default
+    private let maxFile = 16 * 1024 * 1024
+    init(root: URL) { self.root = root }
+
+    private func read<T: Decodable>(_ type: T.Type, from url: URL, empty: @autoclosure () -> T) throws -> T {
+        guard fm.fileExists(atPath: url.path) else { return empty() }
+        let v = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        guard v.isRegularFile == true, v.isSymbolicLink != true, let size = v.fileSize, size <= maxFile else { throw XLDataError.corrupt }
+        do { return try JSONDecoder().decode(type, from: Data(contentsOf: url)) }
+        catch { throw XLDataError.corrupt }
+    }
+
+    private func write<T: Encodable>(_ value: T, to url: URL) throws {
+        let data = try JSONEncoder().encode(value)
+        guard data.count <= maxFile else { throw XLDataError.capacity }
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        #if os(iOS)
+        var folder = root
+        var values = URLResourceValues(); values.isExcludedFromBackup = true
+        try folder.setResourceValues(values)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        #else
+        try data.write(to: url, options: .atomic)
+        #endif
+    }
+
+    private var profileURL: URL { root.appendingPathComponent("profiles.json") }
+    private var libraryURL: URL { root.appendingPathComponent("library.json") }
+    private func historyURL(_ owner: UUID) -> URL { root.appendingPathComponent("history-" + owner.uuidString + ".json") }
+
+    func profiles() throws -> [XLProfile] {
+        let rows = try read([XLProfile].self, from: profileURL, empty: [])
+        guard rows.count <= 100, Set(rows.map(\.id)).count == rows.count,
+              rows.allSatisfy({ !$0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.name.utf8.count <= 120 }) else { throw XLDataError.corrupt }
+        return rows
+    }
+
+    func createProfile(name: String) throws -> XLProfile {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name.utf8.count <= 120 else { throw XLDataError.invalidRecord }
+        var rows = try profiles(); guard rows.count < 100 else { throw XLDataError.capacity }
+        let row = XLProfile(id: UUID(), name: name)
+        rows.append(row); try write(rows, to: profileURL); return row
+    }
+
+    private func requireOwner(_ owner: UUID) throws {
+        guard try profiles().contains(where: { $0.id == owner }) else { throw XLDataError.unknownOwner }
+    }
+
+    private func valid(_ record: XLHistoryRecord, owner: UUID) -> Bool {
+        record.owner == owner && !record.question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && record.question.utf8.count <= 4000 &&
+        !record.answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && record.answer.utf8.count <= 65536 &&
+        ["system", "https"].contains(record.provider) && record.sourceIDs.count <= 4 && record.sourceIDs.allSatisfy { !$0.isEmpty && $0.utf8.count <= 120 }
+    }
+
+    func history(owner: UUID) throws -> [XLHistoryRecord] {
+        try requireOwner(owner)
+        let rows = try read([XLHistoryRecord].self, from: historyURL(owner), empty: [])
+        guard rows.count <= 100, Set(rows.map(\.id)).count == rows.count,
+              rows.allSatisfy({ valid($0, owner: owner) }) else { throw XLDataError.corrupt }
+        return rows
+    }
+
+    func append(_ record: XLHistoryRecord, owner: UUID) throws {
+        guard valid(record, owner: owner) else { throw XLDataError.invalidRecord }
+        var rows = try history(owner: owner)
+        guard !rows.contains(where: { $0.id == record.id }) else { throw XLDataError.invalidRecord }
+        guard rows.count < 100 else { throw XLDataError.capacity }
+        rows.insert(record, at: 0); try write(rows, to: historyURL(owner))
+    }
+
+    func removeRecord(id: UUID, owner: UUID) throws {
+        var rows = try history(owner: owner)
+        rows.removeAll { $0.id == id }; try write(rows, to: historyURL(owner))
+    }
+
+    func clearHistory(owner: UUID) throws {
+        try requireOwner(owner)
+        let url = historyURL(owner)
+        if fm.fileExists(atPath: url.path) { try fm.removeItem(at: url) }
+    }
+
+    private func validateLibrary(_ rows: [XLSource]) throws {
+        guard rows.count <= 2000, Set(rows.map(\.id)).count == rows.count,
+              rows.allSatisfy({ !$0.id.isEmpty && $0.id.utf8.count <= 120 && !$0.title.isEmpty && $0.title.utf8.count <= 480 && !$0.excerpt.isEmpty && $0.excerpt.utf8.count <= 8000 }) else { throw XLDataError.invalidRecord }
+    }
+
+    func library() throws -> [XLSource] {
+        let rows = try read([XLSource].self, from: libraryURL, empty: [])
+        try validateLibrary(rows); return rows
+    }
+
+    // Import a user-approved, rights-cleared JSON array. No automatic network ingestion.
+    func replaceLibrary(data: Data) throws -> Int {
+        guard data.count <= maxFile else { throw XLDataError.capacity }
+        let rows = try JSONDecoder().decode([XLSource].self, from: data)
+        try validateLibrary(rows); try write(rows, to: libraryURL); return rows.count
+    }
+
+    func searchLibrary(query: String) throws -> [XLSource] {
+        guard query.utf8.count <= 4000 else { throw XLDataError.invalidRecord }
+        return XLKnowledgeIndex(entries: try library()).search(query, limit: 4)
+    }
+
+    func clearLibrary() throws {
+        if fm.fileExists(atPath: libraryURL.path) { try fm.removeItem(at: libraryURL) }
+    }
+}

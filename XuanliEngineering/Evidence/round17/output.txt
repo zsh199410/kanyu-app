@@ -1,0 +1,5 @@
+Swift version 6.2.1 (swift-6.2.1-RELEASE)
+Target: x86_64-unknown-linux-gnu
+b34aadb68b09ab2df90b10f12a48714e1b6ce15e
+76b21f0b2e4f0af65b6d000a9ef2bc6770265ce0
+24/24 data store checks passed
