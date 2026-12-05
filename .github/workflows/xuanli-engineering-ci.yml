@@ -1,0 +1,73 @@
+name: Xuanli engineering validation
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/**'
+      - '.github/workflows/xuanli-engineering-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xuanli-engineering-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  logic:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay independent Swift logic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/XuanliEvidence"
+          cd XuanliEngineering
+          bash Evidence/run-linux.sh 2>&1 | tee "$GITHUB_WORKSPACE/XuanliEvidence/logic.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-logic-${{ github.sha }}
+          path: XuanliEvidence/
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select installed Xcode 26 or fail explicitly
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, re, subprocess
+          candidates=[]
+          for app in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([app+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:
+                  candidates.append((tuple(map(int,m.groups())),app))
+          if not candidates: raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(candidates)[1]+'/Contents/Developer'],check=True)
+          PY
+          xcodebuild -version
+          xcodebuild -showsdks
+      - name: Generate independent Xcode project
+        run: |
+          set -euo pipefail
+          command -v xcodegen || brew install xcodegen
+          cd XuanliEngineering
+          xcodegen generate
+      - name: Build and test without signing or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/XuanliEvidence"
+          xcrun simctl list devices available -j > "$GITHUB_WORKSPACE/XuanliEvidence/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d, reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$GITHUB_WORKSPACE/XuanliEvidence/devices.json")
+          cd XuanliEngineering
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xuanli-derived" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$GITHUB_WORKSPACE/XuanliEvidence/build.log"
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xuanli-derived" -resultBundlePath "$GITHUB_WORKSPACE/XuanliEvidence/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$GITHUB_WORKSPACE/XuanliEvidence/test.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-ios-${{ github.sha }}
+          path: XuanliEvidence/
