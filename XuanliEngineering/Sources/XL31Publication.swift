@@ -142,6 +142,13 @@ struct XL31PublicationFiles {
         guard let f=UIFont(name:bold ? "NotoSerifCJKsc-SemiBold":"NotoSerifCJKsc-Regular",size:size) else{throw XL31PublicationError.missingFont}
         return f
     }
+    // PDFKit extracted the bundled Noto font's shared glyphs as radical codepoints
+    // (e.g. U+2EDA instead of U+9875) and alternate punctuation. Try the
+    // system CJK font for PDF text only; preserve exact full-text verification.
+    private static func pdfFont(_ size:CGFloat,bold:Bool=false)throws->UIFont{
+        guard let f=UIFont(name:bold ? "PingFangSC-Semibold":"PingFangSC-Regular",size:size) else{throw XL31PublicationError.missingFont}
+        return f
+    }
     private static func attrs(_ f:UIFont,color:UIColor=ink)->[NSAttributedString.Key:Any]{
         let style=NSMutableParagraphStyle()
         style.lineSpacing=3;style.lineBreakMode = .byCharWrapping
@@ -174,10 +181,10 @@ struct XL31PublicationFiles {
     }
     private static func pdf(_ snap:XL31PublicationSnapshot,to url:URL)throws{
         guard snap.pages.map(\.number)==Array(1...12) else{throw XL31PublicationError.invalidPDF}
-        let body=try font(12),small=try font(9),heading=try font(26,bold:true),cover=try font(36,bold:true)
+        let body=try pdfFont(12),small=try pdfFont(9),heading=try pdfFont(26,bold:true),cover=try pdfFont(36,bold:true)
         var plan=[[Placed]]()
         for p in snap.pages{
-            plan.append(try layout(p.lines,font:p.number==1 ? try font(15):body,x:52,y:p.number==1 ? 300:130,width:491,bottom:744,gap:p.number==1 ? 15:5))
+            plan.append(try layout(p.lines,font:p.number==1 ? try pdfFont(15):body,x:52,y:p.number==1 ? 300:130,width:491,bottom:744,gap:p.number==1 ? 15:5))
         }
         let meta:[String:Any]=[
             kCGPDFContextTitle as String:"玄理阁 · "+snap.name+" · 专业命书",
