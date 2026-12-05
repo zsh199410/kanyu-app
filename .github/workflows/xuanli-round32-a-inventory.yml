@@ -1,0 +1,55 @@
+name: Xuanli round32 A source inventory
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round32/A/**'
+      - '.github/workflows/xuanli-round32-a-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify locked sources and inventory without approving goldens
+        run: |
+          set -euo pipefail
+          mkdir -p XL32AEvidence
+          python3 - <<'PY' | tee XL32AEvidence/audit.log
+          import pathlib, subprocess, re, json, hashlib
+          root=pathlib.Path('.')
+          p=root/'XuanliEngineering/Round32/A/source-inventory.json'
+          m=json.loads(p.read_text())
+          for path,blob in m['sourceBlobs'].items():
+              got=subprocess.check_output(['git','hash-object',path],text=True).strip()
+              assert got==blob,(path,got,blob)
+          z=(root/'Tests/ZuogongTests.swift').read_text()
+          rows=[]
+          for i,ps,d,q,dy,y in re.findall(r'\("(G14-\d\d)",\s*(\[[^\]]+\]),\s*"([^"]+)",\s*(\d+),\s*(\[[^\]]+\]),\s*(\d+)\)',z):
+              rows.append(dict(id=i,pillars=json.loads(ps),dayMaster=d,qiyunYear=int(q),dayun=json.loads(dy),targetYear=int(y)))
+          assert len(rows)==12 and len({x['id'] for x in rows})==12
+          assert rows==[{k:x[k] for k in rows[0]} for x in m['g14']['cases']]
+          assert len({''.join(x['pillars']) for x in rows})==m['g14']['distinctPillarSets']==7
+          assert m['g14']['verifiedHistoricalOutcomeRows']==m['g14']['verifiedSpikeMembershipRows']==0
+          c=(root/'Tests/ZhuanwangTests.swift').read_text()
+          assert re.findall(r'func (test\w+)\(\)',c)==m['c10']['legacyXCTestMethods']
+          assert len(m['c10']['legacyXCTestMethods'])==12
+          public=re.findall(r'// 公开例 (\d+)：([^\n]+)\n\s*func (\w+)\(\) \{\n\s*let r = Zhuanwang\.check\(pillars: pillars\("([^"]+)"\), dayStem: "([^"]+)"\)\n\s*XCTAssertEqual\(r\.verdict, "([^"]+)"\)',c)
+          assert len(public)==7
+          for row,entry in zip(public,m['c10']['publicExamples']):
+              i,src,test,pillars,day,verdict=row
+              assert (int(i),src,test,pillars,day,verdict)==tuple(entry[k] for k in ['index','sourceComment','test','pillars','dayStem','expectedVerdict'])
+          assert not m['productionApproved'] and m['evolution']['newGoldenRows']==0
+          result=dict(status='source_inventory_verified_only',g14_rows=12,distinct_pillar_sets=7,historical_outcome_rows_verified=0,c10_test_methods=12,c10_public_fixture_rows=7,new_goldens=0,production_approved=False,manifest_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+          pathlib.Path('XL32AEvidence/summary.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+          cp XuanliEngineering/Round32/A/source-inventory.json XL32AEvidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl32-a-source-inventory
+          path: XL32AEvidence/
