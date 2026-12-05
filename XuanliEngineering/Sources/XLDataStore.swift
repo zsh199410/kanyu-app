@@ -201,3 +201,38 @@ extension XLDataStore {
         _=try qimenInput(owner:owner);try write(row,to:qimenURL(owner))
     }
 }
+
+
+// Raw survey parameters, not invented sensor samples or stored forecast claims.
+struct XL22KanyuInput:Codable,Equatable {
+    let owner:UUID
+    let year:Int
+    let mode:String
+    let heading:Double
+    let correction:Double?
+    let latitude:Double?
+    let longitude:Double?
+    let epoch:Double?
+    var valid:Bool{
+        guard (1864...2098).contains(year),heading.isFinite,(0..<360).contains(heading) else{return false}
+        switch mode{
+        case "true_manual":return correction==nil && latitude==nil && longitude==nil && epoch==nil
+        case "magnetic_manual":return correction.map{$0.isFinite && (-180...180).contains($0)}==true && latitude==nil && longitude==nil && epoch==nil
+        case "magnetic_wmm":return correction==nil && latitude.map{$0.isFinite && (-90...90).contains($0)}==true && longitude.map{$0.isFinite && (-180...180).contains($0)}==true && epoch.map{$0.isFinite && (2025...2030).contains($0)}==true
+        default:return false
+        }
+    }
+}
+extension XLDataStore {
+    private func kanyuURL(_ owner:UUID)->URL {root.appendingPathComponent("kanyu-"+owner.uuidString+".json")}
+    func kanyuInput(owner:UUID)throws->XL22KanyuInput?{
+        try requireOwner(owner)
+        let row=try read(Optional<XL22KanyuInput>.self,from:kanyuURL(owner),empty:nil)
+        if let row,row.owner != owner || !row.valid{throw XLDataError.corrupt}
+        return row
+    }
+    func saveKanyu(_ row:XL22KanyuInput,owner:UUID)throws{
+        try requireOwner(owner);guard row.owner==owner,row.valid else{throw XLDataError.invalidRecord}
+        _=try kanyuInput(owner:owner);try write(row,to:kanyuURL(owner))
+    }
+}

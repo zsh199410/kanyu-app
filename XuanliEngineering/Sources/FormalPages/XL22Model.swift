@@ -10,6 +10,9 @@ import Foundation
     @Published private(set) var ziwei: ZiweiChart?
     @Published private(set) var qimenInput: XL22QimenInput?
     @Published private(set) var qimen: XL22QimenResult?
+    @Published private(set) var kanyuInput: XL22KanyuInput?
+    @Published private(set) var kanyu: XL22KanyuResult?
+    @Published private(set) var page: XL14Page = .home
     @Published private(set) var error: String?
     @Published private(set) var busy = false
     private var generation = UUID()
@@ -17,6 +20,7 @@ import Foundation
     private let preferences: UserDefaults
     init(store: XLDataStore, preferences: UserDefaults = .standard) {
         self.store = store; self.preferences = preferences
+        self.page = preferences.string(forKey:"xl22.selectedPage").flatMap(XL14Page.init(rawValue:)) ?? .home
     }
     static func make() -> XL22Model {
         // UI automation uses a separate sandbox and preference suite, never real user records.
@@ -29,6 +33,7 @@ import Foundation
         }
         return XL22Model(store: XLDataStore(root:root),preferences:prefs)
     }
+    func setPage(_ newPage:XL14Page){page=newPage;preferences.set(newPage.rawValue,forKey:"xl22.selectedPage")}
     var current: XLProfile? { profiles.first { $0.id == owner } }
     func restore() async {
         do {
@@ -39,7 +44,7 @@ import Foundation
     }
     func select(_ id: UUID?) async {
         let ticket=UUID();generation=ticket
-        owner=id;birth=nil;bazi=nil;ziwei=nil;qimenInput=nil;qimen=nil;error=nil;busy=id != nil
+        owner=id;birth=nil;bazi=nil;ziwei=nil;qimenInput=nil;qimen=nil;kanyuInput=nil;kanyu=nil;error=nil;busy=id != nil
         if let id { preferences.set(id.uuidString,forKey:selectionKey) } else { preferences.removeObject(forKey:selectionKey) }
         guard let id else { busy=false;return }
         defer { if generation==ticket {busy=false} }
@@ -52,6 +57,10 @@ import Foundation
             guard generation==ticket else{return}
             qimenInput=q
             if let q {qimen=XL22QimenResult.compute(q)}
+            let k=try await store.kanyuInput(owner:id)
+            guard generation==ticket else{return}
+            kanyuInput=k
+            if let k {kanyu=XL22KanyuResult.compute(k)}
         } catch {if generation==ticket {self.error=error.localizedDescription}}
     }
     func create(name:String) async -> Bool {
@@ -75,6 +84,16 @@ import Foundation
             try await store.saveQimen(row,owner:row.owner)
             guard ticket==generation,owner==row.owner else{return false}
             qimenInput=row;qimen=result;self.error=nil;return true
+        }catch{if ticket==generation{self.error=error.localizedDescription};return false}
+    }
+    func saveKanyu(_ row:XL22KanyuInput) async ->Bool{
+        guard row.owner==owner,row.valid else{return false}
+        let ticket=generation
+        guard let result=XL22KanyuResult.compute(row) else{self.error="无法取得有效真北方向或堪舆盘";return false}
+        do{
+            try await store.saveKanyu(row,owner:row.owner)
+            guard ticket==generation,owner==row.owner else{return false}
+            kanyuInput=row;kanyu=result;self.error=nil;return true
         }catch{if ticket==generation{self.error=error.localizedDescription};return false}
     }
     static func compute(_ row:XL22Birth) -> BaziChart {

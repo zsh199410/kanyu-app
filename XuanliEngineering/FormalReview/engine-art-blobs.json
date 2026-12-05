@@ -9,5 +9,9 @@
   "XuanliEngineering/Resources/XLArtwork.xcassets/XL22KanyuArt.imageset/art.png": "73ebc10b861214b9fc6cc6194884b8a650b613dd",
   "XuanliEngineering/Sources/FormalEngines/ZiweiCore.swift": "f7d4a6a9da3338da72870b5114c15ef90ab790be",
   "XuanliEngineering/Sources/FormalEngines/ZiweiKnowledge.swift": "a840485bfc0e550927c76756fd3a60c81246b422",
-  "XuanliEngineering/Sources/FormalEngines/QimenCore.swift": "0fbbbddd7df798147375d80d35e086646365accd"
+  "XuanliEngineering/Sources/FormalEngines/QimenCore.swift": "0fbbbddd7df798147375d80d35e086646365accd",
+  "XuanliEngineering/Sources/FormalEngines/KanyuCore.swift": "b8c93209619e3b50bba046478be0ef6ec4b358d5",
+  "XuanliEngineering/Sources/FormalEngines/CompassCore.swift": "17325ae65166569526541718bd18ef6dd8883747",
+  "XuanliEngineering/Sources/FormalEngines/CompassWMMTable.swift": "611ba07c475782046f532b28281c4fd4e613e34c",
+  "XuanliEngineering/Sources/FormalEngines/HeadingReading.swift": "9938a7cc79a0b9dadc94a0d51450c38368c0149f"
 }

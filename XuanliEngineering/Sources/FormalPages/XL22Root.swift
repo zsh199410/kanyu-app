@@ -2,11 +2,10 @@ import SwiftUI
 
 struct XL22Root: View {
     @StateObject private var model=XL22Model.make()
-    @SceneStorage("xl22.page") private var pageKey=XL14Page.home.rawValue
     @State private var editing=false
     @State private var request:XL22AIRequest?
     private var selection:Binding<XL14Page>{
-        Binding(get:{XL14Page(rawValue:pageKey) ?? .home},set:{pageKey=$0.rawValue})
+        Binding(get:{model.page},set:{model.setPage($0)})
     }
     var body:some View {
         XL14Shell(selection:selection){page in
@@ -24,7 +23,7 @@ struct XL22Root: View {
                             case .bazi: XL22Bazi(model:model,edit:{editing=true},ai:{request=$0})
                             case .ziwei: XL22Ziwei(model:model,edit:{editing=true},ai:{request=$0}).id(model.owner)
                             case .qimen: XL22Qimen(model:model,edit:{editing=true},ai:{request=$0}).id(model.owner)
-                            case .fengshui: XL14Notice(title:"C批尚未接入",message:"本批不宣称堪舆页面完成。",icon:"location.north.line",page:page)
+                            case .fengshui: XL22Kanyu(model:model,active:model.page == .fengshui,edit:{editing=true},ai:{request=$0}).id(model.owner)
                             }
                         }.padding(.horizontal,12).padding(.bottom,16)
                     }
