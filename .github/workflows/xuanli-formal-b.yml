@@ -5,6 +5,9 @@ on:
     paths:
       - 'XuanliEngineering/FormalReview/B.md'
       - '.github/workflows/xuanli-formal-b.yml'
+      - 'XuanliEngineering/Sources/FormalPages/XL22ZiweiQimen.swift'
+      - 'XuanliEngineering/FormalUITests/XL22BLongCaptureTests.swift'
+      - 'XuanliEngineering/FormalReview/stitch_b3.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,24 +21,38 @@ jobs:
         run: |
           set -euo pipefail
           python3 XuanliEngineering/FormalReview/verify_sources.py
+          test "$(git hash-object XuanliEngineering/FormalUITests/XL22BPageTests.swift)" = 740ec866bd05a6cccf3b76ebf69027b91aaaa324
+          test "$(git hash-object XuanliEngineering/FormalUITests/XL22PageTests.swift)" = 90d1fec7ab0fcdd83b95becbf6efbc9e93c57ae9
+          test "$(git hash-object XuanliEngineering/FormalUITests/XL22CPageTests.swift)" = 090a96fec43e324149a5c055e473e94ea9cf0d4b
+          test "$(git hash-object XuanliEngineering/Sources/Components/XL14Navigation.swift)" = a0d172bb1befb446fdb3bce1ced2749ef3b49bba
       - name: Build and run simulator tests
         shell: bash
         run: |
           set -euo pipefail
           E="$GITHUB_WORKSPACE/XL22Evidence"
           mkdir -p "$E"
+          git rev-parse HEAD > "$E/source-commit.txt"
           command -v xcodegen || brew install xcodegen
           xcodebuild -version | tee "$E/xcode.txt"
           xcrun simctl list devices available -j > "$E/devices.json"
           device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
           cd XuanliEngineering
           xcodegen generate
-          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl22-b" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL22FormalBTests -only-testing:XuanliFormalUITests/XL22BPageTests test 2>&1 | tee "$E/test.log"
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl22-b" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL22FormalBTests -only-testing:XuanliFormalUITests/XL22BPageTests -only-testing:XuanliFormalUITests/XL22BLongCaptureTests test 2>&1 | tee "$E/test.log"
       - name: Export simulator screenshots
         if: always()
         run: |
           E="$GITHUB_WORKSPACE/XL22Evidence"
-          if [ -d "$E/tests.xcresult" ]; then xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/screenshots" || true; fi
+          if [ -d "$E/tests.xcresult" ]; then xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/screenshots"; fi
+      - name: Stitch and verify real scroll captures
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL22Evidence"
+          python3 -m venv "$RUNNER_TEMP/b3-venv"
+          "$RUNNER_TEMP/b3-venv/bin/pip" install 'Pillow==11.3.0' 'numpy==2.2.6'
+          "$RUNNER_TEMP/b3-venv/bin/python" XuanliEngineering/FormalReview/stitch_b3.py "$E/screenshots" "$E/long" | tee "$E/stitch.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -31,7 +31,7 @@ struct XL22Root: View {
                             case .fengshui: XL22Kanyu(model:model,active:model.page == .fengshui,edit:{modal = .profile},ai:{modal = .ai($0)}).id(model.owner)
                             }
                         }.padding(.horizontal,12).padding(.bottom,16)
-                    }
+                    }.modifier(XL22BViewport(page:page))
                 }.foregroundStyle(page.ink).toolbar(.hidden,for:.navigationBar).toolbar(.hidden,for:.tabBar)
             }
         }.task{await model.restore()}

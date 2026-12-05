@@ -1,4 +1,5 @@
 import SwiftUI
+import LunarSwift
 
 enum XL22QimenResult {
     case hour(QimenEngine.Chart)
@@ -38,12 +39,19 @@ struct XL22Ziwei:View {
     let ai:(XL22AIRequest)->Void
     @State private var chosen:String?
     @State private var showReading=false
+    @State private var section=XL22ZiweiSection.chart
+    @State private var period=XL22ZiweiPeriod.natal
+    @State private var referenceYear=XL22ZiweiReference.currentYear
+    @State private var lunarMonth=XL22ZiweiReference.currentMonth
     var body:some View {
         Group {
             if let chart=model.ziwei,let owner=model.owner {
                 content(chart,owner:owner)
                     .onAppear { if chosen==nil {chosen=String(chart.mingGong)} }
-                    .onChange(of:model.birth) {_,_ in chosen=String(chart.mingGong)}
+                    .onChange(of:model.birth) {_,_ in resetSelection(chart)}
+                    .onChange(of:period) {_,_ in focusPeriod(chart)}
+                    .onChange(of:referenceYear) {_,_ in focusPeriod(chart)}
+                    .onChange(of:lunarMonth) {_,_ in focusPeriod(chart)}
             } else {
                 XL14Notice(title:"完善出生资料",message:"紫微使用命主真实出生时间计算。",icon:"sparkles",page:.ziwei,retry:edit)
             }
@@ -51,12 +59,29 @@ struct XL22Ziwei:View {
     }
     private func content(_ chart:ZiweiChart,owner:UUID)->some View {
         VStack(spacing:12) {
-            wheelCard(chart)
-            if let i=chosen.flatMap(Int.init),chart.palaces.indices.contains(i) {detailCard(chart,at:i)}
-            readingCard(chart)
+            sectionControl
+            switch section {
+            case .chart:
+                wheelCard(chart)
+                if period != .natal {periodCard(chart)}
+                if let i=chosen.flatMap(Int.init),chart.palaces.indices.contains(i) {detailCard(chart,at:i)}
+                readingCard(chart)
+            case .analysis:
+                analysisCard(chart)
+            case .year:
+                yearControl
+                XL22ZiweiPeriodDetails(chart:chart,period:.decadal,year:referenceYear,month:lunarMonth)
+                XL22ZiweiPeriodDetails(chart:chart,period:.annual,year:referenceYear,month:lunarMonth)
+                monthControl
+                XL22ZiweiPeriodDetails(chart:chart,period:.monthly,year:referenceYear,month:lunarMonth)
+            case .combined:
+                combinedCard(chart)
+            }
             XL14Action("AI智能解读入口",symbol:"sparkles",page:.ziwei){
                 ai(XL22AIRequest(owner:owner,title:"紫微解读",chart:summary(chart)))
             }
+            Text("排盘依据：当前命主 · 天纪三合").font(.caption2)
+                .accessibilityIdentifier("xl22.ziwei.end")
         }
     }
     private func starText(_ star:String,_ mutagen:String?)->String {star+(mutagen.map{"·"+$0} ?? "")}
@@ -79,8 +104,107 @@ struct XL22Ziwei:View {
                 Text(title).font(.headline).accessibilityIdentifier("xl22.ziwei.receipt")
                 Text(chart.lunarText).font(.caption)
                 Text(rule).font(.caption2)
-                XL14ZiweiWheel(slots:slots(chart),centerArt:"XL22ZiweiArt",selected:$chosen)
+                periodControl
+                XL14ZiweiWheel(slots:slots(chart),centerArt:"XL22ZiweiArt",selected:$chosen,showMajorStars:true)
             }
+        }
+    }
+    private var sectionControl:some View {
+        XL14Glass(page:.ziwei,radius:14) {
+            HStack(spacing:4) {
+                ForEach(XL22ZiweiSection.allCases,id:\.self){item in
+                    XL22ZiweiChoice(title:item.rawValue,selected:section==item) {section=item}
+                        .accessibilityIdentifier("xl22.ziwei.section."+item.key)
+                }
+            }
+        }
+    }
+    private var periodControl:some View {
+        HStack(spacing:4) {
+            ForEach(XL22ZiweiPeriod.allCases,id:\.self){item in
+                XL22ZiweiChoice(title:item.rawValue,selected:period==item){period=item}
+                    .accessibilityIdentifier("xl22.ziwei.period."+item.key)
+            }
+        }
+    }
+    private var yearControl:some View {
+        XL14Glass(page:.ziwei) {
+            Stepper(value:$referenceYear,in:1901...2098) {
+                Text("参考年份 \(referenceYear) 年").font(.subheadline.monospacedDigit())
+            }.accessibilityIdentifier("xl22.ziwei.referenceYear")
+        }
+    }
+    private var monthControl:some View {
+        XL14Glass(page:.ziwei) {
+            Stepper(value:$lunarMonth,in:1...12) {
+                Text("农历 \(lunarMonth) 月").font(.subheadline.monospacedDigit())
+            }.accessibilityIdentifier("xl22.ziwei.lunarMonth")
+        }
+    }
+    private func periodCard(_ chart:ZiweiChart)->some View {
+        VStack(spacing:8) {
+            yearControl
+            if period == .monthly {monthControl}
+            XL22ZiweiPeriodDetails(chart:chart,period:period,year:referenceYear,month:lunarMonth)
+        }
+    }
+    private func resetSelection(_ chart:ZiweiChart) {
+        section = .chart;period = .natal;chosen=String(chart.mingGong);showReading=false
+    }
+    private func focusPeriod(_ chart:ZiweiChart) {
+        let reference=XL22ZiweiReference(chart:chart,year:referenceYear,month:lunarMonth)
+        let branch:Int?
+        switch period {
+        case .natal: branch=chart.mingGong
+        case .decadal: branch=reference.decadal?.branch
+        case .annual: branch=reference.age>0 ? reference.branch : nil
+        case .monthly: branch=reference.age>0 ? reference.monthBranch : nil
+        }
+        chosen=branch.map(String.init)
+    }
+    private func analysisCard(_ chart:ZiweiChart)->some View {
+        XL14Glass(page:.ziwei) {
+            VStack(alignment:.leading,spacing:10) {
+                XL22SectionTitle(title:"盘面解析",page:.ziwei)
+                Text("命宫、身宫、三方四正与四化 · 原引擎依据")
+                    .font(.caption)
+                XL22ZiweiReadings(chart:chart)
+                Divider()
+                Text("十二宫主辅星").font(.headline)
+                ForEach(chart.palaces,id:\.branch){p in
+                    VStack(alignment:.leading,spacing:3) {
+                        Text(p.name+" "+String(ZiweiCore.DZ[p.branch])).font(.subheadline.weight(.semibold))
+                        Text(p.majors.isEmpty ? "无主星" : p.majors.map{starText($0.star,$0.mutagen)}.joined(separator:" · "))
+                        Text(p.minors.isEmpty ? "无辅星" : p.minors.map{starText($0.star,$0.mutagen)}.joined(separator:" · ")).font(.caption)
+                    }.frame(maxWidth:.infinity,alignment:.leading)
+                    Divider()
+                }
+            }
+        }
+    }
+    private func combinedCard(_ chart:ZiweiChart)->some View {
+        XL14Glass(page:.ziwei) {
+            VStack(alignment:.leading,spacing:10) {
+                XL22SectionTitle(title:"三术合参",page:.ziwei)
+                Text("当前命主的真实排盘并列核对").font(.caption)
+                Text("八字").font(.headline)
+                if let bazi=model.bazi {
+                    Text(bazi.pillars.joined(separator:" · "))
+                    Text("日主 "+bazi.rizhu).font(.caption)
+                } else {Text("尚未取得八字盘").font(.caption)}
+                Divider()
+                Text("紫微").font(.headline)
+                Text(chart.juName+" · 命宫 "+String(ZiweiCore.DZ[chart.mingGong]))
+                Text(chart.palaces[chart.mingGong].majors.map{starText($0.star,$0.mutagen)}.joined(separator:" · "))
+                Divider()
+                Text("奇门").font(.headline)
+                if let qimen=model.qimen,let input=model.qimenInput {
+                    Text(qimen.title)
+                    Text(XL22Model.clockText(input.clock)+" 北京时间").font(.caption)
+                    Text(qimen.pillars.joined(separator:" · ")).font(.caption)
+                } else {Text("当前命主尚未起局，请先完成奇门排盘。").font(.caption)}
+                Text("仅并列展示已有引擎结果，不生成未经验证的合参评分或断语。").font(.caption2)
+            }.frame(maxWidth:.infinity,alignment:.leading)
         }
     }
     private func detailCard(_ chart:ZiweiChart,at i:Int)->some View {
@@ -170,7 +294,10 @@ struct XL22Qimen:View {
                 VStack(alignment:.leading,spacing:6) {
                     Text("起局时间（北京时间）")
                         .font(.subheadline)
-                        .fixedSize(horizontal:true,vertical:false)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth:.infinity,alignment:.leading)
+                        .accessibilityIdentifier("xl22.qimen.clock.label")
                     DatePicker("起局时间（北京时间）",selection:$clock,displayedComponents:[.date,.hourAndMinute])
                         .labelsHidden()
                         .datePickerStyle(.compact)
@@ -201,6 +328,8 @@ struct XL22Qimen:View {
             XL14Action("AI解读入口",symbol:"sparkles",page:.qimen){
                 ai(XL22AIRequest(owner:owner,title:"奇门解读",chart:summary(result)))
             }
+            Text("排盘依据：当前命主 · 起局参数").font(.caption2)
+                .accessibilityIdentifier("xl22.qimen.end")
         }
     }
     private func resultCard(_ result:XL22QimenResult)->some View {
@@ -211,6 +340,7 @@ struct XL22Qimen:View {
                 Text(result.pillars.joined(separator:" · ")).font(.caption)
                 if case .hour(let c)=result {Text("值符 "+c.zhiFuStar+" · 值使 "+c.zhiShiDoor+" · 旬空 "+c.kongWang).font(.caption)}
                 XL14QimenGrid(slots:result.slots,selected:$selected)
+                    .accessibilityIdentifier("xl22.qimen.grid")
                 Text(result.receipt).font(.caption2)
             }
         }
@@ -272,5 +402,160 @@ private struct XL22QimenDetail:View {
         let labels=["空亡","击刑","入墓","门迫"]
         let values=[palace.siHaiKong,palace.siHaiJiXing,palace.siHaiRuMu,palace.siHaiMenPo]
         return zip(labels,values).map{$0.0+" "+($0.1 ? "是":"否")}.joined(separator:" · ")
+    }
+}
+
+
+// B3 page-local content switches. Temporal fields use the same core functions
+// and month stem formula as the frozen legacy ZiweiYearView.
+private enum XL22ZiweiSection:String,CaseIterable {
+    case chart="命盘",analysis="盘面解析",year="流年运势",combined="三术合参"
+    var key:String {switch self{case .chart:return "chart";case .analysis:return "analysis";case .year:return "year";case .combined:return "combined"}}
+}
+private enum XL22ZiweiPeriod:String,CaseIterable {
+    case natal="本命盘",decadal="大限",annual="流年",monthly="流月"
+    var key:String {switch self{case .natal:return "natal";case .decadal:return "decadal";case .annual:return "annual";case .monthly:return "monthly"}}
+}
+private struct XL22ZiweiChoice:View {
+    let title:String;let selected:Bool;let action:()->Void
+    var body:some View {
+        Button(action:action) {
+            Text(title).font(.caption.weight(selected ? .semibold : .regular))
+                .lineLimit(1).minimumScaleFactor(0.7)
+                .frame(maxWidth:.infinity,minHeight:44)
+                .foregroundStyle(selected ? XL14Page.ziwei.base : XL14Page.ziwei.ink)
+                .background {RoundedRectangle(cornerRadius:10).fill(selected ? XL14Palette.gold : XL14Page.ziwei.base.opacity(0.6))}
+                .overlay {RoundedRectangle(cornerRadius:10).strokeBorder(XL14Palette.gold.opacity(selected ? 1 : 0.38))}
+        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+private struct XL22ZiweiReference {
+    let chart:ZiweiChart
+    let year:Int
+    let month:Int
+    private static var beijing:DateComponents {
+        var cal=Calendar(identifier:.gregorian)
+        cal.timeZone=TimeZone(secondsFromGMT:28800)!
+        return cal.dateComponents([.year,.month,.day,.hour,.minute],from:Date())
+    }
+    static var currentYear:Int {min(2098,max(1901,beijing.year ?? 2026))}
+    static var currentMonth:Int {
+        let c=beijing
+        let solar=Solar.fromYmdHms(year:currentYear,month:c.month ?? 1,day:c.day ?? 1,hour:c.hour ?? 12,minute:c.minute ?? 0)
+        return min(12,max(1,abs(solar.lunar.month)))
+    }
+    private var yearLunar:Solar {
+        Solar.fromYmdHms(year:year,month:7,day:1,hour:12,minute:0)
+    }
+    var stem:String {String(ZiweiCore.TG[yearLunar.lunar.yearGanIndex % 10])}
+    var branch:Int {yearLunar.lunar.yearZhiIndex % 12}
+    var age:Int {year-chart.birthYear+1}
+    var decadal:ZiweiPalace? {
+        guard age>0 else{return nil}
+        return chart.palaces.first{p in
+            guard let lo=p.decadal.first,let hi=p.decadal.last else{return false}
+            return lo<=age && age<=hi
+        }
+    }
+    var smallLimit:Int {ZiweiCore.xiaoxian(birthYearBranch:chart.birthYearBranch,age:age,isMale:chart.isMale)}
+    var monthBranch:Int {ZiweiCore.monthPalace(chart,year:year,lunarMonth:month)}
+    var monthStem:String {
+        let index=(yearLunar.lunar.yearGanIndex % 5)*2+2+(month-1)
+        return String(ZiweiCore.TG[index % 10])
+    }
+    var names:[Int:String] {ZiweiCore.yearNames(yearBranch:branch)}
+    func palaceText(_ b:Int)->String {
+        chart.palaces[b].name+" · "+String(ZiweiCore.DZ[b])
+    }
+    func transforms(_ stem:String)->[String] {
+        ZiweiCore.mutagens(ofStem:stem).map {row in
+            let palace=ZiweiCore.palaceOf(chart,star:row.star)?.name ?? "未安星"
+            return row.star+"·"+row.kind+" → "+palace
+        }
+    }
+}
+private struct XL22ZiweiPeriodDetails:View {
+    let chart:ZiweiChart;let period:XL22ZiweiPeriod;let year:Int;let month:Int
+    private var reference:XL22ZiweiReference {XL22ZiweiReference(chart:chart,year:year,month:month)}
+    var body:some View {
+        XL14Glass(page:.ziwei) {
+            VStack(alignment:.leading,spacing:8) {
+                XL22SectionTitle(title:period.rawValue+"依据",page:.ziwei)
+                if reference.age<=0 {
+                    Text("参考年份早于出生年，不生成运势。")
+                } else {
+                    switch period {
+                    case .natal: Text(chart.lunarText)
+                    case .decadal: decadal
+                    case .annual: annual
+                    case .monthly: monthly
+                    }
+                }
+            }.frame(maxWidth:.infinity,alignment:.leading)
+             .accessibilityIdentifier("xl22.ziwei.data."+period.key)
+        }
+    }
+    private var decadal:some View {
+        VStack(alignment:.leading,spacing:6) {
+            Text("参考 \(year) 年 · 虚岁约 \(reference.age)")
+            if let p=reference.decadal {
+                Text("当前大限 "+reference.palaceText(p.branch)).font(.headline)
+                Text(p.decadal.map(String.init).joined(separator:"—")+"岁")
+                Text("本命主星："+(p.majors.isEmpty ? "无主星":p.majors.map{$0.star}.joined(separator:"、")))
+                transformRows(p.stem)
+            } else {Text("参考虚岁不在已有大限表范围内")}
+            ForEach(chart.palaces.sorted{($0.decadal.first ?? 0)<($1.decadal.first ?? 0)},id:\.branch){p in
+                HStack {
+                    Text(p.name)
+                    Spacer()
+                    Text(p.decadal.map(String.init).joined(separator:"—")+"岁").monospacedDigit()
+                }.font(.caption).foregroundStyle(p.branch==reference.decadal?.branch ? XL14Palette.gold : XL14Page.ziwei.ink)
+            }
+        }
+    }
+    private var annual:some View {
+        VStack(alignment:.leading,spacing:6) {
+            Text("\(year) \(reference.stem)\(ZiweiCore.DZ[reference.branch])年").font(.headline)
+            Text("流年命宫 "+reference.palaceText(reference.branch))
+            Text("小限（虚岁约 \(reference.age)）"+reference.palaceText(reference.smallLimit))
+            transformRows(reference.stem)
+            LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible()),GridItem(.flexible())],spacing:5) {
+                ForEach(0..<12,id:\.self){b in
+                    VStack(alignment:.leading,spacing:2) {
+                        Text(reference.names[b] ?? "—").font(.caption.weight(.semibold))
+                        Text("本命 "+chart.palaces[b].name).font(.caption2)
+                    }.frame(maxWidth:.infinity,alignment:.leading).padding(5)
+                     .background {RoundedRectangle(cornerRadius:6).fill(b==reference.branch ? XL14Palette.gold.opacity(0.28):XL14Page.ziwei.base)}
+                }
+            }
+        }
+    }
+    private var monthly:some View {
+        VStack(alignment:.leading,spacing:6) {
+            Text("\(year) 年 · 农历 \(month) 月").font(.headline)
+            Text("斗君 "+reference.palaceText(ZiweiCore.doujun(chart,year:year)))
+            Text("流月命宫 "+reference.palaceText(reference.monthBranch))
+            Text("月干 "+reference.monthStem)
+            transformRows(reference.monthStem)
+            Text("沿用既有斗君流月口径；月份为1—12，不另造闰月规则。").font(.caption2)
+        }
+    }
+    private func transformRows(_ stem:String)->some View {
+        VStack(alignment:.leading,spacing:4) {
+            Text(stem+"干四化").font(.caption.weight(.semibold))
+            ForEach(reference.transforms(stem),id:\.self){row in Text(row).font(.caption)}
+        }
+    }
+}
+
+// Reserve the floating tab bar's hit region only on the two B pages.
+// The shared navigation component, selection and all other pages are untouched.
+struct XL22BViewport:ViewModifier {
+    let page:XL14Page
+    @ViewBuilder func body(content:Content)->some View {
+        if page == .ziwei || page == .qimen {
+            content.padding(.bottom,76).clipped()
+                .accessibilityIdentifier("xl22."+page.rawValue+".scroll")
+        } else {content}
     }
 }

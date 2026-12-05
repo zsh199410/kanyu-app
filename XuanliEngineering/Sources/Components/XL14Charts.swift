@@ -14,12 +14,12 @@ private struct XL14Wedge: Shape {
     }
 }
 public struct XL14ZiweiWheel: View {
-    let slots: [XL14ZiweiSlot]; let centerArt: String?; @Binding var selected: String?; let haptics: Bool
+    let slots: [XL14ZiweiSlot]; let centerArt: String?; @Binding var selected: String?; let haptics: Bool; let showMajorStars: Bool
     @State private var rotation: Double = 0
     @GestureState private var dragRotation: Double = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
-    public init(slots: [XL14ZiweiSlot], centerArt: String?, selected: Binding<String?>, haptics: Bool = true) { self.slots = slots; self.centerArt = centerArt; self._selected = selected; self.haptics = haptics }
+    public init(slots: [XL14ZiweiSlot], centerArt: String?, selected: Binding<String?>, haptics: Bool = true, showMajorStars: Bool = false) { self.slots = slots; self.centerArt = centerArt; self._selected = selected; self.haptics = haptics; self.showMajorStars = showMajorStars }
     public var body: some View {
         if XL14Geometry.validSlots(slots.map(\.id), count: 12) {
             VStack(spacing: 10) {
@@ -32,7 +32,22 @@ public struct XL14ZiweiWheel: View {
                                 let mid = Double(i) * 30 - 90 + angle
                                 let w = XL14Wedge(start: mid - 14.6, end: mid + 14.6, inner: 0.49)
                                 w.fill(slot.id == selected ? XL14Palette.gold.opacity(0.40) : Color.purple.opacity(0.19)).overlay { w.stroke(XL14Palette.gold.opacity(0.65), lineWidth: 0.8) }
-                                Text(slot.title).font(.caption2.weight(.semibold)).foregroundStyle(XL14Palette.ivory).lineLimit(1).position(x: side/2 + side*0.365*CGFloat(cos(mid * .pi/180)), y: side/2 + side*0.365*CGFloat(sin(mid * .pi/180)))
+                                Group {
+                                    if showMajorStars {
+                                        VStack(spacing:2) {
+                                            Text(slot.title).font(.system(size:max(8,side*0.029),weight:.semibold))
+                                                .foregroundStyle(XL14Palette.ivory)
+                                                .lineLimit(1).minimumScaleFactor(0.65)
+                                            Text(slot.mainStars.isEmpty ? "无主星" : slot.mainStars.map{($0.components(separatedBy:"·").first ?? $0)}.joined(separator:"\n"))
+                                                .font(.system(size:max(8,side*0.026),weight:.medium))
+                                                .foregroundStyle(XL14Palette.gold)
+                                                .lineLimit(2).minimumScaleFactor(0.65)
+                                        }.multilineTextAlignment(.center)
+                                         .frame(width:side*0.18,height:side*0.16)
+                                    } else {
+                                        Text(slot.title).font(.caption2.weight(.semibold)).foregroundStyle(XL14Palette.ivory).lineLimit(1)
+                                    }
+                                }.position(x: side/2 + side*(showMajorStars ? 0.375 : 0.365)*CGFloat(cos(mid * .pi/180)), y: side/2 + side*(showMajorStars ? 0.375 : 0.365)*CGFloat(sin(mid * .pi/180)))
                             }
                         }.frame(width: side, height: side).contentShape(Circle())
                             .gesture(SpatialTapGesture().onEnded { v in let dx = Double(v.location.x-side/2), dy = Double(v.location.y-side/2); guard hypot(dx,dy) >= Double(side)*0.245, hypot(dx,dy) <= Double(side)*0.5 else { return }; if let i = XL14Geometry.sector(atan2(dy,dx)*180 / .pi + 90, count: 12, rotation: angle) { select(slots[i].id) } })
@@ -41,7 +56,19 @@ public struct XL14ZiweiWheel: View {
                     }.aspectRatio(1, contentMode: .fit)
                 }
                 // Always provide accessible alternatives with real engine text.
-                ScrollView(.horizontal, showsIndicators: false) { HStack { ForEach(slots) { s in XL14Action(s.title, symbol: "sparkle", page: .ziwei, selected: selected == s.id, haptics: false) { select(s.id) } } } }
+                if showMajorStars {
+                    ScrollView(.horizontal,showsIndicators:false) {
+                        HStack {
+                            ForEach(slots) { s in
+                                XL14Action(s.title, symbol:"sparkle", page:.ziwei, selected:selected==s.id, haptics:false){select(s.id)}
+                                    .accessibilityLabel(s.title+" 主星 "+(s.mainStars.isEmpty ? "无主星":s.mainStars.joined(separator:"、")))
+                                    .accessibilityIdentifier("xl22.ziwei.palace."+s.id)
+                            }
+                        }
+                    }
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) { HStack { ForEach(slots) { s in XL14Action(s.title, symbol: "sparkle", page: .ziwei, selected: selected == s.id, haptics: false) { select(s.id) } } } }
+                }
                 if let item = slots.first(where: { $0.id == selected }) { XL14Glass(page: .ziwei) { VStack(alignment: .leading, spacing: 5) { Text(item.title).font(.headline); Text(item.mainStars.isEmpty ? "主星暂无资料" : item.mainStars.joined(separator: " · ")); Text(item.minorStars.isEmpty ? "辅煞星暂无资料" : item.minorStars.joined(separator: " · ")).font(.subheadline) }.frame(maxWidth: .infinity, alignment: .leading) } }
             }
         } else { XL14Notice(title: "命盘待确认", message: "需要十二个有效宫位", icon: "sparkles", page: .ziwei) }
