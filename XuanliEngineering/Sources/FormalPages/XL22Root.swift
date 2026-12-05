@@ -1,9 +1,14 @@
 import SwiftUI
 
+private enum XL22Modal:Identifiable {
+    case profile
+    case ai(XL22AIRequest)
+    var id:String {switch self{case .profile:return "profile";case .ai(let request):return request.id.uuidString}}
+}
+
 struct XL22Root: View {
     @StateObject private var model=XL22Model.make()
-    @State private var editing=false
-    @State private var request:XL22AIRequest?
+    @State private var modal:XL22Modal?
     private var selection:Binding<XL14Page>{
         Binding(get:{model.page},set:{model.setPage($0)})
     }
@@ -15,24 +20,30 @@ struct XL22Root: View {
                     ScrollView {
                         VStack(spacing:12) {
                             XL22Header(page:page)
-                            XL22ProfileBar(model:model,page:page,edit:{editing=true})
+                            XL22ProfileBar(model:model,page:page,edit:{modal = .profile})
                             if let issue=model.error {Text(issue).font(.caption).foregroundStyle(.red)}
                             if model.busy {ProgressView("读取档案")}
                             switch page {
-                            case .home: XL22Home(model:model,select:{selection.wrappedValue=$0},edit:{editing=true})
-                            case .bazi: XL22Bazi(model:model,edit:{editing=true},ai:{request=$0})
-                            case .ziwei: XL22Ziwei(model:model,edit:{editing=true},ai:{request=$0}).id(model.owner)
-                            case .qimen: XL22Qimen(model:model,edit:{editing=true},ai:{request=$0}).id(model.owner)
-                            case .fengshui: XL22Kanyu(model:model,active:model.page == .fengshui,edit:{editing=true},ai:{request=$0}).id(model.owner)
+                            case .home: XL22Home(model:model,select:{selection.wrappedValue=$0},edit:{modal = .profile})
+                            case .bazi: XL22Bazi(model:model,edit:{modal = .profile},ai:{modal = .ai($0)})
+                            case .ziwei: XL22Ziwei(model:model,edit:{modal = .profile},ai:{modal = .ai($0)}).id(model.owner)
+                            case .qimen: XL22Qimen(model:model,edit:{modal = .profile},ai:{modal = .ai($0)}).id(model.owner)
+                            case .fengshui: XL22Kanyu(model:model,active:model.page == .fengshui,edit:{modal = .profile},ai:{modal = .ai($0)}).id(model.owner)
                             }
                         }.padding(.horizontal,12).padding(.bottom,16)
                     }
                 }.foregroundStyle(page.ink).toolbar(.hidden,for:.navigationBar).toolbar(.hidden,for:.tabBar)
             }
         }.task{await model.restore()}
-         .sheet(isPresented:$editing){XL22ProfileEditor(model:model)}
-         .sheet(item:$request){XL22AISheet(request:$0)}
-         .onChange(of:model.owner){_,_ in request=nil}
+         .sheet(item:$modal){ item in
+             switch item {
+             case .profile: XL22ProfileEditor(model:model)
+             case .ai(let request): XL22AISheet(request:request)
+             }
+         }
+         .onChange(of:model.owner){_,_ in
+             if case .some(.ai(_)) = modal {modal=nil}
+         }
     }
 }
 struct XL22Header:View {
@@ -66,7 +77,7 @@ struct XL22ProfileBar:View {
                     ForEach(model.profiles){p in Button(p.name){Task{await model.select(p.id)}}}
                     Button("添加或编辑",action:edit)
                 }.accessibilityIdentifier("xl22.switch")
-                Button("档案",action:edit).accessibilityIdentifier("xl22.edit")
+                Button(action:edit){Text("档案").frame(minWidth:44,minHeight:44).contentShape(Rectangle())}.buttonStyle(.plain).accessibilityIdentifier("xl22.edit")
             }
         }
     }

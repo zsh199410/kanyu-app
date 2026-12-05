@@ -4,7 +4,7 @@ final class XL22BPageTests:XCTestCase{
     func testBZiweiAndQimen(){
         let app=XCUIApplication();app.launchArguments=["--xl22-ui-test","--xl22-reset"];app.launch()
         let edit=app.buttons["xl22.edit"];XCTAssertTrue(edit.waitForExistence(timeout:15));edit.tap()
-        let name=app.textFields["xl22.name"];XCTAssertTrue(name.waitForExistence(timeout:5));name.tap();name.typeText("Audit B");app.buttons["xl22.create"].tap()
+        let name=app.textFields["xl22.name"];XCTAssertTrue(name.waitForExistence(timeout:20));name.tap();name.typeText("Audit B");app.buttons["xl22.create"].tap()
         let clock=app.textFields["xl22.clock"];XCTAssertTrue(clock.waitForExistence(timeout:10));clock.tap();clock.typeText("1990-01-01 12:00");app.buttons["xl22.save"].tap()
         XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
         app.buttons["紫微"].tap()

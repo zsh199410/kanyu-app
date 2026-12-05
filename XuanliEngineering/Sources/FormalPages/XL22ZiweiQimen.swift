@@ -232,14 +232,28 @@ struct XL22Qimen:View {
 private struct XL22QimenDetail:View {
     let index:Int
     let palace:QimenEngine.Palace
+    private var stemLine:String {
+        let a:String=palace.diStem
+        let b:String=palace.tianStem ?? "—"
+        let c:String=palace.angan ?? "—"
+        return ["地盘 "+a,"天盘 "+b,"暗干 "+c].joined(separator:" · ")
+    }
+    private var patternLines:[String] {
+        palace.patterns.map { p in "\(p.name)：\(p.note)" }
+    }
     var body:some View {
-        XL14Glass(page:.qimen) {
+        let title:String="\(index)宫详解"
+        let stems:String=stemLine
+        let note:String?=palace.keYingNote
+        let patterns:[String]=patternLines
+        let flags:String=harms
+        return XL14Glass(page:.qimen) {
             VStack(alignment:.leading,spacing:5) {
-                XL22SectionTitle(title:"\(index)宫详解",page:.qimen)
-                Text("地盘 "+palace.diStem+" · 天盘 "+(palace.tianStem ?? "—")+" · 暗干 "+(palace.angan ?? "—"))
-                if let note=palace.keYingNote {Text(note).font(.caption)}
-                ForEach(palace.patterns.indices,id:\.self){i in Text(palace.patterns[i].name+"："+palace.patterns[i].note).font(.caption)}
-                Text(harms).font(.caption2)
+                XL22SectionTitle(title:title,page:.qimen)
+                Text(verbatim:stems)
+                if let note {Text(verbatim:note).font(.caption)}
+                ForEach(patterns.indices,id:\.self){ i in Text(verbatim:patterns[i]).font(.caption)}
+                Text(verbatim:flags).font(.caption2)
             }.frame(maxWidth:.infinity,alignment:.leading)
         }
     }
