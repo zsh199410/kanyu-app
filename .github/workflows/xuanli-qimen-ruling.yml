@@ -1,0 +1,43 @@
+name: Xuanli Qimen ruling isolated
+on:
+  push:
+    branches: [gpt/xuanli-qimen-ruling-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen blobs and exact extraction
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 5bed46b51763395637e05036395028a580d72676
+          mkdir -p "$GITHUB_WORKSPACE/RulingEvidence"
+          cd XuanliEngineering/EngineMigration/QimenHarness/
+          python3 prepare_reference.py | tee "$GITHUB_WORKSPACE/RulingEvidence/frozen-integrity.log"
+      - name: Original assertions and parity
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/RulingEvidence"
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version > "$E/xcode.txt"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd XuanliEngineering/EngineMigration/QimenHarness/
+          xcodegen generate
+          xcodebuild -project XLQimenHarness.xcodeproj -scheme XLQimenHarness -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl26-old" -resultBundlePath "$E/frozen.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/frozen-test.log"
+          grep 'XL21_PARITY cases=' "$E/frozen-test.log"
+      - name: Isolated candidate (B batch only)
+        run: |
+          set -euo pipefail
+          if [ -f "XuanliEngineering/EngineMigration/QimenHarness/Ruling/prepare_candidate.py" ]; then
+            bash "XuanliEngineering/EngineMigration/QimenHarness/Ruling/run_candidate.sh"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qimen-ruling-evidence
+          path: RulingEvidence/
