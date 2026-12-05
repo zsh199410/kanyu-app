@@ -1,0 +1,36 @@
+name: Xuanli round29 E settings
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round29/E/**'
+      - 'XuanliEngineering/Sources/XL29Settings.swift'
+      - '.github/workflows/xuanli-round29-e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  settings:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Isolated settings tests
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL29EEvidence"
+          mkdir -p "$E" "$RUNNER_TEMP/XL29E"
+          cp XuanliEngineering/Round29/E/{App.swift,SettingsTests.swift,SettingsUITests.swift,project.yml} "$RUNNER_TEMP/XL29E/"
+          cp XuanliEngineering/Sources/XL29Settings.swift "$RUNNER_TEMP/XL29E/"
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version > "$E/xcode.txt"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd "$RUNNER_TEMP/XL29E"
+          xcodegen generate
+          xcodebuild -project XL29Settings.xcodeproj -scheme XL29Settings -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/XL29E-derived" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl29-e-settings
+          path: XL29EEvidence/
