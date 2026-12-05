@@ -1,0 +1,17 @@
+{
+  "run": 47488808137,
+  "job": 145576574594,
+  "head": "4db0a135d694668bf76ffead2c9b8e2430570286",
+  "conclusion": "success",
+  "log_source": "GitHub Actions job log; excerpt verbatim",
+  "artifact": {
+    "id": 15919372208,
+    "digest": "sha256:ccf666b9033d7ccc3079e3a20ac9bef32e01102d955885ab274de4b62fa2cfa3"
+  },
+  "pass_count": 10,
+  "generated_tokens": 21,
+  "max_rss_kib": 185096,
+  "exit_status": 0,
+  "platform": "Linux CPU",
+  "ios_inference_verified": false
+}

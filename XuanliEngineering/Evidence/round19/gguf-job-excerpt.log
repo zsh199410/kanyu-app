@@ -1,0 +1,37 @@
+2026-12-05T06:26:04.3115431Z PASS reject low memory budget
+2026-12-05T06:26:04.3115686Z PASS real GGUF load
+2026-12-05T06:26:04.3115812Z PASS real C API decode
+2026-12-05T06:26:04.3115972Z generated_tokens=21
+2026-12-05T06:26:04.3116094Z output_begin
+2026-12-05T06:26:04.3116321Z The moon, a celestial body that orbits our planet, is a mysterious and awe-inspiring sight.
+2026-12-05T06:26:04.3116563Z output_end
+2026-12-05T06:26:04.3116686Z PASS generation cancellation
+2026-12-05T06:26:04.3116824Z PASS unload
+2026-12-05T06:26:04.3116937Z PASS reject use after unload
+2026-12-05T06:26:04.3117078Z PASS reject corrupt model
+2026-12-05T06:26:04.3117253Z PASS reload after failure
+2026-12-05T06:26:04.3117388Z PASS decode after recovery
+2026-12-05T06:26:04.3117518Z PASS final unload
+2026-12-05T06:26:04.3139601Z 	Command being timed: "/home/runner/work/_temp/xl-gguf-build/xl_gguf_smoke /home/runner/work/_temp/smollm.gguf"
+2026-12-05T06:26:04.3139940Z 	User time (seconds): 0.65
+2026-12-05T06:26:04.3140229Z 	System time (seconds): 0.08
+2026-12-05T06:26:04.3140488Z 	Percent of CPU this job got: 152%
+2026-12-05T06:26:04.3140767Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.48
+2026-12-05T06:26:04.3141048Z 	Average shared text size (kbytes): 0
+2026-12-05T06:26:04.3141349Z 	Average unshared data size (kbytes): 0
+2026-12-05T06:26:04.3141595Z 	Average stack size (kbytes): 0
+2026-12-05T06:26:04.3141823Z 	Average total size (kbytes): 0
+2026-12-05T06:26:04.3142127Z 	Maximum resident set size (kbytes): 185096
+2026-12-05T06:26:04.3142391Z 	Average resident set size (kbytes): 0
+2026-12-05T06:26:04.3142637Z 	Major (requiring I/O) page faults: 1
+2026-12-05T06:26:04.3142901Z 	Minor (reclaiming a frame) page faults: 48179
+2026-12-05T06:26:04.3143157Z 	Voluntary context switches: 41
+2026-12-05T06:26:04.3143382Z 	Involuntary context switches: 33
+2026-12-05T06:26:04.3143596Z 	Swaps: 0
+2026-12-05T06:26:04.3143740Z 	File system inputs: 216
+2026-12-05T06:26:04.3143872Z 	File system outputs: 8
+2026-12-05T06:26:04.3144187Z 	Socket messages sent: 0
+2026-12-05T06:26:04.3144322Z 	Socket messages received: 0
+2026-12-05T06:26:04.3144456Z 	Signals delivered: 0
+2026-12-05T06:26:04.3144615Z 	Page size (bytes): 4096
+2026-12-05T06:26:04.3144739Z 	Exit status: 0

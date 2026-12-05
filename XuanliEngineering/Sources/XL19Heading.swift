@@ -27,7 +27,16 @@ import CoreLocation
         running = false; manager.stopUpdatingHeading(); manager.stopUpdatingLocation()
         magnetic = nil; trueNorth = nil; accuracy = nil; updated = nil; status = "传感器已停止"
     }
-    func enableTrueNorth() {
+    func setTrueNorth(_ enabled: Bool) {
+        wantsTrueNorth = enabled
+        if enabled { enableTrueNorth() }
+        else {
+            manager.stopUpdatingLocation()
+            trueNorth = nil
+            if running { status = "真北已关闭，等待磁北读数" }
+        }
+    }
+    private func enableTrueNorth() {
         guard running else { return }
         wantsTrueNorth = true
         switch manager.authorizationStatus {
@@ -69,7 +78,7 @@ struct XL19HeadingView: View {
             VStack(spacing: 12) {
                 Text("实测方向").font(.headline)
                 Toggle("使用真北（需定位授权）", isOn: $trueMode)
-                    .onChange(of: trueMode) { _, value in if value { sensor.enableTrueNorth() } }
+                    .onChange(of: trueMode) { _, value in sensor.setTrueNorth(value) }
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     let fresh = sensor.updated.map { abs(context.date.timeIntervalSince($0)) < 10 } ?? false
                     let heading = fresh ? (trueMode ? sensor.trueNorth : sensor.magnetic) : nil
