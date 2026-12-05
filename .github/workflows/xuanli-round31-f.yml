@@ -1,0 +1,61 @@
+name: Xuanli round31 F publication
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round31/F/**'
+      - 'XuanliEngineering/Sources/XL31Publication.swift'
+      - 'XuanliEngineering/Sources/XL31PublicationView.swift'
+      - 'XuanliEngineering/Tests/XL31PublicationTests.swift'
+      - 'XuanliEngineering/Sources/EngineeringApp.swift'
+      - '.github/workflows/xuanli-round31-f.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare actual iOS project and simulator
+        run: |
+          set -euo pipefail
+          mkdir -p XL31FEvidence
+          python3 - <<'PY'
+          import glob,re,subprocess
+          candidates=[]
+          for p in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([p+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:candidates.append((tuple(map(int,m.groups())),p))
+          if not candidates:raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(candidates)[1]+'/Contents/Developer'],check=True)
+          PY
+          xcodebuild -version > XL31FEvidence/xcode.txt
+          xcrun simctl list devices available -j > XL31FEvidence/devices.json
+          command -v xcodegen || brew install xcodegen
+          cd XuanliEngineering
+          xcodegen generate
+      - name: Render and verify two real-engine publications
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31FEvidence"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd XuanliEngineering
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl31f-derived" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO -only-testing:XuanliEngineeringTests/XL31PublicationTests CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+          grep 'XL31_F_RECEIPT owner=' "$E/test.log" > "$E/receipts.log"
+          test "$(wc -l < "$E/receipts.log" | tr -d ' ')" = 2
+      - name: Export PDF, PNG and page render evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31FEvidence"
+          if [ -d "$E/tests.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/attachments"
+            find "$E/attachments" -type f -exec shasum -a 256 {} + > "$E/attachments.sha256"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-f-publication-evidence
+          path: XL31FEvidence/

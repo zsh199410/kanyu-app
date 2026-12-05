@@ -24,6 +24,7 @@ struct XLServiceBench: View {
                 Section("档案及知识库") {
                     NavigationLink("人物与历史记录") { XLHistoryView(store: store) }.disabled(task != nil)
                     NavigationLink("本地古籍知识库") { XLClassicsView(store: store) }.disabled(task != nil)
+                    NavigationLink("专业命书及海报验证") { XL31PublicationView(store: store) }.disabled(task != nil)
                     Picker("保存到档案", selection: $owner) {
                         Text("不选择").tag(UUID?.none)
                         ForEach(profiles) { Text($0.name).tag(Optional($0.id)) }
