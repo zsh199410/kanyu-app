@@ -1,0 +1,84 @@
+name: Xuanli no-Mac physical device audit packages
+on:
+  push:
+    branches: [gpt/xuanli-device-dual-audit-20261206]
+    paths:
+      - 'XuanliEngineering/Round31/DeviceDual/**'
+      - '.github/workflows/xuanli-device-dual-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  device-packages:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch locked model and engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/DeviceDualEvidence"
+          H="$GITHUB_WORKSPACE/XuanliEngineering/NativeGGUF/AppleHarness"
+          mkdir -p "$E" "$H/Fixture" "$RUNNER_TEMP/llama-pin"
+          git -C "$RUNNER_TEMP/llama-pin" init
+          git -C "$RUNNER_TEMP/llama-pin" remote add origin https://github.com/ggml-org/llama.cpp.git
+          git -C "$RUNNER_TEMP/llama-pin" fetch --depth=1 origin 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          git -C "$RUNNER_TEMP/llama-pin" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/llama-pin" rev-parse HEAD)" = 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 300 -o "$H/Fixture/smollm.gguf" 'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/d255afaffd3441b95abca9b5cc4c819b93f66936/SmolLM2-135M-Instruct-Q4_K_M.gguf'
+          echo "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d  $H/Fixture/smollm.gguf" | shasum -a 256 -c
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version | tee "$E/xcode.txt"
+          git rev-parse HEAD > "$E/source-commit.txt"
+          bash "$H/build-xcframework.sh" "$RUNNER_TEMP/llama-pin" "$RUNNER_TEMP/xl-dual-build" 2>&1 | tee "$E/xcframework.log"
+      - name: Stage and compile physical iOS only
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/DeviceDualEvidence"
+          S="$RUNNER_TEMP/xl-dual-stage"
+          python3 XuanliEngineering/Round31/DeviceDual/stage.py "$S" 2>&1 | tee "$E/stage.log"
+          cp "$S/fixture-evidence/fixture-manifest.json" "$E/fixture-manifest.json"
+          cp "$RUNNER_TEMP/llama-pin/LICENSE" "$S/XLDeviceGGUF/Resources/llama-LICENSE.txt"
+          cp "$S/XLDeviceG/Resources/build-provenance.json" "$E/build-provenance.json"
+          mkdir -p "$RUNNER_TEMP/unsigned-dual"
+          for name in XLDeviceG XLDeviceGGUF; do
+            cd "$S/$name"
+            xcodegen generate
+            xcodebuild -project "$name.xcodeproj" -scheme "$name" -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/$name-build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 build 2>&1 | tee "$E/$name-build.log"
+            app="$RUNNER_TEMP/$name-build/Build/Products/Release-iphoneos/$name.app"
+            test -f "$app/$name"
+            test "$(xcrun lipo -archs "$app/$name")" = arm64
+            xcrun vtool -show-build "$app/$name" | tee "$E/$name-platform.txt"
+            grep -E 'platform IOS$' "$E/$name-platform.txt"
+            test -f "$app/build-provenance.json"
+            if [ "$name" = XLDeviceG ]; then
+              echo "ad46437f1c2228b6903961408674b1467342ee024b205ca3fd0941816549b741  $app/hand.jpg" | shasum -a 256 -c
+              echo "0ff055ad2cfbc12911e4d69e1a2a96088442ef42ccca35e7660ff5576cbdf7d3  $app/face.jpg" | shasum -a 256 -c
+            else
+              echo "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d  $app/smollm.gguf" | shasum -a 256 -c
+            fi
+            p="$RUNNER_TEMP/$name-package"
+            mkdir -p "$p/Payload"
+            ditto "$app" "$p/Payload/$name.app"
+            cd "$p"
+            /usr/bin/zip -qry "$RUNNER_TEMP/unsigned-dual/$name-unsigned.ipa" Payload
+            unzip -t "$RUNNER_TEMP/unsigned-dual/$name-unsigned.ipa" > "$E/$name-zip-check.txt"
+          done
+          cd "$RUNNER_TEMP/unsigned-dual"
+          shasum -a 256 *.ipa > SHA256SUMS
+          cp SHA256SUMS "$E/ipa-sha256.txt"
+          printf 'UNSIGNED physical-device build only; requires owner signing; no device test executed; formal gates unchanged.\n' > README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xuanli-device-dual-unsigned-candidates
+          path: ${{ runner.temp }}/unsigned-dual/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-device-dual-build-evidence
+          path: DeviceDualEvidence/
+          if-no-files-found: warn
