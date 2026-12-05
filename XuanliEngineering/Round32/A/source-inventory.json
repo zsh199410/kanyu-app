@@ -37,7 +37,7 @@
           "丁卯"
         ],
         "targetYear": 1934,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; Muse identifies spike membership in local protocol §2.2; source bytes and historical outcome not independently verified by GPT"
       },
       {
         "id": "G14-02",
@@ -61,7 +61,7 @@
           "戊辰"
         ],
         "targetYear": 1930,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; Muse identifies spike membership in local protocol §2.2; source bytes and historical outcome not independently verified by GPT"
       },
       {
         "id": "G14-03",
@@ -85,7 +85,7 @@
           "丁未"
         ],
         "targetYear": 1933,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; Muse identifies spike membership in local protocol §2.2; source bytes and historical outcome not independently verified by GPT"
       },
       {
         "id": "G14-04",
@@ -109,7 +109,7 @@
           "戊午"
         ],
         "targetYear": 1903,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-05",
@@ -133,7 +133,7 @@
           "乙卯"
         ],
         "targetYear": 1920,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-06",
@@ -157,7 +157,7 @@
           "乙卯"
         ],
         "targetYear": 1922,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-07",
@@ -181,7 +181,7 @@
           "戊午"
         ],
         "targetYear": 1905,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-08",
@@ -205,7 +205,7 @@
           "戊午"
         ],
         "targetYear": 1921,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-09",
@@ -229,7 +229,7 @@
           "乙卯"
         ],
         "targetYear": 1909,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-10",
@@ -253,7 +253,7 @@
           "戊午"
         ],
         "targetYear": 1897,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-11",
@@ -277,7 +277,7 @@
           "辛丑"
         ],
         "targetYear": 1961,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; local protocol table located by Muse, original outcome/source bytes pending"
       },
       {
         "id": "G14-12",
@@ -301,7 +301,7 @@
           "乙酉"
         ],
         "targetYear": 2026,
-        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+        "provenance": "existing Swift fixture; Muse identifies prospective case due 2026-12-31; not historical negative"
       }
     ],
     "existingConflictAssertions": [
@@ -320,19 +320,99 @@
     ],
     "negativeBoundary": {
       "id": "G14-12",
-      "kind": "existing pre-dayun boundary, not verified historical negative",
-      "source": "testChildLimitNoCrash"
+      "kind": "existing pre-dayun boundary; Muse identifies as prospective case due 2026-12-31, not a historical negative",
+      "source": "testChildLimitNoCrash; Muse local protocol §2.2 report"
     },
     "missing": [
-      "original spike three case membership and case archive citations",
-      "web answer key tools/tests/g14_preregistered.json (404 in main)",
-      "historical outcome labels and negative evidence",
-      "original scoring rubric and pass threshold; do not fit on outcomes"
+      "local protocol original bytes and SHA256; R8/R9 exact text and amendment A",
+      "local answer keys v1.0/v1.2 original bytes and SHA256; test-only, never bundled",
+      "case-table source citations and actual outcome labels, including three negative rows",
+      "local spike report and Web harness/generator original bytes and SHA256"
     ],
-    "preregistrationStatus": "blocked; source rows not a newly locked answer key",
-    "ruleStatus": "existing R1–R7 v1.2 source locked; not reimplemented or empirically validated",
-    "scoreStatus": "not established",
-    "thresholdStatus": "not established"
+    "preregistrationStatus": "legacy local protocol and keys located by Muse; original files not yet received by GPT; 12 Swift input rows unchanged, no new golden approval",
+    "ruleStatus": "existing R1–R7 v1.2 App source locked; local Web implementation located by Muse; no new execution or rule changes",
+    "scoreStatus": "本地协议已定稿 v1.0，未入库、未迁移（Muse 本地核对回执）；当前会话尚未取得协议原件",
+    "thresholdStatus": "本地协议已定稿 v1.0，未入库、未迁移（Muse 本地核对回执）；具体 R9 阈值原文待移交",
+    "museLocalEvidence": {
+      "status": "reported by Muse after local inspection; GPT has not independently opened local files",
+      "protocol": {
+        "path": "~/workspace/bazi/research/G14-预注册协议-2026-11-09.md",
+        "lines": 429,
+        "version": "1.0",
+        "date": "2026-11-09",
+        "caseTable": "§2.2",
+        "scoring": "R8",
+        "threshold": "R9",
+        "amendment": "修正案 A"
+      },
+      "spikeReport": "多流派对照-spike-2026-11-09.md",
+      "spikeRows": [
+        {
+          "id": "G14-01",
+          "name": "史量才"
+        },
+        {
+          "id": "G14-02",
+          "name": "谭延闿"
+        },
+        {
+          "id": "G14-03",
+          "name": "杨杏佛"
+        }
+      ],
+      "quota": {
+        "adversity": 3,
+        "marriageChildrenStudyWealth": 5,
+        "negative": 3,
+        "prospective": 1,
+        "total": 12
+      },
+      "caseArchive": "no separate file; source and outcome table in protocol §2.2",
+      "prospective": {
+        "id": "G14-12",
+        "due": "2026-12-31",
+        "v1Scoring": "excluded before due; do not conflate with historical negative"
+      },
+      "webRule": {
+        "path": "~/workspace/kanyu-web/app/zuogong.py",
+        "version": "1.2"
+      },
+      "keys": [
+        {
+          "path": "~/workspace/kanyu-web/tools/tests/g14_preregistered.json",
+          "version": "1.0",
+          "caseRows": 12,
+          "scoredCases": 10,
+          "scoredItems": 30
+        },
+        {
+          "path": "~/workspace/kanyu-web/tools/tests/g14_preregistered_v12.json",
+          "version": "1.2",
+          "frozen": "2026-11-09",
+          "caseRows": 12,
+          "scoredCases": 12,
+          "scoredItems": 36,
+          "reportedScores": {
+            "zuogong": 5,
+            "control": 4.5,
+            "thresholdPassed": false
+          },
+          "note": "reported v1.2 evaluation, not prospective-outcome validation or fresh CI; require actual answer key to resolve G14-12 scoring scope"
+        }
+      ],
+      "generator": "~/workspace/kanyu-web/tools/tests/build_g14_v12.py",
+      "harnesses": [
+        {
+          "path": "~/workspace/kanyu-web/tools/tests/test_g14_zuogong.py",
+          "reportedItems": 30
+        },
+        {
+          "path": "~/workspace/kanyu-web/tools/tests/test_g14_zuogong_v12.py",
+          "reportedChecksPassed": 163
+        }
+      ],
+      "futureRuleChange": "requires v1.3; no silent refit"
+    }
   },
   "c10": {
     "baseline": "v1.0",
@@ -417,7 +497,15 @@
     ],
     "sourceStatus": "original edition/page/excerpt not independently verified; 55% and root strength are existing engineering rules, not attributed to classical text without evidence",
     "newThresholds": [],
-    "reportedHistoricalPublicBaseline": "6/6 per task, not a fresh test result"
+    "reportedHistoricalPublicBaseline": "6/6 per task, not a fresh test result",
+    "museLocalEvidence": {
+      "rulePath": "~/workspace/kanyu-web/app/zhuanwang.py",
+      "ruleLines": 223,
+      "testPath": "~/workspace/kanyu-web/tools/tests/test_c10_zhuanwang.py",
+      "testLines": 121,
+      "thresholdNote": "55% is existing engineering convention; 55.0% Yanshang assertion reported by Muse, not a classical quantitative source",
+      "originalBytesReceived": false
+    }
   },
   "evolution": {
     "source": "EVOLUTION.md",
@@ -427,7 +515,16 @@
       "goldens in existing EVOLUTION pool order"
     ],
     "newGoldenRows": 0,
-    "blockedBy": "G14 and C10 source validation not closed"
+    "blockedBy": "G14 local protocol/key original transfer and source validation; C10 classical evidence unresolved; no new golden"
   },
-  "productionApproved": false
+  "productionApproved": false,
+  "previousInventoryCI": {
+    "run": 47523228859,
+    "conclusion": "success",
+    "artifactID": 15933843770,
+    "artifactName": "xl32-a-source-inventory",
+    "bytes": 3359,
+    "githubSHA256": "4f1249b87df2fdec0f2ce29ea61aaefb82275b19d2b8ac56dc5c57d738915761",
+    "scope": "inventory counts and frozen blobs only; no algorithm evaluation"
+  }
 }
