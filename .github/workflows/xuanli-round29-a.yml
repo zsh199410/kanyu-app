@@ -1,0 +1,48 @@
+name: Xuanli round29 A typography
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round29/A/**'
+      - '.github/workflows/xuanli-round29-a.yml'
+      - 'XuanliEngineering/Sources/Components/XL14Design.swift'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  typography:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Isolate font candidate
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL29AEvidence"
+          mkdir -p "$E" "$RUNNER_TEMP/XL29A/Fonts"
+          cp XuanliEngineering/Round29/A/{App.swift,TypographyTests.swift,project.yml} "$RUNNER_TEMP/XL29A/"
+          cp XuanliEngineering/Sources/Components/XL14Design.swift "$RUNNER_TEMP/XL29A/"
+          cp XuanliEngineering/Resources/Fonts/NotoSerifCJKsc-{Regular,SemiBold}.otf "$RUNNER_TEMP/XL29A/Fonts/"
+          shasum -a 256 "$RUNNER_TEMP/XL29A/Fonts/"* > "$E/font-hashes.txt"
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version > "$E/xcode.txt"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          cd "$RUNNER_TEMP/XL29A"
+          xcodegen generate
+      - name: Font tests and real render
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL29AEvidence"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd "$RUNNER_TEMP/XL29A"
+          xcodebuild -project XL29Typography.xcodeproj -scheme XL29Typography -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/XL29A-derived" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+      - name: Export render evidence
+        if: always()
+        run: |
+          E="$GITHUB_WORKSPACE/XL29AEvidence"
+          if [ -d "$E/tests.xcresult" ]; then xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/screenshots"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl29-a-typography
+          path: XL29AEvidence/

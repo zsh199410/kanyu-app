@@ -78,3 +78,27 @@ public struct XL14Notice: View {
     public init(title: String, message: String, icon: String, page: XL14Page, retry: (() -> Void)? = nil) { self.title = title; self.message = message; self.icon = icon; self.page = page; self.retry = retry }
     public var body: some View { XL14Glass(page: page) { VStack(spacing: 8) { Image(systemName: icon).font(.title2).accessibilityHidden(true); Text(title).font(.headline); Text(message).font(.subheadline).multilineTextAlignment(.center); if let retry { XL14Action("重试", symbol: "arrow.clockwise", page: page, action: retry) } }.frame(maxWidth: .infinity) } }
 }
+
+// Round 29 A: named typography roles; no page adoption before screenshot review.
+public enum XL14Typography: String, CaseIterable {
+    case title, body, numeric
+    public var postScriptName: String {
+        switch self {
+        case .title, .numeric: return "NotoSerifCJKsc-SemiBold"
+        case .body: return "NotoSerifCJKsc-Regular"
+        }
+    }
+    public var pointSize: CGFloat {
+        switch self { case .title: return 26; case .body: return 16; case .numeric: return 22 }
+    }
+    public var textStyle: Font.TextStyle {
+        switch self { case .title: return .title2; case .body: return .body; case .numeric: return .title2 }
+    }
+    public var font: Font {
+        let value = Font.custom(postScriptName, size: pointSize, relativeTo: textStyle)
+        return self == .numeric ? value.monospacedDigit() : value
+    }
+    @MainActor public var available: Bool {
+        UIFont(name: postScriptName, size: pointSize)?.fontName == postScriptName
+    }
+}
