@@ -1,0 +1,62 @@
+[
+  {
+    "path": "final-art/home.png",
+    "sha256": "ddd1efbff38b863cd6896baf5c6ece7e489a04f0b0e2a0138f3b933eca2729aa",
+    "bytes": 2742304,
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_zero": 171566,
+    "status": "candidate_only"
+  },
+  {
+    "path": "final-art/ziwei.png",
+    "sha256": "2a1879892a36087508a7e22ca0e7d7daff0874a73449b7fd5325fc2d0c9599c4",
+    "bytes": 3086139,
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_zero": 284759,
+    "status": "candidate_only"
+  },
+  {
+    "path": "final-art/qimen.png",
+    "sha256": "5a9aa4cd097ca2d0dc4f4babef18e101c5ca5234602a1cd3bf0e84261390300b",
+    "bytes": 3168459,
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_zero": 217730,
+    "status": "candidate_only"
+  },
+  {
+    "path": "final-art/fengshui_ai.png",
+    "sha256": "0347bf753db49bbff8c8ab050d93689fcd59285db7fce4d5a52e52e7e6bb9d76",
+    "bytes": 3198203,
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_zero": 62552,
+    "status": "candidate_only"
+  },
+  {
+    "path": "final-art/icon_alternative.png",
+    "sha256": "e768f9c2abfdc734c7b7a953336c404f6084c7647cc05885a9a3b054af7343c9",
+    "bytes": 2587774,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "alpha_zero": null,
+    "status": "candidate_only"
+  }
+]

@@ -1,0 +1,1 @@
+机主转交第七包：上传全部 final-art/ 原件及 manifest 到 zsh199410/kanyu-app，分支 gpt/xuanli-asset-handoff-20261205，目录 handoff/xuanli/20261205/。逐文件核验 SHA256，不覆盖前六包。优先完成第六包剩余157张的入库核查。第七包为候选图集和备选图标，不能代替已锁定参考图或现有无预制圆角的 AppIcon；图集仍需独立裁切和视觉、分辨率、符号映射验收。不得改 main、算法、冻结合同或正式 IPA。请在 Issue #20 回传 HEAD、实际文件数、缺口与校验结果。
