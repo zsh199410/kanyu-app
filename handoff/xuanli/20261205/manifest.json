@@ -1,0 +1,1109 @@
+{
+  "schema": 1,
+  "project": "玄理阁",
+  "baseline": "738b0ba80f5b9b6fd24980ae51052991e0396bbf",
+  "scope": "staging only; no runtime activation",
+  "legacy_candidates": [
+    {
+      "source": "Resources/V3Art/O01_gilded_frame.png",
+      "path": "legacy-candidates/O01_gilded_frame.png",
+      "git_blob_sha": "4ea197c39ecde650d68bd74476ad3fc1cad04d4b",
+      "bytes": 22766,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O02_vermilion_seal_blank.png",
+      "path": "legacy-candidates/O02_vermilion_seal_blank.png",
+      "git_blob_sha": "e2d016bc22835e2031d273439dbf9f032f68d285",
+      "bytes": 13077,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O03_jade_action_blank.png",
+      "path": "legacy-candidates/O03_jade_action_blank.png",
+      "git_blob_sha": "ba240485c077df3aaabce9ad01d99546b14b5660",
+      "bytes": 31498,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O04_gold_action_blank.png",
+      "path": "legacy-candidates/O04_gold_action_blank.png",
+      "git_blob_sha": "27f83a2e63dba1794717916437692d4a7611dc4e",
+      "bytes": 34389,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O05_celestial_panel_blank.png",
+      "path": "legacy-candidates/O05_celestial_panel_blank.png",
+      "git_blob_sha": "3909ab2ba76c20d1f32d6f37de71355e518fa6bc",
+      "bytes": 125920,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O06_bronze_panel_blank.png",
+      "path": "legacy-candidates/O06_bronze_panel_blank.png",
+      "git_blob_sha": "1923bb26392bf926caeeefb49f1705f5d9e09549",
+      "bytes": 67298,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O07_celestial_ring_decoration.png",
+      "path": "legacy-candidates/O07_celestial_ring_decoration.png",
+      "git_blob_sha": "7d8f1fbc4c17c2d8b0923762285a188b9fb1931b",
+      "bytes": 138361,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O08_selected_palace_overlay.png",
+      "path": "legacy-candidates/O08_selected_palace_overlay.png",
+      "git_blob_sha": "e4f934688bbb8755d3ab8e65bee0c91b6c167cd5",
+      "bytes": 25953,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O09_gold_diamond_rule.png",
+      "path": "legacy-candidates/O09_gold_diamond_rule.png",
+      "git_blob_sha": "4c3badedb0361502a43994fb0e547a086eaecf0a",
+      "bytes": 863,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/O10_paper_grain_tile.png",
+      "path": "legacy-candidates/O10_paper_grain_tile.png",
+      "git_blob_sha": "cf9771a0cbb39bc748f4c372828cbc5b452dfa34",
+      "bytes": 42310,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R01_home_fan_chibi.png",
+      "path": "legacy-candidates/R01_home_fan_chibi.png",
+      "git_blob_sha": "021edbc89a7f5cc6198bd97edca47254bfcd03ce",
+      "bytes": 324930,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R02_home_lotus.png",
+      "path": "legacy-candidates/R02_home_lotus.png",
+      "git_blob_sha": "cba83883d957a8954ac95e051a69c3e13d6f11f8",
+      "bytes": 276171,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R03_home_plum_branch.png",
+      "path": "legacy-candidates/R03_home_plum_branch.png",
+      "git_blob_sha": "af99a14859b1cfb453db75b70733a5e5a56424ff",
+      "bytes": 240721,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R04_home_career_peak.png",
+      "path": "legacy-candidates/R04_home_career_peak.png",
+      "git_blob_sha": "6aa03c03b528ec0063f452bad921fc42c7f966a4",
+      "bytes": 382201,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R05_ziwei_moon_pavilion.png",
+      "path": "legacy-candidates/R05_ziwei_moon_pavilion.png",
+      "git_blob_sha": "27e409e4d04088d3a8bb5bb9c4f631d4d70cc9ab",
+      "bytes": 472183,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R06_fengshui_interior.png",
+      "path": "legacy-candidates/R06_fengshui_interior.png",
+      "git_blob_sha": "663cd2d1b15e32fc2af46c7479d8d67614757a80",
+      "bytes": 463886,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R07_cloud_corner_filigree.png",
+      "path": "legacy-candidates/R07_cloud_corner_filigree.png",
+      "git_blob_sha": "72b9f78327c2b13090239b62a5f82ea045abcfa8",
+      "bytes": 16126,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R08_nine_palace_overlay.png",
+      "path": "legacy-candidates/R08_nine_palace_overlay.png",
+      "git_blob_sha": "059872b44f133ade6eaf3f608163a5b859354836",
+      "bytes": 6658,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R09_eight_direction_ring.png",
+      "path": "legacy-candidates/R09_eight_direction_ring.png",
+      "git_blob_sha": "ce6da2c3fe0e5079f1ea264d2eb8b8fc277eb73d",
+      "bytes": 129147,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R10_twentyfour_mountain_ring.png",
+      "path": "legacy-candidates/R10_twentyfour_mountain_ring.png",
+      "git_blob_sha": "efcd43c355dc14ae12a7eb6164628da522524ec1",
+      "bytes": 172948,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R11_compass_dial_blank.png",
+      "path": "legacy-candidates/R11_compass_dial_blank.png",
+      "git_blob_sha": "48a7c092191336e0f116bbd8e6686b1dcdcd5b61",
+      "bytes": 388209,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R12_compass_needle.png",
+      "path": "legacy-candidates/R12_compass_needle.png",
+      "git_blob_sha": "b77b636b7214da502806a40cc5ccbc6f23c68e97",
+      "bytes": 8225,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R13_celestial_sparkles.png",
+      "path": "legacy-candidates/R13_celestial_sparkles.png",
+      "git_blob_sha": "8f5893c507641c8711c7408696f9f1b09e15a9bf",
+      "bytes": 15385,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R14_relation_diamond.png",
+      "path": "legacy-candidates/R14_relation_diamond.png",
+      "git_blob_sha": "bfc6c626fd9786516eaba85a00ae72697904ebd0",
+      "bytes": 21078,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R15_celestial_inner_halo.png",
+      "path": "legacy-candidates/R15_celestial_inner_halo.png",
+      "git_blob_sha": "96b6960544083191cb28265bf11845426cc8797b",
+      "bytes": 190224,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R16_pro_badge_outline.png",
+      "path": "legacy-candidates/R16_pro_badge_outline.png",
+      "git_blob_sha": "feacd3d0aac421535441a708e1d4686ed14acaca",
+      "bytes": 7411,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R17_bazi_round_landscape.png",
+      "path": "legacy-candidates/R17_bazi_round_landscape.png",
+      "git_blob_sha": "96b4d17119c62e3eea08fd15bedb361d069ff0a0",
+      "bytes": 454192,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R18_bazi_blank_book_scroll.png",
+      "path": "legacy-candidates/R18_bazi_blank_book_scroll.png",
+      "git_blob_sha": "531ff601b0db4efa8f7eb0d7ff1be2f709d3d96c",
+      "bytes": 427345,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R19_home_golden_gourd.png",
+      "path": "legacy-candidates/R19_home_golden_gourd.png",
+      "git_blob_sha": "a9411f51cc2038d63da9c39f9d9680b1bc4d8742",
+      "bytes": 340034,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/R20_ziwei_crane_cloudscape.png",
+      "path": "legacy-candidates/R20_ziwei_crane_cloudscape.png",
+      "git_blob_sha": "a81a950b0e25fb33b965135a6a062b0e2593df21",
+      "bytes": 537595,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_bazi_header_redraw.png",
+      "path": "legacy-candidates/lv_bazi_header_redraw.png",
+      "git_blob_sha": "82887659b1754b53b226aa1f1fae43209a286e17",
+      "bytes": 532199,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_fengshui_header_redraw.png",
+      "path": "legacy-candidates/lv_fengshui_header_redraw.png",
+      "git_blob_sha": "a62bb1582700efb64781b0e6d65bca765cab0d7d",
+      "bytes": 876433,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_ancient_book_bg.png",
+      "path": "legacy-candidates/lv_gemini_bazi_ancient_book_bg.png",
+      "git_blob_sha": "094523e962ec2d36c021d650f1aff60369e43b6f",
+      "bytes": 3503717,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_dayun_shanshui.png",
+      "path": "legacy-candidates/lv_gemini_bazi_dayun_shanshui.png",
+      "git_blob_sha": "4807ca57c892f7702a53cb50ffe2ca6622919592",
+      "bytes": 1042619,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_mingju_daoist.png",
+      "path": "legacy-candidates/lv_gemini_bazi_mingju_daoist.png",
+      "git_blob_sha": "85f6bf075cb68f4721ce2aeb953e78cf196fc36d",
+      "bytes": 735196,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_scroll_bottom_decor.png",
+      "path": "legacy-candidates/lv_gemini_bazi_scroll_bottom_decor.png",
+      "git_blob_sha": "a592e3fd535003c653ea3203ff4e4e6854cab05e",
+      "bytes": 717224,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_shishen_decor.png",
+      "path": "legacy-candidates/lv_gemini_bazi_shishen_decor.png",
+      "git_blob_sha": "29bcda9f6e240229cf45464bc2191906c3288587",
+      "bytes": 782003,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_sizhu_frame.png",
+      "path": "legacy-candidates/lv_gemini_bazi_sizhu_frame.png",
+      "git_blob_sha": "0f4d6c83e67ca13119826a58c1a7850978a48b41",
+      "bytes": 467462,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_song_shanshui_banner.png",
+      "path": "legacy-candidates/lv_gemini_bazi_song_shanshui_banner.png",
+      "git_blob_sha": "17cffeade86d3335ab570f873e56f861165596e1",
+      "bytes": 3271463,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_wuxing_huo.png",
+      "path": "legacy-candidates/lv_gemini_bazi_wuxing_huo.png",
+      "git_blob_sha": "91184e085a20af86c20080e247bcdde451cd0b6f",
+      "bytes": 1201799,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_wuxing_jin.png",
+      "path": "legacy-candidates/lv_gemini_bazi_wuxing_jin.png",
+      "git_blob_sha": "91854d5796a1b27c94302eb9b26fa6dfd7f03ced",
+      "bytes": 1174328,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_wuxing_mu.png",
+      "path": "legacy-candidates/lv_gemini_bazi_wuxing_mu.png",
+      "git_blob_sha": "733c2e0622504b6872900e3bec11c5f9e4e1ab5a",
+      "bytes": 1332519,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_wuxing_shui.png",
+      "path": "legacy-candidates/lv_gemini_bazi_wuxing_shui.png",
+      "git_blob_sha": "24a2fb4b11e86128afa2472a4fde6df3f77d53e6",
+      "bytes": 1484509,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_bazi_wuxing_tu.png",
+      "path": "legacy-candidates/lv_gemini_bazi_wuxing_tu.png",
+      "git_blob_sha": "8fcdd275b8f84f386447b77dbc598f66ce18db9d",
+      "bytes": 1204261,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_chibi_guanxing.png",
+      "path": "legacy-candidates/lv_gemini_chibi_guanxing.png",
+      "git_blob_sha": "801251b2fe911df133cba4702513e8e92fcb9cca",
+      "bytes": 834785,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_celadon_card.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_celadon_card.png",
+      "git_blob_sha": "4da63bf3cbe7e933b4c75a7ff05fbb04d1aa527a",
+      "bytes": 347341,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_direction_guide.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_direction_guide.png",
+      "git_blob_sha": "5919b470eecaa0e8e99c0a7ddf302c061cfd1ab7",
+      "bytes": 1319386,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_dragon_vein.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_dragon_vein.png",
+      "git_blob_sha": "e55f826ee6f38532d19d9a9de4b3cbd9819d5932",
+      "bytes": 815671,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_floorplan_empty.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_floorplan_empty.png",
+      "git_blob_sha": "e574ae025a049cff9da338c7bd8773cfd279f72a",
+      "bytes": 1122676,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_header_banner.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_header_banner.png",
+      "git_blob_sha": "ec8a64a23699ac335463212f525aa698dbe7c014",
+      "bytes": 3019209,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_home_env.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_home_env.png",
+      "git_blob_sha": "c0315dd3236454116d2966c6eb78bc66c0928fe2",
+      "bytes": 740894,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_improvement.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_improvement.png",
+      "git_blob_sha": "7cb7cee72075c10e64bd66868412b8891466923e",
+      "bytes": 128048,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_landscape_footer.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_landscape_footer.png",
+      "git_blob_sha": "6a9099d8f7d342655095cd65b33fc716b5b8c652",
+      "bytes": 113699,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_luopan_decor.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_luopan_decor.png",
+      "git_blob_sha": "cae2d6f934f61bb0a585a555bb4b829f07ad86bc",
+      "bytes": 1764868,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_office_env.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_office_env.png",
+      "git_blob_sha": "13c50b8e04be15ecd832362cb7c141dce86fbe48",
+      "bytes": 814698,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_page_bg.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_page_bg.png",
+      "git_blob_sha": "78281c9e83bc13d9b796818592839ea27419ab12",
+      "bytes": 1872079,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_fengshui_residence.png",
+      "path": "legacy-candidates/lv_gemini_fengshui_residence.png",
+      "git_blob_sha": "76f845cafd58a46999c1dd81c0910fafe24b3778",
+      "bytes": 897689,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_ai_sage.png",
+      "path": "legacy-candidates/lv_gemini_home_ai_sage.png",
+      "git_blob_sha": "e8c1e8ce5ad18356bf7cc27f168cbae92302595f",
+      "bytes": 876355,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_avatar_frame.png",
+      "path": "legacy-candidates/lv_gemini_home_avatar_frame.png",
+      "git_blob_sha": "4b4c2ba85d7c2fd4e507766726020c1c757b731f",
+      "bytes": 817012,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_card_bazi.png",
+      "path": "legacy-candidates/lv_gemini_home_card_bazi.png",
+      "git_blob_sha": "39be199da7e350b0a34b29ebaacb2d82010867f3",
+      "bytes": 935202,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_card_fengshui.png",
+      "path": "legacy-candidates/lv_gemini_home_card_fengshui.png",
+      "git_blob_sha": "6db40f6eb448bce7a2b192d9e87f9ae79930ab07",
+      "bytes": 1403017,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_card_qimen.png",
+      "path": "legacy-candidates/lv_gemini_home_card_qimen.png",
+      "git_blob_sha": "45227d89753c6a719e57b6d60befb2789d447434",
+      "bytes": 847265,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_card_ziwei.png",
+      "path": "legacy-candidates/lv_gemini_home_card_ziwei.png",
+      "git_blob_sha": "66f5d61f0a1aa62f034e59d84f3b2307c23efc27",
+      "bytes": 1180229,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_fortune_sunrise.png",
+      "path": "legacy-candidates/lv_gemini_home_fortune_sunrise.png",
+      "git_blob_sha": "799bac326d24a98a27b2d50120c148c841755257",
+      "bytes": 905041,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_gold_pro_badge_bg.png",
+      "path": "legacy-candidates/lv_gemini_home_gold_pro_badge_bg.png",
+      "git_blob_sha": "c7e40bfc68879295f1589caaab2156dee0f1fb70",
+      "bytes": 409361,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_header_bg.png",
+      "path": "legacy-candidates/lv_gemini_home_header_bg.png",
+      "git_blob_sha": "e15c8571b3a2d04551182c46dc20851ca5d86f2a",
+      "bytes": 3263946,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_shanshui_bottom_decor.png",
+      "path": "legacy-candidates/lv_gemini_home_shanshui_bottom_decor.png",
+      "git_blob_sha": "e8c1fb99ce9deb0128b81c2c8da22ebc9d667b8a",
+      "bytes": 947439,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_theme_career.png",
+      "path": "legacy-candidates/lv_gemini_home_theme_career.png",
+      "git_blob_sha": "15fc636feaadcba9db8552889b2819197980e875",
+      "bytes": 2909969,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_theme_general.png",
+      "path": "legacy-candidates/lv_gemini_home_theme_general.png",
+      "git_blob_sha": "08b31b92316d4567009fcf102a3247a676575de0",
+      "bytes": 2608767,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_theme_improvement.png",
+      "path": "legacy-candidates/lv_gemini_home_theme_improvement.png",
+      "git_blob_sha": "0f638f1bb634462ce1344ef9200ed2bb78da257a",
+      "bytes": 2351368,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_theme_relation.png",
+      "path": "legacy-candidates/lv_gemini_home_theme_relation.png",
+      "git_blob_sha": "1a3fa00943568ea66d0af071c6efc5b212e2e3cb",
+      "bytes": 2190482,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_theme_wealth.png",
+      "path": "legacy-candidates/lv_gemini_home_theme_wealth.png",
+      "git_blob_sha": "dc1dadd145a547215230b540f8c017f734daad76",
+      "bytes": 2572413,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_theme_wellness.png",
+      "path": "legacy-candidates/lv_gemini_home_theme_wellness.png",
+      "git_blob_sha": "59efd67ff6f834171fd5e75f4ba37cf5b3250035",
+      "bytes": 2566462,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_tools_decor.png",
+      "path": "legacy-candidates/lv_gemini_home_tools_decor.png",
+      "git_blob_sha": "b0d42ddff23bfa561405954a84d4e38fc437e70f",
+      "bytes": 835959,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_home_xuan_paper_card_bg.png",
+      "path": "legacy-candidates/lv_gemini_home_xuan_paper_card_bg.png",
+      "git_blob_sha": "f77e020c175111977b0f74e20798ffb04e4d7501",
+      "bytes": 1106674,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_bronze_card_bg.png",
+      "path": "legacy-candidates/lv_gemini_qimen_bronze_card_bg.png",
+      "git_blob_sha": "ea9b9d88b57af9ee83a85d82b8278c66070a4ee2",
+      "bytes": 1619484,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_bronze_corner.png",
+      "path": "legacy-candidates/lv_gemini_qimen_bronze_corner.png",
+      "git_blob_sha": "f73060ca59e5e1f63c39bf96934497c52eaab36b",
+      "bytes": 456736,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_compass_decor.png",
+      "path": "legacy-candidates/lv_gemini_qimen_compass_decor.png",
+      "git_blob_sha": "cdc2c30a278544a8e69788a402002811764a467a",
+      "bytes": 1781153,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_dark_bronze_bg.png",
+      "path": "legacy-candidates/lv_gemini_qimen_dark_bronze_bg.png",
+      "git_blob_sha": "dbd56a59c51a58d987b3c3c2bdd3dee952083052",
+      "bytes": 1609355,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_footer.png",
+      "path": "legacy-candidates/lv_gemini_qimen_footer.png",
+      "git_blob_sha": "bc7164f0256e802304e01cf21983e47dda784526",
+      "bytes": 96546,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_gold_bagua_decor.png",
+      "path": "legacy-candidates/lv_gemini_qimen_gold_bagua_decor.png",
+      "git_blob_sha": "1698a1de4e6423e1bf7d13460a868e93bafd1a59",
+      "bytes": 1131699,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_header_banner.png",
+      "path": "legacy-candidates/lv_gemini_qimen_header_banner.png",
+      "git_blob_sha": "89891c1ae8b5aa0bc0837396222cb24cb8fd38f2",
+      "bytes": 2745705,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_hour_fortune.png",
+      "path": "legacy-candidates/lv_gemini_qimen_hour_fortune.png",
+      "git_blob_sha": "cc1eb9dc3eee971b27b49fe2f426817ac38206c8",
+      "bytes": 1316054,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_nine_grid_frame.png",
+      "path": "legacy-candidates/lv_gemini_qimen_nine_grid_frame.png",
+      "git_blob_sha": "f6e21647cf2a99e24658ad41d4a5e97f4b63cc46",
+      "bytes": 455377,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_strategist_daoist.png",
+      "path": "legacy-candidates/lv_gemini_qimen_strategist_daoist.png",
+      "git_blob_sha": "19e82b085a6433d2cd2397a0c024f04c34c7c429",
+      "bytes": 894220,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_strategy_book.png",
+      "path": "legacy-candidates/lv_gemini_qimen_strategy_book.png",
+      "git_blob_sha": "8ea60a9073f3889bbe1708b2d567ff223d40e784",
+      "bytes": 854457,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_qimen_talisman_decor.png",
+      "path": "legacy-candidates/lv_gemini_qimen_talisman_decor.png",
+      "git_blob_sha": "3daf8a25079cede7c01a4987d5e3d298e073f4a2",
+      "bytes": 711481,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_bamboo.png",
+      "path": "legacy-candidates/lv_gemini_shared_bamboo.png",
+      "git_blob_sha": "ae2f63641fdee59b2d19aec41875ece06a84c49d",
+      "bytes": 907479,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_cloud.png",
+      "path": "legacy-candidates/lv_gemini_shared_cloud.png",
+      "git_blob_sha": "616d656cf5fa906ced898feffc743359a4ce09f3",
+      "bytes": 123749,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_corner.png",
+      "path": "legacy-candidates/lv_gemini_shared_corner.png",
+      "git_blob_sha": "9ff746b9ee3dc2911c2f4ceed63e37edecf6e4a1",
+      "bytes": 84313,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_crane.png",
+      "path": "legacy-candidates/lv_gemini_shared_crane.png",
+      "git_blob_sha": "b86c9a7b93c38029a9c627596074dae4464792af",
+      "bytes": 806877,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_divider.png",
+      "path": "legacy-candidates/lv_gemini_shared_divider.png",
+      "git_blob_sha": "07df1e050ca537b0234fd3f431933d568798db80",
+      "bytes": 16141,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_paper.png",
+      "path": "legacy-candidates/lv_gemini_shared_paper.png",
+      "git_blob_sha": "5613d3d2a8e72eb443342719fc7b0f913a8d95a6",
+      "bytes": 1371410,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_pine.png",
+      "path": "legacy-candidates/lv_gemini_shared_pine.png",
+      "git_blob_sha": "24f9cf204ef6ea940430d7f3a178d9c09dd3e4e1",
+      "bytes": 1136818,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_shared_wave.png",
+      "path": "legacy-candidates/lv_gemini_shared_wave.png",
+      "git_blob_sha": "ec0b05eb4100567c40026776eaa103e770d162aa",
+      "bytes": 115969,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_ai_advisor.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_ai_advisor.png",
+      "git_blob_sha": "6f744862e3d2cb15413cbd3bfa92e471d7c16ce0",
+      "bytes": 1335071,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_armillary_header.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_armillary_header.png",
+      "git_blob_sha": "7a07a0a9a4c4f27249071568b0f13c77c7f6dc01",
+      "bytes": 1028950,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_footer.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_footer.png",
+      "git_blob_sha": "f21f8185dc8397050fac8ba69ae65136d4570f85",
+      "bytes": 415921,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_luck_cycle.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_luck_cycle.png",
+      "git_blob_sha": "d822cfdf0a954903f07d436c7e0c0ba8cb4eac6b",
+      "bytes": 632828,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_orbit_ring_decor.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_orbit_ring_decor.png",
+      "git_blob_sha": "a22f4f6952415d025215c1155a2fd3bdb37488d2",
+      "bytes": 150918,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_palace_center.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_palace_center.png",
+      "git_blob_sha": "42f3298c66211c5fcef7b3cbd4959ae1bba545b9",
+      "bytes": 1637113,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_star_card_bg.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_star_card_bg.png",
+      "git_blob_sha": "d0da35f2a5fb8c7bc708ed5251cc1f106dc71c92",
+      "bytes": 1009303,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_star_corner.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_star_corner.png",
+      "git_blob_sha": "51aabb1f1806fe0ef5a9ec6ef2b67591c9fb0622",
+      "bytes": 406493,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_star_interpretation.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_star_interpretation.png",
+      "git_blob_sha": "a286d3f3e2cf9be06d7e29e96e8cad5430ca8dd2",
+      "bytes": 1257320,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_starry_page_bg.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_starry_page_bg.png",
+      "git_blob_sha": "aeb5afa0ba3184a639ea40321b41574604b011d1",
+      "bytes": 2679409,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_stars_decor.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_stars_decor.png",
+      "git_blob_sha": "51a33497667561bbe69e57abddaacb4b5a80935c",
+      "bytes": 26799,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_gemini_ziwei_three_harmony.png",
+      "path": "legacy-candidates/lv_gemini_ziwei_three_harmony.png",
+      "git_blob_sha": "3b58d0fae4471d65694b4340aa1d5fb5f8b32950",
+      "bytes": 1348451,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_home_bazi_repaired.png",
+      "path": "legacy-candidates/lv_home_bazi_repaired.png",
+      "git_blob_sha": "0850ff8bf089fddb94eec15d0d8c67bafdf39e55",
+      "bytes": 2560306,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_home_fengshui_repaired.png",
+      "path": "legacy-candidates/lv_home_fengshui_repaired.png",
+      "git_blob_sha": "ed4824bcf9edb7961edf5d2de5a28b1b0ad2ac79",
+      "bytes": 2470762,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_home_qimen_repaired.png",
+      "path": "legacy-candidates/lv_home_qimen_repaired.png",
+      "git_blob_sha": "fd484009443b3a2b1b6f7e2b581fd100ecc86b0e",
+      "bytes": 2667008,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_home_ziwei_repaired.png",
+      "path": "legacy-candidates/lv_home_ziwei_repaired.png",
+      "git_blob_sha": "dcd581b7feb704e9e016b8c8185c0818c5e00621",
+      "bytes": 2538979,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_muse_ziwei_night_flourish.png",
+      "path": "legacy-candidates/lv_muse_ziwei_night_flourish.png",
+      "git_blob_sha": "002009ba5769b7ca3b63717d2e5085b524097e84",
+      "bytes": 430388,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_BaziMedallion.png",
+      "path": "legacy-candidates/lv_pro_BaziMedallion.png",
+      "git_blob_sha": "0b08cf7af4d50ce19e3fccecd0c0832fb1e7ce90",
+      "bytes": 249738,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_FengshuiCourtyardInterior.png",
+      "path": "legacy-candidates/lv_pro_FengshuiCourtyardInterior.png",
+      "git_blob_sha": "e920b1f6849a8bc6ebe0ef7d3ccf5785ec77f618",
+      "bytes": 376719,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_FengshuiLuopan.png",
+      "path": "legacy-candidates/lv_pro_FengshuiLuopan.png",
+      "git_blob_sha": "8ecbfb34721656206fcc909f29d21a905b0829df",
+      "bytes": 286689,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_HeaderFengshuiBamboo.png",
+      "path": "legacy-candidates/lv_pro_HeaderFengshuiBamboo.png",
+      "git_blob_sha": "cd481bf4ef7e3bf2bb80cccee2a2156284f01bb6",
+      "bytes": 760400,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_HeaderHomeLandscape.png",
+      "path": "legacy-candidates/lv_pro_HeaderHomeLandscape.png",
+      "git_blob_sha": "3bf88a49338ba1fe2e89576bfeb468da55334f15",
+      "bytes": 565449,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_HomeCoreQimen.png",
+      "path": "legacy-candidates/lv_pro_HomeCoreQimen.png",
+      "git_blob_sha": "40d1a6fb9bbd8ed46aed6a5aca8683e323a62f87",
+      "bytes": 323601,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_HomeCoreZiwei.png",
+      "path": "legacy-candidates/lv_pro_HomeCoreZiwei.png",
+      "git_blob_sha": "30f44064c602cbbaa359325d7a16eb72c3675cf8",
+      "bytes": 369773,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_HomeFooterWaves.png",
+      "path": "legacy-candidates/lv_pro_HomeFooterWaves.png",
+      "git_blob_sha": "cb297b9c4fe343d4febe17d00daa78c5013913e8",
+      "bytes": 431690,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_HomeLotus.png",
+      "path": "legacy-candidates/lv_pro_HomeLotus.png",
+      "git_blob_sha": "5f66dc2871f197254a0bcdab68e4b6cf06c4dd87",
+      "bytes": 85309,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_MascotDaoistFan.png",
+      "path": "legacy-candidates/lv_pro_MascotDaoistFan.png",
+      "git_blob_sha": "c5471e83806fde2206bfa6705badf708b7186a7a",
+      "bytes": 100983,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_MascotDaoistWriting.png",
+      "path": "legacy-candidates/lv_pro_MascotDaoistWriting.png",
+      "git_blob_sha": "f31a1f38c8219eaadda414b278c64257fe71892c",
+      "bytes": 207819,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_QimenMasterDragon.png",
+      "path": "legacy-candidates/lv_pro_QimenMasterDragon.png",
+      "git_blob_sha": "2efd4bbd016ef402deb0343875eab678bc4f0d74",
+      "bytes": 235432,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ThemeCaifu.png",
+      "path": "legacy-candidates/lv_pro_ThemeCaifu.png",
+      "git_blob_sha": "64094b84e729664a756e775b75385dc8d5cbafcf",
+      "bytes": 59671,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ThemeGuanxi.png",
+      "path": "legacy-candidates/lv_pro_ThemeGuanxi.png",
+      "git_blob_sha": "182253eccd0b78c184100a84128da49ee4a5c1d5",
+      "bytes": 32059,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ThemeHuajie.png",
+      "path": "legacy-candidates/lv_pro_ThemeHuajie.png",
+      "git_blob_sha": "354989f57faedf6833281bbe5ca14c1804819f98",
+      "bytes": 79752,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ThemeShiye.png",
+      "path": "legacy-candidates/lv_pro_ThemeShiye.png",
+      "git_blob_sha": "a1aaad206dac12b0ad3246e8c4d7db2b9c29fc32",
+      "bytes": 115581,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ZiweiCosmicPavilion.png",
+      "path": "legacy-candidates/lv_pro_ZiweiCosmicPavilion.png",
+      "git_blob_sha": "dc7e23ad383f125ede67e296d4d6fe4dbd2f63d4",
+      "bytes": 391429,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ZiweiCrane.png",
+      "path": "legacy-candidates/lv_pro_ZiweiCrane.png",
+      "git_blob_sha": "36456b11f9660f66d1170f556bc574e786495a6f",
+      "bytes": 91639,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_pro_ZiweiMoonPavilion.png",
+      "path": "legacy-candidates/lv_pro_ZiweiMoonPavilion.png",
+      "git_blob_sha": "132344e0f98f5459835566ee1adefca86753d35b",
+      "bytes": 219442,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_qimen_background.png",
+      "path": "legacy-candidates/lv_qimen_background.png",
+      "git_blob_sha": "7393c21109341da7292f7d446bf1a9f1ecb97eb7",
+      "bytes": 849393,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_qimen_header_redraw.png",
+      "path": "legacy-candidates/lv_qimen_header_redraw.png",
+      "git_blob_sha": "b868578acdce8aab0f4a2650cecb334028ff18b1",
+      "bytes": 522108,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_cloud.png",
+      "path": "legacy-candidates/lv_shared_cloud.png",
+      "git_blob_sha": "454bf9f710eff9f17711d574a7bb691e18a97476",
+      "bytes": 146457,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_divider.png",
+      "path": "legacy-candidates/lv_shared_divider.png",
+      "git_blob_sha": "ffee62673faf5cd644812c895133b096578a9b6f",
+      "bytes": 1102,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_gold_corner.png",
+      "path": "legacy-candidates/lv_shared_gold_corner.png",
+      "git_blob_sha": "2f08c00fa20001cbc7226a157a14029d100e171a",
+      "bytes": 8202,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_paper.png",
+      "path": "legacy-candidates/lv_shared_paper.png",
+      "git_blob_sha": "ad2dca4ca15b5087f260324d7fbca1db18a98e05",
+      "bytes": 849000,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_seal.png",
+      "path": "legacy-candidates/lv_shared_seal.png",
+      "git_blob_sha": "d454cd4095d4daf1f78bf4d989a07bfd36ab7f44",
+      "bytes": 2926,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_wave.png",
+      "path": "legacy-candidates/lv_shared_wave.png",
+      "git_blob_sha": "63686617f8e98354bf92096b6188f6bf375fc0ae",
+      "bytes": 489823,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_shared_wave_redraw.png",
+      "path": "legacy-candidates/lv_shared_wave_redraw.png",
+      "git_blob_sha": "59eff0b6a7977ecc7639d501431b8eea444cb4e7",
+      "bytes": 486215,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_ziwei_armillary_redraw.png",
+      "path": "legacy-candidates/lv_ziwei_armillary_redraw.png",
+      "git_blob_sha": "7e888100ea360290303c8c1335212150b851210b",
+      "bytes": 988508,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_ziwei_palace_center_redraw.png",
+      "path": "legacy-candidates/lv_ziwei_palace_center_redraw.png",
+      "git_blob_sha": "14910c60ba2b844649f445377d78dd884d5c4ba4",
+      "bytes": 652755,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_ziwei_panel_texture.png",
+      "path": "legacy-candidates/lv_ziwei_panel_texture.png",
+      "git_blob_sha": "45eab2458a06bf2837e757b73066bb764fa47991",
+      "bytes": 480384,
+      "status": "existing_repository_candidate_not_visual_approved"
+    },
+    {
+      "source": "Resources/V3Art/lv_ziwei_sky.png",
+      "path": "legacy-candidates/lv_ziwei_sky.png",
+      "git_blob_sha": "cab1872d9633a5d1a8a3c4c63a7e57394f87d460",
+      "bytes": 6199143,
+      "status": "existing_repository_candidate_not_visual_approved"
+    }
+  ],
+  "new_sources": [
+    {
+      "path": "reference/home.png",
+      "sha256": "9541cc740ef93035caf56acfc03015debc78121f4bb8921b26d4e5921223a550",
+      "bytes": 2861813,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_a/home.png",
+      "sha256": "9d341d86be9ba4fc1d029b57124eb63a97c13b5ac9bffae742c69008724a6b65",
+      "bytes": 2775170,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_b/home.png",
+      "sha256": "9d4b2e1bc22621e2eb81eac7bc5637ad5f4f93a0e52903464a539d9c9be41fa4",
+      "bytes": 3180519,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "reference/bazi.png",
+      "sha256": "b47985296a15c3b7987a4e29ebbfe3926cc5798c5d137d8d13f8a9d2a66e9ba3",
+      "bytes": 2457261,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_a/bazi.png",
+      "sha256": "0f3fb434f5e47b853f2572e6b2e5210bd7e537f190a644610fa0fcca6b3aea76",
+      "bytes": 2704023,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_b/bazi.png",
+      "sha256": "00db36eaf69ef67ae276de72b18e1f5a9ec707ae8fa371eae323c53f675eda9c",
+      "bytes": 3125389,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "reference/ziwei.png",
+      "sha256": "a0a50f676c858df1ecb4a4aef6e06364e4ffb9c31ba7e375208d32932b0c21a4",
+      "bytes": 2728397,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_a/ziwei.png",
+      "sha256": "ddb5dfcc61a57b797339873ed47b4eb4d7adb3788a807dd47b720d8d189280dd",
+      "bytes": 2856555,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_b/ziwei.png",
+      "sha256": "6150bed8f453527fd95b3935ed39dda54af8abd2fac0a7aec598bce4474e8118",
+      "bytes": 2735914,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "reference/qimen.png",
+      "sha256": "9eeb099870d2bf0d89e051665bbec3f47fc10a0b0e77dbd09e0786b55e327ac4",
+      "bytes": 2874695,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_a/qimen.png",
+      "sha256": "e1d61001a8d5a808d06144b57d99770637ef45fc8ddb6656a3efe797d744e2bf",
+      "bytes": 3085324,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_b/qimen.png",
+      "sha256": "b7a983c5a049d4376dfa5c448200cd0257cc618074b9cb98fed69e9b2b79384c",
+      "bytes": 2829444,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "reference/fengshui.png",
+      "sha256": "608c7f9dac11a578b560d5806ae19b1f7a4c9d782c2088d1319d4cce61a12c32",
+      "bytes": 3124256,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_a/fengshui.png",
+      "sha256": "42d072a9b184a1c1555164dc20faafe2a939a4ad0a3e0292d4f0966e426d2ae1",
+      "bytes": 2844469,
+      "status": "pending_binary_transfer"
+    },
+    {
+      "path": "atlas_b/fengshui.png",
+      "sha256": "aa04ad3299265892a82ca52281e9a600dab2b70d0a531014e6376c697e88ea0d",
+      "bytes": 3236890,
+      "status": "pending_binary_transfer"
+    }
+  ],
+  "release_ready": false
+}
