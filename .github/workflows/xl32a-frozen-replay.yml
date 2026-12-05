@@ -1,0 +1,48 @@
+name: Xuanli round32 A frozen original replay
+on:
+  push:
+    branches: [gpt/xl32a-replay-20261205]
+    paths: ['.github/workflows/xl32a-frozen-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32329ea83ee346c5be8ee4686b6a968f4daaeb60
+          persist-credentials: false
+      - name: Replay exact frozen originals
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p XL32AReplayEvidence
+          git rev-parse HEAD | tee XL32AReplayEvidence/source-sha.txt
+          test "$(git rev-parse HEAD)" = 32329ea83ee346c5be8ee4686b6a968f4daaeb60
+          cd XuanliEngineering/Round32/A/legacy
+          test "$(git hash-object app/bazi_rules.py)" = 135f91669bdb59b983a5e0c8587603e34d0e7b7f
+          test "$(wc -c < app/bazi_rules.py | tr -d ' ')" = 110174
+          sha256sum app/bazi_rules.py | tee "$GITHUB_WORKSPACE/XL32AReplayEvidence/dependency-sha256.txt"
+          grep -q '^107b5b0a' "$GITHUB_WORKSPACE/XL32AReplayEvidence/dependency-sha256.txt"
+          python3 --version | tee "$GITHUB_WORKSPACE/XL32AReplayEvidence/python-version.txt"
+          set +e
+          python3 -I -B reproduce.py 2>&1 | tee "$GITHUB_WORKSPACE/XL32AReplayEvidence/replay.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" | tee "$GITHUB_WORKSPACE/XL32AReplayEvidence/exit-code.txt"
+          git diff --exit-code
+          exit "$rc"
+      - name: Hash evidence
+        if: always()
+        run: |
+          cd XL32AReplayEvidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl32a-frozen-replay-evidence
+          path: XL32AReplayEvidence/
+          if-no-files-found: error
