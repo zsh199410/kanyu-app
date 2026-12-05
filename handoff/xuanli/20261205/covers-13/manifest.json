@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "candidate_not_runtime_approved",
+  "destination": "handoff/xuanli/20261205/covers-13/",
+  "baseline_archive_count": 535,
+  "new_png_count": 5,
+  "expected_archive_count_after_all_packs": 540,
+  "assets": [
+    {
+      "id": "combined",
+      "path": "covers/combined.png",
+      "sha256": "69b65bc26322e725507be5748f2bee5230813f14c5dc04a87da0d0638a27b9cc",
+      "git_blob_sha1": "6dae5726b6426a7a1a629725022910d5fcf48660",
+      "bytes": 3253354,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "status": "cover_background_candidate",
+      "source": "月下金纹天象观澜台.png"
+    },
+    {
+      "id": "bazi",
+      "path": "covers/bazi.png",
+      "sha256": "aa1f36c1aa148eea1b8c6bf7eb3299c34343bf63f7fa5735c7c7f50353806e3c",
+      "git_blob_sha1": "43a24190c388751898430d57bca8fef2afb9c7f0",
+      "bytes": 3363299,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "status": "cover_background_candidate",
+      "source": "五行命理山水书斋.png"
+    },
+    {
+      "id": "ziwei",
+      "path": "covers/ziwei.png",
+      "sha256": "330b216436fb674120a16ada92779b96c5e82f0321661b146fb40858ea86c66b",
+      "git_blob_sha1": "f1d36b28a9dfb22647b39cf2de60597ca1c4bff7",
+      "bytes": 3239313,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "status": "cover_background_candidate",
+      "source": "紫金星河观象台.png"
+    },
+    {
+      "id": "qimen",
+      "path": "covers/qimen.png",
+      "sha256": "554886ec3add314d91965afc02c152d5deb5eef0d16b84bd493bc7461486fcb7",
+      "git_blob_sha1": "013a60b68a3ee331b01bea2122a1c90c41381964",
+      "bytes": 3217692,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "status": "cover_background_candidate",
+      "source": "九宫玄龙谋略天境.png"
+    },
+    {
+      "id": "fengshui",
+      "path": "covers/fengshui.png",
+      "sha256": "123f6ba13e17158c7f784cd0dad5e1e2a9b09430bdd09aed8f080b06bdd6f528",
+      "git_blob_sha1": "73ebc10b861214b9fc6cc6194884b8a650b613dd",
+      "bytes": 3524789,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "status": "cover_background_candidate",
+      "source": "玉金风水山水秘境.png"
+    }
+  ],
+  "rules": [
+    "仅用于命书与海报封面背景，不替换五页定版。",
+    "真实命主、标题、日期、排盘数据由原生排版叠加；图内术数纹样仅为装饰，不是权威图表。",
+    "保持原始像素，不拉伸或宣称印刷级300dpi。实际输出按尺寸核验，可用于高清手机预览；大幅印刷需另外验证。",
+    "分别验证五种报告PDF及海报，检查文字对比、裁切、安全区、阅读性。"
+  ]
+}
