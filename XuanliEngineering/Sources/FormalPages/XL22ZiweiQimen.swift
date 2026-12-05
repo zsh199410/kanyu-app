@@ -167,7 +167,18 @@ struct XL22Qimen:View {
         XL14Glass(page:.qimen) {
             VStack(alignment:.leading,spacing:8) {
                 XL22SectionTitle(title:"奇门通甲",page:.qimen)
-                DatePicker("起局时间（北京时间）",selection:$clock).environment(\.timeZone,TimeZone(secondsFromGMT:28800)!)
+                VStack(alignment:.leading,spacing:6) {
+                    Text("起局时间（北京时间）")
+                        .font(.subheadline)
+                        .fixedSize(horizontal:true,vertical:false)
+                    DatePicker("起局时间（北京时间）",selection:$clock,displayedComponents:[.date,.hourAndMinute])
+                        .labelsHidden()
+                        .datePickerStyle(.compact)
+                        .environment(\.locale,Locale(identifier:"zh_CN"))
+                        .environment(\.timeZone,TimeZone(secondsFromGMT:28800)!)
+                        .accessibilityLabel("起局时间（北京时间）")
+                        .accessibilityIdentifier("xl22.qimen.clock")
+                }
                 Picker("定局法",selection:$method){Text("拆补").tag("chaibu");Text("置闰").tag("zhiyun");Text("日家").tag("rijia")}.pickerStyle(.segmented)
                 if method != "rijia" {
                     Picker("寄宫",selection:$jigong){ForEach(QimenJigong.allCases,id:\.rawValue){Text($0.name).tag($0.rawValue)}}
