@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import CryptoKit
 import PDFKit
+import CoreText
 
 // Publication candidate: data only, no unverified fortune or health claims.
 // The only textual citations are the existing seed; no imported or quarantined corpus.
@@ -142,13 +143,6 @@ struct XL31PublicationFiles {
         guard let f=UIFont(name:bold ? "NotoSerifCJKsc-SemiBold":"NotoSerifCJKsc-Regular",size:size) else{throw XL31PublicationError.missingFont}
         return f
     }
-    // PDFKit extracted the bundled Noto font's shared glyphs as radical codepoints
-    // (e.g. U+2EDA instead of U+9875) and alternate punctuation. Try the
-    // system CJK font for PDF text only; preserve exact full-text verification.
-    private static func pdfFont(_ size:CGFloat,bold:Bool=false)throws->UIFont{
-        guard let f=UIFont(name:bold ? "PingFangSC-Semibold":"PingFangSC-Regular",size:size) else{throw XL31PublicationError.missingFont}
-        return f
-    }
     private static func attrs(_ f:UIFont,color:UIColor=ink)->[NSAttributedString.Key:Any]{
         let style=NSMutableParagraphStyle()
         style.lineSpacing=3;style.lineBreakMode = .byCharWrapping
@@ -181,30 +175,25 @@ struct XL31PublicationFiles {
     }
     private static func pdf(_ snap:XL31PublicationSnapshot,to url:URL)throws{
         guard snap.pages.map(\.number)==Array(1...12) else{throw XL31PublicationError.invalidPDF}
-        let body=try pdfFont(12),small=try pdfFont(9),heading=try pdfFont(26,bold:true),cover=try pdfFont(36,bold:true)
-        var plan=[[Placed]]()
+        // Use visible vector glyphs with explicit Unicode mapping at generation time.
+        // No invisible duplicate text, post-extraction substitution, or weakened checks.
+        let writer=try XL31MappedPDF(regular:font(12),bold:font(26,bold:true))
         for p in snap.pages{
-            plan.append(try layout(p.lines,font:p.number==1 ? try pdfFont(15):body,x:52,y:p.number==1 ? 300:130,width:491,bottom:744,gap:p.number==1 ? 15:5))
+            try writer.beginPage()
+            try writer.label("玄理阁   /   专业排盘资料",x:52,y:43,width:491,height:26,size:9,bold:false,gold:true)
+            try writer.label(p.title,x:52,y:p.number==1 ? 190:77,width:491,height:p.number==1 ? 95:46,size:p.number==1 ? 36:26,bold:true)
+            var y:CGFloat=p.number==1 ? 300:130
+            let size:CGFloat=p.number==1 ? 15:12
+            for line in p.lines {
+                let h=try writer.label(line,x:52,y:y,width:491,height:744-y,size:size,bold:false)
+                y += h+(p.number==1 ? 15:5)
+            }
+            try writer.label("人物 UUID："+snap.owner.uuidString,x:52,y:765,width:491,height:20,size:9,bold:false)
+            // Exact page-number footer; full fingerprint remains in metadata and manifest.
+            try writer.label("第 \(p.number) 页 / 共 12 页",x:52,y:790,width:491,height:20,size:9,bold:false,gold:true)
+            writer.endPage()
         }
-        let meta:[String:Any]=[
-            kCGPDFContextTitle as String:"玄理阁 · "+snap.name+" · 专业命书",
-            kCGPDFContextAuthor as String:"玄理阁",
-            kCGPDFContextSubject as String:"传统文化排盘资料候选",
-            kCGPDFContextKeywords as String:"personID="+snap.owner.uuidString+";snapshotSHA256="+snap.fingerprint+";tier=professional"
-        ]
-        var media=a4
-        guard let cg=CGContext(url as CFURL,mediaBox:&media,meta as CFDictionary) else{throw XL31PublicationError.invalidPDF}
-        for (i,p) in snap.pages.enumerated(){
-            cg.beginPDFPage(nil);cg.saveGState();cg.translateBy(x:0,y:a4.height);cg.scaleBy(x:1,y:-1)
-            UIGraphicsPushContext(cg);frame(cg,size:a4.size)
-            label("玄理阁   /   专业排盘资料",x:52,y:43,width:491,height:26,font:small,color:gold)
-            label(p.title,x:52,y:i==0 ? 190:77,width:491,height:i==0 ? 95:46,font:i==0 ? cover:heading)
-            for item in plan[i]{draw(item)}
-            label("人物 UUID："+snap.owner.uuidString,x:52,y:765,width:491,height:20,font:small)
-            label("第 \(p.number) 页 / 共 12 页  ·  "+String(snap.fingerprint.prefix(12)),x:52,y:790,width:491,height:20,font:small,color:gold)
-            UIGraphicsPopContext();cg.restoreGState();cg.endPDFPage()
-        }
-        cg.closePDF()
+        try writer.finish(snapshot:snap).write(to:url,options:.atomic)
     }
     static func normalized(_ text:String)->String{text.filter{!$0.isWhitespace}}
     // Diagnostic-only evidence: preserve every existing verification condition.
@@ -235,6 +224,10 @@ struct XL31PublicationFiles {
             guard let raw=page.string else{
                 verificationTrace("page=\(p.number) media_ok=\(mediaOK) text_available=false");allOK=false;continue
             }
+            // Reject radical codepoints in the actual extracted PDF, not a normalized proxy.
+            let radicalCount=raw.unicodeScalars.filter{(0x2E80...0x2EFF).contains($0.value) || (0x2F00...0x2FD5).contains($0.value)}.count
+            verificationTrace("page=\(p.number) raw_radical_count=\(radicalCount)")
+            allOK=allOK && radicalCount==0
             let s=normalized(raw)
             let titleOK=s.contains(normalized(p.title))
             let numberOK=s.contains(normalized("第 \(p.number) 页 / 共 12 页"))
@@ -300,5 +293,199 @@ struct XL31PublicationFiles {
         try encoder.encode(m).write(to:manifestURL,options:.atomic)
         complete=true
         return XL31PublicationFiles(pdf:pdfURL,poster:posterURL,manifest:manifestURL,owner:snap.owner)
+    }
+}
+
+
+// Self-contained PDF 1.4 writer for F only. Type3 charprocs paint real visible
+// vector outlines from the bundled publication font. Each character has a
+// distinct code and explicit UTF-16BE ToUnicode entry, even when glyph shapes
+// coincide. The original snapshot is never normalized or rewritten.
+@MainActor private final class XL31MappedPDF {
+    private struct Glyph {
+        let code:Int
+        let unicode:String
+        let advance:CGFloat
+        let drawing:String
+    }
+    private struct FontBank {
+        let bold:Bool
+        var glyphs:[Glyph]=[]
+    }
+    private struct Token {
+        let bank:Int
+        let code:Int
+        let advance:CGFloat
+    }
+    private let regular:UIFont
+    private let bold:UIFont
+    private var banks:[FontBank]=[]
+    private var lookup:[String:Token]=[:]
+    private var pages:[String]=[]
+    private var page:String?
+    private var objects:[Data]=[]
+    init(regular:UIFont,bold:UIFont)throws{
+        guard let r=UIFont(name:regular.fontName,size:1000),let b=UIFont(name:bold.fontName,size:1000)
+        else{throw XL31PublicationError.missingFont}
+        self.regular=r;self.bold=b
+    }
+    private static func n(_ v:CGFloat)->String {
+        String(format:"%.4f",locale:Locale(identifier:"en_US_POSIX"),Double(v))
+    }
+    private static func hex(_ value:String)->String {
+        value.utf16.map{String(format:"%04X",Int($0))}.joined()
+    }
+    private static func code(_ value:Int)->String {String(format:"%02X",value)}
+    private static func pathCommands(_ path:CGPath,offset:CGPoint)->String {
+        var out="",current=CGPoint.zero,start=CGPoint.zero
+        func xy(_ p:CGPoint)->String {n(p.x+offset.x)+" "+n(p.y+offset.y)}
+        path.applyWithBlock { pointer in
+            let e=pointer.pointee
+            switch e.type {
+            case .moveToPoint:
+                current=e.points[0];start=current;out += xy(current)+" m\n"
+            case .addLineToPoint:
+                current=e.points[0];out += xy(current)+" l\n"
+            case .addQuadCurveToPoint:
+                let c=e.points[0],end=e.points[1]
+                let c1=CGPoint(x:current.x+(c.x-current.x)*2/3,y:current.y+(c.y-current.y)*2/3)
+                let c2=CGPoint(x:end.x+(c.x-end.x)*2/3,y:end.y+(c.y-end.y)*2/3)
+                out += xy(c1)+" "+xy(c2)+" "+xy(end)+" c\n";current=end
+            case .addCurveToPoint:
+                out += xy(e.points[0])+" "+xy(e.points[1])+" "+xy(e.points[2])+" c\n";current=e.points[2]
+            case .closeSubpath:
+                out += "h\n";current=start
+            @unknown default: break
+            }
+        }
+        return out
+    }
+    private func token(_ character:Character,isBold:Bool)throws->Token {
+        let value=String(character),key=(isBold ? "B":"R")+value
+        if let found=lookup[key]{return found}
+        guard !value.unicodeScalars.contains(where:{(0x2E80...0x2EFF).contains($0.value) || (0x2F00...0x2FD5).contains($0.value)})
+        else{throw XL31PublicationError.invalidInput}
+        let line=CTLineCreateWithAttributedString(NSAttributedString(string:value,attributes:[.font:isBold ? bold:regular,.ligature:0]))
+        let advance=CGFloat(CTLineGetTypographicBounds(line,nil,nil,nil))
+        guard advance.isFinite,advance>0 else{throw XL31PublicationError.layout}
+        var drawing="",bounds=CGRect.null
+        let runs=CTLineGetGlyphRuns(line) as NSArray
+        for item in runs {
+            let run=item as! CTRun
+            let attrs=CTRunGetAttributes(run) as NSDictionary
+            guard let attr=attrs[kCTFontAttributeName] else{throw XL31PublicationError.missingFont}
+            let runFont=attr as! CTFont
+            let count=CTRunGetGlyphCount(run)
+            var glyphs=[CGGlyph](repeating:0,count:count),positions=[CGPoint](repeating:.zero,count:count)
+            CTRunGetGlyphs(run,CFRange(location:0,length:count),&glyphs)
+            CTRunGetPositions(run,CFRange(location:0,length:count),&positions)
+            for i in glyphs.indices {
+                guard glyphs[i] != 0 else{throw XL31PublicationError.missingFont}
+                if let path=CTFontCreatePathForGlyph(runFont,glyphs[i],nil),!path.isEmpty {
+                    let pos=positions[i]
+                    bounds=bounds.union(path.boundingBoxOfPath.offsetBy(dx:pos.x,dy:pos.y))
+                    drawing += Self.pathCommands(path,offset:pos)+"f\n"
+                }
+            }
+        }
+        guard !drawing.isEmpty || character.isWhitespace else{throw XL31PublicationError.missingFont}
+        if bounds.isNull{bounds = .zero}
+        let index:Int
+        if let last=banks.indices.last(where:{banks[$0].bold==isBold && banks[$0].glyphs.count<200}){index=last}
+        else{index=banks.count;banks.append(FontBank(bold:isBold))}
+        let code=banks[index].glyphs.count+1
+        let n=Self.n
+        let proc="\(n(advance)) 0 \(n(bounds.minX)) \(n(bounds.minY)) \(n(bounds.maxX)) \(n(bounds.maxY)) d1\n"+drawing
+        banks[index].glyphs.append(Glyph(code:code,unicode:Self.hex(value),advance:advance,drawing:proc))
+        let result=Token(bank:index,code:code,advance:advance)
+        lookup[key]=result;return result
+    }
+    func beginPage()throws {
+        guard page==nil else{throw XL31PublicationError.invalidPDF}
+        page="q\n0.97 0.95 0.89 rg 0 0 595 842 re f\n0.59 0.43 0.19 RG 1.25 w 22 22 551 798 re S\n0.70 0.73 0.68 RG 0.5 w 28 28 539 786 re S\nQ\n"
+    }
+    @discardableResult func label(_ text:String,x:CGFloat,y:CGFloat,width:CGFloat,height:CGFloat,size:CGFloat,bold:Bool,gold:Bool=false)throws->CGFloat {
+        guard page != nil,width>0,height>0,size>0 else{throw XL31PublicationError.layout}
+        var lines:[[Token]]=[[]],used:CGFloat=0
+        for character in text {
+            if character.isNewline{lines.append([]);used=0;continue}
+            let t=try token(character,isBold:bold)
+            let w=t.advance*size/1000
+            guard w<=width else{throw XL31PublicationError.layout}
+            if used+w>width && !lines[lines.count-1].isEmpty{lines.append([]);used=0}
+            lines[lines.count-1].append(t);used+=w
+        }
+        let lineHeight=ceil(size*1.42)+3
+        let total=CGFloat(lines.count)*lineHeight
+        guard total<=height else{throw XL31PublicationError.layout}
+        var commands=gold ? "0.59 0.43 0.19 rg\n":"0.12 0.22 0.20 rg\n"
+        let n=Self.n
+        for (i,line) in lines.enumerated() {
+            var cursor=x,j=0
+            let baseline=842-y-size*1.05-CGFloat(i)*lineHeight
+            while j<line.count {
+                let bank=line[j].bank
+                var encoded="",advance:CGFloat=0
+                while j<line.count && line[j].bank==bank {
+                    encoded += Self.code(line[j].code);advance += line[j].advance*size/1000;j+=1
+                }
+                commands += "BT /F\(bank) \(n(size)) Tf 1 0 0 1 \(n(cursor)) \(n(baseline)) Tm <\(encoded)> Tj ET\n"
+                cursor+=advance
+            }
+        }
+        page! += commands
+        return total
+    }
+    func endPage(){if let p=page{pages.append(p)};page=nil}
+    private func reserve()->Int{objects.append(Data());return objects.count}
+    private func set(_ id:Int,_ value:String){objects[id-1]=Data(value.utf8)}
+    private func add(_ value:String)->Int{let id=reserve();set(id,value);return id}
+    private func stream(_ value:String)->Int{
+        add("<< /Length \(value.utf8.count) >>\nstream\n"+value+"\nendstream")
+    }
+    private func fontObject(_ bank:FontBank)->Int {
+        let glyphs=bank.glyphs
+        let charProcs=glyphs.map{"/g\($0.code) \(stream($0.drawing)) 0 R"}.joined(separator:" ")
+        let names=glyphs.map{"/g\($0.code)"}.joined(separator:" ")
+        let widths=glyphs.map{Self.n($0.advance)}.joined(separator:" ")
+        var cmap="/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /XL31Unicode def\n/CMapType 2 def\n1 begincodespacerange\n<01> <C8>\nendcodespacerange\n"
+        for i in stride(from:0,to:glyphs.count,by:100) {
+            let group=glyphs[i..<min(i+100,glyphs.count)]
+            cmap += "\(group.count) beginbfchar\n"
+            for g in group{cmap += "<\(Self.code(g.code))> <\(g.unicode)>\n"}
+            cmap += "endbfchar\n"
+        }
+        cmap += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n"
+        let mapping=stream(cmap)
+        return add("<< /Type /Font /Subtype /Type3 /FontBBox [-3000 -3000 5000 5000] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << \(charProcs) >> /Encoding << /Type /Encoding /Differences [1 \(names)] >> /FirstChar 1 /LastChar \(glyphs.count) /Widths [\(widths)] /Resources << >> /ToUnicode \(mapping) 0 R >>")
+    }
+    func finish(snapshot:XL31PublicationSnapshot)throws->Data {
+        guard page==nil,pages.count==12,!banks.isEmpty else{throw XL31PublicationError.invalidPDF}
+        let catalog=reserve(),pageTree=reserve()
+        let fontIDs=banks.map{fontObject($0)}
+        let fonts=fontIDs.enumerated().map{"/F\($0.offset) \($0.element) 0 R"}.joined(separator:" ")
+        var pageIDs:[Int]=[]
+        for content in pages {
+            let contentID=stream(content)
+            let p=add("<< /Type /Page /Parent \(pageTree) 0 R /MediaBox [0 0 595 842] /Resources << /Font << \(fonts) >> >> /Contents \(contentID) 0 R >>")
+            pageIDs.append(p)
+        }
+        set(pageTree,"<< /Type /Pages /Count 12 /Kids [\(pageIDs.map{"\($0) 0 R"}.joined(separator:" "))] >>")
+        set(catalog,"<< /Type /Catalog /Pages \(pageTree) 0 R >>")
+        let title=Self.hex("玄理阁 · "+snapshot.name+" · 专业命书")
+        let info=add("<< /Title <FEFF\(title)> /Author <FEFF\(Self.hex("玄理阁"))> /Subject <FEFF\(Self.hex("传统文化排盘资料候选"))> /Keywords (personID=\(snapshot.owner.uuidString);snapshotSHA256=\(snapshot.fingerprint);tier=professional) >>")
+        var data=Data("%PDF-1.4\n".utf8)
+        data.append(contentsOf:[0x25,0xE2,0xE3,0xCF,0xD3,0x0A])
+        var offsets=[0]
+        for (i,object) in objects.enumerated(){
+            guard !object.isEmpty else{throw XL31PublicationError.invalidPDF}
+            offsets.append(data.count)
+            data.append(Data("\(i+1) 0 obj\n".utf8));data.append(object);data.append(Data("\nendobj\n".utf8))
+        }
+        let xref=data.count
+        data.append(Data("xref\n0 \(offsets.count)\n0000000000 65535 f \n".utf8))
+        for offset in offsets.dropFirst(){data.append(Data((String(format:"%010lld",Int64(offset))+" 00000 n \n").utf8))}
+        data.append(Data("trailer\n<< /Size \(offsets.count) /Root \(catalog) 0 R /Info \(info) 0 R >>\nstartxref\n\(xref)\n%%EOF\n".utf8))
+        return data
     }
 }
