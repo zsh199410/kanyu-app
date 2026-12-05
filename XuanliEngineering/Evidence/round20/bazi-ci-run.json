@@ -1,0 +1,22 @@
+{
+  "run": 47491767931,
+  "job": 145585920363,
+  "head": "4feaf05934e876e2903250e64d57886ad7d7818b",
+  "conclusion": "success",
+  "original_golden_cases": 12,
+  "sect_configurations": 2,
+  "stored_field_comparisons": 696,
+  "reported_differences": 0,
+  "xctest_methods": 2,
+  "failures": 0,
+  "artifact_metadata": [
+    {
+      "id": 15920782226,
+      "name": "xuanli-bazi-parity-evidence",
+      "size": 73549,
+      "digest": "sha256:906008dc18d10ce63ae12fa889337df86dd0a2b378ecccce570f8ca41c505fb9"
+    }
+  ],
+  "device": "iOS simulator, not physical phone",
+  "source": "verbatim GitHub job log excerpt"
+}

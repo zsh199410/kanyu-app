@@ -1,0 +1,16 @@
+{
+  "package": "Xuanli_Muse_20_atlas_crops.zip",
+  "bytes": 4975453,
+  "sha256": "90e927b160048647945d042345ade627638a12227a998c54443ffca90c43743f",
+  "zip_files": 85,
+  "source_atlases": 6,
+  "independent_crops": 77,
+  "candidate_review": 65,
+  "quarantine": 12,
+  "edge_risk": 2,
+  "short_side_lt76": 20,
+  "visual_approved": 0,
+  "runtime_approved": 0,
+  "binary_uploaded": false,
+  "scope": "selected artwork; no exhaustive symbol/control atlas duplication; original archive unchanged"
+}

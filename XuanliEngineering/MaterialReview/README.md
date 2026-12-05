@@ -1,0 +1,2 @@
+# 逐项审批门禁（第20轮）
+在服务分支执行 python3 XuanliEngineering/MaterialReview/verify_route.py . --route <实际路由ID>；全量门禁 --require-all。Pillow依赖。仅检查已有审批，不生成审批。每条必须绑定实际源码commit+路径+行号+blob SHA256，图片必须核对冻结原图与运行时副本的完整字节；3x实际物理iPhone原始截图（或原录屏+无损原帧）、像素艺术区和点尺寸一致且不超源图；同一commit的真实CI job、test_case及逐路由成功marker和原始日志SHA256。人工还必须独立确认设备真实性、实际测试成功及语义/视觉质量；脚本不能证明截图真伪，也不能单凭合成测试通过来批准。现有 approvals.json 0条保持不变。后续派发时一条绑定、一条真机取证、一条真实测试、一条Muse复核；无测试marker的路由不得通过。native还需实际测试通过。新裁切候选不属于原196合同，替换路由须另行评审，不改原540归档或锁定图。测试脚本是临时隔离合成fixture，仅验证校验器，不产生真实审批记录。

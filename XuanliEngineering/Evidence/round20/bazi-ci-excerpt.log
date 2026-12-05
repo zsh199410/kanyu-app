@@ -1,0 +1,18 @@
+2026-12-05T07:00:40.1644640Z FROZEN_OK Sources/BaziModule.swift 6804194d1efd7f5e0f2fce8f8da9f77740434489
+2026-12-05T07:00:40.1645210Z FROZEN_OK Sources/DesignSystemV2.swift caa40f345ead8f8427e1d83a3cbef1ae47e78e02
+2026-12-05T07:00:40.1645690Z FROZEN_OK Sources/TrueSolarTime.swift 960032b8ed25f29ea21a51f363831e6f70446a29
+2026-12-05T07:00:40.1646130Z FROZEN_OK Tests/GoldenChartsTests.swift 6871170b9480f991949d7da1969aa6e61b8af61d
+2026-12-05T07:00:40.1646680Z FROZEN_OK Tests/golden_charts.json f96acd9953b780a8e0bf8964d44468f418362c0c
+2026-12-05T07:00:40.1647180Z FROZEN_OK project.yml 9334328c59aefe55f62752c5ad9bac7a7f41e7c2
+2026-12-05T07:00:40.1647610Z MIGRATION_EXACT Sources/BaziCore.swift da13ed6524d573903786d5d633d661e7f8679671
+2026-12-05T07:00:40.1648070Z MIGRATION_EXACT Sources/AppSettings.swift 399936f6a0ff8c6fe0a77ba9f99b52c3939c590f
+2026-12-05T07:00:40.1648620Z MIGRATION_EXACT Sources/TrueSolarTime.swift 960032b8ed25f29ea21a51f363831e6f70446a29
+2026-12-05T07:00:40.1649230Z MIGRATION_EXACT Tests/GoldenChartsTests.swift 816ac2902e9ff5c26f7e71aee99b7275f5710d5d
+2026-12-05T07:00:40.1650890Z MIGRATION_EXACT Fixtures/golden_charts.json f96acd9953b780a8e0bf8964d44468f418362c0c
+2026-12-05T07:00:40.1651980Z Reference module generated from verified original source; no fixture changes.
+2026-12-05T07:06:08.3315730Z Test Case '-[XLBaziHarnessTests.GoldenChartsTests testGoldenCharts]' passed (0.113 seconds).
+2026-12-05T07:06:11.6167160Z XL20_PARITY_STORED_FIELD_COMPARISONS 696
+2026-12-05T07:06:11.6964070Z Test Case '-[XLBaziHarnessTests.ReferenceParityTests testAllStoredFieldsAgainstFrozenReference]' passed (0.358 seconds).
+2026-12-05T07:06:12.1161510Z 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.471 (0.474) seconds
+2026-12-05T07:06:12.2779630Z 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.471 (0.475) seconds
+2026-12-05T07:07:09.7603820Z ** TEST SUCCEEDED **
