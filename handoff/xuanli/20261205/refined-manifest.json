@@ -1,0 +1,77 @@
+{
+  "release_ready": false,
+  "items": [
+    {
+      "path": "refined/AppIcon-1024.png",
+      "sha256": "46dfb991c3006ff6fb5fad2537cf3bd2d7e815557c7a95bbbaeec00afbe503e7",
+      "bytes": 1829166,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "alpha_zero": null,
+      "status": "icon_candidate_requires_device_QA"
+    },
+    {
+      "path": "refined/app_icon_master.png",
+      "sha256": "1b68e1baa652440dcaf7b57fa596388175edd67d3112358840f46d19aef6d1bc",
+      "bytes": 2780081,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "alpha_zero": null,
+      "status": "icon_candidate_requires_device_QA"
+    },
+    {
+      "path": "refined/fengshui_ai_atlas.png",
+      "sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+      "bytes": 3375273,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 75940,
+      "status": "candidate_requires_visual_QA"
+    },
+    {
+      "path": "refined/home_bazi_atlas.png",
+      "sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+      "bytes": 2977591,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 258179,
+      "status": "candidate_requires_visual_QA"
+    },
+    {
+      "path": "refined/qimen_atlas.png",
+      "sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+      "bytes": 3247333,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 165392,
+      "status": "candidate_requires_visual_QA"
+    },
+    {
+      "path": "refined/ziwei_atlas.png",
+      "sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+      "bytes": 3076411,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 98053,
+      "status": "candidate_requires_visual_QA"
+    }
+  ]
+}
