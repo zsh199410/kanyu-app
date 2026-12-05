@@ -78,7 +78,7 @@ final class RulingTests: XCTestCase {
         XCTAssertEqual(b.hourPalace,oldRaw,label+" old hour")
         XCTAssertEqual(a.zhishiRawPalace,raw,label+" raw door")
         XCTAssertEqual(a.zhiShiPalace,anchor,label+" hosted door")
-        XCTAssertEqual(a.zhiFuStar,raw==5 ? "禽":homeStar[raw],label+" zhifu star")
+        XCTAssertEqual(a.zhiFuStar,raw==5 ? "禽":try XCTUnwrap(homeStar[raw],label+" home star missing"),label+" zhifu star")
         XCTAssertEqual(a.zhiFuPalace,raw==5 ? 2:raw,label+" zhifu")
         XCTAssertEqual(a.tianRuiPalace,2,label+" rui")
         XCTAssertEqual(a.qinPalace,2,label+" qin")
