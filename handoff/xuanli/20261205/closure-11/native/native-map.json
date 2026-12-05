@@ -1,0 +1,152 @@
+[
+  {
+    "original": "independent/bazi/five_elements_center.png",
+    "candidate": "XL11ElementCenter",
+    "rule": "引擎提供标签；五行比例另由真实值驱动，不使用贴图",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/bazi/strength_partial_fill_reference.png",
+    "candidate": "XL11StrengthBar",
+    "rule": "仅引擎提供0...1有效比例；缺失显示待确认",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/shared/button_jade.png",
+    "candidate": "XL11GildedButtonStyle .jade",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/shared/button_paper.png",
+    "candidate": "XL11GildedButtonStyle .paper",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/shared/button_red.png",
+    "candidate": "XL11GildedButtonStyle .crimson",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ziwei_stars/star_02.png",
+    "candidate": "XL11StarLabel",
+    "rule": "引擎提供天机名称，不使用不明装饰代替",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/qimen/button_jade.png",
+    "candidate": "XL11GildedButtonStyle .jade",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/qimen/button_paper.png",
+    "candidate": "XL11GildedButtonStyle .paper",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/qimen/button_red.png",
+    "candidate": "XL11GildedButtonStyle .crimson",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/qimen/button_paper_alt.png",
+    "candidate": "XL11GildedButtonStyle .paper",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/fengshui/jade_button.png",
+    "candidate": "XL11GildedButtonStyle .jade",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/fengshui/paper_button.png",
+    "candidate": "XL11GildedButtonStyle .paper",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/fengshui/red_button.png",
+    "candidate": "XL11GildedButtonStyle .crimson",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/fengshui/jade_button_ornate.png",
+    "candidate": "XL11GildedButtonStyle .jade",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/fengshui/paper_button_ornate.png",
+    "candidate": "XL11GildedButtonStyle .paper",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/fengshui/red_button_ornate.png",
+    "candidate": "XL11GildedButtonStyle .crimson",
+    "rule": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/model_download.png",
+    "candidate": "XL11ModelAction .download",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/model_upload.png",
+    "candidate": "XL11ModelAction .upload",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/model_refresh.png",
+    "candidate": "XL11ModelAction .refresh",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/model_import.png",
+    "candidate": "XL11ModelAction .importFile",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/model_success.png",
+    "candidate": "XL11ModelAction .success",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/model_security.png",
+    "candidate": "XL11ModelAction .security",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/cloud_download.png",
+    "candidate": "XL11ModelAction .cloudDownload",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/cloud_upload.png",
+    "candidate": "XL11ModelAction .cloudUpload",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  },
+  {
+    "original": "independent/ai/cloud_sync.png",
+    "candidate": "XL11ModelAction .cloudSync",
+    "rule": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "status": "swift_source_candidate_not_integrated_or_typechecked"
+  }
+]
