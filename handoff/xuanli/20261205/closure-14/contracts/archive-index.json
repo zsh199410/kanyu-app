@@ -1,0 +1,6342 @@
+{
+  "legacy_base": "738b0ba80f5b9b6fd24980ae51052991e0396bbf",
+  "legacy_expected_count": 144,
+  "files": [
+    {
+      "path": "atlas_a/bazi.png",
+      "sha256": "0f3fb434f5e47b853f2572e6b2e5210bd7e537f190a644610fa0fcca6b3aea76",
+      "git_blob_sha1": "fabef0ff73419307400f65319ad2b2f09da2cf43",
+      "bytes": 2704023,
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1122,
+        1402
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_a/fengshui.png",
+      "sha256": "42d072a9b184a1c1555164dc20faafe2a939a4ad0a3e0292d4f0966e426d2ae1",
+      "git_blob_sha1": "5cd87da0f3bf6c9f3a0add48c24de5c142cde0a7",
+      "bytes": 2844469,
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1122,
+        1402
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_a/home.png",
+      "sha256": "9d341d86be9ba4fc1d029b57124eb63a97c13b5ac9bffae742c69008724a6b65",
+      "git_blob_sha1": "65fc58966c7c9baf0330c297e1825539b9774a59",
+      "bytes": 2775170,
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1122,
+        1402
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_a/qimen.png",
+      "sha256": "e1d61001a8d5a808d06144b57d99770637ef45fc8ddb6656a3efe797d744e2bf",
+      "git_blob_sha1": "7a7b5f0a07a8b2ea955413326539d374c6947b60",
+      "bytes": 3085324,
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1122,
+        1402
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_a/ziwei.png",
+      "sha256": "ddb5dfcc61a57b797339873ed47b4eb4d7adb3788a807dd47b720d8d189280dd",
+      "git_blob_sha1": "97578109f6fc2af4490ea9747bb863f01c78d7c8",
+      "bytes": 2856555,
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1122,
+        1402
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_b/bazi.png",
+      "sha256": "00db36eaf69ef67ae276de72b18e1f5a9ec707ae8fa371eae323c53f675eda9c",
+      "git_blob_sha1": "072d82491135312418b23786eb20f643288c6c4a",
+      "bytes": 3125389,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_b/fengshui.png",
+      "sha256": "aa04ad3299265892a82ca52281e9a600dab2b70d0a531014e6376c697e88ea0d",
+      "git_blob_sha1": "9ad622bf7316751c302011e0816f556b50a4038a",
+      "bytes": 3236890,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_b/home.png",
+      "sha256": "9d4b2e1bc22621e2eb81eac7bc5637ad5f4f93a0e52903464a539d9c9be41fa4",
+      "git_blob_sha1": "d9a310f13408d3acde7efd73b41559396d1d943d",
+      "bytes": 3180519,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_01_of_04.zip"
+    },
+    {
+      "path": "atlas_b/qimen.png",
+      "sha256": "b7a983c5a049d4376dfa5c448200cd0257cc618074b9cb98fed69e9b2b79384c",
+      "git_blob_sha1": "786c0bed947a0f0e23a05413c061b56cc09b3d12",
+      "bytes": 2829444,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "atlas_b/ziwei.png",
+      "sha256": "6150bed8f453527fd95b3935ed39dda54af8abd2fac0a7aec598bce4474e8118",
+      "git_blob_sha1": "f2275a011a165d3e10bc348e69b3791debbe5c4c",
+      "bytes": 2735914,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/check_disabled.png",
+      "sha256": "195501e2d59224e84ba494f1e544640195fb96237c2190a05f542a3596011824",
+      "git_blob_sha1": "56221645287a1c8dab174ef7cdd3da945b7ccef0",
+      "bytes": 5304,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        122,
+        122
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/check_empty.png",
+      "sha256": "a4a22806c65c3d5f4b9bc7c0494678dc0a45d4acf89317fc595bc496f07e1784",
+      "git_blob_sha1": "eb1552bc643c62f3561202d2722fe4aeb15fbc65",
+      "bytes": 4989,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        122,
+        122
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/check_error.png",
+      "sha256": "6552604bd3d758758d702db126fb81e3b5b557889d35c9343aab8afea18b866e",
+      "git_blob_sha1": "24ef55fe07f9cbfb90c34049ffc6f4c9c8c58ab8",
+      "bytes": 6608,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        122,
+        122
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/check_gold.png",
+      "sha256": "0271d5820a590389128767e637e3d4b161cd391355b441d3ccf1ca65024afe07",
+      "git_blob_sha1": "b9be6f57f1998d5411c54475350e3e4d6d7884f1",
+      "bytes": 7137,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        122,
+        122
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/check_green.png",
+      "sha256": "207bd0d670752a4c8645ac6237b5a6ded473782d72ee7358f37c6fb0b508f165",
+      "git_blob_sha1": "9a2088cfc28e641af65fcc1df8c866088a2da508",
+      "bytes": 7337,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        122,
+        122
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/check_minus.png",
+      "sha256": "d612ff68f8ba872455d71f56dab753b266ea08100fb17411eb583f2a73024c62",
+      "git_blob_sha1": "6b30fac4e3f4b07125e63702cc9648d183756a7c",
+      "bytes": 6092,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        122,
+        122
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/needle_gold.png",
+      "sha256": "df41b8a1c39e1592c480c73765958d89f32bed1a14cea6e84a74258fd0894e56",
+      "git_blob_sha1": "8cda7f330c819a8ce000c2dbd3b0f855e08ced39",
+      "bytes": 11312,
+      "size": [
+        96,
+        288
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        52,
+        274
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/fengshui/needle_red.png",
+      "sha256": "dbece5303029f48c73d7f9beeddbacdfb818232d59272dd0a7665834ac7d96eb",
+      "git_blob_sha1": "b3cc57b37def61a4e7bc0df28d1ed7920d7961e4",
+      "bytes": 11666,
+      "size": [
+        96,
+        288
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        52,
+        274
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/system/loading_dots.png",
+      "sha256": "46bf2fbce0b32569792de7e3b4b4703b118c9a834ea6512ab237e42f1afd3871",
+      "git_blob_sha1": "6d8bd4954ab4c395bd4bbe3aa7c79e5c4467a8ab",
+      "bytes": 5200,
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        116
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_01.png",
+      "sha256": "851a844afcbbbe74a0aa0a2223dab758b3bacb4196d47b591e7753711416789d",
+      "git_blob_sha1": "7f04859f080cc040bb3777b135766a91fbb181c3",
+      "bytes": 35411,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        127
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_03.png",
+      "sha256": "6ce2c284d3d69dbd8e3c313a8fa0ef3044064b46f43688575a447a15ca757cf9",
+      "git_blob_sha1": "cd35b0adb2b48d185f509e0bbbaa281b5f7a6ee3",
+      "bytes": 35475,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_04.png",
+      "sha256": "5ff61492a0d196a991712821075ee1a6b22f322294e29f901808043421c5c7d5",
+      "git_blob_sha1": "7f896d2454bbac63f48ce427395de842d4f5f906",
+      "bytes": 34777,
+      "size": [
+        139,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_05.png",
+      "sha256": "da8fc630fd4f137dd18a6feb7e93faff382f7a95b50b2d5f3e2dac943c534c2b",
+      "git_blob_sha1": "8170b505b4efeaa3faf9b4f9cad6a20023c75013",
+      "bytes": 34054,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        128,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_06.png",
+      "sha256": "019dddc19035f00c483914800ebaa2c2f13449ec05195063b33ca943cd0515fb",
+      "git_blob_sha1": "eb06997eb98df57746afa3bedf66a9f375898f35",
+      "bytes": 33867,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        126,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_07.png",
+      "sha256": "c139680b60e64028f59c57d487fb82871faadd87d278aecb3d16f9ab9cc69c96",
+      "git_blob_sha1": "248af91310e3aad8e78ad774b973ffe78ca36aee",
+      "bytes": 35248,
+      "size": [
+        139,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        130,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_08.png",
+      "sha256": "819e98b4f7a668a067f7a06a76ce7f2211c79e61441029b12436b583c8bf2511",
+      "git_blob_sha1": "af8314223f3391c58c5fde6a8e2be8850e796ee9",
+      "bytes": 32846,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_09.png",
+      "sha256": "1797bda2be638cd574916e3897099183f1fdda1727e07dc44f8cb665e93a9890",
+      "git_blob_sha1": "bbfc36fa2c80e7b26f144534be5daa2581212fe1",
+      "bytes": 35475,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        129
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_10.png",
+      "sha256": "1991929c96e3af782f7bf5010651b30431e2787f608cd0c520bd7ef0631b1eba",
+      "git_blob_sha1": "fb37baf63a610f43c902d8bf60e074a6da50c8ee",
+      "bytes": 34075,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_11.png",
+      "sha256": "f69e0633bc52aa7203d8c3d39ff821623290baca07486a7288f460c2547a945d",
+      "git_blob_sha1": "e4ec56fe424f34cde300c19371a896820c2bd619",
+      "bytes": 34893,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        128
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_12.png",
+      "sha256": "ecf7b51e19672c7cdb1f460de7150249a7ddde6a7f4c9018c0d9a1523514896c",
+      "git_blob_sha1": "934c57fd1312055abe14538f94937114c0960ead",
+      "bytes": 35923,
+      "size": [
+        139,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        130,
+        129
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_13.png",
+      "sha256": "4dcb3baae18128f4c21079e7292906caaabdb1a465d5df20453e520684d909c7",
+      "git_blob_sha1": "2b1d3ebecece78c47ac44361f0718d61edec1618",
+      "bytes": 33600,
+      "size": [
+        138,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        129
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-10/replacements/ziwei_stars/star_14.png",
+      "sha256": "b964e0947a551c24e418efa2972c1a570a0a208afef8a914cfdba4c20b5ffa05",
+      "git_blob_sha1": "0bad9c4f669fd53580584b46aad3d9e59b59939a",
+      "bytes": 37393,
+      "size": [
+        139,
+        138
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        131,
+        129
+      ],
+      "source_zip": "Xuanli_Muse_10_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/checked.png",
+      "sha256": "07eb32243f109b1f7e75466deb33de23e5f5a87ca1e324ee3c03d3af200e373b",
+      "git_blob_sha1": "539c41e7054fe075ad101b387a8641ae5b68df73",
+      "bytes": 118635,
+      "size": [
+        289,
+        286
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        243,
+        240
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/disabled.png",
+      "sha256": "195aa9db0b156c6f4c4e9441b3da8587af6d0aa45671d26dbaaec3f72c22a89e",
+      "git_blob_sha1": "d40905cb1f5da6cb92cb540bb6b4f96db92b0775",
+      "bytes": 99471,
+      "size": [
+        290,
+        284
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        243,
+        240
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/disabled_checked.png",
+      "sha256": "ce289ece5fe8a83657a6ba059eae3b5bae790bd474c147d16837790308678134",
+      "git_blob_sha1": "0d1f5fbaa55837708561c856198fc504a36647b9",
+      "bytes": 105495,
+      "size": [
+        292,
+        290
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        243,
+        240
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/empty.png",
+      "sha256": "fb09423db17a36912065737046e68cb59bff21f8f106beaf21cc0a6b2e44e01d",
+      "git_blob_sha1": "6cc15f804950651146607b615d4c7b2064bdbccd",
+      "bytes": 108461,
+      "size": [
+        286,
+        286
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        241,
+        240
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/error.png",
+      "sha256": "b2efda066c98f99e9d2463a6138af6e4d9ad1443d12d67137e0142340c97ac95",
+      "git_blob_sha1": "55995a0b5f1628fee2299996843280dc89d3b0ca",
+      "bytes": 111558,
+      "size": [
+        329,
+        284
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        257,
+        237
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/focus.png",
+      "sha256": "28c1fd19d556f55fb1f42647fda47ff544d033d9fae586246ad5e30cdd16ef68",
+      "git_blob_sha1": "e0a4c7fe508ff798e1130c7cecbb47b66734f4ba",
+      "bytes": 158124,
+      "size": [
+        369,
+        348
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        312,
+        298
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/loader.png",
+      "sha256": "150af1b4fb23240c9ae0f474ae913750ff7b09a1889b0a08f5a801bf0b019fc9",
+      "git_blob_sha1": "15a8cbc4ee58a6d1af1e1e37770355d97207b878",
+      "bytes": 175462,
+      "size": [
+        482,
+        441
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        395,
+        354
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/needle_gold.png",
+      "sha256": "0e96bbcd0619e04c51762b11e3b0a221e6ff9d0ddc14ec1ae81680932b926e2c",
+      "git_blob_sha1": "da3462236bfb67ebc0436f5f2e911c05d1dcbca3",
+      "bytes": 97401,
+      "size": [
+        385,
+        419
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        347,
+        364
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/fengshui/needle_red.png",
+      "sha256": "c2a5846ed413df16efbd6f0e9bac1204b3600b4026f5092f2fc04754d0f1f864",
+      "git_blob_sha1": "0cfa9ca5a1b95b292afac21fccef6232ff6d7095",
+      "bytes": 97166,
+      "size": [
+        389,
+        417
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        346,
+        364
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/armillary.png",
+      "sha256": "9ff807b7eac82a2f1947377ecd4528fc0b67b9d06341cbf0310902ea6d141a3c",
+      "git_blob_sha1": "18d22dfb261a5a758bf7651877a252439fd56439",
+      "bytes": 335712,
+      "size": [
+        488,
+        498
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        450,
+        455
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/cloud_purple.png",
+      "sha256": "8af3a196c2dc75c3c73686bd5b312065b74f58cd1b75003d497cbb2e470788b9",
+      "git_blob_sha1": "19725ec4007ecd6b9dbfbd8d0363e390b28d56b1",
+      "bytes": 111324,
+      "size": [
+        603,
+        227
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        552,
+        172
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/cosmic_pavilion.png",
+      "sha256": "f15404cfb3b9bc1a5c8846ac39fb0a522f3f208f640dde946822ec789dd7c9f8",
+      "git_blob_sha1": "fe5e0774085057f10273929b3cd5350113f46245",
+      "bytes": 367773,
+      "size": [
+        510,
+        504
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        449,
+        472
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/moon_pavilion.png",
+      "sha256": "69333b4e7d52e9837411a4352abb66345dd677af5dc42704b2c211f0e6324c7c",
+      "git_blob_sha1": "328f3833253d5f0c8eb1dce714bc4621fecdeb1b",
+      "bytes": 343513,
+      "size": [
+        455,
+        448
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        425,
+        404
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_moon.png",
+      "sha256": "2dbf0b1f1f109b267a6b2fa426c93437bc9f6930b830d15baed15bfedc2849fd",
+      "git_blob_sha1": "c9cc8a436104dde0b9b5f40176b0c658619e3b90",
+      "bytes": 77296,
+      "size": [
+        214,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        202,
+        202
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_palace.png",
+      "sha256": "a2f6be4f377669bd64f1eb40041772ddff5392471130a8dedb02eed523fb1523",
+      "git_blob_sha1": "4c0fb664fb4d059ce065d3a6ecdff4432b9137e8",
+      "bytes": 81362,
+      "size": [
+        214,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        202,
+        202
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_phoenix.png",
+      "sha256": "64c2c89fe0263bab1481007cf10f3dfc1ab3c8a378abae493a39fb32fff5d5dc",
+      "git_blob_sha1": "6fca75839e762f230229b982c7ddd7bb092b5a1e",
+      "bytes": 87210,
+      "size": [
+        222,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        193,
+        203
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_scales.png",
+      "sha256": "e77e82712737bd53b94d833dffb63da665ee0374078f7e7d5b0ffb4d16d46810",
+      "git_blob_sha1": "d80d62dada7e8352d06b857e180d88acb770b713",
+      "bytes": 79614,
+      "size": [
+        214,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        202,
+        202
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_scroll.png",
+      "sha256": "86a1cae88ab308a38bb42517fb8a28625543d2c7eff4ad54fca85664063d7d47",
+      "git_blob_sha1": "73b018f856a93fb66edbb2ebf55f041d86c36b7f",
+      "bytes": 82657,
+      "size": [
+        212,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        200,
+        202
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_spear.png",
+      "sha256": "9add5bbdc434fd9e33f47e78c8c6a8d619543963e102f4f1d584990f7de31a91",
+      "git_blob_sha1": "8c9d7a566109ff2f54af8e15914c1921c00319ce",
+      "bytes": 82213,
+      "size": [
+        216,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        204,
+        202
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/motif_sun.png",
+      "sha256": "ea586784e4c746fbb720802df21968246e48974d1d43b639deacc73fbc5e191b",
+      "git_blob_sha1": "9724072920029c9adaf56f2372af536fdac1063b",
+      "bytes": 83791,
+      "size": [
+        222,
+        235
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        200,
+        202
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/layers/ziwei/nebula.png",
+      "sha256": "cb670172b1eb35fe19667e8df5ff59c6f5db3bc95782a904eff5213b6d092e6e",
+      "git_blob_sha1": "299f7826ea58235264b04f008d5de3cb4f35a900",
+      "bytes": 167811,
+      "size": [
+        782,
+        238
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        717,
+        197
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/profiles/avatar_empty.png",
+      "sha256": "a938fb4d0f6407b2820c81b7916888f305ded849a1e2b8352ae347006bba89c8",
+      "git_blob_sha1": "60862648fed3d4b8c5ad17f0baadde98ff781393",
+      "bytes": 9968,
+      "size": [
+        95,
+        95
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/profiles/avatar_female.png",
+      "sha256": "99c2c0b2cf10d187c2ef60a44bc0e4893390835a1402b7167a6baa537939558b",
+      "git_blob_sha1": "4288b60b42fe0c912e18509552b68a4642368353",
+      "bytes": 14364,
+      "size": [
+        95,
+        95
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/profiles/avatar_male.png",
+      "sha256": "28b7d15cf6d838ff5feaf833709418b9263784b121329d3d52d5259336843317",
+      "git_blob_sha1": "60e76eac446d8a5347466d2484daa41c73b74c54",
+      "bytes": 13369,
+      "size": [
+        95,
+        95
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/profiles/avatar_moon.png",
+      "sha256": "3714703fbb6696dd0086a5b5fa9d50a5f6e836c348c89779ae5cb7141c6deb51",
+      "git_blob_sha1": "7266e1ef0a5122f11caaf070167e883c2cdfb0ca",
+      "bytes": 12854,
+      "size": [
+        95,
+        95
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        75
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/qimen/fx_horizontal.png",
+      "sha256": "f1f61f9ca2cb45e1726f1b0e1c9a5cd9ee932f4871c4b5eb807b9038eee8058b",
+      "git_blob_sha1": "064d5853d3febc2b9e7acd6874e41693686c381e",
+      "bytes": 14321,
+      "size": [
+        244,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        228,
+        48
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/qimen/fx_vortex.png",
+      "sha256": "457142db59218c3b42c05f5c9311f3682a33acc3e6653fc5ce0cebef35c62ae4",
+      "git_blob_sha1": "f31afe3af27f4cef91455432c1441a85ea169fe7",
+      "bytes": 59894,
+      "size": [
+        205,
+        181
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        182,
+        154
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/reports/cover_jade.png",
+      "sha256": "8d4865975f51e22e6f3c11037030517d8004dd3fea3d7fd45ec8be602c96cf93",
+      "git_blob_sha1": "2b64fb6fa6ff2224d623a770668fbc278becd183",
+      "bytes": 21987,
+      "size": [
+        97,
+        133
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        81,
+        117
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/reports/cover_purple.png",
+      "sha256": "cd97eb406658e24720e69d82becc772bdac527873a9f19abf5c4ed8782f2d1ca",
+      "git_blob_sha1": "fdaf84fed882bf3704955c9c05a25ae252c8c9fd",
+      "bytes": 21496,
+      "size": [
+        96,
+        133
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        80,
+        114
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/reports/poster_plum.png",
+      "sha256": "924ce044bdbcc4d4574d9f7da00feca709f35d90f3b12ce4849307d75015476a",
+      "git_blob_sha1": "02086dde03ef7dbdb9e109adbc853e891474b284",
+      "bytes": 28077,
+      "size": [
+        114,
+        160
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        94,
+        138
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/shared/seal_red_blank.png",
+      "sha256": "55e6e566fd981d05b411a345cc99ad86179271c90a06cbeeb585d9d5906e9221",
+      "git_blob_sha1": "7c7d40ae332ae85acae379890ae1c62a48b67fa4",
+      "bytes": 11606,
+      "size": [
+        73,
+        133
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        52,
+        117
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/shared/seal_red_blank_alt.png",
+      "sha256": "ac3f7110e26398fa53c0a4c845718536a5301f7e702a0b66bf884a4a7992fbea",
+      "git_blob_sha1": "0c5fc53279530f86232c6f92034c4b581d1335cc",
+      "bytes": 10867,
+      "size": [
+        73,
+        133
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        53,
+        113
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/system/ai_tool.png",
+      "sha256": "1cf9f75b1f4a346a905d17272b8c2405f9253b45ed5239057a34ebdb8092381c",
+      "git_blob_sha1": "55d1ad6594da85da0416e649503f6ced1f1023a3",
+      "bytes": 31995,
+      "size": [
+        134,
+        137
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        118,
+        117
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/system/backup_tool.png",
+      "sha256": "95476447630c9c9873b276bdb01c81b26d6d01ff1dc95894129ef9e91d41003d",
+      "git_blob_sha1": "6beaaad245e03e38f0911f0d09a8d9d974a239d4",
+      "bytes": 28531,
+      "size": [
+        134,
+        137
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        115
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/system/empty_pavilion.png",
+      "sha256": "bc8d674b0f9b23572b4b38c37aa114eed77c3de69b1e360c26422f970deb1660",
+      "git_blob_sha1": "43625e289ef83fe241878eb5569c83429abb4863",
+      "bytes": 31156,
+      "size": [
+        133,
+        137
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        115
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/risk16/zodiac/rat.png",
+      "sha256": "f868c819684f75304aacc9f214c650e3bb661d858ceb5e1422704e15e5407f4e",
+      "git_blob_sha1": "2040d8e53ad05b72d2f70b86254408c255cddd90",
+      "bytes": 26585,
+      "size": [
+        125,
+        124
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        108,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/sources/fengshui_detail.png",
+      "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+      "git_blob_sha1": "b56edf606e446e3d34df293c5a984f4349787c26",
+      "bytes": 1468827,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1442,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "closure-11/sources/ziwei_detail.png",
+      "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+      "git_blob_sha1": "c1465eb948af6e4c3684d8b3e288d5b04568f4e5",
+      "bytes": 2231029,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1439,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_11_closure.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_chat.png",
+      "sha256": "bcf1c0e649c81f8c1bb70600b5bb4aeeb9ee4bfb31d4bf65e401f8e3f68a6d2d",
+      "git_blob_sha1": "b80641893649f6762b620b6d87167001f273dde4",
+      "bytes": 54469,
+      "size": [
+        165,
+        166
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        165,
+        166
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_chip.png",
+      "sha256": "b0a12bcfd3ef0b446c3d389e2f7579a66a1c9e10510ec5e5af80be7386c1dc8f",
+      "git_blob_sha1": "3886087e243de29012bb88f2c879d174e0b64461",
+      "bytes": 24015,
+      "size": [
+        120,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        120,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_download.png",
+      "sha256": "fa139f7a7964f98b30d15e8a5c900538e4aeb5ebf2f0e384a70a17286694f92d",
+      "git_blob_sha1": "2a53a7ce90a056b38b81e6b2ed086a8fffa41109",
+      "bytes": 24101,
+      "size": [
+        119,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        119,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_hero.png",
+      "sha256": "d4e25dd13603e9a781aeb17588467708a79a5a2a897723924adfc577cbd34f64",
+      "git_blob_sha1": "4c64cd1bbb7dc116b3164dcc9c193d36ebebfbcc",
+      "bytes": 125646,
+      "size": [
+        341,
+        177
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        341,
+        177
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_locked.png",
+      "sha256": "c03a70c1fab210b3482524fd19f6bdc222517067836d9f046a8e7b90bf895071",
+      "git_blob_sha1": "da753d1ca5dafc983e50588bd6d59b912cb7f67f",
+      "bytes": 24035,
+      "size": [
+        116,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_model.png",
+      "sha256": "d400ce68a1fa3b9c06b7dff117d27f65dc3f192bf85ca8959b9d4f5ada71dc9f",
+      "git_blob_sha1": "5555a4d54d1d1c64c64d14661bcc1c635bc974ea",
+      "bytes": 24162,
+      "size": [
+        117,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        117,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_update.png",
+      "sha256": "1e139ec7c85307133701d89a289c80d44c07d09b041312be28217e14ca702149",
+      "git_blob_sha1": "2cafdd998ea33ce416299d07c94565c404e4a695",
+      "bytes": 24301,
+      "size": [
+        118,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        118,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ai_verified.png",
+      "sha256": "dca920502c79a70e5c2ebbc014dda0fdd5102776d78f553e80f59d92fdbe8552",
+      "git_blob_sha1": "d780486aa65e651598afb7dd6d72c83c9b427b2d",
+      "bytes": 24070,
+      "size": [
+        116,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/app_icon_candidate.png",
+      "sha256": "31f1b9a087f0a95f1512c530f93dfb73b4750b052889a5be40d25fb98f5ce176",
+      "git_blob_sha1": "f84ba5a8a28d3f78768e8e2deec72c7e9c1b7fc3",
+      "bytes": 83544,
+      "size": [
+        196,
+        189
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        196,
+        189
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/armillary.png",
+      "sha256": "98bf9dfee6a9d10ea6f0f03634114d11bff4abca5a01711ee885d60123d34fdb",
+      "git_blob_sha1": "9439a99fa50c02bc8063455c7e8f1231d3a9e0a1",
+      "bytes": 63748,
+      "size": [
+        164,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        164,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/bazi_blank_four_pillars.png",
+      "sha256": "74b53cc9fd0e5623e296ee1246dc58a77efabfdb5aedf60df22139570bb3ab9c",
+      "git_blob_sha1": "c275febcaf5a2ce40d78f7306cbfe2db5c249477",
+      "bytes": 136198,
+      "size": [
+        433,
+        169
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        433,
+        169
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/book_cover_1.png",
+      "sha256": "5edb290e0fd0c311836a963768c7393e87b5267635f91b045b5a833241c5f38d",
+      "git_blob_sha1": "d9d19d9a0edef885b4e0f3883728a375d7366c48",
+      "bytes": 46592,
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/book_cover_2.png",
+      "sha256": "876981c7d749543fe0b1305901141fd55d4879b41d713d12e2a0b1f1aecc3434",
+      "git_blob_sha1": "d9737211dff2ca0e27c667dccf63d1e01c5381fc",
+      "bytes": 47994,
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/book_cover_3.png",
+      "sha256": "29926a4e6088e3f18391e99647ff4cb4822f91bcb07cf4a440eba0225929107d",
+      "git_blob_sha1": "4f62b6572bb53d65fe89d150d69188e0064c2c99",
+      "bytes": 48797,
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/book_cover_4.png",
+      "sha256": "4290d05cfb6f4be771fc75dbbd022374d20841569c50c9810501bb17c150ab93",
+      "git_blob_sha1": "cd9ccdc4c84526bdcdb13470dc6c10a9a6a4fc25",
+      "bytes": 46862,
+      "size": [
+        110,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        110,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/book_cover_5.png",
+      "sha256": "bae87f5f78fd0af77f77b4ec737c57ecff10e18c431924d0c6ad9c4e01a0e1db",
+      "git_blob_sha1": "b080a99db89c365f88badb2af9b9d16e46d18b27",
+      "bytes": 47822,
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/brand_medallion.png",
+      "sha256": "12e7d6a4b006f96ab369ac7fb2257ce35e8659e7ce7bbfd7b31b02ab603152da",
+      "git_blob_sha1": "7e24bc6083cc3d6511278bfc37fc53e082f96dcb",
+      "bytes": 67403,
+      "size": [
+        250,
+        136
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        250,
+        136
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/brand_wordmark.png",
+      "sha256": "4043b105e51881606b6945edc32c27716826c726ff0a7a5d8a148b031dc09733",
+      "git_blob_sha1": "dcc3a267dcf14219cc2437e6a9f5543a18fd2469",
+      "bytes": 40524,
+      "size": [
+        100,
+        229
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        227
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/calibration_green.png",
+      "sha256": "080a30382482a53eaa9025cf31bed48dec2d220afabca8700a3227cb64575459",
+      "git_blob_sha1": "051a48aa127be93fb74a55d6af64edc1cfcd6ff1",
+      "bytes": 16773,
+      "size": [
+        90,
+        99
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        89,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_brown.png",
+      "sha256": "fa7d21536814bd4cb80060583dd21182bfabeea24f10753a14ed214d9713e33e",
+      "git_blob_sha1": "675a9d02ca7c252490785a07bc2adb32bfd2dbe8",
+      "bytes": 40812,
+      "size": [
+        149,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        149,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_galaxy.png",
+      "sha256": "e90b56b0b65d90496c7fe0abd161decd20fd5f5b0d13bc21cb72e5c1f957d3bc",
+      "git_blob_sha1": "3ed55510516a65e2e620c27b050b3442caaf1012",
+      "bytes": 47716,
+      "size": [
+        153,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        153,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_jade.png",
+      "sha256": "7b6500e008dc4291de3355deaa6f239d68329aa6c5a62936dcfbc65eab40c69d",
+      "git_blob_sha1": "2220cb16d347565ca497ec04aa3f51852e1de8f5",
+      "bytes": 37550,
+      "size": [
+        148,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        148,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_paper.png",
+      "sha256": "043ca77a5643e9c73ddd1d5de443208d00dbba9f8ab3982b10c03dbc984715f2",
+      "git_blob_sha1": "0572765a1efdeb685c1ad413e4f8232a0fc44056",
+      "bytes": 36992,
+      "size": [
+        147,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        147,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_pavilion.png",
+      "sha256": "366bd7697b6e9c4ee22b4719aff9429d10f5751ac091f27b782b9bc5edeb43ce",
+      "git_blob_sha1": "737d01b22cb82d384713d5fa7bd96c729b3fc318",
+      "bytes": 48935,
+      "size": [
+        162,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        162,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_purple.png",
+      "sha256": "e0f9bae223ab537836502c3f50e6e9740f7d8f34611437f2be7170119aa7eaf4",
+      "git_blob_sha1": "5a153e9f83ea7f21294de640c248ca8a17baa4fe",
+      "bytes": 34025,
+      "size": [
+        145,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        145,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/card_waterfall.png",
+      "sha256": "573fdbebdf6ce891f0739204268e751372789ec3b7dd2e69df5ec96e40a8b8f7",
+      "git_blob_sha1": "ad0103262e58d4550eff615582ade0aa019fc1d0",
+      "bytes": 52678,
+      "size": [
+        167,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        167,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/cloud_small.png",
+      "sha256": "e703e6bf7bebff84c104fa376b5bfc8a544296a7cc865f88c0e51626cd39ae32",
+      "git_blob_sha1": "158a5d21ccd762d6395bad133d62ac175a7d5cdb",
+      "bytes": 14425,
+      "size": [
+        121,
+        67
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        121,
+        67
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/compass_decor_only.png",
+      "sha256": "7774a6f4dec33f206df14e446af9195b4e6bad14e7ecb1568c7512e8cd6e8e7e",
+      "git_blob_sha1": "c19a6bb1fa2f0ccb9ee2f8b277898d843eb78137",
+      "bytes": 98756,
+      "size": [
+        207,
+        187
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        207,
+        187
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/compass_rose.png",
+      "sha256": "bece91b3fa973a01f301446f700ce4cce57ff3d30445ab3d8e9007d758835ae3",
+      "git_blob_sha1": "4f5dda59fb1ed05ba249ca0353b4a69ca9fd56b3",
+      "bytes": 22332,
+      "size": [
+        103,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        125
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/crane.png",
+      "sha256": "67e34b292cc7221fa82fa858888da7ad878226a36ff7b374ccf7c768a1f6f6cf",
+      "git_blob_sha1": "bac84dcd2d55b20d0b0b9b82a7f4639b896fbe6b",
+      "bytes": 33326,
+      "size": [
+        150,
+        137
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        150,
+        137
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/direction_ring.png",
+      "sha256": "61d608d764df86b750de9b0dd55249617ff55fb26a764c8533dede6f1ef0c863",
+      "git_blob_sha1": "a7a2a2f73d747249df6a701703c51c7df4e7a348",
+      "bytes": 27174,
+      "size": [
+        136,
+        140
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        136,
+        140
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/earth_symbol.png",
+      "sha256": "6601f4ab5707498d3455e884ca878377b251d8a2148931b7a91c396d70e5f517",
+      "git_blob_sha1": "973d882e48d0d1f1d048734ba9484ca3cc9e5186",
+      "bytes": 17328,
+      "size": [
+        84,
+        94
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        84,
+        94
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/empty_state.png",
+      "sha256": "12e6b4a7732782b763d7ce197deb250419e8f21386d44dd12c2a46d1ea9d40f9",
+      "git_blob_sha1": "59e0d0a44ebf5792b071e9d248ee87adb7871b14",
+      "bytes": 64770,
+      "size": [
+        201,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        201,
+        167
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/error_state.png",
+      "sha256": "d80d91c229a92359297cc53b007959c54bbf359dc26d245c7b28942cfb277aed",
+      "git_blob_sha1": "b2dafb9bcf67715bcf3b6b1241383b2434f37d38",
+      "bytes": 60001,
+      "size": [
+        199,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        199,
+        167
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/fengshui_needle.png",
+      "sha256": "fa3897695d585be4c73b2e215cfd89248b6b4a21922d0c0f88d03e3b41a01496",
+      "git_blob_sha1": "d6a22e27f35741a8f5cfa84f7d98470d332df4a7",
+      "bytes": 10021,
+      "size": [
+        47,
+        156
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        47,
+        156
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/fire_symbol.png",
+      "sha256": "a190e4a3160d4ca5c558dfdbefe1f81de4bedc2aa12dde1e626715ff83c9b804",
+      "git_blob_sha1": "7f363d47df488bcc4d63e8f68cb86b88d44817da",
+      "bytes": 17357,
+      "size": [
+        84,
+        94
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        84,
+        94
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/floorplan_decor_only.png",
+      "sha256": "8e33275e6deefb6061e48a8c22dc6213bcf0ace38a545005dbeb8c082ef95bb6",
+      "git_blob_sha1": "53461704ace50492c8edde02c0560d8d26c96144",
+      "bytes": 39249,
+      "size": [
+        224,
+        143
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        224,
+        143
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/frame_glowing_ring.png",
+      "sha256": "801c490d01da10edf87a879463b95bbbe0344b5c790d257d557a2c6c2c46b9bb",
+      "git_blob_sha1": "f750adebffe629499bee9054e482eb40b6cdf856",
+      "bytes": 23311,
+      "size": [
+        104,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        104,
+        125
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/frame_gold_ring.png",
+      "sha256": "c247d3fcd3de66d5b5aec1aa020207436bc41b5f2c641095cb022c9919763916",
+      "git_blob_sha1": "232966cfda533842c9cbd66b11f8ed0c43442a6b",
+      "bytes": 21172,
+      "size": [
+        113,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        125
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/frame_lotus_ring.png",
+      "sha256": "ea8d4639335331c2e43ed5bdcce660c4c819534e12e1e2313d49be35bc68eca5",
+      "git_blob_sha1": "5e0ee2db6c9a87d4a54dd6ea628b01b99c593c53",
+      "bytes": 24749,
+      "size": [
+        107,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        107,
+        124
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/frame_wave_ring.png",
+      "sha256": "666d6946ca06080a055586de76c01eb1668d04dded2616ad863464ec0ff9922c",
+      "git_blob_sha1": "d9b31d70854191ec6b5eebdcae3c0b74648e1ed1",
+      "bytes": 24076,
+      "size": [
+        104,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        104,
+        125
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/gold_orbits.png",
+      "sha256": "ed14a9b369a9c18c1a102273f5978f0d84576853b5b5334c7147602ed4372f96",
+      "git_blob_sha1": "929ef1e318808bfdb459d0618f9d19dfe8943078",
+      "bytes": 41333,
+      "size": [
+        127,
+        196
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        127,
+        196
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/light_gold_sweep.png",
+      "sha256": "6d65d80a520260e8a62767dc42fd0ba57ae057ca03717e46095e61932b369199",
+      "git_blob_sha1": "f339ce964f37c5f7c1231477b42ec3e9a10e2bd8",
+      "bytes": 17198,
+      "size": [
+        204,
+        51
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        200,
+        51
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/light_lotus.png",
+      "sha256": "a9b244e2b3ea8b08a89ff943d31b803637d8bde4ef62d94247b921a74b858608",
+      "git_blob_sha1": "7fe8f672e5305b73396e0681ee4038fb1dd6c2c0",
+      "bytes": 12466,
+      "size": [
+        113,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        65
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/light_pillar.png",
+      "sha256": "16586f88db7cd6ab040cd09bb3f1d8bc5bc3c0c3af9ffab8f43319104c4057f7",
+      "git_blob_sha1": "fb5bfa15b1c4840f66c3b9f214c41aba75f87f8e",
+      "bytes": 13297,
+      "size": [
+        127,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        127,
+        65
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/light_purple_sweep.png",
+      "sha256": "e2bdb11edfa956761f9fa48dd215d6348e7cbc22e5bc908561cf530d4d5e95d7",
+      "git_blob_sha1": "88a37bbbe6a090bf54be03f75f0f719a64bffc28",
+      "bytes": 12975,
+      "size": [
+        156,
+        51
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        156,
+        51
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/loading_hourglass.png",
+      "sha256": "1b93b462bdeab7822d749757ae7eb235264b7703df81d2f2ca0c82a10964baf1",
+      "git_blob_sha1": "941f3e6fb15c4e2e0c660b4179ef5ecfbf9ef788",
+      "bytes": 30302,
+      "size": [
+        115,
+        118
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        118
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/metal_symbol.png",
+      "sha256": "84a2c517726a5852b985e98f28d8245860a6984c8378aa5079ad5d354a02bdb1",
+      "git_blob_sha1": "8bf4f31a93060fc1359ec5a751fd71906f789d45",
+      "bytes": 17687,
+      "size": [
+        83,
+        94
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        83,
+        94
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/mountain_blue.png",
+      "sha256": "e22370c9367805854f0b5d23f08278262284b59b262af4ffd82166e35f5927d6",
+      "git_blob_sha1": "10c3a5671f2803bcc83e6a04cc25bb5b98bdd1e4",
+      "bytes": 16066,
+      "size": [
+        162,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        162,
+        65
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/mountain_gold.png",
+      "sha256": "193293a736021b0fd333d84df59aebd6487d2eb469bae4b865d701b59d9fbd6a",
+      "git_blob_sha1": "4eddc4cf16ee3d28b4e283789552a31f02b57dc5",
+      "bytes": 18709,
+      "size": [
+        170,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        170,
+        65
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/offline_state.png",
+      "sha256": "44f39fe1067aff390789838412e9e22750e145e08e4a2800c6447687fbcfd382",
+      "git_blob_sha1": "61320f862a5224ba6853e3fb5d6ea1418b7de242",
+      "bytes": 67176,
+      "size": [
+        202,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        202,
+        167
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/onboarding_1.png",
+      "sha256": "7ce639004eba700272f1c17856c3209a060784652bcd17e449a0fcce4cab7d3a",
+      "git_blob_sha1": "53ba24796238dd9e98a6472b7fd0db6cb58191ad",
+      "bytes": 92115,
+      "size": [
+        170,
+        224
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        170,
+        224
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/onboarding_2.png",
+      "sha256": "445b03faa3cea57ff95da237c57a3dcfe2e17a00f894dfa9fb247594ab8fa1ca",
+      "git_blob_sha1": "db053b2cbe6f9ce169f30de3cea9629631345673",
+      "bytes": 57571,
+      "size": [
+        128,
+        224
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        128,
+        224
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/onboarding_3.png",
+      "sha256": "2390262e5898d54bfb7a3d8d8d271aa6a101d03be0c151a8e2ffb971a05ab720",
+      "git_blob_sha1": "8177c757614443026dcba19f3c0b212cae5a688d",
+      "bytes": 59576,
+      "size": [
+        129,
+        224
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        129,
+        224
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/onboarding_4.png",
+      "sha256": "ca9b5c3c00bb690121d012967e5ba7577e220af7318f7bf05a99ff80cf2803ee",
+      "git_blob_sha1": "ee8161f3d19342e557651a8a7138a57fc12ae1cf",
+      "bytes": 61465,
+      "size": [
+        134,
+        224
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        134,
+        224
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/onboarding_5.png",
+      "sha256": "f4441bed44080a53786e219e443e2bfd8708a1992621c574a66351d47cac344c",
+      "git_blob_sha1": "b6e8ed5212f82503bf9efa7840a9cde4b1d86d1f",
+      "bytes": 60813,
+      "size": [
+        130,
+        224
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        130,
+        224
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/palm_analysis.png",
+      "sha256": "03ee6f2118adb4dfa9875d53ef34eb2dfbd2f1113ef810dcb023184ca1e8144f",
+      "git_blob_sha1": "db3679c989df9d1dec0191b8ce20f2fc3fe4bddb",
+      "bytes": 61863,
+      "size": [
+        223,
+        142
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        223,
+        142
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/palm_camera_guide.png",
+      "sha256": "233f1f465ba28968871562e0f60597ac03d58e2c28147e71c5344a8ff952dd33",
+      "git_blob_sha1": "3f0621accce982781cc522c18ce42b74907be046",
+      "bytes": 37837,
+      "size": [
+        170,
+        154
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        170,
+        154
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/palm_left_outline.png",
+      "sha256": "a9f5776412d1e1310476046190e4ad5258a64abbd145a3e97966a3b40dba5644",
+      "git_blob_sha1": "cb843e69eda82eb2e4d26efb404602b678350ec9",
+      "bytes": 25407,
+      "size": [
+        107,
+        137
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        107,
+        137
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/palm_right_outline.png",
+      "sha256": "07a4c6586f7e469b84331a750dda9dc9e6cd5fc44a4b935814f233e629bcfa0e",
+      "git_blob_sha1": "37be9193ca0c6e899342c43cc5ab083ba4acdd9a",
+      "bytes": 23782,
+      "size": [
+        97,
+        137
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        97,
+        137
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/permission_state.png",
+      "sha256": "e733ba8a4e2d2d3a0d8f2aa04b9ca808e4c67050acf1230cb1bbded7e55fc202",
+      "git_blob_sha1": "d752b61f9e5e7735f7158509bc678300a86aed99",
+      "bytes": 73624,
+      "size": [
+        220,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        220,
+        167
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/plum_branch.png",
+      "sha256": "8b410001de93342effce88bfa4f58eb4b41088edfc5c011bf11970669391d880",
+      "git_blob_sha1": "1461b3315761b84932a155b0ee934339d9528e48",
+      "bytes": 50579,
+      "size": [
+        209,
+        136
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        209,
+        136
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/poster_1.png",
+      "sha256": "68a048240dd925669d0e4e00a1ec91b429bbe6a761831d8c5e69453195e98dbf",
+      "git_blob_sha1": "8fdccdbecc2f518304e1834ae59c06d3cdf7fcf2",
+      "bytes": 35807,
+      "size": [
+        93,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        93,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/poster_2.png",
+      "sha256": "d4e8f08acfcd7b26be165f0bb8c98df59982248d0c7444b3ef36be959517a9e3",
+      "git_blob_sha1": "9310b8df233b6d490ded364344c3618de9625a74",
+      "bytes": 37624,
+      "size": [
+        91,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        91,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/poster_3.png",
+      "sha256": "cec2df3bef6ce37696d783e8cb48abf46d571a8b9c523e66cc9939ff35714221",
+      "git_blob_sha1": "aec76ef4e5ba594c2b0826891747ac5ad62df445",
+      "bytes": 38715,
+      "size": [
+        95,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        95,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/poster_4.png",
+      "sha256": "8886d7893d718cddd0ba0f27bb0fd46c1f1eea34f6e4a8f03ecaf304c5c9f162",
+      "git_blob_sha1": "faec1a30058c17774e597e62940a755a1a799458",
+      "bytes": 42320,
+      "size": [
+        102,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/poster_5.png",
+      "sha256": "fa5ee103fc3d48329316f114c6b716bc2ec6b8d8300566c1addcefbb13d1dad5",
+      "git_blob_sha1": "5f43e2b1123470a1468e1ea50bbc7997fa63ecc7",
+      "bytes": 35731,
+      "size": [
+        102,
+        173
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        173
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/qimen_blank_grid.png",
+      "sha256": "7a1ec9278a12fff97c7055b8d3a5887c9d97cf1228972755385473288bb833ca",
+      "git_blob_sha1": "040f9d3c20ce0f2a4aa12bcf1c420f82c4f85c3a",
+      "bytes": 67746,
+      "size": [
+        213,
+        181
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        213,
+        181
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/qimen_dragon.png",
+      "sha256": "767d98c197701415201103fa49d3d907b7825942c29f6ac0b9ec3539ec4e64e9",
+      "git_blob_sha1": "2b21a2853e7bdf691d2fe06d7f5654bc4c53d8ae",
+      "bytes": 101503,
+      "size": [
+        268,
+        164
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        268,
+        164
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/qimen_strategist.png",
+      "sha256": "5bf576896220328664f9256752580145a5ee672b78fa55270a7c0b3d2c6374f5",
+      "git_blob_sha1": "43a2c81d9437c81a480a134248fe82d3ac553e59",
+      "bytes": 71694,
+      "size": [
+        191,
+        175
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        191,
+        175
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/star_disc.png",
+      "sha256": "ef09d3b569127be7097b2be8e7cc52294bf1726a87a7b2dd10f7b788d91b6dc2",
+      "git_blob_sha1": "07721926ca2a3b7bad778bb1bd24be2224efaa6d",
+      "bytes": 20946,
+      "size": [
+        99,
+        101
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        99,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/success_state.png",
+      "sha256": "1d90bb9d15ae302a4c0d3f2939928b658220e2f74bab33e3e130cceccec5dc4a",
+      "git_blob_sha1": "4294d0d6ed5726c0136cbbea5106b9aeea3d3285",
+      "bytes": 28586,
+      "size": [
+        118,
+        118
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        118,
+        118
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/water_symbol.png",
+      "sha256": "6eda3311b1751cbf59cc897dc827c571351b5cb1a272d1e877d191739ba9824c",
+      "git_blob_sha1": "552cb93c88ea1181fd0f32ea18dd4d2494205a14",
+      "bytes": 17848,
+      "size": [
+        81,
+        94
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        81,
+        94
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/waterfall_panorama.png",
+      "sha256": "81399551e02e0baaf4d809f4dcbd0bf48a375cf93d60109ff7d288ef3d1ad133",
+      "git_blob_sha1": "e607cd15fdbcdd53cdda7c1fa926712e60805b87",
+      "bytes": 122939,
+      "size": [
+        454,
+        134
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        454,
+        134
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/wave_blue.png",
+      "sha256": "4bc98a24aa9e8c12108d1f8fd5e5ed80d821dc56ff8d893694199c35adc419c4",
+      "git_blob_sha1": "6fd1c07bdf28d8f9245ac3433f69f21c58957b58",
+      "bytes": 17238,
+      "size": [
+        173,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        173,
+        65
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/wood_symbol.png",
+      "sha256": "0a5864163e1a6bf57ccbab01fe50a200762a1b007717348ef1dc629266a9897a",
+      "git_blob_sha1": "e0c998987574845f680297effd17e3b6918e04f2",
+      "bytes": 18315,
+      "size": [
+        85,
+        94
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        85,
+        94
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ziwei_blank_wheel.png",
+      "sha256": "6ec9863be91afd0b536947de25de8b4551d6d87f749d84ac3abf622cd5493a1d",
+      "git_blob_sha1": "f76072bcc542d499682bf5d12b65b5f3b1f62c75",
+      "bytes": 83849,
+      "size": [
+        210,
+        208
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        210,
+        208
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ziwei_galaxy.png",
+      "sha256": "7b719e2252c514d2c03a2802e525d57e65a069524403868cc82b3ad92ce42cf2",
+      "git_blob_sha1": "d7ffc016528c73f0d06ee077da3d38a01d8dc896",
+      "bytes": 73036,
+      "size": [
+        220,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        220,
+        167
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "cropped-candidates/ziwei_palace.png",
+      "sha256": "feeb423dd8e2b2989f258fb6f75f91dae8b5a25aed09e10f74664ded48335501",
+      "git_blob_sha1": "b62355a44b9fbd3fd04cf40467b5ca89a7993734",
+      "bytes": 81926,
+      "size": [
+        271,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        271,
+        167
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "final-art/fengshui_ai.png",
+      "sha256": "0347bf753db49bbff8c8ab050d93689fcd59285db7fce4d5a52e52e7e6bb9d76",
+      "git_blob_sha1": "7eb8532c965c91f663541fb40093f01ae555a947",
+      "bytes": 3198203,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_final_art_07.zip"
+    },
+    {
+      "path": "final-art/home.png",
+      "sha256": "ddd1efbff38b863cd6896baf5c6ece7e489a04f0b0e2a0138f3b933eca2729aa",
+      "git_blob_sha1": "5d53ff6378c5d4b36732c174ccbcbe53fd3e7e4d",
+      "bytes": 2742304,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_final_art_07.zip"
+    },
+    {
+      "path": "final-art/icon_alternative.png",
+      "sha256": "e768f9c2abfdc734c7b7a953336c404f6084c7647cc05885a9a3b054af7343c9",
+      "git_blob_sha1": "dc9c5f5cc4a69084c0ae2d4a853592123d1e1645",
+      "bytes": 2587774,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1254,
+        1254
+      ],
+      "source_zip": "Xuanli_Muse_final_art_07.zip"
+    },
+    {
+      "path": "final-art/qimen.png",
+      "sha256": "5a9aa4cd097ca2d0dc4f4babef18e101c5ca5234602a1cd3bf0e84261390300b",
+      "git_blob_sha1": "ab621433da7e902d0a6002a0fd1b4e63bfcaf0e5",
+      "bytes": 3168459,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_final_art_07.zip"
+    },
+    {
+      "path": "final-art/ziwei.png",
+      "sha256": "2a1879892a36087508a7e22ca0e7d7daff0874a73449b7fd5325fc2d0c9599c4",
+      "git_blob_sha1": "b52b7eb2f6416b77e4971b3cdda9e9eb018e612c",
+      "bytes": 3086139,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_final_art_07.zip"
+    },
+    {
+      "path": "latest-atlases/auxiliary.png",
+      "sha256": "abba8d8638a1c00ac96ac466ea27a7516a6d7d3c471c4813d7b6605b0c9a24c7",
+      "git_blob_sha1": "470d1d6876ff089312060d5ef8e93e9c903f3128",
+      "bytes": 2717694,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "latest-atlases/bazi.png",
+      "sha256": "c2cfdebe708b8858014cc6c2287912bbf58691f1542fadd87009131a192b9957",
+      "git_blob_sha1": "63670f4f6668027af1d4995864a6999eb4588d4a",
+      "bytes": 3013103,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "latest-atlases/fengshui.png",
+      "sha256": "ed96ec639f727e754b080187002225c56b60daf22aac9b28f6a04e87776ae184",
+      "git_blob_sha1": "92eb58399e898950efdaed015308a562f5c52510",
+      "bytes": 2660247,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "latest-atlases/home.png",
+      "sha256": "16698cf3d4af794cb692a3a54608b893513819c42a722d485f62afb6375af2ea",
+      "git_blob_sha1": "67681cf55913bd5ad67d961298fc506723b7d27e",
+      "bytes": 2800520,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "latest-atlases/qimen.png",
+      "sha256": "13137ba82deb0d637d41bbb1059ba849042126e9b05aace3e3040cd9143b99ea",
+      "git_blob_sha1": "ea8411f1087a3d3ec09f099042182ddbede75d46",
+      "bytes": 2920201,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_02_of_04.zip"
+    },
+    {
+      "path": "latest-atlases/ziwei.png",
+      "sha256": "3c378bbd259efef61b5f00a5623eae2afc4824a63daf8d30368091cc3a5160a0",
+      "git_blob_sha1": "362fa5d1feef6b368933a8606e4a6050fde0cfc9",
+      "bytes": 3386231,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "precision/independent/ai/cloud_download.png",
+      "sha256": "59175872fab192d576f35931162b99471d38e030f6d862f4e3b48af002a433b4",
+      "git_blob_sha1": "68a310d0d5f5b8c8662771f0cfff259ce607a17c",
+      "bytes": 4985,
+      "size": [
+        60,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        56,
+        43
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/cloud_sync.png",
+      "sha256": "b916bc9d14ba897659789d04f84d7357cfde495c6409f2c7aa3110a90d9a6fb2",
+      "git_blob_sha1": "fe4773fba81db294a44dbef4092379c7b179f168",
+      "bytes": 4198,
+      "size": [
+        48,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        41,
+        40
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/cloud_upload.png",
+      "sha256": "8d6f14ab45582d75cf83a2ba510e5b90d4f64840be67d35050259269be2a8b53",
+      "git_blob_sha1": "36c3822cc8d742fe344bc1213c9ec2c606e88e71",
+      "bytes": 4999,
+      "size": [
+        61,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        53,
+        40
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/knowledge_graph.png",
+      "sha256": "30706c0d38fe655a565f7d8b318e75047dfd5e79693409a12e8ef9fdc2cc7a82",
+      "git_blob_sha1": "d9dd65f696160bc3e86da3b1511023e3a86490bf",
+      "bytes": 18317,
+      "size": [
+        108,
+        93
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        104,
+        88
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_chip.png",
+      "sha256": "1bafc92d8456e0dee8c6ffb5e78a827e6cba2bd1568282ff1a0a978e25c5dc23",
+      "git_blob_sha1": "ba99657b9a49b4acdfb8c712da4438677401a671",
+      "bytes": 19885,
+      "size": [
+        125,
+        101
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        117,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_cube.png",
+      "sha256": "5a2e7f2334cf01d12cd4c749944b4a9a966bd982905322b3f8ed03c224c141f3",
+      "git_blob_sha1": "0f5f29f4ef900359671176e9b0aada3632aaae0d",
+      "bytes": 17457,
+      "size": [
+        100,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        90,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_download.png",
+      "sha256": "b4c4e0db2bf59716393a033bffff5547f9ed474db795547f56c241099ed323a8",
+      "git_blob_sha1": "4628357deead06d50e49d99bfc85f35c9d5452df",
+      "bytes": 7279,
+      "size": [
+        64,
+        66
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        54,
+        59
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_import.png",
+      "sha256": "9afacbe8331dd27a6f6366cc9eda0154d860c49d65d9246330f91dd1f5d487c6",
+      "git_blob_sha1": "92acbe16c9bfc34d08f00ca985f12d46087963e1",
+      "bytes": 7186,
+      "size": [
+        66,
+        66
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        55,
+        56
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_layers.png",
+      "sha256": "5b6c4818ec3afa21a1382ed23ab58f39c379f3a991d0bed15f50dd97fc90898c",
+      "git_blob_sha1": "2d7df6c058d967bdcdaf6d7077268d53ca7af68f",
+      "bytes": 19498,
+      "size": [
+        101,
+        104
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        86,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_refresh.png",
+      "sha256": "dbbc7ef0c6fe88f194b3c3cb77b2b5771a4dad64cec467d7e40b034fc43f1cfb",
+      "git_blob_sha1": "c38baab282adc8d9f0456ad1442ae1988fcb830a",
+      "bytes": 7488,
+      "size": [
+        66,
+        66
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        53,
+        57
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_security.png",
+      "sha256": "2682b48d50bcfe0fc11a8a846da3e5d1810a9ede5c4bf9870971beff28894d27",
+      "git_blob_sha1": "784eb614e4e89ffdf49a6b602231da29695dd347",
+      "bytes": 5896,
+      "size": [
+        56,
+        66
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        42,
+        52
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_success.png",
+      "sha256": "cddb48c11cebac22734f09a3c5ff1f3b199b42e5f28d0fb73f42c72cdc3edb1d",
+      "git_blob_sha1": "eac2b6bbbe00ddc8bcfc7fbb7c61808bc6ce7bf5",
+      "bytes": 6376,
+      "size": [
+        60,
+        66
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        51,
+        53
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_taiji_chip.png",
+      "sha256": "f1f542ea8e31b2af786ed1bda751b5e95f8dfc44e17ea787a377cd6534388643",
+      "git_blob_sha1": "853b6d4a1703a8f716484f583666a9947bf23768",
+      "bytes": 16972,
+      "size": [
+        101,
+        102
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        84,
+        82
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ai/model_upload.png",
+      "sha256": "e4e57ecd58dbb905cbb9db9cb1f811c997af156e7928e98b5d62978ef24e4380",
+      "git_blob_sha1": "7d583faea58b530e9465578619713e111049f2eb",
+      "bytes": 7329,
+      "size": [
+        68,
+        66
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        53,
+        59
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/five_elements_center.png",
+      "sha256": "92519d1407f35018edb8a59d8f40ef43e39d05dce260bbc8f27a646657b0ac25",
+      "git_blob_sha1": "ee869d17264badfcd4772ef8e2a0e05ddc7de1ce",
+      "bytes": 11111,
+      "size": [
+        78,
+        80
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        74,
+        73
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/five_elements_ring_decorative.png",
+      "sha256": "22944d83e001dd1f8993575df8f049843c8e929e05371a6cb65bd199b78f524b",
+      "git_blob_sha1": "882cbf59e6e4174954c24a656751d655fcc5b60b",
+      "bytes": 16063,
+      "size": [
+        102,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        98,
+        96
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/four_pillars_blank.png",
+      "sha256": "1bc4aefd4f6d2538f4c864f0338e60941e7d9083e71d0450e56892417e5d2588",
+      "git_blob_sha1": "2260d01590300632bc3003fd2bd6503de9645942",
+      "bytes": 115158,
+      "size": [
+        428,
+        181
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        419,
+        174
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/jade_panel.png",
+      "sha256": "80f0ab27cacfea7edd6c626e0e683a9997a3d169e27c22eba626534deee41a5f",
+      "git_blob_sha1": "a8ae9604b86090797271e90483fde3a972bffcb2",
+      "bytes": 80354,
+      "size": [
+        315,
+        156
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        304,
+        149
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/paper_cloud_panel.png",
+      "sha256": "f29fdf3ac28d6b92ce13e7b0e102f33ff247fff8f3b34a1a49e47d1b000257a0",
+      "git_blob_sha1": "cc9fef1181e4d5dcac397879e2d136450a0eb3ea",
+      "bytes": 58321,
+      "size": [
+        258,
+        156
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        247,
+        147
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/paper_landscape_panel.png",
+      "sha256": "6fcc091f6278dd2c247103a7f48b0b61f9f19c1f2a9b8377b34cb0b0aa697ffb",
+      "git_blob_sha1": "973f0b99d1755eabb30c77e4cb09b4991ce0123d",
+      "bytes": 79488,
+      "size": [
+        302,
+        156
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        294,
+        149
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/bazi/strength_partial_fill_reference.png",
+      "sha256": "ce0b7492b351840fdeb32f89763e0aa6c8cabe66b7b6842ff1916388c50d7eb0",
+      "git_blob_sha1": "9ba8a5f723e0a3bce9bafebc56154696ad4a22bd",
+      "bytes": 9995,
+      "size": [
+        234,
+        33
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        222,
+        29
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/check_disabled.png",
+      "sha256": "5f35db788d9b9f4fd46a027fa851c44c93e7532e80a3447b3de2fa513f4e22b0",
+      "git_blob_sha1": "bbda67d014c57d3a5be0ec4452503bda483951b6",
+      "bytes": 1864,
+      "size": [
+        41,
+        42
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        29,
+        31
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/check_empty.png",
+      "sha256": "69711e8031cc3c880e506d0f89b4bdb4abce3128fd80512f7ecb5c594d7f03ad",
+      "git_blob_sha1": "89b5ff26812ab501b9ce524cb362dab04821260e",
+      "bytes": 2236,
+      "size": [
+        41,
+        42
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        32,
+        30
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/check_error.png",
+      "sha256": "1620e35fb269dd619001dbf70463183744e36249e9178b9a66d2af0d9af4c9f3",
+      "git_blob_sha1": "88340d28c9f506fda046412f50e39dcf7e52c78b",
+      "bytes": 2634,
+      "size": [
+        42,
+        42
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        31,
+        30
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/check_gold.png",
+      "sha256": "424c2057f32e8635eb5e072f9fc4277281d51b10deaefb602b367faa1e13f6a3",
+      "git_blob_sha1": "41ff5cef5044d5268ebd1b81efe913339bad53d0",
+      "bytes": 3652,
+      "size": [
+        41,
+        42
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        37,
+        38
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/check_green.png",
+      "sha256": "d15e569c5190d42ce355253ec4d151d11fac0766f39ff5337e7fb758c94d6b7e",
+      "git_blob_sha1": "4d47fcc2b2b10c6183ee2a58b2fe179db6e204a8",
+      "bytes": 2559,
+      "size": [
+        40,
+        42
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        30,
+        30
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/check_minus.png",
+      "sha256": "093821785e832d17ee9e945fa3ed3fb16a81caa40e113a9df77b4e91eeed9e2e",
+      "git_blob_sha1": "9931e7aaca24956b431a63305257b1bf127f2a9b",
+      "bytes": 2028,
+      "size": [
+        43,
+        42
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        30,
+        30
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/compass_rose.png",
+      "sha256": "e88f494fe0dab4508808a53d5a7ad2b8a6ff7d6cc5fe1685a21c4969b4080f4e",
+      "git_blob_sha1": "f34d23ad6bcada99584241588bdafe1f36254652",
+      "bytes": 26356,
+      "size": [
+        114,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        104,
+        107
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/floorplan_grid_icon.png",
+      "sha256": "51e9e516317e3b06a4771aa161f33872724caf2a35f519aabd0e431432d9cafd",
+      "git_blob_sha1": "e1ab1e7b4d17b3baaae5143d8e8690c5a48728ca",
+      "bytes": 17637,
+      "size": [
+        176,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        155,
+        139
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/floorplan_nine_decor.png",
+      "sha256": "481ac08db4072d484cded6c3ebd2e0c627d7555653d85e300b4005aa9bbf485f",
+      "git_blob_sha1": "5699cf90af00b5fa3a9c20e5b0034069b5190b4f",
+      "bytes": 12098,
+      "size": [
+        166,
+        144
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        149,
+        127
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/floorplan_outline_icon.png",
+      "sha256": "4dd92d5a6c28bab1e245551059596e220b85749f11dd5baea9ea2e36fb1fbe0c",
+      "git_blob_sha1": "347de62434dfbe5c1ccdcc3dff76363603a6398f",
+      "bytes": 9904,
+      "size": [
+        175,
+        143
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        159,
+        136
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/jade_button.png",
+      "sha256": "7cfeedb016cb91a5d751fe1090f7bb24840f063d908294d562d88f0eeea3cc6b",
+      "git_blob_sha1": "3a0d51a4172fcd72be1fc5109f1377bda162aaa0",
+      "bytes": 8190,
+      "size": [
+        118,
+        47
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        109,
+        40
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/jade_button_ornate.png",
+      "sha256": "6369d9537bfc1085885b456c080be2550d46f70ff4582fb56ce6c0b9c06a6635",
+      "git_blob_sha1": "9138d613040d86c1e47f9ea8cc51dfc04a67dd5e",
+      "bytes": 13812,
+      "size": [
+        128,
+        56
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        123,
+        50
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/needle_gold.png",
+      "sha256": "a5f619def9c055c87f97b6a411c8bba3ea755780bfdd57370649474975ec9c98",
+      "git_blob_sha1": "0786f224d2ee5b11b6033d76efdabc06810b7858",
+      "bytes": 5004,
+      "size": [
+        36,
+        139
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        26,
+        133
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/needle_red.png",
+      "sha256": "e95d97c0e9c6278ff91e4806232cd0f56da247e36fb1923c47b35a9e4143ca77",
+      "git_blob_sha1": "27075f1b9d0b1244093bbc2653f561cb65b3e357",
+      "bytes": 4570,
+      "size": [
+        45,
+        139
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        35,
+        134
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/paper_button.png",
+      "sha256": "4ee164b5a7b8d541bfde5d98bd8b929aad950c38f8b37d5e051baf0201034c6e",
+      "git_blob_sha1": "e1b4ea6ebff24202ed83fa3543ef1d3dc6642f16",
+      "bytes": 8291,
+      "size": [
+        127,
+        47
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        43
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/paper_button_ornate.png",
+      "sha256": "cdd42d1fca7334242cd7e5c96bca24481dc3908c1a1ad1c6dbc6b2e06512759a",
+      "git_blob_sha1": "b05d91e33d0bb330e84b8db01951e2313c7c847f",
+      "bytes": 11368,
+      "size": [
+        125,
+        56
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        121,
+        51
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/red_button.png",
+      "sha256": "8ef52b63082dc8fa5fc2fd611ec4c7105dddc4e3c2467ed673819bba9b0e1ac1",
+      "git_blob_sha1": "a39a0e485836fcb1c694f21f71e31836ebad8ead",
+      "bytes": 8571,
+      "size": [
+        128,
+        47
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        39
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/fengshui/red_button_ornate.png",
+      "sha256": "dab96551b69310fbe9bb89daab42770355b174c62f126b9889f792ca71fde0dc",
+      "git_blob_sha1": "c0b066d78593aa9fa3482ee8fa3f074c2ac490dd",
+      "bytes": 11941,
+      "size": [
+        128,
+        56
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        124,
+        49
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/motif_armillary_card.png",
+      "sha256": "6edc51f290238f9b0a38deebda2fd1ad63a8e1298024166c323d3d6337e3c4d6",
+      "git_blob_sha1": "de7f864ec333bea020f3624fd6da383d0ce1a22e",
+      "bytes": 78135,
+      "size": [
+        209,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        202,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/motif_books_card.png",
+      "sha256": "6c3217eae0e01a54ddf26d4b3b686e12fccfef5e718970bd3fabd0aec509fc5b",
+      "git_blob_sha1": "d45a0f3ee8c38e6de07177b69da6d6a15f32a299",
+      "bytes": 70694,
+      "size": [
+        193,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        183,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/motif_lotus_lantern_card.png",
+      "sha256": "721b329dac91467d342ee1295c07df3d3f15d11e5e3b9fa23e84af1229772009",
+      "git_blob_sha1": "e50b5ef9460510a1e7ad5cfe4617dc32ff0de1d3",
+      "bytes": 66646,
+      "size": [
+        186,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        177,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/motif_plum_card.png",
+      "sha256": "37a6460a7ed62110c8a27ce2483e7d939ef06629630698d4dbb2a166bd6abc7d",
+      "git_blob_sha1": "83a20ab7796488ecfd167a9765a66514d27ef8ae",
+      "bytes": 65847,
+      "size": [
+        191,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        187,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/theme_general.png",
+      "sha256": "d556497d2bd90caa9c23645ab839307277c59f2b6f710f5c5bf4c9f7920db8c8",
+      "git_blob_sha1": "38b21278f107f2817460b9cd92098cd75a4f92d1",
+      "bytes": 85085,
+      "size": [
+        232,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        218,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/theme_personal_chart.png",
+      "sha256": "16e4e6af5a695c80c74026aee9a825b5090103e3d58f044c216537842420f6e0",
+      "git_blob_sha1": "9503d35bffdfb1f990e26ef6aa5aec6f88585a40",
+      "bytes": 78071,
+      "size": [
+        212,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        205,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/home/theme_wellness.png",
+      "sha256": "cb894eae3bc9b0d9aeb32bb1c35750f0ca50ea4ce73f50464a4a0f585726b0b0",
+      "git_blob_sha1": "c6d0ef70e97693333e610fb13b09b0b905e70264",
+      "bytes": 80132,
+      "size": [
+        218,
+        168
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        208,
+        158
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/palm/left_palm_guide.png",
+      "sha256": "deb3737d98004e4f6f0b274d85dae9e04696ddf8491724cbdbf1037a6a84eb3c",
+      "git_blob_sha1": "d2d375cd820466dfaa144c42073041f54a27a83d",
+      "bytes": 21971,
+      "size": [
+        99,
+        155
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        88,
+        146
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/palm/palm_line_outline.png",
+      "sha256": "e9d50d4f8ac59a7b01b76ceac1009fe721c44a924ce7d86762dbce4df3b5ec83",
+      "git_blob_sha1": "1b5124447afed1b13e92ca86a9886123eacf5220",
+      "bytes": 13934,
+      "size": [
+        101,
+        146
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        86,
+        127
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/palm/palm_lines_decor.png",
+      "sha256": "efa5d73a214918fbbc63833787b9bb88e498d228517f3ad23c519445969b15e8",
+      "git_blob_sha1": "d1714715e575b1d77432bb4a1fec4608182da929",
+      "bytes": 7139,
+      "size": [
+        88,
+        154
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        77,
+        141
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/palm/right_palm_guide.png",
+      "sha256": "c246de3d089c2458c0c6d679935e1e26773ea402c1794a67f13eb36a8e69b75e",
+      "git_blob_sha1": "80748ad59d59673095dda0ce280e82f41bc2276a",
+      "bytes": 20026,
+      "size": [
+        97,
+        155
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        90,
+        140
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/avatar_empty.png",
+      "sha256": "b739ff5042dd47e29bc65680b713e130a02df9a85877fd30ceccfdde6e282429",
+      "git_blob_sha1": "cb97a75e24b3c11c0fecdb7d71c1b4c8361a6dc7",
+      "bytes": 10479,
+      "size": [
+        83,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/avatar_female.png",
+      "sha256": "8bb8f70e8ed8505dca1f5600ad7a50c9e0525b7956b75fcf8b9e8dee6a8a4b61",
+      "git_blob_sha1": "23025b0b5b3ea5e2487b7bd57bd427f42bbcd9c2",
+      "bytes": 15063,
+      "size": [
+        83,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/avatar_male.png",
+      "sha256": "d4a8ed721a5ef422c6b820d7db61a1ff51133499be09bca06a59dedbe39fe63f",
+      "git_blob_sha1": "60ea910cefe7f65d9331e7a250f310e498325c21",
+      "bytes": 14069,
+      "size": [
+        83,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/avatar_moon.png",
+      "sha256": "4cb3e24cbe3d9ef3c6e84a5aed491d037082c6bff90d34e6d910be2387d9cadb",
+      "git_blob_sha1": "fff18e886fe70a9aaa5b12d10d0d999de4531340",
+      "bytes": 12993,
+      "size": [
+        83,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        75
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/avatar_mountains.png",
+      "sha256": "8d1ff724b1b7fab49d060f9e486ee20485e6e415c4a1870cb31ff0f404d17cbb",
+      "git_blob_sha1": "fa27127f116b53da7c7a601627826bb9cee03c8c",
+      "bytes": 12568,
+      "size": [
+        83,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        76,
+        76
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/avatar_sun.png",
+      "sha256": "432b4d3ad6824d1afb6dcbc810c4feb25e43ba7621f73ec27a0bf638452fa787",
+      "git_blob_sha1": "3774e6c4e2ae3dfc07e4e5390ab8166ffd3fd772",
+      "bytes": 12945,
+      "size": [
+        83,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        79,
+        76
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/profile_blank_1.png",
+      "sha256": "6b219773b5502b01abcd9a4ffb3dff307924ed0c59b59d848d97d00825227fd7",
+      "git_blob_sha1": "ae384c8a94ac2d40d69777d2a9de4430456299cb",
+      "bytes": 27314,
+      "size": [
+        129,
+        118
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        123,
+        112
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/profile_blank_2.png",
+      "sha256": "01808c67b2f5478baf498db3ea4d31cf7b32a28befdba7420fa825d48d60d190",
+      "git_blob_sha1": "59e5bf60aa9a14b0a694206162525fb9474f07c1",
+      "bytes": 27308,
+      "size": [
+        131,
+        118
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        126,
+        113
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/profiles/profile_blank_3.png",
+      "sha256": "6c0aca173aea90a52ebe5a1aebab364e85b17eb88b2ce288d5a3cae6edcadc14",
+      "git_blob_sha1": "49c8273437d7b1025ca792055ff165978c00997a",
+      "bytes": 33001,
+      "size": [
+        148,
+        118
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        142,
+        111
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/button_jade.png",
+      "sha256": "0cf1f8b82441f9c3adaa8d476cab8a11d1a2f54ef94e5e4861d54d411e464f17",
+      "git_blob_sha1": "ca0d82a862308f802c49820287809f593db1eae7",
+      "bytes": 10199,
+      "size": [
+        120,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        112,
+        51
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/button_paper.png",
+      "sha256": "edac8f4a5d943b76a162b410c115607f4a5b0ee9a87146e094a728913a4a1c72",
+      "git_blob_sha1": "965f230c1eea452ffd17a79ba617a48f75f16016",
+      "bytes": 8952,
+      "size": [
+        112,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        50
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/button_paper_alt.png",
+      "sha256": "077384aa145512b29ea91046604f814ef2e49b40da67e79ab1c4a8f7f8d1772b",
+      "git_blob_sha1": "08cecce52b5537ef0eb127f982230174d2c29ff8",
+      "bytes": 8954,
+      "size": [
+        107,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        51
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/button_red.png",
+      "sha256": "3854f49cc0ae9fcbc7167b070a368d06b7109a4895e4c88cbdfae94d04baa6be",
+      "git_blob_sha1": "30218d5af8a34853ac93189e3e5f13bb25704c22",
+      "bytes": 10235,
+      "size": [
+        122,
+        58
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        113,
+        50
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/center_taiji.png",
+      "sha256": "33dc22fe1763570e11da0d93139c804e49ef8e7057cd78203b29a38f87f82644",
+      "git_blob_sha1": "c07ebd6e540f2af5c1cb2e1ff7da837fb1c2d85d",
+      "bytes": 22922,
+      "size": [
+        115,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        111,
+        109
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_fire_ring.png",
+      "sha256": "c8b5d7f31cd83548c51dc68f83f568d95aad00c07dc3940ad5f30c3b26247146",
+      "git_blob_sha1": "34e02007633d4ef5b7d67b611e7e39d46ae67575",
+      "bytes": 58226,
+      "size": [
+        189,
+        170
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        185,
+        160
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_horizontal.png",
+      "sha256": "89759eb92bfe357af4a7682699a143c723d7749477c8711664908bbc0357b1ad",
+      "git_blob_sha1": "495f90e2074ca08db0291564c13a232f0a69f5ce",
+      "bytes": 14259,
+      "size": [
+        232,
+        53
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        228,
+        48
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_particles.png",
+      "sha256": "6a82bc3b89b6e67e726972cae7e76b72fef43139ad132de8778503477f078e9b",
+      "git_blob_sha1": "92adce74182ebc24f52869b769b9b9467223f07c",
+      "bytes": 16200,
+      "size": [
+        188,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        171,
+        64
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_pillar.png",
+      "sha256": "b49e348ba1b34afd9f1bed96dc31679d741c8cfc1234fc08a9ce2ad62c96de36",
+      "git_blob_sha1": "727aedf52e9f84697909aa038f65078dbd51a30f",
+      "bytes": 38007,
+      "size": [
+        119,
+        220
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        106,
+        203
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_pillar_ring.png",
+      "sha256": "b2cb7e3e424d7e7f3f77e21c4dd71680af7eba851ffc5060c80c69eaf84e7e76",
+      "git_blob_sha1": "7fe9e2f3d1a508e8579d25d39d18e796b0c7299f",
+      "bytes": 48406,
+      "size": [
+        196,
+        177
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        191,
+        164
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_star.png",
+      "sha256": "211ef8cd9085e1fed70700aa99b28cee77115e841c9149cf37c902fd9e41c21b",
+      "git_blob_sha1": "572d618c9fb458639ed78efe6cf6377821f76bca",
+      "bytes": 9647,
+      "size": [
+        176,
+        76
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        164,
+        61
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_sweep.png",
+      "sha256": "205e39e9c57f9924b6c28269bb1dec4e1bd888247a0a9ff66fe2397a544454a5",
+      "git_blob_sha1": "4420f00912467fe6893a9d0d6090c197d6171d09",
+      "bytes": 39528,
+      "size": [
+        237,
+        163
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        211,
+        143
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_twin_pillar.png",
+      "sha256": "8d9b0459e704cf7bb952bce8168998f1b72cff0ad8734c8fe12944bb93a01cea",
+      "git_blob_sha1": "7d315584fd48db26d278bd6c38abed631a563659",
+      "bytes": 22281,
+      "size": [
+        141,
+        150
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        130,
+        131
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/fx_vortex.png",
+      "sha256": "1bf0fa24e37903419c4af4a13d0ac5755cf15d106e4f249d0ee9ccd9f944b0bb",
+      "git_blob_sha1": "d5c97cac1cc9b1023e388274858f6dcb7656864e",
+      "bytes": 59782,
+      "size": [
+        193,
+        169
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        182,
+        154
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/gold_dragon.png",
+      "sha256": "6413f3ce46848f4963bf0564273ef77a37de5ea148f5910742d75833e022c882",
+      "git_blob_sha1": "886c603998c9f91f7a4e72a371e7dcdabf2cfb05",
+      "bytes": 305736,
+      "size": [
+        520,
+        329
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        511,
+        318
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/mountain_footer.png",
+      "sha256": "b5a612ce9fbb4468204071249a777e3ded81c6d5848dbbb221e3ec7c1403cedb",
+      "git_blob_sha1": "79a93a59c8b0cb89ab1f4d7c5ab065f1c718f677",
+      "bytes": 59109,
+      "size": [
+        303,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        299,
+        104
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/nine_grid_blank.png",
+      "sha256": "d6099151dcb9880e71f04c380fc0d37210c0832d1b72161dabea7c2d307f70e7",
+      "git_blob_sha1": "d36dc5fcf24e5aadfaccef24a2fe11ad5297a135",
+      "bytes": 123762,
+      "size": [
+        266,
+        270
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        259,
+        259
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/nine_grid_dark_decorative.png",
+      "sha256": "d7793c77437015988dd32cf6948fdea7f6926e78bacfe7a4789c54470e77b6a4",
+      "git_blob_sha1": "c6bcbfd811ed2722c98ab58df109b23ec49d671e",
+      "bytes": 140093,
+      "size": [
+        266,
+        258
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        256,
+        251
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/nine_grid_decorative_center.png",
+      "sha256": "abe151f07e760f93bc97b813c576631dd412fb3e914e58ad2976b6e6a3dac528",
+      "git_blob_sha1": "3bba3780b9fa83ab4e42e744da8a924cef08c72b",
+      "bytes": 127807,
+      "size": [
+        266,
+        270
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        258,
+        258
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/nine_grid_highlight_reference.png",
+      "sha256": "70d8791e9e94a3fd3fd8754e4fec6b2ce0353513734ad844a4ac0349b402fed7",
+      "git_blob_sha1": "1bca2e832062fda969d9e1b5deb1fe3ed78c8fad",
+      "bytes": 118907,
+      "size": [
+        264,
+        267
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        257,
+        259
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen/strategist.png",
+      "sha256": "0e2a03f939a486032f90ad3327ca375650542bdade6d7c698e6027c104e1bdde",
+      "git_blob_sha1": "fe09598da3eca676089ffc3f6dba8f87c5d34ee3",
+      "bytes": 222295,
+      "size": [
+        412,
+        325
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        401,
+        317
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_01.png",
+      "sha256": "3fe653658ead2657d457873843abe6f36e197331c35d67c19d2bc85d5aa820e8",
+      "git_blob_sha1": "ef736749f19022973a746ab765240141984d8da6",
+      "bytes": 24441,
+      "size": [
+        109,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_02.png",
+      "sha256": "964f5366351da1c5735400609a82d72c4883b6708362abaea484ddf846ee4be9",
+      "git_blob_sha1": "c34adf503ccf93980f9b73afef7cf50e63bfa486",
+      "bytes": 21605,
+      "size": [
+        109,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_03.png",
+      "sha256": "122079e8554eb726b7a358daec090cc5ab6ed06be14e99214d986e656816aa3a",
+      "git_blob_sha1": "1a0e4a2b6c48528d0a207d1a527cf29c0a9f25a2",
+      "bytes": 22334,
+      "size": [
+        109,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_04.png",
+      "sha256": "6bf6e14d3a309d444c374fa3000661dc148d9076d6a74f017d9a26a1d4c21774",
+      "git_blob_sha1": "96736ce382c8ab0ad9495854357afeca2aecbe62",
+      "bytes": 22032,
+      "size": [
+        110,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_05.png",
+      "sha256": "05936d8b5e8eb465f99af16ae02aeee171e4a568a7a73bb103d13827548fc501",
+      "git_blob_sha1": "7a342a4955de0072b6bb9725b1352cd183a5919b",
+      "bytes": 21593,
+      "size": [
+        109,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_06.png",
+      "sha256": "31eb2a403b4adb3fcb73f3fe3fab7f0a6755a8d42a69a8f6c0602b90fda012d3",
+      "git_blob_sha1": "266d96ae23cbb6f28496a39b7d3ba0316b83f6b2",
+      "bytes": 21296,
+      "size": [
+        110,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_07.png",
+      "sha256": "c5d9c95b9f7fd6d8fe262229ff74d62249611efe4c6fba3a79fc89d742e6eb9e",
+      "git_blob_sha1": "d888becd9504e35f936d8d88a4c7325f9654525e",
+      "bytes": 21986,
+      "size": [
+        109,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        97,
+        103
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/qimen_doors/door_08.png",
+      "sha256": "fd1ca63ef5c4effdc7c52c01b4c4f56db0311e80c3680648d7cf2bc6d6e95807",
+      "git_blob_sha1": "4b4a90aae64b1e979587eda63817e1849abe2e4e",
+      "bytes": 21974,
+      "size": [
+        109,
+        109
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        104
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/reports/cover_crimson.png",
+      "sha256": "d81ba6c3e7b3a74af01672f84860a13502a6a8a91c844c6d861aed6d2a25d679",
+      "git_blob_sha1": "db7b24a744030b6d115c23fbd87aa544f7d4d755",
+      "bytes": 20497,
+      "size": [
+        89,
+        121
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        81,
+        113
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/reports/cover_jade.png",
+      "sha256": "093025fe5c6dbb871bb15ab79803c7e5b898bae61c4c1a03563c712b8dc5646d",
+      "git_blob_sha1": "e39b21665eb1991c264daf3b08cb42579a48de45",
+      "bytes": 21955,
+      "size": [
+        85,
+        121
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        81,
+        117
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/reports/cover_purple.png",
+      "sha256": "6905c05065b1f736c62ce6847db1cc67382eed47fb671803b3bf0b8c2f87c40e",
+      "git_blob_sha1": "064d43c074a4041cab821519c000d54f0afd4b78",
+      "bytes": 21442,
+      "size": [
+        84,
+        121
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        80,
+        114
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/reports/poster_celestial.png",
+      "sha256": "cba8209d4d8edcc7370977c96a8a30b7011114c1b4ff2bd87bdb7b48c8c3b3d5",
+      "git_blob_sha1": "0f03785ef334a5efb30a013596ebc8e3ac36cb21",
+      "bytes": 30715,
+      "size": [
+        102,
+        148
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        98,
+        139
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/reports/poster_landscape.png",
+      "sha256": "7a8e5555825d0130d20ce4ef35806ab023e0ca39a06283eacffed442ddf9eafe",
+      "git_blob_sha1": "4c43326f55025502f9464c55bb28fbf56b2b206b",
+      "bytes": 28345,
+      "size": [
+        97,
+        148
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        93,
+        139
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/reports/poster_plum.png",
+      "sha256": "56a29e9f112d6bd37071f56538cd23f180b45b083a379769597bc5b137ca1dab",
+      "git_blob_sha1": "89e6074fcf75e1635796e17ac0620cee292c5e80",
+      "bytes": 27932,
+      "size": [
+        102,
+        148
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        94,
+        138
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/button_jade.png",
+      "sha256": "c70c1925740aa4fe3c14f80d1f4e9e9ccdaf20ca1349380bdbf73277bf7c6e1d",
+      "git_blob_sha1": "37f214cc6a75fba334974a7ead25cf2b781c21b7",
+      "bytes": 21210,
+      "size": [
+        225,
+        65
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        214,
+        59
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/button_paper.png",
+      "sha256": "eec7c6d7789e76247d461e5a5338261d3ae50baa1b39667a129876625a841874",
+      "git_blob_sha1": "db7a6289bd7973e7b11e6a3377833afb0f1de3c7",
+      "bytes": 18095,
+      "size": [
+        225,
+        61
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        213,
+        57
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/button_red.png",
+      "sha256": "cb8f81aa8e7a3f317e8ad092654ef25b1c25f0ddb239d5bbbc60685b2ddc322f",
+      "git_blob_sha1": "da12642fbcf42009902cb61f7a63617370aff645",
+      "bytes": 17827,
+      "size": [
+        225,
+        60
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        213,
+        54
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/mountain_jade_footer.png",
+      "sha256": "7722b57a23fe655bf0aded78a062d38cc739a3f1a39153ce587659e0d1913e5e",
+      "git_blob_sha1": "f878090448ce012fc9f807d28e96862e2c5997ac",
+      "bytes": 47384,
+      "size": [
+        373,
+        95
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        362,
+        85
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/mountain_mist_footer.png",
+      "sha256": "18131c3ae1c010531e4e311c9e2d3ce0410bb2027700f2052aaf71e19e1c393e",
+      "git_blob_sha1": "9947e5bcc89cf77d30284e7891cbe138aa8a476e",
+      "bytes": 39112,
+      "size": [
+        377,
+        98
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        369,
+        80
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/mountain_waterfall_footer.png",
+      "sha256": "8848106d2e125ff5d755490f771306d0dc3cc3f538637878953836fd061ac58e",
+      "git_blob_sha1": "72d065675a30cad19e7e2a0ea8e5951a3747bd29",
+      "bytes": 67657,
+      "size": [
+        390,
+        117
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        381,
+        103
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/seal_red_blank.png",
+      "sha256": "9396807383ac6a9a66e4f178192930550202bd7ffc4f2b3ebd230afe9a9d151a",
+      "git_blob_sha1": "2a1b23bb4c06b12db83afacd458a917330603bfc",
+      "bytes": 11512,
+      "size": [
+        61,
+        121
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        52,
+        117
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/shared/seal_red_blank_alt.png",
+      "sha256": "1cd45ce62a9226d657e86f43333c50edd29217fbfcec4051df8505fb6892ee9d",
+      "git_blob_sha1": "1a3a075b1f10d15ab03f3feab466b7ee21e95347",
+      "bytes": 10755,
+      "size": [
+        61,
+        121
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        53,
+        113
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_01.png",
+      "sha256": "aafca73bbdbec82932c10288ff58ed44728131f28f96b08b8e60ef91ab4a9c9f",
+      "git_blob_sha1": "af928fc5fd414ca502873713e2b472df78199acd",
+      "bytes": 23622,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        100
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_02.png",
+      "sha256": "ffd0553611eb74ebc68ac55b9872ed24b8c35d78897a889ff766a6b523da8d86",
+      "git_blob_sha1": "e6573f1f3ae0e2176842c3aee00aa5e8d38ae727",
+      "bytes": 22380,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_03.png",
+      "sha256": "ef4e397d48b43f03a2a1f2edb16b654a1f43a5fda34e1a84740bac8d0f7dfa16",
+      "git_blob_sha1": "ac6f0f506cd73802f2667c8e744543f8664ae005",
+      "bytes": 22578,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_04.png",
+      "sha256": "aee7af58a8cc4f7f56e0fcadc4cc7d8a4cb520625b94391abfefdf53dc3cc96c",
+      "git_blob_sha1": "dcc3f9d5df03e1f8e0d9dc260ce511709e87fde5",
+      "bytes": 23056,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_05.png",
+      "sha256": "28fadcca241767d4393bc9053b1cd0cf7589d3d2f169fddf2da1dc72dad922ae",
+      "git_blob_sha1": "3aef917bf9afdb6bfe507a69158449c7823580aa",
+      "bytes": 21070,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_06.png",
+      "sha256": "1c01018dcc1baf759b80df123c91fcc0b60e0859afe159143a85e3bdbb72eaf4",
+      "git_blob_sha1": "bee3e14253f04dd2401fd613432a8c4e745dfd8a",
+      "bytes": 23346,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_07.png",
+      "sha256": "5ca2d5a8b08ea65e96818d49e2e657e2fca3de3b12510802b8356baab953fce4",
+      "git_blob_sha1": "c0660558a576d543fdf8214b27e0b2dec35ab211",
+      "bytes": 22664,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_08.png",
+      "sha256": "501f2c92f4eeebdac68821770f99480f3d4de9b07a4b9a7664cfc4c9554fed3a",
+      "git_blob_sha1": "318657d9155ee63df4ea45bbfaf8403da1972d60",
+      "bytes": 22484,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_09.png",
+      "sha256": "af5fec244a5c83b0363cdb944f3f7acdf72e4555c2a92e5f1ac4d73ca80a60be",
+      "git_blob_sha1": "1eb3b5aca5e2005eb03312e7af6339c75f3d3b45",
+      "bytes": 22584,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_10.png",
+      "sha256": "a02bd8a48aed37350f23d1b9ac320a0a084062ba8f1a5528a77c611e1fe2e3eb",
+      "git_blob_sha1": "4f49b575c8568a85675b6e24e8bc86a5c1522efe",
+      "bytes": 22332,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_11.png",
+      "sha256": "538b3fe30291b63986b8b8c7267656d73abe476a52424e898705c61b9100f2c4",
+      "git_blob_sha1": "3c94037921668d2e48108b2094a4d620802b8e11",
+      "bytes": 23831,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_12.png",
+      "sha256": "89cfebe1382a99acb3ad6f61034d8c3cac9fffcfac005d3a5351c1f50bc28150",
+      "git_blob_sha1": "915bc3ee3793a280f39650d883617cc2a2502121",
+      "bytes": 21412,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_13.png",
+      "sha256": "d71efb19e76ba0f2a5b92d12dd84e861d6fe41e5f2e1b8441174a50fb0f56d67",
+      "git_blob_sha1": "f3cc782745b376ce2b1b7c7949d4de572a6c170c",
+      "bytes": 23670,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_14.png",
+      "sha256": "a5727d1f0988efd865e43a952bda5d15edbff3fb50a25cec55dcb4d46ff636d8",
+      "git_blob_sha1": "7a0ed2612357358250968f1b214fbb626d865c69",
+      "bytes": 20974,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        100
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_15.png",
+      "sha256": "77d7e96d9601db5b1e7beb8f8c8a7b7a0a75950dc5f2a7f96eea539eee5822b8",
+      "git_blob_sha1": "9347b502cf9d330c9947f1cfd74d23418c993301",
+      "bytes": 24067,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_16.png",
+      "sha256": "0cd0b0d799e5e9f1a2b96a1178813cf48db00184f20f63f61f6364b5ecf4ef17",
+      "git_blob_sha1": "dea1b705ad528864dda4ecfc2161a7b3972348e0",
+      "bytes": 22799,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_17.png",
+      "sha256": "6b35d5c8361f8c5ce2387d96d7c25f7ef4862e4f70c64d0f34e723648d8e6344",
+      "git_blob_sha1": "43f7765d1c9b965795e459a90ac3dd9c51ddd314",
+      "bytes": 24124,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_18.png",
+      "sha256": "799e3bfc7d0580f270581a4fcaf13d14505b4d94ca02d772a7a15ae504b120da",
+      "git_blob_sha1": "c448a3fa7ca0b3ef1705503940e13d5e19a750ae",
+      "bytes": 23402,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_19.png",
+      "sha256": "a39c6ddef980e4d91d03045d15cf63f3743fa5cb8adca2c545b546c7ee24f28c",
+      "git_blob_sha1": "a57cefc1ce637326aa4b8fd76222f74cb17ad931",
+      "bytes": 23649,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_20.png",
+      "sha256": "0eaed424ba1f8f7115af6324e0913689fa87af850990e8d78faee3434e6d74c5",
+      "git_blob_sha1": "f5edd575a1833bfcd69553581cb39cf37f66201d",
+      "bytes": 23994,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_21.png",
+      "sha256": "44c5a87e3431f1f2b0829c00173a700aab0070b01038d1e4c26c94b41a59a149",
+      "git_blob_sha1": "b23672a59d21e8bd87413789f469ec7c72fac24b",
+      "bytes": 21903,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_22.png",
+      "sha256": "b891727797673af7423a8f1eae0c5ba615cb8fa9e288736cc9e8fb82d390494a",
+      "git_blob_sha1": "22c45f9dcc29d1b45d2e0194d8f6ff1c8ed8a05e",
+      "bytes": 23863,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        101,
+        100
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_23.png",
+      "sha256": "6b1b94e2267f003772099edb4675b274f8eb61e72b9fbf1b47a51eb968a0ab5c",
+      "git_blob_sha1": "e1af4685938bd141715f690160480a71c6bf1e7f",
+      "bytes": 23994,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        100
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/solar_terms/term_24.png",
+      "sha256": "41dd3d9593fc4859af9be8b746e2253addf5ffe57fd5e02df0d0bcc315d61847",
+      "git_blob_sha1": "35d04ee6018dd9ce61ac59a629a2ef1ecb17b982",
+      "bytes": 24263,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        101
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/ai_tool.png",
+      "sha256": "556fce2b3e0e694562e10a8eb1f911be96078ec8d0850bcd053fdb27db564d55",
+      "git_blob_sha1": "d24104beb3d9885b5b1a62e949faa533c29b8c88",
+      "bytes": 31893,
+      "size": [
+        122,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        118,
+        117
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/backup_database.png",
+      "sha256": "7efc0799d1026e4445ad7a01553abaa8e7afe82733016af999437b3ffd47c9a1",
+      "git_blob_sha1": "0f1c32a32849573c9843109e2dc3a7ea45aaecb6",
+      "bytes": 15197,
+      "size": [
+        96,
+        93
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        85,
+        84
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/backup_download.png",
+      "sha256": "6aaddffa08666535ed8c38af7610cde4fefcd21792c0638056880d03e4507392",
+      "git_blob_sha1": "63be1994f6317468e06ec95281dbde8b92ddc83d",
+      "bytes": 12476,
+      "size": [
+        102,
+        92
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        91,
+        78
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/backup_tool.png",
+      "sha256": "b15f93a9645c9c53fa61dfdade9a70ed1973076097b1a0d6621092a0a0fa0465",
+      "git_blob_sha1": "2956ec0902855c669e81a83401a1fe793dc665f6",
+      "bytes": 28407,
+      "size": [
+        122,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        115
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/backup_upload.png",
+      "sha256": "95bd74218b24b81a9ae8488e3a82d2757ae2b4653e855dbd635d9dc64684cce8",
+      "git_blob_sha1": "d10a206715cf9f498252569c944fd4c9865ec402",
+      "bytes": 9775,
+      "size": [
+        96,
+        92
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        81,
+        73
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/checklist.png",
+      "sha256": "737717ec4ab6501a012c0c0da69dda5470789083422011dee34db110892a1e6d",
+      "git_blob_sha1": "9f991bdb36a65fa322efda8ce3f17ad13b24dd9f",
+      "bytes": 29905,
+      "size": [
+        125,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        121,
+        115
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/empty_pavilion.png",
+      "sha256": "d327dfb5ac16030f85cb75678e164f7b31969b17d562789c465d629c04a03a9c",
+      "git_blob_sha1": "bdb9f3775501dc9a4cb7f4c42787f0f9d991a5ef",
+      "bytes": 31080,
+      "size": [
+        121,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        115
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/error_illustration.png",
+      "sha256": "2f75cb55cf79183e09eb2e6b75942f90436676197cbf565fad79da5ffdb38a6e",
+      "git_blob_sha1": "207a1af175d4312067f7beabd3c584a22edced13",
+      "bytes": 38207,
+      "size": [
+        194,
+        133
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        187,
+        119
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/loading_dots.png",
+      "sha256": "616a0cc0c5f2c86dbf18ad45f7a400471f09a311d674a6c1d3fe010414481ced",
+      "git_blob_sha1": "80e3f683df517666dd2b806d6c625bb07bde165f",
+      "bytes": 3611,
+      "size": [
+        60,
+        59
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        50,
+        46
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/loading_hourglass.png",
+      "sha256": "a7d9820b8dd90505f35eae802712b841173357294079c020f49a580ab20a6072",
+      "git_blob_sha1": "c484d9adc8e06bf4ca71af1b02d2d8be508c3ab4",
+      "bytes": 38012,
+      "size": [
+        171,
+        131
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        167,
+        124
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/offline_illustration.png",
+      "sha256": "842a0a5d7a54c350446898461e3d9bf99cf829e54e6725522b5381a470de4a54",
+      "git_blob_sha1": "3333ef503212e546a9bacb432b0421bfa85dbf62",
+      "bytes": 34306,
+      "size": [
+        180,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        174,
+        104
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/search_report.png",
+      "sha256": "5a8880d85f079aa5268afeae6da8b9a866ff9b8ff26fb5769d7eb63cd3f2d4de",
+      "git_blob_sha1": "a6cc5772f8d6f42e93cb13977145927d6b042af4",
+      "bytes": 29389,
+      "size": [
+        121,
+        125
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        117,
+        115
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/system/success_illustration.png",
+      "sha256": "2e2bbbb9b4bc56169c8fc93b6bb9c3a25919c2dee77680cbf9363068bc96ad13",
+      "git_blob_sha1": "4b58bf1821a7b833b0d0f2134bca2a50267e1d07",
+      "bytes": 40807,
+      "size": [
+        172,
+        132
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        163,
+        118
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_01.png",
+      "sha256": "3bb4616fa4ab0ecf1d27ec3fada41f5f8f7c6a45ccb6d2cc8ba7dd8c8c1811e3",
+      "git_blob_sha1": "aa3917fa39eb7f4fed7ecaa3ca41ffc2af4f5f13",
+      "bytes": 19633,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        112,
+        96
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_02.png",
+      "sha256": "460c967e4df259e6674d1b593396959feb81d64ba81db7e8ef2ad73f1c48c80e",
+      "git_blob_sha1": "4234a3c79fd5a773fddedb570d60a31363b4b90a",
+      "bytes": 20727,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_03.png",
+      "sha256": "1c3c8f17c684b63d7b688c2477f30c04b8f6f3182ee3ddf8a68640ec8cc62442",
+      "git_blob_sha1": "99b229cd9adcc4a59f3d2812b6f2d5ae6660c34c",
+      "bytes": 19806,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_04.png",
+      "sha256": "4d4fabe5b9873a033a097c6373a72307748b2dfaad16f5c47fbeadb553acc681",
+      "git_blob_sha1": "4f625f66d1997fad8d92a7dddb38ded39e1daef4",
+      "bytes": 19065,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        114,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_05.png",
+      "sha256": "20c063d2dcf0d997aecdd1b8ba0e409a830f3b3a6c013116675730a3f7050f51",
+      "git_blob_sha1": "6bc93a4ec1aaf71e7fabd16213d9cd890d167004",
+      "bytes": 20711,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_06.png",
+      "sha256": "369c868f42ef0771dfb41ce0db87ef3b36158246108ba18b001ef4c65ccd2b49",
+      "git_blob_sha1": "e7f956f38684abea533c4012bbe17ffa7096f0bb",
+      "bytes": 20582,
+      "size": [
+        120,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_07.png",
+      "sha256": "25a5a6d5cf8535ab2982cec254a7a04ab80acdc4d61fd993c9e162f7be4ebc6d",
+      "git_blob_sha1": "e2d75a2b6c8aa87298551551a600bbfb1b6f58ae",
+      "bytes": 19946,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_08.png",
+      "sha256": "137089f81d44cbb9ab4fa9c7c7aab25009bfe8a1213b814c2de8b97294958604",
+      "git_blob_sha1": "d6320a46a21859eeb9f2b0cbeaaac507389cb500",
+      "bytes": 19689,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        115,
+        96
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_09.png",
+      "sha256": "3a9a3b4240770c6e279345ac33ede93f7269e8c55d0da0f4454e2e2e4ea8f9ab",
+      "git_blob_sha1": "a40dd74d18649908240611c6cc1060ab74523c72",
+      "bytes": 20750,
+      "size": [
+        121,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ten_gods/god_10.png",
+      "sha256": "cce7ab245671084c174904a315865ffc2d4ee60062356676c1b9ee5bac38f547",
+      "git_blob_sha1": "c49fc5fe2cbf6847053054bb1e78d5b602cfcf56",
+      "bytes": 21737,
+      "size": [
+        120,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        116,
+        97
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/button_gold.png",
+      "sha256": "afbd106129bd32706164112d63241b5a9ca939a700b5d730505981bd10b6aee2",
+      "git_blob_sha1": "eb933ed587811ead7a66d608b51a8d6985364dff",
+      "bytes": 34658,
+      "size": [
+        266,
+        83
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        254,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/button_purple.png",
+      "sha256": "f851784ad1e0c1bc5e0025b2eefff7cd05b1d943c89003203759644feacc2e0b",
+      "git_blob_sha1": "102169a0994f22c645d7f06d85e8e00ba3d81553",
+      "bytes": 30730,
+      "size": [
+        261,
+        85
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        255,
+        79
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/button_purple_light.png",
+      "sha256": "882583a108367b839c59f4fe0ab9da53f14cdb15bbdfe105f1a7bd4b057911c6",
+      "git_blob_sha1": "f05c6ae29101fb5fc13ed38fcbf103bd7c2835c6",
+      "bytes": 28283,
+      "size": [
+        257,
+        85
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        247,
+        80
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/cloud_purple_left.png",
+      "sha256": "b409d8cc8b3b45c90cf0e8379e98927b4eb6d3a34bdd5a15cedc89cfe72bcee6",
+      "git_blob_sha1": "4cbc8c3363c10f2cbb03670daac010dafe8e0f14",
+      "bytes": 20974,
+      "size": [
+        190,
+        78
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        174,
+        69
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/cloud_purple_right.png",
+      "sha256": "ef099c71165cc049111007054bf4b22d6fe584b97032e46ba682b29a44f2fd50",
+      "git_blob_sha1": "c5c7f0ac3a86121e73eee201e623d27a158238d7",
+      "bytes": 12238,
+      "size": [
+        164,
+        75
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        157,
+        49
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/constellation_card.png",
+      "sha256": "f4e67db63d6b4390babb26704085ed210da3e66d36ff10d68a0b48f010bb1f28",
+      "git_blob_sha1": "78f7181ba15d1b30082bb3c67dbffbac55c21a5c",
+      "bytes": 88027,
+      "size": [
+        257,
+        181
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        252,
+        177
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/moon.png",
+      "sha256": "24c40dff15243c5485778ed1d4b2d14a5bd1e119df13c64ca69f708e4f9f9bc7",
+      "git_blob_sha1": "7c6710d87e84524036a6cd8d57621296c02cac8f",
+      "bytes": 44217,
+      "size": [
+        151,
+        167
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        147,
+        156
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/moon_pavilion.png",
+      "sha256": "f574e49ec64bc373d1372a251689b5922fde796c219563f681399c757ab0827f",
+      "git_blob_sha1": "a042862d298619a561fb7f6d64e76380eb13b0aa",
+      "bytes": 107409,
+      "size": [
+        334,
+        190
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        323,
+        176
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/moon_pavilion_card.png",
+      "sha256": "d8154b20d47f812cca2b54b284d25b879947dedb70ea80a887816c8a1644f0aa",
+      "git_blob_sha1": "c8931d4b36ff0bbbd4ac061da792ea17c58f16bf",
+      "bytes": 179270,
+      "size": [
+        439,
+        181
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        429,
+        177
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/nebula.png",
+      "sha256": "29bc77754d8d109f013f77d5108f2ab6cc96f82715a7ee2e020d2dad025578f3",
+      "git_blob_sha1": "a72890a070a68be48951ff7ed42367e9f2beafd5",
+      "bytes": 80209,
+      "size": [
+        326,
+        166
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        322,
+        157
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/orbit_gold_glow.png",
+      "sha256": "ebb07962b192eecd679f810730cfbe211f652aff108a5c6b66531009a0764b12",
+      "git_blob_sha1": "b4f0a484d040b1bf30a76c25d873f7b9bfc34b18",
+      "bytes": 37860,
+      "size": [
+        157,
+        182
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        144,
+        171
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/orbit_gold_purple.png",
+      "sha256": "144d361e5912023f8990a8950ff08fe25496bdf82ca9863f3d7d3ef9d54b4c39",
+      "git_blob_sha1": "23045fa160e62314e65ca513279255f8f05a6e64",
+      "bytes": 57839,
+      "size": [
+        181,
+        189
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        177,
+        162
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/paper_glass_card.png",
+      "sha256": "19faeefe0719f5ca0a26744147e1944bfbda905e34ff47b8880220411a8c162b",
+      "git_blob_sha1": "4aa66be18414d280e69559332614c40aa11ef608",
+      "bytes": 58808,
+      "size": [
+        154,
+        209
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        144,
+        201
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/purple_glass_card.png",
+      "sha256": "69553ab765a640e0cb02ae83453c098ccb56696868232c8d69c5d1f484403fa8",
+      "git_blob_sha1": "4980fff4ce0724336d08a6e3e7e8e7c92b2424a6",
+      "bytes": 57609,
+      "size": [
+        147,
+        209
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        138,
+        201
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/scroll_card.png",
+      "sha256": "eaca2d830c97ae59f0ce86e565a1af400eeccc773b230142f09ee6ea41c3a580",
+      "git_blob_sha1": "63953155f4e79d3b25b5353b423917f58e10ec0d",
+      "bytes": 166389,
+      "size": [
+        428,
+        184
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        420,
+        177
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/star_cluster.png",
+      "sha256": "ec6d4a5ec7bc9ed0b4457c81caf3954e448ac4f758f6be18d47c11c82ac2b063",
+      "git_blob_sha1": "d5bd204a46bc9087e6244c75b37d9797229ee017",
+      "bytes": 17291,
+      "size": [
+        179,
+        82
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        165,
+        69
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/star_glow.png",
+      "sha256": "44a9954a16269bd9ab84960d8714c8754c5b34de04178682ea989b0c53319aaa",
+      "git_blob_sha1": "2cc6bd7f9567079cdcfb9451f8a96e4518f0055f",
+      "bytes": 11124,
+      "size": [
+        85,
+        103
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        81,
+        99
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/wheel_background_decorative.png",
+      "sha256": "def25bae5fc7f857d534b492427a638c92b9fa87ec7b0492bc9ad63da3a5fe0c",
+      "git_blob_sha1": "8c28f61472fa45741e1bf007666b28d4827358f6",
+      "bytes": 281509,
+      "size": [
+        408,
+        373
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        399,
+        364
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/wheel_inner_glow.png",
+      "sha256": "dc12f52457475a11234afae4839fcf8a26237844d5fca79f4f21f4425d862d9a",
+      "git_blob_sha1": "0aed5a2d8f2a73680732ee26bd792a01903b055d",
+      "bytes": 43983,
+      "size": [
+        165,
+        185
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        161,
+        170
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/wheel_outer_ring.png",
+      "sha256": "24c93598032fb6d13f286a49dae9ebf3a30b8dc3c2367e7da22cb0b1808c7892",
+      "git_blob_sha1": "3668f6f267d315b9d9fc0b521948372b57765e73",
+      "bytes": 39924,
+      "size": [
+        209,
+        209
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        205,
+        200
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei/wheel_sector_sample.png",
+      "sha256": "70f2742f3e47f5bc4e87edf44c1b3454218f7ce2a2571cb8bf888135cbff4922",
+      "git_blob_sha1": "69fef774fd01ede37d8395e472a78b21a1907603",
+      "bytes": 16377,
+      "size": [
+        92,
+        117
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        87,
+        111
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_01.png",
+      "sha256": "b7041cee73b9c38a65a3807079089bae989ddbfb0262d0319674b7bed58821e5",
+      "git_blob_sha1": "5fa765be673c68eb478dc295d474df90df2d821c",
+      "bytes": 24543,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_02.png",
+      "sha256": "bc6d7da6b961a561d6c96bc313b81ad11b79e52f997432011b7041426e8ac65a",
+      "git_blob_sha1": "738f6e3ee6ccad78ecc783ea58dc941ce578f31c",
+      "bytes": 25263,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_03.png",
+      "sha256": "a9d3bc9eaaf173839a7e0f02d2b0b414647d2f14b216ce26de13b3402f555bcf",
+      "git_blob_sha1": "042cd991d197bcdab6ed90cfc17c458802e36a0a",
+      "bytes": 24222,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_04.png",
+      "sha256": "54c43573c3f2e8c046cd64fd407edf97cf7bc45cb3f98e034bc80caf12c11763",
+      "git_blob_sha1": "e2f8bc98aebf3baf672d903f01e6a50febb21f50",
+      "bytes": 24662,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_05.png",
+      "sha256": "ad96a1c228b89b86b8434ba7632eaec6fd8e4007dea6541a8741ca333f4f82c3",
+      "git_blob_sha1": "cc796f73a2ea2a4460025cb26006b23e1af0f7a1",
+      "bytes": 23800,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_06.png",
+      "sha256": "0fb680538211e46eb84af832f6ac00a27c9276fe3b62c90cfe61d6aff67516bd",
+      "git_blob_sha1": "b3445f9abcb01df309a53e2c82a35b04c2c0fbd0",
+      "bytes": 24423,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_07.png",
+      "sha256": "a71b52bf30db3ef564505a29cefe64c1f9f8e6339c5e2a409edf4030e6fcc660",
+      "git_blob_sha1": "0ae0b5aa0a32372b0f7b1abbe4c38cfe3d2a3eee",
+      "bytes": 24442,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_08.png",
+      "sha256": "9f6cb3663eda58ae6de82d6558beccb7064402a17cc0f98ef374cc5332f40b4e",
+      "git_blob_sha1": "64c169795bb2a8314a53eaf2b54a62345d730a24",
+      "bytes": 22692,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_09.png",
+      "sha256": "91b5eff708375e2bb4801ffe2f63ad547c498962edef98279f62c0060cc308de",
+      "git_blob_sha1": "f71245e07861678a9497c071c9243e885990ebc8",
+      "bytes": 24340,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_10.png",
+      "sha256": "83bd7c5663fbfc2a9752942c90d6c095d8d5ef95e814122ff45efeb04834ae38",
+      "git_blob_sha1": "a5172d5ca9bc651d5f20c65eb843d14d548a9542",
+      "bytes": 23763,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_11.png",
+      "sha256": "8e8e25524ae5edb14169676a41cf62a62f2866c82283e260f6b2c8294f86ee21",
+      "git_blob_sha1": "91adf8ce36cb2c7092a8fecf8df6d5bae6acfa36",
+      "bytes": 23993,
+      "size": [
+        107,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        103,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_12.png",
+      "sha256": "8996660b4d4fd813c2a728bb6a0133c2c6a649a29716cb580ec1425522daee38",
+      "git_blob_sha1": "cb37b4cbfeede802db0529adb40b1d08c3bfe9b2",
+      "bytes": 24142,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_13.png",
+      "sha256": "b3768a41f7ca53a12d122cfce9345f082ee59588c56e8de9c7b2a2632d78fc9b",
+      "git_blob_sha1": "fd7630e11f9ec9367e2dc3d0b12c38f75745f727",
+      "bytes": 23308,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/ziwei_stars/star_14.png",
+      "sha256": "04aa31625ba43c6f6350c17bfe51dc2edf6e738fa2742cd2f0e1386a73a19361",
+      "git_blob_sha1": "0aff7d3a8559dd8bb2d7daac472eda09b1760ae3",
+      "bytes": 24324,
+      "size": [
+        106,
+        106
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        102,
+        102
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/dog.png",
+      "sha256": "871435e7032e72f010d91a11dcca44534a6c70985667a920a99137340bdc8353",
+      "git_blob_sha1": "26740bee3a0a62a9081bc5fa188e97471aedebd7",
+      "bytes": 23710,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        100,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/dragon.png",
+      "sha256": "16f8e2a42cd954e17cf0304ef08d1bc3e69b57495d29b03ef9587f420698139f",
+      "git_blob_sha1": "979256c5cd8005dc6c2e578f327f54d5b6a3856a",
+      "bytes": 29509,
+      "size": [
+        113,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        109,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/goat.png",
+      "sha256": "208a17be0fcf18467b141aa7627bb51a9c088949cf6cde498e9131ec1aca5d0f",
+      "git_blob_sha1": "23bdd13b912b0d534433b994aa7a7ca27bb8b0f0",
+      "bytes": 26618,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        107,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/horse.png",
+      "sha256": "3ff9b0f3fece0a72c530032cc541c2b907c75c3dfab9a374ffae2044f713cb3a",
+      "git_blob_sha1": "e2a293ddbbfd3e72695ffce2954378cd21ec7c2b",
+      "bytes": 26151,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        106,
+        106
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/monkey.png",
+      "sha256": "84c5cb342269fb0dbd182b247596f904f04282a4099376ec898474eefb1685bc",
+      "git_blob_sha1": "8058de2f3f0c4ebee88b46e8402b29d87a073cee",
+      "bytes": 25187,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        104,
+        105
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/ox.png",
+      "sha256": "8bbd8080635442f11c13d740309dfc3cd61b2b038833262a679a76dcf77a6690",
+      "git_blob_sha1": "e511bc3e4103392d8a4ffc2823ce22761d194a33",
+      "bytes": 27075,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        107,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/pig.png",
+      "sha256": "1ab1aaaeaad2b2f3bf7c4d860a72191407a7ac002de2c3105c634bb2e360c556",
+      "git_blob_sha1": "bc1c1f6dd97b244835fb24f48582b2b5e497b84c",
+      "bytes": 23123,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        97,
+        104
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/rabbit.png",
+      "sha256": "376d770ac7c18d2b982b1286f827c2975fff75a4a675917fce913ff222017e6c",
+      "git_blob_sha1": "15c267601b6a207fd6db5ff716b30ddcb3a723cf",
+      "bytes": 26077,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        107,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/rat.png",
+      "sha256": "672214a7193fc1b8293e77b7de5a39496bbacad1ee5ff8b619e49ca459242aab",
+      "git_blob_sha1": "2555a80e52387f87941c8433e5899f39461e42d2",
+      "bytes": 27065,
+      "size": [
+        113,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        108,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/rooster.png",
+      "sha256": "26494f8523eefb1720813ede6f343ee27f48106d7a7d3bad26cf1a4552de4494",
+      "git_blob_sha1": "9114d636cab83e240964b0380fb76c72d0524bf5",
+      "bytes": 25223,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        105,
+        107
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/snake.png",
+      "sha256": "ad6808e9d738c6029286b51c276759a6488ac28ed65b04fe1f45d48153c967ca",
+      "git_blob_sha1": "813cf463d9093e45c2dafd6e77a4414eaa974b94",
+      "bytes": 26628,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        106,
+        106
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "precision/independent/zodiac/tiger.png",
+      "sha256": "d1790c34943ac8d8d83368a979d8e52ec80daec6a09f52d46c5ff0ebacfdb3c8",
+      "git_blob_sha1": "81de2c78794d2153addd74e4e044b30cb2ad5d82",
+      "bytes": 28224,
+      "size": [
+        112,
+        112
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        108,
+        108
+      ],
+      "source_zip": "Xuanli_Muse_precision_06.zip"
+    },
+    {
+      "path": "reference/bazi.png",
+      "sha256": "b47985296a15c3b7987a4e29ebbfe3926cc5798c5d137d8d13f8a9d2a66e9ba3",
+      "git_blob_sha1": "fb5384c25dd4397ef691f4198a8e9ca395d395d9",
+      "bytes": 2457261,
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "art_size": [
+        941,
+        1672
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "reference/fengshui.png",
+      "sha256": "608c7f9dac11a578b560d5806ae19b1f7a4c9d782c2088d1319d4cce61a12c32",
+      "git_blob_sha1": "663e29d7492d03eaa857acbc96e3060578276c20",
+      "bytes": 3124256,
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "art_size": [
+        941,
+        1672
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "reference/home.png",
+      "sha256": "9541cc740ef93035caf56acfc03015debc78121f4bb8921b26d4e5921223a550",
+      "git_blob_sha1": "e0ccc712aff4988387643341e0b2ea08dcbd5141",
+      "bytes": 2861813,
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "art_size": [
+        941,
+        1672
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "reference/qimen.png",
+      "sha256": "9eeb099870d2bf0d89e051665bbec3f47fc10a0b0e77dbd09e0786b55e327ac4",
+      "git_blob_sha1": "7ab04224246e9b09c793ad8e98dd25bc12f7013e",
+      "bytes": 2874695,
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "art_size": [
+        941,
+        1672
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "reference/ziwei.png",
+      "sha256": "a0a50f676c858df1ecb4a4aef6e06364e4ffb9c31ba7e375208d32932b0c21a4",
+      "git_blob_sha1": "88df644e8244812e6eb8136efdfbb595c2c4b9c5",
+      "bytes": 2728397,
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "art_size": [
+        941,
+        1672
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "refined/AppIcon-1024.png",
+      "sha256": "46dfb991c3006ff6fb5fad2537cf3bd2d7e815557c7a95bbbaeec00afbe503e7",
+      "git_blob_sha1": "e76459f0d09a04d12a933ea59790e1af8b02adfd",
+      "bytes": 1829166,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1024,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_refined_supplement.zip"
+    },
+    {
+      "path": "refined/app_icon_master.png",
+      "sha256": "1b68e1baa652440dcaf7b57fa596388175edd67d3112358840f46d19aef6d1bc",
+      "git_blob_sha1": "f6164f1a117c0eddd2e32dee7eecfbc61647fd28",
+      "bytes": 2780081,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1254,
+        1254
+      ],
+      "source_zip": "Xuanli_Muse_refined_supplement.zip"
+    },
+    {
+      "path": "refined/fengshui_ai_atlas.png",
+      "sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+      "git_blob_sha1": "31cf65e6da0e9ec97237cc83f9a087c453e031bf",
+      "bytes": 3375273,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_refined_supplement.zip"
+    },
+    {
+      "path": "refined/home_bazi_atlas.png",
+      "sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+      "git_blob_sha1": "3306386f2e40f17ba3f004ca0098425ba732ff0f",
+      "bytes": 2977591,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_refined_supplement.zip"
+    },
+    {
+      "path": "refined/qimen_atlas.png",
+      "sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+      "git_blob_sha1": "7b51e0aa26288176bb3d5d28e9ccb13a56750f3c",
+      "bytes": 3247333,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_refined_supplement.zip"
+    },
+    {
+      "path": "refined/ziwei_atlas.png",
+      "sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+      "git_blob_sha1": "b66665db3de1e60aa0d94843ad7ce1aa1c9a9adb",
+      "bytes": 3076411,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_refined_supplement.zip"
+    },
+    {
+      "path": "supplement-08/archive/portrait_moon_seated.png",
+      "sha256": "06169e57c127bf70d3dcdae9ecdf3048f235a641ad2243b15d6d15828b456999",
+      "git_blob_sha1": "ba3ad0a293ba70446a3db3476eda65ae54df4e52",
+      "bytes": 3712691,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_08_02_of_02.zip"
+    },
+    {
+      "path": "supplement-08/archive/portrait_moon_walking.png",
+      "sha256": "8e30a82f567a00cca209f324a959aa638670ec1af710c4dce05fb3314d67f54f",
+      "git_blob_sha1": "85ade47a2bea26cde4ca51693c0a4b8a9a817cdf",
+      "bytes": 3844386,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_08_02_of_02.zip"
+    },
+    {
+      "path": "supplement-08/archive/portrait_sunrise_seated.png",
+      "sha256": "040188f8eb7829838a3ecbd715ebbc6aab97e8221f48ce1f2d9f4ea4d50a0597",
+      "git_blob_sha1": "7a6d399f731684d7d0fd7b1cd0ee6325792ec09d",
+      "bytes": 3838059,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_08_02_of_02.zip"
+    },
+    {
+      "path": "supplement-08/archive/portrait_sunrise_standing.png",
+      "sha256": "efcff63f3aab690758544410296b4ee248b3a9c24fc59a2c577d88a832482b30",
+      "git_blob_sha1": "3922329479c2059f4dc71eaab71ba410d2aef0d0",
+      "bytes": 3779187,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_08_02_of_02.zip"
+    },
+    {
+      "path": "supplement-08/atlases/fengshui_ai.png",
+      "sha256": "2779cdd4aeddca9c7f4f76b5030c70c310c50f715c83f770a561d0e20629cf5e",
+      "git_blob_sha1": "0559b0eb5c7505d7e503b7ddfda5a25baaff9e79",
+      "bytes": 2694363,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1074
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/atlases/home_bazi.png",
+      "sha256": "17fabc56ded919ee000b1aa45fbc7ab9a9a733cbba53f0977d89b72b59066ec7",
+      "git_blob_sha1": "ab8075cfffea6f9925eb523f4b72c54a35ca4827",
+      "bytes": 2948656,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1437,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/atlases/qimen.png",
+      "sha256": "7706735b7d569d3d38aa3311e2e555e79367ca61303c5120fb48897212519bfe",
+      "git_blob_sha1": "2b970cc12f159d50d76176918fede5f1300d1a23",
+      "bytes": 3100998,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "git_blob_sha1": "ef6a17453caec4ad3e78624e8453e92670bf5216",
+      "bytes": 3069922,
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1448,
+        1086
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/hero/celestial_orbits.png",
+      "sha256": "f746e64db69cd952e5ae945ec1400d544110a7e96d9322f9f6c97a735c5631e6",
+      "git_blob_sha1": "c810e00d7f182fe9d3f2aa2e734eebe57b1f5d6b",
+      "bytes": 2517881,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/hero/moon_pavilion_emblem.png",
+      "sha256": "ba4d35cd2bac6a253bef7e3dae360678b5bdedf3348220b972728321e8309ef1",
+      "git_blob_sha1": "c3c57a55f431ddd7535bc54b37f9bffa79fa18e6",
+      "bytes": 2245326,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1516,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/hero/qimen_dragon.png",
+      "sha256": "ff921e2f07cc854f5fd4a9f35007510776a4cfa5911ca3f96279cb6656052419",
+      "git_blob_sha1": "50190075373f7b05567b30c4ac9917034dd60abf",
+      "bytes": 2762296,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1497,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-08/hero/qimen_strategist.png",
+      "sha256": "6f769851466a4d23d82ba2918209bd93a16b72f42dbb0b103b7594d496e2e1ce",
+      "git_blob_sha1": "5b50cdd15299e19e9cb5f95598fbd05a7ca2827c",
+      "bytes": 2669643,
+      "size": [
+        1216,
+        1293
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1216,
+        1293
+      ],
+      "source_zip": "Xuanli_Muse_08_01_of_02.zip"
+    },
+    {
+      "path": "supplement-09/dragon_moon_landscape.png",
+      "sha256": "5c574e5d1b29b5395063b55306d37d16b76b6952eb57e21c31b25486469a84e8",
+      "git_blob_sha1": "2502dc79c049a40ec24031a574e8a289a87e56b6",
+      "bytes": 3554697,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_09.zip"
+    },
+    {
+      "path": "supplement-09/moon_gate.png",
+      "sha256": "5ee0eb5bf932516845f5427616fda1f05b2747976b9cdc46c7480b118eccf77c",
+      "git_blob_sha1": "7aa28e18dd097d30d3c505b73f93844a9ad59447",
+      "bytes": 3538191,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_09.zip"
+    },
+    {
+      "path": "supplement-09/observatory.png",
+      "sha256": "ca77ddf421c28010c272dcd3735f74cbc00c8a0ef933ea9bf345946c51ccb023",
+      "git_blob_sha1": "e20325b960756fbe54d86d1d1a529debb7e31f53",
+      "bytes": 3630117,
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1086,
+        1448
+      ],
+      "source_zip": "Xuanli_Muse_09.zip"
+    },
+    {
+      "path": "supplement-09/scholar_moon.png",
+      "sha256": "279121023d60787c028324c550df35c81195517fe1f19f8599225650904f8630",
+      "git_blob_sha1": "d52eff98af87777df307c64229a9de171fb74e88",
+      "bytes": 3716272,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_09.zip"
+    },
+    {
+      "path": "supplemental/auxiliary_a.png",
+      "sha256": "ae4316de965fad580184aa96bfd13c77f3c6118a8c879032213be2c5db8d13c5",
+      "git_blob_sha1": "9ccfe82827dd94deea201b1af80edd6aa2016fc0",
+      "bytes": 3069831,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "supplemental/auxiliary_b.png",
+      "sha256": "dfab34aa053b7c60f562d93d210f5c263da32221377115999f1706c5eb195921",
+      "git_blob_sha1": "dc1b370a150d9229193ebe46853c4d6d290950ee",
+      "bytes": 2970109,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_03_of_04.zip"
+    },
+    {
+      "path": "supplemental/charts.png",
+      "sha256": "0e74e0d81f76ea40e8418a68eaf3a8dd3bf7fdfac62918d1c0efb92c2811fa4f",
+      "git_blob_sha1": "5caf0637c1c4a3e265de13157eccc22d2d0abc7e",
+      "bytes": 3065928,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_04_of_04.zip"
+    },
+    {
+      "path": "supplemental/illustrations.png",
+      "sha256": "13d37921fe1422c7413651ef1690b9fd5de6da9666f03a0a1fa9da3d5cf9e4d6",
+      "git_blob_sha1": "da38bfb90216207a0bb4eff13b54a95cd608b229",
+      "bytes": 3041775,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_04_of_04.zip"
+    },
+    {
+      "path": "supplemental/main_textfree.png",
+      "sha256": "a5e194589706993e15990a46f4c08428531d76611aec31f441fdf746b37cf648",
+      "git_blob_sha1": "87dce335f6038a224f4de20f6680b1133201f2e7",
+      "bytes": 2960340,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_04_of_04.zip"
+    },
+    {
+      "path": "supplemental/offstyle_characters.png",
+      "sha256": "70e421865272b55f5d5dfab15bf58ba65b18c14be3763104a43564237a9b81b9",
+      "git_blob_sha1": "334865486e3eab298a95632d03604a797c2c35b4",
+      "bytes": 3296050,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_04_of_04.zip"
+    },
+    {
+      "path": "supplemental/offstyle_controls.png",
+      "sha256": "ef27a6fb521940920d30ef9e715e9c4f644deae23fa8af9ece175d9bfff4ca23",
+      "git_blob_sha1": "62b637a66799f98fbf2333e7a7ac0eca40645710",
+      "bytes": 3142350,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_04_of_04.zip"
+    },
+    {
+      "path": "supplemental/ornaments.png",
+      "sha256": "c8ca2ffa21128a7b639b9a6c4443bad8609f0664b4f64e16be7c2f5a7ef106f6",
+      "git_blob_sha1": "fe385619f254b9b8a4e205c3c9d06dcc7af43460",
+      "bytes": 3020757,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "art_size": [
+        1536,
+        1024
+      ],
+      "source_zip": "Xuanli_Muse_04_of_04.zip"
+    },
+    {
+      "path": "covers-13/covers/bazi.png",
+      "sha256": "aa1f36c1aa148eea1b8c6bf7eb3299c34343bf63f7fa5735c7c7f50353806e3c",
+      "git_blob_sha1": "43a24190c388751898430d57bca8fef2afb9c7f0",
+      "bytes": 3363299,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_13_covers.zip"
+    },
+    {
+      "path": "covers-13/covers/combined.png",
+      "sha256": "69b65bc26322e725507be5748f2bee5230813f14c5dc04a87da0d0638a27b9cc",
+      "git_blob_sha1": "6dae5726b6426a7a1a629725022910d5fcf48660",
+      "bytes": 3253354,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_13_covers.zip"
+    },
+    {
+      "path": "covers-13/covers/fengshui.png",
+      "sha256": "123f6ba13e17158c7f784cd0dad5e1e2a9b09430bdd09aed8f080b06bdd6f528",
+      "git_blob_sha1": "73ebc10b861214b9fc6cc6194884b8a650b613dd",
+      "bytes": 3524789,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_13_covers.zip"
+    },
+    {
+      "path": "covers-13/covers/qimen.png",
+      "sha256": "554886ec3add314d91965afc02c152d5deb5eef0d16b84bd493bc7461486fcb7",
+      "git_blob_sha1": "013a60b68a3ee331b01bea2122a1c90c41381964",
+      "bytes": 3217692,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_13_covers.zip"
+    },
+    {
+      "path": "covers-13/covers/ziwei.png",
+      "sha256": "330b216436fb674120a16ada92779b96c5e82f0321661b146fb40858ea86c66b",
+      "git_blob_sha1": "f1d36b28a9dfb22647b39cf2de60597ca1c4bff7",
+      "bytes": 3239313,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "art_size": [
+        1024,
+        1536
+      ],
+      "source_zip": "Xuanli_Muse_13_covers.zip"
+    }
+  ]
+}
