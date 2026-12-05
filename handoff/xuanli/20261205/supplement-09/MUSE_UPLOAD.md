@@ -1,0 +1,1 @@
+Muse：收到本包后将 supplement-09/ 内全部文件原样上传至 zsh199410/kanyu-app 的 gpt/xuanli-asset-handoff-20261205 分支 handoff/xuanli/20261205/。核验 manifest.json 四张PNG的SHA256。四张均为装饰/海报候选，仅归档，不覆盖定版或运行时资源。继续完成第六包剩余70张、第七包5张、第八包12张的上传核验，并在Issue #20回执HEAD、文件数、哈希与视觉缺口。不改main、冻结算法、合同及正式IPA。

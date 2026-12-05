@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "supplement-09/scholar_moon.png",
+      "bytes": 3716272,
+      "sha256": "279121023d60787c028324c550df35c81195517fe1f19f8599225650904f8630",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "status": "archive_candidate_only"
+    },
+    {
+      "path": "supplement-09/moon_gate.png",
+      "bytes": 3538191,
+      "sha256": "5ee0eb5bf932516845f5427616fda1f05b2747976b9cdc46c7480b118eccf77c",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "status": "archive_candidate_only"
+    },
+    {
+      "path": "supplement-09/dragon_moon_landscape.png",
+      "bytes": 3554697,
+      "sha256": "5c574e5d1b29b5395063b55306d37d16b76b6952eb57e21c31b25486469a84e8",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "status": "archive_candidate_only"
+    },
+    {
+      "path": "supplement-09/observatory.png",
+      "bytes": 3630117,
+      "sha256": "ca77ddf421c28010c272dcd3735f74cbc00c8a0ef933ea9bf345946c51ccb023",
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "status": "archive_candidate_only"
+    }
+  ],
+  "status": "candidate_only",
+  "note": "四张插画仅归档，不替换定版，不作精确术数图表或独立透明层。"
+}
