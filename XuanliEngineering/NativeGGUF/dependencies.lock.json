@@ -1,0 +1,17 @@
+{
+  "llama_cpp": {
+    "tag": "b5046",
+    "commit": "74d4f5b041ad837153b0e90fc864b8290e01d8d5",
+    "repository": "https://github.com/ggml-org/llama.cpp.git",
+    "license": "MIT",
+    "verification": "git commit equality, not prebuilt framework checksum"
+  },
+  "model": {
+    "repository": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF",
+    "revision": "d255afaffd3441b95abca9b5cc4c819b93f66936",
+    "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+    "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+    "license": "Apache-2.0",
+    "purpose": "CPU smoke only, not bundled or used for production Chinese interpretation"
+  }
+}

@@ -1,0 +1,48 @@
+name: Xuanli real GGUF C API smoke
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/NativeGGUF/**'
+      - '.github/workflows/xuanli-gguf-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gguf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact engine and test weight
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/XuanliGGUFEvidence"
+          mkdir -p "$RUNNER_TEMP/xl-llama"
+          git -C "$RUNNER_TEMP/xl-llama" init
+          git -C "$RUNNER_TEMP/xl-llama" remote add origin https://github.com/ggml-org/llama.cpp.git
+          git -C "$RUNNER_TEMP/xl-llama" fetch --depth=1 origin 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          git -C "$RUNNER_TEMP/xl-llama" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/xl-llama" rev-parse HEAD)" = 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          git -C "$RUNNER_TEMP/xl-llama" rev-parse HEAD | tee "$GITHUB_WORKSPACE/XuanliGGUFEvidence/engine-commit.txt"
+          cp "$RUNNER_TEMP/xl-llama/LICENSE" "$GITHUB_WORKSPACE/XuanliGGUFEvidence/llama-LICENSE.txt"
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 300 --retry 2 -o "$RUNNER_TEMP/smollm.gguf" "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/d255afaffd3441b95abca9b5cc4c819b93f66936/SmolLM2-135M-Instruct-Q4_K_M.gguf"
+          echo "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d  $RUNNER_TEMP/smollm.gguf" | sha256sum -c
+          sha256sum "$RUNNER_TEMP/smollm.gguf" | tee "$GITHUB_WORKSPACE/XuanliGGUFEvidence/model-sha256.txt"
+      - name: Compile pinned C API adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S XuanliEngineering/NativeGGUF -B "$RUNNER_TEMP/xl-gguf-build" -DLLAMA_SOURCE_DIR="$RUNNER_TEMP/xl-llama" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/xl-gguf-build" --target xl_gguf_smoke -j 2 2>&1 | tee XuanliGGUFEvidence/build.log
+      - name: Run actual inference and lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v "$RUNNER_TEMP/xl-gguf-build/xl_gguf_smoke" "$RUNNER_TEMP/smollm.gguf" 2>&1 | tee XuanliGGUFEvidence/inference.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-gguf-${{ github.sha }}
+          path: XuanliGGUFEvidence/
