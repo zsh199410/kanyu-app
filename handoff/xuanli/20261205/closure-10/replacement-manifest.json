@@ -1,0 +1,476 @@
+[
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_01.png",
+    "sha256": "851a844afcbbbe74a0aa0a2223dab758b3bacb4196d47b591e7753711416789d",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6187,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        704,
+        152,
+        834,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_03.png",
+    "sha256": "6ce2c284d3d69dbd8e3c313a8fa0ef3044064b46f43688575a447a15ca757cf9",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6129,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        426,
+        152,
+        556,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_04.png",
+    "sha256": "5ff61492a0d196a991712821075ee1a6b22f322294e29f901808043421c5c7d5",
+    "size": [
+      139,
+      138
+    ],
+    "alpha_zero": 6269,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        844,
+        152,
+        975,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.3,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_05.png",
+    "sha256": "da8fc630fd4f137dd18a6feb7e93faff382f7a95b50b2d5f3e2dac943c534c2b",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6307,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        985,
+        152,
+        1115,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_06.png",
+    "sha256": "019dddc19035f00c483914800ebaa2c2f13449ec05195063b33ca943cd0515fb",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6516,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        1128,
+        152,
+        1258,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_07.png",
+    "sha256": "c139680b60e64028f59c57d487fb82871faadd87d278aecb3d16f9ab9cc69c96",
+    "size": [
+      139,
+      138
+    ],
+    "alpha_zero": 6089,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        1271,
+        152,
+        1402,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.3,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_08.png",
+    "sha256": "819e98b4f7a668a067f7a06a76ce7f2211c79e61441029b12436b583c8bf2511",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6282,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        565,
+        152,
+        695,
+        282
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_09.png",
+    "sha256": "1797bda2be638cd574916e3897099183f1fdda1727e07dc44f8cb665e93a9890",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 5995,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        426,
+        284,
+        556,
+        414
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_10.png",
+    "sha256": "1991929c96e3af782f7bf5010651b30431e2787f608cd0c520bd7ef0631b1eba",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6252,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        565,
+        284,
+        695,
+        414
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_11.png",
+    "sha256": "f69e0633bc52aa7203d8c3d39ff821623290baca07486a7288f460c2547a945d",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6161,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        704,
+        284,
+        834,
+        414
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_12.png",
+    "sha256": "ecf7b51e19672c7cdb1f460de7150249a7ddde6a7f4c9018c0d9a1523514896c",
+    "size": [
+      139,
+      138
+    ],
+    "alpha_zero": 6097,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        844,
+        284,
+        975,
+        414
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.3,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_13.png",
+    "sha256": "4dcb3baae18128f4c21079e7292906caaabdb1a465d5df20453e520684d909c7",
+    "size": [
+      138,
+      138
+    ],
+    "alpha_zero": 6019,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        985,
+        284,
+        1115,
+        414
+      ]
+    },
+    "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+    "max_pt_at_3x": [
+      46.0,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/ziwei_stars/star_14.png",
+    "sha256": "b964e0947a551c24e418efa2972c1a570a0a208afef8a914cfdba4c20b5ffa05",
+    "size": [
+      139,
+      138
+    ],
+    "alpha_zero": 5928,
+    "source": {
+      "archive": "supplement-08/atlases/ziwei.png",
+      "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+      "box_px": [
+        1271,
+        284,
+        1402,
+        414
+      ]
+    },
+    "notes": "装饰候选，原生文字为权威。破军使用新龙纹，与旧旗纹不同，需视觉确认。",
+    "max_pt_at_3x": [
+      46.3,
+      46.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/check_empty.png",
+    "sha256": "a4a22806c65c3d5f4b9bc7c0494678dc0a45d4acf89317fc595bc496f07e1784",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 6889,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/check_green.png",
+    "sha256": "207bd0d670752a4c8645ac6237b5a6ded473782d72ee7358f37c6fb0b508f165",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 6889,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/check_gold.png",
+    "sha256": "0271d5820a590389128767e637e3d4b161cd391355b441d3ccf1ca65024afe07",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 6889,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/check_disabled.png",
+    "sha256": "195501e2d59224e84ba494f1e544640195fb96237c2190a05f542a3596011824",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 6889,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/check_minus.png",
+    "sha256": "d612ff68f8ba872455d71f56dab753b266ea08100fb17411eb583f2a73024c62",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 6889,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/check_error.png",
+    "sha256": "6552604bd3d758758d702db126fb81e3b5b557889d35c9343aab8afea18b866e",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 6889,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/needle_red.png",
+    "sha256": "dbece5303029f48c73d7f9beeddbacdfb818232d59272dd0a7665834ac7d96eb",
+    "size": [
+      96,
+      288
+    ],
+    "alpha_zero": 20347,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "中心轴对称；真实方向由传感器与原生旋转控制，不含刻度。",
+    "max_pt_at_3x": [
+      32.0,
+      96.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/fengshui/needle_gold.png",
+    "sha256": "df41b8a1c39e1592c480c73765958d89f32bed1a14cea6e84a74258fd0894e56",
+    "size": [
+      96,
+      288
+    ],
+    "alpha_zero": 20347,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "中心轴对称；真实方向由传感器与原生旋转控制，不含刻度。",
+    "max_pt_at_3x": [
+      32.0,
+      96.0
+    ]
+  },
+  {
+    "path": "closure-10/replacements/system/loading_dots.png",
+    "sha256": "46bf2fbce0b32569792de7e3b4b4703b118c9a834ea6512ab237e42f1afd3871",
+    "size": [
+      144,
+      144
+    ],
+    "alpha_zero": 18942,
+    "source": {
+      "type": "procedural",
+      "script": "build_closure.py"
+    },
+    "notes": "静态装饰候选；转动和减少动态效果由原生实现。",
+    "max_pt_at_3x": [
+      48.0,
+      48.0
+    ]
+  }
+]

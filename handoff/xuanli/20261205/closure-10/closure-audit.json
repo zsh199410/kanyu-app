@@ -1,0 +1,3590 @@
+[
+  {
+    "original": "independent/home/theme_general.png",
+    "sha256": "d556497d2bd90caa9c23645ab839307277c59f2b6f710f5c5bf4c9f7920db8c8",
+    "size": [
+      232,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      77.3,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/home/theme_wellness.png",
+    "sha256": "cb894eae3bc9b0d9aeb32bb1c35750f0ca50ea4ce73f50464a4a0f585726b0b0",
+    "size": [
+      218,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      72.7,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/home/theme_personal_chart.png",
+    "sha256": "16e4e6af5a695c80c74026aee9a825b5090103e3d58f044c216537842420f6e0",
+    "size": [
+      212,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      70.7,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/home/motif_armillary_card.png",
+    "sha256": "6edc51f290238f9b0a38deebda2fd1ad63a8e1298024166c323d3d6337e3c4d6",
+    "size": [
+      209,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      69.7,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/home/motif_plum_card.png",
+    "sha256": "37a6460a7ed62110c8a27ce2483e7d939ef06629630698d4dbb2a166bd6abc7d",
+    "size": [
+      191,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      63.7,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/home/motif_books_card.png",
+    "sha256": "6c3217eae0e01a54ddf26d4b3b686e12fccfef5e718970bd3fabd0aec509fc5b",
+    "size": [
+      193,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      64.3,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/home/motif_lotus_lantern_card.png",
+    "sha256": "721b329dac91467d342ee1295c07df3d3f15d11e5e3b9fa23e84af1229772009",
+    "size": [
+      186,
+      168
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      62.0,
+      56.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/rat.png",
+    "sha256": "672214a7193fc1b8293e77b7de5a39496bbacad1ee5ff8b619e49ca459242aab",
+    "size": [
+      113,
+      112
+    ],
+    "risk": true,
+    "edge_metric": 0.0876,
+    "max_pt_at_3x": [
+      37.7,
+      37.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/ox.png",
+    "sha256": "8bbd8080635442f11c13d740309dfc3cd61b2b038833262a679a76dcf77a6690",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0764,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/tiger.png",
+    "sha256": "d1790c34943ac8d8d83368a979d8e52ec80daec6a09f52d46c5ff0ebacfdb3c8",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0602,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/rabbit.png",
+    "sha256": "376d770ac7c18d2b982b1286f827c2975fff75a4a675917fce913ff222017e6c",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0301,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/dragon.png",
+    "sha256": "16f8e2a42cd954e17cf0304ef08d1bc3e69b57495d29b03ef9587f420698139f",
+    "size": [
+      113,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0622,
+    "max_pt_at_3x": [
+      37.7,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/snake.png",
+    "sha256": "ad6808e9d738c6029286b51c276759a6488ac28ed65b04fe1f45d48153c967ca",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0185,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/horse.png",
+    "sha256": "3ff9b0f3fece0a72c530032cc541c2b907c75c3dfab9a374ffae2044f713cb3a",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0602,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/goat.png",
+    "sha256": "208a17be0fcf18467b141aa7627bb51a9c088949cf6cde498e9131ec1aca5d0f",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0463,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/monkey.png",
+    "sha256": "84c5cb342269fb0dbd182b247596f904f04282a4099376ec898474eefb1685bc",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/rooster.png",
+    "sha256": "26494f8523eefb1720813ede6f343ee27f48106d7a7d3bad26cf1a4552de4494",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0208,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/dog.png",
+    "sha256": "871435e7032e72f010d91a11dcca44534a6c70985667a920a99137340bdc8353",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0324,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/zodiac/pig.png",
+    "sha256": "1ab1aaaeaad2b2f3bf7c4d860a72191407a7ac002de2c3105c634bb2e360c556",
+    "size": [
+      112,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0417,
+    "max_pt_at_3x": [
+      37.3,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_01.png",
+    "sha256": "aafca73bbdbec82932c10288ff58ed44728131f28f96b08b8e60ef91ab4a9c9f",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0683,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_02.png",
+    "sha256": "ffd0553611eb74ebc68ac55b9872ed24b8c35d78897a889ff766a6b523da8d86",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0707,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_03.png",
+    "sha256": "ef4e397d48b43f03a2a1f2edb16b654a1f43a5fda34e1a84740bac8d0f7dfa16",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0613,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_04.png",
+    "sha256": "aee7af58a8cc4f7f56e0fcadc4cc7d8a4cb520625b94391abfefdf53dc3cc96c",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0366,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_05.png",
+    "sha256": "28fadcca241767d4393bc9053b1cd0cf7589d3d2f169fddf2da1dc72dad922ae",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0662,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_06.png",
+    "sha256": "1c01018dcc1baf759b80df123c91fcc0b60e0859afe159143a85e3bdbb72eaf4",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0539,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_07.png",
+    "sha256": "5ca2d5a8b08ea65e96818d49e2e657e2fca3de3b12510802b8356baab953fce4",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0466,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_08.png",
+    "sha256": "501f2c92f4eeebdac68821770f99480f3d4de9b07a4b9a7664cfc4c9554fed3a",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0441,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_09.png",
+    "sha256": "af5fec244a5c83b0363cdb944f3f7acdf72e4555c2a92e5f1ac4d73ca80a60be",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0686,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_10.png",
+    "sha256": "a02bd8a48aed37350f23d1b9ac320a0a084062ba8f1a5528a77c611e1fe2e3eb",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0662,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_11.png",
+    "sha256": "538b3fe30291b63986b8b8c7267656d73abe476a52424e898705c61b9100f2c4",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0613,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_12.png",
+    "sha256": "89cfebe1382a99acb3ad6f61034d8c3cac9fffcfac005d3a5351c1f50bc28150",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0366,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_13.png",
+    "sha256": "d71efb19e76ba0f2a5b92d12dd84e861d6fe41e5f2e1b8441174a50fb0f56d67",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0341,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_14.png",
+    "sha256": "a5727d1f0988efd865e43a952bda5d15edbff3fb50a25cec55dcb4d46ff636d8",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0341,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_15.png",
+    "sha256": "77d7e96d9601db5b1e7beb8f8c8a7b7a0a75950dc5f2a7f96eea539eee5822b8",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_16.png",
+    "sha256": "0cd0b0d799e5e9f1a2b96a1178813cf48db00184f20f63f61f6364b5ecf4ef17",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0341,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_17.png",
+    "sha256": "6b35d5c8361f8c5ce2387d96d7c25f7ef4862e4f70c64d0f34e723648d8e6344",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_18.png",
+    "sha256": "799e3bfc7d0580f270581a4fcaf13d14505b4d94ca02d772a7a15ae504b120da",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_19.png",
+    "sha256": "a39c6ddef980e4d91d03045d15cf63f3743fa5cb8adca2c545b546c7ee24f28c",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_20.png",
+    "sha256": "0eaed424ba1f8f7115af6324e0913689fa87af850990e8d78faee3434e6d74c5",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_21.png",
+    "sha256": "44c5a87e3431f1f2b0829c00173a700aab0070b01038d1e4c26c94b41a59a149",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_22.png",
+    "sha256": "b891727797673af7423a8f1eae0c5ba615cb8fa9e288736cc9e8fb82d390494a",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0343,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_23.png",
+    "sha256": "6b1b94e2267f003772099edb4675b274f8eb61e72b9fbf1b47a51eb968a0ab5c",
+    "size": [
+      106,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0637,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/solar_terms/term_24.png",
+    "sha256": "41dd3d9593fc4859af9be8b746e2253addf5ffe57fd5e02df0d0bcc315d61847",
+    "size": [
+      107,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0512,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_01.png",
+    "sha256": "3bb4616fa4ab0ecf1d27ec3fada41f5f8f7c6a45ccb6d2cc8ba7dd8c8c1811e3",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_02.png",
+    "sha256": "460c967e4df259e6674d1b593396959feb81d64ba81db7e8ef2ad73f1c48c80e",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_03.png",
+    "sha256": "1c3c8f17c684b63d7b688c2477f30c04b8f6f3182ee3ddf8a68640ec8cc62442",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_04.png",
+    "sha256": "4d4fabe5b9873a033a097c6373a72307748b2dfaad16f5c47fbeadb553acc681",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0139,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_05.png",
+    "sha256": "20c063d2dcf0d997aecdd1b8ba0e409a830f3b3a6c013116675730a3f7050f51",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_06.png",
+    "sha256": "369c868f42ef0771dfb41ce0db87ef3b36158246108ba18b001ef4c65ccd2b49",
+    "size": [
+      120,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.0,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_07.png",
+    "sha256": "25a5a6d5cf8535ab2982cec254a7a04ab80acdc4d61fd993c9e162f7be4ebc6d",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_08.png",
+    "sha256": "137089f81d44cbb9ab4fa9c7c7aab25009bfe8a1213b814c2de8b97294958604",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_09.png",
+    "sha256": "3a9a3b4240770c6e279345ac33ede93f7269e8c55d0da0f4454e2e2e4ea8f9ab",
+    "size": [
+      121,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ten_gods/god_10.png",
+    "sha256": "cce7ab245671084c174904a315865ffc2d4ee60062356676c1b9ee5bac38f547",
+    "size": [
+      120,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0302,
+    "max_pt_at_3x": [
+      40.0,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/four_pillars_blank.png",
+    "sha256": "1bc4aefd4f6d2538f4c864f0338e60941e7d9083e71d0450e56892417e5d2588",
+    "size": [
+      428,
+      181
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      142.7,
+      60.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/five_elements_center.png",
+    "sha256": "92519d1407f35018edb8a59d8f40ef43e39d05dce260bbc8f27a646657b0ac25",
+    "size": [
+      78,
+      80
+    ],
+    "risk": true,
+    "edge_metric": 0.1067,
+    "max_pt_at_3x": [
+      26.0,
+      26.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/five_elements_ring_decorative.png",
+    "sha256": "22944d83e001dd1f8993575df8f049843c8e929e05371a6cb65bd199b78f524b",
+    "size": [
+      102,
+      106
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      34.0,
+      35.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/strength_partial_fill_reference.png",
+    "sha256": "ce0b7492b351840fdeb32f89763e0aa6c8cabe66b7b6842ff1916388c50d7eb0",
+    "size": [
+      234,
+      33
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      78.0,
+      11.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/jade_panel.png",
+    "sha256": "80f0ab27cacfea7edd6c626e0e683a9997a3d169e27c22eba626534deee41a5f",
+    "size": [
+      315,
+      156
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      105.0,
+      52.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/paper_landscape_panel.png",
+    "sha256": "6fcc091f6278dd2c247103a7f48b0b61f9f19c1f2a9b8377b34cb0b0aa697ffb",
+    "size": [
+      302,
+      156
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      100.7,
+      52.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/bazi/paper_cloud_panel.png",
+    "sha256": "f29fdf3ac28d6b92ce13e7b0e102f33ff247fff8f3b34a1a49e47d1b000257a0",
+    "size": [
+      258,
+      156
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      86.0,
+      52.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/button_jade.png",
+    "sha256": "c70c1925740aa4fe3c14f80d1f4e9e9ccdaf20ca1349380bdbf73277bf7c6e1d",
+    "size": [
+      225,
+      65
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      75.0,
+      21.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/button_paper.png",
+    "sha256": "eec7c6d7789e76247d461e5a5338261d3ae50baa1b39667a129876625a841874",
+    "size": [
+      225,
+      61
+    ],
+    "risk": true,
+    "edge_metric": 0.3004,
+    "max_pt_at_3x": [
+      75.0,
+      20.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/button_red.png",
+    "sha256": "cb8f81aa8e7a3f317e8ad092654ef25b1c25f0ddb239d5bbbc60685b2ddc322f",
+    "size": [
+      225,
+      60
+    ],
+    "risk": true,
+    "edge_metric": 0.3014,
+    "max_pt_at_3x": [
+      75.0,
+      20.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/seal_red_blank.png",
+    "sha256": "9396807383ac6a9a66e4f178192930550202bd7ffc4f2b3ebd230afe9a9d151a",
+    "size": [
+      61,
+      121
+    ],
+    "risk": true,
+    "edge_metric": 0.0201,
+    "max_pt_at_3x": [
+      20.3,
+      40.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/seal_red_blank_alt.png",
+    "sha256": "1cd45ce62a9226d657e86f43333c50edd29217fbfcec4051df8505fb6892ee9d",
+    "size": [
+      61,
+      121
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      20.3,
+      40.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/mountain_waterfall_footer.png",
+    "sha256": "8848106d2e125ff5d755490f771306d0dc3cc3f538637878953836fd061ac58e",
+    "size": [
+      390,
+      117
+    ],
+    "risk": false,
+    "edge_metric": 0.008,
+    "max_pt_at_3x": [
+      130.0,
+      39.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/mountain_mist_footer.png",
+    "sha256": "18131c3ae1c010531e4e311c9e2d3ce0410bb2027700f2052aaf71e19e1c393e",
+    "size": [
+      377,
+      98
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      125.7,
+      32.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/shared/mountain_jade_footer.png",
+    "sha256": "7722b57a23fe655bf0aded78a062d38cc739a3f1a39153ce587659e0d1913e5e",
+    "size": [
+      373,
+      95
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      124.3,
+      31.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/wheel_outer_ring.png",
+    "sha256": "24c93598032fb6d13f286a49dae9ebf3a30b8dc3c2367e7da22cb0b1808c7892",
+    "size": [
+      209,
+      209
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      69.7,
+      69.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/wheel_inner_glow.png",
+    "sha256": "dc12f52457475a11234afae4839fcf8a26237844d5fca79f4f21f4425d862d9a",
+    "size": [
+      165,
+      185
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      55.0,
+      61.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/wheel_sector_sample.png",
+    "sha256": "70f2742f3e47f5bc4e87edf44c1b3454218f7ce2a2571cb8bf888135cbff4922",
+    "size": [
+      92,
+      117
+    ],
+    "risk": false,
+    "edge_metric": 0.0224,
+    "max_pt_at_3x": [
+      30.7,
+      39.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/wheel_background_decorative.png",
+    "sha256": "def25bae5fc7f857d534b492427a638c92b9fa87ec7b0492bc9ad63da3a5fe0c",
+    "size": [
+      408,
+      373
+    ],
+    "risk": false,
+    "edge_metric": 0.0291,
+    "max_pt_at_3x": [
+      136.0,
+      124.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/orbit_gold_purple.png",
+    "sha256": "144d361e5912023f8990a8950ff08fe25496bdf82ca9863f3d7d3ef9d54b4c39",
+    "size": [
+      181,
+      189
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      60.3,
+      63.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/orbit_gold_glow.png",
+    "sha256": "ebb07962b192eecd679f810730cfbe211f652aff108a5c6b66531009a0764b12",
+    "size": [
+      157,
+      182
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      52.3,
+      60.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/moon_pavilion_card.png",
+    "sha256": "d8154b20d47f812cca2b54b284d25b879947dedb70ea80a887816c8a1644f0aa",
+    "size": [
+      439,
+      181
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      146.3,
+      60.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/constellation_card.png",
+    "sha256": "f4e67db63d6b4390babb26704085ed210da3e66d36ff10d68a0b48f010bb1f28",
+    "size": [
+      257,
+      181
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      85.7,
+      60.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/scroll_card.png",
+    "sha256": "eaca2d830c97ae59f0ce86e565a1af400eeccc773b230142f09ee6ea41c3a580",
+    "size": [
+      428,
+      184
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      142.7,
+      61.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/purple_glass_card.png",
+    "sha256": "69553ab765a640e0cb02ae83453c098ccb56696868232c8d69c5d1f484403fa8",
+    "size": [
+      147,
+      209
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      49.0,
+      69.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/paper_glass_card.png",
+    "sha256": "19faeefe0719f5ca0a26744147e1944bfbda905e34ff47b8880220411a8c162b",
+    "size": [
+      154,
+      209
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      51.3,
+      69.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/button_gold.png",
+    "sha256": "afbd106129bd32706164112d63241b5a9ca939a700b5d730505981bd10b6aee2",
+    "size": [
+      266,
+      83
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      88.7,
+      27.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/button_purple.png",
+    "sha256": "f851784ad1e0c1bc5e0025b2eefff7cd05b1d943c89003203759644feacc2e0b",
+    "size": [
+      261,
+      85
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      87.0,
+      28.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/button_purple_light.png",
+    "sha256": "882583a108367b839c59f4fe0ab9da53f14cdb15bbdfe105f1a7bd4b057911c6",
+    "size": [
+      257,
+      85
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      85.7,
+      28.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/moon_pavilion.png",
+    "sha256": "f574e49ec64bc373d1372a251689b5922fde796c219563f681399c757ab0827f",
+    "size": [
+      334,
+      190
+    ],
+    "risk": false,
+    "edge_metric": 0.0475,
+    "max_pt_at_3x": [
+      111.3,
+      63.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/moon.png",
+    "sha256": "24c40dff15243c5485778ed1d4b2d14a5bd1e119df13c64ca69f708e4f9f9bc7",
+    "size": [
+      151,
+      167
+    ],
+    "risk": false,
+    "edge_metric": 0.0661,
+    "max_pt_at_3x": [
+      50.3,
+      55.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/cloud_purple_left.png",
+    "sha256": "b409d8cc8b3b45c90cf0e8379e98927b4eb6d3a34bdd5a15cedc89cfe72bcee6",
+    "size": [
+      190,
+      78
+    ],
+    "risk": false,
+    "edge_metric": 0.0731,
+    "max_pt_at_3x": [
+      63.3,
+      26.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/cloud_purple_right.png",
+    "sha256": "ef099c71165cc049111007054bf4b22d6fe584b97032e46ba682b29a44f2fd50",
+    "size": [
+      164,
+      75
+    ],
+    "risk": true,
+    "edge_metric": 0.0043,
+    "max_pt_at_3x": [
+      54.7,
+      25.0
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/nebula.png",
+    "sha256": "29bc77754d8d109f013f77d5108f2ab6cc96f82715a7ee2e020d2dad025578f3",
+    "size": [
+      326,
+      166
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      108.7,
+      55.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/star_glow.png",
+    "sha256": "44a9954a16269bd9ab84960d8714c8754c5b34de04178682ea989b0c53319aaa",
+    "size": [
+      85,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      28.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei/star_cluster.png",
+    "sha256": "ec6d4a5ec7bc9ed0b4457c81caf3954e448ac4f758f6be18d47c11c82ac2b063",
+    "size": [
+      179,
+      82
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      59.7,
+      27.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei_stars/star_01.png",
+    "sha256": "b7041cee73b9c38a65a3807079089bae989ddbfb0262d0319674b7bed58821e5",
+    "size": [
+      107,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1415,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_01.png",
+      "sha256": "851a844afcbbbe74a0aa0a2223dab758b3bacb4196d47b591e7753711416789d",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6187,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          704,
+          152,
+          834,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_02.png",
+    "sha256": "bc6d7da6b961a561d6c96bc313b81ad11b79e52f997432011b7041426e8ac65a",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ziwei_stars/star_03.png",
+    "sha256": "a9d3bc9eaaf173839a7e0f02d2b0b414647d2f14b216ce26de13b3402f555bcf",
+    "size": [
+      107,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1415,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_03.png",
+      "sha256": "6ce2c284d3d69dbd8e3c313a8fa0ef3044064b46f43688575a447a15ca757cf9",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6129,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          426,
+          152,
+          556,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_04.png",
+    "sha256": "54c43573c3f2e8c046cd64fd407edf97cf7bc45cb3f98e034bc80caf12c11763",
+    "size": [
+      107,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1415,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_04.png",
+      "sha256": "5ff61492a0d196a991712821075ee1a6b22f322294e29f901808043421c5c7d5",
+      "size": [
+        139,
+        138
+      ],
+      "alpha_zero": 6269,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          844,
+          152,
+          975,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.3,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_05.png",
+    "sha256": "ad96a1c228b89b86b8434ba7632eaec6fd8e4007dea6541a8741ca333f4f82c3",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_05.png",
+      "sha256": "da8fc630fd4f137dd18a6feb7e93faff382f7a95b50b2d5f3e2dac943c534c2b",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6307,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          985,
+          152,
+          1115,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_06.png",
+    "sha256": "0fb680538211e46eb84af832f6ac00a27c9276fe3b62c90cfe61d6aff67516bd",
+    "size": [
+      107,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1415,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_06.png",
+      "sha256": "019dddc19035f00c483914800ebaa2c2f13449ec05195063b33ca943cd0515fb",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6516,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          1128,
+          152,
+          1258,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_07.png",
+    "sha256": "a71b52bf30db3ef564505a29cefe64c1f9f8e6339c5e2a409edf4030e6fcc660",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_07.png",
+      "sha256": "c139680b60e64028f59c57d487fb82871faadd87d278aecb3d16f9ab9cc69c96",
+      "size": [
+        139,
+        138
+      ],
+      "alpha_zero": 6089,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          1271,
+          152,
+          1402,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.3,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_08.png",
+    "sha256": "9f6cb3663eda58ae6de82d6558beccb7064402a17cc0f98ef374cc5332f40b4e",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_08.png",
+      "sha256": "819e98b4f7a668a067f7a06a76ce7f2211c79e61441029b12436b583c8bf2511",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6282,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          565,
+          152,
+          695,
+          282
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_09.png",
+    "sha256": "91b5eff708375e2bb4801ffe2f63ad547c498962edef98279f62c0060cc308de",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_09.png",
+      "sha256": "1797bda2be638cd574916e3897099183f1fdda1727e07dc44f8cb665e93a9890",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 5995,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          426,
+          284,
+          556,
+          414
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_10.png",
+    "sha256": "83bd7c5663fbfc2a9752942c90d6c095d8d5ef95e814122ff45efeb04834ae38",
+    "size": [
+      107,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1415,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_10.png",
+      "sha256": "1991929c96e3af782f7bf5010651b30431e2787f608cd0c520bd7ef0631b1eba",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6252,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          565,
+          284,
+          695,
+          414
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_11.png",
+    "sha256": "8e8e25524ae5edb14169676a41cf62a62f2866c82283e260f6b2c8294f86ee21",
+    "size": [
+      107,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1415,
+    "max_pt_at_3x": [
+      35.7,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_11.png",
+      "sha256": "f69e0633bc52aa7203d8c3d39ff821623290baca07486a7288f460c2547a945d",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6161,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          704,
+          284,
+          834,
+          414
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_12.png",
+    "sha256": "8996660b4d4fd813c2a728bb6a0133c2c6a649a29716cb580ec1425522daee38",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_12.png",
+      "sha256": "ecf7b51e19672c7cdb1f460de7150249a7ddde6a7f4c9018c0d9a1523514896c",
+      "size": [
+        139,
+        138
+      ],
+      "alpha_zero": 6097,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          844,
+          284,
+          975,
+          414
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.3,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_13.png",
+    "sha256": "b3768a41f7ca53a12d122cfce9345f082ee59588c56e8de9c7b2a2632d78fc9b",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_13.png",
+      "sha256": "4dcb3baae18128f4c21079e7292906caaabdb1a465d5df20453e520684d909c7",
+      "size": [
+        138,
+        138
+      ],
+      "alpha_zero": 6019,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          985,
+          284,
+          1115,
+          414
+        ]
+      },
+      "notes": "沿用原语义装饰主题；真实星名由引擎渲染。",
+      "max_pt_at_3x": [
+        46.0,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/ziwei_stars/star_14.png",
+    "sha256": "04aa31625ba43c6f6350c17bfe51dc2edf6e738fa2742cd2f0e1386a73a19361",
+    "size": [
+      106,
+      106
+    ],
+    "risk": true,
+    "edge_metric": 0.1373,
+    "max_pt_at_3x": [
+      35.3,
+      35.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/ziwei_stars/star_14.png",
+      "sha256": "b964e0947a551c24e418efa2972c1a570a0a208afef8a914cfdba4c20b5ffa05",
+      "size": [
+        139,
+        138
+      ],
+      "alpha_zero": 5928,
+      "source": {
+        "archive": "supplement-08/atlases/ziwei.png",
+        "sha256": "ea4382686efff57646ffe79ecc97862927551523df807e3687fb09fa469c3548",
+        "box_px": [
+          1271,
+          284,
+          1402,
+          414
+        ]
+      },
+      "notes": "装饰候选，原生文字为权威。破军使用新龙纹，与旧旗纹不同，需视觉确认。",
+      "max_pt_at_3x": [
+        46.3,
+        46.0
+      ]
+    }
+  },
+  {
+    "original": "independent/qimen/gold_dragon.png",
+    "sha256": "6413f3ce46848f4963bf0564273ef77a37de5ea148f5910742d75833e022c882",
+    "size": [
+      520,
+      329
+    ],
+    "risk": false,
+    "edge_metric": 0.0178,
+    "max_pt_at_3x": [
+      173.3,
+      109.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/strategist.png",
+    "sha256": "0e2a03f939a486032f90ad3327ca375650542bdade6d7c698e6027c104e1bdde",
+    "size": [
+      412,
+      325
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      137.3,
+      108.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/nine_grid_blank.png",
+    "sha256": "d6099151dcb9880e71f04c380fc0d37210c0832d1b72161dabea7c2d307f70e7",
+    "size": [
+      266,
+      270
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      88.7,
+      90.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/nine_grid_decorative_center.png",
+    "sha256": "abe151f07e760f93bc97b813c576631dd412fb3e914e58ad2976b6e6a3dac528",
+    "size": [
+      266,
+      270
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      88.7,
+      90.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/nine_grid_highlight_reference.png",
+    "sha256": "70d8791e9e94a3fd3fd8754e4fec6b2ce0353513734ad844a4ac0349b402fed7",
+    "size": [
+      264,
+      267
+    ],
+    "risk": false,
+    "edge_metric": 0.0076,
+    "max_pt_at_3x": [
+      88.0,
+      89.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/nine_grid_dark_decorative.png",
+    "sha256": "d7793c77437015988dd32cf6948fdea7f6926e78bacfe7a4789c54470e77b6a4",
+    "size": [
+      266,
+      258
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      88.7,
+      86.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/center_taiji.png",
+    "sha256": "33dc22fe1763570e11da0d93139c804e49ef8e7057cd78203b29a38f87f82644",
+    "size": [
+      115,
+      125
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      38.3,
+      41.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/button_jade.png",
+    "sha256": "0cf1f8b82441f9c3adaa8d476cab8a11d1a2f54ef94e5e4861d54d411e464f17",
+    "size": [
+      120,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.0,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/button_paper.png",
+    "sha256": "edac8f4a5d943b76a162b410c115607f4a5b0ee9a87146e094a728913a4a1c72",
+    "size": [
+      112,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      37.3,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/button_red.png",
+    "sha256": "3854f49cc0ae9fcbc7167b070a368d06b7109a4895e4c88cbdfae94d04baa6be",
+    "size": [
+      122,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.7,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/button_paper_alt.png",
+    "sha256": "077384aa145512b29ea91046604f814ef2e49b40da67e79ab1c4a8f7f8d1772b",
+    "size": [
+      107,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      35.7,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_vortex.png",
+    "sha256": "1bf0fa24e37903419c4af4a13d0ac5755cf15d106e4f249d0ee9ccd9f944b0bb",
+    "size": [
+      193,
+      169
+    ],
+    "risk": true,
+    "edge_metric": 0.1342,
+    "max_pt_at_3x": [
+      64.3,
+      56.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_fire_ring.png",
+    "sha256": "c8b5d7f31cd83548c51dc68f83f568d95aad00c07dc3940ad5f30c3b26247146",
+    "size": [
+      189,
+      170
+    ],
+    "risk": false,
+    "edge_metric": 0.0256,
+    "max_pt_at_3x": [
+      63.0,
+      56.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_pillar_ring.png",
+    "sha256": "b2cb7e3e424d7e7f3f77e21c4dd71680af7eba851ffc5060c80c69eaf84e7e76",
+    "size": [
+      196,
+      177
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      65.3,
+      59.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_pillar.png",
+    "sha256": "b49e348ba1b34afd9f1bed96dc31679d741c8cfc1234fc08a9ce2ad62c96de36",
+    "size": [
+      119,
+      220
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      39.7,
+      73.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_twin_pillar.png",
+    "sha256": "8d9b0459e704cf7bb952bce8168998f1b72cff0ad8734c8fe12944bb93a01cea",
+    "size": [
+      141,
+      150
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      47.0,
+      50.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_sweep.png",
+    "sha256": "205e39e9c57f9924b6c28269bb1dec4e1bd888247a0a9ff66fe2397a544454a5",
+    "size": [
+      237,
+      163
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      79.0,
+      54.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_particles.png",
+    "sha256": "6a82bc3b89b6e67e726972cae7e76b72fef43139ad132de8778503477f078e9b",
+    "size": [
+      188,
+      83
+    ],
+    "risk": false,
+    "edge_metric": 0.0076,
+    "max_pt_at_3x": [
+      62.7,
+      27.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_star.png",
+    "sha256": "211ef8cd9085e1fed70700aa99b28cee77115e841c9149cf37c902fd9e41c21b",
+    "size": [
+      176,
+      76
+    ],
+    "risk": false,
+    "edge_metric": 0.0041,
+    "max_pt_at_3x": [
+      58.7,
+      25.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/fx_horizontal.png",
+    "sha256": "89759eb92bfe357af4a7682699a143c723d7749477c8711664908bbc0357b1ad",
+    "size": [
+      232,
+      53
+    ],
+    "risk": true,
+    "edge_metric": 0.0126,
+    "max_pt_at_3x": [
+      77.3,
+      17.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen/mountain_footer.png",
+    "sha256": "b5a612ce9fbb4468204071249a777e3ded81c6d5848dbbb221e3ec7c1403cedb",
+    "size": [
+      303,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0025,
+    "max_pt_at_3x": [
+      101.0,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_01.png",
+    "sha256": "3fe653658ead2657d457873843abe6f36e197331c35d67c19d2bc85d5aa820e8",
+    "size": [
+      109,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0571,
+    "max_pt_at_3x": [
+      36.3,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_02.png",
+    "sha256": "964f5366351da1c5735400609a82d72c4883b6708362abaea484ddf846ee4be9",
+    "size": [
+      109,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0548,
+    "max_pt_at_3x": [
+      36.3,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_03.png",
+    "sha256": "122079e8554eb726b7a358daec090cc5ab6ed06be14e99214d986e656816aa3a",
+    "size": [
+      109,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0524,
+    "max_pt_at_3x": [
+      36.3,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_04.png",
+    "sha256": "6bf6e14d3a309d444c374fa3000661dc148d9076d6a74f017d9a26a1d4c21774",
+    "size": [
+      110,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0474,
+    "max_pt_at_3x": [
+      36.7,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_05.png",
+    "sha256": "05936d8b5e8eb465f99af16ae02aeee171e4a568a7a73bb103d13827548fc501",
+    "size": [
+      109,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      36.3,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_06.png",
+    "sha256": "31eb2a403b4adb3fcb73f3fe3fab7f0a6755a8d42a69a8f6c0602b90fda012d3",
+    "size": [
+      110,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      36.7,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_07.png",
+    "sha256": "c5d9c95b9f7fd6d8fe262229ff74d62249611efe4c6fba3a79fc89d742e6eb9e",
+    "size": [
+      109,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0024,
+    "max_pt_at_3x": [
+      36.3,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/qimen_doors/door_08.png",
+    "sha256": "fd1ca63ef5c4effdc7c52c01b4c4f56db0311e80c3680648d7cf2bc6d6e95807",
+    "size": [
+      109,
+      109
+    ],
+    "risk": false,
+    "edge_metric": 0.0024,
+    "max_pt_at_3x": [
+      36.3,
+      36.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/needle_red.png",
+    "sha256": "e95d97c0e9c6278ff91e4806232cd0f56da247e36fb1923c47b35a9e4143ca77",
+    "size": [
+      45,
+      139
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      15.0,
+      46.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/needle_red.png",
+      "sha256": "dbece5303029f48c73d7f9beeddbacdfb818232d59272dd0a7665834ac7d96eb",
+      "size": [
+        96,
+        288
+      ],
+      "alpha_zero": 20347,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "中心轴对称；真实方向由传感器与原生旋转控制，不含刻度。",
+      "max_pt_at_3x": [
+        32.0,
+        96.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/needle_gold.png",
+    "sha256": "a5f619def9c055c87f97b6a411c8bba3ea755780bfdd57370649474975ec9c98",
+    "size": [
+      36,
+      139
+    ],
+    "risk": true,
+    "edge_metric": 0.0539,
+    "max_pt_at_3x": [
+      12.0,
+      46.3
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/needle_gold.png",
+      "sha256": "df41b8a1c39e1592c480c73765958d89f32bed1a14cea6e84a74258fd0894e56",
+      "size": [
+        96,
+        288
+      ],
+      "alpha_zero": 20347,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "中心轴对称；真实方向由传感器与原生旋转控制，不含刻度。",
+      "max_pt_at_3x": [
+        32.0,
+        96.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/compass_rose.png",
+    "sha256": "e88f494fe0dab4508808a53d5a7ad2b8a6ff7d6cc5fe1685a21c4969b4080f4e",
+    "size": [
+      114,
+      112
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      38.0,
+      37.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/floorplan_outline_icon.png",
+    "sha256": "4dd92d5a6c28bab1e245551059596e220b85749f11dd5baea9ea2e36fb1fbe0c",
+    "size": [
+      175,
+      143
+    ],
+    "risk": false,
+    "edge_metric": 0.0565,
+    "max_pt_at_3x": [
+      58.3,
+      47.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/floorplan_grid_icon.png",
+    "sha256": "51e9e516317e3b06a4771aa161f33872724caf2a35f519aabd0e431432d9cafd",
+    "size": [
+      176,
+      144
+    ],
+    "risk": false,
+    "edge_metric": 0.0561,
+    "max_pt_at_3x": [
+      58.7,
+      48.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/floorplan_nine_decor.png",
+    "sha256": "481ac08db4072d484cded6c3ebd2e0c627d7555653d85e300b4005aa9bbf485f",
+    "size": [
+      166,
+      144
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      55.3,
+      48.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/check_empty.png",
+    "sha256": "69711e8031cc3c880e506d0f89b4bdb4abce3128fd80512f7ecb5c594d7f03ad",
+    "size": [
+      41,
+      42
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      13.7,
+      14.0
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/check_empty.png",
+      "sha256": "a4a22806c65c3d5f4b9bc7c0494678dc0a45d4acf89317fc595bc496f07e1784",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 6889,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/check_green.png",
+    "sha256": "d15e569c5190d42ce355253ec4d151d11fac0766f39ff5337e7fb758c94d6b7e",
+    "size": [
+      40,
+      42
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      13.3,
+      14.0
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/check_green.png",
+      "sha256": "207bd0d670752a4c8645ac6237b5a6ded473782d72ee7358f37c6fb0b508f165",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 6889,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/check_gold.png",
+    "sha256": "424c2057f32e8635eb5e072f9fc4277281d51b10deaefb602b367faa1e13f6a3",
+    "size": [
+      41,
+      42
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      13.7,
+      14.0
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/check_gold.png",
+      "sha256": "0271d5820a590389128767e637e3d4b161cd391355b441d3ccf1ca65024afe07",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 6889,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/check_disabled.png",
+    "sha256": "5f35db788d9b9f4fd46a027fa851c44c93e7532e80a3447b3de2fa513f4e22b0",
+    "size": [
+      41,
+      42
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      13.7,
+      14.0
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/check_disabled.png",
+      "sha256": "195501e2d59224e84ba494f1e544640195fb96237c2190a05f542a3596011824",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 6889,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/check_minus.png",
+    "sha256": "093821785e832d17ee9e945fa3ed3fb16a81caa40e113a9df77b4e91eeed9e2e",
+    "size": [
+      43,
+      42
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      14.3,
+      14.0
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/check_minus.png",
+      "sha256": "d612ff68f8ba872455d71f56dab753b266ea08100fb17411eb583f2a73024c62",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 6889,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/check_error.png",
+    "sha256": "1620e35fb269dd619001dbf70463183744e36249e9178b9a66d2af0d9af4c9f3",
+    "size": [
+      42,
+      42
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      14.0,
+      14.0
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/fengshui/check_error.png",
+      "sha256": "6552604bd3d758758d702db126fb81e3b5b557889d35c9343aab8afea18b866e",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 6889,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "48pt@3x，装饰图层；选中状态与可访问性由原生控制。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/fengshui/jade_button.png",
+    "sha256": "7cfeedb016cb91a5d751fe1090f7bb24840f063d908294d562d88f0eeea3cc6b",
+    "size": [
+      118,
+      47
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      39.3,
+      15.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/paper_button.png",
+    "sha256": "4ee164b5a7b8d541bfde5d98bd8b929aad950c38f8b37d5e051baf0201034c6e",
+    "size": [
+      127,
+      47
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      42.3,
+      15.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/red_button.png",
+    "sha256": "8ef52b63082dc8fa5fc2fd611ec4c7105dddc4e3c2467ed673819bba9b0e1ac1",
+    "size": [
+      128,
+      47
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      42.7,
+      15.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/jade_button_ornate.png",
+    "sha256": "6369d9537bfc1085885b456c080be2550d46f70ff4582fb56ce6c0b9c06a6635",
+    "size": [
+      128,
+      56
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      42.7,
+      18.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/paper_button_ornate.png",
+    "sha256": "cdd42d1fca7334242cd7e5c96bca24481dc3908c1a1ad1c6dbc6b2e06512759a",
+    "size": [
+      125,
+      56
+    ],
+    "risk": true,
+    "edge_metric": 0.0318,
+    "max_pt_at_3x": [
+      41.7,
+      18.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/fengshui/red_button_ornate.png",
+    "sha256": "dab96551b69310fbe9bb89daab42770355b174c62f126b9889f792ca71fde0dc",
+    "size": [
+      128,
+      56
+    ],
+    "risk": true,
+    "edge_metric": 0.0625,
+    "max_pt_at_3x": [
+      42.7,
+      18.7
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_cube.png",
+    "sha256": "5a2e7f2334cf01d12cd4c749944b4a9a966bd982905322b3f8ed03c224c141f3",
+    "size": [
+      100,
+      103
+    ],
+    "risk": false,
+    "edge_metric": 0.059,
+    "max_pt_at_3x": [
+      33.3,
+      34.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_chip.png",
+    "sha256": "1bafc92d8456e0dee8c6ffb5e78a827e6cba2bd1568282ff1a0a978e25c5dc23",
+    "size": [
+      125,
+      101
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      41.7,
+      33.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_layers.png",
+    "sha256": "5b6c4818ec3afa21a1382ed23ab58f39c379f3a991d0bed15f50dd97fc90898c",
+    "size": [
+      101,
+      104
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      33.7,
+      34.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_taiji_chip.png",
+    "sha256": "f1f542ea8e31b2af786ed1bda751b5e95f8dfc44e17ea787a377cd6534388643",
+    "size": [
+      101,
+      102
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      33.7,
+      34.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/knowledge_graph.png",
+    "sha256": "30706c0d38fe655a565f7d8b318e75047dfd5e79693409a12e8ef9fdc2cc7a82",
+    "size": [
+      108,
+      93
+    ],
+    "risk": false,
+    "edge_metric": 0.0181,
+    "max_pt_at_3x": [
+      36.0,
+      31.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_download.png",
+    "sha256": "b4c4e0db2bf59716393a033bffff5547f9ed474db795547f56c241099ed323a8",
+    "size": [
+      64,
+      66
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      21.3,
+      22.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_upload.png",
+    "sha256": "e4e57ecd58dbb905cbb9db9cb1f811c997af156e7928e98b5d62978ef24e4380",
+    "size": [
+      68,
+      66
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      22.7,
+      22.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_refresh.png",
+    "sha256": "dbbc7ef0c6fe88f194b3c3cb77b2b5771a4dad64cec467d7e40b034fc43f1cfb",
+    "size": [
+      66,
+      66
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      22.0,
+      22.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_import.png",
+    "sha256": "9afacbe8331dd27a6f6366cc9eda0154d860c49d65d9246330f91dd1f5d487c6",
+    "size": [
+      66,
+      66
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      22.0,
+      22.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_success.png",
+    "sha256": "cddb48c11cebac22734f09a3c5ff1f3b199b42e5f28d0fb73f42c72cdc3edb1d",
+    "size": [
+      60,
+      66
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      20.0,
+      22.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/model_security.png",
+    "sha256": "2682b48d50bcfe0fc11a8a846da3e5d1810a9ede5c4bf9870971beff28894d27",
+    "size": [
+      56,
+      66
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      18.7,
+      22.0
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/cloud_download.png",
+    "sha256": "59175872fab192d576f35931162b99471d38e030f6d862f4e3b48af002a433b4",
+    "size": [
+      60,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      20.0,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/cloud_upload.png",
+    "sha256": "8d6f14ab45582d75cf83a2ba510e5b90d4f64840be67d35050259269be2a8b53",
+    "size": [
+      61,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.036,
+    "max_pt_at_3x": [
+      20.3,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/ai/cloud_sync.png",
+    "sha256": "b916bc9d14ba897659789d04f84d7357cfde495c6409f2c7aa3110a90d9a6fb2",
+    "size": [
+      48,
+      58
+    ],
+    "risk": true,
+    "edge_metric": 0.1122,
+    "max_pt_at_3x": [
+      16.0,
+      19.3
+    ],
+    "decision": "native_render_preferred",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/avatar_male.png",
+    "sha256": "d4a8ed721a5ef422c6b820d7db61a1ff51133499be09bca06a59dedbe39fe63f",
+    "size": [
+      83,
+      83
+    ],
+    "risk": true,
+    "edge_metric": 0.1646,
+    "max_pt_at_3x": [
+      27.7,
+      27.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/avatar_female.png",
+    "sha256": "8bb8f70e8ed8505dca1f5600ad7a50c9e0525b7956b75fcf8b9e8dee6a8a4b61",
+    "size": [
+      83,
+      83
+    ],
+    "risk": true,
+    "edge_metric": 0.1646,
+    "max_pt_at_3x": [
+      27.7,
+      27.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/avatar_empty.png",
+    "sha256": "b739ff5042dd47e29bc65680b713e130a02df9a85877fd30ceccfdde6e282429",
+    "size": [
+      83,
+      83
+    ],
+    "risk": true,
+    "edge_metric": 0.1646,
+    "max_pt_at_3x": [
+      27.7,
+      27.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/avatar_sun.png",
+    "sha256": "432b4d3ad6824d1afb6dcbc810c4feb25e43ba7621f73ec27a0bf638452fa787",
+    "size": [
+      83,
+      83
+    ],
+    "risk": false,
+    "edge_metric": 0.0759,
+    "max_pt_at_3x": [
+      27.7,
+      27.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/avatar_moon.png",
+    "sha256": "4cb3e24cbe3d9ef3c6e84a5aed491d037082c6bff90d34e6d910be2387d9cadb",
+    "size": [
+      83,
+      83
+    ],
+    "risk": true,
+    "edge_metric": 0.0823,
+    "max_pt_at_3x": [
+      27.7,
+      27.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/avatar_mountains.png",
+    "sha256": "8d1ff724b1b7fab49d060f9e486ee20485e6e415c4a1870cb31ff0f404d17cbb",
+    "size": [
+      83,
+      83
+    ],
+    "risk": false,
+    "edge_metric": 0.0411,
+    "max_pt_at_3x": [
+      27.7,
+      27.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/profile_blank_1.png",
+    "sha256": "6b219773b5502b01abcd9a4ffb3dff307924ed0c59b59d848d97d00825227fd7",
+    "size": [
+      129,
+      118
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      43.0,
+      39.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/profile_blank_2.png",
+    "sha256": "01808c67b2f5478baf498db3ea4d31cf7b32a28befdba7420fa825d48d60d190",
+    "size": [
+      131,
+      118
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      43.7,
+      39.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/profiles/profile_blank_3.png",
+    "sha256": "6c0aca173aea90a52ebe5a1aebab364e85b17eb88b2ce288d5a3cae6edcadc14",
+    "size": [
+      148,
+      118
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      49.3,
+      39.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/reports/cover_jade.png",
+    "sha256": "093025fe5c6dbb871bb15ab79803c7e5b898bae61c4c1a03563c712b8dc5646d",
+    "size": [
+      85,
+      121
+    ],
+    "risk": true,
+    "edge_metric": 0.1263,
+    "max_pt_at_3x": [
+      28.3,
+      40.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/reports/cover_crimson.png",
+    "sha256": "d81ba6c3e7b3a74af01672f84860a13502a6a8a91c844c6d861aed6d2a25d679",
+    "size": [
+      89,
+      121
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      29.7,
+      40.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/reports/cover_purple.png",
+    "sha256": "6905c05065b1f736c62ce6847db1cc67382eed47fb671803b3bf0b8c2f87c40e",
+    "size": [
+      84,
+      121
+    ],
+    "risk": true,
+    "edge_metric": 0.5102,
+    "max_pt_at_3x": [
+      28.0,
+      40.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/reports/poster_landscape.png",
+    "sha256": "7a8e5555825d0130d20ce4ef35806ab023e0ca39a06283eacffed442ddf9eafe",
+    "size": [
+      97,
+      148
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      32.3,
+      49.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/reports/poster_celestial.png",
+    "sha256": "cba8209d4d8edcc7370977c96a8a30b7011114c1b4ff2bd87bdb7b48c8c3b3d5",
+    "size": [
+      102,
+      148
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      34.0,
+      49.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/reports/poster_plum.png",
+    "sha256": "56a29e9f112d6bd37071f56538cd23f180b45b083a379769597bc5b137ca1dab",
+    "size": [
+      102,
+      148
+    ],
+    "risk": true,
+    "edge_metric": 0.2231,
+    "max_pt_at_3x": [
+      34.0,
+      49.3
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/palm/left_palm_guide.png",
+    "sha256": "deb3737d98004e4f6f0b274d85dae9e04696ddf8491724cbdbf1037a6a84eb3c",
+    "size": [
+      99,
+      155
+    ],
+    "risk": false,
+    "edge_metric": 0.0041,
+    "max_pt_at_3x": [
+      33.0,
+      51.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/palm/right_palm_guide.png",
+    "sha256": "c246de3d089c2458c0c6d679935e1e26773ea402c1794a67f13eb36a8e69b75e",
+    "size": [
+      97,
+      155
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      32.3,
+      51.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/palm/palm_line_outline.png",
+    "sha256": "e9d50d4f8ac59a7b01b76ceac1009fe721c44a924ce7d86762dbce4df3b5ec83",
+    "size": [
+      101,
+      146
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      33.7,
+      48.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/palm/palm_lines_decor.png",
+    "sha256": "efa5d73a214918fbbc63833787b9bb88e498d228517f3ad23c519445969b15e8",
+    "size": [
+      88,
+      154
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      29.3,
+      51.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/empty_pavilion.png",
+    "sha256": "d327dfb5ac16030f85cb75678e164f7b31969b17d562789c465d629c04a03a9c",
+    "size": [
+      121,
+      125
+    ],
+    "risk": true,
+    "edge_metric": 0.1639,
+    "max_pt_at_3x": [
+      40.3,
+      41.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/checklist.png",
+    "sha256": "737717ec4ab6501a012c0c0da69dda5470789083422011dee34db110892a1e6d",
+    "size": [
+      125,
+      125
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      41.7,
+      41.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/ai_tool.png",
+    "sha256": "556fce2b3e0e694562e10a8eb1f911be96078ec8d0850bcd053fdb27db564d55",
+    "size": [
+      122,
+      125
+    ],
+    "risk": true,
+    "edge_metric": 0.2134,
+    "max_pt_at_3x": [
+      40.7,
+      41.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/search_report.png",
+    "sha256": "5a8880d85f079aa5268afeae6da8b9a866ff9b8ff26fb5769d7eb63cd3f2d4de",
+    "size": [
+      121,
+      125
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      40.3,
+      41.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/backup_tool.png",
+    "sha256": "b15f93a9645c9c53fa61dfdade9a70ed1973076097b1a0d6621092a0a0fa0465",
+    "size": [
+      122,
+      125
+    ],
+    "risk": true,
+    "edge_metric": 0.1925,
+    "max_pt_at_3x": [
+      40.7,
+      41.7
+    ],
+    "decision": "manual_visual_or_scale_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/backup_database.png",
+    "sha256": "7efc0799d1026e4445ad7a01553abaa8e7afe82733016af999437b3ffd47c9a1",
+    "size": [
+      96,
+      93
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      32.0,
+      31.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/backup_download.png",
+    "sha256": "6aaddffa08666535ed8c38af7610cde4fefcd21792c0638056880d03e4507392",
+    "size": [
+      102,
+      92
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      34.0,
+      30.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/backup_upload.png",
+    "sha256": "95bd74218b24b81a9ae8488e3a82d2757ae2b4653e855dbd635d9dc64684cce8",
+    "size": [
+      96,
+      92
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      32.0,
+      30.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/loading_hourglass.png",
+    "sha256": "a7d9820b8dd90505f35eae802712b841173357294079c020f49a580ab20a6072",
+    "size": [
+      171,
+      131
+    ],
+    "risk": false,
+    "edge_metric": 0.0017,
+    "max_pt_at_3x": [
+      57.0,
+      43.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/loading_dots.png",
+    "sha256": "616a0cc0c5f2c86dbf18ad45f7a400471f09a311d674a6c1d3fe010414481ced",
+    "size": [
+      60,
+      59
+    ],
+    "risk": true,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      20.0,
+      19.7
+    ],
+    "decision": "replacement_candidate",
+    "replacement": {
+      "path": "closure-10/replacements/system/loading_dots.png",
+      "sha256": "46bf2fbce0b32569792de7e3b4b4703b118c9a834ea6512ab237e42f1afd3871",
+      "size": [
+        144,
+        144
+      ],
+      "alpha_zero": 18942,
+      "source": {
+        "type": "procedural",
+        "script": "build_closure.py"
+      },
+      "notes": "静态装饰候选；转动和减少动态效果由原生实现。",
+      "max_pt_at_3x": [
+        48.0,
+        48.0
+      ]
+    }
+  },
+  {
+    "original": "independent/system/success_illustration.png",
+    "sha256": "2e2bbbb9b4bc56169c8fc93b6bb9c3a25919c2dee77680cbf9363068bc96ad13",
+    "size": [
+      172,
+      132
+    ],
+    "risk": false,
+    "edge_metric": 0.0405,
+    "max_pt_at_3x": [
+      57.3,
+      44.0
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/offline_illustration.png",
+    "sha256": "842a0a5d7a54c350446898461e3d9bf99cf829e54e6725522b5381a470de4a54",
+    "size": [
+      180,
+      125
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      60.0,
+      41.7
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  },
+  {
+    "original": "independent/system/error_illustration.png",
+    "sha256": "2f75cb55cf79183e09eb2e6b75942f90436676197cbf565fad79da5ffdb38a6e",
+    "size": [
+      194,
+      133
+    ],
+    "risk": false,
+    "edge_metric": 0.0,
+    "max_pt_at_3x": [
+      64.7,
+      44.3
+    ],
+    "decision": "candidate_needs_binding_review",
+    "replacement": null
+  }
+]
