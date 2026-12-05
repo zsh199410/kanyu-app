@@ -1,0 +1,53 @@
+name: Xuanli round31 G observation parity
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round31/G/**'
+      - '.github/workflows/xuanli-round31-g.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observation:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct frozen reference and validate quarantine
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31GEvidence"
+          mkdir -p "$E"
+          cp -R XuanliEngineering/Round31/G "$RUNNER_TEMP/XL31G"
+          python3 XuanliEngineering/Round31/G/prepare_reference.py "$PWD" "$RUNNER_TEMP/XL31G" "$E" | tee "$E/source.log"
+          python3 - <<'PY'
+          import glob,re,subprocess
+          options=[]
+          for p in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([p+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:options.append((tuple(map(int,m.groups())),p))
+          if not options:raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(options)[1]+'/Contents/Developer'],check=True)
+          PY
+          command -v xcodegen || brew install xcodegen
+          cd "$RUNNER_TEMP/XL31G"
+          xcodegen generate
+      - name: Run original regression and exact geometry parity, actual Vision negative inputs
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31GEvidence"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd "$RUNNER_TEMP/XL31G"
+          xcodebuild -project XL31ObservationHarness.xcodeproj -scheme XL31ObservationHarness -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl31g-derived" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+          grep '^XL31_G_' "$E/test.log" > "$E/runtime-receipts.log"
+          test "$(grep -c '^XL31_G_GEOMETRY ' "$E/runtime-receipts.log")" = 2
+          test "$(grep -c '^XL31_G_NEGATIVE ' "$E/runtime-receipts.log")" = 6
+          test "$(grep -c '^XL31_G_OWNER ' "$E/runtime-receipts.log")" = 1
+          shasum -a 256 "$E/source-parity.json" "$E/runtime-receipts.log" > "$E/sha256.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-g-observation-evidence
+          path: XL31GEvidence/

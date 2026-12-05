@@ -1,0 +1,157 @@
+{
+  "sourceBlob": "1808f084e0e1e135b66b4adc3e3e061f25b6d971",
+  "status": "isolated_candidate",
+  "geometry": [
+    {
+      "symbol": "normalizedOrientation",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "palmFrame",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "anchoredPalmLines",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "smoothLinePoints",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "EdgeMap",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "edgeMap",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "snapLineToEdges",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "snapPalmLines",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "palmEdgeReferenceImage",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "FiveEyesResult",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "fiveEyesRatios",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "HeadPose",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "headPoseAngles",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "eyeLineRoll",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "derotatePoints",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "VisionFaceRegions",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "poseCorrectedFaceMarks",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    },
+    {
+      "symbol": "poseSummaryText",
+      "source": "Sources/PalmModule.swift",
+      "candidate": "Sources/LegacyGeometry.swift",
+      "status": "source_exact_runtime_pending",
+      "production": false
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "rotationRows(of: TransformMatrix), runMediaPipeFace",
+      "reason": "model/license/real-photo validation not independently closed; no MediaPipe dependency in candidate"
+    },
+    {
+      "symbol": "HandMeasureView.detect, FaceMeasureView.detectFace",
+      "reason": "new Vision-only observable point path; not claimed equivalent; no template lines presented as actual creases"
+    },
+    {
+      "symbol": "HandMeasure, measureCard, fiveEyesCard, old summaries",
+      "reason": "traditional classifications and physiognomic conclusions prohibited"
+    },
+    {
+      "symbol": "PalmRecord, PalmRecordStore, PalmOwnershipLog, migratePersonIDs, PalmExport",
+      "reason": "legacy storage and name migration not migrated; new UUID-only candidate storage; old records and photos stay isolated"
+    },
+    {
+      "symbol": "PalmHomeView, FittedImage, PhotoBox, HandMeasureView, FaceMeasureView, PalmRecordListView, PalmRecordDetailView, PalmPosterView, PalmPosterSheetView, PalmPosterTemporaryFile",
+      "reason": "old UI and export not copied; isolated safe review UI only; FormalPages locked"
+    }
+  ],
+  "modelBlob": "c50c845d113e02ac6e3627b8121db7fb9a35bb4b",
+  "positiveRealPhotoValidation": "pending_explicit_consent_and_fixtures",
+  "productionApproved": false
+}
