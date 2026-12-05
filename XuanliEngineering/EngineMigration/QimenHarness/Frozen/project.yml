@@ -1,0 +1,85 @@
+name: Kanyu
+options:
+  bundleIdPrefix: com.kanyu
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: "0.9.19"
+  LunarSwift:
+    url: https://github.com/6tail/lunar-swift
+    from: "1.1.8"
+  mediapipe:
+    url: https://github.com/google-ai-edge/mediapipe
+    branch: master
+settings:
+  base:
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+targets:
+  Kanyu:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+    dependencies:
+      - package: ZIPFoundation
+      - package: LunarSwift
+      - package: mediapipe
+        product: MediaPipeTasksVision
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kanyu.survey
+        PRODUCT_NAME: Kanyu
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 三术合参
+        CFBundleIcons:
+          CFBundlePrimaryIcon:
+            CFBundleIconFiles:
+              - AppIcon
+            UIPrerenderedIcon: true
+        CFBundleShortVersionString: "4.6"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CADisableMinimumFrameDurationOnPhone: true
+        UILaunchScreen: {}
+        NSCameraUsageDescription: 勘察拍照与录像需要使用相机，照片会烙印当时的罗盘方位。
+        NSMicrophoneUsageDescription: 勘察录像需要录制环境声音。
+        NSLocationWhenInUseUsageDescription: 罗盘定向与照片定位需要位置与方向信息，用于计算真北方位与磁偏角。
+        NSPhotoLibraryAddUsageDescription: 保存海报到相册需要访问照片图库，仅用于保存你导出的海报。
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+
+  KanyuTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Kanyu
+  KanyuUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Kanyu
+    settings:
+      base:
+        TEST_TARGET_NAME: Kanyu
+schemes:
+  Kanyu:
+    build:
+      targets:
+        Kanyu: all
+        KanyuTests: [test]
+        KanyuUITests: [test]
+    test:
+      targets:
+        - KanyuTests
+        - KanyuUITests

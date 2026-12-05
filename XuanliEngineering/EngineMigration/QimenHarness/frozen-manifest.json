@@ -1,0 +1,96 @@
+{
+  "main_commit": "5bed46b51763395637e05036395028a580d72676",
+  "module": "XLQimenHarness",
+  "hash_kind": "git blob SHA-1",
+  "frozen": [
+    {
+      "path": "Sources/BaziModule.swift",
+      "git_blob_sha1": "6804194d1efd7f5e0f2fce8f8da9f77740434489",
+      "role": "source or dependency contract"
+    },
+    {
+      "path": "Sources/DesignSystemV2.swift",
+      "git_blob_sha1": "caa40f345ead8f8427e1d83a3cbef1ae47e78e02",
+      "role": "source or dependency contract"
+    },
+    {
+      "path": "Sources/TrueSolarTime.swift",
+      "git_blob_sha1": "960032b8ed25f29ea21a51f363831e6f70446a29",
+      "role": "source or dependency contract"
+    },
+    {
+      "path": "project.yml",
+      "git_blob_sha1": "763f78387577655b6274dccda5de73ae629a5e98",
+      "role": "source or dependency contract"
+    },
+    {
+      "path": "Sources/QimenModule.swift",
+      "git_blob_sha1": "b84b88e0431f2a904c126a76d24c15aa5c1f72f6",
+      "role": "source or dependency contract"
+    },
+    {
+      "path": "Sources/LibraryModule.swift",
+      "git_blob_sha1": "4b4d6fdb3e9087e9b519aaef8add9a0e549ebdd6",
+      "role": "knowledge/context inventory; not all compiled"
+    },
+    {
+      "path": "Sources/ClassicsModule.swift",
+      "git_blob_sha1": "f5ea6365472932aa90fe2f007270206524434f22",
+      "role": "knowledge/context inventory; not all compiled"
+    },
+    {
+      "path": "Tests/QimenTests.swift",
+      "git_blob_sha1": "766e781fc87c4b3d50213206d571478a3fe4177d",
+      "role": "original test or fixture"
+    }
+  ],
+  "extractions": [
+    {
+      "dest": "Sources/BaziDependency.swift",
+      "parts": [
+        {
+          "source": "Sources/BaziModule.swift",
+          "end": "// MARK: - 八字排盘页 v5"
+        }
+      ]
+    },
+    {
+      "dest": "Sources/AppSettings.swift",
+      "prefix": "import Foundation\n\n",
+      "parts": [
+        {
+          "source": "Sources/DesignSystemV2.swift",
+          "start": "enum AppSettings {",
+          "end": "/// 中文图形日历选择器"
+        }
+      ]
+    },
+    {
+      "dest": "Sources/TrueSolarTime.swift",
+      "parts": [
+        {
+          "source": "Sources/TrueSolarTime.swift"
+        }
+      ]
+    },
+    {
+      "dest": "Sources/QimenCore.swift",
+      "parts": [
+        {
+          "source": "Sources/QimenModule.swift",
+          "end": "struct QimenCasesView: View"
+        }
+      ]
+    },
+    {
+      "dest": "Tests/QimenTests.swift",
+      "parts": [
+        {
+          "source": "Tests/QimenTests.swift"
+        }
+      ],
+      "replace_import": true
+    }
+  ],
+  "scope": "main 文件树未见独立奇门 golden JSON；原 QimenTests.swift 含手推金标准、结构、寄宫、日家、置闰、真太阳时及案例库断言，全部保留。冻结 QimenCases 8条及原口径注释。#20 全383条可见记录中未找到独立的历史“歧义三则”原文（仅本轮派活提及），不能假称已定位；保留源码内原值使裁决、甲时遁干记宫差异及置闰/拆补分叉说明，不等同于机主所指三则，不更改任何口径。直接局数起盘的 date 为调用时 Date()，两次取样独立检查落在实际调用区间，唯一排除该非确定字段；日期版完整对照。"
+}
