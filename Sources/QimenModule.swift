@@ -362,8 +362,8 @@ enum QimenEngine {
         guard let dunPal = di.first(where: { $0.value == xun.dun })?.key,
               let zhiFu = baseStar[dunPal] else { return nil }
         let zhiShi = baseDoor[dunPal] ?? baseDoor[jp] ?? "死"  // 中宫寄宫：坤→死、艮→生
-        // 时干宫（甲时遁戊）
-        let hs = hourStem == "甲" ? "戊" : hourStem
+        // 时干宫（2026-12-05 机主裁决：甲时取本旬遁仪；暗干规则不变）
+        let hs = hourStem == "甲" ? xun.dun : hourStem
         guard let hourPal = di.first(where: { $0.value == hs })?.key else { return nil }
         // 方位环序（2026-11-08 大修口径）：阳顺环、阴逆环
         func rot<T>(_ arr: [T], _ start: T) -> [T] where T: Equatable {
@@ -883,7 +883,7 @@ enum QimenCases {
             yingyan: "无（典籍算例，仅核定局与值符值使）",
             verified: "引擎复核：大暑阴 7 局上元，值符天冲，值使伤门，局／星／门一致。",
             status: "已验",
-            zhifuNote: "教程“时干壬”实为旬首遁干壬（地盘宫 3 宫）；时干甲遁戊落 7 宫，引擎值符星落时干宫 7 宫。甲时教程以遁干代时干记宫，引擎按时干宫为准。",
+            zhifuNote: "教程“时干壬”为甲辰本旬遁仪壬（地盘宫 3 宫）。旧冻结基线甲时统一遁戊落 7 宫；2026-12-05 机主裁决后候选按本旬遁仪取时干宫 3 宫。旧案例结构化 engine=7 保留历史记录，非候选实算值。",
             zhishiNote: "口径已裁决（2026-11-08 奇门大修）：引擎改旬首起数＋数字宫序 1→9（含中五寄坤二），与教程值一致；依据《遁甲演义》卷二·地遁辛卯时。",
         ),
         QimenCase(
