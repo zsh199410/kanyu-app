@@ -1,0 +1,2 @@
+# 八字第一批：独立等价迁移验证
+冻结源为 46f0dc821f3cdfbae724970da483e17e511b0f39。BaziCore 是 BaziModule.swift 截至旧 UI 分界处的字节原文，TrueSolarTime 原 blob，AppSettings 三项原文。旧 golden JSON 原 blob，旧 XCTest 仅替换模块导入名称，原断言未删减。prepare_reference.py 校验六份冻结 blob 与五份迁移文件，构建独立旧参考 module（从旧文件现场提取），测试12例两种sect逐存储字段对照以及计算属性，任一差异失败并保留字段名。LunarSwift 延续旧project的from 1.1.8 版本约束，实际 resolved 由CI记录，尚未声称历史精确依赖锁一致。验证输入页使用旧算法真实输出，空态无示例。验证目标不是正式合成，未替换旧项目，也没有修改原算法或 fixture。紫微、奇门、堪舆、报告、人物真实输入迁移仍待完成。CI未执行前不宣布通过。

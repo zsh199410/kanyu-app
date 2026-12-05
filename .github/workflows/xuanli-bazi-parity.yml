@@ -1,0 +1,47 @@
+name: Xuanli frozen Bazi parity
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/EngineMigration/BaziHarness/**'
+      - '.github/workflows/xuanli-bazi-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bazi:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen blobs and exact extracted engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/XL20BaziEvidence"
+          cd XuanliEngineering/EngineMigration/BaziHarness
+          python3 prepare_reference.py | tee "$GITHUB_WORKSPACE/XL20BaziEvidence/source-integrity.log"
+      - name: Build and run unchanged golden assertions plus independent parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL20BaziEvidence"
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version > "$E/xcode.txt"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd XuanliEngineering/EngineMigration/BaziHarness
+          xcodegen generate
+          xcodebuild -project XLBaziHarness.xcodeproj -scheme XLBaziHarness -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl20-bazi" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+      - name: Preserve dependency resolution and diff list
+        if: always()
+        shell: bash
+        run: |
+          E="$GITHUB_WORKSPACE/XL20BaziEvidence"
+          if [ -f "$E/test.log" ]; then grep 'XL20_PARITY_DIFF' "$E/test.log" > "$E/parity-differences.log" || true; fi
+          find XuanliEngineering/EngineMigration/BaziHarness -name Package.resolved -exec cp {} "$E/Package.resolved" \;
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-bazi-parity-evidence
+          path: XL20BaziEvidence/
