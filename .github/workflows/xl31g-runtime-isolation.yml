@@ -1,0 +1,93 @@
+name: Xuanli round31 G iOS 18.6 runtime isolation
+on:
+  push:
+    branches: [gpt/xl31g-runtime-20261205]
+    paths: ['.github/workflows/xl31g-runtime-isolation.yml']
+permissions:
+  contents: read
+jobs:
+  real-photos:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cbb8fadab17f8fb42401bf517a9da49d4cc2cf9a
+          persist-credentials: false
+      - name: Verify frozen source commit and runtime identity
+        run: |
+          test "$(git rev-parse HEAD)" = cbb8fadab17f8fb42401bf517a9da49d4cc2cf9a
+          mkdir -p XL31GPositiveEvidence
+          git rev-parse HEAD | tee XL31GPositiveEvidence/source-sha.txt
+      - name: Acquire reviewed originals and compute source hashes
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31GPositiveEvidence"
+          W="$RUNNER_TEMP/XL31GPositive"
+          mkdir -p "$E"
+          cp -R XuanliEngineering/Round31/G "$W"
+          python3 XuanliEngineering/Round31/G/prepare_reference.py "$PWD" "$W" "$E" | tee "$E/source.log"
+          python3 XuanliEngineering/Round31/GPositive/acquire_fixtures.py XuanliEngineering/Round31/GPositive/fixtures.json "$W/FixtureInputs" "$E" | tee "$E/acquisition.log"
+          cp XuanliEngineering/Round31/GPositive/RealPhotoTests.swift "$W/Tests/"
+          python3 - "$W/project.yml" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]); s=p.read_text()
+          assert s.count('    sources: [Tests]')==1
+          p.write_text(s.replace('    sources: [Tests]','    sources:\n      - Tests\n      - path: FixtureInputs\n        buildPhase: resources'))
+          PY
+      - name: Prepare actual iOS simulator
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob,re,subprocess
+          candidates=[]
+          for p in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([p+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:candidates.append((tuple(map(int,m.groups())),p))
+          if not candidates:raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(candidates)[1]+'/Contents/Developer'],check=True)
+          PY
+          command -v xcodegen || brew install xcodegen
+          cd "$RUNNER_TEMP/XL31GPositive"
+          xcodegen generate
+      - name: Execute real photo Vision positive tests
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31GPositiveEvidence"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in ["com.apple.CoreSimulator.SimRuntime.iOS-18-6"] if k in d for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          printf '%s\n' "$device" | tee "$E/selected-device.txt"
+          xcodebuild -version | tee "$E/xcode.txt"
+          cd "$RUNNER_TEMP/XL31GPositive"
+          xcodebuild -project XL31ObservationHarness.xcodeproj -scheme XL31ObservationHarness -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl31gpositive-derived" -resultBundlePath "$RUNNER_TEMP/xl31gpositive.xcresult" -parallel-testing-enabled NO -only-testing:XL31ObservationHarnessTests/RealPhotoTests CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+      - name: Collect numeric receipts and enforce two accepted fixtures
+        if: always()
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL31GPositiveEvidence"
+          python3 - "$E" <<'PY'
+          import pathlib,json,sys,hashlib
+          p=pathlib.Path(sys.argv[1])
+          log=p/'test.log'
+          rows=[json.loads(line.split('XL31_G_REAL ',1)[1]) for line in log.read_text().splitlines() if line.startswith('XL31_G_REAL ')] if log.exists() else []
+          (p/'receipts.json').write_text(json.dumps(rows,indent=2))
+          manifest=p/'fixture-manifest.json'
+          fixtures=json.loads(manifest.read_text())['fixtures'] if manifest.exists() else []
+          assert len(rows)==2 and {r['fixture'] for r in rows}=={'hand','face'},rows
+          assert all(r['accepted'] and r['sha256']==next(f['sha256'] for f in fixtures if f['id']==r['fixture']) for r in rows),rows
+          hand=next(r for r in rows if r['fixture']=='hand')
+          face=next(r for r in rows if r['fixture']=='face')
+          assert hand['point_count']>=5 and hand['confidence']>=0.6 and face['point_count']==76 and face['capture_quality']>=0.5
+          locked=all(f['committedSHA256Matched'] for f in fixtures)
+          summary={'positive_count':2,'sha256_pinned_in_git':locked,'release_closed':False,'status':'positive_tests_passed' if locked else 'provisional_positive_tests_passed_sha256_pin_required'}
+          (p/'summary.json').write_text(json.dumps(summary,indent=2))
+          print('XL31_G_REAL_SUMMARY '+json.dumps(summary))
+          for name in ['fixture-manifest.json','receipts.json','summary.json']:
+              print(hashlib.sha256((p/name).read_bytes()).hexdigest(),name)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-g-ios18-6-numeric-evidence
+          path: XL31GPositiveEvidence/
+          retention-days: 7
