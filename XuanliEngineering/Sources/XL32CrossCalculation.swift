@@ -115,10 +115,10 @@ enum XL32CrossCalculation {
         let weak=bz.wuxingPercents[weakest]<15
         let sha=(jiP.majors+jiP.minors).map(\.star).filter{["擎羊","陀罗","火星","铃星","地空","地劫"].contains($0)}
         return XL32CrossReceipt(owner:owner,pillars:bz.pillars,
-            counts:["guan":guan,"yin":yin,"shi":shi,"cai":cai,"ku":kuN,"spouse":spouse,"relationWeight":bestWeight],
+            counts:["guan":guan,"yin":yin,"shi":shi,"cai":cai,"ku":kuN,"spouse":spouse,"relationWeight":bestWeight,"dayWx":dayWx,"weakestRounded":Int(bz.wuxingPercents[weakest].rounded())],
             flags:["caiRoot":caiRoot,"stable":stable,"pioneer":pioneer,"strong":strong,"food":food,"jianLu":jianLu,"luHit":luHit,"good":good,"spouseRoot":spouseRoot,"hong":hong,"guChen":shenSha.contains("孤辰"),"guaSu":shenSha.contains("寡宿"),"weak":weak],
             stars:["guan":guanStars,"ming":zw.palaces[zw.mingGong].majors.map(\.star),"quan":quan,"guanLu":guanLu,"cai":caiP.majors.map(\.star),"luCai":luCai,"luTian":luTian,"jiCai":jiCai,"fu":fuP.majors.map(\.star),"jiFu":jiFu,"ji":jiP.majors.map(\.star),"sha":sha],
-            branches:["ku":String(ku),"monthSS":monthSS,"day":String(dayBranch),"relation":relation,"relationPillar":relationPillar],
+            branches:["ku":String(ku),"monthSS":monthSS,"day":String(dayBranch),"relation":relation,"relationPillar":relationPillar,"monthStem":String(monthStem),"weakestWx":["木","火","土","金","水"][weakest],"relationBranch":relationPillar.isEmpty ? "":String(bz.pillars[Int(relationPillar)!].last!)],
             kinds:["career":career ? "tongPin":"huBu","wealth":wealthKind,"love":loveKind,"health":weak == !sha.isEmpty ? "tongPin":"huBu"],
             detailBranches:["career":careerBranch,"wealth":wealthBranch,"love":loveBranch,"health":weak == !sha.isEmpty ? (weak ? "health.1":"health.2"):"health.3","geName":geName,"direction":direction,"rhythm":rhythm,"mode":mode],
             referenceYear:referenceYear,annualHits:annualHits,
