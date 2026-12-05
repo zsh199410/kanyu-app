@@ -83,20 +83,28 @@ struct XLKnowledgeIndex {
     let entries: [XLSource]
     // Explicit lexical baseline, not embeddings. Results are evidence candidates.
     func search(_ query: String, limit: Int = 4) -> [XLSource] {
-        let normalized = query.lowercased()
-        let terms = Set(normalized.split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }).map(String.init)
-            .flatMap { term -> [String] in
-                let chars = Array(term)
-                guard chars.count > 1 else { return [term] }
-                return [term] + (0..<(chars.count-1)).map { String(chars[$0...$0+1]) }
-            })
-        guard !terms.isEmpty, limit > 0 else { return [] }
-        return entries.map { entry in
+        guard limit > 0 else { return [] }
+        var terms = Set<String>()
+        for raw in query.lowercased().split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
+            let term = String(raw), chars = Array(raw)
+            terms.insert(term)
+            if chars.count > 1 {
+                for i in 0..<(chars.count - 1) { terms.insert(String(chars[i...i+1])) }
+            }
+        }
+        guard !terms.isEmpty else { return [] }
+        var scored: [(entry: XLSource, score: Int)] = []
+        for entry in entries {
             let hay = (entry.title + " " + entry.excerpt).lowercased()
-            return (entry, terms.reduce(0) { $0 + (hay.contains($1) ? 1 : 0) })
-        }.filter { $0.1 > 0 }.sorted {
-            $0.1 == $1.1 ? $0.0.id < $1.0.id : $0.1 > $1.1
-        }.prefix(limit).map { $0.0 }
+            var score = 0
+            for term in terms where hay.contains(term) { score += 1 }
+            if score > 0 { scored.append((entry: entry, score: score)) }
+        }
+        scored.sort { a, b in
+            if a.score == b.score { return a.entry.id < b.entry.id }
+            return a.score > b.score
+        }
+        return scored.prefix(limit).map { $0.entry }
     }
 }
 
