@@ -16,6 +16,9 @@ struct XLServiceBench: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("模型文件") {
+                    NavigationLink("模型管理与断点下载") { XLModelManagerView() }.disabled(task != nil)
+                }
                 Section("工程验证，不是正式五页界面") {
                     Picker("推理方式", selection: $remote) {
                         Text("手机系统模型").tag(false)
