@@ -207,7 +207,7 @@ struct XL31PublicationFiles {
         print("XL31_F_DIAG "+text)
         #endif
     }
-    static func verifyPDF(_ data:Data,snapshot:XL31PublicationSnapshot)throws{
+    static func verifyPDF(_ data:Data,snapshot:XL31PublicationSnapshot,diagnosticFixture:Bool=false)throws{
         guard let doc=PDFDocument(data:data) else{
             verificationTrace("document_open=false")
             throw XL31PublicationError.invalidPDF
@@ -235,6 +235,19 @@ struct XL31PublicationFiles {
             let missing=p.lines.indices.filter{!s.contains(normalized(p.lines[$0]))}
             let contentOK=missing.isEmpty
             verificationTrace("page=\(p.number) media_ok=\(mediaOK) text_available=true extracted_count=\(s.count) title_ok=\(titleOK) number_ok=\(numberOK) owner_ok=\(pageOwnerOK) content_ok=\(contentOK) missing_line_indexes=\(missing.map(String.init).joined(separator:","))")
+            #if DEBUG
+            // Explicitly opted-in by synthetic XCTest fixtures only. Production calls use false.
+            if diagnosticFixture && (!titleOK || !numberOK || !pageOwnerOK || !contentOK) {
+                func scalars(_ value:String)->String {
+                    value.unicodeScalars.map{String($0.value,radix:16,uppercase:true)}.joined(separator:" ")
+                }
+                verificationTrace("fixture_page=\(p.number) actual_scalars=\(scalars(raw))")
+                verificationTrace("fixture_page=\(p.number) expected_title_scalars=\(scalars(p.title)) expected_number_scalars=\(scalars("第 \(p.number) 页 / 共 12 页"))")
+                for i in missing {
+                    verificationTrace("fixture_page=\(p.number) expected_line=\(i) scalars=\(scalars(p.lines[i]))")
+                }
+            }
+            #endif
             allOK=allOK && mediaOK && titleOK && numberOK && pageOwnerOK && contentOK
         }
         verificationTrace("verification_pass=\(allOK)")
@@ -264,7 +277,7 @@ struct XL31PublicationFiles {
         guard let image=UIImage(data:data)?.cgImage,image.width==1800,image.height==2700 else{throw XL31PublicationError.invalidPoster}
         return data
     }
-    static func export(_ snap:XL31PublicationSnapshot,expectedOwner:UUID,root:URL)throws->XL31PublicationFiles{
+    static func export(_ snap:XL31PublicationSnapshot,expectedOwner:UUID,root:URL,diagnosticFixture:Bool=false)throws->XL31PublicationFiles{
         guard expectedOwner==snap.owner else{throw XL31PublicationError.ownerMismatch}
         let id=UUID().uuidString
         let dir=root.appendingPathComponent(expectedOwner.uuidString,isDirectory:true).appendingPathComponent(id,isDirectory:true)
@@ -273,7 +286,7 @@ struct XL31PublicationFiles {
         let pdfURL=dir.appendingPathComponent("professional.pdf"),posterURL=dir.appendingPathComponent("poster-3x.png"),manifestURL=dir.appendingPathComponent("manifest.json")
         try pdf(snap,to:pdfURL)
         let bytes=try Data(contentsOf:pdfURL)
-        try verifyPDF(bytes,snapshot:snap)
+        try verifyPDF(bytes,snapshot:snap,diagnosticFixture:diagnosticFixture)
         let png=try poster(snap);try png.write(to:posterURL,options:.atomic)
         let m=XL31PublicationManifest(ownerUUID:snap.owner.uuidString,reportID:id,snapshotSHA256:snap.fingerprint,pdfSHA256:XL31PublicationSnapshot.sha(bytes),posterSHA256:XL31PublicationSnapshot.sha(png),pageCount:12,pages:snap.pages,posterPixels:[1800,2700],sourceIDs:snap.sourceIDs,visualApproved:false)
         let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys,.prettyPrinted]
