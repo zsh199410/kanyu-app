@@ -3,6 +3,7 @@
   "project": "玄理阁",
   "baseline": "738b0ba80f5b9b6fd24980ae51052991e0396bbf",
   "scope": "staging only; no runtime activation",
+  "reference_policy": "Five locked references only. All source atlases and crops are candidates; offstyle assets are archive only. No visual or runtime approval claimed.",
   "legacy_candidates": [
     {
       "source": "Resources/V3Art/O01_gilded_frame.png",
@@ -1016,94 +1017,2184 @@
   "new_sources": [
     {
       "path": "reference/home.png",
-      "sha256": "9541cc740ef93035caf56acfc03015debc78121f4bb8921b26d4e5921223a550",
       "bytes": 2861813,
-      "status": "pending_binary_transfer"
+      "sha256": "9541cc740ef93035caf56acfc03015debc78121f4bb8921b26d4e5921223a550",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "alpha_minmax": null,
+      "alpha_zero": 0,
+      "status": "locked_visual_reference"
     },
     {
       "path": "atlas_a/home.png",
-      "sha256": "9d341d86be9ba4fc1d029b57124eb63a97c13b5ac9bffae742c69008724a6b65",
       "bytes": 2775170,
-      "status": "pending_binary_transfer"
+      "sha256": "9d341d86be9ba4fc1d029b57124eb63a97c13b5ac9bffae742c69008724a6b65",
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "alpha_zero": 233769,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "atlas_b/home.png",
-      "sha256": "9d4b2e1bc22621e2eb81eac7bc5637ad5f4f93a0e52903464a539d9c9be41fa4",
       "bytes": 3180519,
-      "status": "pending_binary_transfer"
+      "sha256": "9d4b2e1bc22621e2eb81eac7bc5637ad5f4f93a0e52903464a539d9c9be41fa4",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        163,
+        251
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "reference/bazi.png",
-      "sha256": "b47985296a15c3b7987a4e29ebbfe3926cc5798c5d137d8d13f8a9d2a66e9ba3",
       "bytes": 2457261,
-      "status": "pending_binary_transfer"
+      "sha256": "b47985296a15c3b7987a4e29ebbfe3926cc5798c5d137d8d13f8a9d2a66e9ba3",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "alpha_minmax": null,
+      "alpha_zero": 0,
+      "status": "locked_visual_reference"
     },
     {
       "path": "atlas_a/bazi.png",
-      "sha256": "0f3fb434f5e47b853f2572e6b2e5210bd7e537f190a644610fa0fcca6b3aea76",
       "bytes": 2704023,
-      "status": "pending_binary_transfer"
+      "sha256": "0f3fb434f5e47b853f2572e6b2e5210bd7e537f190a644610fa0fcca6b3aea76",
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "alpha_zero": 118543,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "atlas_b/bazi.png",
-      "sha256": "00db36eaf69ef67ae276de72b18e1f5a9ec707ae8fa371eae323c53f675eda9c",
       "bytes": 3125389,
-      "status": "pending_binary_transfer"
+      "sha256": "00db36eaf69ef67ae276de72b18e1f5a9ec707ae8fa371eae323c53f675eda9c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        16,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "reference/ziwei.png",
-      "sha256": "a0a50f676c858df1ecb4a4aef6e06364e4ffb9c31ba7e375208d32932b0c21a4",
       "bytes": 2728397,
-      "status": "pending_binary_transfer"
+      "sha256": "a0a50f676c858df1ecb4a4aef6e06364e4ffb9c31ba7e375208d32932b0c21a4",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "alpha_minmax": null,
+      "alpha_zero": 0,
+      "status": "locked_visual_reference"
     },
     {
       "path": "atlas_a/ziwei.png",
-      "sha256": "ddb5dfcc61a57b797339873ed47b4eb4d7adb3788a807dd47b720d8d189280dd",
       "bytes": 2856555,
-      "status": "pending_binary_transfer"
+      "sha256": "ddb5dfcc61a57b797339873ed47b4eb4d7adb3788a807dd47b720d8d189280dd",
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "alpha_zero": 80757,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "atlas_b/ziwei.png",
-      "sha256": "6150bed8f453527fd95b3935ed39dda54af8abd2fac0a7aec598bce4474e8118",
       "bytes": 2735914,
-      "status": "pending_binary_transfer"
+      "sha256": "6150bed8f453527fd95b3935ed39dda54af8abd2fac0a7aec598bce4474e8118",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        24,
+        251
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "reference/qimen.png",
-      "sha256": "9eeb099870d2bf0d89e051665bbec3f47fc10a0b0e77dbd09e0786b55e327ac4",
       "bytes": 2874695,
-      "status": "pending_binary_transfer"
+      "sha256": "9eeb099870d2bf0d89e051665bbec3f47fc10a0b0e77dbd09e0786b55e327ac4",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "alpha_minmax": null,
+      "alpha_zero": 0,
+      "status": "locked_visual_reference"
     },
     {
       "path": "atlas_a/qimen.png",
-      "sha256": "e1d61001a8d5a808d06144b57d99770637ef45fc8ddb6656a3efe797d744e2bf",
       "bytes": 3085324,
-      "status": "pending_binary_transfer"
+      "sha256": "e1d61001a8d5a808d06144b57d99770637ef45fc8ddb6656a3efe797d744e2bf",
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "alpha_zero": 210097,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "atlas_b/qimen.png",
-      "sha256": "b7a983c5a049d4376dfa5c448200cd0257cc618074b9cb98fed69e9b2b79384c",
       "bytes": 2829444,
-      "status": "pending_binary_transfer"
+      "sha256": "b7a983c5a049d4376dfa5c448200cd0257cc618074b9cb98fed69e9b2b79384c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        6,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "reference/fengshui.png",
-      "sha256": "608c7f9dac11a578b560d5806ae19b1f7a4c9d782c2088d1319d4cce61a12c32",
       "bytes": 3124256,
-      "status": "pending_binary_transfer"
+      "sha256": "608c7f9dac11a578b560d5806ae19b1f7a4c9d782c2088d1319d4cce61a12c32",
+      "size": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "alpha_minmax": null,
+      "alpha_zero": 0,
+      "status": "locked_visual_reference"
     },
     {
       "path": "atlas_a/fengshui.png",
-      "sha256": "42d072a9b184a1c1555164dc20faafe2a939a4ad0a3e0292d4f0966e426d2ae1",
       "bytes": 2844469,
-      "status": "pending_binary_transfer"
+      "sha256": "42d072a9b184a1c1555164dc20faafe2a939a4ad0a3e0292d4f0966e426d2ae1",
+      "size": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        255
+      ],
+      "alpha_zero": 81974,
+      "status": "candidate_atlas_not_runtime_ready"
     },
     {
       "path": "atlas_b/fengshui.png",
-      "sha256": "aa04ad3299265892a82ca52281e9a600dab2b70d0a531014e6376c697e88ea0d",
       "bytes": 3236890,
-      "status": "pending_binary_transfer"
+      "sha256": "aa04ad3299265892a82ca52281e9a600dab2b70d0a531014e6376c697e88ea0d",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        46,
+        251
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/main_textfree.png",
+      "bytes": 2960340,
+      "sha256": "a5e194589706993e15990a46f4c08428531d76611aec31f441fdf746b37cf648",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 208078,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/auxiliary_a.png",
+      "bytes": 3069831,
+      "sha256": "ae4316de965fad580184aa96bfd13c77f3c6118a8c879032213be2c5db8d13c5",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        24,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/ornaments.png",
+      "bytes": 3020757,
+      "sha256": "c8ca2ffa21128a7b639b9a6c4443bad8609f0664b4f64e16be7c2f5a7ef106f6",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/auxiliary_b.png",
+      "bytes": 2970109,
+      "sha256": "dfab34aa053b7c60f562d93d210f5c263da32221377115999f1706c5eb195921",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 65979,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/charts.png",
+      "bytes": 3065928,
+      "sha256": "0e74e0d81f76ea40e8418a68eaf3a8dd3bf7fdfac62918d1c0efb92c2811fa4f",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/illustrations.png",
+      "bytes": 3041775,
+      "sha256": "13d37921fe1422c7413651ef1690b9fd5de6da9666f03a0a1fa9da3d5cf9e4d6",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_atlas_not_runtime_ready"
+    },
+    {
+      "path": "supplemental/offstyle_controls.png",
+      "bytes": 3142350,
+      "sha256": "ef27a6fb521940920d30ef9e715e9c4f644deae23fa8af9ece175d9bfff4ca23",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        125,
+        251
+      ],
+      "alpha_zero": 0,
+      "status": "archive_only_offstyle"
+    },
+    {
+      "path": "supplemental/offstyle_characters.png",
+      "bytes": 3296050,
+      "sha256": "70e421865272b55f5d5dfab15bf58ba65b18c14be3763104a43564237a9b81b9",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 32964,
+      "status": "archive_only_offstyle"
     }
   ],
+  "crops": [
+    {
+      "path": "cropped-candidates/brand_medallion.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        15,
+        1,
+        265,
+        137
+      ],
+      "bytes": 67403,
+      "sha256": "12e7d6a4b006f96ab369ac7fb2257ce35e8659e7ce7bbfd7b31b02ab603152da",
+      "size": [
+        250,
+        136
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6437,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/crane.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        264,
+        0,
+        414,
+        137
+      ],
+      "bytes": 33326,
+      "sha256": "67e34b292cc7221fa82fa858888da7ad878226a36ff7b374ccf7c768a1f6f6cf",
+      "size": [
+        150,
+        137
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 4923,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/waterfall_panorama.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        414,
+        0,
+        868,
+        134
+      ],
+      "bytes": 122939,
+      "sha256": "81399551e02e0baaf4d809f4dcbd0bf48a375cf93d60109ff7d288ef3d1ad133",
+      "size": [
+        454,
+        134
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6580,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/plum_branch.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        867,
+        0,
+        1076,
+        136
+      ],
+      "bytes": 50579,
+      "sha256": "8b410001de93342effce88bfa4f58eb4b41088edfc5c011bf11970669391d880",
+      "size": [
+        209,
+        136
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        246
+      ],
+      "alpha_zero": 3256,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_paper.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        9,
+        138,
+        156,
+        280
+      ],
+      "bytes": 36992,
+      "sha256": "043ca77a5643e9c73ddd1d5de443208d00dbba9f8ab3982b10c03dbc984715f2",
+      "size": [
+        147,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 35,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_purple.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        158,
+        138,
+        303,
+        280
+      ],
+      "bytes": 34025,
+      "sha256": "e0f9bae223ab537836502c3f50e6e9740f7d8f34611437f2be7170119aa7eaf4",
+      "size": [
+        145,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 1,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_jade.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        304,
+        138,
+        452,
+        280
+      ],
+      "bytes": 37550,
+      "sha256": "7b6500e008dc4291de3355deaa6f239d68329aa6c5a62936dcfbc65eab40c69d",
+      "size": [
+        148,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_brown.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        454,
+        138,
+        603,
+        280
+      ],
+      "bytes": 40812,
+      "sha256": "fa7d21536814bd4cb80060583dd21182bfabeea24f10753a14ed214d9713e33e",
+      "size": [
+        149,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 18,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_pavilion.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        614,
+        138,
+        776,
+        280
+      ],
+      "bytes": 48935,
+      "sha256": "366bd7697b6e9c4ee22b4719aff9429d10f5751ac091f27b782b9bc5edeb43ce",
+      "size": [
+        162,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 23,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_galaxy.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        778,
+        138,
+        931,
+        280
+      ],
+      "bytes": 47716,
+      "sha256": "e90b56b0b65d90496c7fe0abd161decd20fd5f5b0d13bc21cb72e5c1f957d3bc",
+      "size": [
+        153,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 5,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/card_waterfall.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        933,
+        138,
+        1100,
+        280
+      ],
+      "bytes": 52678,
+      "sha256": "573fdbebdf6ce891f0739204268e751372789ec3b7dd2e69df5ec96e40a8b8f7",
+      "size": [
+        167,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 14,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/frame_gold_ring.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1102,
+        138,
+        1215,
+        263
+      ],
+      "bytes": 21172,
+      "sha256": "c247d3fcd3de66d5b5aec1aa020207436bc41b5f2c641095cb022c9919763916",
+      "size": [
+        113,
+        125
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        248
+      ],
+      "alpha_zero": 3947,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/frame_glowing_ring.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1216,
+        138,
+        1320,
+        263
+      ],
+      "bytes": 23311,
+      "sha256": "801c490d01da10edf87a879463b95bbbe0344b5c790d257d557a2c6c2c46b9bb",
+      "size": [
+        104,
+        125
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        249
+      ],
+      "alpha_zero": 1123,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/frame_lotus_ring.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1324,
+        138,
+        1431,
+        263
+      ],
+      "bytes": 24749,
+      "sha256": "ea8d4639335331c2e43ed5bdcce660c4c819534e12e1e2313d49be35bc68eca5",
+      "size": [
+        107,
+        125
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        251
+      ],
+      "alpha_zero": 1983,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/frame_wave_ring.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1431,
+        138,
+        1535,
+        263
+      ],
+      "bytes": 24076,
+      "sha256": "666d6946ca06080a055586de76c01eb1668d04dded2616ad863464ec0ff9922c",
+      "size": [
+        104,
+        125
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        250
+      ],
+      "alpha_zero": 1838,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/bazi_blank_four_pillars.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        4,
+        288,
+        437,
+        457
+      ],
+      "bytes": 136198,
+      "sha256": "74b53cc9fd0e5623e296ee1246dc58a77efabfdb5aedf60df22139570bb3ab9c",
+      "size": [
+        433,
+        169
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 661,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/wood_symbol.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        700,
+        290,
+        785,
+        384
+      ],
+      "bytes": 18315,
+      "sha256": "0a5864163e1a6bf57ccbab01fe50a200762a1b007717348ef1dc629266a9897a",
+      "size": [
+        85,
+        94
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 378,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/fire_symbol.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        784,
+        290,
+        868,
+        384
+      ],
+      "bytes": 17357,
+      "sha256": "a190e4a3160d4ca5c558dfdbefe1f81de4bedc2aa12dde1e626715ff83c9b804",
+      "size": [
+        84,
+        94
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 579,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/earth_symbol.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        869,
+        290,
+        953,
+        384
+      ],
+      "bytes": 17328,
+      "sha256": "6601f4ab5707498d3455e884ca878377b251d8a2148931b7a91c396d70e5f517",
+      "size": [
+        84,
+        94
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 305,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/metal_symbol.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        953,
+        290,
+        1036,
+        384
+      ],
+      "bytes": 17687,
+      "sha256": "84a2c517726a5852b985e98f28d8245860a6984c8378aa5079ad5d354a02bdb1",
+      "size": [
+        83,
+        94
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 28,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/water_symbol.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1036,
+        290,
+        1117,
+        384
+      ],
+      "bytes": 17848,
+      "sha256": "6eda3311b1751cbf59cc897dc827c571351b5cb1a272d1e877d191739ba9824c",
+      "size": [
+        81,
+        94
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 314,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ziwei_palace.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        3,
+        460,
+        274,
+        627
+      ],
+      "bytes": 81926,
+      "sha256": "feeb423dd8e2b2989f258fb6f75f91dae8b5a25aed09e10f74664ded48335501",
+      "size": [
+        271,
+        167
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6762,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ziwei_galaxy.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        274,
+        460,
+        494,
+        627
+      ],
+      "bytes": 73036,
+      "sha256": "7b719e2252c514d2c03a2802e525d57e65a069524403868cc82b3ad92ce42cf2",
+      "size": [
+        220,
+        167
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 1761,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/armillary.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        494,
+        459,
+        658,
+        632
+      ],
+      "bytes": 63748,
+      "sha256": "98bf9dfee6a9d10ea6f0f03634114d11bff4abca5a01711ee885d60123d34fdb",
+      "size": [
+        164,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 4169,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/star_disc.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        797,
+        459,
+        896,
+        560
+      ],
+      "bytes": 20946,
+      "sha256": "ef09d3b569127be7097b2be8e7cc52294bf1726a87a7b2dd10f7b788d91b6dc2",
+      "size": [
+        99,
+        101
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 1066,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ziwei_blank_wheel.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        898,
+        436,
+        1108,
+        644
+      ],
+      "bytes": 83849,
+      "sha256": "6ec9863be91afd0b536947de25de8b4551d6d87f749d84ac3abf622cd5493a1d",
+      "size": [
+        210,
+        208
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 4368,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/gold_orbits.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1105,
+        437,
+        1232,
+        633
+      ],
+      "bytes": 41333,
+      "sha256": "ed14a9b369a9c18c1a102273f5978f0d84576853b5b5334c7147602ed4372f96",
+      "size": [
+        127,
+        196
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        250
+      ],
+      "alpha_zero": 361,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/qimen_dragon.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        3,
+        629,
+        271,
+        793
+      ],
+      "bytes": 101503,
+      "sha256": "767d98c197701415201103fa49d3d907b7825942c29f6ac0b9ec3539ec4e64e9",
+      "size": [
+        268,
+        164
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 880,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/qimen_strategist.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        278,
+        629,
+        469,
+        804
+      ],
+      "bytes": 71694,
+      "sha256": "5bf576896220328664f9256752580145a5ee672b78fa55270a7c0b3d2c6374f5",
+      "size": [
+        191,
+        175
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 4253,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/qimen_blank_grid.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        703,
+        629,
+        916,
+        810
+      ],
+      "bytes": 67746,
+      "sha256": "7a1ec9278a12fff97c7055b8d3a5887c9d97cf1228972755385473288bb833ca",
+      "size": [
+        213,
+        181
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 402,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/fengshui_needle.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        218,
+        809,
+        265,
+        965
+      ],
+      "bytes": 10021,
+      "sha256": "fa3897695d585be4c73b2e215cfd89248b6b4a21922d0c0f88d03e3b41a01496",
+      "size": [
+        47,
+        156
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        250
+      ],
+      "alpha_zero": 1836,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/compass_decor_only.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        7,
+        786,
+        214,
+        973
+      ],
+      "bytes": 98756,
+      "sha256": "7774a6f4dec33f206df14e446af9195b4e6bad14e7ecb1568c7512e8cd6e8e7e",
+      "size": [
+        207,
+        187
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 5355,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/direction_ring.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        268,
+        814,
+        404,
+        954
+      ],
+      "bytes": 27174,
+      "sha256": "61d608d764df86b750de9b0dd55249617ff55fb26a764c8533dede6f1ef0c863",
+      "size": [
+        136,
+        140
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        242
+      ],
+      "alpha_zero": 3292,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/compass_rose.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        503,
+        823,
+        606,
+        948
+      ],
+      "bytes": 22332,
+      "sha256": "bece91b3fa973a01f301446f700ce4cce57ff3d30445ab3d8e9007d758835ae3",
+      "size": [
+        103,
+        125
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        246
+      ],
+      "alpha_zero": 1761,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/floorplan_decor_only.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        609,
+        811,
+        833,
+        954
+      ],
+      "bytes": 39249,
+      "sha256": "8e33275e6deefb6061e48a8c22dc6213bcf0ace38a545005dbeb8c082ef95bb6",
+      "size": [
+        224,
+        143
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6675,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/calibration_green.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1443,
+        834,
+        1533,
+        933
+      ],
+      "bytes": 16773,
+      "sha256": "080a30382482a53eaa9025cf31bed48dec2d220afabca8700a3227cb64575459",
+      "size": [
+        90,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        248
+      ],
+      "alpha_zero": 1244,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/light_gold_sweep.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        13,
+        972,
+        217,
+        1023
+      ],
+      "bytes": 17198,
+      "sha256": "6d65d80a520260e8a62767dc42fd0ba57ae057ca03717e46095e61932b369199",
+      "size": [
+        204,
+        51
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        243
+      ],
+      "alpha_zero": 1503,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/light_purple_sweep.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        219,
+        972,
+        375,
+        1023
+      ],
+      "bytes": 12975,
+      "sha256": "e2bdb11edfa956761f9fa48dd215d6348e7cbc22e5bc908561cf530d4d5e95d7",
+      "size": [
+        156,
+        51
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        239
+      ],
+      "alpha_zero": 511,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/light_lotus.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        376,
+        958,
+        489,
+        1023
+      ],
+      "bytes": 12466,
+      "sha256": "a9b244e2b3ea8b08a89ff943d31b803637d8bde4ef62d94247b921a74b858608",
+      "size": [
+        113,
+        65
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 1020,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/light_pillar.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        493,
+        958,
+        620,
+        1023
+      ],
+      "bytes": 13297,
+      "sha256": "16586f88db7cd6ab040cd09bb3f1d8bc5bc3c0c3af9ffab8f43319104c4057f7",
+      "size": [
+        127,
+        65
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        250
+      ],
+      "alpha_zero": 501,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/cloud_small.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        623,
+        956,
+        744,
+        1023
+      ],
+      "bytes": 14425,
+      "sha256": "e703e6bf7bebff84c104fa376b5bfc8a544296a7cc865f88c0e51626cd39ae32",
+      "size": [
+        121,
+        67
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        251
+      ],
+      "alpha_zero": 750,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/mountain_gold.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        746,
+        958,
+        916,
+        1023
+      ],
+      "bytes": 18709,
+      "sha256": "193293a736021b0fd333d84df59aebd6487d2eb469bae4b865d701b59d9fbd6a",
+      "size": [
+        170,
+        65
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 797,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/wave_blue.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        923,
+        958,
+        1096,
+        1023
+      ],
+      "bytes": 17238,
+      "sha256": "4bc98a24aa9e8c12108d1f8fd5e5ed80d821dc56ff8d893694199c35adc419c4",
+      "size": [
+        173,
+        65
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        219
+      ],
+      "alpha_zero": 1990,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/mountain_blue.png",
+      "source": "supplemental/main_textfree.png",
+      "crop_px": [
+        1098,
+        958,
+        1260,
+        1023
+      ],
+      "bytes": 16066,
+      "sha256": "e22370c9367805854f0b5d23f08278262284b59b262af4ffd82166e35f5927d6",
+      "size": [
+        162,
+        65
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        248
+      ],
+      "alpha_zero": 1918,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/app_icon_candidate.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        12,
+        19,
+        208,
+        208
+      ],
+      "bytes": 83544,
+      "sha256": "31f1b9a087f0a95f1512c530f93dfb73b4750b052889a5be40d25fb98f5ce176",
+      "size": [
+        196,
+        189
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 1165,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/brand_wordmark.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        218,
+        3,
+        318,
+        232
+      ],
+      "bytes": 40524,
+      "sha256": "4043b105e51881606b6945edc32c27716826c726ff0a7a5d8a148b031dc09733",
+      "size": [
+        100,
+        229
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        250
+      ],
+      "alpha_zero": 6032,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/onboarding_1.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        327,
+        4,
+        497,
+        228
+      ],
+      "bytes": 92115,
+      "sha256": "7ce639004eba700272f1c17856c3209a060784652bcd17e449a0fcce4cab7d3a",
+      "size": [
+        170,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/onboarding_2.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        499,
+        4,
+        627,
+        228
+      ],
+      "bytes": 57571,
+      "sha256": "445b03faa3cea57ff95da237c57a3dcfe2e17a00f894dfa9fb247594ab8fa1ca",
+      "size": [
+        128,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 35,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/onboarding_3.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        632,
+        4,
+        761,
+        228
+      ],
+      "bytes": 59576,
+      "sha256": "2390262e5898d54bfb7a3d8d8d271aa6a101d03be0c151a8e2ffb971a05ab720",
+      "size": [
+        129,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 54,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/onboarding_4.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        764,
+        4,
+        898,
+        228
+      ],
+      "bytes": 61465,
+      "sha256": "ca9b5c3c00bb690121d012967e5ba7577e220af7318f7bf05a99ff80cf2803ee",
+      "size": [
+        134,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/onboarding_5.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        901,
+        4,
+        1031,
+        228
+      ],
+      "bytes": 60813,
+      "sha256": "f4441bed44080a53786e219e443e2bfd8708a1992621c574a66351d47cac344c",
+      "size": [
+        130,
+        224
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 77,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_hero.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        0,
+        238,
+        341,
+        415
+      ],
+      "bytes": 125646,
+      "sha256": "d4e25dd13603e9a781aeb17588467708a79a5a2a897723924adfc577cbd34f64",
+      "size": [
+        341,
+        177
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 3,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_model.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        350,
+        242,
+        467,
+        341
+      ],
+      "bytes": 24162,
+      "sha256": "d400ce68a1fa3b9c06b7dff117d27f65dc3f192bf85ca8959b9d4f5ada71dc9f",
+      "size": [
+        117,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 121,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_download.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        476,
+        242,
+        595,
+        341
+      ],
+      "bytes": 24101,
+      "sha256": "fa139f7a7964f98b30d15e8a5c900538e4aeb5ebf2f0e384a70a17286694f92d",
+      "size": [
+        119,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 125,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_verified.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        602,
+        242,
+        718,
+        341
+      ],
+      "bytes": 24070,
+      "sha256": "dca920502c79a70e5c2ebbc014dda0fdd5102776d78f553e80f59d92fdbe8552",
+      "size": [
+        116,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 121,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_update.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        729,
+        242,
+        847,
+        341
+      ],
+      "bytes": 24301,
+      "sha256": "1e139ec7c85307133701d89a289c80d44c07d09b041312be28217e14ca702149",
+      "size": [
+        118,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 132,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_locked.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        854,
+        242,
+        970,
+        341
+      ],
+      "bytes": 24035,
+      "sha256": "c03a70c1fab210b3482524fd19f6bdc222517067836d9f046a8e7b90bf895071",
+      "size": [
+        116,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 130,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_chip.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        979,
+        242,
+        1099,
+        341
+      ],
+      "bytes": 24015,
+      "sha256": "b0a12bcfd3ef0b446c3d389e2f7579a66a1c9e10510ec5e5af80be7386c1dc8f",
+      "size": [
+        120,
+        99
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 73,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/ai_chat.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1090,
+        251,
+        1255,
+        417
+      ],
+      "bytes": 54469,
+      "sha256": "bcf1c0e649c81f8c1bb70600b5bb4aeeb9ee4bfb31d4bf65e401f8e3f68a6d2d",
+      "size": [
+        165,
+        166
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        2,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/book_cover_1.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        440,
+        419,
+        553,
+        592
+      ],
+      "bytes": 46592,
+      "sha256": "5edb290e0fd0c311836a963768c7393e87b5267635f91b045b5a833241c5f38d",
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/book_cover_2.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        559,
+        419,
+        672,
+        592
+      ],
+      "bytes": 47994,
+      "sha256": "876981c7d749543fe0b1305901141fd55d4879b41d713d12e2a0b1f1aecc3434",
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/book_cover_3.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        675,
+        419,
+        788,
+        592
+      ],
+      "bytes": 48797,
+      "sha256": "29926a4e6088e3f18391e99647ff4cb4822f91bcb07cf4a440eba0225929107d",
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 1,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/book_cover_4.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        792,
+        419,
+        902,
+        592
+      ],
+      "bytes": 46862,
+      "sha256": "4290d05cfb6f4be771fc75dbbd022374d20841569c50c9810501bb17c150ab93",
+      "size": [
+        110,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/book_cover_5.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        906,
+        419,
+        1019,
+        592
+      ],
+      "bytes": 47822,
+      "sha256": "bae87f5f78fd0af77f77b4ec737c57ecff10e18c431924d0c6ad9c4e01a0e1db",
+      "size": [
+        113,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 7,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/poster_1.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1036,
+        419,
+        1129,
+        592
+      ],
+      "bytes": 35807,
+      "sha256": "68a048240dd925669d0e4e00a1ec91b429bbe6a761831d8c5e69453195e98dbf",
+      "size": [
+        93,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 4,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/poster_2.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1132,
+        419,
+        1223,
+        592
+      ],
+      "bytes": 37624,
+      "sha256": "d4e8f08acfcd7b26be165f0bb8c98df59982248d0c7444b3ef36be959517a9e3",
+      "size": [
+        91,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/poster_3.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1225,
+        419,
+        1320,
+        592
+      ],
+      "bytes": 38715,
+      "sha256": "cec2df3bef6ce37696d783e8cb48abf46d571a8b9c523e66cc9939ff35714221",
+      "size": [
+        95,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/poster_4.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1322,
+        419,
+        1424,
+        592
+      ],
+      "bytes": 42320,
+      "sha256": "8886d7893d718cddd0ba0f27bb0fd46c1f1eea34f6e4a8f03ecaf304c5c9f162",
+      "size": [
+        102,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        253
+      ],
+      "alpha_zero": 1,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/poster_5.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1428,
+        419,
+        1530,
+        592
+      ],
+      "bytes": 35731,
+      "sha256": "fa5ee103fc3d48329316f114c6b716bc2ec6b8d8300566c1addcefbb13d1dad5",
+      "size": [
+        102,
+        173
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/palm_analysis.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        19,
+        608,
+        242,
+        750
+      ],
+      "bytes": 61863,
+      "sha256": "03ee6f2118adb4dfa9875d53ef34eb2dfbd2f1113ef810dcb023184ca1e8144f",
+      "size": [
+        223,
+        142
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        252
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/palm_left_outline.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        248,
+        615,
+        355,
+        752
+      ],
+      "bytes": 25407,
+      "sha256": "a9f5776412d1e1310476046190e4ad5258a64abbd145a3e97966a3b40dba5644",
+      "size": [
+        107,
+        137
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        250
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/palm_right_outline.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        357,
+        615,
+        454,
+        752
+      ],
+      "bytes": 23782,
+      "sha256": "07a4c6586f7e469b84331a750dda9dc9e6cd5fc44a4b935814f233e629bcfa0e",
+      "size": [
+        97,
+        137
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        1,
+        250
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/palm_camera_guide.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        456,
+        605,
+        626,
+        759
+      ],
+      "bytes": 37837,
+      "sha256": "233f1f465ba28968871562e0f60597ac03d58e2c28147e71c5344a8ff952dd33",
+      "size": [
+        170,
+        154
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        0,
+        251
+      ],
+      "alpha_zero": 17,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/empty_state.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        250,
+        847,
+        451,
+        1014
+      ],
+      "bytes": 64770,
+      "sha256": "12e6b4a7732782b763d7ce197deb250419e8f21386d44dd12c2a46d1ea9d40f9",
+      "size": [
+        201,
+        167
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        27,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/permission_state.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        453,
+        847,
+        673,
+        1014
+      ],
+      "bytes": 73624,
+      "sha256": "e733ba8a4e2d2d3a0d8f2aa04b9ca808e4c67050acf1230cb1bbded7e55fc202",
+      "size": [
+        220,
+        167
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        26,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/error_state.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        677,
+        847,
+        876,
+        1014
+      ],
+      "bytes": 60001,
+      "sha256": "d80d91c229a92359297cc53b007959c54bbf359dc26d245c7b28942cfb277aed",
+      "size": [
+        199,
+        167
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        13,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/offline_state.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        880,
+        847,
+        1082,
+        1014
+      ],
+      "bytes": 67176,
+      "sha256": "44f39fe1067aff390789838412e9e22750e145e08e4a2800c6447687fbcfd382",
+      "size": [
+        202,
+        167
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        29,
+        253
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/loading_hourglass.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1087,
+        869,
+        1202,
+        987
+      ],
+      "bytes": 30302,
+      "sha256": "1b93b462bdeab7822d749757ae7eb235264b7703df81d2f2ca0c82a10964baf1",
+      "size": [
+        115,
+        118
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        97,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    },
+    {
+      "path": "cropped-candidates/success_state.png",
+      "source": "supplemental/auxiliary_b.png",
+      "crop_px": [
+        1411,
+        869,
+        1529,
+        987
+      ],
+      "bytes": 28586,
+      "sha256": "1d90bb9d15ae302a4c0d3f2939928b658220e2f74bab33e3e130cceccec5dc4a",
+      "size": [
+        118,
+        118
+      ],
+      "mode": "RGBA",
+      "alpha_minmax": [
+        23,
+        252
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_needs_edge_visual_and_scale_QA"
+    }
+  ],
+  "counts": {
+    "locked": 5,
+    "atlases": 24,
+    "crops": 79,
+    "crops_with_alpha_zero": 66,
+    "latest_atlases": 6,
+    "latest_atlases_with_alpha_zero": 6
+  },
   "release_ready": false
 }
