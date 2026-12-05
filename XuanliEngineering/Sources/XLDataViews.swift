@@ -92,6 +92,7 @@ struct XLClassicsView: View {
             Section("来源与导入") {
                 Text("内置原典仅3条，属于首批可追溯摘录，不是完整古籍库。用户JSON导入需自行确认权利及来源；导入会替换现有库。")
                     .font(.footnote)
+                NavigationLink("旧库111篇／569条 · 隔离审查") { XL31ClassicsReviewView() }
                 Button("安装首批原典摘录") { seedConfirmation = true }.disabled(busy)
                 Button("导入合法 JSON 资料") { importer = true }.disabled(busy)
                 Button("清空知识库", role: .destructive) { clearConfirmation = true }.disabled(busy)

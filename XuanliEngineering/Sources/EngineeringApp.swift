@@ -91,20 +91,23 @@ struct XLServiceBench: View {
         task = Task { @MainActor in
             defer { task = nil }
             do {
-                let sources = try await store.searchLibrary(query: q)
-                selectedSources = sources
-                let prompt = try XLPrompt.build(question: q, chart: nil, sources: sources)
+                let plan = try XL31CitationGuard.prepare(question: q, chart: nil)
+                selectedSources = plan.sources
+                let prompt = plan.prompt
+                var draft = ""
                 if isRemote {
                     let e = try XLEndpoint(address)
-                    try await XLLANInference(endpoint: e, model: name).generate(prompt: prompt, consent: accepted, apiKey: secret) { output += $0 }
+                    try await XLLANInference(endpoint: e, model: name).generate(prompt: prompt, consent: accepted, apiKey: secret) { draft += $0 }
                 } else {
-                    try await XLSystemInference.generate(prompt: prompt) { output = $0 }
+                    try await XLSystemInference.generate(prompt: prompt) { draft = $0 }
                 }
                 try Task.checkCancellation()
-                status = output.isEmpty ? "完成，未返回文本" : "完成"
+                let validated = try XL31CitationGuard.validate(draft, plan: plan)
+                output = validated.text
+                status = "完成，逐条引用已核验"
                 if persist, let destination, !output.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     let record = XLHistoryRecord(id: UUID(), owner: destination, createdAt: Date(), question: q,
-                        answer: output, provider: isRemote ? "https" : "system", sourceIDs: sources.map(\.id))
+                        answer: output, provider: isRemote ? "https" : "system", sourceIDs: validated.sourceIDs)
                     do { try await store.append(record, owner: destination); status = "完成，已保存到所选档案" }
                     catch { status = "生成完成，但保存失败：" + error.localizedDescription }
                 }

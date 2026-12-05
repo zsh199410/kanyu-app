@@ -1,0 +1,37 @@
+name: Xuanli round31 C classics
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round31/C/**'
+      - 'XuanliEngineering/Sources/XL31ClassicsCatalog.swift'
+      - 'XuanliEngineering/Sources/XL31ClassicsReviewView.swift'
+      - 'XuanliEngineering/Sources/EngineeringApp.swift'
+      - 'XuanliEngineering/Sources/XLDataViews.swift'
+      - '.github/workflows/xuanli-round31-c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classics:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact legacy corpus and separate quarantine
+        run: |
+          set -euo pipefail
+          mkdir -p XL31CEvidence
+          python3 XuanliEngineering/Round31/C/verify_migration.py "$PWD" XL31CEvidence | tee XL31CEvidence/parity.log
+      - name: Execute runtime retrieval and citation hard gates
+        run: |
+          set -euo pipefail
+          swiftc XuanliEngineering/Sources/AIContracts.swift XuanliEngineering/Sources/XLClassicsSeed.swift XuanliEngineering/Sources/XL31ClassicsCatalog.swift XuanliEngineering/Round31/C/main.swift -o "$RUNNER_TEMP/xl31classics"
+          "$RUNNER_TEMP/xl31classics" XuanliEngineering/Round31/C/legacy-corpus.json | tee XL31CEvidence/runtime.log
+          shasum -a 256 XuanliEngineering/Round31/C/legacy-corpus.json XuanliEngineering/Round31/C/quarantine.json XL31CEvidence/* > XL31CEvidence.sha256
+          mv XL31CEvidence.sha256 XL31CEvidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-c-classics-evidence
+          path: XL31CEvidence/
