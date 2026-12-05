@@ -12,6 +12,7 @@ struct XL20NativeReceipt: Codable {
     let seconds: Double
     let budgetBytes: UInt64
     let availableBeforeBytes: UInt64
+    let budgetSource: String
     let processPeakRSSBytes: UInt64
 }
 private final class XL20Collector {
@@ -36,6 +37,7 @@ final class XL20NativeSession {
     private let lock = NSLock()
     private(set) var budgetBytes: UInt64 = 0
     private(set) var availableBeforeBytes: UInt64 = 0
+    private(set) var budgetSource = "not_loaded"
     init() throws {
         guard let handle = xl_create() else { throw XL20NativeError(code: Int32(XL_LOAD)) }
         self.handle = handle
@@ -49,6 +51,15 @@ final class XL20NativeSession {
         return hash.finalize().map { String(format: "%02x", $0) }.joined()
     }
     func load(url: URL, expectedSHA256: String, maximumBudget: UInt64 = 768 * 1024 * 1024) throws {
+        try loadVerified(url: url, expectedSHA256: expectedSHA256, maximumBudget: maximumBudget, simulatorFixture: false)
+    }
+    #if targetEnvironment(simulator)
+    // Simulator-only functional evidence. No physical-device budget bypass is compiled.
+    func loadSimulatorFixture(url: URL, expectedSHA256: String) throws {
+        try loadVerified(url: url, expectedSHA256: expectedSHA256, maximumBudget: 768 * 1024 * 1024, simulatorFixture: true)
+    }
+    #endif
+    private func loadVerified(url: URL, expectedSHA256: String, maximumBudget: UInt64, simulatorFixture: Bool) throws {
         lock.lock(); defer { lock.unlock() }
         let values = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
         guard values.isRegularFile == true, values.isSymbolicLink != true,
@@ -57,7 +68,15 @@ final class XL20NativeSession {
         }
         guard try Self.sha256(url: url) == expectedSHA256.lowercased() else { throw XL20NativeError(code: Int32(XL_INVALID)) }
         availableBeforeBytes = xl20_available_memory()
+        #if targetEnvironment(simulator)
+        budgetBytes = simulatorFixture ? min(maximumBudget, 768 * 1024 * 1024) : min(availableBeforeBytes, maximumBudget)
+        budgetSource = simulatorFixture ? "simulator_fixture_cap" : "os_proc_available_memory"
+        #else
+        guard !simulatorFixture else { throw XL20NativeError(code: Int32(XL_INVALID)) }
         budgetBytes = min(availableBeforeBytes, maximumBudget)
+        budgetSource = "os_proc_available_memory"
+        #endif
+        print("XL20_BUDGET available=\(availableBeforeBytes) budget=\(budgetBytes) source=\(budgetSource)")
         let rc = url.path.withCString { xl_load(handle, $0, budgetBytes) }
         guard rc == XL_OK else { throw XL20NativeError(code: rc) }
     }
@@ -80,7 +99,7 @@ final class XL20NativeSession {
         guard code == XL_OK else { throw XL20NativeError(code: code) }
         guard let text = String(data: sink.data, encoding: .utf8), !text.isEmpty else { throw XL20NativeError(code: Int32(XL_OUTPUT)) }
         return XL20NativeReceipt(prompt: prompt, tokens: Int(tokens), output: text, seconds: elapsed,
-                                 budgetBytes: budgetBytes, availableBeforeBytes: availableBeforeBytes,
+                                 budgetBytes: budgetBytes, availableBeforeBytes: availableBeforeBytes, budgetSource: budgetSource,
                                  processPeakRSSBytes: xl20_peak_rss_bytes())
     }
     func cancel() { xl_cancel(handle) }

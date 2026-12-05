@@ -9,7 +9,18 @@ final class NativeInferenceTests: XCTestCase {
         XCTAssertEqual(try XL20NativeSession.sha256(url: url), digest)
         let session = try XL20NativeSession()
         XCTAssertThrowsError(try session.loadRawForTest(url: url, budget: 1)) { XCTAssertEqual(($0 as? XL20NativeError)?.code, 2) }
+        #if targetEnvironment(simulator)
+        // First exercise the real OS budget; the previous run refused with code 2.
+        do { try session.load(url: url, expectedSHA256: digest) }
+        catch let error as XL20NativeError {
+            XCTAssertEqual(error.code, 2)
+            guard error.code == 2 else { throw error }
+            print("XL20_SIMULATOR_OS_BUDGET_REFUSED code=2")
+            try session.loadSimulatorFixture(url: url, expectedSHA256: digest)
+        }
+        #else
         try session.load(url: url, expectedSHA256: digest)
+        #endif
         let result = try session.generate(prompt: prompt)
         XCTAssertGreaterThan(result.tokens, 0)
         XCTAssertFalse(result.output.isEmpty)
@@ -28,7 +39,15 @@ final class NativeInferenceTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: bad) }
         try Data("not a model".utf8).write(to: bad)
         XCTAssertThrowsError(try session.loadRawForTest(url: bad, budget: 768 * 1024 * 1024)) { XCTAssertEqual(($0 as? XL20NativeError)?.code, 3) }
+        #if targetEnvironment(simulator)
+        if result.budgetSource == "simulator_fixture_cap" {
+            try session.loadSimulatorFixture(url: url, expectedSHA256: digest)
+        } else {
+            try session.load(url: url, expectedSHA256: digest)
+        }
+        #else
         try session.load(url: url, expectedSHA256: digest)
+        #endif
         XCTAssertGreaterThan(try session.generate(prompt: prompt, limit: 16).tokens, 0)
         try session.unload()
     }

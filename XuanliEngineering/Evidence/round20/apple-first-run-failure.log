@@ -1,0 +1,11 @@
+2026-12-05T06:58:49.3719610Z ** BUILD SUCCEEDED **
+2026-12-05T06:58:50.8557970Z 68e350f0771b23bd6a69d1f4e1cbc33a781d7135d6be5c193131558598c7018c  /Users/runner/work/_temp/xl20-build/iphoneos/libXLNativeGGUF.a
+2026-12-05T06:59:35.1295650Z ** BUILD SUCCEEDED **
+2026-12-05T06:59:36.3728050Z 2dee45aec81d749b33e3a20cbd8174abdf134421f6ca922dc7eacb61a2838f46  /Users/runner/work/_temp/xl20-build/iphonesimulator/libXLNativeGGUF.a
+2026-12-05T06:59:37.0875240Z 2dee45aec81d749b33e3a20cbd8174abdf134421f6ca922dc7eacb61a2838f46  /Users/runner/work/kanyu-app/kanyu-app/XuanliEngineering/NativeGGUF/AppleHarness/Generated/XLNativeGGUF.xcframework/ios-arm64-simulator/libXLNativeGGUF.a
+2026-12-05T06:59:37.1167360Z 68e350f0771b23bd6a69d1f4e1cbc33a781d7135d6be5c193131558598c7018c  /Users/runner/work/kanyu-app/kanyu-app/XuanliEngineering/NativeGGUF/AppleHarness/Generated/XLNativeGGUF.xcframework/ios-arm64/libXLNativeGGUF.a
+2026-12-05T06:59:49.8113290Z ** BUILD SUCCEEDED **
+2026-12-05T07:03:13.9494650Z /Users/runner/work/kanyu-app/kanyu-app/XuanliEngineering/NativeGGUF/AppleHarness/Tests/NativeInferenceTests.swift:12: error: -[XLNativeHarnessTests.NativeInferenceTests testPinnedModelAndLifecycle] : failed: caught error: "XL20NativeError(code: 2)"
+2026-12-05T07:04:29.4155860Z ** TEST FAILED **
+2026-12-05T07:04:39.1779210Z Artifact xuanli-ios-gguf-evidence.zip successfully finalized. Artifact ID 15921255781
+2026-12-05T07:04:39.1781250Z Artifact xuanli-ios-gguf-evidence has been successfully uploaded! Final size is 63772947 bytes. Artifact ID is 15921255781
