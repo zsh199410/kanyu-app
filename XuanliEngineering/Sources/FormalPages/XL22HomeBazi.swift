@@ -30,10 +30,17 @@ struct XL22Home:View {
     private func tile(_ title:String,_ detail:String,_ art:String,_ page:XL14Page)->some View{
         Button{select(page)}label:{
             ZStack(alignment:.bottomLeading){
-                Image(art).resizable().scaledToFill().frame(height:116).clipped().accessibilityHidden(true)
-                LinearGradient(colors:[.clear,.black.opacity(0.83)],startPoint:.top,endPoint:.bottom)
+                GeometryReader { g in
+                    Image(art).resizable().scaledToFill()
+                        .frame(width:g.size.width,height:g.size.height)
+                        .clipped()
+                }.allowsHitTesting(false).accessibilityHidden(true)
+                LinearGradient(colors:[.clear,.black.opacity(0.83)],startPoint:.top,endPoint:.bottom).allowsHitTesting(false)
                 VStack(alignment:.leading,spacing:3){Text(title).font(.headline);Text(detail).font(.caption2)}.foregroundStyle(.white).padding(9)
-            }.frame(height:116).clipShape(RoundedRectangle(cornerRadius:13)).overlay{RoundedRectangle(cornerRadius:13).strokeBorder(XL14Palette.gold,lineWidth:1)}
+            }.frame(height:116)
+                .clipShape(RoundedRectangle(cornerRadius:13))
+                .overlay{RoundedRectangle(cornerRadius:13).strokeBorder(XL14Palette.gold,lineWidth:1).allowsHitTesting(false)}
+                .contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityIdentifier("xl22.tile."+page.rawValue)
     }
 }
