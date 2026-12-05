@@ -17,6 +17,63 @@ final class XL31PublicationTests:XCTestCase {
         XCTAssertEqual(s.pillars,BaziEngine.paipan(clock:a.clock,gender:a.gender,longitude:a.longitude).pillars)
         XCTAssertEqual(t.pillars,BaziEngine.paipan(clock:b.clock,gender:b.gender,longitude:b.longitude).pillars)
         XCTAssertNotEqual(s.pillars,t.pillars);XCTAssertNotEqual(s.fingerprint,t.fingerprint)
+        // Assert the original page content, exact section data and directory independently
+        // against the verified 32B API for each owner's own birth inputs.
+        for (snap,profile,birth) in [(s,p,a),(t,q,b)] {
+            var cal=Calendar(identifier:.gregorian);cal.timeZone=TimeZone(secondsFromGMT:28800)!
+            let year=cal.component(.year,from:asOf)
+            let cross=try XL32CrossCalculation.calculate(profile:profile,birth:birth,referenceYear:year)
+            let bz=BaziEngine.paipan(clock:birth.clock,gender:birth.gender,longitude:birth.longitude)
+            XCTAssertEqual(cross.owner,snap.owner);XCTAssertEqual(cross.pillars,snap.pillars)
+            let heads=["年柱","月柱","日柱","时柱"]
+            let old4=heads.indices.map{i in
+                heads[i]+"  "+bz.pillars[i]+"  干十神："+bz.stemShiShen[i]+"  星运："+bz.diShi[i]+"  纳音："+bz.naYin[i]
+            }+["日主："+bz.rizhu,"日柱旬空："+bz.xunKong]
+            let old5=heads.indices.map{i in
+                heads[i]+"  藏干："+bz.hideGan[i].joined(separator:"、")+"  十神："+bz.hideShiShen[i].joined(separator:"、")
+            }+["藏干及十神直接取自引擎，非性格判断。"]
+            let old6=snap.elements+["权重口径：天干各1，藏干本气1／中气0.5／余气0.3；归一化。","该占比是规则数据，不是人体健康或命运评分。"]
+            let old7=["胎元："+bz.taiYuan,"胎息："+bz.taiXi,"命宫："+bz.mingGong,"身宫："+bz.shenGong,"起运方向："+bz.qiyunDirection,"起运日期："+bz.qiyunDate]
+            let headings=["职业","财运","婚姻","健康"]
+            let titles=["命书 · 专业排盘资料","目录","生辰与排盘口径","四柱细盘","藏干与十神","五行结构","胎元、胎息及命身宫","大运序列","流年干支序列","紫微十二宫 · 上","紫微十二宫 · 下","原典引用与边界"]
+            XCTAssertEqual(snap.pages.map(\.number),Array(1...12))
+            XCTAssertEqual(snap.pages.map(\.title),titles)
+            let empty="个人回测：　（缺少经核验证据，留空）"
+            func n(_ k:String)throws->String{String(try XCTUnwrap(cross.counts[k]))}
+            func flag(_ k:String)throws->String{try XCTUnwrap(cross.flags[k]) ? "是":"否"}
+            func b(_ k:String)throws->String{try XCTUnwrap(cross.branches[k])}
+            func stars(_ k:String)throws->String{
+                let v=try XCTUnwrap(cross.stars[k]);return v.isEmpty ? "无":v.joined(separator:"、")
+            }
+            let careerCounts="32B传统规则计数：官杀\(try n("guan"))、印\(try n("yin"))、食伤\(try n("shi"))、财\(try n("cai"))。"
+            let careerMonth="月令本气十神：\(try b("monthSS"))；禄刃规则命中：\(try flag("jianLu"))。"
+            let financeCounts="32B传统规则计数：财星\(try n("cai"))；财库支\(try b("ku"))、出现\(try n("ku"))处。"
+            let financeStars="财帛宫化禄：\(try stars("luCai"))；田宅宫化禄：\(try stars("luTian"))；财帛宫化忌：\(try stars("jiCai"))。"
+            let marriageCounts="32B传统规则计数：配偶星\(try n("spouse"))；本气根规则命中：\(try flag("spouseRoot"))。"
+            let marriageRelation="日支：\(try b("day"))；最强日支关系权重：\(try n("relationWeight"))。"
+            let wx=["木","火","土","金","水"]
+            let percent=String(format:"%.1f%%",locale:Locale(identifier:"en_US_POSIX"),cross.weakestElementPercent)
+            let expected:[[String]]=[
+                ["职业",careerCounts,careerMonth,"官禄宫主星："+(try stars("guan"))+"。",empty,"仅列传统术语及计算数据，不推断职业方向、收入或升迁。"],
+                ["财运",financeCounts,"财星本气根规则命中："+(try flag("caiRoot"))+"。",financeStars,empty,"不推断收益、损失或应期，不作为投资、借贷或置产依据。"],
+                ["婚姻",marriageCounts,marriageRelation,"夫妻宫主星：\(try stars("fu"))；化忌：\(try stars("jiFu"))。",empty,"仅列规则标签，不推断婚期、伴侣特征或关系结果。"],
+                ["健康","32B传统五行结构最小占比："+wx[cross.weakestElementIndex]+" "+percent+"。","该数值是排盘权重，不是生理指标、体质测量或疾病风险评分。",empty,"不以命理推断疾病、器官功能或治疗方案。","如有症状或健康疑问，请咨询正规医疗机构；出现紧急症状应及时就医。"]
+            ]
+            for (i,base) in [old4,old5,old6,old7].enumerated(){
+                let page=snap.pages[i+3]
+                XCTAssertEqual(page.lines,base.filter{!$0.isEmpty}+expected[i],"Page \(page.number) must preserve all old lines and append only approved section")
+                XCTAssertEqual(page.lines.filter{$0==headings[i]}.count,1)
+                XCTAssertEqual(page.lines.filter{$0==empty}.count,1)
+            }
+            var expectedTOC=[String]()
+            for page in snap.pages where page.number != 2 {
+                expectedTOC.append("\(page.number)  "+page.title)
+                if (4...7).contains(page.number){expectedTOC.append("\(page.number)  "+headings[page.number-4])}
+            }
+            XCTAssertEqual(snap.pages[1].lines,expectedTOC)
+            XCTAssertEqual(snap.pages[1].lines.count,15)
+        }
+
         XCTAssertThrowsError(try XL31Publication.export(s,expectedOwner:q.id,root:root))
         let x=try XL31Publication.export(s,expectedOwner:p.id,root:root,diagnosticFixture:true)
         let y=try XL31Publication.export(t,expectedOwner:q.id,root:root,diagnosticFixture:true)
@@ -56,6 +113,12 @@ final class XL31PublicationTests:XCTestCase {
                 rawAttachment.lifetime = .keepAlways;add(rawAttachment)
                 XCTAssertFalse(text.contains(other.owner.uuidString))
                 if page.number != 2 {XCTAssertTrue(toc.contains(XL31Publication.normalized("\(page.number)  "+page.title)))}
+                if let heading=[4:"职业",5:"财运",6:"婚姻",7:"健康"][page.number]{
+                    XCTAssertTrue(toc.contains(XL31Publication.normalized("\(page.number)  "+heading)))
+                    XCTAssertTrue(text.contains(XL31Publication.normalized(heading)))
+                    XCTAssertTrue(text.contains(XL31Publication.normalized("个人回测：　（缺少经核验证据，留空）")))
+                    print("XL31_F_SECTION owner=\(snap.owner) page=\(page.number) title=\(heading) original_content=pass values=pass toc=pass extracted=pass")
+                }
                 let preview=pdfPage.thumbnail(of:CGSize(width:1190,height:1684),for:.mediaBox)
                 let a=XCTAttachment(image:preview);a.name="XL31F-\(snap.owner)-page-\(page.number)";a.lifetime = .keepAlways;add(a)
             }
