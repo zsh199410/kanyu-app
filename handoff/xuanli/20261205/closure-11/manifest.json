@@ -1,0 +1,1245 @@
+{
+  "release_ready": false,
+  "sources": [
+    {
+      "path": "sources/fengshui_detail.png",
+      "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+      "bytes": 1468827,
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "sources/ziwei_detail.png",
+      "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+      "bytes": 2231029,
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  ],
+  "independent": [
+    {
+      "path": "layers/ziwei/cosmic_pavilion.png",
+      "sha256": "f15404cfb3b9bc1a5c8846ac39fb0a522f3f208f640dde946822ec789dd7c9f8",
+      "bytes": 367773,
+      "size": [
+        510,
+        504
+      ],
+      "alpha_zero": 115778,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          4,
+          0,
+          502,
+          492
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        170.0,
+        168.0
+      ],
+      "max_art_pt_at_3x": [
+        149.7,
+        157.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "独立装饰，禁止用作计算盘面。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/moon_pavilion.png",
+      "sha256": "69333b4e7d52e9837411a4352abb66345dd677af5dc42704b2c211f0e6324c7c",
+      "bytes": 343513,
+      "size": [
+        455,
+        448
+      ],
+      "alpha_zero": 66904,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          517,
+          32,
+          960,
+          468
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        151.7,
+        149.3
+      ],
+      "max_art_pt_at_3x": [
+        141.7,
+        134.7
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "独立装饰，禁止用作计算盘面。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/armillary.png",
+      "sha256": "9ff807b7eac82a2f1947377ecd4528fc0b67b9d06341cbf0310902ea6d141a3c",
+      "bytes": 335712,
+      "size": [
+        488,
+        498
+      ],
+      "alpha_zero": 120738,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          971,
+          8,
+          1447,
+          494
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        162.7,
+        166.0
+      ],
+      "max_art_pt_at_3x": [
+        150.0,
+        151.7
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "独立装饰，禁止用作计算盘面。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/cloud_purple.png",
+      "sha256": "8af3a196c2dc75c3c73686bd5b312065b74f58cd1b75003d497cbb2e470788b9",
+      "bytes": 111324,
+      "size": [
+        603,
+        227
+      ],
+      "alpha_zero": 93791,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          53,
+          504,
+          644,
+          719
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        201.0,
+        75.7
+      ],
+      "max_art_pt_at_3x": [
+        184.0,
+        57.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "独立装饰，禁止用作计算盘面。",
+      "replaces": "independent/ziwei/cloud_purple_right.png"
+    },
+    {
+      "path": "layers/ziwei/nebula.png",
+      "sha256": "cb670172b1eb35fe19667e8df5ff59c6f5db3bc95782a904eff5213b6d092e6e",
+      "bytes": 167811,
+      "size": [
+        782,
+        238
+      ],
+      "alpha_zero": 114700,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          656,
+          496,
+          1426,
+          722
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        260.7,
+        79.3
+      ],
+      "max_art_pt_at_3x": [
+        239.0,
+        65.7
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "独立装饰，禁止用作计算盘面。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_sun.png",
+      "sha256": "ea586784e4c746fbb720802df21968246e48974d1d43b639deacc73fbc5e191b",
+      "bytes": 83791,
+      "size": [
+        222,
+        235
+      ],
+      "alpha_zero": 20549,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          10,
+          738,
+          220,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        74.0,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        66.7,
+        67.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_moon.png",
+      "sha256": "2dbf0b1f1f109b267a6b2fa426c93437bc9f6930b830d15baed15bfedc2849fd",
+      "bytes": 77296,
+      "size": [
+        214,
+        235
+      ],
+      "alpha_zero": 19350,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          221,
+          738,
+          423,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        71.3,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        67.3,
+        67.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_palace.png",
+      "sha256": "a2f6be4f377669bd64f1eb40041772ddff5392471130a8dedb02eed523fb1523",
+      "bytes": 81362,
+      "size": [
+        214,
+        235
+      ],
+      "alpha_zero": 19043,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          424,
+          738,
+          626,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        71.3,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        67.3,
+        67.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_scales.png",
+      "sha256": "e77e82712737bd53b94d833dffb63da665ee0374078f7e7d5b0ffb4d16d46810",
+      "bytes": 79614,
+      "size": [
+        214,
+        235
+      ],
+      "alpha_zero": 19093,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          627,
+          738,
+          829,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        71.3,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        67.3,
+        67.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_scroll.png",
+      "sha256": "86a1cae88ab308a38bb42517fb8a28625543d2c7eff4ad54fca85664063d7d47",
+      "bytes": 82657,
+      "size": [
+        212,
+        235
+      ],
+      "alpha_zero": 18835,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          829,
+          738,
+          1029,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        70.7,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        66.7,
+        67.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_spear.png",
+      "sha256": "9add5bbdc434fd9e33f47e78c8c6a8d619543963e102f4f1d584990f7de31a91",
+      "bytes": 82213,
+      "size": [
+        216,
+        235
+      ],
+      "alpha_zero": 19364,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          1030,
+          738,
+          1234,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        72.0,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        68.0,
+        67.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/ziwei/motif_phoenix.png",
+      "sha256": "64c2c89fe0263bab1481007cf10f3dfc1ab3c8a378abae493a39fb32fff5d5dc",
+      "bytes": 87210,
+      "size": [
+        222,
+        235
+      ],
+      "alpha_zero": 21062,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "ziwei_detail.png",
+        "sha256": "b3e4b390bd5a4bbc7b1ed674a54aa5055792e2aa865879f788ad7afe65e9501a",
+        "crop_px": [
+          1235,
+          738,
+          1445,
+          961
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        74.0,
+        78.3
+      ],
+      "max_art_pt_at_3x": [
+        64.3,
+        67.7
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "仅装饰主题，星名与宫位由引擎显示。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/empty.png",
+      "sha256": "fb09423db17a36912065737046e68cb59bff21f8f106beaf21cc0a6b2e44e01d",
+      "bytes": 108461,
+      "size": [
+        286,
+        286
+      ],
+      "alpha_zero": 27302,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          162,
+          49,
+          436,
+          323
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        95.3,
+        95.3
+      ],
+      "max_art_pt_at_3x": [
+        80.3,
+        80.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/checked.png",
+      "sha256": "07eb32243f109b1f7e75466deb33de23e5f5a87ca1e324ee3c03d3af200e373b",
+      "bytes": 118635,
+      "size": [
+        289,
+        286
+      ],
+      "alpha_zero": 27806,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          591,
+          50,
+          868,
+          324
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        96.3,
+        95.3
+      ],
+      "max_art_pt_at_3x": [
+        81.0,
+        80.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/focus.png",
+      "sha256": "28c1fd19d556f55fb1f42647fda47ff544d033d9fae586246ad5e30cdd16ef68",
+      "bytes": 158124,
+      "size": [
+        369,
+        348
+      ],
+      "alpha_zero": 44470,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          960,
+          7,
+          1317,
+          343
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        123.0,
+        116.0
+      ],
+      "max_art_pt_at_3x": [
+        104.0,
+        99.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/disabled.png",
+      "sha256": "195aa9db0b156c6f4c4e9441b3da8587af6d0aa45671d26dbaaec3f72c22a89e",
+      "bytes": 99471,
+      "size": [
+        290,
+        284
+      ],
+      "alpha_zero": 26870,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          160,
+          353,
+          438,
+          625
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        96.7,
+        94.7
+      ],
+      "max_art_pt_at_3x": [
+        81.0,
+        80.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/disabled_checked.png",
+      "sha256": "ce289ece5fe8a83657a6ba059eae3b5bae790bd474c147d16837790308678134",
+      "bytes": 105495,
+      "size": [
+        292,
+        290
+      ],
+      "alpha_zero": 29246,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          588,
+          349,
+          868,
+          627
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        97.3,
+        96.7
+      ],
+      "max_art_pt_at_3x": [
+        81.0,
+        80.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/error.png",
+      "sha256": "b2efda066c98f99e9d2463a6138af6e4d9ad1443d12d67137e0142340c97ac95",
+      "bytes": 111558,
+      "size": [
+        329,
+        284
+      ],
+      "alpha_zero": 37527,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          994,
+          352,
+          1311,
+          624
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        109.7,
+        94.7
+      ],
+      "max_art_pt_at_3x": [
+        85.7,
+        79.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/needle_red.png",
+      "sha256": "c2a5846ed413df16efbd6f0e9bac1204b3600b4026f5092f2fc04754d0f1f864",
+      "bytes": 97166,
+      "size": [
+        389,
+        417
+      ],
+      "alpha_zero": 129819,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          102,
+          642,
+          479,
+          1047
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        129.7,
+        139.0
+      ],
+      "max_art_pt_at_3x": [
+        115.3,
+        121.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态参考；交互由原生控件绘制。斜向艺术指针不作为实测方位基准。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/needle_gold.png",
+      "sha256": "0e96bbcd0619e04c51762b11e3b0a221e6ff9d0ddc14ec1ae81680932b926e2c",
+      "bytes": 97401,
+      "size": [
+        385,
+        419
+      ],
+      "alpha_zero": 129163,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          513,
+          640,
+          886,
+          1047
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        128.3,
+        139.7
+      ],
+      "max_art_pt_at_3x": [
+        115.7,
+        121.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态参考；交互由原生控件绘制。斜向艺术指针不作为实测方位基准。",
+      "replaces": null
+    },
+    {
+      "path": "layers/fengshui/loader.png",
+      "sha256": "150af1b4fb23240c9ae0f474ae913750ff7b09a1889b0a08f5a801bf0b019fc9",
+      "bytes": 175462,
+      "size": [
+        482,
+        441
+      ],
+      "alpha_zero": 130356,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "fengshui_detail.png",
+        "sha256": "fddba8628271305715fc286b1eb6a5257883ee929a244ec3e5fbbf558e3be17b",
+        "crop_px": [
+          919,
+          639,
+          1389,
+          1068
+        ]
+      },
+      "max_canvas_pt_at_3x": [
+        160.7,
+        147.0
+      ],
+      "max_art_pt_at_3x": [
+        131.7,
+        118.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "装饰状态候选；实际状态、点击、动画与无障碍由原生控制。",
+      "replaces": null
+    },
+    {
+      "path": "risk16/zodiac/rat.png",
+      "sha256": "f868c819684f75304aacc9f214c650e3bb661d858ceb5e1422704e15e5407f4e",
+      "bytes": 26585,
+      "size": [
+        125,
+        124
+      ],
+      "alpha_zero": 6295,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/zodiac/rat.png",
+        "sha256": "672214a7193fc1b8293e77b7de5a39496bbacad1ee5ff8b619e49ca459242aab"
+      },
+      "max_canvas_pt_at_3x": [
+        41.7,
+        41.3
+      ],
+      "max_art_pt_at_3x": [
+        36.0,
+        36.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/zodiac/rat.png"
+    },
+    {
+      "path": "risk16/shared/seal_red_blank.png",
+      "sha256": "55e6e566fd981d05b411a345cc99ad86179271c90a06cbeeb585d9d5906e9221",
+      "bytes": 11606,
+      "size": [
+        73,
+        133
+      ],
+      "alpha_zero": 4453,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/shared/seal_red_blank.png",
+        "sha256": "9396807383ac6a9a66e4f178192930550202bd7ffc4f2b3ebd230afe9a9d151a"
+      },
+      "max_canvas_pt_at_3x": [
+        24.3,
+        44.3
+      ],
+      "max_art_pt_at_3x": [
+        17.3,
+        39.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/shared/seal_red_blank.png"
+    },
+    {
+      "path": "risk16/shared/seal_red_blank_alt.png",
+      "sha256": "ac3f7110e26398fa53c0a4c845718536a5301f7e702a0b66bf884a4a7992fbea",
+      "bytes": 10867,
+      "size": [
+        73,
+        133
+      ],
+      "alpha_zero": 4418,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/shared/seal_red_blank_alt.png",
+        "sha256": "1cd45ce62a9226d657e86f43333c50edd29217fbfcec4051df8505fb6892ee9d"
+      },
+      "max_canvas_pt_at_3x": [
+        24.3,
+        44.3
+      ],
+      "max_art_pt_at_3x": [
+        17.7,
+        37.7
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/shared/seal_red_blank_alt.png"
+    },
+    {
+      "path": "risk16/qimen/fx_vortex.png",
+      "sha256": "457142db59218c3b42c05f5c9311f3682a33acc3e6653fc5ce0cebef35c62ae4",
+      "bytes": 59894,
+      "size": [
+        205,
+        181
+      ],
+      "alpha_zero": 12744,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/qimen/fx_vortex.png",
+        "sha256": "1bf0fa24e37903419c4af4a13d0ac5755cf15d106e4f249d0ee9ccd9f944b0bb"
+      },
+      "max_canvas_pt_at_3x": [
+        68.3,
+        60.3
+      ],
+      "max_art_pt_at_3x": [
+        60.7,
+        51.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/qimen/fx_vortex.png"
+    },
+    {
+      "path": "risk16/qimen/fx_horizontal.png",
+      "sha256": "f1f61f9ca2cb45e1726f1b0e1c9a5cd9ee932f4871c4b5eb807b9038eee8058b",
+      "bytes": 14321,
+      "size": [
+        244,
+        65
+      ],
+      "alpha_zero": 9049,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/qimen/fx_horizontal.png",
+        "sha256": "89759eb92bfe357af4a7682699a143c723d7749477c8711664908bbc0357b1ad"
+      },
+      "max_canvas_pt_at_3x": [
+        81.3,
+        21.7
+      ],
+      "max_art_pt_at_3x": [
+        76.0,
+        16.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/qimen/fx_horizontal.png"
+    },
+    {
+      "path": "risk16/profiles/avatar_male.png",
+      "sha256": "28b7d15cf6d838ff5feaf833709418b9263784b121329d3d52d5259336843317",
+      "bytes": 13369,
+      "size": [
+        95,
+        95
+      ],
+      "alpha_zero": 4055,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/profiles/avatar_male.png",
+        "sha256": "d4a8ed721a5ef422c6b820d7db61a1ff51133499be09bca06a59dedbe39fe63f"
+      },
+      "max_canvas_pt_at_3x": [
+        31.7,
+        31.7
+      ],
+      "max_art_pt_at_3x": [
+        26.3,
+        26.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/profiles/avatar_male.png"
+    },
+    {
+      "path": "risk16/profiles/avatar_female.png",
+      "sha256": "99c2c0b2cf10d187c2ef60a44bc0e4893390835a1402b7167a6baa537939558b",
+      "bytes": 14364,
+      "size": [
+        95,
+        95
+      ],
+      "alpha_zero": 4063,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/profiles/avatar_female.png",
+        "sha256": "8bb8f70e8ed8505dca1f5600ad7a50c9e0525b7956b75fcf8b9e8dee6a8a4b61"
+      },
+      "max_canvas_pt_at_3x": [
+        31.7,
+        31.7
+      ],
+      "max_art_pt_at_3x": [
+        26.3,
+        26.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/profiles/avatar_female.png"
+    },
+    {
+      "path": "risk16/profiles/avatar_empty.png",
+      "sha256": "a938fb4d0f6407b2820c81b7916888f305ded849a1e2b8352ae347006bba89c8",
+      "bytes": 9968,
+      "size": [
+        95,
+        95
+      ],
+      "alpha_zero": 4112,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/profiles/avatar_empty.png",
+        "sha256": "b739ff5042dd47e29bc65680b713e130a02df9a85877fd30ceccfdde6e282429"
+      },
+      "max_canvas_pt_at_3x": [
+        31.7,
+        31.7
+      ],
+      "max_art_pt_at_3x": [
+        26.3,
+        26.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/profiles/avatar_empty.png"
+    },
+    {
+      "path": "risk16/profiles/avatar_moon.png",
+      "sha256": "3714703fbb6696dd0086a5b5fa9d50a5f6e836c348c89779ae5cb7141c6deb51",
+      "bytes": 12854,
+      "size": [
+        95,
+        95
+      ],
+      "alpha_zero": 4565,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/profiles/avatar_moon.png",
+        "sha256": "4cb3e24cbe3d9ef3c6e84a5aed491d037082c6bff90d34e6d910be2387d9cadb"
+      },
+      "max_canvas_pt_at_3x": [
+        31.7,
+        31.7
+      ],
+      "max_art_pt_at_3x": [
+        26.3,
+        25.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/profiles/avatar_moon.png"
+    },
+    {
+      "path": "risk16/reports/cover_jade.png",
+      "sha256": "8d4865975f51e22e6f3c11037030517d8004dd3fea3d7fd45ec8be602c96cf93",
+      "bytes": 21987,
+      "size": [
+        97,
+        133
+      ],
+      "alpha_zero": 3902,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/reports/cover_jade.png",
+        "sha256": "093025fe5c6dbb871bb15ab79803c7e5b898bae61c4c1a03563c712b8dc5646d"
+      },
+      "max_canvas_pt_at_3x": [
+        32.3,
+        44.3
+      ],
+      "max_art_pt_at_3x": [
+        27.0,
+        39.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/reports/cover_jade.png"
+    },
+    {
+      "path": "risk16/reports/cover_purple.png",
+      "sha256": "cd97eb406658e24720e69d82becc772bdac527873a9f19abf5c4ed8782f2d1ca",
+      "bytes": 21496,
+      "size": [
+        96,
+        133
+      ],
+      "alpha_zero": 4026,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/reports/cover_purple.png",
+        "sha256": "6905c05065b1f736c62ce6847db1cc67382eed47fb671803b3bf0b8c2f87c40e"
+      },
+      "max_canvas_pt_at_3x": [
+        32.0,
+        44.3
+      ],
+      "max_art_pt_at_3x": [
+        26.7,
+        38.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/reports/cover_purple.png"
+    },
+    {
+      "path": "risk16/reports/poster_plum.png",
+      "sha256": "924ce044bdbcc4d4574d9f7da00feca709f35d90f3b12ce4849307d75015476a",
+      "bytes": 28077,
+      "size": [
+        114,
+        160
+      ],
+      "alpha_zero": 5633,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/reports/poster_plum.png",
+        "sha256": "56a29e9f112d6bd37071f56538cd23f180b45b083a379769597bc5b137ca1dab"
+      },
+      "max_canvas_pt_at_3x": [
+        38.0,
+        53.3
+      ],
+      "max_art_pt_at_3x": [
+        31.3,
+        46.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/reports/poster_plum.png"
+    },
+    {
+      "path": "risk16/system/empty_pavilion.png",
+      "sha256": "bc8d674b0f9b23572b4b38c37aa114eed77c3de69b1e360c26422f970deb1660",
+      "bytes": 31156,
+      "size": [
+        133,
+        137
+      ],
+      "alpha_zero": 5325,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/system/empty_pavilion.png",
+        "sha256": "d327dfb5ac16030f85cb75678e164f7b31969b17d562789c465d629c04a03a9c"
+      },
+      "max_canvas_pt_at_3x": [
+        44.3,
+        45.7
+      ],
+      "max_art_pt_at_3x": [
+        38.3,
+        38.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/system/empty_pavilion.png"
+    },
+    {
+      "path": "risk16/system/ai_tool.png",
+      "sha256": "1cf9f75b1f4a346a905d17272b8c2405f9253b45ed5239057a34ebdb8092381c",
+      "bytes": 31995,
+      "size": [
+        134,
+        137
+      ],
+      "alpha_zero": 4956,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/system/ai_tool.png",
+        "sha256": "556fce2b3e0e694562e10a8eb1f911be96078ec8d0850bcd053fdb27db564d55"
+      },
+      "max_canvas_pt_at_3x": [
+        44.7,
+        45.7
+      ],
+      "max_art_pt_at_3x": [
+        39.3,
+        39.0
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/system/ai_tool.png"
+    },
+    {
+      "path": "risk16/system/backup_tool.png",
+      "sha256": "95476447630c9c9873b276bdb01c81b26d6d01ff1dc95894129ef9e91d41003d",
+      "bytes": 28531,
+      "size": [
+        134,
+        137
+      ],
+      "alpha_zero": 5319,
+      "alpha_opaque_edge_pixels": 0,
+      "source": {
+        "file": "independent/system/backup_tool.png",
+        "sha256": "b15f93a9645c9c53fa61dfdade9a70ed1973076097b1a0d6621092a0a0fa0465"
+      },
+      "max_canvas_pt_at_3x": [
+        44.7,
+        45.7
+      ],
+      "max_art_pt_at_3x": [
+        38.3,
+        38.3
+      ],
+      "status": "candidate_pending_visual_and_binding",
+      "notes": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "replaces": "independent/system/backup_tool.png"
+    }
+  ],
+  "risk16": [
+    {
+      "original": "independent/zodiac/rat.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/zodiac/rat.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        36.0,
+        36.0
+      ]
+    },
+    {
+      "original": "independent/shared/seal_red_blank.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/shared/seal_red_blank.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        17.3,
+        39.0
+      ]
+    },
+    {
+      "original": "independent/shared/seal_red_blank_alt.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/shared/seal_red_blank_alt.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        17.7,
+        37.7
+      ]
+    },
+    {
+      "original": "independent/ziwei/cloud_purple_right.png",
+      "decision": "alternate_candidate",
+      "replacement": "layers/ziwei/cloud_purple.png",
+      "reason": "更大独立紫云层；须确认定版轮廓，不自动绑定"
+    },
+    {
+      "original": "independent/qimen/fx_vortex.png",
+      "decision": "native_animation_preferred_static_candidate",
+      "replacement": "risk16/qimen/fx_vortex.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        60.7,
+        51.3
+      ]
+    },
+    {
+      "original": "independent/qimen/fx_horizontal.png",
+      "decision": "native_animation_preferred_static_candidate",
+      "replacement": "risk16/qimen/fx_horizontal.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        76.0,
+        16.0
+      ]
+    },
+    {
+      "original": "independent/profiles/avatar_male.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/profiles/avatar_male.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        26.3,
+        26.3
+      ]
+    },
+    {
+      "original": "independent/profiles/avatar_female.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/profiles/avatar_female.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        26.3,
+        26.3
+      ]
+    },
+    {
+      "original": "independent/profiles/avatar_empty.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/profiles/avatar_empty.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        26.3,
+        26.3
+      ]
+    },
+    {
+      "original": "independent/profiles/avatar_moon.png",
+      "decision": "edge_refined_small_candidate",
+      "replacement": "risk16/profiles/avatar_moon.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        26.3,
+        25.0
+      ]
+    },
+    {
+      "original": "independent/reports/cover_jade.png",
+      "decision": "thumbnail_only_fullsize_blocked",
+      "replacement": "risk16/reports/cover_jade.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        27.0,
+        39.0
+      ]
+    },
+    {
+      "original": "independent/reports/cover_purple.png",
+      "decision": "thumbnail_only_fullsize_blocked",
+      "replacement": "risk16/reports/cover_purple.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        26.7,
+        38.0
+      ]
+    },
+    {
+      "original": "independent/reports/poster_plum.png",
+      "decision": "thumbnail_only_fullsize_blocked",
+      "replacement": "risk16/reports/poster_plum.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        31.3,
+        46.0
+      ]
+    },
+    {
+      "original": "independent/system/empty_pavilion.png",
+      "decision": "thumbnail_or_native_symbol",
+      "replacement": "risk16/system/empty_pavilion.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        38.3,
+        38.3
+      ]
+    },
+    {
+      "original": "independent/system/ai_tool.png",
+      "decision": "thumbnail_or_native_symbol",
+      "replacement": "risk16/system/ai_tool.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        39.3,
+        39.0
+      ]
+    },
+    {
+      "original": "independent/system/backup_tool.png",
+      "decision": "thumbnail_or_native_symbol",
+      "replacement": "risk16/system/backup_tool.png",
+      "reason": "保留原语义图；边缘清理不等于高清重绘。仅限原像素可承载尺寸；超过限值优先原生/旧已验证高清资源，禁止放大冒充高清。",
+      "max_art_pt_at_3x": [
+        38.3,
+        38.3
+      ]
+    }
+  ]
+}
