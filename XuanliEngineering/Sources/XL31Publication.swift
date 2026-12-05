@@ -200,19 +200,45 @@ struct XL31PublicationFiles {
         cg.closePDF()
     }
     static func normalized(_ text:String)->String{text.filter{!$0.isWhitespace}}
+    // Diagnostic-only evidence: preserve every existing verification condition.
+    // Debug logs contain only check names, counts, indexes and booleans, not personal text.
+    private static func verificationTrace(_ text:String){
+        #if DEBUG
+        print("XL31_F_DIAG "+text)
+        #endif
+    }
     static func verifyPDF(_ data:Data,snapshot:XL31PublicationSnapshot)throws{
-        guard let doc=PDFDocument(data:data),doc.pageCount==12 else{throw XL31PublicationError.invalidPDF}
-        let keywords=String(describing:doc.documentAttributes?[PDFDocumentAttribute.keywordsAttribute] ?? "")
-        guard keywords.contains("personID="+snapshot.owner.uuidString),keywords.contains(snapshot.fingerprint) else{throw XL31PublicationError.invalidPDF}
-        for p in snapshot.pages{
-            guard let page=doc.page(at:p.number-1),page.bounds(for:.mediaBox)==a4,
-                  let raw=page.string else{throw XL31PublicationError.invalidPDF}
-            let s=normalized(raw)
-            guard s.contains(normalized(p.title)),
-                  s.contains(normalized("第 \(p.number) 页 / 共 12 页")),
-                  s.contains(snapshot.owner.uuidString),
-                  p.lines.allSatisfy({s.contains(normalized($0))}) else{throw XL31PublicationError.invalidPDF}
+        guard let doc=PDFDocument(data:data) else{
+            verificationTrace("document_open=false")
+            throw XL31PublicationError.invalidPDF
         }
+        let countOK=doc.pageCount==12
+        verificationTrace("document_open=true pages=\(doc.pageCount) expected=12 count_ok=\(countOK)")
+        let value=doc.documentAttributes?[PDFDocumentAttribute.keywordsAttribute]
+        let keywords=String(describing:value ?? "")
+        let ownerOK=keywords.contains("personID="+snapshot.owner.uuidString)
+        let fingerprintOK=keywords.contains(snapshot.fingerprint)
+        verificationTrace("keywords_type=\(value.map{String(describing:type(of:$0))} ?? "missing") owner_ok=\(ownerOK) fingerprint_ok=\(fingerprintOK)")
+        var allOK=countOK && ownerOK && fingerprintOK
+        for p in snapshot.pages{
+            guard let page=doc.page(at:p.number-1) else{
+                verificationTrace("page=\(p.number) missing=true");allOK=false;continue
+            }
+            let mediaOK=page.bounds(for:.mediaBox)==a4
+            guard let raw=page.string else{
+                verificationTrace("page=\(p.number) media_ok=\(mediaOK) text_available=false");allOK=false;continue
+            }
+            let s=normalized(raw)
+            let titleOK=s.contains(normalized(p.title))
+            let numberOK=s.contains(normalized("第 \(p.number) 页 / 共 12 页"))
+            let pageOwnerOK=s.contains(snapshot.owner.uuidString)
+            let missing=p.lines.indices.filter{!s.contains(normalized(p.lines[$0]))}
+            let contentOK=missing.isEmpty
+            verificationTrace("page=\(p.number) media_ok=\(mediaOK) text_available=true extracted_count=\(s.count) title_ok=\(titleOK) number_ok=\(numberOK) owner_ok=\(pageOwnerOK) content_ok=\(contentOK) missing_line_indexes=\(missing.map(String.init).joined(separator:","))")
+            allOK=allOK && mediaOK && titleOK && numberOK && pageOwnerOK && contentOK
+        }
+        verificationTrace("verification_pass=\(allOK)")
+        guard allOK else{throw XL31PublicationError.invalidPDF}
     }
     private static func poster(_ snap:XL31PublicationSnapshot)throws->Data{
         let title=try font(36,bold:true),body=try font(18),small=try font(12),pillar=try font(35,bold:true)
