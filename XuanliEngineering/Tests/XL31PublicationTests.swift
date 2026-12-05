@@ -35,13 +35,25 @@ final class XL31PublicationTests:XCTestCase {
             XCTAssertEqual(receipt.pdfSHA256,XL31PublicationSnapshot.sha(pdf))
             XCTAssertEqual(receipt.posterSHA256,XL31PublicationSnapshot.sha(png))
             XCTAssertEqual(receipt.sourceIDs,XLClassicsSeed.entries.map(\.id))
+            XCTAssertEqual(receipt.sourceIDs.count,3)
             XCTAssertEqual(receipt.posterPixels,[1800,2700]);XCTAssertFalse(receipt.visualApproved)
             let image=try XCTUnwrap(UIImage(data:png)?.cgImage)
             XCTAssertEqual(image.width,1800);XCTAssertEqual(image.height,2700)
             let toc=XL31Publication.normalized(try XCTUnwrap(doc.page(at:1)?.string))
             for page in snap.pages{
                 let pdfPage=try XCTUnwrap(doc.page(at:page.number-1))
-                let text=XL31Publication.normalized(try XCTUnwrap(pdfPage.string))
+                let raw=try XCTUnwrap(pdfPage.string)
+                let radicals=raw.unicodeScalars.filter{(0x2E80...0x2EFF).contains($0.value) || (0x2F00...0x2FD5).contains($0.value)}
+                XCTAssertTrue(radicals.isEmpty,"Raw PDF text contains radical codepoints on page \(page.number)")
+                XCTAssertFalse(raw.contains(String(snap.fingerprint.prefix(12))))
+                let text=XL31Publication.normalized(raw)
+                XCTAssertTrue(text.contains(XL31Publication.normalized(page.title)))
+                XCTAssertTrue(text.contains(XL31Publication.normalized("第 \(page.number) 页 / 共 12 页")))
+                XCTAssertTrue(page.lines.allSatisfy{text.contains(XL31Publication.normalized($0))})
+                print("XL31_F_RAW_PAGE owner=\(snap.owner) page=\(page.number) radical_count=\(radicals.count) raw_sha=\(XL31PublicationSnapshot.sha(Data(raw.utf8)))")
+                let rawAttachment=XCTAttachment(data:Data(raw.utf8),uniformTypeIdentifier:"public.plain-text")
+                rawAttachment.name="XL31F-\(snap.owner)-raw-text-\(page.number)"
+                rawAttachment.lifetime = .keepAlways;add(rawAttachment)
                 XCTAssertFalse(text.contains(other.owner.uuidString))
                 if page.number != 2 {XCTAssertTrue(toc.contains(XL31Publication.normalized("\(page.number)  "+page.title)))}
                 let preview=pdfPage.thumbnail(of:CGSize(width:1190,height:1684),for:.mediaBox)
