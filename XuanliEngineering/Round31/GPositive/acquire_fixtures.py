@@ -21,7 +21,10 @@ for f in doc['fixtures']:
     api='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(query)
     info=json.loads(get(api,1024*1024))['query']['pages'][0]['imageinfo'][0]
     assert info['timestamp'].startswith(f['revisionMinute']+':'),info['timestamp']
-    assert info['url']==f['originalURL'] and info['width']==f['width'] and info['height']==f['height'] and info['mime']=='image/jpeg',f['id']
+    # Commons imageinfo may append tracking parameters; preserve all other URL components.
+    actual_url=urllib.parse.urlsplit(info['url'])._replace(query='').geturl()
+    expected_url=urllib.parse.urlsplit(f['originalURL'])._replace(query='').geturl()
+    assert actual_url==expected_url and info['width']==f['width'] and info['height']==f['height'] and info['mime']=='image/jpeg',f['id']
     upstream=hex_sha1(info['sha1'])
     if f['upstreamSHA1'] is not None:assert upstream==f['upstreamSHA1'],f['id']
     assert 0<info['size']<=20*1024*1024

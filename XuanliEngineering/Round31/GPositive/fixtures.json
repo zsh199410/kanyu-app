@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "source_reviewed_sha256_pending_acquisition",
+  "status": "sha256_pinned_muse_independent_download_ci_reverification_pending",
   "fixtures": [
     {
       "id": "hand",
@@ -14,8 +14,8 @@
       "revisionMinute": "2026-11-28T16:33",
       "width": 3024,
       "height": 4032,
-      "upstreamSHA1": null,
-      "sha256": null,
+      "upstreamSHA1": "e32749b0b12243c57425d1a0f38217e03961ae47",
+      "sha256": "ad46437f1c2228b6903961408674b1467342ee024b205ca3fd0941816549b741",
       "subject": "unnamed in test; uploader describes own hand",
       "visualReview": "single open palm against wall, five fingers visible, creases visible"
     },
@@ -32,7 +32,7 @@
       "width": 1132,
       "height": 1468,
       "upstreamSHA1": "45421627b2272f1c92b4b35f6766d6def822e020",
-      "sha256": null,
+      "sha256": "0ff055ad2cfbc12911e4d69e1a2a96088442ef42ccca35e7660ff5576cbdf7d3",
       "subject": "unnamed in source description; no identity inference",
       "visualReview": "photograph of one front-facing face, both eyes visible; scanned layout and hair partly over forehead; actual Vision quality gate not yet measured"
     }
