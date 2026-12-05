@@ -32,8 +32,58 @@ final class RealPhotoTests:XCTestCase {
             details["rejection"]=String(describing:error);receipt(details);throw error
         }
     }
+    // Numeric-only independent probes: keep production detector and acceptance thresholds unchanged.
+    @MainActor private func probe(_ data:Data,fixture:String) {
+        var fields:[String:Any]=["fixture":fixture,"hand_observations":NSNull(),"face_observations":NSNull(),"landmark76_count":NSNull(),"capture_quality":NSNull()]
+        defer {
+            if let b=try? JSONSerialization.data(withJSONObject:fields,options:[.sortedKeys]),let s=String(data:b,encoding:.utf8){print("XL31_G_PROBE "+s)}
+        }
+        do {
+            let image=try XL31VisibleDetector.image(data)
+            guard let cg=image.cgImage else {fields["image_error"]="missing_cgimage";return}
+            fields["pixel_width"]=cg.width;fields["pixel_height"]=cg.height
+            if fixture=="hand" {
+                let request=VNDetectHumanHandPoseRequest()
+                request.maximumHandCount=1
+                do {
+                    try VNImageRequestHandler(cgImage:cg,options:[:]).perform([request])
+                    let observations=request.results ?? []
+                    fields["hand_observations"]=observations.count
+                    if let observation=observations.first {
+                        let points=try observation.recognizedPoints(.all)
+                        fields["point_count"]=points.count
+                        fields["points_at_0_6"]=points.values.filter{$0.confidence>=0.6}.count
+                        if let minimum=points.values.map({Double($0.confidence)}).min(){fields["minimum_confidence"]=minimum}
+                    }
+                } catch {fields["hand_request_error"]=String(describing:error)}
+            } else {
+                let quality=VNDetectFaceCaptureQualityRequest()
+                do {
+                    try VNImageRequestHandler(cgImage:cg,options:[:]).perform([quality])
+                    let faces=quality.results ?? []
+                    fields["quality_observations"]=faces.count
+                    if let q=faces.first?.faceCaptureQuality {fields["capture_quality"]=Double(q)}
+                } catch {fields["quality_request_error"]=String(describing:error)}
+                let landmarks=VNDetectFaceLandmarksRequest()
+                landmarks.constellation = .constellation76Points
+                do {
+                    try VNImageRequestHandler(cgImage:cg,options:[:]).perform([landmarks])
+                    let faces=landmarks.results ?? []
+                    fields["face_observations"]=faces.count
+                    if let face=faces.first {
+                        fields["landmark76_count"]=face.landmarks?.allPoints?.pointCount ?? 0
+                        fields["face_confidence"]=Double(face.confidence)
+                        fields["roll_available"]=face.roll != nil
+                        fields["yaw_available"]=face.yaw != nil
+                        fields["pitch_available"]=face.pitch != nil
+                    }
+                } catch {fields["landmarks_request_error"]=String(describing:error)}
+            }
+        } catch {fields["image_error"]=String(describing:error)}
+    }
     @MainActor func testRealPalm()throws{
         try positive("hand"){data in
+            self.probe(data,fixture:"hand")
             let owner=UUID()
             let result=try XL31VisibleDetector.detect(bytes:data,owner:owner,kind:.hand)
             let confidence=result.points.compactMap(\.detectorConfidence)
@@ -45,6 +95,7 @@ final class RealPhotoTests:XCTestCase {
     }
     @MainActor func testRealFace76AndPose()throws{
         try positive("face"){data in
+            self.probe(data,fixture:"face")
             let owner=UUID()
             let result=try XL31VisibleDetector.detect(bytes:data,owner:owner,kind:.face)
             let image=try XL31VisibleDetector.image(data)
