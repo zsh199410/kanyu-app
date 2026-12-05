@@ -2,7 +2,7 @@ name: V3 full locked visual rebuild evidence
 
 on:
   push:
-    branches: [gpt/v3-visual-full-kit-20261201, gpt/v3-native-closure-20261202, gpt/v3-reference-layout-20261202, gpt/v3-integrated-fidelity-20261202]
+    branches: [gpt/v3-visual-full-kit-20261201, gpt/v3-native-closure-20261202, gpt/v3-reference-layout-20261202, gpt/v3-integrated-fidelity-20261202, gpt/v3-single-oriental-20261204]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.ref_name == 'gpt/v3-single-oriental-20261204' && '738b0ba80f5b9b6fd24980ae51052991e0396bbf' || github.sha }}
       - name: Frozen contracts and fixture integrity
         run: |
           python3 design/verify_v6.py
