@@ -1,0 +1,128 @@
+{
+  "main_commit": "5bed46b51763395637e05036395028a580d72676",
+  "module": "XLKanyuHarness",
+  "hash_kind": "git blob SHA-1",
+  "frozen": [
+    {
+      "path": "Sources/KanyuApp.swift",
+      "git_blob_sha1": "897a680606e9208109939d28afc57ee992e6c2e6",
+      "role": "source or dependency"
+    },
+    {
+      "path": "Sources/CompassModule.swift",
+      "git_blob_sha1": "254cf1e44d3653cbb882a792fab8516e5a469957",
+      "role": "source or dependency"
+    },
+    {
+      "path": "Sources/CompassWMMTable.swift",
+      "git_blob_sha1": "611ba07c475782046f532b28281c4fd4e613e34c",
+      "role": "source or dependency"
+    },
+    {
+      "path": "Sources/LibraryModule.swift",
+      "git_blob_sha1": "4b4d6fdb3e9087e9b519aaef8add9a0e549ebdd6",
+      "role": "context inventory"
+    },
+    {
+      "path": "Sources/ClassicsModule.swift",
+      "git_blob_sha1": "f5ea6365472932aa90fe2f007270206524434f22",
+      "role": "context inventory"
+    },
+    {
+      "path": "Tests/CompassBearingResolverTests.swift",
+      "git_blob_sha1": "4a97a07c87d941b825f2ec4e42d11d6f0117abba",
+      "role": "original tests"
+    },
+    {
+      "path": "Tests/CompassSourceLabelTests.swift",
+      "git_blob_sha1": "f35bf71f2cc7e524beddac90885aafabe8070ebb",
+      "role": "original tests"
+    },
+    {
+      "path": "Tests/ExportCompassRegressionTests.swift",
+      "git_blob_sha1": "d69c657d81a7dc241ed7fdbd5fff371037efd64a",
+      "role": "original tests"
+    },
+    {
+      "path": "project.yml",
+      "git_blob_sha1": "763f78387577655b6274dccda5de73ae629a5e98",
+      "role": "source or dependency"
+    }
+  ],
+  "extractions": [
+    {
+      "dest": "Sources/KanyuCore.swift",
+      "prefix": "import Foundation\n\n",
+      "parts": [
+        {
+          "source": "Sources/KanyuApp.swift",
+          "start": "// MARK: - 二十四山 / 八宫换算",
+          "end": "// MARK: - 任务单（按 SOP 生成）"
+        }
+      ]
+    },
+    {
+      "dest": "Sources/HeadingReading.swift",
+      "prefix": "import Foundation\n\n",
+      "parts": [
+        {
+          "source": "Sources/KanyuApp.swift",
+          "start": "struct HeadingReading: Identifiable, Codable",
+          "end": "struct HeadingSample: Codable"
+        }
+      ]
+    },
+    {
+      "dest": "Sources/CompassCore.swift",
+      "prefix": "import Foundation\n\n",
+      "parts": [
+        {
+          "source": "Sources/CompassModule.swift",
+          "start": "enum CompassManualDeclinationInput",
+          "end": "@MainActor\nfinal class CompassLockStore"
+        }
+      ]
+    },
+    {
+      "dest": "Sources/CompassWMMTable.swift",
+      "parts": [
+        {
+          "source": "Sources/CompassWMMTable.swift"
+        }
+      ]
+    },
+    {
+      "dest": "Tests/CompassBearingResolverTests.swift",
+      "parts": [
+        {
+          "source": "Tests/CompassBearingResolverTests.swift"
+        }
+      ],
+      "replace_import": true
+    },
+    {
+      "dest": "Tests/CompassSourceLabelTests.swift",
+      "parts": [
+        {
+          "source": "Tests/CompassSourceLabelTests.swift"
+        }
+      ],
+      "replace_import": true
+    },
+    {
+      "dest": "Tests/ExportCompassRegressionTests.swift",
+      "parts": [
+        {
+          "source": "Tests/ExportCompassRegressionTests.swift",
+          "end": "    func testReportWithPathCharactersExportsReadablePDF"
+        },
+        {
+          "source": "Tests/ExportCompassRegressionTests.swift",
+          "start": "    func testCompassRejectsInvalidInputs"
+        }
+      ],
+      "replace_import": true
+    }
+  ],
+  "scope": "main 文件树未见独立堪舆 golden JSON 或玄空/八宅专用 XCTest，未自编 golden。保留原 CompassBearingResolverTests、CompassSourceLabelTests 全部断言，混合 ExportCompassRegressionTests 原文抽取两条罗盘测试，排除两条报告/PDF测试。迁移玄空飞星、八宅、命卦、流年、二十四山、WMM、真北来源与锁定算法；无传感器实例、UI、真机采样。Library/Classics仅作知识来源冻结登记，不作为已完成全文知识库。"
+}
