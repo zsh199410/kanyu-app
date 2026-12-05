@@ -1,0 +1,4706 @@
+[
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "theme_general",
+    "box": [
+      8,
+      5,
+      165,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/theme_general.png",
+    "size": [
+      232,
+      168
+    ],
+    "sha256": "d556497d2bd90caa9c23645ab839307277c59f2b6f710f5c5bf4c9f7920db8c8",
+    "bytes": 85085,
+    "alpha_zero": 5228,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "theme_wellness",
+    "box": [
+      166,
+      5,
+      313,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/theme_wellness.png",
+    "size": [
+      218,
+      168
+    ],
+    "sha256": "cb894eae3bc9b0d9aeb32bb1c35750f0ca50ea4ce73f50464a4a0f585726b0b0",
+    "bytes": 80132,
+    "alpha_zero": 4650,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "theme_personal_chart",
+    "box": [
+      315,
+      5,
+      458,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/theme_personal_chart.png",
+    "size": [
+      212,
+      168
+    ],
+    "sha256": "16e4e6af5a695c80c74026aee9a825b5090103e3d58f044c216537842420f6e0",
+    "bytes": 78071,
+    "alpha_zero": 3893,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "motif_armillary_card",
+    "box": [
+      461,
+      5,
+      602,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/motif_armillary_card.png",
+    "size": [
+      209,
+      168
+    ],
+    "sha256": "6edc51f290238f9b0a38deebda2fd1ad63a8e1298024166c323d3d6337e3c4d6",
+    "bytes": 78135,
+    "alpha_zero": 4015,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "motif_plum_card",
+    "box": [
+      605,
+      5,
+      734,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/motif_plum_card.png",
+    "size": [
+      191,
+      168
+    ],
+    "sha256": "37a6460a7ed62110c8a27ce2483e7d939ef06629630698d4dbb2a166bd6abc7d",
+    "bytes": 65847,
+    "alpha_zero": 3837,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "motif_books_card",
+    "box": [
+      736,
+      5,
+      866,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/motif_books_card.png",
+    "size": [
+      193,
+      168
+    ],
+    "sha256": "6c3217eae0e01a54ddf26d4b3b686e12fccfef5e718970bd3fabd0aec509fc5b",
+    "bytes": 70694,
+    "alpha_zero": 4248,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "home",
+    "name": "motif_lotus_lantern_card",
+    "box": [
+      867,
+      5,
+      992,
+      118
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/home/motif_lotus_lantern_card.png",
+    "size": [
+      186,
+      168
+    ],
+    "sha256": "721b329dac91467d342ee1295c07df3d3f15d11e5e3b9fa23e84af1229772009",
+    "bytes": 66646,
+    "alpha_zero": 4126,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "rat",
+    "box": [
+      11,
+      125,
+      85,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "子鼠",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/rat.png",
+    "size": [
+      113,
+      112
+    ],
+    "sha256": "672214a7193fc1b8293e77b7de5a39496bbacad1ee5ff8b619e49ca459242aab",
+    "bytes": 27065,
+    "alpha_zero": 3271,
+    "edge_opaque_fraction": 0.0876,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "ox",
+    "box": [
+      97,
+      125,
+      171,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "丑牛",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/ox.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "8bbd8080635442f11c13d740309dfc3cd61b2b038833262a679a76dcf77a6690",
+    "bytes": 27075,
+    "alpha_zero": 3277,
+    "edge_opaque_fraction": 0.0764,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "tiger",
+    "box": [
+      182,
+      125,
+      256,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "寅虎",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/tiger.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "d1790c34943ac8d8d83368a979d8e52ec80daec6a09f52d46c5ff0ebacfdb3c8",
+    "bytes": 28224,
+    "alpha_zero": 3311,
+    "edge_opaque_fraction": 0.0602,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "rabbit",
+    "box": [
+      265,
+      125,
+      339,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "卯兔",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/rabbit.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "376d770ac7c18d2b982b1286f827c2975fff75a4a675917fce913ff222017e6c",
+    "bytes": 26077,
+    "alpha_zero": 3446,
+    "edge_opaque_fraction": 0.0301,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "dragon",
+    "box": [
+      348,
+      125,
+      422,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "辰龙",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/dragon.png",
+    "size": [
+      113,
+      112
+    ],
+    "sha256": "16f8e2a42cd954e17cf0304ef08d1bc3e69b57495d29b03ef9587f420698139f",
+    "bytes": 29509,
+    "alpha_zero": 3276,
+    "edge_opaque_fraction": 0.0622,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "snake",
+    "box": [
+      431,
+      125,
+      505,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "巳蛇",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/snake.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "ad6808e9d738c6029286b51c276759a6488ac28ed65b04fe1f45d48153c967ca",
+    "bytes": 26628,
+    "alpha_zero": 3577,
+    "edge_opaque_fraction": 0.0185,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "horse",
+    "box": [
+      513,
+      125,
+      587,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "午马",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/horse.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "3ff9b0f3fece0a72c530032cc541c2b907c75c3dfab9a374ffae2044f713cb3a",
+    "bytes": 26151,
+    "alpha_zero": 3487,
+    "edge_opaque_fraction": 0.0602,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "goat",
+    "box": [
+      596,
+      125,
+      670,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "未羊",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/goat.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "208a17be0fcf18467b141aa7627bb51a9c088949cf6cde498e9131ec1aca5d0f",
+    "bytes": 26618,
+    "alpha_zero": 3443,
+    "edge_opaque_fraction": 0.0463,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "monkey",
+    "box": [
+      677,
+      125,
+      751,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "申猴",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/monkey.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "84c5cb342269fb0dbd182b247596f904f04282a4099376ec898474eefb1685bc",
+    "bytes": 25187,
+    "alpha_zero": 3965,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "rooster",
+    "box": [
+      758,
+      125,
+      832,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "酉鸡",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/rooster.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "26494f8523eefb1720813ede6f343ee27f48106d7a7d3bad26cf1a4552de4494",
+    "bytes": 25223,
+    "alpha_zero": 4016,
+    "edge_opaque_fraction": 0.0208,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "dog",
+    "box": [
+      841,
+      125,
+      915,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "戌狗",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/dog.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "871435e7032e72f010d91a11dcca44534a6c70985667a920a99137340bdc8353",
+    "bytes": 23710,
+    "alpha_zero": 4242,
+    "edge_opaque_fraction": 0.0324,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "zodiac",
+    "name": "pig",
+    "box": [
+      923,
+      125,
+      997,
+      199
+    ],
+    "shape": "circle",
+    "meaning": "亥猪",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/zodiac/pig.png",
+    "size": [
+      112,
+      112
+    ],
+    "sha256": "1ab1aaaeaad2b2f3bf7c4d860a72191407a7ac002de2c3105c634bb2e360c556",
+    "bytes": 23123,
+    "alpha_zero": 4472,
+    "edge_opaque_fraction": 0.0417,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_01",
+    "box": [
+      20,
+      209,
+      90,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "立春",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_01.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "aafca73bbdbec82932c10288ff58ed44728131f28f96b08b8e60ef91ab4a9c9f",
+    "bytes": 23622,
+    "alpha_zero": 3235,
+    "edge_opaque_fraction": 0.0683,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_02",
+    "box": [
+      102,
+      209,
+      172,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "雨水",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_02.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "ffd0553611eb74ebc68ac55b9872ed24b8c35d78897a889ff766a6b523da8d86",
+    "bytes": 22380,
+    "alpha_zero": 3291,
+    "edge_opaque_fraction": 0.0707,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_03",
+    "box": [
+      184,
+      209,
+      254,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "惊蛰",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_03.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "ef4e397d48b43f03a2a1f2edb16b654a1f43a5fda34e1a84740bac8d0f7dfa16",
+    "bytes": 22578,
+    "alpha_zero": 3208,
+    "edge_opaque_fraction": 0.0613,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_04",
+    "box": [
+      265,
+      209,
+      335,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "春分",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_04.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "aee7af58a8cc4f7f56e0fcadc4cc7d8a4cb520625b94391abfefdf53dc3cc96c",
+    "bytes": 23056,
+    "alpha_zero": 3302,
+    "edge_opaque_fraction": 0.0366,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_05",
+    "box": [
+      346,
+      209,
+      416,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "清明",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_05.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "28fadcca241767d4393bc9053b1cd0cf7589d3d2f169fddf2da1dc72dad922ae",
+    "bytes": 21070,
+    "alpha_zero": 3320,
+    "edge_opaque_fraction": 0.0662,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_06",
+    "box": [
+      425,
+      209,
+      495,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "谷雨",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_06.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "1c01018dcc1baf759b80df123c91fcc0b60e0859afe159143a85e3bdbb72eaf4",
+    "bytes": 23346,
+    "alpha_zero": 3226,
+    "edge_opaque_fraction": 0.0539,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_07",
+    "box": [
+      505,
+      209,
+      575,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "立夏",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_07.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "5ca2d5a8b08ea65e96818d49e2e657e2fca3de3b12510802b8356baab953fce4",
+    "bytes": 22664,
+    "alpha_zero": 3254,
+    "edge_opaque_fraction": 0.0466,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_08",
+    "box": [
+      585,
+      209,
+      655,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "小满",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_08.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "501f2c92f4eeebdac68821770f99480f3d4de9b07a4b9a7664cfc4c9554fed3a",
+    "bytes": 22484,
+    "alpha_zero": 3285,
+    "edge_opaque_fraction": 0.0441,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_09",
+    "box": [
+      666,
+      209,
+      736,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "芒种",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_09.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "af5fec244a5c83b0363cdb944f3f7acdf72e4555c2a92e5f1ac4d73ca80a60be",
+    "bytes": 22584,
+    "alpha_zero": 3270,
+    "edge_opaque_fraction": 0.0686,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_10",
+    "box": [
+      746,
+      209,
+      816,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "夏至",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_10.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "a02bd8a48aed37350f23d1b9ac320a0a084062ba8f1a5528a77c611e1fe2e3eb",
+    "bytes": 22332,
+    "alpha_zero": 3248,
+    "edge_opaque_fraction": 0.0662,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_11",
+    "box": [
+      826,
+      209,
+      896,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "小暑",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_11.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "538b3fe30291b63986b8b8c7267656d73abe476a52424e898705c61b9100f2c4",
+    "bytes": 23831,
+    "alpha_zero": 3187,
+    "edge_opaque_fraction": 0.0613,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_12",
+    "box": [
+      908,
+      209,
+      978,
+      279
+    ],
+    "shape": "circle",
+    "meaning": "大暑",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_12.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "89cfebe1382a99acb3ad6f61034d8c3cac9fffcfac005d3a5351c1f50bc28150",
+    "bytes": 21412,
+    "alpha_zero": 3283,
+    "edge_opaque_fraction": 0.0366,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_13",
+    "box": [
+      20,
+      286,
+      90,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "立秋",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_13.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "d71efb19e76ba0f2a5b92d12dd84e861d6fe41e5f2e1b8441174a50fb0f56d67",
+    "bytes": 23670,
+    "alpha_zero": 3039,
+    "edge_opaque_fraction": 0.0341,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_14",
+    "box": [
+      102,
+      286,
+      172,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "处暑",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_14.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "a5727d1f0988efd865e43a952bda5d15edbff3fb50a25cec55dcb4d46ff636d8",
+    "bytes": 20974,
+    "alpha_zero": 3274,
+    "edge_opaque_fraction": 0.0341,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_15",
+    "box": [
+      184,
+      286,
+      254,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "白露",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_15.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "77d7e96d9601db5b1e7beb8f8c8a7b7a0a75950dc5f2a7f96eea539eee5822b8",
+    "bytes": 24067,
+    "alpha_zero": 3109,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_16",
+    "box": [
+      265,
+      286,
+      335,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "秋分",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_16.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "0cd0b0d799e5e9f1a2b96a1178813cf48db00184f20f63f61f6364b5ecf4ef17",
+    "bytes": 22799,
+    "alpha_zero": 3130,
+    "edge_opaque_fraction": 0.0341,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_17",
+    "box": [
+      346,
+      286,
+      416,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "寒露",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_17.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "6b35d5c8361f8c5ce2387d96d7c25f7ef4862e4f70c64d0f34e723648d8e6344",
+    "bytes": 24124,
+    "alpha_zero": 3116,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_18",
+    "box": [
+      425,
+      286,
+      495,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "霜降",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_18.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "799e3bfc7d0580f270581a4fcaf13d14505b4d94ca02d772a7a15ae504b120da",
+    "bytes": 23402,
+    "alpha_zero": 3073,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_19",
+    "box": [
+      505,
+      286,
+      575,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "立冬",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_19.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "a39c6ddef980e4d91d03045d15cf63f3743fa5cb8adca2c545b546c7ee24f28c",
+    "bytes": 23649,
+    "alpha_zero": 3067,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_20",
+    "box": [
+      585,
+      286,
+      655,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "小雪",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_20.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "0eaed424ba1f8f7115af6324e0913689fa87af850990e8d78faee3434e6d74c5",
+    "bytes": 23994,
+    "alpha_zero": 3068,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_21",
+    "box": [
+      666,
+      286,
+      736,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "大雪",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_21.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "44c5a87e3431f1f2b0829c00173a700aab0070b01038d1e4c26c94b41a59a149",
+    "bytes": 21903,
+    "alpha_zero": 3090,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_22",
+    "box": [
+      746,
+      286,
+      816,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "冬至",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_22.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "b891727797673af7423a8f1eae0c5ba615cb8fa9e288736cc9e8fb82d390494a",
+    "bytes": 23863,
+    "alpha_zero": 3088,
+    "edge_opaque_fraction": 0.0343,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_23",
+    "box": [
+      826,
+      286,
+      896,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "小寒",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_23.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "6b1b94e2267f003772099edb4675b274f8eb61e72b9fbf1b47a51eb968a0ab5c",
+    "bytes": 23994,
+    "alpha_zero": 3023,
+    "edge_opaque_fraction": 0.0637,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "solar_terms",
+    "name": "term_24",
+    "box": [
+      908,
+      286,
+      978,
+      356
+    ],
+    "shape": "circle",
+    "meaning": "大寒",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/solar_terms/term_24.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "41dd3d9593fc4859af9be8b746e2253addf5ffe57fd5e02df0d0bcc315d61847",
+    "bytes": 24263,
+    "alpha_zero": 3078,
+    "edge_opaque_fraction": 0.0512,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_01",
+    "box": [
+      17,
+      362,
+      97,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "比肩",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_01.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "3bb4616fa4ab0ecf1d27ec3fada41f5f8f7c6a45ccb6d2cc8ba7dd8c8c1811e3",
+    "bytes": 19633,
+    "alpha_zero": 4569,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_02",
+    "box": [
+      116,
+      362,
+      196,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "劫财",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_02.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "460c967e4df259e6674d1b593396959feb81d64ba81db7e8ef2ad73f1c48c80e",
+    "bytes": 20727,
+    "alpha_zero": 4363,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_03",
+    "box": [
+      214,
+      362,
+      294,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "食神",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_03.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "1c3c8f17c684b63d7b688c2477f30c04b8f6f3182ee3ddf8a68640ec8cc62442",
+    "bytes": 19806,
+    "alpha_zero": 4397,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_04",
+    "box": [
+      310,
+      362,
+      390,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "伤官",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_04.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "4d4fabe5b9873a033a097c6373a72307748b2dfaad16f5c47fbeadb553acc681",
+    "bytes": 19065,
+    "alpha_zero": 4448,
+    "edge_opaque_fraction": 0.0139,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_05",
+    "box": [
+      409,
+      362,
+      489,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "偏财",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_05.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "20c063d2dcf0d997aecdd1b8ba0e409a830f3b3a6c013116675730a3f7050f51",
+    "bytes": 20711,
+    "alpha_zero": 4348,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_06",
+    "box": [
+      507,
+      362,
+      587,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "正财",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_06.png",
+    "size": [
+      120,
+      103
+    ],
+    "sha256": "369c868f42ef0771dfb41ce0db87ef3b36158246108ba18b001ef4c65ccd2b49",
+    "bytes": 20582,
+    "alpha_zero": 4245,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_07",
+    "box": [
+      606,
+      362,
+      686,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "七杀",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_07.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "25a5a6d5cf8535ab2982cec254a7a04ab80acdc4d61fd993c9e162f7be4ebc6d",
+    "bytes": 19946,
+    "alpha_zero": 4331,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_08",
+    "box": [
+      705,
+      362,
+      785,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "正官",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_08.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "137089f81d44cbb9ab4fa9c7c7aab25009bfe8a1213b814c2de8b97294958604",
+    "bytes": 19689,
+    "alpha_zero": 4402,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_09",
+    "box": [
+      802,
+      362,
+      882,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "偏印",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_09.png",
+    "size": [
+      121,
+      103
+    ],
+    "sha256": "3a9a3b4240770c6e279345ac33ede93f7269e8c55d0da0f4454e2e2e4ea8f9ab",
+    "bytes": 20750,
+    "alpha_zero": 4367,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "ten_gods",
+    "name": "god_10",
+    "box": [
+      902,
+      362,
+      982,
+      430
+    ],
+    "shape": "rect",
+    "meaning": "正印",
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/ten_gods/god_10.png",
+    "size": [
+      120,
+      103
+    ],
+    "sha256": "cce7ab245671084c174904a315865ffc2d4ee60062356676c1b9ee5bac38f547",
+    "bytes": 21737,
+    "alpha_zero": 4095,
+    "edge_opaque_fraction": 0.0302,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "four_pillars_blank",
+    "box": [
+      8,
+      435,
+      300,
+      556
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/four_pillars_blank.png",
+    "size": [
+      428,
+      181
+    ],
+    "sha256": "1bc4aefd4f6d2538f4c864f0338e60941e7d9083e71d0450e56892417e5d2588",
+    "bytes": 115158,
+    "alpha_zero": 5823,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "five_elements_center",
+    "box": [
+      591,
+      467,
+      641,
+      519
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/five_elements_center.png",
+    "size": [
+      78,
+      80
+    ],
+    "sha256": "92519d1407f35018edb8a59d8f40ef43e39d05dce260bbc8f27a646657b0ac25",
+    "bytes": 11111,
+    "alpha_zero": 1934,
+    "edge_opaque_fraction": 0.1067,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "five_elements_ring_decorative",
+    "box": [
+      522,
+      459,
+      589,
+      529
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/five_elements_ring_decorative.png",
+    "size": [
+      102,
+      106
+    ],
+    "sha256": "22944d83e001dd1f8993575df8f049843c8e929e05371a6cb65bd199b78f524b",
+    "bytes": 16063,
+    "alpha_zero": 5904,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "strength_partial_fill_reference",
+    "box": [
+      711,
+      526,
+      869,
+      545
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/strength_partial_fill_reference.png",
+    "size": [
+      234,
+      33
+    ],
+    "sha256": "ce0b7492b351840fdeb32f89763e0aa6c8cabe66b7b6842ff1916388c50d7eb0",
+    "bytes": 9995,
+    "alpha_zero": 2088,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "jade_panel",
+    "box": [
+      8,
+      559,
+      222,
+      663
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/jade_panel.png",
+    "size": [
+      315,
+      156
+    ],
+    "sha256": "80f0ab27cacfea7edd6c626e0e683a9997a3d169e27c22eba626534deee41a5f",
+    "bytes": 80354,
+    "alpha_zero": 4843,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "paper_landscape_panel",
+    "box": [
+      229,
+      559,
+      434,
+      663
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/paper_landscape_panel.png",
+    "size": [
+      302,
+      156
+    ],
+    "sha256": "6fcc091f6278dd2c247103a7f48b0b61f9f19c1f2a9b8377b34cb0b0aa697ffb",
+    "bytes": 79488,
+    "alpha_zero": 4415,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "bazi",
+    "name": "paper_cloud_panel",
+    "box": [
+      440,
+      559,
+      615,
+      663
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/bazi/paper_cloud_panel.png",
+    "size": [
+      258,
+      156
+    ],
+    "sha256": "f29fdf3ac28d6b92ce13e7b0e102f33ff247fff8f3b34a1a49e47d1b000257a0",
+    "bytes": 58321,
+    "alpha_zero": 4231,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "button_jade",
+    "box": [
+      619,
+      555,
+      771,
+      596
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/button_jade.png",
+    "size": [
+      225,
+      65
+    ],
+    "sha256": "c70c1925740aa4fe3c14f80d1f4e9e9ccdaf20ca1349380bdbf73277bf7c6e1d",
+    "bytes": 21210,
+    "alpha_zero": 2944,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "button_paper",
+    "box": [
+      619,
+      596,
+      771,
+      635
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/button_paper.png",
+    "size": [
+      225,
+      61
+    ],
+    "sha256": "eec7c6d7789e76247d461e5a5338261d3ae50baa1b39667a129876625a841874",
+    "bytes": 18095,
+    "alpha_zero": 2377,
+    "edge_opaque_fraction": 0.3004,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "button_red",
+    "box": [
+      619,
+      635,
+      771,
+      673
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/button_red.png",
+    "size": [
+      225,
+      60
+    ],
+    "sha256": "cb8f81aa8e7a3f317e8ad092654ef25b1c25f0ddb239d5bbbc60685b2ddc322f",
+    "bytes": 17827,
+    "alpha_zero": 2714,
+    "edge_opaque_fraction": 0.3014,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "seal_red_blank",
+    "box": [
+      782,
+      570,
+      821,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/seal_red_blank.png",
+    "size": [
+      61,
+      121
+    ],
+    "sha256": "9396807383ac6a9a66e4f178192930550202bd7ffc4f2b3ebd230afe9a9d151a",
+    "bytes": 11512,
+    "alpha_zero": 2125,
+    "edge_opaque_fraction": 0.0201,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "seal_red_blank_alt",
+    "box": [
+      827,
+      570,
+      866,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/seal_red_blank_alt.png",
+    "size": [
+      61,
+      121
+    ],
+    "sha256": "1cd45ce62a9226d657e86f43333c50edd29217fbfcec4051df8505fb6892ee9d",
+    "bytes": 10755,
+    "alpha_zero": 2090,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "mountain_waterfall_footer",
+    "box": [
+      4,
+      665,
+      270,
+      742
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/mountain_waterfall_footer.png",
+    "size": [
+      390,
+      117
+    ],
+    "sha256": "8848106d2e125ff5d755490f771306d0dc3cc3f538637878953836fd061ac58e",
+    "bytes": 67657,
+    "alpha_zero": 22181,
+    "edge_opaque_fraction": 0.008,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "mountain_mist_footer",
+    "box": [
+      475,
+      676,
+      732,
+      740
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/mountain_mist_footer.png",
+    "size": [
+      377,
+      98
+    ],
+    "sha256": "18131c3ae1c010531e4e311c9e2d3ce0410bb2027700f2052aaf71e19e1c393e",
+    "bytes": 39112,
+    "alpha_zero": 20163,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "home_bazi_atlas",
+    "group": "shared",
+    "name": "mountain_jade_footer",
+    "box": [
+      740,
+      678,
+      994,
+      740
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "4dffbcec7f5bf5c8f502a35825f3818a6c406f1aa1330cc99702edbde8bb7de9",
+    "path": "independent/shared/mountain_jade_footer.png",
+    "size": [
+      373,
+      95
+    ],
+    "sha256": "7722b57a23fe655bf0aded78a062d38cc739a3f1a39153ce587659e0d1913e5e",
+    "bytes": 47384,
+    "alpha_zero": 17878,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "wheel_outer_ring",
+    "box": [
+      273,
+      5,
+      414,
+      146
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/wheel_outer_ring.png",
+    "size": [
+      209,
+      209
+    ],
+    "sha256": "24c93598032fb6d13f286a49dae9ebf3a30b8dc3c2367e7da22cb0b1808c7892",
+    "bytes": 39924,
+    "alpha_zero": 32536,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "wheel_inner_glow",
+    "box": [
+      415,
+      15,
+      525,
+      139
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/wheel_inner_glow.png",
+    "size": [
+      165,
+      185
+    ],
+    "sha256": "dc12f52457475a11234afae4839fcf8a26237844d5fca79f4f21f4425d862d9a",
+    "bytes": 43983,
+    "alpha_zero": 12238,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "wheel_sector_sample",
+    "box": [
+      286,
+      149,
+      346,
+      226
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/wheel_sector_sample.png",
+    "size": [
+      92,
+      117
+    ],
+    "sha256": "70f2742f3e47f5bc4e87edf44c1b3454218f7ce2a2571cb8bf888135cbff4922",
+    "bytes": 16377,
+    "alpha_zero": 3988,
+    "edge_opaque_fraction": 0.0224,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "wheel_background_decorative",
+    "box": [
+      4,
+      1,
+      282,
+      255
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/wheel_background_decorative.png",
+    "size": [
+      408,
+      373
+    ],
+    "sha256": "def25bae5fc7f857d534b492427a638c92b9fa87ec7b0492bc9ad63da3a5fe0c",
+    "bytes": 281509,
+    "alpha_zero": 39964,
+    "edge_opaque_fraction": 0.0291,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "orbit_gold_purple",
+    "box": [
+      757,
+      12,
+      879,
+      139
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/orbit_gold_purple.png",
+    "size": [
+      181,
+      189
+    ],
+    "sha256": "144d361e5912023f8990a8950ff08fe25496bdf82ca9863f3d7d3ef9d54b4c39",
+    "bytes": 57839,
+    "alpha_zero": 10500,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "orbit_gold_glow",
+    "box": [
+      885,
+      15,
+      990,
+      137
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/orbit_gold_glow.png",
+    "size": [
+      157,
+      182
+    ],
+    "sha256": "ebb07962b192eecd679f810730cfbe211f652aff108a5c6b66531009a0764b12",
+    "bytes": 37860,
+    "alpha_zero": 11370,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "moon_pavilion_card",
+    "box": [
+      5,
+      427,
+      305,
+      549
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/moon_pavilion_card.png",
+    "size": [
+      439,
+      181
+    ],
+    "sha256": "d8154b20d47f812cca2b54b284d25b879947dedb70ea80a887816c8a1644f0aa",
+    "bytes": 179270,
+    "alpha_zero": 4714,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "constellation_card",
+    "box": [
+      309,
+      427,
+      483,
+      549
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/constellation_card.png",
+    "size": [
+      257,
+      181
+    ],
+    "sha256": "f4e67db63d6b4390babb26704085ed210da3e66d36ff10d68a0b48f010bb1f28",
+    "bytes": 88027,
+    "alpha_zero": 3182,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "scroll_card",
+    "box": [
+      486,
+      425,
+      778,
+      549
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/scroll_card.png",
+    "size": [
+      428,
+      184
+    ],
+    "sha256": "eaca2d830c97ae59f0ce86e565a1af400eeccc773b230142f09ee6ea41c3a580",
+    "bytes": 166389,
+    "alpha_zero": 9568,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "purple_glass_card",
+    "box": [
+      784,
+      422,
+      882,
+      563
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/purple_glass_card.png",
+    "size": [
+      147,
+      209
+    ],
+    "sha256": "69553ab765a640e0cb02ae83453c098ccb56696868232c8d69c5d1f484403fa8",
+    "bytes": 57609,
+    "alpha_zero": 4338,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "paper_glass_card",
+    "box": [
+      891,
+      421,
+      994,
+      562
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/paper_glass_card.png",
+    "size": [
+      154,
+      209
+    ],
+    "sha256": "19faeefe0719f5ca0a26744147e1944bfbda905e34ff47b8880220411a8c162b",
+    "bytes": 58808,
+    "alpha_zero": 5116,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "button_gold",
+    "box": [
+      12,
+      559,
+      192,
+      613
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/button_gold.png",
+    "size": [
+      266,
+      83
+    ],
+    "sha256": "afbd106129bd32706164112d63241b5a9ca939a700b5d730505981bd10b6aee2",
+    "bytes": 34658,
+    "alpha_zero": 3927,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "button_purple",
+    "box": [
+      199,
+      559,
+      376,
+      614
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/button_purple.png",
+    "size": [
+      261,
+      85
+    ],
+    "sha256": "f851784ad1e0c1bc5e0025b2eefff7cd05b1d943c89003203759644feacc2e0b",
+    "bytes": 30730,
+    "alpha_zero": 4011,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "button_purple_light",
+    "box": [
+      383,
+      559,
+      557,
+      614
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/button_purple_light.png",
+    "size": [
+      257,
+      85
+    ],
+    "sha256": "882583a108367b839c59f4fe0ab9da53f14cdb15bbdfe105f1a7bd4b057911c6",
+    "bytes": 28283,
+    "alpha_zero": 4048,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "moon_pavilion",
+    "box": [
+      3,
+      615,
+      230,
+      743
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/moon_pavilion.png",
+    "size": [
+      334,
+      190
+    ],
+    "sha256": "f574e49ec64bc373d1372a251689b5922fde796c219563f681399c757ab0827f",
+    "bytes": 107409,
+    "alpha_zero": 24217,
+    "edge_opaque_fraction": 0.0475,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "moon",
+    "box": [
+      231,
+      626,
+      332,
+      738
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/moon.png",
+    "size": [
+      151,
+      167
+    ],
+    "sha256": "24c40dff15243c5485778ed1d4b2d14a5bd1e119df13c64ca69f708e4f9f9bc7",
+    "bytes": 44217,
+    "alpha_zero": 5528,
+    "edge_opaque_fraction": 0.0661,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "cloud_purple_left",
+    "box": [
+      338,
+      625,
+      466,
+      676
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/cloud_purple_left.png",
+    "size": [
+      190,
+      78
+    ],
+    "sha256": "b409d8cc8b3b45c90cf0e8379e98927b4eb6d3a34bdd5a15cedc89cfe72bcee6",
+    "bytes": 20974,
+    "alpha_zero": 6606,
+    "edge_opaque_fraction": 0.0731,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "cloud_purple_right",
+    "box": [
+      471,
+      625,
+      581,
+      674
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/cloud_purple_right.png",
+    "size": [
+      164,
+      75
+    ],
+    "sha256": "ef099c71165cc049111007054bf4b22d6fe584b97032e46ba682b29a44f2fd50",
+    "bytes": 12238,
+    "alpha_zero": 7627,
+    "edge_opaque_fraction": 0.0043,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "nebula",
+    "box": [
+      583,
+      629,
+      805,
+      740
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/nebula.png",
+    "size": [
+      326,
+      166
+    ],
+    "sha256": "29bc77754d8d109f013f77d5108f2ab6cc96f82715a7ee2e020d2dad025578f3",
+    "bytes": 80209,
+    "alpha_zero": 20348,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "star_glow",
+    "box": [
+      807,
+      623,
+      862,
+      691
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/star_glow.png",
+    "size": [
+      85,
+      103
+    ],
+    "sha256": "44a9954a16269bd9ab84960d8714c8754c5b34de04178682ea989b0c53319aaa",
+    "bytes": 11124,
+    "alpha_zero": 4406,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei",
+    "name": "star_cluster",
+    "box": [
+      867,
+      628,
+      987,
+      681
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei/star_cluster.png",
+    "size": [
+      179,
+      82
+    ],
+    "sha256": "ec6d4a5ec7bc9ed0b4457c81caf3954e448ac4f758f6be18d47c11c82ac2b063",
+    "bytes": 17291,
+    "alpha_zero": 7710,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_01",
+    "box": [
+      11,
+      260,
+      81,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "紫微",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_01.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "b7041cee73b9c38a65a3807079089bae989ddbfb0262d0319674b7bed58821e5",
+    "bytes": 24543,
+    "alpha_zero": 2672,
+    "edge_opaque_fraction": 0.1415,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_02",
+    "box": [
+      85,
+      260,
+      155,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "天机",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_02.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "bc6d7da6b961a561d6c96bc313b81ad11b79e52f997432011b7041426e8ac65a",
+    "bytes": 25263,
+    "alpha_zero": 2734,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_03",
+    "box": [
+      156,
+      260,
+      226,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "太阳",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_03.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "a9d3bc9eaaf173839a7e0f02d2b0b414647d2f14b216ce26de13b3402f555bcf",
+    "bytes": 24222,
+    "alpha_zero": 2800,
+    "edge_opaque_fraction": 0.1415,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_04",
+    "box": [
+      227,
+      260,
+      297,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "武曲",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_04.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "54c43573c3f2e8c046cd64fd407edf97cf7bc45cb3f98e034bc80caf12c11763",
+    "bytes": 24662,
+    "alpha_zero": 2766,
+    "edge_opaque_fraction": 0.1415,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_05",
+    "box": [
+      297,
+      260,
+      367,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "天同",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_05.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "ad96a1c228b89b86b8434ba7632eaec6fd8e4007dea6541a8741ca333f4f82c3",
+    "bytes": 23800,
+    "alpha_zero": 2754,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_06",
+    "box": [
+      366,
+      260,
+      436,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "廉贞",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_06.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "0fb680538211e46eb84af832f6ac00a27c9276fe3b62c90cfe61d6aff67516bd",
+    "bytes": 24423,
+    "alpha_zero": 2786,
+    "edge_opaque_fraction": 0.1415,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_07",
+    "box": [
+      436,
+      260,
+      506,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "天府",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_07.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "a71b52bf30db3ef564505a29cefe64c1f9f8e6339c5e2a409edf4030e6fcc660",
+    "bytes": 24442,
+    "alpha_zero": 2764,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_08",
+    "box": [
+      505,
+      260,
+      575,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "太阴",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_08.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "9f6cb3663eda58ae6de82d6558beccb7064402a17cc0f98ef374cc5332f40b4e",
+    "bytes": 22692,
+    "alpha_zero": 2752,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_09",
+    "box": [
+      575,
+      260,
+      645,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "贪狼",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_09.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "91b5eff708375e2bb4801ffe2f63ad547c498962edef98279f62c0060cc308de",
+    "bytes": 24340,
+    "alpha_zero": 2754,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_10",
+    "box": [
+      645,
+      260,
+      715,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "巨门",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_10.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "83bd7c5663fbfc2a9752942c90d6c095d8d5ef95e814122ff45efeb04834ae38",
+    "bytes": 23763,
+    "alpha_zero": 2814,
+    "edge_opaque_fraction": 0.1415,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_11",
+    "box": [
+      714,
+      260,
+      784,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "天相",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_11.png",
+    "size": [
+      107,
+      106
+    ],
+    "sha256": "8e8e25524ae5edb14169676a41cf62a62f2866c82283e260f6b2c8294f86ee21",
+    "bytes": 23993,
+    "alpha_zero": 2831,
+    "edge_opaque_fraction": 0.1415,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_12",
+    "box": [
+      784,
+      260,
+      854,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "天梁",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_12.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "8996660b4d4fd813c2a728bb6a0133c2c6a649a29716cb580ec1425522daee38",
+    "bytes": 24142,
+    "alpha_zero": 2802,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_13",
+    "box": [
+      853,
+      260,
+      923,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "七杀",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_13.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "b3768a41f7ca53a12d122cfce9345f082ee59588c56e8de9c7b2a2632d78fc9b",
+    "bytes": 23308,
+    "alpha_zero": 2715,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "ziwei_atlas",
+    "group": "ziwei_stars",
+    "name": "star_14",
+    "box": [
+      922,
+      260,
+      992,
+      330
+    ],
+    "shape": "circle",
+    "meaning": "破军",
+    "source_sha256": "928b837d71d8556cd1f9e54b94040f8df494ecba05bc9191303cbd1bd9bdb1d8",
+    "path": "independent/ziwei_stars/star_14.png",
+    "size": [
+      106,
+      106
+    ],
+    "sha256": "04aa31625ba43c6f6350c17bfe51dc2edf6e738fa2742cd2f0e1386a73a19361",
+    "bytes": 24324,
+    "alpha_zero": 2701,
+    "edge_opaque_fraction": 0.1373,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "gold_dragon",
+    "box": [
+      3,
+      1,
+      359,
+      225
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/gold_dragon.png",
+    "size": [
+      520,
+      329
+    ],
+    "sha256": "6413f3ce46848f4963bf0564273ef77a37de5ea148f5910742d75833e022c882",
+    "bytes": 305736,
+    "alpha_zero": 68247,
+    "edge_opaque_fraction": 0.0178,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "strategist",
+    "box": [
+      329,
+      1,
+      610,
+      222
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/strategist.png",
+    "size": [
+      412,
+      325
+    ],
+    "sha256": "0e2a03f939a486032f90ad3327ca375650542bdade6d7c698e6027c104e1bdde",
+    "bytes": 222295,
+    "alpha_zero": 52739,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "nine_grid_blank",
+    "box": [
+      620,
+      9,
+      800,
+      192
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/nine_grid_blank.png",
+    "size": [
+      266,
+      270
+    ],
+    "sha256": "d6099151dcb9880e71f04c380fc0d37210c0832d1b72161dabea7c2d307f70e7",
+    "bytes": 123762,
+    "alpha_zero": 7881,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "nine_grid_decorative_center",
+    "box": [
+      810,
+      9,
+      990,
+      192
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/nine_grid_decorative_center.png",
+    "size": [
+      266,
+      270
+    ],
+    "sha256": "abe151f07e760f93bc97b813c576631dd412fb3e914e58ad2976b6e6a3dac528",
+    "bytes": 127807,
+    "alpha_zero": 7833,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "nine_grid_highlight_reference",
+    "box": [
+      623,
+      199,
+      802,
+      380
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/nine_grid_highlight_reference.png",
+    "size": [
+      264,
+      267
+    ],
+    "sha256": "70d8791e9e94a3fd3fd8754e4fec6b2ce0353513734ad844a4ac0349b402fed7",
+    "bytes": 118907,
+    "alpha_zero": 6703,
+    "edge_opaque_fraction": 0.0076,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "nine_grid_dark_decorative",
+    "box": [
+      810,
+      201,
+      990,
+      376
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/nine_grid_dark_decorative.png",
+    "size": [
+      266,
+      258
+    ],
+    "sha256": "d7793c77437015988dd32cf6948fdea7f6926e78bacfe7a4789c54470e77b6a4",
+    "bytes": 140093,
+    "alpha_zero": 5456,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "center_taiji",
+    "box": [
+      159,
+      495,
+      235,
+      578
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/center_taiji.png",
+    "size": [
+      115,
+      125
+    ],
+    "sha256": "33dc22fe1763570e11da0d93139c804e49ef8e7057cd78203b29a38f87f82644",
+    "bytes": 22922,
+    "alpha_zero": 5024,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "button_jade",
+    "box": [
+      488,
+      505,
+      567,
+      542
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/button_jade.png",
+    "size": [
+      120,
+      58
+    ],
+    "sha256": "0cf1f8b82441f9c3adaa8d476cab8a11d1a2f54ef94e5e4861d54d411e464f17",
+    "bytes": 10199,
+    "alpha_zero": 2012,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "button_paper",
+    "box": [
+      570,
+      505,
+      644,
+      542
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/button_paper.png",
+    "size": [
+      112,
+      58
+    ],
+    "sha256": "edac8f4a5d943b76a162b410c115607f4a5b0ee9a87146e094a728913a4a1c72",
+    "bytes": 8952,
+    "alpha_zero": 2101,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "button_red",
+    "box": [
+      646,
+      505,
+      727,
+      542
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/button_red.png",
+    "size": [
+      122,
+      58
+    ],
+    "sha256": "3854f49cc0ae9fcbc7167b070a368d06b7109a4895e4c88cbdfae94d04baa6be",
+    "bytes": 10235,
+    "alpha_zero": 2059,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "button_paper_alt",
+    "box": [
+      730,
+      505,
+      801,
+      542
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/button_paper_alt.png",
+    "size": [
+      107,
+      58
+    ],
+    "sha256": "077384aa145512b29ea91046604f814ef2e49b40da67e79ab1c4a8f7f8d1772b",
+    "bytes": 8954,
+    "alpha_zero": 1749,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_vortex",
+    "box": [
+      3,
+      586,
+      133,
+      699
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_vortex.png",
+    "size": [
+      193,
+      169
+    ],
+    "sha256": "1bf0fa24e37903419c4af4a13d0ac5755cf15d106e4f249d0ee9ccd9f944b0bb",
+    "bytes": 59782,
+    "alpha_zero": 8254,
+    "edge_opaque_fraction": 0.1342,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_fire_ring",
+    "box": [
+      148,
+      586,
+      275,
+      700
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_fire_ring.png",
+    "size": [
+      189,
+      170
+    ],
+    "sha256": "c8b5d7f31cd83548c51dc68f83f568d95aad00c07dc3940ad5f30c3b26247146",
+    "bytes": 58226,
+    "alpha_zero": 8940,
+    "edge_opaque_fraction": 0.0256,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_pillar_ring",
+    "box": [
+      274,
+      585,
+      406,
+      704
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_pillar_ring.png",
+    "size": [
+      196,
+      177
+    ],
+    "sha256": "b2cb7e3e424d7e7f3f77e21c4dd71680af7eba851ffc5060c80c69eaf84e7e76",
+    "bytes": 48406,
+    "alpha_zero": 15253,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_pillar",
+    "box": [
+      407,
+      585,
+      486,
+      734
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_pillar.png",
+    "size": [
+      119,
+      220
+    ],
+    "sha256": "b49e348ba1b34afd9f1bed96dc31679d741c8cfc1234fc08a9ce2ad62c96de36",
+    "bytes": 38007,
+    "alpha_zero": 7305,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_twin_pillar",
+    "box": [
+      487,
+      590,
+      581,
+      690
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_twin_pillar.png",
+    "size": [
+      141,
+      150
+    ],
+    "sha256": "8d9b0459e704cf7bb952bce8168998f1b72cff0ad8734c8fe12944bb93a01cea",
+    "bytes": 22281,
+    "alpha_zero": 11192,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_sweep",
+    "box": [
+      584,
+      588,
+      744,
+      697
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_sweep.png",
+    "size": [
+      237,
+      163
+    ],
+    "sha256": "205e39e9c57f9924b6c28269bb1dec4e1bd888247a0a9ff66fe2397a544454a5",
+    "bytes": 39528,
+    "alpha_zero": 23414,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_particles",
+    "box": [
+      750,
+      594,
+      877,
+      648
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_particles.png",
+    "size": [
+      188,
+      83
+    ],
+    "sha256": "6a82bc3b89b6e67e726972cae7e76b72fef43139ad132de8778503477f078e9b",
+    "bytes": 16200,
+    "alpha_zero": 9679,
+    "edge_opaque_fraction": 0.0076,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_star",
+    "box": [
+      874,
+      620,
+      992,
+      669
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_star.png",
+    "size": [
+      176,
+      76
+    ],
+    "sha256": "211ef8cd9085e1fed70700aa99b28cee77115e841c9149cf37c902fd9e41c21b",
+    "bytes": 9647,
+    "alpha_zero": 9551,
+    "edge_opaque_fraction": 0.0041,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "fx_horizontal",
+    "box": [
+      244,
+      705,
+      401,
+      738
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/fx_horizontal.png",
+    "size": [
+      232,
+      53
+    ],
+    "sha256": "89759eb92bfe357af4a7682699a143c723d7749477c8711664908bbc0357b1ad",
+    "bytes": 14259,
+    "alpha_zero": 5471,
+    "edge_opaque_fraction": 0.0126,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen",
+    "name": "mountain_footer",
+    "box": [
+      788,
+      669,
+      994,
+      741
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen/mountain_footer.png",
+    "size": [
+      303,
+      109
+    ],
+    "sha256": "b5a612ce9fbb4468204071249a777e3ded81c6d5848dbbb221e3ec7c1403cedb",
+    "bytes": 59109,
+    "alpha_zero": 10125,
+    "edge_opaque_fraction": 0.0025,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_01",
+    "box": [
+      10,
+      227,
+      82,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "休门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_01.png",
+    "size": [
+      109,
+      109
+    ],
+    "sha256": "3fe653658ead2657d457873843abe6f36e197331c35d67c19d2bc85d5aa820e8",
+    "bytes": 24441,
+    "alpha_zero": 3631,
+    "edge_opaque_fraction": 0.0571,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_02",
+    "box": [
+      90,
+      227,
+      162,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "生门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_02.png",
+    "size": [
+      109,
+      109
+    ],
+    "sha256": "964f5366351da1c5735400609a82d72c4883b6708362abaea484ddf846ee4be9",
+    "bytes": 21605,
+    "alpha_zero": 3930,
+    "edge_opaque_fraction": 0.0548,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_03",
+    "box": [
+      168,
+      227,
+      240,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "伤门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_03.png",
+    "size": [
+      109,
+      109
+    ],
+    "sha256": "122079e8554eb726b7a358daec090cc5ab6ed06be14e99214d986e656816aa3a",
+    "bytes": 22334,
+    "alpha_zero": 3981,
+    "edge_opaque_fraction": 0.0524,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_04",
+    "box": [
+      245,
+      227,
+      317,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "杜门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_04.png",
+    "size": [
+      110,
+      109
+    ],
+    "sha256": "6bf6e14d3a309d444c374fa3000661dc148d9076d6a74f017d9a26a1d4c21774",
+    "bytes": 22032,
+    "alpha_zero": 4227,
+    "edge_opaque_fraction": 0.0474,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_05",
+    "box": [
+      323,
+      227,
+      395,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "景门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_05.png",
+    "size": [
+      109,
+      109
+    ],
+    "sha256": "05936d8b5e8eb465f99af16ae02aeee171e4a568a7a73bb103d13827548fc501",
+    "bytes": 21593,
+    "alpha_zero": 4236,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_06",
+    "box": [
+      399,
+      227,
+      471,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "死门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_06.png",
+    "size": [
+      110,
+      109
+    ],
+    "sha256": "31eb2a403b4adb3fcb73f3fe3fab7f0a6755a8d42a69a8f6c0602b90fda012d3",
+    "bytes": 21296,
+    "alpha_zero": 4418,
+    "edge_opaque_fraction": 0.0,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_07",
+    "box": [
+      471,
+      227,
+      543,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "惊门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_07.png",
+    "size": [
+      109,
+      109
+    ],
+    "sha256": "c5d9c95b9f7fd6d8fe262229ff74d62249611efe4c6fba3a79fc89d742e6eb9e",
+    "bytes": 21986,
+    "alpha_zero": 4397,
+    "edge_opaque_fraction": 0.0024,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "qimen_atlas",
+    "group": "qimen_doors",
+    "name": "door_08",
+    "box": [
+      544,
+      227,
+      616,
+      299
+    ],
+    "shape": "circle",
+    "meaning": "开门",
+    "source_sha256": "09b0212f3bf97902d48d27bb8197745e1930b30c3c92bd6eaa9fd8a58e38e783",
+    "path": "independent/qimen_doors/door_08.png",
+    "size": [
+      109,
+      109
+    ],
+    "sha256": "fd1ca63ef5c4effdc7c52c01b4c4f56db0311e80c3680648d7cf2bc6d6e95807",
+    "bytes": 21974,
+    "alpha_zero": 4261,
+    "edge_opaque_fraction": 0.0024,
+    "status": "decorative_mapping_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "needle_red",
+    "box": [
+      786,
+      80,
+      814,
+      172
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/needle_red.png",
+    "size": [
+      45,
+      139
+    ],
+    "sha256": "e95d97c0e9c6278ff91e4806232cd0f56da247e36fb1923c47b35a9e4143ca77",
+    "bytes": 4570,
+    "alpha_zero": 4870,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "needle_gold",
+    "box": [
+      815,
+      80,
+      837,
+      172
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/needle_gold.png",
+    "size": [
+      36,
+      139
+    ],
+    "sha256": "a5f619def9c055c87f97b6a411c8bba3ea755780bfdd57370649474975ec9c98",
+    "bytes": 5004,
+    "alpha_zero": 3487,
+    "edge_opaque_fraction": 0.0539,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "compass_rose",
+    "box": [
+      865,
+      8,
+      940,
+      82
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/compass_rose.png",
+    "size": [
+      114,
+      112
+    ],
+    "sha256": "e88f494fe0dab4508808a53d5a7ad2b8a6ff7d6cc5fe1685a21c4969b4080f4e",
+    "bytes": 26356,
+    "alpha_zero": 3287,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "floorplan_outline_icon",
+    "box": [
+      11,
+      223,
+      128,
+      318
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/floorplan_outline_icon.png",
+    "size": [
+      175,
+      143
+    ],
+    "sha256": "4dd92d5a6c28bab1e245551059596e220b85749f11dd5baea9ea2e36fb1fbe0c",
+    "bytes": 9904,
+    "alpha_zero": 21106,
+    "edge_opaque_fraction": 0.0565,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "floorplan_grid_icon",
+    "box": [
+      140,
+      222,
+      258,
+      318
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/floorplan_grid_icon.png",
+    "size": [
+      176,
+      144
+    ],
+    "sha256": "51e9e516317e3b06a4771aa161f33872724caf2a35f519aabd0e431432d9cafd",
+    "bytes": 17637,
+    "alpha_zero": 19506,
+    "edge_opaque_fraction": 0.0561,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "floorplan_nine_decor",
+    "box": [
+      262,
+      220,
+      373,
+      316
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/floorplan_nine_decor.png",
+    "size": [
+      166,
+      144
+    ],
+    "sha256": "481ac08db4072d484cded6c3ebd2e0c627d7555653d85e300b4005aa9bbf485f",
+    "bytes": 12098,
+    "alpha_zero": 20398,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "check_empty",
+    "box": [
+      737,
+      317,
+      762,
+      343
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/check_empty.png",
+    "size": [
+      41,
+      42
+    ],
+    "sha256": "69711e8031cc3c880e506d0f89b4bdb4abce3128fd80512f7ecb5c594d7f03ad",
+    "bytes": 2236,
+    "alpha_zero": 833,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "check_green",
+    "box": [
+      774,
+      317,
+      798,
+      343
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/check_green.png",
+    "size": [
+      40,
+      42
+    ],
+    "sha256": "d15e569c5190d42ce355253ec4d151d11fac0766f39ff5337e7fb758c94d6b7e",
+    "bytes": 2559,
+    "alpha_zero": 812,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "check_gold",
+    "box": [
+      809,
+      317,
+      834,
+      343
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/check_gold.png",
+    "size": [
+      41,
+      42
+    ],
+    "sha256": "424c2057f32e8635eb5e072f9fc4277281d51b10deaefb602b367faa1e13f6a3",
+    "bytes": 3652,
+    "alpha_zero": 516,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "check_disabled",
+    "box": [
+      845,
+      317,
+      870,
+      343
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/check_disabled.png",
+    "size": [
+      41,
+      42
+    ],
+    "sha256": "5f35db788d9b9f4fd46a027fa851c44c93e7532e80a3447b3de2fa513f4e22b0",
+    "bytes": 1864,
+    "alpha_zero": 884,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "check_minus",
+    "box": [
+      879,
+      317,
+      905,
+      343
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/check_minus.png",
+    "size": [
+      43,
+      42
+    ],
+    "sha256": "093821785e832d17ee9e945fa3ed3fb16a81caa40e113a9df77b4e91eeed9e2e",
+    "bytes": 2028,
+    "alpha_zero": 949,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "check_error",
+    "box": [
+      915,
+      317,
+      940,
+      343
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/check_error.png",
+    "size": [
+      42,
+      42
+    ],
+    "sha256": "1620e35fb269dd619001dbf70463183744e36249e9178b9a66d2af0d9af4c9f3",
+    "bytes": 2634,
+    "alpha_zero": 882,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "jade_button",
+    "box": [
+      731,
+      347,
+      809,
+      376
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/jade_button.png",
+    "size": [
+      118,
+      47
+    ],
+    "sha256": "7cfeedb016cb91a5d751fe1090f7bb24840f063d908294d562d88f0eeea3cc6b",
+    "bytes": 8190,
+    "alpha_zero": 1641,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "paper_button",
+    "box": [
+      812,
+      347,
+      896,
+      376
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/paper_button.png",
+    "size": [
+      127,
+      47
+    ],
+    "sha256": "4ee164b5a7b8d541bfde5d98bd8b929aad950c38f8b37d5e051baf0201034c6e",
+    "bytes": 8291,
+    "alpha_zero": 1799,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "red_button",
+    "box": [
+      899,
+      347,
+      984,
+      376
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/red_button.png",
+    "size": [
+      128,
+      47
+    ],
+    "sha256": "8ef52b63082dc8fa5fc2fd611ec4c7105dddc4e3c2467ed673819bba9b0e1ac1",
+    "bytes": 8571,
+    "alpha_zero": 1922,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "jade_button_ornate",
+    "box": [
+      727,
+      381,
+      812,
+      416
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/jade_button_ornate.png",
+    "size": [
+      128,
+      56
+    ],
+    "sha256": "6369d9537bfc1085885b456c080be2550d46f70ff4582fb56ce6c0b9c06a6635",
+    "bytes": 13812,
+    "alpha_zero": 1662,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "paper_button_ornate",
+    "box": [
+      814,
+      381,
+      897,
+      416
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/paper_button_ornate.png",
+    "size": [
+      125,
+      56
+    ],
+    "sha256": "cdd42d1fca7334242cd7e5c96bca24481dc3908c1a1ad1c6dbc6b2e06512759a",
+    "bytes": 11368,
+    "alpha_zero": 1529,
+    "edge_opaque_fraction": 0.0318,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "fengshui",
+    "name": "red_button_ornate",
+    "box": [
+      900,
+      381,
+      985,
+      416
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/fengshui/red_button_ornate.png",
+    "size": [
+      128,
+      56
+    ],
+    "sha256": "dab96551b69310fbe9bb89daab42770355b174c62f126b9889f792ca71fde0dc",
+    "bytes": 11941,
+    "alpha_zero": 1700,
+    "edge_opaque_fraction": 0.0625,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_cube",
+    "box": [
+      14,
+      422,
+      80,
+      490
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_cube.png",
+    "size": [
+      100,
+      103
+    ],
+    "sha256": "5a2e7f2334cf01d12cd4c749944b4a9a966bd982905322b3f8ed03c224c141f3",
+    "bytes": 17457,
+    "alpha_zero": 4218,
+    "edge_opaque_fraction": 0.059,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_chip",
+    "box": [
+      84,
+      423,
+      167,
+      489
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_chip.png",
+    "size": [
+      125,
+      101
+    ],
+    "sha256": "1bafc92d8456e0dee8c6ffb5e78a827e6cba2bd1568282ff1a0a978e25c5dc23",
+    "bytes": 19885,
+    "alpha_zero": 6578,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_layers",
+    "box": [
+      169,
+      422,
+      235,
+      491
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_layers.png",
+    "size": [
+      101,
+      104
+    ],
+    "sha256": "5b6c4818ec3afa21a1382ed23ab58f39c379f3a991d0bed15f50dd97fc90898c",
+    "bytes": 19498,
+    "alpha_zero": 4086,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_taiji_chip",
+    "box": [
+      240,
+      423,
+      306,
+      490
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_taiji_chip.png",
+    "size": [
+      101,
+      102
+    ],
+    "sha256": "f1f542ea8e31b2af786ed1bda751b5e95f8dfc44e17ea787a377cd6534388643",
+    "bytes": 16972,
+    "alpha_zero": 4742,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "knowledge_graph",
+    "box": [
+      309,
+      427,
+      380,
+      488
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/knowledge_graph.png",
+    "size": [
+      108,
+      93
+    ],
+    "sha256": "30706c0d38fe655a565f7d8b318e75047dfd5e79693409a12e8ef9fdc2cc7a82",
+    "bytes": 18317,
+    "alpha_zero": 4624,
+    "edge_opaque_fraction": 0.0181,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_download",
+    "box": [
+      383,
+      435,
+      424,
+      477
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_download.png",
+    "size": [
+      64,
+      66
+    ],
+    "sha256": "b4c4e0db2bf59716393a033bffff5547f9ed474db795547f56c241099ed323a8",
+    "bytes": 7279,
+    "alpha_zero": 1799,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_upload",
+    "box": [
+      426,
+      435,
+      469,
+      477
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_upload.png",
+    "size": [
+      68,
+      66
+    ],
+    "sha256": "e4e57ecd58dbb905cbb9db9cb1f811c997af156e7928e98b5d62978ef24e4380",
+    "bytes": 7329,
+    "alpha_zero": 2041,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_refresh",
+    "box": [
+      470,
+      435,
+      512,
+      477
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_refresh.png",
+    "size": [
+      66,
+      66
+    ],
+    "sha256": "dbbc7ef0c6fe88f194b3c3cb77b2b5771a4dad64cec467d7e40b034fc43f1cfb",
+    "bytes": 7488,
+    "alpha_zero": 1984,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_import",
+    "box": [
+      513,
+      435,
+      555,
+      477
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_import.png",
+    "size": [
+      66,
+      66
+    ],
+    "sha256": "9afacbe8331dd27a6f6366cc9eda0154d860c49d65d9246330f91dd1f5d487c6",
+    "bytes": 7186,
+    "alpha_zero": 1983,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_success",
+    "box": [
+      557,
+      435,
+      595,
+      477
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_success.png",
+    "size": [
+      60,
+      66
+    ],
+    "sha256": "cddb48c11cebac22734f09a3c5ff1f3b199b42e5f28d0fb73f42c72cdc3edb1d",
+    "bytes": 6376,
+    "alpha_zero": 1942,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "model_security",
+    "box": [
+      597,
+      435,
+      632,
+      477
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/model_security.png",
+    "size": [
+      56,
+      66
+    ],
+    "sha256": "2682b48d50bcfe0fc11a8a846da3e5d1810a9ede5c4bf9870971beff28894d27",
+    "bytes": 5896,
+    "alpha_zero": 1955,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "cloud_download",
+    "box": [
+      636,
+      435,
+      674,
+      471
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/cloud_download.png",
+    "size": [
+      60,
+      58
+    ],
+    "sha256": "59175872fab192d576f35931162b99471d38e030f6d862f4e3b48af002a433b4",
+    "bytes": 4985,
+    "alpha_zero": 1837,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "cloud_upload",
+    "box": [
+      675,
+      435,
+      714,
+      471
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/cloud_upload.png",
+    "size": [
+      61,
+      58
+    ],
+    "sha256": "8d6f14ab45582d75cf83a2ba510e5b90d4f64840be67d35050259269be2a8b53",
+    "bytes": 4999,
+    "alpha_zero": 1949,
+    "edge_opaque_fraction": 0.036,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "ai",
+    "name": "cloud_sync",
+    "box": [
+      715,
+      435,
+      745,
+      471
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/ai/cloud_sync.png",
+    "size": [
+      48,
+      58
+    ],
+    "sha256": "b916bc9d14ba897659789d04f84d7357cfde495c6409f2c7aa3110a90d9a6fb2",
+    "bytes": 4198,
+    "alpha_zero": 1485,
+    "edge_opaque_fraction": 0.1122,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "avatar_male",
+    "box": [
+      9,
+      492,
+      63,
+      546
+    ],
+    "shape": "circle",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/avatar_male.png",
+    "size": [
+      83,
+      83
+    ],
+    "sha256": "d4a8ed721a5ef422c6b820d7db61a1ff51133499be09bca06a59dedbe39fe63f",
+    "bytes": 14069,
+    "alpha_zero": 1699,
+    "edge_opaque_fraction": 0.1646,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "avatar_female",
+    "box": [
+      67,
+      492,
+      121,
+      546
+    ],
+    "shape": "circle",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/avatar_female.png",
+    "size": [
+      83,
+      83
+    ],
+    "sha256": "8bb8f70e8ed8505dca1f5600ad7a50c9e0525b7956b75fcf8b9e8dee6a8a4b61",
+    "bytes": 15063,
+    "alpha_zero": 1705,
+    "edge_opaque_fraction": 0.1646,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "avatar_empty",
+    "box": [
+      121,
+      492,
+      175,
+      546
+    ],
+    "shape": "circle",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/avatar_empty.png",
+    "size": [
+      83,
+      83
+    ],
+    "sha256": "b739ff5042dd47e29bc65680b713e130a02df9a85877fd30ceccfdde6e282429",
+    "bytes": 10479,
+    "alpha_zero": 1797,
+    "edge_opaque_fraction": 0.1646,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "avatar_sun",
+    "box": [
+      175,
+      492,
+      229,
+      546
+    ],
+    "shape": "circle",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/avatar_sun.png",
+    "size": [
+      83,
+      83
+    ],
+    "sha256": "432b4d3ad6824d1afb6dcbc810c4feb25e43ba7621f73ec27a0bf638452fa787",
+    "bytes": 12945,
+    "alpha_zero": 2355,
+    "edge_opaque_fraction": 0.0759,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "avatar_moon",
+    "box": [
+      225,
+      492,
+      279,
+      546
+    ],
+    "shape": "circle",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/avatar_moon.png",
+    "size": [
+      83,
+      83
+    ],
+    "sha256": "4cb3e24cbe3d9ef3c6e84a5aed491d037082c6bff90d34e6d910be2387d9cadb",
+    "bytes": 12993,
+    "alpha_zero": 2360,
+    "edge_opaque_fraction": 0.0823,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "avatar_mountains",
+    "box": [
+      275,
+      492,
+      329,
+      546
+    ],
+    "shape": "circle",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/avatar_mountains.png",
+    "size": [
+      83,
+      83
+    ],
+    "sha256": "8d1ff724b1b7fab49d060f9e486ee20485e6e415c4a1870cb31ff0f404d17cbb",
+    "bytes": 12568,
+    "alpha_zero": 2337,
+    "edge_opaque_fraction": 0.0411,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "profile_blank_1",
+    "box": [
+      331,
+      487,
+      417,
+      565
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/profile_blank_1.png",
+    "size": [
+      129,
+      118
+    ],
+    "sha256": "6b219773b5502b01abcd9a4ffb3dff307924ed0c59b59d848d97d00825227fd7",
+    "bytes": 27314,
+    "alpha_zero": 1736,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "profile_blank_2",
+    "box": [
+      420,
+      487,
+      507,
+      565
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/profile_blank_2.png",
+    "size": [
+      131,
+      118
+    ],
+    "sha256": "01808c67b2f5478baf498db3ea4d31cf7b32a28befdba7420fa825d48d60d190",
+    "bytes": 27308,
+    "alpha_zero": 2016,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "profiles",
+    "name": "profile_blank_3",
+    "box": [
+      510,
+      487,
+      609,
+      565
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/profiles/profile_blank_3.png",
+    "size": [
+      148,
+      118
+    ],
+    "sha256": "6c0aca173aea90a52ebe5a1aebab364e85b17eb88b2ce288d5a3cae6edcadc14",
+    "bytes": 33001,
+    "alpha_zero": 2198,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "reports",
+    "name": "cover_jade",
+    "box": [
+      615,
+      483,
+      670,
+      563
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/reports/cover_jade.png",
+    "size": [
+      85,
+      121
+    ],
+    "sha256": "093025fe5c6dbb871bb15ab79803c7e5b898bae61c4c1a03563c712b8dc5646d",
+    "bytes": 21955,
+    "alpha_zero": 1259,
+    "edge_opaque_fraction": 0.1263,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "reports",
+    "name": "cover_crimson",
+    "box": [
+      674,
+      483,
+      732,
+      563
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/reports/cover_crimson.png",
+    "size": [
+      89,
+      121
+    ],
+    "sha256": "d81ba6c3e7b3a74af01672f84860a13502a6a8a91c844c6d861aed6d2a25d679",
+    "bytes": 20497,
+    "alpha_zero": 2166,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "reports",
+    "name": "cover_purple",
+    "box": [
+      735,
+      483,
+      790,
+      563
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/reports/cover_purple.png",
+    "size": [
+      84,
+      121
+    ],
+    "sha256": "6905c05065b1f736c62ce6847db1cc67382eed47fb671803b3bf0b8c2f87c40e",
+    "bytes": 21442,
+    "alpha_zero": 1417,
+    "edge_opaque_fraction": 0.5102,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "reports",
+    "name": "poster_landscape",
+    "box": [
+      793,
+      465,
+      857,
+      564
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/reports/poster_landscape.png",
+    "size": [
+      97,
+      148
+    ],
+    "sha256": "7a8e5555825d0130d20ce4ef35806ab023e0ca39a06283eacffed442ddf9eafe",
+    "bytes": 28345,
+    "alpha_zero": 2104,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "reports",
+    "name": "poster_celestial",
+    "box": [
+      859,
+      465,
+      926,
+      564
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/reports/poster_celestial.png",
+    "size": [
+      102,
+      148
+    ],
+    "sha256": "cba8209d4d8edcc7370977c96a8a30b7011114c1b4ff2bd87bdb7b48c8c3b3d5",
+    "bytes": 30715,
+    "alpha_zero": 2728,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "reports",
+    "name": "poster_plum",
+    "box": [
+      928,
+      465,
+      995,
+      564
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/reports/poster_plum.png",
+    "size": [
+      102,
+      148
+    ],
+    "sha256": "56a29e9f112d6bd37071f56538cd23f180b45b083a379769597bc5b137ca1dab",
+    "bytes": 27932,
+    "alpha_zero": 2487,
+    "edge_opaque_fraction": 0.2231,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "palm",
+    "name": "left_palm_guide",
+    "box": [
+      3,
+      556,
+      68,
+      660
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/palm/left_palm_guide.png",
+    "size": [
+      99,
+      155
+    ],
+    "sha256": "deb3737d98004e4f6f0b274d85dae9e04696ddf8491724cbdbf1037a6a84eb3c",
+    "bytes": 21971,
+    "alpha_zero": 7282,
+    "edge_opaque_fraction": 0.0041,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "palm",
+    "name": "right_palm_guide",
+    "box": [
+      71,
+      556,
+      134,
+      660
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/palm/right_palm_guide.png",
+    "size": [
+      97,
+      155
+    ],
+    "sha256": "c246de3d089c2458c0c6d679935e1e26773ea402c1794a67f13eb36a8e69b75e",
+    "bytes": 20026,
+    "alpha_zero": 7796,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "palm",
+    "name": "palm_line_outline",
+    "box": [
+      136,
+      558,
+      202,
+      655
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/palm/palm_line_outline.png",
+    "size": [
+      101,
+      146
+    ],
+    "sha256": "e9d50d4f8ac59a7b01b76ceac1009fe721c44a924ce7d86762dbce4df3b5ec83",
+    "bytes": 13934,
+    "alpha_zero": 11814,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "palm",
+    "name": "palm_lines_decor",
+    "box": [
+      205,
+      559,
+      262,
+      662
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/palm/palm_lines_decor.png",
+    "size": [
+      88,
+      154
+    ],
+    "sha256": "efa5d73a214918fbbc63833787b9bb88e498d228517f3ad23c519445969b15e8",
+    "bytes": 7139,
+    "alpha_zero": 11977,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "empty_pavilion",
+    "box": [
+      262,
+      567,
+      342,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/empty_pavilion.png",
+    "size": [
+      121,
+      125
+    ],
+    "sha256": "d327dfb5ac16030f85cb75678e164f7b31969b17d562789c465d629c04a03a9c",
+    "bytes": 31080,
+    "alpha_zero": 2226,
+    "edge_opaque_fraction": 0.1639,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "checklist",
+    "box": [
+      344,
+      567,
+      427,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/checklist.png",
+    "size": [
+      125,
+      125
+    ],
+    "sha256": "737717ec4ab6501a012c0c0da69dda5470789083422011dee34db110892a1e6d",
+    "bytes": 29905,
+    "alpha_zero": 2058,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "ai_tool",
+    "box": [
+      429,
+      567,
+      510,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/ai_tool.png",
+    "size": [
+      122,
+      125
+    ],
+    "sha256": "556fce2b3e0e694562e10a8eb1f911be96078ec8d0850bcd053fdb27db564d55",
+    "bytes": 31893,
+    "alpha_zero": 1844,
+    "edge_opaque_fraction": 0.2134,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "search_report",
+    "box": [
+      512,
+      567,
+      592,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/search_report.png",
+    "size": [
+      121,
+      125
+    ],
+    "sha256": "5a8880d85f079aa5268afeae6da8b9a866ff9b8ff26fb5769d7eb63cd3f2d4de",
+    "bytes": 29389,
+    "alpha_zero": 2063,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "backup_tool",
+    "box": [
+      594,
+      567,
+      675,
+      650
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/backup_tool.png",
+    "size": [
+      122,
+      125
+    ],
+    "sha256": "b15f93a9645c9c53fa61dfdade9a70ed1973076097b1a0d6621092a0a0fa0465",
+    "bytes": 28407,
+    "alpha_zero": 2210,
+    "edge_opaque_fraction": 0.1925,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "backup_database",
+    "box": [
+      19,
+      662,
+      82,
+      723
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/backup_database.png",
+    "size": [
+      96,
+      93
+    ],
+    "sha256": "7efc0799d1026e4445ad7a01553abaa8e7afe82733016af999437b3ffd47c9a1",
+    "bytes": 15197,
+    "alpha_zero": 3680,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "backup_download",
+    "box": [
+      87,
+      662,
+      154,
+      722
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/backup_download.png",
+    "size": [
+      102,
+      92
+    ],
+    "sha256": "6aaddffa08666535ed8c38af7610cde4fefcd21792c0638056880d03e4507392",
+    "bytes": 12476,
+    "alpha_zero": 4483,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "backup_upload",
+    "box": [
+      157,
+      662,
+      220,
+      722
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/backup_upload.png",
+    "size": [
+      96,
+      92
+    ],
+    "sha256": "95bd74218b24b81a9ae8488e3a82d2757ae2b4653e855dbd635d9dc64684cce8",
+    "bytes": 9775,
+    "alpha_zero": 5123,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "loading_hourglass",
+    "box": [
+      241,
+      655,
+      355,
+      742
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/loading_hourglass.png",
+    "size": [
+      171,
+      131
+    ],
+    "sha256": "a7d9820b8dd90505f35eae802712b841173357294079c020f49a580ab20a6072",
+    "bytes": 38012,
+    "alpha_zero": 9380,
+    "edge_opaque_fraction": 0.0017,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "loading_dots",
+    "box": [
+      359,
+      674,
+      397,
+      711
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/loading_dots.png",
+    "size": [
+      60,
+      59
+    ],
+    "sha256": "616a0cc0c5f2c86dbf18ad45f7a400471f09a311d674a6c1d3fe010414481ced",
+    "bytes": 3611,
+    "alpha_zero": 2722,
+    "edge_opaque_fraction": 0.0,
+    "status": "review_edge_or_scale"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "success_illustration",
+    "box": [
+      401,
+      653,
+      516,
+      741
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/success_illustration.png",
+    "size": [
+      172,
+      132
+    ],
+    "sha256": "2e2bbbb9b4bc56169c8fc93b6bb9c3a25919c2dee77680cbf9363068bc96ad13",
+    "bytes": 40807,
+    "alpha_zero": 7954,
+    "edge_opaque_fraction": 0.0405,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "offline_illustration",
+    "box": [
+      518,
+      658,
+      639,
+      741
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/offline_illustration.png",
+    "size": [
+      180,
+      125
+    ],
+    "sha256": "842a0a5d7a54c350446898461e3d9bf99cf829e54e6725522b5381a470de4a54",
+    "bytes": 34306,
+    "alpha_zero": 9506,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  },
+  {
+    "sheet": "fengshui_ai_atlas",
+    "group": "system",
+    "name": "error_illustration",
+    "box": [
+      641,
+      652,
+      772,
+      741
+    ],
+    "shape": "rect",
+    "meaning": null,
+    "source_sha256": "2f1f892af19d7915b9e265bd2c6310fe1c2fdcbb0b33a7775b991327d9519cb1",
+    "path": "independent/system/error_illustration.png",
+    "size": [
+      194,
+      133
+    ],
+    "sha256": "2f75cb55cf79183e09eb2e6b75942f90436676197cbf565fad79da5ffdb38a6e",
+    "bytes": 38207,
+    "alpha_zero": 10857,
+    "edge_opaque_fraction": 0.0,
+    "status": "candidate_visual_review"
+  }
+]
