@@ -9,14 +9,31 @@ targets:
   XuanliEngineering:
     type: application
     platform: iOS
-    sources: [Sources]
+    sources:
+      - Sources
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: "玄理阁·工程验证"
+        NSLocalNetworkUsageDescription: "仅在你主动选择局域网模型时连接指定服务。"
+        NSLocationWhenInUseUsageDescription: "仅用于你主动启用的真北方向校验，不保存位置。"
+        UIAppFonts:
+          - NotoSerifCJKsc-Regular.otf
+          - NotoSerifCJKsc-SemiBold.otf
+        UILaunchScreen:
+          UIColorName: XLLaunchBackground
+          UIImageName: XLBrand
+          UIImageRespectsSafeAreaInsets: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.kanyu.xuanli.engineering
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "玄理阁·工程验证"
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: "仅在你主动选择局域网模型时连接指定服务。"
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGNING_ALLOWED: NO
   XuanliEngineeringTests:
     type: bundle.unit-test

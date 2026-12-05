@@ -1,0 +1,30 @@
+{
+  "scope": "Local original files matched archive index; not visual approval",
+  "archive_unchanged": true,
+  "precision": {
+    "count": 196,
+    "hash_and_size_ok": 196,
+    "outer_opaque_edge_gt_8pct": 0,
+    "art_edge_gt_8pct": 29,
+    "original_precision_edge_gt_8pct": 30,
+    "short_side_lt76": 36
+  },
+  "cropped_candidates": {
+    "count": 79,
+    "hash_and_size_ok": 79,
+    "outer_opaque_edge_gt_8pct": 16,
+    "art_edge_gt_8pct": 18,
+    "short_side_lt76": 9
+  },
+  "latest_atlases": {
+    "count": 6,
+    "hash_and_size_ok": 6,
+    "uncut": 6
+  },
+  "visual_approvals": 0,
+  "package": {
+    "name": "Xuanli_Muse_19_asset_audit.zip",
+    "bytes": 2083147,
+    "sha256": "0f47438df5e2967e4d4d1aa80d64f5fb9630790ef9c80e5772f665e6c687bca3"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "release_ready": false,
+  "approvals": [],
+  "note": "0/190. No approval can be inferred from compilation, candidate inventory, or pixel audit. Must add verified reviewer, commit, binding, evidence, actual rendered art size / native test."
+}

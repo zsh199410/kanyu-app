@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "source": "display label contracts, no algorithm changes",
+  "policy": "Names are conventional display labels; icon associations are original decorative choices, not canonical symbols. Bind by engine stable ID after engine verification, never by generated image text or array order. No invented horoscope outcomes.",
+  "zodiac": [
+    {
+      "branch": "子",
+      "animal": "鼠",
+      "engine_key": "子",
+      "route_id": "independent/zodiac/rat.png"
+    },
+    {
+      "branch": "丑",
+      "animal": "牛",
+      "engine_key": "丑",
+      "route_id": "independent/zodiac/ox.png"
+    },
+    {
+      "branch": "寅",
+      "animal": "虎",
+      "engine_key": "寅",
+      "route_id": "independent/zodiac/tiger.png"
+    },
+    {
+      "branch": "卯",
+      "animal": "兔",
+      "engine_key": "卯",
+      "route_id": "independent/zodiac/rabbit.png"
+    },
+    {
+      "branch": "辰",
+      "animal": "龙",
+      "engine_key": "辰",
+      "route_id": "independent/zodiac/dragon.png"
+    },
+    {
+      "branch": "巳",
+      "animal": "蛇",
+      "engine_key": "巳",
+      "route_id": "independent/zodiac/snake.png"
+    },
+    {
+      "branch": "午",
+      "animal": "马",
+      "engine_key": "午",
+      "route_id": "independent/zodiac/horse.png"
+    },
+    {
+      "branch": "未",
+      "animal": "羊",
+      "engine_key": "未",
+      "route_id": "independent/zodiac/goat.png"
+    },
+    {
+      "branch": "申",
+      "animal": "猴",
+      "engine_key": "申",
+      "route_id": "independent/zodiac/monkey.png"
+    },
+    {
+      "branch": "酉",
+      "animal": "鸡",
+      "engine_key": "酉",
+      "route_id": "independent/zodiac/rooster.png"
+    },
+    {
+      "branch": "戌",
+      "animal": "狗",
+      "engine_key": "戌",
+      "route_id": "independent/zodiac/dog.png"
+    },
+    {
+      "branch": "亥",
+      "animal": "猪",
+      "engine_key": "亥",
+      "route_id": "independent/zodiac/pig.png"
+    }
+  ],
+  "solar_terms": [
+    {
+      "label": "立春",
+      "review": "seasonal illustration approximate",
+      "engine_key": "立春",
+      "route_id": "independent/solar_terms/term_01.png"
+    },
+    {
+      "label": "雨水",
+      "review": "seasonal illustration approximate",
+      "engine_key": "雨水",
+      "route_id": "independent/solar_terms/term_02.png"
+    },
+    {
+      "label": "惊蛰",
+      "review": "seasonal illustration approximate",
+      "engine_key": "惊蛰",
+      "route_id": "independent/solar_terms/term_03.png"
+    },
+    {
+      "label": "春分",
+      "review": "seasonal illustration approximate",
+      "engine_key": "春分",
+      "route_id": "independent/solar_terms/term_04.png"
+    },
+    {
+      "label": "清明",
+      "review": "seasonal illustration approximate",
+      "engine_key": "清明",
+      "route_id": "independent/solar_terms/term_05.png"
+    },
+    {
+      "label": "谷雨",
+      "review": "seasonal illustration approximate",
+      "engine_key": "谷雨",
+      "route_id": "independent/solar_terms/term_06.png"
+    },
+    {
+      "label": "立夏",
+      "review": "seasonal illustration approximate",
+      "engine_key": "立夏",
+      "route_id": "independent/solar_terms/term_07.png"
+    },
+    {
+      "label": "小满",
+      "review": "seasonal illustration approximate",
+      "engine_key": "小满",
+      "route_id": "independent/solar_terms/term_08.png"
+    },
+    {
+      "label": "芒种",
+      "review": "seasonal illustration approximate",
+      "engine_key": "芒种",
+      "route_id": "independent/solar_terms/term_09.png"
+    },
+    {
+      "label": "夏至",
+      "review": "seasonal illustration approximate",
+      "engine_key": "夏至",
+      "route_id": "independent/solar_terms/term_10.png"
+    },
+    {
+      "label": "小暑",
+      "review": "seasonal illustration approximate",
+      "engine_key": "小暑",
+      "route_id": "independent/solar_terms/term_11.png"
+    },
+    {
+      "label": "大暑",
+      "review": "seasonal illustration approximate",
+      "engine_key": "大暑",
+      "route_id": "independent/solar_terms/term_12.png"
+    },
+    {
+      "label": "立秋",
+      "review": "seasonal illustration approximate",
+      "engine_key": "立秋",
+      "route_id": "independent/solar_terms/term_13.png"
+    },
+    {
+      "label": "处暑",
+      "review": "seasonal illustration approximate",
+      "engine_key": "处暑",
+      "route_id": "independent/solar_terms/term_14.png"
+    },
+    {
+      "label": "白露",
+      "review": "seasonal illustration approximate",
+      "engine_key": "白露",
+      "route_id": "independent/solar_terms/term_15.png"
+    },
+    {
+      "label": "秋分",
+      "review": "seasonal illustration approximate",
+      "engine_key": "秋分",
+      "route_id": "independent/solar_terms/term_16.png"
+    },
+    {
+      "label": "寒露",
+      "review": "seasonal illustration approximate",
+      "engine_key": "寒露",
+      "route_id": "independent/solar_terms/term_17.png"
+    },
+    {
+      "label": "霜降",
+      "review": "seasonal illustration approximate",
+      "engine_key": "霜降",
+      "route_id": "independent/solar_terms/term_18.png"
+    },
+    {
+      "label": "立冬",
+      "review": "seasonal illustration approximate",
+      "engine_key": "立冬",
+      "route_id": "independent/solar_terms/term_19.png"
+    },
+    {
+      "label": "小雪",
+      "review": "seasonal illustration approximate",
+      "engine_key": "小雪",
+      "route_id": "independent/solar_terms/term_20.png"
+    },
+    {
+      "label": "大雪",
+      "review": "seasonal illustration approximate",
+      "engine_key": "大雪",
+      "route_id": "independent/solar_terms/term_21.png"
+    },
+    {
+      "label": "冬至",
+      "review": "seasonal illustration approximate",
+      "engine_key": "冬至",
+      "route_id": "independent/solar_terms/term_22.png"
+    },
+    {
+      "label": "小寒",
+      "review": "seasonal illustration approximate",
+      "engine_key": "小寒",
+      "route_id": "independent/solar_terms/term_23.png"
+    },
+    {
+      "label": "大寒",
+      "review": "seasonal illustration approximate",
+      "engine_key": "大寒",
+      "route_id": "independent/solar_terms/term_24.png"
+    }
+  ],
+  "ten_gods": [
+    {
+      "label": "比肩",
+      "engine_key": "比肩",
+      "route_id": "independent/ten_gods/god_01.png"
+    },
+    {
+      "label": "劫财",
+      "engine_key": "劫财",
+      "route_id": "independent/ten_gods/god_02.png"
+    },
+    {
+      "label": "食神",
+      "engine_key": "食神",
+      "route_id": "independent/ten_gods/god_03.png"
+    },
+    {
+      "label": "伤官",
+      "engine_key": "伤官",
+      "route_id": "independent/ten_gods/god_04.png"
+    },
+    {
+      "label": "偏财",
+      "engine_key": "偏财",
+      "route_id": "independent/ten_gods/god_05.png"
+    },
+    {
+      "label": "正财",
+      "engine_key": "正财",
+      "route_id": "independent/ten_gods/god_06.png"
+    },
+    {
+      "label": "七杀",
+      "engine_key": "七杀",
+      "route_id": "independent/ten_gods/god_07.png"
+    },
+    {
+      "label": "正官",
+      "engine_key": "正官",
+      "route_id": "independent/ten_gods/god_08.png"
+    },
+    {
+      "label": "偏印",
+      "engine_key": "偏印",
+      "route_id": "independent/ten_gods/god_09.png"
+    },
+    {
+      "label": "正印",
+      "engine_key": "正印",
+      "route_id": "independent/ten_gods/god_10.png"
+    }
+  ],
+  "ziwei_main_stars": [
+    {
+      "label": "紫微",
+      "engine_key": "紫微",
+      "route_id": "independent/ziwei_stars/star_01.png"
+    },
+    {
+      "label": "天机",
+      "engine_key": "天机",
+      "route_id": "independent/ziwei_stars/star_02.png"
+    },
+    {
+      "label": "太阳",
+      "engine_key": "太阳",
+      "route_id": "independent/ziwei_stars/star_03.png"
+    },
+    {
+      "label": "武曲",
+      "engine_key": "武曲",
+      "route_id": "independent/ziwei_stars/star_04.png"
+    },
+    {
+      "label": "天同",
+      "engine_key": "天同",
+      "route_id": "independent/ziwei_stars/star_05.png"
+    },
+    {
+      "label": "廉贞",
+      "engine_key": "廉贞",
+      "route_id": "independent/ziwei_stars/star_06.png"
+    },
+    {
+      "label": "天府",
+      "engine_key": "天府",
+      "route_id": "independent/ziwei_stars/star_07.png"
+    },
+    {
+      "label": "太阴",
+      "engine_key": "太阴",
+      "route_id": "independent/ziwei_stars/star_08.png"
+    },
+    {
+      "label": "贪狼",
+      "engine_key": "贪狼",
+      "route_id": "independent/ziwei_stars/star_09.png"
+    },
+    {
+      "label": "巨门",
+      "engine_key": "巨门",
+      "route_id": "independent/ziwei_stars/star_10.png"
+    },
+    {
+      "label": "天相",
+      "engine_key": "天相",
+      "route_id": "independent/ziwei_stars/star_11.png"
+    },
+    {
+      "label": "天梁",
+      "engine_key": "天梁",
+      "route_id": "independent/ziwei_stars/star_12.png"
+    },
+    {
+      "label": "七杀",
+      "engine_key": "七杀",
+      "route_id": "independent/ziwei_stars/star_13.png"
+    },
+    {
+      "label": "破军",
+      "engine_key": "破军",
+      "route_id": "independent/ziwei_stars/star_14.png"
+    }
+  ],
+  "qimen_doors": [
+    {
+      "label": "休门",
+      "engine_key": "休",
+      "route_id": "independent/qimen_doors/door_01.png"
+    },
+    {
+      "label": "生门",
+      "engine_key": "生",
+      "route_id": "independent/qimen_doors/door_02.png"
+    },
+    {
+      "label": "伤门",
+      "engine_key": "伤",
+      "route_id": "independent/qimen_doors/door_03.png"
+    },
+    {
+      "label": "杜门",
+      "engine_key": "杜",
+      "route_id": "independent/qimen_doors/door_04.png"
+    },
+    {
+      "label": "景门",
+      "engine_key": "景",
+      "route_id": "independent/qimen_doors/door_05.png"
+    },
+    {
+      "label": "死门",
+      "engine_key": "死",
+      "route_id": "independent/qimen_doors/door_06.png"
+    },
+    {
+      "label": "惊门",
+      "engine_key": "惊",
+      "route_id": "independent/qimen_doors/door_07.png"
+    },
+    {
+      "label": "开门",
+      "engine_key": "开",
+      "route_id": "independent/qimen_doors/door_08.png"
+    }
+  ],
+  "qimen_nine_stars": [
+    {
+      "label": "天蓬",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "蓬"
+    },
+    {
+      "label": "天芮",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "芮"
+    },
+    {
+      "label": "天冲",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "冲"
+    },
+    {
+      "label": "天辅",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "辅"
+    },
+    {
+      "label": "天禽",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "禽"
+    },
+    {
+      "label": "天心",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "心"
+    },
+    {
+      "label": "天柱",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "柱"
+    },
+    {
+      "label": "天任",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "任"
+    },
+    {
+      "label": "天英",
+      "render": "native_text",
+      "reason": "atlas labels unreliable; engine data only",
+      "engine_key": "英"
+    }
+  ],
+  "qimen_eight_gods": [
+    {
+      "label": "值符",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "值符"
+    },
+    {
+      "label": "螣蛇",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "螣蛇"
+    },
+    {
+      "label": "太阴",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "太阴"
+    },
+    {
+      "label": "六合",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "六合"
+    },
+    {
+      "label": "白虎",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "白虎"
+    },
+    {
+      "label": "玄武",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "玄武"
+    },
+    {
+      "label": "九地",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "九地"
+    },
+    {
+      "label": "九天",
+      "render": "native_text",
+      "reason": "engine school mapping must be verified",
+      "engine_key": "九天"
+    }
+  ],
+  "ziwei_auxiliary_stars": [
+    {
+      "label": "左辅",
+      "render": "native_text",
+      "engine_key": "左辅"
+    },
+    {
+      "label": "右弼",
+      "render": "native_text",
+      "engine_key": "右弼"
+    },
+    {
+      "label": "文昌",
+      "render": "native_text",
+      "engine_key": "文昌"
+    },
+    {
+      "label": "文曲",
+      "render": "native_text",
+      "engine_key": "文曲"
+    },
+    {
+      "label": "天魁",
+      "render": "native_text",
+      "engine_key": "天魁"
+    },
+    {
+      "label": "天钺",
+      "render": "native_text",
+      "engine_key": "天钺"
+    },
+    {
+      "label": "禄存",
+      "render": "native_text",
+      "engine_key": "禄存"
+    },
+    {
+      "label": "天马",
+      "render": "native_text",
+      "engine_key": "天马"
+    },
+    {
+      "label": "擎羊",
+      "render": "native_text",
+      "engine_key": "擎羊"
+    },
+    {
+      "label": "陀罗",
+      "render": "native_text",
+      "engine_key": "陀罗"
+    },
+    {
+      "label": "火星",
+      "render": "native_text",
+      "engine_key": "火星"
+    },
+    {
+      "label": "铃星",
+      "render": "native_text",
+      "engine_key": "铃星"
+    },
+    {
+      "label": "地空",
+      "render": "native_text",
+      "engine_key": "地空"
+    },
+    {
+      "label": "地劫",
+      "render": "native_text",
+      "engine_key": "地劫"
+    }
+  ],
+  "native_only": [
+    "twelve palace geometry",
+    "five elements distribution",
+    "luopan markings",
+    "floorplan actual geometry",
+    "scores",
+    "progress",
+    "labels",
+    "buttons and states"
+  ],
+  "engine_baseline": "738b0ba80f5b9b6fd24980ae51052991e0396bbf",
+  "engine_sources": {
+    "zodiac": "Sources/BaziModule.swift:BaziTables.DZ",
+    "ten_gods": "Sources/BaziModule.swift:order",
+    "solar_terms": "Sources/QimenModule.swift:jieqiOrder",
+    "ziwei_main_stars": "Sources/ZiweiModule.swift:two star-placement arrays",
+    "qimen_doors": "Sources/QimenModule.swift:seqDoors",
+    "qimen_nine_stars": "Sources/QimenModule.swift:seqStars",
+    "qimen_eight_gods": "Sources/QimenModule.swift:seqGods"
+  }
+}
