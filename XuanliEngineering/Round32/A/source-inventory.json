@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "status": "source_inventory_only_not_approved_preregistration",
+  "sourceBlobs": {
+    "Tests/ZuogongTests.swift": "30421af443046510cb0e3d26cadb8c71f9e1ce8f",
+    "Sources/ZuogongModule.swift": "1bfef62b63b270eaf2ddb182c43efa4a8593b4cd",
+    "Tests/ZhuanwangTests.swift": "d78385980e817d4c8490e9e00d977f9fc8ac8583",
+    "Sources/ZhuanwangModule.swift": "fa1c9fb11b4b99b998247b2567678fb97d9abe1e",
+    "EVOLUTION.md": "2390adb1460a488f608d5efda20aa8b31789251d"
+  },
+  "g14": {
+    "legacyRuleVersion": "1.2",
+    "legacyCaseRows": 12,
+    "distinctPillarSets": 7,
+    "verifiedHistoricalOutcomeRows": 0,
+    "verifiedSpikeMembershipRows": 0,
+    "cases": [
+      {
+        "id": "G14-01",
+        "pillars": [
+          "己卯",
+          "丙子",
+          "庚寅",
+          "辛巳"
+        ],
+        "dayMaster": "庚",
+        "qiyunYear": 1888,
+        "dayun": [
+          "乙亥",
+          "甲戌",
+          "癸酉",
+          "壬申",
+          "辛未",
+          "庚午",
+          "己巳",
+          "戊辰",
+          "丁卯"
+        ],
+        "targetYear": 1934,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-02",
+        "pillars": [
+          "己卯",
+          "丁丑",
+          "癸丑",
+          "乙卯"
+        ],
+        "dayMaster": "癸",
+        "qiyunYear": 1886,
+        "dayun": [
+          "丙子",
+          "乙亥",
+          "甲戌",
+          "癸酉",
+          "壬申",
+          "辛未",
+          "庚午",
+          "己巳",
+          "戊辰"
+        ],
+        "targetYear": 1930,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-03",
+        "pillars": [
+          "癸巳",
+          "丙辰",
+          "壬申",
+          "癸卯"
+        ],
+        "dayMaster": "壬",
+        "qiyunYear": 1893,
+        "dayun": [
+          "乙卯",
+          "甲寅",
+          "癸丑",
+          "壬子",
+          "辛亥",
+          "庚戌",
+          "己酉",
+          "戊申",
+          "丁未"
+        ],
+        "targetYear": 1933,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-04",
+        "pillars": [
+          "己卯",
+          "丁卯",
+          "丙申",
+          "甲午"
+        ],
+        "dayMaster": "丙",
+        "qiyunYear": 1881,
+        "dayun": [
+          "丙寅",
+          "乙丑",
+          "甲子",
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午"
+        ],
+        "targetYear": 1903,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-05",
+        "pillars": [
+          "癸巳",
+          "甲子",
+          "丁酉",
+          "甲辰"
+        ],
+        "dayMaster": "丁",
+        "qiyunYear": 1900,
+        "dayun": [
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午",
+          "丁巳",
+          "丙辰",
+          "乙卯"
+        ],
+        "targetYear": 1920,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-06",
+        "pillars": [
+          "癸巳",
+          "甲子",
+          "丁酉",
+          "甲辰"
+        ],
+        "dayMaster": "丁",
+        "qiyunYear": 1900,
+        "dayun": [
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午",
+          "丁巳",
+          "丙辰",
+          "乙卯"
+        ],
+        "targetYear": 1922,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-07",
+        "pillars": [
+          "己卯",
+          "丁卯",
+          "丙申",
+          "甲午"
+        ],
+        "dayMaster": "丙",
+        "qiyunYear": 1881,
+        "dayun": [
+          "丙寅",
+          "乙丑",
+          "甲子",
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午"
+        ],
+        "targetYear": 1905,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-08",
+        "pillars": [
+          "己卯",
+          "丁卯",
+          "丙申",
+          "甲午"
+        ],
+        "dayMaster": "丙",
+        "qiyunYear": 1881,
+        "dayun": [
+          "丙寅",
+          "乙丑",
+          "甲子",
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午"
+        ],
+        "targetYear": 1921,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-09",
+        "pillars": [
+          "癸巳",
+          "甲子",
+          "丁酉",
+          "甲辰"
+        ],
+        "dayMaster": "丁",
+        "qiyunYear": 1900,
+        "dayun": [
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午",
+          "丁巳",
+          "丙辰",
+          "乙卯"
+        ],
+        "targetYear": 1909,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-10",
+        "pillars": [
+          "己卯",
+          "丁卯",
+          "丙申",
+          "甲午"
+        ],
+        "dayMaster": "丙",
+        "qiyunYear": 1881,
+        "dayun": [
+          "丙寅",
+          "乙丑",
+          "甲子",
+          "癸亥",
+          "壬戌",
+          "辛酉",
+          "庚申",
+          "己未",
+          "戊午"
+        ],
+        "targetYear": 1897,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-11",
+        "pillars": [
+          "丁亥",
+          "庚戌",
+          "己巳",
+          "庚午"
+        ],
+        "dayMaster": "己",
+        "qiyunYear": 1895,
+        "dayun": [
+          "己酉",
+          "戊申",
+          "丁未",
+          "丙午",
+          "乙巳",
+          "甲辰",
+          "癸卯",
+          "壬寅",
+          "辛丑"
+        ],
+        "targetYear": 1961,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      },
+      {
+        "id": "G14-12",
+        "pillars": [
+          "甲辰",
+          "丙子",
+          "己未",
+          "辛未"
+        ],
+        "dayMaster": "己",
+        "qiyunYear": 2029,
+        "dayun": [
+          "丁丑",
+          "戊寅",
+          "己卯",
+          "庚辰",
+          "辛巳",
+          "壬午",
+          "癸未",
+          "甲申",
+          "乙酉"
+        ],
+        "targetYear": 2026,
+        "provenance": "existing Swift fixture; historical outcome/source and spike membership unverified"
+      }
+    ],
+    "existingConflictAssertions": [
+      {
+        "id": "G14-01",
+        "control": "官印相生",
+        "zuogong": "食伤制杀",
+        "source": "Tests/ZuogongTests.swift testMainChains/testItem07Conflicts"
+      },
+      {
+        "id": "G14-02",
+        "control": "食伤生财",
+        "zuogong": "食伤制杀",
+        "source": "Tests/ZuogongTests.swift testMainChains/testItem07Conflicts"
+      }
+    ],
+    "negativeBoundary": {
+      "id": "G14-12",
+      "kind": "existing pre-dayun boundary, not verified historical negative",
+      "source": "testChildLimitNoCrash"
+    },
+    "missing": [
+      "original spike three case membership and case archive citations",
+      "web answer key tools/tests/g14_preregistered.json (404 in main)",
+      "historical outcome labels and negative evidence",
+      "original scoring rubric and pass threshold; do not fit on outcomes"
+    ],
+    "preregistrationStatus": "blocked; source rows not a newly locked answer key",
+    "ruleStatus": "existing R1–R7 v1.2 source locked; not reimplemented or empirically validated",
+    "scoreStatus": "not established",
+    "thresholdStatus": "not established"
+  },
+  "c10": {
+    "baseline": "v1.0",
+    "legacyXCTestMethods": [
+      "testQuzhiTrue",
+      "testJiaseTrue",
+      "testConggeTrue",
+      "testRunxiaTrue",
+      "testZhuFail",
+      "testZhuNotTrue",
+      "testYanshangPublic",
+      "testCond1Fail",
+      "testCond2Fail",
+      "testCongshiCandidate",
+      "testShishangNotPo",
+      "testVerdictLines"
+    ],
+    "publicExamples": [
+      {
+        "index": 1,
+        "sourceComment": "曲直格真成（千里命稿）— 木 46.9% 未达 55%，条件 1 用 (a)",
+        "test": "testQuzhiTrue",
+        "pillars": "壬寅癸卯甲辰甲子",
+        "dayStem": "甲",
+        "expectedVerdict": "真成",
+        "status": "existing six-example baseline, source-page verification pending"
+      },
+      {
+        "index": 2,
+        "sourceComment": "稼穑格真成（千里命稿）— 财癸透时干不破格",
+        "test": "testJiaseTrue",
+        "pillars": "戊戌己未戊辰癸丑",
+        "dayStem": "戊",
+        "expectedVerdict": "真成",
+        "status": "existing six-example baseline, source-page verification pending"
+      },
+      {
+        "index": 3,
+        "sourceComment": "从革格真成（千里命稿）",
+        "test": "testConggeTrue",
+        "pillars": "戊申辛酉庚戌乙酉",
+        "dayStem": "庚",
+        "expectedVerdict": "真成",
+        "status": "existing six-example baseline, source-page verification pending"
+      },
+      {
+        "index": 4,
+        "sourceComment": "润下格真成（千里命稿）",
+        "test": "testRunxiaTrue",
+        "pillars": "壬申壬子壬辰庚子",
+        "dayStem": "壬",
+        "expectedVerdict": "真成",
+        "status": "existing six-example baseline, source-page verification pending"
+      },
+      {
+        "index": 5,
+        "sourceComment": "朱祖夏失败例（破格）— 壬透干＋辰水库有效库根",
+        "test": "testZhuFail",
+        "pillars": "甲戌丙寅丙午壬辰",
+        "dayStem": "丙",
+        "expectedVerdict": "不成",
+        "status": "existing six-example baseline, source-page verification pending"
+      },
+      {
+        "index": 6,
+        "sourceComment": "朱祖夏不真例（假成）— 丁透干，戌火库在金局内化掉",
+        "test": "testZhuNotTrue",
+        "pillars": "戊申辛酉庚戌丁丑",
+        "dayStem": "庚",
+        "expectedVerdict": "假成",
+        "status": "existing six-example baseline, source-page verification pending"
+      },
+      {
+        "index": 7,
+        "sourceComment": "炎上格真成（千里命稿·外格篇）— 丁巳 丙午 丙寅 乙未，巳午未三会火局；克星水全无",
+        "test": "testYanshangPublic",
+        "pillars": "丁巳丙午丙寅乙未",
+        "dayStem": "丙",
+        "expectedVerdict": "真成",
+        "status": "additional existing fixture, not part of claimed 6/6"
+      }
+    ],
+    "sourceStatus": "original edition/page/excerpt not independently verified; 55% and root strength are existing engineering rules, not attributed to classical text without evidence",
+    "newThresholds": [],
+    "reportedHistoricalPublicBaseline": "6/6 per task, not a fresh test result"
+  },
+  "evolution": {
+    "source": "EVOLUTION.md",
+    "order": [
+      "G14",
+      "C10",
+      "goldens in existing EVOLUTION pool order"
+    ],
+    "newGoldenRows": 0,
+    "blockedBy": "G14 and C10 source validation not closed"
+  },
+  "productionApproved": false
+}
