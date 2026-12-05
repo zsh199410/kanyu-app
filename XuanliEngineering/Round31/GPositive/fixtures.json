@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "source_reviewed_sha256_pending_acquisition",
+  "fixtures": [
+    {
+      "id": "hand",
+      "filename": "hand.jpg",
+      "title": "File:Right hand palm against wall.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Right_hand_palm_against_wall.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Right_hand_palm_against_wall.jpg",
+      "author": "OpalYosutebito",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "revisionMinute": "2026-11-28T16:33",
+      "width": 3024,
+      "height": 4032,
+      "upstreamSHA1": null,
+      "sha256": null,
+      "subject": "unnamed in test; uploader describes own hand",
+      "visualReview": "single open palm against wall, five fingers visible, creases visible"
+    },
+    {
+      "id": "face",
+      "filename": "face.jpg",
+      "title": "File:Facial Recognition.jpg",
+      "sourceURL": "https://commons.wikimedia.org/w/index.php?title=File:Facial_Recognition.jpg&oldid=902047679",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Facial_Recognition.jpg",
+      "author": "ASubjectHasBeenRemovedFromAllDocuments",
+      "license": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "revisionMinute": "2016-02-10T20:08",
+      "width": 1132,
+      "height": 1468,
+      "upstreamSHA1": "45421627b2272f1c92b4b35f6766d6def822e020",
+      "sha256": null,
+      "subject": "unnamed in source description; no identity inference",
+      "visualReview": "photograph of one front-facing face, both eyes visible; scanned layout and hair partly over forehead; actual Vision quality gate not yet measured"
+    }
+  ]
+}
