@@ -1,0 +1,35 @@
+name: G14 independent protocol software checks
+on:
+  push:
+    branches: [gpt/g14-blind-protocol-20261206]
+    paths:
+      - 'XuanliEngineering/Round32/A/blind/**'
+      - '.github/workflows/g14-blind-protocol.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify frozen rules and protocol software (no holdout)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git diff --exit-code dd9edb5c437cefc2b3e6cd5175050b6509802a04 -- XuanliEngineering/Round32/A/legacy XuanliEngineering/Round32/A/v13 Sources Tests
+          git rev-parse HEAD > evidence/source-sha.txt
+          python3 -I -B XuanliEngineering/Round32/A/blind/test_runner.py 2>&1 | tee evidence/tests.log
+          printf 'Software tests only. Blind cases enrolled=0. No predictive score or production approval.\n' > evidence/scope.txt
+          cp XuanliEngineering/Round32/A/blind/v13-audit.json evidence/
+          cd evidence
+          sha256sum source-sha.txt tests.log scope.txt v13-audit.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g14-blind-protocol-software-evidence
+          path: evidence/

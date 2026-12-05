@@ -1,0 +1,42 @@
+{
+  "source_commit": "dd9edb5c437cefc2b3e6cd5175050b6509802a04",
+  "run": 47583998475,
+  "artifact": 15959752757,
+  "bytes": 6978,
+  "sha256": "ef532f154a0ccff153843200c15bf4580c022b1269216f3fffbb8b2aa4c2096b",
+  "zip_crc": "pass",
+  "internal_sha256": "4/4",
+  "old": {
+    "scored_cases": 10,
+    "abstain_by_slot": [
+      10,
+      9,
+      7
+    ],
+    "weak_or_blocked_j1": 8,
+    "missing_direct_j1": 2,
+    "missing_j2": 9,
+    "missing_j3": 7,
+    "negative_abstentions": 8
+  },
+  "new_v12": {
+    "scored_cases": 12,
+    "abstain_by_slot": [
+      12,
+      11,
+      6
+    ],
+    "weak_or_blocked_j1": 7,
+    "missing_direct_j1": 5,
+    "missing_j2": 11,
+    "missing_j3": 6,
+    "negative_abstentions": 8
+  },
+  "unique_chart_tuples_across_24_rows": 11,
+  "j1_total_abstentions": [
+    22,
+    22
+  ],
+  "independent_holdout": false,
+  "production_approved": false
+}
