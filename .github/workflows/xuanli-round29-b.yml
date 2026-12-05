@@ -1,0 +1,48 @@
+name: Xuanli round29 B icons
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round29/B/**'
+      - '.github/workflows/xuanli-round29-b.yml'
+      - 'XuanliEngineering/Sources/Components/XL14Navigation.swift'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  icons:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Isolate navigation and brand
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL29BEvidence"
+          mkdir -p "$E" "$RUNNER_TEMP/XL29B/Brand.xcassets"
+          cp XuanliEngineering/Round29/B/{App.swift,IconTests.swift,project.yml} "$RUNNER_TEMP/XL29B/"
+          cp XuanliEngineering/Sources/Components/{XL14Design,XL14Navigation}.swift "$RUNNER_TEMP/XL29B/"
+          cp XuanliEngineering/Resources/XLArtwork.xcassets/Contents.json "$RUNNER_TEMP/XL29B/Brand.xcassets/"
+          cp -R XuanliEngineering/Resources/XLArtwork.xcassets/XLBrand.imageset "$RUNNER_TEMP/XL29B/Brand.xcassets/"
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version > "$E/xcode.txt"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          cd "$RUNNER_TEMP/XL29B"
+          xcodegen generate
+      - name: Icon tests and actual renders
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL29BEvidence"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd "$RUNNER_TEMP/XL29B"
+          xcodebuild -project XL29Icons.xcodeproj -scheme XL29Icons -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/XL29B-derived" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+      - name: Export render evidence
+        if: always()
+        run: |
+          E="$GITHUB_WORKSPACE/XL29BEvidence"
+          if [ -d "$E/tests.xcresult" ]; then xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/screenshots"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl29-b-icons
+          path: XL29BEvidence/

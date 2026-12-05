@@ -24,9 +24,36 @@ public struct XL14Shell<Content: View>: View {
                 XL14Feedback.select(haptics)
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) { selection = page }
             } label: {
-                VStack(spacing: 3) { Image(systemName: page.icon).font(.title3).frame(width: 38, height: 38).background { if selection == page { Circle().fill(selection.accent) } }.foregroundStyle(selection == page ? (selection.dark ? selection.base : XL14Palette.ivory) : selection.ink); Text(page.label).font(.caption2).fixedSize() }
+                VStack(spacing: 3) { XL14NavigationIcon(page: page, selected: selection == page, chrome: selection); Text(page.label).font(.caption2).fixedSize() }
                     .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityLabel(page.label).accessibilityAddTraits(selection == page ? .isSelected : [])
         }
+    }
+}
+
+// Round29 B: actual SF Symbols state variants; archived custom icons remain unapproved.
+public enum XL14NavigationSymbols {
+    public static func name(_ page:XL14Page, selected:Bool) -> String {
+        switch page {
+        case .home: return selected ? "house.fill" : "house"
+        case .bazi: return selected ? "book.closed.fill" : "book.closed"
+        case .ziwei: return selected ? "star.circle.fill" : "star.circle"
+        case .qimen: return selected ? "square.grid.3x3.fill" : "square.grid.3x3"
+        case .fengshui: return selected ? "location.north.fill" : "location.north"
+        }
+    }
+    public static func foreground(selected:Bool,chrome:XL14Page) -> Color {
+        selected ? (chrome.dark ? chrome.base : XL14Palette.ivory) : chrome.ink
+    }
+}
+public struct XL14NavigationIcon: View {
+    let page:XL14Page; let selected:Bool; let chrome:XL14Page
+    public init(page:XL14Page,selected:Bool,chrome:XL14Page) {self.page=page;self.selected=selected;self.chrome=chrome}
+    public var body:some View {
+        Image(systemName:XL14NavigationSymbols.name(page,selected:selected))
+            .font(.title3).frame(width:38,height:38)
+            .background {if selected {Circle().fill(chrome.accent)}}
+            .foregroundStyle(XL14NavigationSymbols.foreground(selected:selected,chrome:chrome))
+            .accessibilityHidden(true)
     }
 }
