@@ -1,0 +1,50 @@
+name: Xuanli round31 G official runtime repair audit
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round31/GPositive/run_environment_validation.py'
+      - '.github/workflows/xuanli-round31-g-runtime-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  official-runtime:
+    runs-on: macos-15
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select supported Xcode and check unchanged G inputs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object XuanliEngineering/Round31/GPositive/RealPhotoTests.swift)" = ba4aa921a12a8e27c37e6b61270b6f4099a2b29c
+          test "$(git hash-object XuanliEngineering/Round31/GPositive/fixtures.json)" = e44a0acb224097c7df01e580685da8b776ecc8f1
+          test "$(git hash-object XuanliEngineering/Round31/G/project.yml)" = 71f009e3498d4df72f8e413f9fb83d848e3e2428
+          python3 - <<'PY'
+          import glob,re,subprocess,ast,pathlib
+          path=pathlib.Path('XuanliEngineering/Round31/GPositive/run_environment_validation.py')
+          ast.parse(path.read_text())
+          options=[]
+          for p in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([p+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:options.append((tuple(map(int,m.groups())),p))
+          if not options:raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(options)[1]+'/Contents/Developer'],check=True)
+          PY
+          command -v xcodegen || brew install xcodegen
+      - name: Audit and attempt supported full runtime repair, then run original gates
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/Round31/GPositive/run_environment_validation.py --mode simulator --runtime 26.2 --official-repair --evidence "$GITHUB_WORKSPACE/XL31GRuntimeEvidence"
+      - name: Verify checkout was not modified
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-g-official-runtime-audit
+          path: XL31GRuntimeEvidence/
+          if-no-files-found: error
+          retention-days: 7
