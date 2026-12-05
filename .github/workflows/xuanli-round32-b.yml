@@ -22,6 +22,9 @@ jobs:
           mkdir -p XL32BEvidence
           test "$(git hash-object Sources/BaziZiweiCrossEngine.swift)" = "2ee4c663aaf7ec16eb8a2ec3a767732ea9ef9e2b"
           git hash-object Sources/BaziZiweiCrossEngine.swift | tee XL32BEvidence/legacy-blob.txt
+          test "$(git hash-object Sources/YearlyModule.swift)" = "274699ad576444b63d2ba72fba4d765f1ad6b4e6"
+          git hash-object Sources/YearlyModule.swift | tee XL32BEvidence/yearly-blob.txt
+          python3 XuanliEngineering/Round32/B/prepare_legacy_parity.py | tee XL32BEvidence/oracle.log
           xcodebuild -version | tee XL32BEvidence/xcode.txt
           xcrun simctl list devices available -j > XL32BEvidence/devices.json
           command -v xcodegen || brew install xcodegen
@@ -33,7 +36,32 @@ jobs:
           E="$GITHUB_WORKSPACE/XL32BEvidence"
           device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
           cd XuanliEngineering
-          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl32b" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL32CrossCalculationTests test 2>&1 | tee "$E/test.log"
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl32b" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL32CrossCalculationTests -only-testing:XuanliEngineeringTests/XL32LegacyParityTests test 2>&1 | tee "$E/test.log"
+      - name: Record parity evidence and enforce full matrix
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('XL32BEvidence')
+          log=p/'test.log'
+          lines=log.read_text().splitlines() if log.exists() else []
+          rows=[l for l in lines if l.startswith('XL32_B_FIELD ')]
+          summary=[l for l in lines if l.startswith('XL32_B_PARITY ')]
+          (p/'field-comparison.log').write_text('\n'.join(rows)+'\n')
+          differences=[l for l in rows if ' equal=false ' in l]
+          groups={}
+          for row in rows:
+              m=re.match(r'XL32_B_FIELD case=(\S+) year=(\d+) field=(\S+) equal=(true|false) ',row)
+              assert m,row
+              groups.setdefault((m[1],m[2]),[]).append(m[3])
+          report={'fields':len(rows),'differences':differences,'groups':{':'.join(k):v for k,v in groups.items()},'summary':summary}
+          (p/'parity.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          assert set(groups)=={(c,str(y)) for c in ['A','B'] for y in [1901,2026,2098]},report
+          assert all(len(v)==len(set(v)) and len(v)==59 for v in groups.values()),report
+          assert len(rows)==354 and not differences and len(summary)==1,report
+          assert 'differences=0' in summary[0],report
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
