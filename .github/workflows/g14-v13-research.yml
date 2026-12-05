@@ -1,0 +1,32 @@
+name: G14 v1.3 isolated research replay
+on:
+  push:
+    branches: [gpt/g14-rules-v13-20261206]
+    paths:
+      - 'XuanliEngineering/Round32/A/v13/**'
+      - '.github/workflows/g14-v13-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Frozen rules and exact R8/R9 comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          python3 --version > evidence/python-version.txt
+          git diff --exit-code 32329ea83ee346c5be8ee4686b6a968f4daaeb60 -- XuanliEngineering/Round32/A/legacy Sources Tests
+          python3 -I -B XuanliEngineering/Round32/A/v13/evaluate.py evidence/v13-results.json | tee evidence/replay.log
+          cd evidence
+          sha256sum source-sha.txt python-version.txt v13-results.json replay.log > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g14-v13-research-evidence
+          path: evidence/
