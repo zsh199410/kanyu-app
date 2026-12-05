@@ -14,7 +14,19 @@ final class XL22PageTests:XCTestCase{
         XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
         shot(app,"A-home")
         app.buttons["xl22.tile.bazi"].tap()
-        XCTAssertTrue(app.staticTexts["xl22.bazi.receipt"].waitForExistence(timeout:10))
+        let receipt = app.staticTexts["xl22.bazi.receipt"]
+        let receiptFound = receipt.waitForExistence(timeout:10)
+        // Keep the original StaticText assertion and timeout. Capture failure evidence before it aborts.
+        let tree = app.debugDescription
+        let attachment = XCTAttachment(string:tree)
+        attachment.name = "A-bazi-accessibility-tree"; attachment.lifetime = .keepAlways; add(attachment)
+        let owner = app.descendants(matching:.any).matching(identifier:"xl22.owner").firstMatch
+        let anyReceipt = app.descendants(matching:.any).matching(identifier:"xl22.bazi.receipt").firstMatch
+        let homeTile = app.buttons["xl22.tile.bazi"]
+        let pillars = app.descendants(matching:.any).matching(identifier:"xl22.bazi.pillars").firstMatch
+        print("XL27_DIAG staticReceipt=\(receiptFound) anyReceipt=\(anyReceipt.exists) homeTile=\(homeTile.exists) baziPillars=\(pillars.exists) ownerElement=\(owner.exists) ownerLabel=\(owner.exists ? owner.label : "<absent>")")
+        if !receiptFound { shot(app,"A-bazi-failure") }
+        XCTAssertTrue(receiptFound)
         shot(app,"A-bazi")
     }
 }
