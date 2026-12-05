@@ -1,0 +1,37 @@
+name: Xuanli round31 H route audit
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/Round31/H/**'
+      - 'XuanliEngineering/Sources/XL31SymbolCatalog.swift'
+      - '.github/workflows/xuanli-round31-h.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit all routes and unchanged verifier
+        run: |
+          set -euo pipefail
+          mkdir -p XL31HEvidence
+          python3 -m venv "$RUNNER_TEMP/xl31h"
+          "$RUNNER_TEMP/xl31h/bin/pip" install Pillow
+          "$RUNNER_TEMP/xl31h/bin/python" XuanliEngineering/MaterialReview/test_verify_route.py | tee XL31HEvidence/verifier.log
+          "$RUNNER_TEMP/xl31h/bin/python" XuanliEngineering/Round31/H/audit_routes.py "$PWD" XL31HEvidence/routes.json | tee XL31HEvidence/routes.log
+      - name: Execute production symbol resolver
+        run: |
+          set -euo pipefail
+          swiftc XuanliEngineering/Sources/XL31SymbolCatalog.swift XuanliEngineering/Round31/H/main.swift -o "$RUNNER_TEMP/xl31symbols"
+          "$RUNNER_TEMP/xl31symbols" XuanliEngineering/Resources/RuntimeContracts/symbol-routing.json XuanliEngineering/Resources/RuntimeContracts/runtime-routes.json | tee XL31HEvidence/symbols.log
+          shasum -a 256 XL31HEvidence/* > XL31HEvidence.sha256
+          mv XL31HEvidence.sha256 XL31HEvidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xl31-h-route-evidence
+          path: XL31HEvidence/

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "independent/bazi/five_elements_center.png",
+    "component": "XL11ElementCenter",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "引擎提供标签；五行比例另由真实值驱动，不使用贴图",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/bazi/strength_partial_fill_reference.png",
+    "component": "XL11StrengthBar",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "仅引擎提供0...1有效比例；缺失显示待确认",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/shared/button_jade.png",
+    "component": "XL11GildedButtonStyle .jade",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/shared/button_paper.png",
+    "component": "XL11GildedButtonStyle .paper",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/shared/button_red.png",
+    "component": "XL11GildedButtonStyle .crimson",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ziwei_stars/star_02.png",
+    "component": "XL11StarLabel",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "引擎提供天机名称，不使用不明装饰代替",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/qimen/button_jade.png",
+    "component": "XL11GildedButtonStyle .jade",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/qimen/button_paper.png",
+    "component": "XL11GildedButtonStyle .paper",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/qimen/button_red.png",
+    "component": "XL11GildedButtonStyle .crimson",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/qimen/button_paper_alt.png",
+    "component": "XL11GildedButtonStyle .paper",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/fengshui/jade_button.png",
+    "component": "XL11GildedButtonStyle .jade",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/fengshui/paper_button.png",
+    "component": "XL11GildedButtonStyle .paper",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/fengshui/red_button.png",
+    "component": "XL11GildedButtonStyle .crimson",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/fengshui/jade_button_ornate.png",
+    "component": "XL11GildedButtonStyle .jade",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/fengshui/paper_button_ornate.png",
+    "component": "XL11GildedButtonStyle .paper",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/fengshui/red_button_ornate.png",
+    "component": "XL11GildedButtonStyle .crimson",
+    "decision": "reuse_native_action_after_page_gate",
+    "reason": "绑定真实Button动作；ornate由定版决定；色值与定版截图复核",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/model_download.png",
+    "component": "XL11ModelAction .download",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/model_upload.png",
+    "component": "XL11ModelAction .upload",
+    "decision": "do_not_implement_cloud_transfer",
+    "reason": "No authorized backend or transfer consent contract; do not simulate or implement remote transfer in H.",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/model_refresh.png",
+    "component": "XL11ModelAction .refresh",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/model_import.png",
+    "component": "XL11ModelAction .importFile",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/model_success.png",
+    "component": "XL11ModelAction .success",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/model_security.png",
+    "component": "XL11ModelAction .security",
+    "decision": "native_component_required_after_page_gate",
+    "reason": "绑定真实下载/导入/校验/权限状态；仅有回调，模型业务尚未实现",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/cloud_download.png",
+    "component": "XL11ModelAction .cloudDownload",
+    "decision": "do_not_implement_cloud_transfer",
+    "reason": "No authorized backend or transfer consent contract; do not simulate or implement remote transfer in H.",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/cloud_upload.png",
+    "component": "XL11ModelAction .cloudUpload",
+    "decision": "do_not_implement_cloud_transfer",
+    "reason": "No authorized backend or transfer consent contract; do not simulate or implement remote transfer in H.",
+    "approval": false,
+    "page_binding": "locked_round27"
+  },
+  {
+    "id": "independent/ai/cloud_sync.png",
+    "component": "XL11ModelAction .cloudSync",
+    "decision": "do_not_implement_cloud_transfer",
+    "reason": "No authorized backend or transfer consent contract; do not simulate or implement remote transfer in H.",
+    "approval": false,
+    "page_binding": "locked_round27"
+  }
+]
