@@ -1,0 +1,120 @@
+{
+  "status": "binary_transfer_pending_not_release_ready",
+  "local_package": {
+    "name": "玄理阁_素材汇总与独立裁切候选.zip",
+    "bytes": 70488271,
+    "sha256": "62b4a29b4bc211ec87533880e54166732d96c44d7a4b7ba1bc8b6e55442ce7c1",
+    "locked_refs": 5,
+    "candidate_atlases": 18,
+    "cropped_candidates": 79,
+    "crops_with_alpha_zero": 66
+  },
+  "new_sources": [
+    {
+      "path": "supplemental/main_textfree.png",
+      "sha256": "a5e194589706993e15990a46f4c08428531d76611aec31f441fdf746b37cf648",
+      "bytes": 2960340,
+      "alpha_zero": 208078,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "candidate_only"
+    },
+    {
+      "path": "supplemental/auxiliary_a.png",
+      "sha256": "ae4316de965fad580184aa96bfd13c77f3c6118a8c879032213be2c5db8d13c5",
+      "bytes": 3069831,
+      "alpha_zero": 0,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "candidate_only"
+    },
+    {
+      "path": "supplemental/ornaments.png",
+      "sha256": "c8ca2ffa21128a7b639b9a6c4443bad8609f0664b4f64e16be7c2f5a7ef106f6",
+      "bytes": 3020757,
+      "alpha_zero": 0,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "candidate_only"
+    },
+    {
+      "path": "supplemental/auxiliary_b.png",
+      "sha256": "dfab34aa053b7c60f562d93d210f5c263da32221377115999f1706c5eb195921",
+      "bytes": 2970109,
+      "alpha_zero": 65979,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "candidate_only"
+    },
+    {
+      "path": "supplemental/charts.png",
+      "sha256": "0e74e0d81f76ea40e8418a68eaf3a8dd3bf7fdfac62918d1c0efb92c2811fa4f",
+      "bytes": 3065928,
+      "alpha_zero": 0,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "candidate_only"
+    },
+    {
+      "path": "supplemental/illustrations.png",
+      "sha256": "13d37921fe1422c7413651ef1690b9fd5de6da9666f03a0a1fa9da3d5cf9e4d6",
+      "bytes": 3041775,
+      "alpha_zero": 0,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "candidate_only"
+    },
+    {
+      "path": "supplemental/offstyle_controls.png",
+      "sha256": "ef27a6fb521940920d30ef9e715e9c4f644deae23fa8af9ece175d9bfff4ca23",
+      "bytes": 3142350,
+      "alpha_zero": 0,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "archive_only"
+    },
+    {
+      "path": "supplemental/offstyle_characters.png",
+      "sha256": "70e421865272b55f5d5dfab15bf58ba65b18c14be3763104a43564237a9b81b9",
+      "bytes": 3296050,
+      "alpha_zero": 32964,
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "pending_binary_transfer",
+      "usage": "archive_only"
+    }
+  ],
+  "visual_blockers": [
+    "首页七卡尚无逐项通过的精确无文字专属插画",
+    "十二生肖、二十四节气、十神、十四主星、辅煞、八门九星八神尚未逐个建立精确映射",
+    "金龙与谋士裁切有邻接残片；星轨组合需再拆分",
+    "罗盘及户型图仅装饰候选，不可用于真实刻度或假户型",
+    "部分候选无完全透明像素；小图不能直接充当3x高清主图",
+    "模型、档案、报告、海报、手相、空态素材仍需逐件验证",
+    "动态数据和交互由原生组件绘制，不允许示例数值贴图",
+    "游戏化货币、装备、等级及角色图仅归档，不进运行时"
+  ]
+}
