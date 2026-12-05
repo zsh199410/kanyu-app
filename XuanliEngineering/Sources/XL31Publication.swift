@@ -111,10 +111,70 @@ struct XL31PublicationSnapshot {
             ("原典引用与边界",citations+["仅为术语文化背景，不推导个人吉凶。","新增古籍候选569条未获生产审批，本报告不引用。","解读维度与合参断语尚待来源核验，本候选不生成。"])
         ]
         var p=parts.enumerated().map{XL31PublicationPage(number:$0.offset+1,title:$0.element.0,lines:$0.element.1.filter{!$0.isEmpty})}
-        p[1]=XL31PublicationPage(number:2,title:"目录",lines:p.filter{$0.number != 2}.map{"\($0.number)  "+$0.title})
+        // Same immutable chart pair and UUID; consume only the structured 32B
+        // computation, not the old prediction prose or a separate chart.
+        let cross=try XL32CrossCalculation.features(owner:profile.id,bz:bz,zw:zw,referenceYear:year)
+        guard cross.owner==owner,cross.pillars==pillars,cross.referenceYear==year else{throw XL31PublicationError.ownerMismatch}
+        let sections=try Self.supplementLines(cross)
+        for (number,lines) in sections {
+            let original=p[number-1]
+            p[number-1]=XL31PublicationPage(number:original.number,title:original.title,lines:original.lines+lines)
+        }
+        let toc=p.filter{$0.number != 2}.flatMap{page -> [String] in
+            let original="\(page.number)  "+page.title
+            guard let section=sections[page.number]?.first else{return [original]}
+            return [original,"\(page.number)  "+section]
+        }
+        p[1]=XL31PublicationPage(number:2,title:"目录",lines:toc)
         pages=p
         let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys]
         fingerprint=Self.sha(try encoder.encode(p))
+    }
+    // Only values from the independently compared 32B receipt. No inferred
+    // career, investment, relationship or disease outcomes. Missing individual
+    // backtesting evidence is deliberately left blank on every section.
+    private static func supplementLines(_ cross:XL32CrossReceipt)throws->[Int:[String]]{
+        func count(_ key:String)throws->String{
+            guard let v=cross.counts[key],v>=0 else{throw XL31PublicationError.invalidInput}
+            return String(v)
+        }
+        func flag(_ key:String)throws->String{
+            guard let v=cross.flags[key] else{throw XL31PublicationError.invalidInput}
+            return v ? "是":"否"
+        }
+        func branch(_ key:String)throws->String{
+            guard let v=cross.branches[key],!v.isEmpty else{throw XL31PublicationError.invalidInput}
+            return v
+        }
+        func stars(_ key:String)throws->String{
+            guard let v=cross.stars[key] else{throw XL31PublicationError.invalidInput}
+            return v.isEmpty ? "无":v.joined(separator:"、")
+        }
+        let empty="个人回测：　（缺少经核验证据，留空）"
+        guard Self.wx.indices.contains(cross.weakestElementIndex),
+              cross.weakestElementPercent.isFinite,(0...100).contains(cross.weakestElementPercent) else{throw XL31PublicationError.invalidInput}
+        return [
+            4:["职业",
+               "32B传统规则计数：官杀"+(try count("guan"))+"、印"+(try count("yin"))+"、食伤"+(try count("shi"))+"、财"+(try count("cai"))+"。",
+               "月令本气十神："+(try branch("monthSS"))+"；禄刃规则命中："+(try flag("jianLu"))+"。",
+               "官禄宫主星："+(try stars("guan"))+"。",
+               empty,"仅列传统术语及计算数据，不推断职业方向、收入或升迁。"],
+            5:["财运",
+               "32B传统规则计数：财星"+(try count("cai"))+"；财库支"+(try branch("ku"))+"、出现"+(try count("ku"))+"处。",
+               "财星本气根规则命中："+(try flag("caiRoot"))+"。",
+               "财帛宫化禄："+(try stars("luCai"))+"；田宅宫化禄："+(try stars("luTian"))+"；财帛宫化忌："+(try stars("jiCai"))+"。",
+               empty,"不推断收益、损失或应期，不作为投资、借贷或置产依据。"],
+            6:["婚姻",
+               "32B传统规则计数：配偶星"+(try count("spouse"))+"；本气根规则命中："+(try flag("spouseRoot"))+"。",
+               "日支："+(try branch("day"))+"；最强日支关系权重："+(try count("relationWeight"))+"。",
+               "夫妻宫主星："+(try stars("fu"))+"；化忌："+(try stars("jiFu"))+"。",
+               empty,"仅列规则标签，不推断婚期、伴侣特征或关系结果。"],
+            7:["健康",
+               "32B传统五行结构最小占比："+Self.wx[cross.weakestElementIndex]+" "+String(format:"%.1f%%",locale:Locale(identifier:"en_US_POSIX"),cross.weakestElementPercent)+"。",
+               "该数值是排盘权重，不是生理指标、体质测量或疾病风险评分。",
+               empty,"不以命理推断疾病、器官功能或治疗方案。",
+               "如有症状或健康疑问，请咨询正规医疗机构；出现紧急症状应及时就医。"]
+        ]
     }
 }
 struct XL31PublicationManifest:Codable {
@@ -185,7 +245,9 @@ struct XL31PublicationFiles {
             var y:CGFloat=p.number==1 ? 300:130
             let size:CGFloat=p.number==1 ? 15:12
             for line in p.lines {
-                let h=try writer.label(line,x:52,y:y,width:491,height:744-y,size:size,bold:false)
+                let sectionHeading=[4:"职业",5:"财运",6:"婚姻",7:"健康"][p.number]==line
+                if sectionHeading{y += 10}
+                let h=try writer.label(line,x:52,y:y,width:491,height:744-y,size:sectionHeading ? 16:size,bold:sectionHeading,gold:sectionHeading)
                 y += h+(p.number==1 ? 15:5)
             }
             try writer.label("人物 UUID："+snap.owner.uuidString,x:52,y:765,width:491,height:20,size:9,bold:false)
