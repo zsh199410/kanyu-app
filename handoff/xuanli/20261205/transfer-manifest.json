@@ -1,0 +1,1193 @@
+{
+  "files": [
+    {
+      "path": "atlas_a/bazi.png",
+      "bytes": 2704023,
+      "sha256": "0f3fb434f5e47b853f2572e6b2e5210bd7e537f190a644610fa0fcca6b3aea76",
+      "size": [
+        1122,
+        1402
+      ],
+      "alpha_zero": 118543,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_a/fengshui.png",
+      "bytes": 2844469,
+      "sha256": "42d072a9b184a1c1555164dc20faafe2a939a4ad0a3e0292d4f0966e426d2ae1",
+      "size": [
+        1122,
+        1402
+      ],
+      "alpha_zero": 81974,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_a/home.png",
+      "bytes": 2775170,
+      "sha256": "9d341d86be9ba4fc1d029b57124eb63a97c13b5ac9bffae742c69008724a6b65",
+      "size": [
+        1122,
+        1402
+      ],
+      "alpha_zero": 233769,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_a/qimen.png",
+      "bytes": 3085324,
+      "sha256": "e1d61001a8d5a808d06144b57d99770637ef45fc8ddb6656a3efe797d744e2bf",
+      "size": [
+        1122,
+        1402
+      ],
+      "alpha_zero": 210097,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_a/ziwei.png",
+      "bytes": 2856555,
+      "sha256": "ddb5dfcc61a57b797339873ed47b4eb4d7adb3788a807dd47b720d8d189280dd",
+      "size": [
+        1122,
+        1402
+      ],
+      "alpha_zero": 80757,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_b/bazi.png",
+      "bytes": 3125389,
+      "sha256": "00db36eaf69ef67ae276de72b18e1f5a9ec707ae8fa371eae323c53f675eda9c",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_b/fengshui.png",
+      "bytes": 3236890,
+      "sha256": "aa04ad3299265892a82ca52281e9a600dab2b70d0a531014e6376c697e88ea0d",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_b/home.png",
+      "bytes": 3180519,
+      "sha256": "9d4b2e1bc22621e2eb81eac7bc5637ad5f4f93a0e52903464a539d9c9be41fa4",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_b/qimen.png",
+      "bytes": 2829444,
+      "sha256": "b7a983c5a049d4376dfa5c448200cd0257cc618074b9cb98fed69e9b2b79384c",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "atlas_b/ziwei.png",
+      "bytes": 2735914,
+      "sha256": "6150bed8f453527fd95b3935ed39dda54af8abd2fac0a7aec598bce4474e8118",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_chat.png",
+      "bytes": 54469,
+      "sha256": "bcf1c0e649c81f8c1bb70600b5bb4aeeb9ee4bfb31d4bf65e401f8e3f68a6d2d",
+      "size": [
+        165,
+        166
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_chip.png",
+      "bytes": 24015,
+      "sha256": "b0a12bcfd3ef0b446c3d389e2f7579a66a1c9e10510ec5e5af80be7386c1dc8f",
+      "size": [
+        120,
+        99
+      ],
+      "alpha_zero": 73,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_download.png",
+      "bytes": 24101,
+      "sha256": "fa139f7a7964f98b30d15e8a5c900538e4aeb5ebf2f0e384a70a17286694f92d",
+      "size": [
+        119,
+        99
+      ],
+      "alpha_zero": 125,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_hero.png",
+      "bytes": 125646,
+      "sha256": "d4e25dd13603e9a781aeb17588467708a79a5a2a897723924adfc577cbd34f64",
+      "size": [
+        341,
+        177
+      ],
+      "alpha_zero": 3,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_locked.png",
+      "bytes": 24035,
+      "sha256": "c03a70c1fab210b3482524fd19f6bdc222517067836d9f046a8e7b90bf895071",
+      "size": [
+        116,
+        99
+      ],
+      "alpha_zero": 130,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_model.png",
+      "bytes": 24162,
+      "sha256": "d400ce68a1fa3b9c06b7dff117d27f65dc3f192bf85ca8959b9d4f5ada71dc9f",
+      "size": [
+        117,
+        99
+      ],
+      "alpha_zero": 121,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_update.png",
+      "bytes": 24301,
+      "sha256": "1e139ec7c85307133701d89a289c80d44c07d09b041312be28217e14ca702149",
+      "size": [
+        118,
+        99
+      ],
+      "alpha_zero": 132,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ai_verified.png",
+      "bytes": 24070,
+      "sha256": "dca920502c79a70e5c2ebbc014dda0fdd5102776d78f553e80f59d92fdbe8552",
+      "size": [
+        116,
+        99
+      ],
+      "alpha_zero": 121,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/app_icon_candidate.png",
+      "bytes": 83544,
+      "sha256": "31f1b9a087f0a95f1512c530f93dfb73b4750b052889a5be40d25fb98f5ce176",
+      "size": [
+        196,
+        189
+      ],
+      "alpha_zero": 1165,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/armillary.png",
+      "bytes": 63748,
+      "sha256": "98bf9dfee6a9d10ea6f0f03634114d11bff4abca5a01711ee885d60123d34fdb",
+      "size": [
+        164,
+        173
+      ],
+      "alpha_zero": 4169,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/bazi_blank_four_pillars.png",
+      "bytes": 136198,
+      "sha256": "74b53cc9fd0e5623e296ee1246dc58a77efabfdb5aedf60df22139570bb3ab9c",
+      "size": [
+        433,
+        169
+      ],
+      "alpha_zero": 661,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/book_cover_1.png",
+      "bytes": 46592,
+      "sha256": "5edb290e0fd0c311836a963768c7393e87b5267635f91b045b5a833241c5f38d",
+      "size": [
+        113,
+        173
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/book_cover_2.png",
+      "bytes": 47994,
+      "sha256": "876981c7d749543fe0b1305901141fd55d4879b41d713d12e2a0b1f1aecc3434",
+      "size": [
+        113,
+        173
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/book_cover_3.png",
+      "bytes": 48797,
+      "sha256": "29926a4e6088e3f18391e99647ff4cb4822f91bcb07cf4a440eba0225929107d",
+      "size": [
+        113,
+        173
+      ],
+      "alpha_zero": 1,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/book_cover_4.png",
+      "bytes": 46862,
+      "sha256": "4290d05cfb6f4be771fc75dbbd022374d20841569c50c9810501bb17c150ab93",
+      "size": [
+        110,
+        173
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/book_cover_5.png",
+      "bytes": 47822,
+      "sha256": "bae87f5f78fd0af77f77b4ec737c57ecff10e18c431924d0c6ad9c4e01a0e1db",
+      "size": [
+        113,
+        173
+      ],
+      "alpha_zero": 7,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/brand_medallion.png",
+      "bytes": 67403,
+      "sha256": "12e7d6a4b006f96ab369ac7fb2257ce35e8659e7ce7bbfd7b31b02ab603152da",
+      "size": [
+        250,
+        136
+      ],
+      "alpha_zero": 6437,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/brand_wordmark.png",
+      "bytes": 40524,
+      "sha256": "4043b105e51881606b6945edc32c27716826c726ff0a7a5d8a148b031dc09733",
+      "size": [
+        100,
+        229
+      ],
+      "alpha_zero": 6032,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/calibration_green.png",
+      "bytes": 16773,
+      "sha256": "080a30382482a53eaa9025cf31bed48dec2d220afabca8700a3227cb64575459",
+      "size": [
+        90,
+        99
+      ],
+      "alpha_zero": 1244,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_brown.png",
+      "bytes": 40812,
+      "sha256": "fa7d21536814bd4cb80060583dd21182bfabeea24f10753a14ed214d9713e33e",
+      "size": [
+        149,
+        142
+      ],
+      "alpha_zero": 18,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_galaxy.png",
+      "bytes": 47716,
+      "sha256": "e90b56b0b65d90496c7fe0abd161decd20fd5f5b0d13bc21cb72e5c1f957d3bc",
+      "size": [
+        153,
+        142
+      ],
+      "alpha_zero": 5,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_jade.png",
+      "bytes": 37550,
+      "sha256": "7b6500e008dc4291de3355deaa6f239d68329aa6c5a62936dcfbc65eab40c69d",
+      "size": [
+        148,
+        142
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_paper.png",
+      "bytes": 36992,
+      "sha256": "043ca77a5643e9c73ddd1d5de443208d00dbba9f8ab3982b10c03dbc984715f2",
+      "size": [
+        147,
+        142
+      ],
+      "alpha_zero": 35,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_pavilion.png",
+      "bytes": 48935,
+      "sha256": "366bd7697b6e9c4ee22b4719aff9429d10f5751ac091f27b782b9bc5edeb43ce",
+      "size": [
+        162,
+        142
+      ],
+      "alpha_zero": 23,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_purple.png",
+      "bytes": 34025,
+      "sha256": "e0f9bae223ab537836502c3f50e6e9740f7d8f34611437f2be7170119aa7eaf4",
+      "size": [
+        145,
+        142
+      ],
+      "alpha_zero": 1,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/card_waterfall.png",
+      "bytes": 52678,
+      "sha256": "573fdbebdf6ce891f0739204268e751372789ec3b7dd2e69df5ec96e40a8b8f7",
+      "size": [
+        167,
+        142
+      ],
+      "alpha_zero": 14,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/cloud_small.png",
+      "bytes": 14425,
+      "sha256": "e703e6bf7bebff84c104fa376b5bfc8a544296a7cc865f88c0e51626cd39ae32",
+      "size": [
+        121,
+        67
+      ],
+      "alpha_zero": 750,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/compass_decor_only.png",
+      "bytes": 98756,
+      "sha256": "7774a6f4dec33f206df14e446af9195b4e6bad14e7ecb1568c7512e8cd6e8e7e",
+      "size": [
+        207,
+        187
+      ],
+      "alpha_zero": 5355,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/compass_rose.png",
+      "bytes": 22332,
+      "sha256": "bece91b3fa973a01f301446f700ce4cce57ff3d30445ab3d8e9007d758835ae3",
+      "size": [
+        103,
+        125
+      ],
+      "alpha_zero": 1761,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/crane.png",
+      "bytes": 33326,
+      "sha256": "67e34b292cc7221fa82fa858888da7ad878226a36ff7b374ccf7c768a1f6f6cf",
+      "size": [
+        150,
+        137
+      ],
+      "alpha_zero": 4923,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/direction_ring.png",
+      "bytes": 27174,
+      "sha256": "61d608d764df86b750de9b0dd55249617ff55fb26a764c8533dede6f1ef0c863",
+      "size": [
+        136,
+        140
+      ],
+      "alpha_zero": 3292,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/earth_symbol.png",
+      "bytes": 17328,
+      "sha256": "6601f4ab5707498d3455e884ca878377b251d8a2148931b7a91c396d70e5f517",
+      "size": [
+        84,
+        94
+      ],
+      "alpha_zero": 305,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/empty_state.png",
+      "bytes": 64770,
+      "sha256": "12e6b4a7732782b763d7ce197deb250419e8f21386d44dd12c2a46d1ea9d40f9",
+      "size": [
+        201,
+        167
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/error_state.png",
+      "bytes": 60001,
+      "sha256": "d80d91c229a92359297cc53b007959c54bbf359dc26d245c7b28942cfb277aed",
+      "size": [
+        199,
+        167
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/fengshui_needle.png",
+      "bytes": 10021,
+      "sha256": "fa3897695d585be4c73b2e215cfd89248b6b4a21922d0c0f88d03e3b41a01496",
+      "size": [
+        47,
+        156
+      ],
+      "alpha_zero": 1836,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/fire_symbol.png",
+      "bytes": 17357,
+      "sha256": "a190e4a3160d4ca5c558dfdbefe1f81de4bedc2aa12dde1e626715ff83c9b804",
+      "size": [
+        84,
+        94
+      ],
+      "alpha_zero": 579,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/floorplan_decor_only.png",
+      "bytes": 39249,
+      "sha256": "8e33275e6deefb6061e48a8c22dc6213bcf0ace38a545005dbeb8c082ef95bb6",
+      "size": [
+        224,
+        143
+      ],
+      "alpha_zero": 6675,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/frame_glowing_ring.png",
+      "bytes": 23311,
+      "sha256": "801c490d01da10edf87a879463b95bbbe0344b5c790d257d557a2c6c2c46b9bb",
+      "size": [
+        104,
+        125
+      ],
+      "alpha_zero": 1123,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/frame_gold_ring.png",
+      "bytes": 21172,
+      "sha256": "c247d3fcd3de66d5b5aec1aa020207436bc41b5f2c641095cb022c9919763916",
+      "size": [
+        113,
+        125
+      ],
+      "alpha_zero": 3947,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/frame_lotus_ring.png",
+      "bytes": 24749,
+      "sha256": "ea8d4639335331c2e43ed5bdcce660c4c819534e12e1e2313d49be35bc68eca5",
+      "size": [
+        107,
+        125
+      ],
+      "alpha_zero": 1983,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/frame_wave_ring.png",
+      "bytes": 24076,
+      "sha256": "666d6946ca06080a055586de76c01eb1668d04dded2616ad863464ec0ff9922c",
+      "size": [
+        104,
+        125
+      ],
+      "alpha_zero": 1838,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/gold_orbits.png",
+      "bytes": 41333,
+      "sha256": "ed14a9b369a9c18c1a102273f5978f0d84576853b5b5334c7147602ed4372f96",
+      "size": [
+        127,
+        196
+      ],
+      "alpha_zero": 361,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/light_gold_sweep.png",
+      "bytes": 17198,
+      "sha256": "6d65d80a520260e8a62767dc42fd0ba57ae057ca03717e46095e61932b369199",
+      "size": [
+        204,
+        51
+      ],
+      "alpha_zero": 1503,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/light_lotus.png",
+      "bytes": 12466,
+      "sha256": "a9b244e2b3ea8b08a89ff943d31b803637d8bde4ef62d94247b921a74b858608",
+      "size": [
+        113,
+        65
+      ],
+      "alpha_zero": 1020,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/light_pillar.png",
+      "bytes": 13297,
+      "sha256": "16586f88db7cd6ab040cd09bb3f1d8bc5bc3c0c3af9ffab8f43319104c4057f7",
+      "size": [
+        127,
+        65
+      ],
+      "alpha_zero": 501,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/light_purple_sweep.png",
+      "bytes": 12975,
+      "sha256": "e2bdb11edfa956761f9fa48dd215d6348e7cbc22e5bc908561cf530d4d5e95d7",
+      "size": [
+        156,
+        51
+      ],
+      "alpha_zero": 511,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/loading_hourglass.png",
+      "bytes": 30302,
+      "sha256": "1b93b462bdeab7822d749757ae7eb235264b7703df81d2f2ca0c82a10964baf1",
+      "size": [
+        115,
+        118
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/metal_symbol.png",
+      "bytes": 17687,
+      "sha256": "84a2c517726a5852b985e98f28d8245860a6984c8378aa5079ad5d354a02bdb1",
+      "size": [
+        83,
+        94
+      ],
+      "alpha_zero": 28,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/mountain_blue.png",
+      "bytes": 16066,
+      "sha256": "e22370c9367805854f0b5d23f08278262284b59b262af4ffd82166e35f5927d6",
+      "size": [
+        162,
+        65
+      ],
+      "alpha_zero": 1918,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/mountain_gold.png",
+      "bytes": 18709,
+      "sha256": "193293a736021b0fd333d84df59aebd6487d2eb469bae4b865d701b59d9fbd6a",
+      "size": [
+        170,
+        65
+      ],
+      "alpha_zero": 797,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/offline_state.png",
+      "bytes": 67176,
+      "sha256": "44f39fe1067aff390789838412e9e22750e145e08e4a2800c6447687fbcfd382",
+      "size": [
+        202,
+        167
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/onboarding_1.png",
+      "bytes": 92115,
+      "sha256": "7ce639004eba700272f1c17856c3209a060784652bcd17e449a0fcce4cab7d3a",
+      "size": [
+        170,
+        224
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/onboarding_2.png",
+      "bytes": 57571,
+      "sha256": "445b03faa3cea57ff95da237c57a3dcfe2e17a00f894dfa9fb247594ab8fa1ca",
+      "size": [
+        128,
+        224
+      ],
+      "alpha_zero": 35,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/onboarding_3.png",
+      "bytes": 59576,
+      "sha256": "2390262e5898d54bfb7a3d8d8d271aa6a101d03be0c151a8e2ffb971a05ab720",
+      "size": [
+        129,
+        224
+      ],
+      "alpha_zero": 54,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/onboarding_4.png",
+      "bytes": 61465,
+      "sha256": "ca9b5c3c00bb690121d012967e5ba7577e220af7318f7bf05a99ff80cf2803ee",
+      "size": [
+        134,
+        224
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/onboarding_5.png",
+      "bytes": 60813,
+      "sha256": "f4441bed44080a53786e219e443e2bfd8708a1992621c574a66351d47cac344c",
+      "size": [
+        130,
+        224
+      ],
+      "alpha_zero": 77,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/palm_analysis.png",
+      "bytes": 61863,
+      "sha256": "03ee6f2118adb4dfa9875d53ef34eb2dfbd2f1113ef810dcb023184ca1e8144f",
+      "size": [
+        223,
+        142
+      ],
+      "alpha_zero": 6,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/palm_camera_guide.png",
+      "bytes": 37837,
+      "sha256": "233f1f465ba28968871562e0f60597ac03d58e2c28147e71c5344a8ff952dd33",
+      "size": [
+        170,
+        154
+      ],
+      "alpha_zero": 17,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/palm_left_outline.png",
+      "bytes": 25407,
+      "sha256": "a9f5776412d1e1310476046190e4ad5258a64abbd145a3e97966a3b40dba5644",
+      "size": [
+        107,
+        137
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/palm_right_outline.png",
+      "bytes": 23782,
+      "sha256": "07a4c6586f7e469b84331a750dda9dc9e6cd5fc44a4b935814f233e629bcfa0e",
+      "size": [
+        97,
+        137
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/permission_state.png",
+      "bytes": 73624,
+      "sha256": "e733ba8a4e2d2d3a0d8f2aa04b9ca808e4c67050acf1230cb1bbded7e55fc202",
+      "size": [
+        220,
+        167
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/plum_branch.png",
+      "bytes": 50579,
+      "sha256": "8b410001de93342effce88bfa4f58eb4b41088edfc5c011bf11970669391d880",
+      "size": [
+        209,
+        136
+      ],
+      "alpha_zero": 3256,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/poster_1.png",
+      "bytes": 35807,
+      "sha256": "68a048240dd925669d0e4e00a1ec91b429bbe6a761831d8c5e69453195e98dbf",
+      "size": [
+        93,
+        173
+      ],
+      "alpha_zero": 4,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/poster_2.png",
+      "bytes": 37624,
+      "sha256": "d4e8f08acfcd7b26be165f0bb8c98df59982248d0c7444b3ef36be959517a9e3",
+      "size": [
+        91,
+        173
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/poster_3.png",
+      "bytes": 38715,
+      "sha256": "cec2df3bef6ce37696d783e8cb48abf46d571a8b9c523e66cc9939ff35714221",
+      "size": [
+        95,
+        173
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/poster_4.png",
+      "bytes": 42320,
+      "sha256": "8886d7893d718cddd0ba0f27bb0fd46c1f1eea34f6e4a8f03ecaf304c5c9f162",
+      "size": [
+        102,
+        173
+      ],
+      "alpha_zero": 1,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/poster_5.png",
+      "bytes": 35731,
+      "sha256": "fa5ee103fc3d48329316f114c6b716bc2ec6b8d8300566c1addcefbb13d1dad5",
+      "size": [
+        102,
+        173
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/qimen_blank_grid.png",
+      "bytes": 67746,
+      "sha256": "7a1ec9278a12fff97c7055b8d3a5887c9d97cf1228972755385473288bb833ca",
+      "size": [
+        213,
+        181
+      ],
+      "alpha_zero": 402,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/qimen_dragon.png",
+      "bytes": 101503,
+      "sha256": "767d98c197701415201103fa49d3d907b7825942c29f6ac0b9ec3539ec4e64e9",
+      "size": [
+        268,
+        164
+      ],
+      "alpha_zero": 880,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/qimen_strategist.png",
+      "bytes": 71694,
+      "sha256": "5bf576896220328664f9256752580145a5ee672b78fa55270a7c0b3d2c6374f5",
+      "size": [
+        191,
+        175
+      ],
+      "alpha_zero": 4253,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/star_disc.png",
+      "bytes": 20946,
+      "sha256": "ef09d3b569127be7097b2be8e7cc52294bf1726a87a7b2dd10f7b788d91b6dc2",
+      "size": [
+        99,
+        101
+      ],
+      "alpha_zero": 1066,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/success_state.png",
+      "bytes": 28586,
+      "sha256": "1d90bb9d15ae302a4c0d3f2939928b658220e2f74bab33e3e130cceccec5dc4a",
+      "size": [
+        118,
+        118
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/water_symbol.png",
+      "bytes": 17848,
+      "sha256": "6eda3311b1751cbf59cc897dc827c571351b5cb1a272d1e877d191739ba9824c",
+      "size": [
+        81,
+        94
+      ],
+      "alpha_zero": 314,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/waterfall_panorama.png",
+      "bytes": 122939,
+      "sha256": "81399551e02e0baaf4d809f4dcbd0bf48a375cf93d60109ff7d288ef3d1ad133",
+      "size": [
+        454,
+        134
+      ],
+      "alpha_zero": 6580,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/wave_blue.png",
+      "bytes": 17238,
+      "sha256": "4bc98a24aa9e8c12108d1f8fd5e5ed80d821dc56ff8d893694199c35adc419c4",
+      "size": [
+        173,
+        65
+      ],
+      "alpha_zero": 1990,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/wood_symbol.png",
+      "bytes": 18315,
+      "sha256": "0a5864163e1a6bf57ccbab01fe50a200762a1b007717348ef1dc629266a9897a",
+      "size": [
+        85,
+        94
+      ],
+      "alpha_zero": 378,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ziwei_blank_wheel.png",
+      "bytes": 83849,
+      "sha256": "6ec9863be91afd0b536947de25de8b4551d6d87f749d84ac3abf622cd5493a1d",
+      "size": [
+        210,
+        208
+      ],
+      "alpha_zero": 4368,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ziwei_galaxy.png",
+      "bytes": 73036,
+      "sha256": "7b719e2252c514d2c03a2802e525d57e65a069524403868cc82b3ad92ce42cf2",
+      "size": [
+        220,
+        167
+      ],
+      "alpha_zero": 1761,
+      "status": "candidate_only"
+    },
+    {
+      "path": "cropped-candidates/ziwei_palace.png",
+      "bytes": 81926,
+      "sha256": "feeb423dd8e2b2989f258fb6f75f91dae8b5a25aed09e10f74664ded48335501",
+      "size": [
+        271,
+        167
+      ],
+      "alpha_zero": 6762,
+      "status": "candidate_only"
+    },
+    {
+      "path": "latest-atlases/auxiliary.png",
+      "bytes": 2717694,
+      "sha256": "abba8d8638a1c00ac96ac466ea27a7516a6d7d3c471c4813d7b6605b0c9a24c7",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha_zero": 185959,
+      "status": "candidate_only"
+    },
+    {
+      "path": "latest-atlases/bazi.png",
+      "bytes": 3013103,
+      "sha256": "c2cfdebe708b8858014cc6c2287912bbf58691f1542fadd87009131a192b9957",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha_zero": 115687,
+      "status": "candidate_only"
+    },
+    {
+      "path": "latest-atlases/fengshui.png",
+      "bytes": 2660247,
+      "sha256": "ed96ec639f727e754b080187002225c56b60daf22aac9b28f6a04e87776ae184",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha_zero": 185626,
+      "status": "candidate_only"
+    },
+    {
+      "path": "latest-atlases/home.png",
+      "bytes": 2800520,
+      "sha256": "16698cf3d4af794cb692a3a54608b893513819c42a722d485f62afb6375af2ea",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha_zero": 263332,
+      "status": "candidate_only"
+    },
+    {
+      "path": "latest-atlases/qimen.png",
+      "bytes": 2920201,
+      "sha256": "13137ba82deb0d637d41bbb1059ba849042126e9b05aace3e3040cd9143b99ea",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha_zero": 302477,
+      "status": "candidate_only"
+    },
+    {
+      "path": "latest-atlases/ziwei.png",
+      "bytes": 3386231,
+      "sha256": "3c378bbd259efef61b5f00a5623eae2afc4824a63daf8d30368091cc3a5160a0",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha_zero": 15873,
+      "status": "candidate_only"
+    },
+    {
+      "path": "reference/bazi.png",
+      "bytes": 2457261,
+      "sha256": "b47985296a15c3b7987a4e29ebbfe3926cc5798c5d137d8d13f8a9d2a66e9ba3",
+      "size": [
+        941,
+        1672
+      ],
+      "alpha_zero": 0,
+      "status": "reference_only"
+    },
+    {
+      "path": "reference/fengshui.png",
+      "bytes": 3124256,
+      "sha256": "608c7f9dac11a578b560d5806ae19b1f7a4c9d782c2088d1319d4cce61a12c32",
+      "size": [
+        941,
+        1672
+      ],
+      "alpha_zero": 0,
+      "status": "reference_only"
+    },
+    {
+      "path": "reference/home.png",
+      "bytes": 2861813,
+      "sha256": "9541cc740ef93035caf56acfc03015debc78121f4bb8921b26d4e5921223a550",
+      "size": [
+        941,
+        1672
+      ],
+      "alpha_zero": 0,
+      "status": "reference_only"
+    },
+    {
+      "path": "reference/qimen.png",
+      "bytes": 2874695,
+      "sha256": "9eeb099870d2bf0d89e051665bbec3f47fc10a0b0e77dbd09e0786b55e327ac4",
+      "size": [
+        941,
+        1672
+      ],
+      "alpha_zero": 0,
+      "status": "reference_only"
+    },
+    {
+      "path": "reference/ziwei.png",
+      "bytes": 2728397,
+      "sha256": "a0a50f676c858df1ecb4a4aef6e06364e4ffb9c31ba7e375208d32932b0c21a4",
+      "size": [
+        941,
+        1672
+      ],
+      "alpha_zero": 0,
+      "status": "reference_only"
+    },
+    {
+      "path": "supplemental/auxiliary_a.png",
+      "bytes": 3069831,
+      "sha256": "ae4316de965fad580184aa96bfd13c77f3c6118a8c879032213be2c5db8d13c5",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/auxiliary_b.png",
+      "bytes": 2970109,
+      "sha256": "dfab34aa053b7c60f562d93d210f5c263da32221377115999f1706c5eb195921",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 65979,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/charts.png",
+      "bytes": 3065928,
+      "sha256": "0e74e0d81f76ea40e8418a68eaf3a8dd3bf7fdfac62918d1c0efb92c2811fa4f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/illustrations.png",
+      "bytes": 3041775,
+      "sha256": "13d37921fe1422c7413651ef1690b9fd5de6da9666f03a0a1fa9da3d5cf9e4d6",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/main_textfree.png",
+      "bytes": 2960340,
+      "sha256": "a5e194589706993e15990a46f4c08428531d76611aec31f441fdf746b37cf648",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 208078,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/offstyle_characters.png",
+      "bytes": 3296050,
+      "sha256": "70e421865272b55f5d5dfab15bf58ba65b18c14be3763104a43564237a9b81b9",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 32964,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/offstyle_controls.png",
+      "bytes": 3142350,
+      "sha256": "ef27a6fb521940920d30ef9e715e9c4f644deae23fa8af9ece175d9bfff4ca23",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    },
+    {
+      "path": "supplemental/ornaments.png",
+      "bytes": 3020757,
+      "sha256": "c8ca2ffa21128a7b639b9a6c4443bad8609f0664b4f64e16be7c2f5a7ef106f6",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_zero": 0,
+      "status": "candidate_only"
+    }
+  ],
+  "release_ready": false
+}
