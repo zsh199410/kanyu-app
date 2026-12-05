@@ -123,11 +123,27 @@ final class RealPhotoTests:XCTestCase {
             let gap=(eyes[1].lo-eyes[0].hi)/eyeUnit
             let ratio=(face.hi-face.lo)/eyeUnit
             guard eyeUnit>0,gap.isFinite,gap>0,ratio.isFinite,ratio>0 else{throw XL31ObservationError.insufficientEvidence}
-            let roll=try XCTUnwrap(obs.roll).doubleValue
-            let yaw=try XCTUnwrap(obs.yaw).doubleValue
-            let pitch=try XCTUnwrap(obs.pitch).doubleValue
+            // Apple's documented rectangle request revision 3 returns all three
+            // pose angles. Independently match its single face to the 76-point
+            // observation in the identical normalized image. Never fabricate pitch.
+            let poseRequest=VNDetectFaceRectanglesRequest()
+            poseRequest.revision=VNDetectFaceRectanglesRequestRevision3
+            try VNImageRequestHandler(cgImage:cg,options:[:]).perform([poseRequest])
+            let poseFaces=poseRequest.results ?? []
+            guard poseFaces.count==1,let pose=poseFaces.first else{throw XL31ObservationError.noSubject}
+            let a=obs.boundingBox,b=pose.boundingBox
+            let overlap=a.intersection(b)
+            let intersection=overlap.isNull ? 0 : overlap.width*overlap.height
+            let union=a.width*a.height+b.width*b.height-intersection
+            let iou=union>0 ? Double(intersection/union):0
+            let poseEvidence:[String:Any]=["fixture":"face","rectangle_revision":poseRequest.revision,"rectangle_observations":poseFaces.count,"same_face_iou":iou,"rectangle_roll_available":pose.roll != nil,"rectangle_yaw_available":pose.yaw != nil,"rectangle_pitch_available":pose.pitch != nil,"landmark_pitch_available":obs.pitch != nil]
+            if let bytes=try? JSONSerialization.data(withJSONObject:poseEvidence,options:[.sortedKeys]),let line=String(data:bytes,encoding:.utf8){print("XL31_G_POSE "+line)}
+            guard iou.isFinite,iou>=0.7 else{throw XL31ObservationError.insufficientEvidence}
+            let roll=try XCTUnwrap(pose.roll).doubleValue
+            let yaw=try XCTUnwrap(pose.yaw).doubleValue
+            let pitch=try XCTUnwrap(pose.pitch).doubleValue
             guard [roll,yaw,pitch].allSatisfy(\.isFinite) else{throw XL31ObservationError.insufficientEvidence}
-            return ["point_count":all.pointCount,"visible_region_points":result.points.count,"confidence":Double(obs.confidence),"capture_quality":Double(q),"per_point_confidence_available":false,"five_eyes_gap_ratio":gap,"five_eyes_face_ratio":ratio,"roll_rad":roll,"yaw_rad":yaw,"pitch_rad":pitch,"detector":"Apple Vision 76","geometry_method":"Vision eye and contour horizontal extents; not MediaPipe-478 parity","legacy_model_executed":false]
+            return ["point_count":all.pointCount,"visible_region_points":result.points.count,"confidence":Double(obs.confidence),"capture_quality":Double(q),"per_point_confidence_available":false,"five_eyes_gap_ratio":gap,"five_eyes_face_ratio":ratio,"roll_rad":roll,"yaw_rad":yaw,"pitch_rad":pitch,"pose_source":"Apple Vision face rectangles revision 3","pose_same_face_iou":iou,"detector":"Apple Vision 76","geometry_method":"Vision eye and contour horizontal extents; not MediaPipe-478 parity","legacy_model_executed":false]
         }
     }
 }
