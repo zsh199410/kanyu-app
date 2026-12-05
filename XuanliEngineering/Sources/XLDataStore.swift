@@ -138,3 +138,36 @@ actor XLDataStore {
         if fm.fileExists(atPath: libraryURL.path) { try fm.removeItem(at: libraryURL) }
     }
 }
+
+ 
+// Formal-page birth inputs use the same actor and owner registry. A separate
+// per-owner record keeps the existing profile/history format backwards compatible.
+struct XL22Birth: Codable, Equatable {
+    let owner: UUID
+    let clock: Date
+    let gender: String
+    let longitude: Double?
+    var valid: Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 28800)!
+        let year = calendar.component(.year, from: clock)
+        return clock.timeIntervalSince1970.isFinite && (1901...2098).contains(year)
+            && ["M","F"].contains(gender)
+            && (longitude.map { $0.isFinite && (-180...180).contains($0) } ?? true)
+    }
+}
+extension XLDataStore {
+    private func birthURL(_ owner: UUID) -> URL { root.appendingPathComponent("birth-" + owner.uuidString + ".json") }
+    func birth(owner: UUID) throws -> XL22Birth? {
+        try requireOwner(owner)
+        let row = try read(Optional<XL22Birth>.self, from: birthURL(owner), empty: nil)
+        if let row, row.owner != owner || !row.valid { throw XLDataError.corrupt }
+        return row
+    }
+    func saveBirth(_ row: XL22Birth, owner: UUID) throws {
+        try requireOwner(owner)
+        guard row.owner == owner, row.valid else { throw XLDataError.invalidRecord }
+        _ = try birth(owner: owner)
+        try write(row, to: birthURL(owner))
+    }
+}

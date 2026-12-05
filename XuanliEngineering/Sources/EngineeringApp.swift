@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main struct XuanliEngineeringApp: App {
-    var body: some Scene { WindowGroup { XL19Root() } }
+    var body: some Scene { WindowGroup { XL22Root() } }
 }
 struct XLServiceBench: View {
     @State private var store = XLDataStore(root: URL.applicationSupportDirectory.appendingPathComponent("XLPrivateData"))

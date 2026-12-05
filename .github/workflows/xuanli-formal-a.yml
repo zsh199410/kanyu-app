@@ -1,0 +1,43 @@
+name: Xuanli formal pages A
+on:
+  push:
+    branches: [gpt/xuanli-services-20261205]
+    paths:
+      - 'XuanliEngineering/FormalReview/A.md'
+      - '.github/workflows/xuanli-formal-a.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen engines and artwork
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/FormalReview/verify_sources.py
+      - name: Build and run simulator tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XL22Evidence"
+          mkdir -p "$E"
+          command -v xcodegen || brew install xcodegen
+          xcodebuild -version | tee "$E/xcode.txt"
+          xcrun simctl list devices available -j > "$E/devices.json"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          cd XuanliEngineering
+          xcodegen generate
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl22-a" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL22FormalATests -only-testing:XuanliFormalUITests/XL22PageTests/testAHomeAndBaziRealInput test 2>&1 | tee "$E/test.log"
+      - name: Export simulator screenshots
+        if: always()
+        run: |
+          E="$GITHUB_WORKSPACE/XL22Evidence"
+          if [ -d "$E/tests.xcresult" ]; then xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/screenshots" || true; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-formal-a-evidence
+          path: XL22Evidence/
