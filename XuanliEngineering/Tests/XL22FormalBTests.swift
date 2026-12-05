@@ -1,0 +1,30 @@
+import XCTest
+@testable import XuanliEngineering
+final class XL22FormalBTests:XCTestCase{
+    @MainActor func testRealZiweiQimenAndIsolation()async throws{
+        let url=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let store=XLDataStore(root:url)
+        let a=try await store.createProfile(name:"A"),b=try await store.createProfile(name:"B")
+        let d=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        try await store.saveBirth(XL22Birth(owner:a.id,clock:d,gender:"M",longitude:nil),owner:a.id)
+        let q=XL22QimenInput(owner:a.id,clock:d,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
+        try await store.saveQimen(q,owner:a.id)
+        let missing=try await store.qimenInput(owner:b.id);XCTAssertNil(missing)
+        let model=XL22Model(store:store,preferences:UserDefaults(suiteName:UUID().uuidString)!)
+        await model.select(a.id)
+        XCTAssertEqual(model.ziwei?.palaces.count,12)
+        XCTAssertEqual(model.ziwei?.mingGong,ZiweiEngine.chart(clock:d,gender:"M",longitude:nil).mingGong)
+        XCTAssertEqual(model.qimen?.slots.count,9)
+        XCTAssertEqual(model.qimen?.receipt,QimenEngine.chart(for:d)?.receiptText())
+        await model.select(b.id);XCTAssertNil(model.ziwei);XCTAssertNil(model.qimen)
+        do{try await store.saveQimen(q,owner:b.id);XCTFail("wrong owner accepted")}catch{}
+    }
+    @MainActor func testThreeMethods(){
+        let d=XL22Model.parseClock("2026-11-07 08:00")!,id=UUID()
+        for method in ["chaibu","zhiyun","rijia"]{
+            let row=XL22QimenInput(owner:id,clock:d,longitude:107.8,method:method,jigong:"kun2",angan:true)
+            XCTAssertEqual(XL22QimenResult.compute(row)?.slots.count,9,method)
+        }
+    }
+}

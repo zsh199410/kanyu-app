@@ -22,8 +22,8 @@ struct XL22Root: View {
                             switch page {
                             case .home: XL22Home(model:model,select:{selection.wrappedValue=$0},edit:{editing=true})
                             case .bazi: XL22Bazi(model:model,edit:{editing=true},ai:{request=$0})
-                            case .ziwei: XL14Notice(title:"B批尚未接入",message:"本批不宣称紫微页面完成。",icon:"sparkles",page:page)
-                            case .qimen: XL14Notice(title:"B批尚未接入",message:"本批不宣称奇门页面完成。",icon:"square.grid.3x3",page:page)
+                            case .ziwei: XL22Ziwei(model:model,edit:{editing=true},ai:{request=$0}).id(model.owner)
+                            case .qimen: XL22Qimen(model:model,edit:{editing=true},ai:{request=$0}).id(model.owner)
                             case .fengshui: XL14Notice(title:"C批尚未接入",message:"本批不宣称堪舆页面完成。",icon:"location.north.line",page:page)
                             }
                         }.padding(.horizontal,12).padding(.bottom,16)

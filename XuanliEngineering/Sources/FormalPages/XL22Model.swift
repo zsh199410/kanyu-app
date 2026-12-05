@@ -7,6 +7,9 @@ import Foundation
     @Published private(set) var owner: UUID?
     @Published private(set) var birth: XL22Birth?
     @Published private(set) var bazi: BaziChart?
+    @Published private(set) var ziwei: ZiweiChart?
+    @Published private(set) var qimenInput: XL22QimenInput?
+    @Published private(set) var qimen: XL22QimenResult?
     @Published private(set) var error: String?
     @Published private(set) var busy = false
     private var generation = UUID()
@@ -36,7 +39,7 @@ import Foundation
     }
     func select(_ id: UUID?) async {
         let ticket=UUID();generation=ticket
-        owner=id;birth=nil;bazi=nil;error=nil;busy=id != nil
+        owner=id;birth=nil;bazi=nil;ziwei=nil;qimenInput=nil;qimen=nil;error=nil;busy=id != nil
         if let id { preferences.set(id.uuidString,forKey:selectionKey) } else { preferences.removeObject(forKey:selectionKey) }
         guard let id else { busy=false;return }
         defer { if generation==ticket {busy=false} }
@@ -44,7 +47,11 @@ import Foundation
             let row=try await store.birth(owner:id)
             guard generation==ticket else {return}
             birth=row
-            if let row { bazi=Self.compute(row) }
+            if let row { bazi=Self.compute(row);ziwei=ZiweiEngine.chart(clock:row.clock,gender:row.gender,longitude:row.longitude) }
+            let q=try await store.qimenInput(owner:id)
+            guard generation==ticket else{return}
+            qimenInput=q
+            if let q {qimen=XL22QimenResult.compute(q)}
         } catch {if generation==ticket {self.error=error.localizedDescription}}
     }
     func create(name:String) async -> Bool {
@@ -59,6 +66,16 @@ import Foundation
             guard ticket==generation,owner==row.owner else {return false}
             await select(row.owner);return true
         } catch { if ticket==generation {self.error=error.localizedDescription};return false }
+    }
+    func saveQimen(_ row:XL22QimenInput) async ->Bool{
+        guard row.owner==owner,row.valid else{return false}
+        let ticket=generation
+        guard let result=XL22QimenResult.compute(row) else{self.error="此时间未取得有效奇门盘";return false}
+        do{
+            try await store.saveQimen(row,owner:row.owner)
+            guard ticket==generation,owner==row.owner else{return false}
+            qimenInput=row;qimen=result;self.error=nil;return true
+        }catch{if ticket==generation{self.error=error.localizedDescription};return false}
     }
     static func compute(_ row:XL22Birth) -> BaziChart {
         BaziEngine.paipan(clock:row.clock,gender:row.gender,longitude:row.longitude)

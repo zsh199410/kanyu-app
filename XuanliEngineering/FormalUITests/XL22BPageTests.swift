@@ -1,0 +1,17 @@
+import XCTest
+final class XL22BPageTests:XCTestCase{
+    override func setUp(){continueAfterFailure=false}
+    func testBZiweiAndQimen(){
+        let app=XCUIApplication();app.launchArguments=["--xl22-ui-test","--xl22-reset"];app.launch()
+        let edit=app.buttons["xl22.edit"];XCTAssertTrue(edit.waitForExistence(timeout:15));edit.tap()
+        let name=app.textFields["xl22.name"];XCTAssertTrue(name.waitForExistence(timeout:5));name.tap();name.typeText("Audit B");app.buttons["xl22.create"].tap()
+        let clock=app.textFields["xl22.clock"];XCTAssertTrue(clock.waitForExistence(timeout:10));clock.tap();clock.typeText("1990-01-01 12:00");app.buttons["xl22.save"].tap()
+        XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
+        app.buttons["紫微"].tap()
+        XCTAssertTrue(app.staticTexts["xl22.ziwei.receipt"].waitForExistence(timeout:15));shot(app,"B-ziwei")
+        app.buttons["奇门"].tap()
+        let run=app.buttons["xl22.qimen.calculate"];XCTAssertTrue(run.waitForExistence(timeout:10));if !run.isHittable{app.swipeUp()};run.tap()
+        let receipt=app.staticTexts["xl22.qimen.receipt"];XCTAssertTrue(receipt.waitForExistence(timeout:15));if !receipt.isHittable{app.swipeUp()};shot(app,"B-qimen")
+    }
+    private func shot(_ app:XCUIApplication,_ name:String){let a=XCTAttachment(screenshot:app.screenshot());a.name=name;a.lifetime = .keepAlways;add(a)}
+}

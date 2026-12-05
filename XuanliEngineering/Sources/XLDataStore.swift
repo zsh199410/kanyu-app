@@ -171,3 +171,33 @@ extension XLDataStore {
         try write(row, to: birthURL(owner))
     }
 }
+
+ 
+struct XL22QimenInput:Codable,Equatable {
+    let owner:UUID
+    let clock:Date
+    let longitude:Double?
+    let method:String
+    let jigong:String
+    let angan:Bool
+    var valid:Bool {
+        var cal=Calendar(identifier:.gregorian);cal.timeZone=TimeZone(secondsFromGMT:28800)!
+        return clock.timeIntervalSince1970.isFinite && (1901...2098).contains(cal.component(.year,from:clock))
+            && (longitude.map{$0.isFinite && (-180...180).contains($0)} ?? true)
+            && ["chaibu","zhiyun","rijia"].contains(method)
+            && ["kun2","gen8","yanggen_yinkun","yangkun_yingen"].contains(jigong)
+    }
+}
+extension XLDataStore {
+    private func qimenURL(_ owner:UUID)->URL {root.appendingPathComponent("qimen-"+owner.uuidString+".json")}
+    func qimenInput(owner:UUID)throws->XL22QimenInput?{
+        try requireOwner(owner)
+        let row=try read(Optional<XL22QimenInput>.self,from:qimenURL(owner),empty:nil)
+        if let row,row.owner != owner || !row.valid {throw XLDataError.corrupt}
+        return row
+    }
+    func saveQimen(_ row:XL22QimenInput,owner:UUID)throws{
+        try requireOwner(owner);guard row.owner==owner,row.valid else{throw XLDataError.invalidRecord}
+        _=try qimenInput(owner:owner);try write(row,to:qimenURL(owner))
+    }
+}
