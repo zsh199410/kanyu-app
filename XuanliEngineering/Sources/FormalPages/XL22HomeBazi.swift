@@ -31,9 +31,9 @@ struct XL22Home:View {
                 }.frame(maxWidth:.infinity,alignment:.leading)
             }
             HStack(spacing:5){
-                XL14Action("紫微",symbol:"star.circle",page:.home){select(.ziwei)}.accessibilityIdentifier("xl22.tile.ziwei")
-                XL14Action("奇门",symbol:"square.grid.3x3",page:.home){select(.qimen)}.accessibilityIdentifier("xl22.tile.qimen")
-                XL14Action("堪舆",symbol:"location.north",page:.home){select(.fengshui)}.accessibilityIdentifier("xl22.tile.fengshui")
+                XL14Action("紫微命盘",symbol:"star.circle",page:.home){select(.ziwei)}.accessibilityIdentifier("xl22.tile.ziwei")
+                XL14Action("奇门起局",symbol:"square.grid.3x3",page:.home){select(.qimen)}.accessibilityIdentifier("xl22.tile.qimen")
+                XL14Action("堪舆定向",symbol:"location.north",page:.home){select(.fengshui)}.accessibilityIdentifier("xl22.tile.fengshui")
             }
             LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:3),spacing:7){
                 application("综合","四术资料","XL22HomeArt",.overview)
