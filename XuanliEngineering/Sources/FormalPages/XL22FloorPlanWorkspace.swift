@@ -3,24 +3,22 @@ import PhotosUI
 import UIKit
 import ImageIO
 
-// Session-local drawing surface. Palace assignment is manual, not inferred from pixels.
+// Explicit local save/restore. Palace assignment is manual, not inferred from pixels.
 struct XL22FloorPlanWorkspace:View {
     let owner:UUID
     let result:XL22KanyuResult
+    let store:XLDataStore
     @State private var expanded=false
     @State private var picked:PhotosPickerItem?
     @State private var image:UIImage?
-    @State private var marks:[Mark]=[]
+    @State private var marks:[XL22FloorMark]=[]
     @State private var scene="住宅"
     @State private var room="大门"
     @State private var palace="中"
     @State private var status=""
-    private struct Mark:Identifiable {
-        let id=UUID()
-        let point:CGPoint
-        let room:String
-        let palace:String
-    }
+    @State private var saving=false
+    @State private var confirmDelete=false
+    @State private var ready=false
     var body:some View{
         XL14Glass(page:.fengshui){
             DisclosureGroup("户型与场景工作台",isExpanded:$expanded){
@@ -30,17 +28,21 @@ struct XL22FloorPlanWorkspace:View {
                     }.accessibilityIdentifier("xl22.kanyu.scene")
                     PhotosPicker(selection:$picked,matching:.images){Label("导入户型图片",systemImage:"photo")}
                         .accessibilityIdentifier("xl22.kanyu.floorplan.import")
-                    Text("图片仅在本次工作台会话内处理；不上传、不自动识别墙体或方位。").font(.caption2)
+                    Text("手动保存到当前命主本地档案；不上传、不自动识别墙体或方位。").font(.caption2)
                     if let image {
                         canvas(image)
                         controls
                     }
                     if !status.isEmpty{Text(status).font(.caption)}
                     sceneDetails
+                    saveControls
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
             }.accessibilityIdentifier("xl22.kanyu.floorplan")
         }.task(id:picked){await loadImage()}
-         .onChange(of:scene){_,_ in marks=[]}
+         .task{await restorePlan()}
+         .confirmationDialog("删除当前命主已保存的户型方案？",isPresented:$confirmDelete){
+             Button("删除方案",role:.destructive){Task{await deletePlan()}}
+         }
     }
     private func canvas(_ picture:UIImage)->some View{
         GeometryReader{g in
@@ -51,13 +53,13 @@ struct XL22FloorPlanWorkspace:View {
                     guard w>0,h>0,marks.count<30 else{return}
                     let x=max(0,min(1,value.location.x/w))
                     let y=max(0,min(1,value.location.y/h))
-                    marks.append(Mark(point:CGPoint(x:x,y:y),room:room,palace:palace))
+                    marks.append(XL22FloorMark(id:UUID(),x:Double(x),y:Double(y),room:room,palace:palace))
                 })
                 ForEach(marks){mark in
                     Text(mark.room+"·"+mark.palace).font(.caption2.weight(.semibold))
                         .padding(4).background(XL14Palette.ivory,in:Capsule())
                         .foregroundStyle(XL14Palette.jade)
-                        .position(x:mark.point.x*w,y:mark.point.y*h)
+                        .position(x:CGFloat(mark.x)*w,y:CGFloat(mark.y)*h)
                         .allowsHitTesting(false)
                 }
             }.clipped()
@@ -92,6 +94,45 @@ struct XL22FloorPlanWorkspace:View {
     private func starText(_ p:String)->String{
         guard let base=result.chart.base[p],let m=result.chart.mtn[p],let f=result.chart.face[p] else{return "未取得飞星"}
         return "运 "+String(base)+" 山 "+String(m)+" 向 "+String(f)+" · "+(result.eight[p] ?? "无八宅项")
+    }
+    private var saveControls:some View{
+        HStack{
+            Button("保存方案"){Task{await savePlan()}}.disabled(!ready || saving)
+                .accessibilityIdentifier("xl22.kanyu.floorplan.save")
+            Spacer()
+            Button("删除已存方案",role:.destructive){confirmDelete=true}.disabled(!ready || saving)
+        }.font(.subheadline)
+    }
+    @MainActor private func restorePlan()async{
+        ready=false
+        defer{ready=true}
+        do{
+            guard let saved=try await store.floorPlan(owner:owner),!Task.isCancelled else{return}
+            guard saved.input==result.input else{
+                status="已存方案对应不同坐向，请先恢复原坐向或明确保存新方案";return
+            }
+            if let bytes=saved.image{
+                guard let restored=UIImage(data:bytes) else{status="已存图片损坏";return}
+                image=restored
+            }
+            scene=saved.scene;marks=saved.marks
+            status="已恢复本地户型方案"
+        }catch{status="恢复失败："+error.localizedDescription}
+    }
+    @MainActor private func savePlan()async{
+        guard ready,!saving else{return}
+        saving=true;defer{saving=false}
+        let bytes=image?.jpegData(compressionQuality:0.85)
+        if image != nil && bytes==nil{status="图片编码失败";return}
+        let row=XL22FloorPlan(owner:owner,input:result.input,scene:scene,image:bytes,marks:marks,updated:Date())
+        do{try await store.saveFloorPlan(row,owner:owner);status="方案已保存到当前命主本地档案"}
+        catch{status="保存失败："+error.localizedDescription}
+    }
+    @MainActor private func deletePlan()async{
+        guard ready,!saving else{return}
+        saving=true;defer{saving=false}
+        do{try await store.removeFloorPlan(owner:owner);image=nil;picked=nil;marks=[];status="已删除保存方案"}
+        catch{status="删除失败："+error.localizedDescription}
     }
     @MainActor private func loadImage()async{
         guard let item=picked else{return}
