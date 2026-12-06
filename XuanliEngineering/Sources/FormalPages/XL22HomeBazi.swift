@@ -70,8 +70,14 @@ struct XL22Home:View {
                 .background(Circle().fill(XL14Palette.gold))
                 .overlay {Circle().strokeBorder(XL14Palette.ivory,lineWidth:1)}
         }
+        // Preserve the existing jade/gold artwork but return to the locked
+        // reference's approximately 110px diameter on a 3x display.
+        // Scale the entire drawing, not only the center image, so the ring
+        // and trigrams cannot extend into the entrance card titles.
         .frame(width:78,height:78)
         .shadow(color:.black.opacity(0.24),radius:4,y:2)
+        .scaleEffect(36.0 / 78.0)
+        .frame(width:36,height:36)
     }
     private func tile(_ title:String,_ detail:String,_ artLabel:String,_ art:String,_ id:String,_ action:@escaping ()->Void)->some View{
         Button(action:action){
