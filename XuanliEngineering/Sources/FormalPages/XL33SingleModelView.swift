@@ -18,16 +18,17 @@ struct XL33SingleModelView:View {
                         .accessibilityIdentifier("xl33.model.name")
                     Text("Qwen3.5-2B · Q4_K_M").font(.subheadline)
                     Text("iPhone 16 Pro Max 专项适配")
-                    Text("尚未完成专业微调及真机验收，不能运行。")
+                    Text("原版模型＋离线知识库；无需等待微调。原生运行时及真机验收尚未完成。")
                         .font(.footnote).foregroundStyle(.secondary)
                         .accessibilityIdentifier("xl33.model.status")
                 }
                 Section("专业知识"){
                     Text("真实排盘由确定性引擎计算；AI 仅解释已验证的资料。")
-                    Text("古籍原文经来源审核后接入本地知识库。")
+                    Text("本地可检索已核验原文 "+String(XLClassicsSeed.entries.count)+" 条；待审核古籍不参与生成。")
+                    Text("离线检索可先使用，不依赖 GPU 或模型下载。")
                 }
                 Section("交付条件"){
-                    Text("训练成品、独立评测、GGUF 校验、原生运行时及真机测试通过后才允许安装。")
+                    Text("原版 GGUF 来源与完整性、知识库评测、原生运行时及真机测试仍须通过。微调不再阻塞首版。")
                         .font(.footnote)
                     Text("未就绪时不自动改用其他模型或联网服务。")
                         .font(.footnote)

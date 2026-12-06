@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "玄理阁 AI Pro",
-  "status": "selected_not_trained_not_installable",
+  "status": "original_model_plus_offline_rag_selected_runtime_unqualified",
   "user_visible_local_model_count": 1,
   "base": {
     "repository": "Qwen/Qwen3.5-2B",
@@ -28,7 +28,9 @@
     ],
     "draft_seed_not_release_data": true,
     "exclude_private_records": true,
-    "exclude_quarantined_corpus": true
+    "exclude_quarantined_corpus": true,
+    "required_for_initial_app_release": false,
+    "status": "deferred_until_after_app_delivery"
   },
   "deployment": {
     "format": "GGUF",
@@ -41,15 +43,24 @@
     "sha256": null,
     "bytes": null,
     "default_offline": true,
-    "old_models_engineering_only": true
+    "old_models_engineering_only": true,
+    "weights": "original_unmodified_base_quantized_to_Q4_K_M",
+    "original_gguf_artifact": null
   },
   "release_gate": [
-    "reviewed dataset and independent evaluation",
-    "adapter training receipts",
-    "merged model and GGUF conversion receipts",
-    "verified bytes and SHA256",
+    "verified original-model provenance, GGUF bytes and SHA256",
+    "reviewed local RAG sources and independent evaluation",
     "native engine compatibility and memory budget",
     "real device offline inference and lifecycle",
     "independent review"
-  ]
+  ],
+  "rag": {
+    "method": "offline_lexical_retrieval",
+    "approved_source_set": "XLClassicsSeed.entries",
+    "approved_original_excerpts": 3,
+    "quarantined_legacy_records": 569,
+    "domain_rules": "XL33LocalRAG, authored engineering constraints, not ancient citations",
+    "embedding_model": null,
+    "automatic_network_fallback": false
+  }
 }

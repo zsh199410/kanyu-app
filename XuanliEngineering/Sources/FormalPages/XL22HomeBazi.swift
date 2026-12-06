@@ -50,7 +50,7 @@ struct XL22Home:View {
                 quick("手相面相","hand.raised",.observation)
                 quick("设置","gearshape",.settings)
             }
-            Text(XLSystemInference.available ? "系统本地模型可用 · GGUF 正式接入待验" : "系统本地模型不可用 · 可管理本地模型文件")
+            Text("玄理阁 AI Pro · 离线知识检索 · 原版模型运行待验")
                 .font(.caption).foregroundStyle(.secondary)
             Text("传统文化研习 · 仅以已输入资料计算").font(.caption2).foregroundStyle(.secondary)
         }

@@ -2,6 +2,25 @@ import XCTest
 import PDFKit
 @testable import XuanliEngineering
 final class XL22FormalATests:XCTestCase{
+    func testOriginalModelOfflineRAGUsesOnlyReviewedSources() throws{
+        let chart="合成四柱：甲子 丙寅 戊辰 庚申"
+        let result=try XL33LocalRAG.prepare(question:"五行",chart:chart,title:"八字解读")
+        XCTAssertEqual(result.domain.rawValue,"八字")
+        XCTAssertFalse(result.sources.isEmpty)
+        XCTAssertTrue(result.sources.allSatisfy{source in XLClassicsSeed.entries.contains{ $0.id==source.id && $0.excerpt==source.excerpt && $0.title==source.title }})
+        XCTAssertTrue(result.prompt.contains(chart))
+        XCTAssertTrue(result.prompt.contains("工程解读规则（不是古籍引用）"))
+        XCTAssertNotNil(result.citationPlan)
+        let missing=try XL33LocalRAG.prepare(question:"zzqxxnonsense",chart:chart,title:"奇门事项")
+        XCTAssertTrue(missing.sources.isEmpty)
+        XCTAssertNil(missing.citationPlan)
+        XCTAssertTrue(missing.prompt.contains("不得生成古籍引用"))
+        XCTAssertTrue(missing.rules.contains{$0.contains("起局时间")})
+        XCTAssertThrowsError(try XL33LocalRAG.prepare(question:" ",chart:chart,title:"八字"))
+        XCTAssertThrowsError(try XL33LocalRAG.prepare(question:"五行",chart:String(repeating:"甲",count:4001),title:"八字"))
+        XCTAssertEqual(try XL33LocalRAG.prepare(question:"五行",chart:chart,title:"紫微斗数").domain.rawValue,"紫微")
+        XCTAssertEqual(try XL33LocalRAG.prepare(question:"五行",chart:chart,title:"堪舆户型").domain.rawValue,"堪舆")
+    }
     @MainActor func testOwnerIsolationAndRealBazi() async throws{
         let url=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer{try? FileManager.default.removeItem(at:url)}

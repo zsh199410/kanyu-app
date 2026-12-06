@@ -28,6 +28,11 @@ final class XL22IntegrationToolsTests:XCTestCase{
             for _ in 0..<7 where !item.isHittable{app.swipeUp()}
             XCTAssertTrue(item.isHittable,key);item.tap()
             XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout:10),key)
+            if key=="models"{
+                XCTAssertTrue(app.staticTexts["xl33.model.name"].waitForExistence(timeout:10))
+                XCTAssertTrue(app.staticTexts["xl33.model.status"].label.contains("无需等待微调"))
+                XCTAssertFalse(app.buttons["选择专项模型并运行真实推理"].exists)
+            }
             if key=="observation"{
                 let photo=app.descendants(matching:.any)["xl22.observation.import"].firstMatch
                 XCTAssertTrue(photo.waitForExistence(timeout:10))

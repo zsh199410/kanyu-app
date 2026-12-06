@@ -130,16 +130,37 @@ struct XL22AISheet: View {
     @State private var issue=""
     @State private var output=""
     @State private var work:Task<Void,Never>?
+    @State private var retrieved:[XLSource]=[]
+    @State private var rules:[String]=[]
+    private var engineeringMode:Bool{ProcessInfo.processInfo.arguments.contains("--xl33-model-engineering")}
     var body:some View {
         NavigationStack {
             Form {
                 Section("真实排盘摘要"){ Text(request.chart).textSelection(.enabled) }
                 Section("本地AI接口"){
-                    Text(XLSystemInference.available ? "系统本地模型可用；仅本地生成，不自动发送网络请求。" : "系统本地模型不可用；仍可生成提示词。自定义 GGUF 正式接入待验。").font(.footnote)
+                    Text("玄理阁 AI Pro · Qwen3.5-2B 原版。先使用离线资料检索；正式推理运行时尚未验收。").font(.footnote)
+                        .accessibilityIdentifier("xl33.rag.status")
                     TextField("输入问题",text:$question).disabled(work != nil)
-                    Button("生成本地提示词"){ do{prompt=try XLPrompt.build(question:question,chart:request.chart,sources:[]);issue=""}catch{issue=error.localizedDescription} }.disabled(work != nil)
-                    Button("开始系统本地解读"){generate()}.disabled(work != nil || !XLSystemInference.available || question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+                        .onChange(of:question){_,_ in prompt="";retrieved=[];rules=[];output="";issue=""}
+                    Button("生成本地提示词"){retrieve()}.disabled(work != nil || question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+                        .accessibilityIdentifier("xl33.rag.prepare")
+                    if engineeringMode{
+                        Button("工程验证：系统本地解读"){generate()}.disabled(work != nil || !XLSystemInference.available || question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+                    }
                     if work != nil {ProgressView("本地生成中");Button("取消"){work?.cancel()}}
+                    if !rules.isEmpty{
+                        Text("工程解读规则（非古籍引用）").font(.headline)
+                        ForEach(rules,id:\.self){Text($0).font(.caption)}
+                        Text("已匹配审核原文："+String(retrieved.count)+" 条").font(.caption)
+                            .accessibilityIdentifier("xl33.rag.receipt")
+                        ForEach(retrieved){source in
+                            VStack(alignment:.leading,spacing:4){
+                                Text(source.title).font(.headline)
+                                Text(source.excerpt).textSelection(.enabled)
+                                if let url=XLClassicsSeed.sourceURL(id:source.id){Link("原典出处",destination:url)}
+                            }
+                        }
+                    }
                     if !prompt.isEmpty {Text(prompt).textSelection(.enabled)}
                     if !output.isEmpty {Text(output).textSelection(.enabled)}
                     if !issue.isEmpty {Text(issue)}
@@ -148,8 +169,16 @@ struct XL22AISheet: View {
             .onDisappear{work?.cancel()}
         }
     }
+    @MainActor private func retrieve(){
+        prompt="";retrieved=[];rules=[];output="";issue=""
+        do{
+            let result=try XL33LocalRAG.prepare(question:question,chart:request.chart,title:request.title)
+            prompt=result.prompt;retrieved=result.sources;rules=result.rules
+            issue=result.sources.isEmpty ? "已生成资料提示词；未匹配审核原文，不生成古籍引用。":"已完成离线检索与提示词构建；尚未执行模型推理。"
+        }catch{issue=error.localizedDescription}
+    }
     @MainActor private func generate(){
-        guard work==nil,XLSystemInference.available else{return}
+        guard engineeringMode,work==nil,XLSystemInference.available else{return}
         let q=question,chart=request.chart
         output="";issue="正在本地生成"
         work=Task{@MainActor in
