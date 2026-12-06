@@ -1,0 +1,47 @@
+{
+  "status": "candidate_pending_locked_reference_visual_review",
+  "source_commit": "147ec03cbc0c0233ed7afee67a2727aa2729102c",
+  "note": "Reuse existing independent artwork verbatim, not full-screen captures. PNG IHDR checked; actual visual correspondence and rendered cropping remain unverified. Existing frozen artwork remains unchanged.",
+  "assets": [
+    {
+      "name": "XL22HomeCardBazi",
+      "source": "Resources/V3Art/lv_gemini_home_card_bazi.png",
+      "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardBazi.imageset/art.png",
+      "git_blob_sha": "39be199da7e350b0a34b29ebaacb2d82010867f3",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bit_depth": 8
+    },
+    {
+      "name": "XL22HomeCardOverview",
+      "source": "Resources/V3Art/lv_gemini_home_card_ziwei.png",
+      "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardOverview.imageset/art.png",
+      "git_blob_sha": "66f5d61f0a1aa62f034e59d84f3b2307c23efc27",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bit_depth": 8
+    },
+    {
+      "name": "XL22HomeCardAnnual",
+      "source": "Resources/V3Art/lv_gemini_home_fortune_sunrise.png",
+      "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardAnnual.imageset/art.png",
+      "git_blob_sha": "799bac326d24a98a27b2d50120c148c841755257",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bit_depth": 8
+    },
+    {
+      "name": "XL22HomeCardReading",
+      "source": "Resources/V3Art/lv_gemini_home_ai_sage.png",
+      "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardReading.imageset/art.png",
+      "git_blob_sha": "e8c1e8ce5ad18356bf7cc27f168cbae92302595f",
+      "width": 1024,
+      "height": 1024,
+      "color_type": 6,
+      "bit_depth": 8
+    }
+  ]
+}

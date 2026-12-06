@@ -7,12 +7,12 @@ struct XL22Home:View {
         VStack(spacing:12){
             // Locked home reference: native 2x2 entrance cards, then three
             // application cards and compact tools. Artwork remains independent
-            // of labels and data. Existing high-resolution art is provisional.
+            // of labels and data. Four distinct archived entry illustrations are candidates pending locked-reference visual review.
             LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
-                tile("核心排盘","八字 · 四柱排盘","排盘","XL22BaziArt","xl22.tile.bazi"){select(.bazi)}
-                tile("命盘总览","四柱格局 · 星曜分布","命盘","XL22ZiweiArt","xl22.home.overview"){open(.overview)}
-                tile("运势分析","大运 · 流年资料","运势","XL22HomeArt","xl22.home.annual"){open(.annual)}
-                tile("命理解读","性格特质 · 发展建议","解读","XL22QimenArt","xl22.home.interpretation"){open(.interpretation)}
+                tile("核心排盘","八字 · 四柱排盘","排盘","XL22HomeCardBazi","xl22.tile.bazi"){select(.bazi)}
+                tile("命盘总览","四柱格局 · 星曜分布","命盘","XL22HomeCardOverview","xl22.home.overview"){open(.overview)}
+                tile("运势分析","大运 · 流年资料","运势","XL22HomeCardAnnual","xl22.home.annual"){open(.annual)}
+                tile("命理解读","性格特质 · 发展建议","解读","XL22HomeCardReading","xl22.home.interpretation"){open(.interpretation)}
             }.overlay(alignment:.center){
                 Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46)
                     .padding(4).background(Circle().fill(XL14Palette.ivory))
