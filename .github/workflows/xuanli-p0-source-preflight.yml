@@ -1,0 +1,66 @@
+name: Xuanli P0 independent source preflight
+on:
+  push:
+    branches: [gpt/xuanli-five-page-integration-20261206]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen engine and artwork contracts
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/FormalReview/verify_sources.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          old = Path("Sources/InterpretModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest() == "bb9df503ce0800056f98125547d9e0db679d30c5", "Legacy Bazi reference drift"
+          lines = old.decode("utf-8").splitlines()
+          port = Path("XuanliEngineering/Sources/FormalPages/XL22HomeBazi.swift").read_text()
+          for lo, hi in [(101,168),(419,537),(398,419)]:
+              assert "\n".join(lines[lo:hi]) in port, f"Legacy Bazi port drift {lo+1}-{hi}"
+          zw = Path("Sources/ZhuanwangModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(zw)).encode()+b"\0"+zw).hexdigest() == "fa1c9fb11b4b99b998247b2567678fb97d9abe1e", "Original Zhuanwang source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22ZhuanwangLegacy.swift").read_bytes() == zw, "Zhuanwang port drift"
+          topic = Path("XuanliEngineering/Sources/FormalPages/XL22BaziLegacyTopics.swift").read_text()
+          year = Path("Sources/YearlyModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(year)).encode()+b"\0"+year).hexdigest() == "274699ad576444b63d2ba72fba4d765f1ad6b4e6", "Original YearEngine source drift"
+          assert "\n".join(year.decode("utf-8").splitlines()[6:77]) in topic, "YearEngine port drift"
+          assert "\n".join(lines[6:28]) in topic, "InterpretItem port drift"
+          assert "\n".join(lines[1218:]).rstrip() in topic, "Legacy topic source drift"
+          detector = Path("XuanliEngineering/Round31/G/Sources/VisibleObservation.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(detector)).encode()+b"\0"+detector).hexdigest() == "b1e1fca7f174bb26204c7dd2eb3e52d0f337ec85", "Observation source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22VisibleObservation.swift").read_bytes()==detector, "Observation port drift"
+          native = Path("XuanliEngineering/NativeGGUF/AppleHarness/Sources/NativeSession.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(native)).encode()+b"\0"+native).hexdigest()=="d8271227af967055804936ef0145900e14cec482", "Native session source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22NativeGGUFSession.swift").read_bytes()==b"#if canImport(XLNativeGGUF)\n"+native+b"#endif\n", "Native session port drift"
+          print("Legacy Bazi function/table source parity verified")
+          PY
+      - name: Parse Swift source and test syntax independently of macOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLPreflightEvidence"
+          mkdir -p "$E"
+          git rev-parse HEAD | tee "$E/source-commit.txt"
+          command -v swiftc
+          swiftc --version | tee "$E/swift-version.txt"
+          count=0
+          while IFS= read -r -d '' file; do
+            echo "PARSE $file" | tee -a "$E/parse.log"
+            swiftc -frontend -parse -swift-version 5 "$file" 2>&1 | tee -a "$E/parse.log"
+            count=$((count+1))
+          done < <(find XuanliEngineering/Sources XuanliEngineering/Tests XuanliEngineering/FormalUITests -type f -name '*.swift' -print0 | sort -z)
+          test "$count" -gt 0
+          printf 'SWIFT_SYNTAX_ONLY %s files parsed; not iOS compilation, UI tests, or release approval.\n' "$count" | tee "$E/STATUS.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-p0-source-preflight-evidence
+          path: XLPreflightEvidence/
+          if-no-files-found: warn
