@@ -3,12 +3,13 @@ import SwiftUI
 // Independent service bench; no FormalPages wiring until Round27 acceptance.
 struct XL31PublicationView:View {
     let store:XLDataStore
+    let navigationTitleText:String
     @State private var profiles:[XLProfile]=[]
     @State private var selected:UUID?
     @State private var files:XL31PublicationFiles?
     @State private var status="请选择已有且已保存生辰的档案"
     @State private var busy=false
-    init(store:XLDataStore,initialOwner:UUID?=nil){self.store=store;_selected=State(initialValue:initialOwner)}
+    init(store:XLDataStore,initialOwner:UUID?=nil,navigationTitleText:String="命书与海报验证"){self.store=store;self.navigationTitleText=navigationTitleText;_selected=State(initialValue:initialOwner)}
     var body:some View{
         Form{
             Section("专业出版候选"){
@@ -29,7 +30,7 @@ struct XL31PublicationView:View {
                     ShareLink(item:files.manifest){Label("分享内容与归属清单",systemImage:"list.bullet.rectangle")}
                 }
             }
-        }.navigationTitle("命书与海报验证")
+        }.navigationTitle(navigationTitleText)
         .task{do{profiles=try await store.profiles()}catch{status=error.localizedDescription}}
         .onChange(of:selected){_,_ in files=nil;status="请确认当前人物后生成"}
     }
