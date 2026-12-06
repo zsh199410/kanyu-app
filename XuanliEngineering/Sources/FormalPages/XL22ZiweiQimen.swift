@@ -100,6 +100,7 @@ struct XL22Ziwei:View {
             XL14Action("AI智能解读入口",symbol:"sparkles",page:.ziwei){
                 ai(XL22AIRequest(owner:owner,title:"紫微解读",chart:summary(chart)))
             }
+            XL22ChartReport(owner:owner,title:"紫微斗数资料报告",page:.ziwei,rows:reportRows(chart))
             Text("排盘依据：当前命主 · 天纪三合").font(.caption2)
                 .accessibilityIdentifier("xl22.ziwei.end")
         }
@@ -261,6 +262,15 @@ struct XL22Ziwei:View {
             }
         }
     }
+    private func reportRows(_ chart:ZiweiChart)->[String]{
+        var rows=[summary(chart),"本命十二宫及主辅星"]
+        for p in chart.palaces {
+            let stars=p.majors.map{starText($0.star,$0.mutagen)}+p.minors.map{starText($0.star,$0.mutagen)}
+            rows.append(p.name+" "+String(ZiweiCore.DZ[p.branch])+" · "+(stars.isEmpty ? "无表列星曜":stars.joined(separator:"、")))
+            rows.append("大限 "+p.decadal.map(String.init).joined(separator:"—"))
+        }
+        return rows
+    }
     private func summary(_ chart:ZiweiChart)->String {
         let lines=chart.palaces.map { p -> String in
             let main=p.majors.map{$0.star}.joined(separator:"、")
@@ -353,6 +363,7 @@ struct XL22Qimen:View {
             XL14Action("AI解读入口",symbol:"sparkles",page:.qimen){
                 ai(XL22AIRequest(owner:owner,title:"奇门解读",chart:summary(result)))
             }
+            XL22ChartReport(owner:owner,title:"奇门九宫资料报告",page:.qimen,rows:[summary(result)])
             Text("排盘依据：当前命主 · 起局参数").font(.caption2)
                 .accessibilityIdentifier("xl22.qimen.end")
         }
