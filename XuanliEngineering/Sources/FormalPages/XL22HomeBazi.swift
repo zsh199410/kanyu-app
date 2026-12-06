@@ -215,19 +215,73 @@ private struct XL22BaziSectionContent:View{
         }
     }
     private var decades:some View{
-        XL14Glass(page:.bazi){
-            VStack(alignment:.leading,spacing:8){
-                XL22SectionTitle(title:"大运",page:.bazi)
-                Text(c.qiyunDirection+" · 起运 "+c.qiyunDate).font(.caption)
-                ScrollView(.horizontal,showsIndicators:false){HStack(spacing:6){ForEach(c.dayunGanZhi.indices,id:\.self){i in VStack{Text(c.dayunGanZhi[i]).font(.headline);Text(String(c.dayunStartYear(i))).font(.caption2)}.padding(8).background(RoundedRectangle(cornerRadius:8).strokeBorder(XL14Palette.gold.opacity(0.7)))}}}
-            }
-        }
+        XL22BaziDecades(chart:c)
     }
     private var chartData:some View{
         XL14Glass(page:.bazi){VStack(alignment:.leading,spacing:5){XL22SectionTitle(title:"命局资料",page:.bazi);Text("胎元 "+c.taiYuan+" · 胎息 "+c.taiXi);Text("命宫 "+c.mingGong+" · 身宫 "+c.shenGong);Text(c.prevJieQiText+" · "+c.nextJieQiText).font(.caption);Text(c.nextJieQiGapText).font(.caption)}.frame(maxWidth:.infinity,alignment:.leading)}
     }
 }
 
+
+private struct XL22BaziDecades:View {
+    let chart:BaziChart
+    @State private var index=0
+    private var activeIndex:Int? {
+        chart.dayunGanZhi.indices.contains(index) ? index : nil
+    }
+    var body:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"大运流年",page:.bazi)
+                Text(chart.qiyunDirection+" · 起运 "+chart.qiyunDate).font(.caption)
+                strip
+                if let i=activeIndex {XL22BaziDecadeDetail(chart:chart,index:i)}
+                Text("按旧版大运起始年份显示十年区间；公历年份干支为年度参考，不代替立春瞬时排盘。").font(.caption2)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var strip:some View{
+        ScrollView(.horizontal,showsIndicators:false){
+            HStack(spacing:6){
+                ForEach(chart.dayunGanZhi.indices,id:\.self){i in
+                    Button{index=i}label:{
+                        VStack(spacing:4){
+                            Text(chart.dayunGanZhi[i]).font(.headline)
+                            Text(String(chart.dayunStartYear(i))).font(.caption2)
+                        }.padding(8)
+                        .frame(minHeight:44)
+                        .background(index==i ? XL14Palette.jade.opacity(0.18):XL14Palette.ivory,in:RoundedRectangle(cornerRadius:8))
+                        .overlay{RoundedRectangle(cornerRadius:8).strokeBorder(XL14Palette.gold,lineWidth:index==i ? 1.8:0.7)}
+                    }.buttonStyle(.plain).accessibilityAddTraits(index==i ? .isSelected:[])
+                    .accessibilityIdentifier("xl22.bazi.decade."+String(i))
+                }
+            }
+        }.accessibilityIdentifier("xl22.bazi.decades")
+    }
+}
+private struct XL22BaziDecadeDetail:View{
+    let chart:BaziChart
+    let index:Int
+    private var start:Int{chart.dayunStartYear(index)}
+    private var years:[Int]{Array(start..<(start+10))}
+    var body:some View{
+        VStack(alignment:.leading,spacing:6){
+            Text(chart.dayunGanZhi[index]+"大运 · "+String(start)+"—"+String(start+9)).font(.headline)
+                .accessibilityIdentifier("xl22.bazi.decade.receipt")
+            Text("运干喜忌初判："+XL22BaziLegacyReading.dayunMark(chart:chart,index:index)).font(.caption)
+            ForEach(years,id:\.self){year in
+                let gz=BaziChart.yearGanZhi(year)
+                let ss=BaziTables.shiShen(day:chart.rizhu.first!,stem:gz.first!)
+                HStack{
+                    Text(String(year)+" 年")
+                    Spacer()
+                    Text(gz)
+                    Text(ss)
+                }.font(.caption).accessibilityIdentifier("xl22.bazi.decade.year."+String(year))
+            }
+        }.frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
 private struct XL22BaziSummary:View{
     let chart:BaziChart
     private var rows:[(String,String)]{
