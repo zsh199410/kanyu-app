@@ -628,13 +628,13 @@ private struct XL22ZiweiWorkbench:View {
     private var relatedPalaces:some View{
         let b=chart.palaces[index].branch
         let branches=[b,(b+4)%12,(b+8)%12,(b+6)%12]
-        return VStack(alignment:.leading,spacing:5){
-            Text("本宫、三方、对宫").font(.headline)
-            ForEach(branches,id:\.self){i in
-                let p=chart.palaces[i]
-                Text(p.name+" "+String(ZiweiCore.DZ[i])+" · "+(p.majors.isEmpty ? "无主星":p.majors.map{$0.star}.joined(separator:"、"))).font(.caption)
-            }
+        let rows:[String]=branches.map{i in
+            let p=chart.palaces[i]
+            let stars=p.majors.map{$0.star}.joined(separator:"、")
+            let label=stars.isEmpty ? "无主星":stars
+            return "\(p.name) \(ZiweiCore.DZ[i]) · \(label)"
         }
+        return XL22WorkbenchRows(title:"本宫、三方、对宫",rows:rows)
     }
     private var transformations:some View{
         let fly=ZiweiCore.flyFrom(chart,branch:chart.palaces[index].branch)
@@ -652,26 +652,59 @@ private struct XL22QimenWorkbench:View {
     var body:some View{
         XL14Glass(page:.qimen){
             DisclosureGroup("九宫专项工作台",isExpanded:$expanded){
-                VStack(alignment:.leading,spacing:10){
-                    Picker("宫位",selection:Binding(get:{current},set:{selected=$0})){
-                        ForEach(result.slots){slot in Text(slot.title).tag(slot.id)}
-                    }.accessibilityIdentifier("xl22.qimen.workbench.palace")
-                    if let slot=result.slots.first(where:{$0.id==current}){
-                        Text(slot.title+" · 宫位资料").font(.headline).accessibilityIdentifier("xl22.qimen.workbench.receipt")
-                        Text("九星 "+(slot.star ?? "未列")+" · 八门 "+(slot.door ?? "未列")).font(.caption)
-                        Text("八神 "+(slot.god ?? "本盘未列")+" · 干支 "+(slot.stems ?? "未列")).font(.caption)
-                    }
-                    if case .hour(let chart)=result,let i=Int(current),let p=chart.palaces[i]{XL22QimenDetail(index:i,palace:p)}
-                    Text("全局九宫资料").font(.headline)
-                    ForEach(result.slots){slot in
-                        VStack(alignment:.leading,spacing:3){
-                            Text(slot.title).font(.subheadline.weight(.semibold))
-                            Text([slot.star,slot.door,slot.god,slot.stems].compactMap{$0}.joined(separator:" · ")).font(.caption)
-                        }.frame(maxWidth:.infinity,alignment:.leading)
-                    }
-                    Text("日家盘不套用时家盘四害或值符值使；仅展示该定局法的实际字段。").font(.caption2)
-                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
+                workspaceContent
             }.accessibilityIdentifier("xl22.qimen.workbench")
         }
+    }
+    private var workspaceContent:some View{
+        VStack(alignment:.leading,spacing:10){
+            palacePicker
+            selectedSummary
+            selectedDetail
+            XL22WorkbenchRows(title:"全局九宫资料",rows:allRows)
+            Text("日家盘不套用时家盘四害或值符值使；仅展示该定局法的实际字段。").font(.caption2)
+        }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
+    }
+    private var palacePicker:some View{
+        let choice=Binding<String>(get:{current},set:{selected=$0})
+        return Picker("宫位",selection:choice){
+            ForEach(result.slots){slot in Text(slot.title).tag(slot.id)}
+        }.accessibilityIdentifier("xl22.qimen.workbench.palace")
+    }
+    @ViewBuilder private var selectedSummary:some View{
+        if let slot=result.slots.first(where:{$0.id==current}){
+            let star=slot.star ?? "未列"
+            let door=slot.door ?? "未列"
+            let god=slot.god ?? "本盘未列"
+            let stems=slot.stems ?? "未列"
+            VStack(alignment:.leading,spacing:4){
+                Text(slot.title+" · 宫位资料").font(.headline).accessibilityIdentifier("xl22.qimen.workbench.receipt")
+                Text("九星 \(star) · 八门 \(door)").font(.caption)
+                Text("八神 \(god) · 干支 \(stems)").font(.caption)
+            }
+        }
+    }
+    @ViewBuilder private var selectedDetail:some View{
+        if case .hour(let chart)=result,let i=Int(current),let p=chart.palaces[i]{
+            XL22QimenDetail(index:i,palace:p)
+        }
+    }
+    private var allRows:[String]{
+        result.slots.map{slot in
+            let detail=[slot.star,slot.door,slot.god,slot.stems].compactMap{$0}.joined(separator:" · ")
+            return slot.title+" · "+detail
+        }
+    }
+
+}
+
+private struct XL22WorkbenchRows:View {
+    let title:String
+    let rows:[String]
+    var body:some View{
+        VStack(alignment:.leading,spacing:5){
+            Text(title).font(.headline)
+            ForEach(rows.indices,id:\.self){i in Text(rows[i]).font(.caption)}
+        }.frame(maxWidth:.infinity,alignment:.leading)
     }
 }
