@@ -167,10 +167,11 @@ def metrics(rows,keys,arm,years):
             "specific_claim_full_hits":specificity,"legacy_R9b_denominator":legacy_specificity,
             "coverage":dict(coverage),"per_case_strict":per}
 def evaluate(doc,pred,key,locked_prediction_sha):
-    cases=validate_inputs(doc);keys=validate_reveal(doc,key)
+    cases=validate_inputs(doc)
     require(hex64(locked_prediction_sha) and digest(pred)==locked_prediction_sha,"prediction receipt must match separately locked hash")
     require(pred["schema"]=="G14-predictions-1" and pred["input_sha256"]==digest(doc) and pred["custodian_commitment"]==doc["custodian_commitment"],"prediction/input mismatch")
     require(pred["source_sha256"]==verify_sources(),"prediction source drift")
+    keys=validate_reveal(doc,key)
     # Recompute from inputs only; detects edited prediction rows.
     require(pred==predict(doc),"prediction mismatch")
     rows=pred["rows"];years={c["id"]:c["target_year"] for c in cases}
