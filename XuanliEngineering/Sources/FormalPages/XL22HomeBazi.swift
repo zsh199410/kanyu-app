@@ -108,64 +108,145 @@ struct XL22Bazi:View {
     @ObservedObject var model:XL22Model
     let edit:()->Void;let ai:(XL22AIRequest)->Void
     @State private var mode:XL22BaziMode = .complete
+    @State private var section:XL22BaziSection = .chart
     var body:some View{
-        if let c=model.bazi,let owner=model.owner{
+        if let chart=model.bazi,let owner=model.owner{
             VStack(spacing:12){
-                HStack(spacing:5){
-                    ForEach(XL22BaziMode.allCases,id:\.self){item in
-                        XL14Action(item.rawValue,symbol:item == .plain ? "text.bubble":"book.closed",page:.bazi,selected:mode == item){mode=item}
-                            .accessibilityLabel(item.rawValue)
-                    }
-                }
+                XL22BaziSummary(chart:chart)
+                modeControl
                 if mode == .plain {
-                    XL22BaziPlain(chart:c)
+                    XL22BaziPlain(chart:chart)
+                } else if mode == .professional {
+                    XL22BaziProfessional(chart:chart)
                 } else {
-                    if mode == .professional {XL22BaziProfessional(chart:c)}
-                XL14Glass(page:.bazi){
-                    VStack(alignment:.leading,spacing:8){
-                        XL22SectionTitle(title:"八字排盘",page:.bazi)
-                        Text(c.lunarText).font(.caption)
-                        Text("钟表时间 "+XL22Model.clockText(c.birthDate)).font(.caption2)
-                        if let d=c.trueSolarDate{Text("真太阳时 "+XL22Model.clockText(d)).font(.caption2)}
-                        HStack(alignment:.top,spacing:4){
-                            ForEach(0..<4,id:\.self){i in
-                                VStack(spacing:5){
-                                    Text(["年柱","月柱","日柱","时柱"][i]).font(.caption2)
-                                    Text(c.stemShiShen[i]).font(.caption2)
-                                    Text(c.pillars[i]).font(.custom("NotoSerifCJKsc-SemiBold",size:27,relativeTo:.title2)).foregroundStyle(XL14Palette.jade)
-                                    Text(c.hideGan[i].joined(separator:" ")).font(.caption2)
-                                    Text(c.diShi[i]).font(.caption2)
-                                    Text(c.naYin[i]).font(.caption2)
-                                }.frame(maxWidth:.infinity).padding(.vertical,6).background(RoundedRectangle(cornerRadius:6).fill(XL14Palette.ivory.opacity(0.65)))
-                            }
-                        }.accessibilityIdentifier("xl22.bazi.pillars")
-                        Text(c.pillars.joined(separator:" ")).font(.caption).accessibilityIdentifier("xl22.bazi.receipt")
-                    }
+                    sectionControl
+                    XL22BaziSectionContent(c:chart,section:section)
                 }
-                XL14Glass(page:.bazi){
-                    VStack(alignment:.leading,spacing:9){
-                        XL22SectionTitle(title:"五行分布",page:.bazi)
-                        HStack{
-                            XL22FiveElements(values:c.wuxingPercents).frame(width:112,height:112)
-                            VStack(alignment:.leading,spacing:4){ForEach(0..<5,id:\.self){i in HStack{Circle().fill(XL22FiveElements.colors[i]).frame(width:8,height:8);Text(["木","火","土","金","水"][i]);Spacer();Text(c.wuxingPercents[i],format:.number.precision(.fractionLength(1))) + Text("%")}.font(.caption)}}
-                        }
-                        Text("日主 "+c.rizhu+" · 旬空 "+c.xunKong).font(.headline)
-                        Text("五行占比不等于身强弱评分；未接入独立强弱引擎，不展示虚构分数。").font(.caption2)
-                    }
-                }
-                XL14Glass(page:.bazi){
-                    VStack(alignment:.leading,spacing:8){
-                        XL22SectionTitle(title:"大运",page:.bazi)
-                        Text(c.qiyunDirection+" · 起运 "+c.qiyunDate).font(.caption)
-                        ScrollView(.horizontal,showsIndicators:false){HStack(spacing:6){ForEach(c.dayunGanZhi.indices,id:\.self){i in VStack{Text(c.dayunGanZhi[i]).font(.headline);Text(String(c.dayunStartYear(i))).font(.caption2)}.padding(8).background(RoundedRectangle(cornerRadius:8).strokeBorder(XL14Palette.gold.opacity(0.7)))}}}
-                    }
-                }
-                XL14Glass(page:.bazi){VStack(alignment:.leading,spacing:5){XL22SectionTitle(title:"命局资料",page:.bazi);Text("胎元 "+c.taiYuan+" · 胎息 "+c.taiXi);Text("命宫 "+c.mingGong+" · 身宫 "+c.shenGong);Text(c.prevJieQiText+" · "+c.nextJieQiText).font(.caption);Text(c.nextJieQiGapText).font(.caption)}.frame(maxWidth:.infinity,alignment:.leading)}
-                    if mode == .complete {XL22BaziProfessional(chart:c)}
-                }
-                XL14Action("生成本地AI提示词",symbol:"sparkles",page:.bazi){ai(XL22AIRequest(owner:owner,title:"八字解读",chart:"四柱 "+c.pillars.joined(separator:" ")+"；日主 "+c.rizhu+"；五行 "+c.wuxingPercents.map{String(format:"%.1f",$0)}.joined(separator:"/")+"；大运 "+c.dayunGanZhi.joined(separator:" ")))}
+                aiButton(chart,owner:owner)
             }
         }else{XL14Notice(title:"完善出生资料",message:"无出生资料不生成命盘。",icon:"person.crop.circle",page:.bazi,retry:edit)}
+    }
+    private var modeControl:some View{
+        HStack(spacing:5){
+            ForEach(XL22BaziMode.allCases,id:\.self){item in
+                XL14Action(item.rawValue,symbol:item == .plain ? "text.bubble":"book.closed",page:.bazi,selected:mode == item){
+                    mode=item
+                    if item == .complete{section = .chart}
+                }.accessibilityLabel(item.rawValue)
+            }
+        }
+    }
+    private var sectionControl:some View{
+        ScrollView(.horizontal,showsIndicators:false){
+            HStack(spacing:6){
+                ForEach(XL22BaziSection.allCases,id:\.self){item in
+                    Button{section=item}label:{
+                        Text(item.rawValue).font(.caption.weight(.semibold)).padding(.horizontal,10).frame(minHeight:44)
+                            .foregroundStyle(section == item ? XL14Palette.ivory:XL14Palette.jade)
+                            .background(section == item ? XL14Palette.jade:XL14Palette.ivory,in:Capsule())
+                            .overlay{Capsule().strokeBorder(XL14Palette.gold,lineWidth:0.8)}
+                    }.buttonStyle(.plain).accessibilityAddTraits(section == item ? .isSelected:[])
+                    .accessibilityIdentifier("xl22.bazi.section."+item.key)
+                }
+            }
+        }
+    }
+    private func aiButton(_ c:BaziChart,owner:UUID)->some View{
+        let distribution=c.wuxingPercents.map{String(format:"%.1f",$0)}.joined(separator:"/")
+        let text="四柱 "+c.pillars.joined(separator:" ")+"；日主 "+c.rizhu+"；五行 "+distribution+"；大运 "+c.dayunGanZhi.joined(separator:" ")
+        return XL14Action("生成本地AI提示词",symbol:"sparkles",page:.bazi){ai(XL22AIRequest(owner:owner,title:"八字解读",chart:text))}
+    }
+}
+
+private enum XL22BaziSection:String,CaseIterable {
+    case chart="八字排盘",analysis="命局分析",years="大运流年",relations="十神关系",elements="五行详解",conclusion="综合论断"
+    var key:String{switch self{case .chart:return "chart";case .analysis:return "analysis";case .years:return "years";case .relations:return "relations";case .elements:return "elements";case .conclusion:return "conclusion"}}
+}
+
+private struct XL22BaziSectionContent:View{
+    let c:BaziChart
+    let section:XL22BaziSection
+    var body:some View{
+        VStack(spacing:12){
+            switch section{
+            case .chart:pillars;elements;decades;chartData
+            case .analysis:XL22BaziProfessional(chart:c,section:.analysis)
+            case .years:decades;XL22BaziProfessional(chart:c,section:.years)
+            case .relations:XL22BaziProfessional(chart:c,section:.relations)
+            case .elements:elements;XL22BaziProfessional(chart:c,section:.elements)
+            case .conclusion:XL22BaziProfessional(chart:c,section:.conclusion)
+            }
+        }
+    }
+    private var pillars:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"八字排盘",page:.bazi)
+                Text(c.lunarText).font(.caption)
+                Text("钟表时间 "+XL22Model.clockText(c.birthDate)).font(.caption2)
+                if let d=c.trueSolarDate{Text("真太阳时 "+XL22Model.clockText(d)).font(.caption2)}
+                HStack(alignment:.top,spacing:4){
+                    ForEach(0..<4,id:\.self){i in
+                        VStack(spacing:5){
+                            Text(["年柱","月柱","日柱","时柱"][i]).font(.caption2)
+                            Text(c.stemShiShen[i]).font(.caption2)
+                            Text(c.pillars[i]).font(.custom("NotoSerifCJKsc-SemiBold",size:27,relativeTo:.title2)).foregroundStyle(XL14Palette.jade)
+                            Text(c.hideGan[i].joined(separator:" ")).font(.caption2)
+                            Text(c.diShi[i]).font(.caption2)
+                            Text(c.naYin[i]).font(.caption2)
+                        }.frame(maxWidth:.infinity).padding(.vertical,6).background(RoundedRectangle(cornerRadius:6).fill(XL14Palette.ivory.opacity(0.65)))
+                    }
+                }.accessibilityIdentifier("xl22.bazi.pillars")
+                Text(c.pillars.joined(separator:" ")).font(.caption).accessibilityIdentifier("xl22.bazi.receipt")
+            }
+        }
+    }
+    private var elements:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:9){
+                XL22SectionTitle(title:"五行分布",page:.bazi)
+                HStack{
+                    XL22FiveElements(values:c.wuxingPercents).frame(width:112,height:112)
+                    VStack(alignment:.leading,spacing:4){ForEach(0..<5,id:\.self){i in HStack{Circle().fill(XL22FiveElements.colors[i]).frame(width:8,height:8);Text(["木","火","土","金","水"][i]);Spacer();Text(c.wuxingPercents[i],format:.number.precision(.fractionLength(1))) + Text("%")}.font(.caption)}}
+                }
+                Text("日主 "+c.rizhu+" · 旬空 "+c.xunKong).font(.headline)
+                Text("五行占比不等于身强弱评分；未接入独立强弱引擎，不展示虚构分数。").font(.caption2)
+            }
+        }
+    }
+    private var decades:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"大运",page:.bazi)
+                Text(c.qiyunDirection+" · 起运 "+c.qiyunDate).font(.caption)
+                ScrollView(.horizontal,showsIndicators:false){HStack(spacing:6){ForEach(c.dayunGanZhi.indices,id:\.self){i in VStack{Text(c.dayunGanZhi[i]).font(.headline);Text(String(c.dayunStartYear(i))).font(.caption2)}.padding(8).background(RoundedRectangle(cornerRadius:8).strokeBorder(XL14Palette.gold.opacity(0.7)))}}}
+            }
+        }
+    }
+    private var chartData:some View{
+        XL14Glass(page:.bazi){VStack(alignment:.leading,spacing:5){XL22SectionTitle(title:"命局资料",page:.bazi);Text("胎元 "+c.taiYuan+" · 胎息 "+c.taiXi);Text("命宫 "+c.mingGong+" · 身宫 "+c.shenGong);Text(c.prevJieQiText+" · "+c.nextJieQiText).font(.caption);Text(c.nextJieQiGapText).font(.caption)}.frame(maxWidth:.infinity,alignment:.leading)}
+    }
+}
+
+private struct XL22BaziSummary:View{
+    let chart:BaziChart
+    private var rows:[(String,String)]{
+        let x=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        let pattern=XL22BaziLegacyReading.pattern(chart)
+        return [("日主",chart.rizhu),("命格初判",x.level),("格局候选",pattern.name),("调候参考",XL22BaziLegacyReading.elements(x.tiaoHou)),("喜用初判",XL22BaziLegacyReading.elements(x.xi)),("忌神初判",XL22BaziLegacyReading.elements(x.ji))]
+    }
+    var body:some View{
+        XL14Glass(page:.bazi,radius:12){
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:3),spacing:8){
+                ForEach(rows.indices,id:\.self){i in
+                    VStack(spacing:3){
+                        Text(rows[i].0).font(.caption2)
+                        Text(rows[i].1).font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+                    }.frame(maxWidth:.infinity,minHeight:45)
+                    .background(XL14Palette.ivory.opacity(0.6),in:RoundedRectangle(cornerRadius:7))
+                }
+            }.accessibilityIdentifier("xl22.bazi.summary")
+        }
     }
 }
 
@@ -202,6 +283,7 @@ private struct XL22BaziPlain:View {
 
 private struct XL22BaziProfessional:View {
     let chart:BaziChart
+    var section:XL22BaziSection? = nil
     private let labels=["年柱","月柱","日柱","时柱"]
     private var relations:[String] {
         guard let day=chart.rizhu.first,let element=BaziTables.wx[day]?.0 else{return []}
@@ -217,13 +299,11 @@ private struct XL22BaziProfessional:View {
     }
     var body:some View{
         VStack(spacing:12){
-            pillarCard
-            relationsCard
-            readingCard
-            specialCard
-            yearsCard
-            topicsCard
-            strengthEvidenceCard
+            if section == nil || section == .relations {pillarCard;relationsCard}
+            if section == nil || section == .analysis || section == .conclusion {readingCard;specialCard}
+            if section == nil || section == .years {yearsCard}
+            if section == nil || section == .conclusion {topicsCard}
+            if section == nil || section == .elements || section == .analysis {strengthEvidenceCard}
         }
     }
     private var pillarCard:some View{
