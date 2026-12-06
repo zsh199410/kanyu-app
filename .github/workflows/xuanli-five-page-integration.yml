@@ -60,8 +60,56 @@ jobs:
         run: |
           E="$GITHUB_WORKSPACE/XLIntegrationEvidence"
           if [ -d "$E/tests.xcresult" ]; then xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/screenshots"; fi
+      - name: Prepare compact Qimen diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root=Path("XLIntegrationEvidence")
+          src=root/"screenshots"
+          manifest=src/"manifest.json"
+          if not manifest.is_file():
+              raise SystemExit("No exported attachment manifest")
+          dst=root/"qimen-diagnostics"
+          dst.mkdir(exist_ok=True)
+          selected=[]
+          for entry in json.loads(manifest.read_text()):
+              attachments=[a for a in entry.get("attachments",[]) if
+                  a.get("suggestedHumanReadableName","").startswith("visual-qimen-") or
+                  a.get("suggestedHumanReadableName","").startswith("formal-")]
+              if not attachments: continue
+              selected.append(dict(entry,attachments=attachments))
+              for a in attachments:
+                  name=a["exportedFileName"]
+                  assert Path(name).name==name, name
+                  shutil.copy2(src/name,dst/name)
+          (dst/"manifest.json").write_text(json.dumps(selected,ensure_ascii=False,indent=2))
+          for name in ("source-commit.txt","test.log","xcode.txt","devices.json"):
+              if (root/name).is_file(): shutil.copy2(root/name,dst/name)
+          print("QIMEN_DIAGNOSTIC_BYTES",sum(p.stat().st_size for p in dst.iterdir()))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-qimen-diagnostics
+          path: XLIntegrationEvidence/qimen-diagnostics/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-exported-attachments
+          path: |
+            XLIntegrationEvidence/screenshots/
+            XLIntegrationEvidence/source-commit.txt
+            XLIntegrationEvidence/test.log
+            XLIntegrationEvidence/xcode.txt
+            XLIntegrationEvidence/devices.json
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: xuanli-five-page-integration-evidence
-          path: XLIntegrationEvidence/
+          path: |
+            XLIntegrationEvidence/
+            !XLIntegrationEvidence/qimen-diagnostics/**

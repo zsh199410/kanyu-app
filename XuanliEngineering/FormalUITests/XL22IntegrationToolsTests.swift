@@ -96,7 +96,14 @@ final class XL22IntegrationToolsTests:XCTestCase{
         var reached=false
         for i in 0...max {
             shot(app,prefix+"-"+String(format:"%02d",i))
-            if visibleEndpoint(app,end){reached=true;break}
+            let visible=visibleEndpoint(app,end)
+            let frame=end.exists ? String(describing:end.frame) : "missing"
+            let scroll=pageScroll(app)
+            let viewport=scroll.exists ? String(describing:scroll.frame) : "missing"
+            let tab=app.buttons["首页"].firstMatch
+            let tabFrame=tab.exists ? String(describing:tab.frame) : "missing"
+            print("XL_VISUAL_STEP \(prefix) \(i): visible=\(visible); endpoint=\(frame); scroll=\(viewport); tab=\(tabFrame)")
+            if visible{reached=true;break}
             if i<max{scrollStep(app,up:true)}
         }
         let scroll=pageScroll(app)
@@ -157,6 +164,24 @@ final class XL22IntegrationToolsTests:XCTestCase{
         caseButton.tap();XCTAssertEqual(caseButton.value as? String,"已展开")
         captureUntil(app,"visual-qimen-case",end:app.staticTexts["xl22.qimen.end"],max:24)
 
+        try captureKanyu(app)
+    }
+
+    // Additive independent survey run: a preceding Qimen failure must not
+    // prevent collection of the Kanyu regression and viewport evidence.
+    func testKanyuLowerSectionEvidenceIndependently() throws {
+        let app=XCUIApplication()
+        app.launchArguments=["--xl22-ui-test","--xl22-reset"];app.launch()
+        let edit=app.buttons["xl22.edit"];XCTAssertTrue(edit.waitForExistence(timeout:15));edit.tap()
+        let name=app.textFields["xl22.name"];XCTAssertTrue(name.waitForExistence(timeout:20));name.tap();name.typeText("Audit Kanyu Evidence")
+        app.buttons["xl22.create"].tap()
+        let clock=app.textFields["xl22.clock"];XCTAssertTrue(clock.waitForExistence(timeout:10));clock.tap();clock.typeText("1990-01-01 12:00")
+        app.buttons["xl22.save"].tap()
+        XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
+        try captureKanyu(app)
+    }
+
+    private func captureKanyu(_ app:XCUIApplication) throws {
         app.buttons["堪舆"].tap()
         let year=app.textFields["xl22.kanyu.year"]
         XCTAssertTrue(year.waitForExistence(timeout:10));year.tap();year.typeText("2024")
