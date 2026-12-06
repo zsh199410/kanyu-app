@@ -61,7 +61,7 @@ struct XL22FloorPlanWorkspace:View {
                     let x=max(0,min(1,value.location.x/w))
                     let y=max(0,min(1,value.location.y/h))
                     if setCenter{center=CGPoint(x:x,y:y);setCenter=false;return}
-                    let assigned = northConfirmed ? XL22FloorOrientation.palace(x:Double(x-center.x)*Double(w),y:Double(y-center.y)*Double(h),northBearing:northBearing) : palace
+                    let assigned = northConfirmed ? XL22FloorOrientation.palace(x:Double(x-center.x)*Double(w),y:Double(y-center.y)*Double(h),northBearing:northBearing,centerRadius:Double(min(w,h))*0.13) : palace
                     marks.append(XL22FloorMark(id:UUID(),x:Double(x),y:Double(y),room:room,palace:assigned))
                     if northConfirmed{status="已按用户确认的图上北向辅助分宫："+assigned+"宫；请人工复核。"}
                 })
@@ -99,7 +99,7 @@ struct XL22FloorPlanWorkspace:View {
                 Slider(value:$northBearing,in:0...359,step:1)
                 Text("图上北向："+String(Int(northBearing))+"°（相对图顶顺时针）").font(.caption)
                 Button(setCenter ? "请在图上点选中心":"手动指定房屋中心"){setCenter=true;showGrid=true}
-                Text("辅助分宫按确认北向与中心点计算；不识别墙体、门窗或实际房屋边界。").font(.caption2)
+                Text("辅助分宫按确认北向与中心点计算；黄圈内为辅助中心区（图短边的13%半径），并非流派精确立极；不识别墙体、门窗或实际房屋边界。").font(.caption2)
             }
         }
     }
@@ -195,9 +195,9 @@ struct XL22FloorPlanWorkspace:View {
 enum XL22FloorOrientation{
     // x/y are pixel offsets from the manually identified centre. The image
     // north bearing is a user-confirmed clockwise angle from image top.
-    static func palace(x:Double,y:Double,northBearing:Double)->String{
+    static func palace(x:Double,y:Double,northBearing:Double,centerRadius:Double=0)->String{
         guard x.isFinite,y.isFinite,northBearing.isFinite else{return "中"}
-        if hypot(x,y)<0.001{return "中"}
+        if hypot(x,y)<=max(0.001,centerRadius){return "中"}
         let angle=atan2(x,-y)*180/Double.pi
         let bearing=CompassMath.normalize(angle-northBearing)
         return CompassMath.palace(for:bearing)
