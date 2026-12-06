@@ -604,8 +604,9 @@ private struct XL22ZiweiWorkbench:View {
     }
     var body:some View{
         XL14Glass(page:.ziwei){
-            DisclosureGroup("十二宫专题工作台",isExpanded:$expanded){
-                VStack(alignment:.leading,spacing:10){
+            VStack(alignment:.leading,spacing:8){
+                XL22WorkspaceToggle(title:"十二宫专题工作台",id:"xl22.ziwei.workbench",expanded:$expanded)
+                if expanded { VStack(alignment:.leading,spacing:10){
                     Picker("查询宫位",selection:Binding(get:{index},set:{chosen=String($0)})){
                         ForEach(chart.palaces,id:\.branch){p in Text(p.name+" "+String(ZiweiCore.DZ[p.branch])).tag(p.branch)}
                     }.accessibilityIdentifier("xl22.ziwei.workbench.palace")
@@ -614,8 +615,8 @@ private struct XL22ZiweiWorkbench:View {
                     transformations
                     XL22ZiweiPalaceReading(chart:chart,index:index)
                     Text("按实际命盘及宫位关系展示，不将传统星曜推演视为现实事件定论。").font(.caption2)
-                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
-            }.accessibilityIdentifier("xl22.ziwei.workbench")
+                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8) }
+            }
         }
     }
     private var palaceDetails:some View{
@@ -657,9 +658,10 @@ private struct XL22QimenWorkbench:View {
     private var current:String {selected ?? result.slots.first?.id ?? ""}
     var body:some View{
         XL14Glass(page:.qimen){
-            DisclosureGroup("九宫专项工作台",isExpanded:$expanded){
-                workspaceContent
-            }.accessibilityIdentifier("xl22.qimen.workbench")
+            VStack(alignment:.leading,spacing:8){
+                XL22WorkspaceToggle(title:"九宫专项工作台",id:"xl22.qimen.workbench",expanded:$expanded)
+                if expanded {workspaceContent}
+            }
         }
     }
     private var workspaceContent:some View{
@@ -760,5 +762,21 @@ private struct XL22ZiweiEncyclopedia:View{
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
             }
         }
+    }
+}
+
+struct XL22WorkspaceToggle:View{
+    let title:String
+    let id:String
+    @Binding var expanded:Bool
+    var body:some View{
+        Button{expanded.toggle()}label:{
+            HStack{
+                Text(title).font(.headline)
+                Spacer()
+                Image(systemName:expanded ? "chevron.up":"chevron.down").accessibilityHidden(true)
+            }.frame(minHeight:44).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel(title).accessibilityValue(expanded ? "已展开":"已收起")
+         .accessibilityIdentifier(id)
     }
 }
