@@ -42,6 +42,8 @@ settings:
     SWIFT_VERSION: "5.0"
     CODE_SIGNING_ALLOWED: NO
     GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
 targets:
   {name}:
     type: application
