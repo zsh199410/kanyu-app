@@ -236,3 +236,90 @@ extension XLDataStore {
         _=try kanyuInput(owner:owner);try write(row,to:kanyuURL(owner))
     }
 }
+
+
+// Local, explicitly saved survey and question records. Inputs bind each record
+// to the precise calculated chart; owner identity is verified by the same actor.
+struct XL22FloorMark:Codable,Equatable,Identifiable {
+    let id:UUID
+    let x:Double
+    let y:Double
+    let room:String
+    let palace:String
+    static let rooms=["大门","客厅","卧室","厨房","书房","办公位","收银台","庭院"]
+    var valid:Bool{
+        x.isFinite && y.isFinite && (0...1).contains(x) && (0...1).contains(y)
+        && Self.rooms.contains(room) && FengshuiEngine.displayPalaces.contains(palace)
+    }
+}
+struct XL22FloorPlan:Codable,Equatable {
+    let owner:UUID
+    let input:XL22KanyuInput
+    let scene:String
+    let image:Data?
+    let marks:[XL22FloorMark]
+    let updated:Date
+    static let scenes=["住宅","办公室","商铺","庭院"]
+    var valid:Bool{
+        owner==input.owner && input.valid && Self.scenes.contains(scene)
+        && updated.timeIntervalSince1970.isFinite
+        && marks.count<=30 && Set(marks.map(\.id)).count==marks.count
+        && marks.allSatisfy{$0.valid}
+        && (image.map{!$0.isEmpty && $0.count<=8*1024*1024} ?? marks.isEmpty)
+    }
+}
+struct XL22QimenCase:Codable,Equatable {
+    let owner:UUID
+    let input:XL22QimenInput
+    let topic:String
+    let question:String
+    let observation:String
+    let palace:Int
+    let updated:Date
+    static let topics=["事项梳理","出行","工作","合作","学习","其他"]
+    var valid:Bool{
+        owner==input.owner && input.valid && Self.topics.contains(topic)
+        && (1...9).contains(palace)
+        && !question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
+        && question.utf8.count<=4000 && observation.utf8.count<=8000
+        && updated.timeIntervalSince1970.isFinite
+    }
+}
+extension XLDataStore {
+    private func floorURL(_ owner:UUID)->URL{root.appendingPathComponent("floorplan-"+owner.uuidString+".json")}
+    func floorPlan(owner:UUID)throws->XL22FloorPlan?{
+        try requireOwner(owner)
+        let row=try read(Optional<XL22FloorPlan>.self,from:floorURL(owner),empty:nil)
+        if let row,row.owner != owner || !row.valid{throw XLDataError.corrupt}
+        return row
+    }
+    func saveFloorPlan(_ row:XL22FloorPlan,owner:UUID)throws{
+        try requireOwner(owner)
+        guard row.owner==owner,row.valid,try kanyuInput(owner:owner)==row.input else{throw XLDataError.invalidRecord}
+        _=try floorPlan(owner:owner)
+        try write(row,to:floorURL(owner))
+    }
+    func removeFloorPlan(owner:UUID)throws{
+        try requireOwner(owner)
+        let url=floorURL(owner)
+        if fm.fileExists(atPath:url.path){try fm.removeItem(at:url)}
+    }
+    private func qimenCaseURL(_ owner:UUID)->URL{root.appendingPathComponent("qimen-case-"+owner.uuidString+".json")}
+    func qimenCase(owner:UUID)throws->XL22QimenCase?{
+        try requireOwner(owner)
+        let row=try read(Optional<XL22QimenCase>.self,from:qimenCaseURL(owner),empty:nil)
+        if let row,row.owner != owner || !row.valid{throw XLDataError.corrupt}
+        return row
+    }
+    func saveQimenCase(_ row:XL22QimenCase,owner:UUID)throws{
+        try requireOwner(owner)
+        guard row.owner==owner,row.valid,try qimenInput(owner:owner)==row.input else{throw XLDataError.invalidRecord}
+        _=try qimenCase(owner:owner)
+        try write(row,to:qimenCaseURL(owner))
+    }
+    func removeQimenCase(owner:UUID)throws{
+        try requireOwner(owner)
+        let url=qimenCaseURL(owner)
+        if fm.fileExists(atPath:url.path){try fm.removeItem(at:url)}
+    }
+}
