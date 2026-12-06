@@ -86,6 +86,7 @@ struct XL22Ziwei:View {
                 readingCard(chart)
             case .analysis:
                 analysisCard(chart)
+                XL22ZiweiWorkbench(chart:chart,chosen:$chosen)
             case .year:
                 yearControl
                 XL22ZiweiPeriodDetails(chart:chart,period:.decadal,year:referenceYear,month:lunarMonth)
@@ -149,7 +150,7 @@ struct XL22Ziwei:View {
         XL14Glass(page:.ziwei) {
             Stepper(value:$referenceYear,in:1901...2098) {
                 Text("参考年份 \(String(referenceYear)) 年").font(.subheadline.monospacedDigit())
-            }.accessibilityIdentifier("xl22.ziwei.referenceYear")
+            }.accessibilityValue(String(referenceYear)).accessibilityIdentifier("xl22.ziwei.referenceYear")
         }
     }
     private var monthControl:some View {
@@ -343,6 +344,7 @@ struct XL22Qimen:View {
         VStack(spacing:12) {
             resultCard(result)
             if case .hour(let c)=result,let i=selected.flatMap(Int.init),let p=c.palaces[i] {XL22QimenDetail(index:i,palace:p)}
+            XL22QimenWorkbench(result:result,selected:$selected)
             XL14Action("AI解读入口",symbol:"sparkles",page:.qimen){
                 ai(XL22AIRequest(owner:owner,title:"奇门解读",chart:summary(result)))
             }
@@ -584,5 +586,92 @@ struct XL22BViewport:ViewModifier {
             content.padding(.bottom,76).clipped()
                 .accessibilityIdentifier("xl22."+page.rawValue+".scroll")
         } else {content}
+    }
+}
+
+private struct XL22ZiweiWorkbench:View {
+    let chart:ZiweiChart
+    @Binding var chosen:String?
+    @State private var expanded=false
+    private var index:Int {
+        if let i=chosen.flatMap(Int.init),chart.palaces.indices.contains(i){return i}
+        return chart.mingGong
+    }
+    var body:some View{
+        XL14Glass(page:.ziwei){
+            DisclosureGroup("十二宫专题工作台",isExpanded:$expanded){
+                VStack(alignment:.leading,spacing:10){
+                    Picker("查询宫位",selection:Binding(get:{index},set:{chosen=String($0)})){
+                        ForEach(chart.palaces,id:\.branch){p in Text(p.name+" "+String(ZiweiCore.DZ[p.branch])).tag(p.branch)}
+                    }.accessibilityIdentifier("xl22.ziwei.workbench.palace")
+                    palaceDetails
+                    relatedPalaces
+                    transformations
+                    Text("按实际命盘及宫位关系展示，不将传统星曜推演视为现实事件定论。").font(.caption2)
+                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
+            }.accessibilityIdentifier("xl22.ziwei.workbench")
+        }
+    }
+    private var palaceDetails:some View{
+        let p=chart.palaces[index]
+        return VStack(alignment:.leading,spacing:5){
+            Text(p.name+" · "+p.stem+String(ZiweiCore.DZ[p.branch])).font(.headline).accessibilityIdentifier("xl22.ziwei.workbench.receipt")
+            Text("大限 "+p.decadal.map(String.init).joined(separator:"—")).font(.caption)
+            ForEach(p.majors.indices,id:\.self){i in
+                let s=p.majors[i]
+                Text(s.star+" · "+ZiweiBrightness.of(s.star,branch:p.branch)+(s.mutagen.map{" · "+$0} ?? "")).font(.subheadline)
+            }
+            if p.majors.isEmpty{Text("本宫无主星")}
+            Text("辅星："+(p.minors.isEmpty ? "无":p.minors.map{$0.star}.joined(separator:"、"))).font(.caption)
+        }
+    }
+    private var relatedPalaces:some View{
+        let b=chart.palaces[index].branch
+        let branches=[b,(b+4)%12,(b+8)%12,(b+6)%12]
+        return VStack(alignment:.leading,spacing:5){
+            Text("本宫、三方、对宫").font(.headline)
+            ForEach(branches,id:\.self){i in
+                let p=chart.palaces[i]
+                Text(p.name+" "+String(ZiweiCore.DZ[i])+" · "+(p.majors.isEmpty ? "无主星":p.majors.map{$0.star}.joined(separator:"、"))).font(.caption)
+            }
+        }
+    }
+    private var transformations:some View{
+        let fly=ZiweiCore.flyFrom(chart,branch:chart.palaces[index].branch)
+        return VStack(alignment:.leading,spacing:5){
+            Text("宫干飞化").font(.headline)
+            ForEach(fly.indices,id:\.self){i in Text(fly[i].kind+" "+fly[i].star+" → "+fly[i].target).font(.caption)}
+        }
+    }
+}
+private struct XL22QimenWorkbench:View {
+    let result:XL22QimenResult
+    @Binding var selected:String?
+    @State private var expanded=false
+    private var current:String {selected ?? result.slots.first?.id ?? ""}
+    var body:some View{
+        XL14Glass(page:.qimen){
+            DisclosureGroup("九宫专项工作台",isExpanded:$expanded){
+                VStack(alignment:.leading,spacing:10){
+                    Picker("宫位",selection:Binding(get:{current},set:{selected=$0})){
+                        ForEach(result.slots){slot in Text(slot.title).tag(slot.id)}
+                    }.accessibilityIdentifier("xl22.qimen.workbench.palace")
+                    if let slot=result.slots.first(where:{$0.id==current}){
+                        Text(slot.title+" · 宫位资料").font(.headline).accessibilityIdentifier("xl22.qimen.workbench.receipt")
+                        Text("九星 "+(slot.star ?? "未列")+" · 八门 "+(slot.door ?? "未列")).font(.caption)
+                        Text("八神 "+(slot.god ?? "本盘未列")+" · 干支 "+(slot.stems ?? "未列")).font(.caption)
+                    }
+                    if case .hour(let chart)=result,let i=Int(current),let p=chart.palaces[i]{XL22QimenDetail(index:i,palace:p)}
+                    Text("全局九宫资料").font(.headline)
+                    ForEach(result.slots){slot in
+                        VStack(alignment:.leading,spacing:3){
+                            Text(slot.title).font(.subheadline.weight(.semibold))
+                            Text([slot.star,slot.door,slot.god,slot.stems].compactMap{$0}.joined(separator:" · ")).font(.caption)
+                        }.frame(maxWidth:.infinity,alignment:.leading)
+                    }
+                    Text("日家盘不套用时家盘四害或值符值使；仅展示该定局法的实际字段。").font(.caption2)
+                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
+            }.accessibilityIdentifier("xl22.qimen.workbench")
+        }
     }
 }
