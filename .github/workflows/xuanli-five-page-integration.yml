@@ -28,7 +28,7 @@ jobs:
           device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
           cd XuanliEngineering
           xcodegen generate
-          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl-fidelity" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL22FormalBTests -only-testing:XuanliEngineeringTests/XL22BVisualRegressionTests -only-testing:XuanliFormalUITests/XL22PageTests -only-testing:XuanliFormalUITests/XL22BPageTests -only-testing:XuanliFormalUITests/XL22CPageTests -only-testing:XuanliFormalUITests/XL22IntegrationToolsTests test 2>&1 | tee "$E/test.log"
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xl-fidelity" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliEngineeringTests/XL22FormalATests -only-testing:XuanliEngineeringTests/XL22FormalBTests -only-testing:XuanliEngineeringTests/XL22BVisualRegressionTests -only-testing:XuanliFormalUITests/XL22PageTests -only-testing:XuanliFormalUITests/XL22BPageTests -only-testing:XuanliFormalUITests/XL22CPageTests -only-testing:XuanliFormalUITests/XL22IntegrationToolsTests test 2>&1 | tee "$E/test.log"
       - name: Export actual screenshot evidence
         if: always()
         run: |
