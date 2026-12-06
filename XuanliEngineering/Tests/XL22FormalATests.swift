@@ -26,4 +26,40 @@ final class XL22FormalATests:XCTestCase{
         XCTAssertNil(XL22Model.parseClock("2026-02-30 12:00"));XCTAssertNil(XL22Model.parseClock("x"))
         XCTAssertNotNil(XL22Model.parseClock("2000-02-29 23:30"))
     }
+
+    @MainActor func testLegacyBaziClimateFirstReferenceCase() throws {
+        let d=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        var chart=BaziEngine.paipan(clock:d,gender:"M",longitude:nil)
+        // Synthetic inputs isolate the unchanged legacy classification rule.
+        chart.rizhu="己";chart.monthPillar="丙子"
+        chart.wuxingPercents=[10,10,50,15,15]
+        let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        XCTAssertEqual(reading.level,"偏强")
+        XCTAssertEqual(reading.tongDang,60)
+        XCTAssertEqual(reading.tiaoHou,[1,0])
+        XCTAssertEqual(reading.xi,[0,1])
+        XCTAssertEqual(reading.ji,[3,4])
+        XCTAssertEqual(reading.neutral,[2])
+        XCTAssertTrue(XL22BaziLegacyReading.climate(chart).contains("丙火为先，甲木次之"))
+        chart.wuxingPercents=[20,20,25,15,20]
+        let balanced=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        XCTAssertEqual(balanced.level,"中和")
+        XCTAssertTrue(balanced.xi.isEmpty);XCTAssertTrue(balanced.ji.isEmpty)
+        XCTAssertEqual(balanced.neutral,[0,1,2,3,4])
+    }
+    @MainActor func testLegacyBaziReadingFromRealCharts() throws {
+        for clock in ["1990-01-01 12:00","2000-06-15 08:00","1985-03-20 16:00"] {
+            let d=try XCTUnwrap(XL22Model.parseClock(clock))
+            let chart=BaziEngine.paipan(clock:d,gender:"M",longitude:nil)
+            let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+            XCTAssertTrue(["偏强","偏弱","中和"].contains(reading.level))
+            XCTAssertTrue(reading.tongDang.isFinite)
+            let pattern=XL22BaziLegacyReading.pattern(chart)
+            XCTAssertFalse(pattern.name.isEmpty);XCTAssertFalse(pattern.evidence.isEmpty);XCTAssertFalse(pattern.check.isEmpty)
+            XCTAssertFalse(XL22BaziLegacyReading.climate(chart).isEmpty)
+            for i in chart.dayunGanZhi.indices {
+                XCTAssertTrue(["喜","忌","中性"].contains(XL22BaziLegacyReading.dayunMark(chart:chart,index:i)))
+            }
+        }
+    }
 }
