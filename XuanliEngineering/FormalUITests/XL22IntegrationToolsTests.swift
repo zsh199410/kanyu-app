@@ -56,7 +56,7 @@ final class XL22IntegrationToolsTests:XCTestCase{
         // horizontal section controls. Verify its viewport at the call site.
         app.scrollViews.firstMatch
     }
-    private func scrollStep(_ app:XCUIApplication,up:Bool){
+    private func scrollStep(_ app:XCUIApplication,up:Bool,leading:Bool=true){
         let scroll=pageScroll(app)
         guard scroll.exists,scroll.frame.height>scroll.frame.width else {
             if up{app.swipeUp()}else{app.swipeDown()}
@@ -64,8 +64,9 @@ final class XL22IntegrationToolsTests:XCTestCase{
         }
         // Anchor gestures inside the scroll viewport and away from center
         // ornaments/nested horizontal strips; retain overlapping viewports.
-        let start=scroll.coordinate(withNormalizedOffset:CGVector(dx:0.16,dy:up ? 0.76:0.30))
-        let end=scroll.coordinate(withNormalizedOffset:CGVector(dx:0.16,dy:up ? 0.30:0.76))
+        let x:CGFloat=leading ? 0.16:0.90
+        let start=scroll.coordinate(withNormalizedOffset:CGVector(dx:x,dy:up ? 0.76:0.30))
+        let end=scroll.coordinate(withNormalizedOffset:CGVector(dx:x,dy:up ? 0.30:0.76))
         start.press(forDuration:0.12,thenDragTo:end)
     }
     private func visibleEndpoint(_ app:XCUIApplication,_ item:XCUIElement)->Bool{
@@ -94,6 +95,8 @@ final class XL22IntegrationToolsTests:XCTestCase{
     }
     private func captureUntil(_ app:XCUIApplication,_ prefix:String,end:XCUIElement,max:Int=24){
         var reached=false
+        var previousFrame:CGRect?
+        var leading=true
         for i in 0...max {
             shot(app,prefix+"-"+String(format:"%02d",i))
             let visible=visibleEndpoint(app,end)
@@ -104,7 +107,21 @@ final class XL22IntegrationToolsTests:XCTestCase{
             let tabFrame=tab.exists ? String(describing:tab.frame) : "missing"
             print("XL_VISUAL_STEP \(prefix) \(i): visible=\(visible); endpoint=\(frame); scroll=\(viewport); tab=\(tabFrame)")
             if visible{reached=true;break}
-            if i<max{scrollStep(app,up:true)}
+            // #98 Qimen case: the original leading drag began inside the
+            // topic Picker (x24...132, y557.3...591.6), and the end frame
+            // stayed at y1149 for 22 steps. On stalled movement try the
+            // opposite side, without changing the visible-end predicate.
+            if end.exists{
+                let current=end.frame
+                if let previousFrame,abs(previousFrame.minY-current.minY)<1 {
+                    leading.toggle()
+                }
+                previousFrame=current
+            }
+            if i<max{
+                print("XL_VISUAL_DRAG \(prefix) \(i): side=\(leading ? "leading":"trailing")")
+                scrollStep(app,up:true,leading:leading)
+            }
         }
         let scroll=pageScroll(app)
         let endpoint=end.exists ? String(describing:end.frame) : "missing"
