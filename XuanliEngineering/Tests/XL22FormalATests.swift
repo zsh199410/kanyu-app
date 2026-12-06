@@ -114,4 +114,37 @@ final class XL22FormalATests:XCTestCase{
         XCTAssertNil(XL22StrengthEvidence.compute(pillars:["甲寅"]))
         XCTAssertNil(XL22StrengthEvidence.compute(pillars:["甲寅","乙卯","甲子","XY"]))
     }
+
+    @MainActor func testSavedSurveyAndCaseAreOwnerAndInputBound() async throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:root)}
+        let store=XLDataStore(root:root)
+        let a=try await store.createProfile(name:"A")
+        let b=try await store.createProfile(name:"B")
+        let input=XL22KanyuInput(owner:a.id,year:2024,mode:"true_manual",heading:180,correction:nil,latitude:nil,longitude:nil,epoch:nil)
+        try await store.saveKanyu(input,owner:a.id)
+        let plan=XL22FloorPlan(owner:a.id,input:input,scene:"住宅",image:nil,marks:[],updated:Date())
+        try await store.saveFloorPlan(plan,owner:a.id)
+        let stored=try await store.floorPlan(owner:a.id)
+        let other=try await store.floorPlan(owner:b.id)
+        XCTAssertEqual(stored,plan);XCTAssertNil(other)
+        do{try await store.saveFloorPlan(plan,owner:b.id);XCTFail("cross-owner floor plan accepted")}catch{}
+        let changed=XL22KanyuInput(owner:a.id,year:2024,mode:"true_manual",heading:90,correction:nil,latitude:nil,longitude:nil,epoch:nil)
+        try await store.saveKanyu(changed,owner:a.id)
+        do{try await store.saveFloorPlan(plan,owner:a.id);XCTFail("stale chart accepted")}catch{}
+        let date=try XCTUnwrap(XL22Model.parseClock("2026-12-06 12:00"))
+        let q=XL22QimenInput(owner:a.id,clock:date,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
+        try await store.saveQimen(q,owner:a.id)
+        let record=XL22QimenCase(owner:a.id,input:q,topic:"工作",question:"记录测试",observation:"观察",palace:4,updated:Date())
+        try await store.saveQimenCase(record,owner:a.id)
+        let qSaved=try await store.qimenCase(owner:a.id)
+        let qOther=try await store.qimenCase(owner:b.id)
+        XCTAssertEqual(qSaved,record);XCTAssertNil(qOther)
+        do{try await store.saveQimenCase(record,owner:b.id);XCTFail("cross-owner case accepted")}catch{}
+        try await store.removeQimenCase(owner:a.id)
+        try await store.removeFloorPlan(owner:a.id)
+        let clearedQ=try await store.qimenCase(owner:a.id)
+        let clearedPlan=try await store.floorPlan(owner:a.id)
+        XCTAssertNil(clearedQ);XCTAssertNil(clearedPlan)
+    }
 }
