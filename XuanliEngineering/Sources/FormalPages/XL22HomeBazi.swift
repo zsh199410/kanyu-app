@@ -214,117 +214,157 @@ private struct XL22BaziProfessional:View {
     }
     var body:some View{
         VStack(spacing:12){
-            XL14Glass(page:.bazi){
-                VStack(alignment:.leading,spacing:8){
-                    XL22SectionTitle(title:"专业细盘",page:.bazi)
-                    Text("四柱十神 · 藏干 · 神煞").font(.caption).accessibilityIdentifier("xl22.bazi.professional")
-                    let stars=BaziTables.shenSha(chart)
-                    ForEach(0..<4,id:\.self){i in
-                        VStack(alignment:.leading,spacing:4){
-                            Text(labels[i]+" "+chart.pillars[i]+" · "+chart.stemShiShen[i]).font(.headline)
-                            Text("藏干十神："+zip(chart.hideGan[i],chart.hideShiShen[i]).map{pair in pair.0+" "+pair.1}.joined(separator:" · ")).font(.caption)
-                            Text("地势 "+chart.diShi[i]+" · 纳音 "+chart.naYin[i]).font(.caption)
-                            Text("神煞："+(stars[i].isEmpty ? "无表列项目" : stars[i].joined(separator:" · "))).font(.caption)
-                        }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,4)
-                    }
-                    Text("神煞为传统查表结果，不作为独立吉凶判断。").font(.caption2)
-                }.frame(maxWidth:.infinity,alignment:.leading)
-            }
-            XL14Glass(page:.bazi){
-                VStack(alignment:.leading,spacing:6){
-                    XL22SectionTitle(title:"原局干支关系",page:.bazi)
-                    let rows=relations
-                    if rows.isEmpty{Text("原引擎未列出对应关系。").font(.caption)}
-                    ForEach(rows,id:\.self){line in Text(line).font(.caption)}
-                    Text("按既有查表引擎展示关系；不另行断定合化成立或事件发生。").font(.caption2).foregroundStyle(.secondary)
-                }.frame(maxWidth:.infinity,alignment:.leading)
-            }
-            XL14Glass(page:.bazi){
-                VStack(alignment:.leading,spacing:6){
-                    XL22SectionTitle(title:"解读依据与边界",page:.bazi)
-                    Text("主要十神（按原表计频）："+BaziTables.dominantShiShen(chart:chart))
-                    Text("独立身强弱引擎尚未正式接入；以下沿用旧版扶抑初判，不将比例冒称独立评分。").font(.caption)
-                    let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
-                    let pattern=XL22BaziLegacyReading.pattern(chart)
-                    Divider()
-                    Text("扶抑初判："+reading.level+" · 同党 "+String(format:"%.1f",reading.tongDang)+"%").font(.headline).accessibilityIdentifier("xl22.bazi.legacy.strength")
-                    Text("旧版分档：同党≥55%偏强、≤40%偏弱；属于应用初判，非独立强弱定论。").font(.caption)
-                    Text("月令格局候选："+pattern.name).font(.headline).accessibilityIdentifier("xl22.bazi.legacy.pattern")
-                    Text(pattern.evidence).font(.caption)
-                    Text(pattern.check).font(.caption)
-                    Text("成败核查仅检查十神见否，未综合合冲刑及身旺量级。").font(.caption2)
-                    Divider()
-                    Text(XL22BaziLegacyReading.climate(chart)).font(.subheadline).accessibilityIdentifier("xl22.bazi.legacy.climate")
-                    Text("调候方向："+XL22BaziLegacyReading.elements(reading.tiaoHou))
-                    Text("调候优先喜用："+XL22BaziLegacyReading.elements(reading.xi)).accessibilityIdentifier("xl22.bazi.legacy.favorable")
-                    Text("忌："+XL22BaziLegacyReading.elements(reading.ji)+" · 中性："+XL22BaziLegacyReading.elements(reading.neutral))
-                    Text("中和盘不预设喜忌；普通扶抑与专旺特殊格局分列，不以此初判代替特殊格局取用。").font(.caption2)
-                    Divider()
-                    Text("大运逐运参考（旧版按运干标记）").font(.headline)
-                    ForEach(chart.dayunGanZhi.indices,id:\.self){i in
-                        HStack{
-                            Text(String(chart.dayunStartYear(i))+" 年 · "+chart.dayunGanZhi[i])
-                            Spacer()
-                            Text(XL22BaziLegacyReading.dayunMark(chart:chart,index:i))
-                        }.font(.caption)
-                    }
-                }.frame(maxWidth:.infinity,alignment:.leading)
-            }
-
-            XL14Glass(page:.bazi){
-                VStack(alignment:.leading,spacing:8){
-                    XL22SectionTitle(title:"专旺格专项核查",page:.bazi)
-                    let result=Zhuanwang.check(pillars:chart.pillars,dayStem:chart.rizhu.first!)
-                    Text(result.verdict).font(.headline).accessibilityIdentifier("xl22.bazi.zhuanwang")
-                    Text("旺行 "+result.wangWx+" · 日主行 "+result.dayWx+" · 旺行占比 "+String(format:"%.1f",result.wangPct)+"%").font(.caption)
-                    Text("一行成势："+(result.cond1 ? "符合" : "未符合")+" · "+result.cond1Via).font(.caption)
-                    Text("得令通根："+(result.cond2 ? "符合" : "未符合")+" · 本气根 "+String(result.cond2Roots)+" 处").font(.caption)
-                    Text("逆星条件："+(result.cond3 ?? "未执行")).font(.caption)
-                    if !result.juName.isEmpty {Text("会合局："+result.juName).font(.caption)}
-                    ForEach(result.reasons.indices,id:\.self){i in Text(result.reasons[i]).font(.caption)}
-                    ForEach(result.notes.indices,id:\.self){i in Text(result.notes[i]).font(.caption)}
-                    let explanation=Zhuanwang.verdictLine(pillars:chart.pillars,dayStem:chart.rizhu.first!)
-                    if !explanation.isEmpty {Text(explanation).font(.caption)}
-                    Text("旧版C10 v1.0规则：只判专旺；从势仍是待分型候选。结果为传统术数规则产物，不是现实预测。").font(.caption2).foregroundStyle(.secondary)
-                }.frame(maxWidth:.infinity,alignment:.leading)
-            }
-            XL14Glass(page:.bazi){
-                VStack(alignment:.leading,spacing:8){
-                    XL22SectionTitle(title:"未来三年岁运参考",page:.bazi)
-                    let rows=XL22BaziLegacyReading.nextThreeYears(chart:chart)
-                    ForEach(rows.indices,id:\.self){i in
-                        let y=rows[i]
-                        VStack(alignment:.leading,spacing:4){
-                            Text(String(y.year)+" 年 · "+y.ganzhi).font(.headline)
-                            Text("年干十神 "+y.stemSS+" · 年支本气十神 "+y.branchSS).font(.caption)
-                            Text("对应大运标记："+y.mark).font(.caption)
-                            Text(y.note).font(.caption)
-                        }.frame(maxWidth:.infinity,alignment:.leading)
-                    }
-                    Text("沿用旧版历年干支与大运运干标记；年界按公历年份显示，非逐日立春换年；大运喜忌不是该年必然吉凶。").font(.caption2).foregroundStyle(.secondary)
-                }.frame(maxWidth:.infinity,alignment:.leading)
-            }
-            XL14Glass(page:.bazi){
-                VStack(alignment:.leading,spacing:8){
-                    XL22SectionTitle(title:"专题命局依据",page:.bazi)
-                    let all=chart.stemShiShen+chart.hideShiShen.flatMap{$0}
-                    ForEach(["官杀","印星","财星","食伤","比劫"],id:\.self){group in
-                        let names=XL22BaziLegacyReading.groupNames(group)
-                        let count=all.filter{names.contains($0)}.count
-                        VStack(alignment:.leading,spacing:3){
-                            Text(group+" · "+String(count)+" 项").font(.headline)
-                            Text(names.joined(separator:"、")+"（天干＋藏干计数）").font(.caption)
-                        }.frame(maxWidth:.infinity,alignment:.leading)
-                    }
-                    let partner=BaziTables.peiOuXing(chart:chart)
-                    Text("传统配偶星："+partner.names.joined(separator:"、")+" · "+(partner.present ? "原局见" : "原局未见")).font(.caption)
-                    Text("日支本气十神："+partner.palace).font(.caption)
-                    Text("仅列可复核盘面依据，不能据此判断实际婚姻、财务、健康、寿命或职业结果；完整专题断语尚需独立审查。").font(.caption2).foregroundStyle(.secondary)
-                }.frame(maxWidth:.infinity,alignment:.leading)
-            }
-
+            pillarCard
+            relationsCard
+            readingCard
+            specialCard
+            yearsCard
+            topicsCard
+            strengthEvidenceCard
         }
     }
+    private var pillarCard:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"专业细盘",page:.bazi)
+                Text("四柱十神 · 藏干 · 神煞").font(.caption).accessibilityIdentifier("xl22.bazi.professional")
+                let stars=BaziTables.shenSha(chart)
+                ForEach(0..<4,id:\.self){i in
+                    VStack(alignment:.leading,spacing:4){
+                        Text(labels[i]+" "+chart.pillars[i]+" · "+chart.stemShiShen[i]).font(.headline)
+                        Text("藏干十神："+zip(chart.hideGan[i],chart.hideShiShen[i]).map{pair in pair.0+" "+pair.1}.joined(separator:" · ")).font(.caption)
+                        Text("地势 "+chart.diShi[i]+" · 纳音 "+chart.naYin[i]).font(.caption)
+                        Text("神煞："+(stars[i].isEmpty ? "无表列项目" : stars[i].joined(separator:" · "))).font(.caption)
+                    }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,4)
+                }
+                Text("神煞为传统查表结果，不作为独立吉凶判断。").font(.caption2)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var relationsCard:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:6){
+                XL22SectionTitle(title:"原局干支关系",page:.bazi)
+                let rows=relations
+                if rows.isEmpty{Text("原引擎未列出对应关系。").font(.caption)}
+                ForEach(rows,id:\.self){line in Text(line).font(.caption)}
+                Text("按既有查表引擎展示关系；不另行断定合化成立或事件发生。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var readingCard:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:6){
+                XL22SectionTitle(title:"解读依据与边界",page:.bazi)
+                Text("主要十神（按原表计频）："+BaziTables.dominantShiShen(chart:chart))
+                Text("独立身强弱引擎尚未正式接入；以下沿用旧版扶抑初判，不将比例冒称独立评分。").font(.caption)
+                let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+                let pattern=XL22BaziLegacyReading.pattern(chart)
+                Divider()
+                Text("扶抑初判："+reading.level+" · 同党 "+String(format:"%.1f",reading.tongDang)+"%").font(.headline).accessibilityIdentifier("xl22.bazi.legacy.strength")
+                Text("旧版分档：同党≥55%偏强、≤40%偏弱；属于应用初判，非独立强弱定论。").font(.caption)
+                Text("月令格局候选："+pattern.name).font(.headline).accessibilityIdentifier("xl22.bazi.legacy.pattern")
+                Text(pattern.evidence).font(.caption)
+                Text(pattern.check).font(.caption)
+                Text("成败核查仅检查十神见否，未综合合冲刑及身旺量级。").font(.caption2)
+                Divider()
+                Text(XL22BaziLegacyReading.climate(chart)).font(.subheadline).accessibilityIdentifier("xl22.bazi.legacy.climate")
+                Text("调候方向："+XL22BaziLegacyReading.elements(reading.tiaoHou))
+                Text("调候优先喜用："+XL22BaziLegacyReading.elements(reading.xi)).accessibilityIdentifier("xl22.bazi.legacy.favorable")
+                Text("忌："+XL22BaziLegacyReading.elements(reading.ji)+" · 中性："+XL22BaziLegacyReading.elements(reading.neutral))
+                Text("中和盘不预设喜忌；普通扶抑与专旺特殊格局分列，不以此初判代替特殊格局取用。").font(.caption2)
+                Divider()
+                Text("大运逐运参考（旧版按运干标记）").font(.headline)
+                ForEach(chart.dayunGanZhi.indices,id:\.self){i in
+                    HStack{
+                        Text(String(chart.dayunStartYear(i))+" 年 · "+chart.dayunGanZhi[i])
+                        Spacer()
+                        Text(XL22BaziLegacyReading.dayunMark(chart:chart,index:i))
+                    }.font(.caption)
+                }
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var specialCard:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"专旺格专项核查",page:.bazi)
+                let result=Zhuanwang.check(pillars:chart.pillars,dayStem:chart.rizhu.first!)
+                Text(result.verdict).font(.headline).accessibilityIdentifier("xl22.bazi.zhuanwang")
+                Text("旺行 "+result.wangWx+" · 日主行 "+result.dayWx+" · 旺行占比 "+String(format:"%.1f",result.wangPct)+"%").font(.caption)
+                Text("一行成势："+(result.cond1 ? "符合" : "未符合")+" · "+result.cond1Via).font(.caption)
+                Text("得令通根："+(result.cond2 ? "符合" : "未符合")+" · 本气根 "+String(result.cond2Roots)+" 处").font(.caption)
+                Text("逆星条件："+(result.cond3 ?? "未执行")).font(.caption)
+                if !result.juName.isEmpty {Text("会合局："+result.juName).font(.caption)}
+                ForEach(result.reasons.indices,id:\.self){i in Text(result.reasons[i]).font(.caption)}
+                ForEach(result.notes.indices,id:\.self){i in Text(result.notes[i]).font(.caption)}
+                let explanation=Zhuanwang.verdictLine(pillars:chart.pillars,dayStem:chart.rizhu.first!)
+                if !explanation.isEmpty {Text(explanation).font(.caption)}
+                Text("旧版C10 v1.0规则：只判专旺；从势仍是待分型候选。结果为传统术数规则产物，不是现实预测。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var yearsCard:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"未来三年岁运参考",page:.bazi)
+                let rows=XL22BaziLegacyReading.nextThreeYears(chart:chart)
+                ForEach(rows.indices,id:\.self){i in
+                    let y=rows[i]
+                    VStack(alignment:.leading,spacing:4){
+                        Text(String(y.year)+" 年 · "+y.ganzhi).font(.headline)
+                        Text("年干十神 "+y.stemSS+" · 年支本气十神 "+y.branchSS).font(.caption)
+                        Text("对应大运标记："+y.mark).font(.caption)
+                        Text(y.note).font(.caption)
+                    }.frame(maxWidth:.infinity,alignment:.leading)
+                }
+                Text("沿用旧版历年干支与大运运干标记；年界按公历年份显示，非逐日立春换年；大运喜忌不是该年必然吉凶。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var topicsCard:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"专题命局依据",page:.bazi)
+                let all=chart.stemShiShen+chart.hideShiShen.flatMap{$0}
+                ForEach(["官杀","印星","财星","食伤","比劫"],id:\.self){group in
+                    let names=XL22BaziLegacyReading.groupNames(group)
+                    let count=all.filter{names.contains($0)}.count
+                    VStack(alignment:.leading,spacing:3){
+                        Text(group+" · "+String(count)+" 项").font(.headline)
+                        Text(names.joined(separator:"、")+"（天干＋藏干计数）").font(.caption)
+                    }.frame(maxWidth:.infinity,alignment:.leading)
+                }
+                let partner=BaziTables.peiOuXing(chart:chart)
+                Text("传统配偶星："+partner.names.joined(separator:"、")+" · "+(partner.present ? "原局见" : "原局未见")).font(.caption)
+                Text("日支本气十神："+partner.palace).font(.caption)
+                Text("仅列可复核盘面依据，不能据此判断实际婚姻、财务、健康、寿命或职业结果；完整专题断语尚需独立审查。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+    private var strengthEvidenceCard:some View{
+        let day=chart.rizhu.first!
+        let element=BaziTables.wx[day]?.0 ?? ""
+        let month=chart.hideGan[1].first ?? ""
+        let stems=chart.pillars.map{String($0.prefix(1))}
+        let roots=chart.hideGan.indices.filter{i in
+            chart.hideGan[i].first?.first.flatMap{BaziTables.wx[$0]?.0} == element
+        }
+        let supporting=stems.enumerated().filter{i,s in
+            i != 2 && s.first.flatMap{BaziTables.wx[$0]?.0} == element
+        }.map{$0.element}
+        return XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:7){
+                XL22SectionTitle(title:"身强弱盘面依据",page:.bazi)
+                Text("日主 "+chart.rizhu+" · "+element).font(.headline)
+                Text("月令本气 "+month+" · 月柱 "+chart.monthPillar)
+                Text("同五行本气根："+(roots.isEmpty ? "未见":roots.map{labels[$0]}.joined(separator:"、")))
+                Text("同五行其他透干："+(supporting.isEmpty ? "未见":supporting.joined(separator:"、")))
+                Text("仅列原局可核查事实，不把得令、得地、得势简化为独立评分。").font(.caption2)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+
 }
 
 struct XL22FiveElements:View{
