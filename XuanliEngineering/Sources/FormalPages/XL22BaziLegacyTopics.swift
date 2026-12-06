@@ -733,6 +733,7 @@ import SwiftUI
 
 struct XL22BaziTopicReadings:View{
     let chart:BaziChart
+    var plain=false
     @State private var chosen=0
     private var items:[XL22BaziLegacyReading.InterpretItem]{
         XL22BaziLegacyReading.dimensions(chart)
@@ -740,7 +741,7 @@ struct XL22BaziTopicReadings:View{
     var body:some View{
         XL14Glass(page:.bazi){
             VStack(alignment:.leading,spacing:8){
-                XL22SectionTitle(title:"专题专业解读",page:.bazi)
+                XL22SectionTitle(title:plain ? "白话专题解读":"专题专业解读",page:.bazi)
                 let rows=items
                 Text("旧版规则专题 · "+String(rows.count)+" 项").font(.caption)
                     .accessibilityIdentifier("xl22.bazi.topics.count")
@@ -748,7 +749,7 @@ struct XL22BaziTopicReadings:View{
                     Picker("专题",selection:$chosen){
                         ForEach(rows.indices,id:\.self){i in Text(rows[i].title).tag(i)}
                     }.accessibilityIdentifier("xl22.bazi.topics.selector")
-                    XL22BaziTopicDetail(item:rows[chosen])
+                    XL22BaziTopicDetail(item:rows[chosen],plain:plain)
                 }
                 Text("旧版取象及应用规则仅用于传统文化研习，不是科学评估，也不是现实决策依据。").font(.caption2).foregroundStyle(.secondary)
             }.frame(maxWidth:.infinity,alignment:.leading)
@@ -757,6 +758,29 @@ struct XL22BaziTopicReadings:View{
 }
 private struct XL22BaziTopicDetail:View{
     let item:XL22BaziLegacyReading.InterpretItem
+    let plain:Bool
+    private var plainExplanation:String{
+        switch item.title{
+        case "性格性情","天赋能力","工作形态","名声声誉":
+            return "这一项按传统十神的组合取象。它只能帮助理解术语，不能测出真实性格、能力或声誉。"
+        case "十神做功":
+            return "做功是旧版对天干、藏干及十神相互关系的描述。请先看盘里出现了哪些组合。"
+        case "学业文书","事业方向","行业赛道深断":
+            return "传统规则关注印星、官杀与食伤的组合。实际学习与职业选择应以兴趣、技能及现实条件为准。"
+        case "财运形态","财富量级蓄水池","置业田宅":
+            return "这一项展示传统财星与地支结构，不能预测收入、资产价格、收益或购房时点。"
+        case "婚姻感情","子女缘分","父母缘分","兄弟姐妹","六亲情境深读","晚年光景":
+            return "这里的宫位和十神是传统关系符号，不能确定亲人数量、关系好坏、婚育或晚年实际经历。"
+        case "健康倾向","中老年守年":
+            return "这一项是历史术数分类，不具医学预测能力，不能判断疾病、寿命或体检时点。"
+        case "贵人与人际","出行迁移":
+            return "旧规则将十神和神煞联系到人际及迁移主题，不代表实际会发生某件事。"
+        case "幸运颜色与数字","适合方位","如何化解（破局调理）":
+            return "颜色、数字、方位及调理属于民俗象征。选择以个人偏好、现实安全和成本为准。"
+        default:
+            return "此处按旧规则展示当前命盘依据，不能据此判断现实事件或作重大决定。"
+        }
+    }
     private var allowReading:Bool{
         // Keep interpretive outputs separate from medical, financial and other consequential advice.
         ["性格性情","十神做功","天赋能力","工作形态","贵人与人际","出行迁移","名声声誉","幸运颜色与数字","适合方位"].contains(item.title)
@@ -764,14 +788,19 @@ private struct XL22BaziTopicDetail:View{
     var body:some View{
         VStack(alignment:.leading,spacing:7){
             Text(item.title).font(.headline).accessibilityIdentifier("xl22.bazi.topics.title")
-            ForEach(item.links.indices,id:\.self){i in
-                Text(item.links[i].label).font(.subheadline.weight(.semibold))
-                Text(item.links[i].text).font(.caption)
+            if plain{
+                Text(plainExplanation).font(.subheadline)
             }
-            if allowReading{
+            ForEach(item.links.indices,id:\.self){i in
+                if !plain || item.links[i].label=="盘面"{
+                    Text(item.links[i].label).font(.subheadline.weight(.semibold))
+                    Text(item.links[i].text).font(.caption)
+                }
+            }
+            if !plain && allowReading{
                 Text("旧版传统取象（非事实判断）").font(.caption.weight(.semibold))
                 Text(item.conclusion).font(.caption)
-            }else{
+            }else if !plain{
                 Text("仅呈现原规则及盘面依据；不根据命盘预测疾病、寿命、投资收益、职业成败或家庭事件。").font(.caption)
             }
         }.frame(maxWidth:.infinity,alignment:.leading)
