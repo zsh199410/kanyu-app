@@ -83,23 +83,29 @@ struct XL22Header:View {
     var body:some View {
         Group {
             if page == .home, let banner = UIImage(named:"XL22HomeSunriseHeader") {
-                heading
-                    .padding(8)
-                    .frame(maxWidth:.infinity,minHeight:98,alignment:.leading)
-                    .background {
-                        ZStack(alignment:.trailing) {
-                            XL14Palette.ivory
-                            Image(uiImage:banner).resizable().scaledToFit()
-                                .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.trailing)
+                // Let the artwork participate in layout: a 3:1 image must
+                // determine its full-width height, not inherit the height of
+                // a short text-only background. Larger Dynamic Type can
+                // increase the container without cropping the artwork.
+                ZStack(alignment:.leading) {
+                    Image(uiImage:banner).resizable().scaledToFit()
+                        .frame(maxWidth:.infinity)
+                        .overlay {
                             LinearGradient(stops:[
                                 .init(color:XL14Palette.ivory.opacity(0.96),location:0),
                                 .init(color:XL14Palette.ivory.opacity(0.85),location:0.28),
                                 .init(color:XL14Palette.ivory.opacity(0.20),location:0.52),
                                 .init(color:.clear,location:0.70)
                             ],startPoint:.leading,endPoint:.trailing)
-                        }.allowsHitTesting(false).accessibilityHidden(true)
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius:10))
+                        }
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                    heading
+                        .padding(8)
+                        .frame(maxWidth:.infinity,alignment:.leading)
+                }
+                .frame(maxWidth:.infinity,minHeight:98,alignment:.leading)
+                .background(XL14Palette.ivory)
+                .clipShape(RoundedRectangle(cornerRadius:10))
             } else {
                 HStack(spacing:8){
                     heading
