@@ -1,4 +1,5 @@
 import XCTest
+import PDFKit
 @testable import XuanliEngineering
 final class XL22FormalATests:XCTestCase{
     @MainActor func testOwnerIsolationAndRealBazi() async throws{
@@ -167,5 +168,16 @@ final class XL22FormalATests:XCTestCase{
         try await store.removeObservation(row.id,owner:a.id)
         let cleared=try await store.observations(owner:a.id)
         XCTAssertTrue(cleared.isEmpty)
+    }
+
+    @MainActor func testChartPDFCreatesVerifiedLocalFile() throws {
+        let owner=UUID()
+        let rows=(0..<100).map{"资料 "+String($0)+" · "+String(repeating:"甲子乙丑",count:12)}
+        let url=try XL22ChartPDF.make(owner:owner,title:"资料报告",rows:rows)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        XCTAssertGreaterThan(doc.pageCount,1)
+        XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
+        XCTAssertThrowsError(try XL22ChartPDF.make(owner:owner,title:"",rows:rows))
     }
 }
