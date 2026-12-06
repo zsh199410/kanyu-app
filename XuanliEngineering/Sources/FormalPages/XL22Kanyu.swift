@@ -105,7 +105,8 @@ struct XL22Kanyu:View{
                     Text("不生成综合吉凶分数；旧引擎未定义该评分。").font(.caption2)
                 }}
                 XL22FloorPlanWorkspace(owner:owner,result:r,store:model.store).id(r.input.owner.uuidString+"|"+String(r.input.year)+"|"+r.input.mode+"|"+String(r.trueNorth))
-                XL22ChartReport(owner:owner,title:"堪舆坐向资料报告",page:.fengshui,rows:Self.reportRows(r))
+                let report=XL22KanyuPublicationSnapshot.make(owner:owner,result:r,birth:model.birth,chart:model.bazi)
+                XL22ChartReport(owner:owner,title:"堪舆坐向专业报告",page:.fengshui,rows:report?.rows ?? [],kanyu:report)
                 XL14Action("生成本地AI提示词",symbol:"sparkles",page:.fengshui){ai(XL22AIRequest(owner:owner,title:"堪舆解读",chart:r.summary+"；"+r.source+"；"+FengshuiEngine.displayPalaces.map{p in p+" 运"+String(r.chart.base[p] ?? 0)+" 山"+String(r.chart.mtn[p] ?? 0)+" 向"+String(r.chart.face[p] ?? 0)}.joined(separator:"；")))}
             }else{Text("请提供建成年与坐山方向，未计算不显示示例飞星盘。").font(.caption)}
         }.onAppear{load()}.onChange(of:model.kanyuInput){_,_ in load()}
@@ -159,5 +160,53 @@ struct XL22MountainDial:View{
                 Circle().fill(XL14Palette.gold).frame(width:7,height:7)
             }.frame(width:s,height:s)
         }.aspectRatio(1,contentMode:.fit).accessibilityLabel("二十四山方向 \(degrees)度")
+    }
+}
+
+
+ // Professional report presentation only: never recalculate or overwrite a frozen
+ // palace. Personal Bazi climate is separate from the building's Fengshui rules.
+struct XL22KanyuPublicationSnapshot:Equatable{
+    struct Cell:Equatable{let palace:String;let base:String;let mountain:String;let face:String;let eight:String}
+    let owner:UUID
+    let summary:String
+    let bearing:String
+    let cells:[Cell]
+    let rows:[String]
+    static func make(owner:UUID,result r:XL22KanyuResult,birth:XL22Birth?,chart:BaziChart?)->Self?{
+        guard r.input.owner==owner,r.input.valid else{return nil}
+        var cells=[Cell]()
+        for p in FengshuiEngine.displayPalaces{
+            guard let a=r.chart.base[p],let b=r.chart.mtn[p],let c=r.chart.face[p] else{return nil}
+            cells.append(Cell(palace:p,base:String(a),mountain:String(b),face:String(c),eight:r.eight[p] ?? "—"))
+        }
+        guard cells.count==9,Set(cells.map(\.palace)).count==9 else{return nil}
+        var rows=XL22Kanyu.reportRows(r)
+        rows += ["【测量与排盘口径】","坐："+r.sitMountain+"山 "+r.sitPalace+"宫；向："+r.faceMountain+"山 "+r.facePalace+"宫",
+                 "坐山真北："+String(format:"%.1f°",r.trueNorth)+"；向山真北："+String(format:"%.1f°",CompassMath.normalize(r.trueNorth+180)),
+                 "原始方向："+String(format:"%.1f°",r.input.heading)+"；来源："+r.source,
+                 "磁偏角："+(r.correction.map{String(format:"%+.2f°",$0)} ?? "未使用"),
+                 "下卦盘 · 不替卦；八宅与飞星为传统流派规则，不能据此判断建筑安全。",
+                 "【天人调运 · 破局指南】","宅盘先按实际坐向、运数和八宅独立列示；个人命理调候不替代宅盘。",
+                 "核实现场方向、建筑年份、户型及出入口；未确认的户型不作具体布置结论。",
+                 "现实优先：通风、采光、防火、电气及结构安全；不以摆件、颜色或方位替代专业评估。"]
+        if let birth,let chart,birth.owner==owner,birth.valid{
+            rows += XL22PublicationReading.lines(chart)
+        }else{
+            rows.append("个人调候：缺少当前命主有效生辰，留空，不借用他人数据。")
+        }
+        return Self(owner:owner,summary:r.summary,bearing:r.source+" · 真北 "+String(format:"%.1f°",r.trueNorth),cells:cells,rows:rows)
+    }
+}
+enum XL22PublicationReading{
+    // The approved Bazi display/export helper is the sole source. No second
+    // favorable-element calculation, no claims of efficacy or fortune.
+    static func lines(_ chart:BaziChart)->[String]{
+        let x=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        return ["【个人调候参考】",
+                "调候方向："+XL22BaziLegacyReading.elements(x.tiaoHou),
+                "调候优先喜用："+XL22BaziLegacyReading.elements(x.xi)+"；忌："+XL22BaziLegacyReading.elements(x.ji),
+                "传统扶抑初判："+x.level+"；中性："+XL22BaziLegacyReading.elements(x.neutral),
+                "化解建议：仅作传统文化象征及自我反思；不保证改运，不替代医疗、财务或建筑专业建议。"]
     }
 }

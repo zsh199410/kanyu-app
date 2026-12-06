@@ -11,6 +11,7 @@ struct XL22ChartReport:View{
     let rows:[String]
     var actionTitle="生成资料报告 PDF"
     var poster:XL22ChartPosterSnapshot?=nil
+    var kanyu:XL22KanyuPublicationSnapshot?=nil
     @State private var posterFiles:XL22ChartPoster.Files?
     @State private var url:URL?
     @State private var status=""
@@ -34,6 +35,7 @@ struct XL22ChartReport:View{
         }.onChange(of:rows){_,_ in clear()}
          .onChange(of:owner){_,_ in clear()}
          .onChange(of:poster){_,_ in clear()}
+         .onChange(of:kanyu){_,_ in clear()}
          .onDisappear{clear()}
     }
     private func clear(){
@@ -53,7 +55,7 @@ struct XL22ChartReport:View{
         guard !busy else{return}
         clear();busy=true;defer{busy=false}
         do{
-            url=try XL22ChartPDF.make(owner:owner,title:title,rows:rows)
+            url=try XL22ChartPDF.make(owner:owner,title:title,rows:rows,kanyu:kanyu)
             status="已生成并验证 PDF 文件"
         }catch{status=error.localizedDescription}
     }
@@ -63,7 +65,8 @@ enum XL22ChartPDF{
         case invalid
         var errorDescription:String?{"报告资料不合规或PDF验证失败"}
     }
-    @MainActor static func make(owner:UUID,title:String,rows:[String])throws->URL{
+    @MainActor static func make(owner:UUID,title:String,rows:[String],kanyu:XL22KanyuPublicationSnapshot?=nil)throws->URL{
+        if let kanyu{guard kanyu.owner==owner,kanyu.cells.count==9,kanyu.rows==rows else{throw Failure.invalid}}
         guard !title.isEmpty,title.utf8.count<=240,!rows.isEmpty,rows.count<=300,
               rows.allSatisfy({$0.utf8.count<=16000}),rows.reduce(0,{$0+$1.utf8.count})<=160000 else{throw Failure.invalid}
         let size=CGRect(x:0,y:0,width:595,height:842)
@@ -84,6 +87,11 @@ enum XL22ChartPDF{
                 var y:CGFloat=0
                 func begin(){
                     context.beginPage();pages+=1;y=42
+                    if kanyu != nil{
+                        let cg=context.cgContext
+                        cg.setFillColor(UIColor(red:0.98,green:0.97,blue:0.93,alpha:1).cgColor);cg.fill(size)
+                        cg.setStrokeColor(gold.cgColor);cg.setLineWidth(0.8);cg.stroke(CGRect(x:22,y:22,width:551,height:798))
+                    }
                     let heading=title as NSString
                     let bounds=heading.boundingRect(with:CGSize(width:523,height:CGFloat.greatestFiniteMagnitude),
                         options:[.usesLineFragmentOrigin,.usesFontLeading],attributes:head,context:nil)
@@ -102,6 +110,25 @@ enum XL22ChartPDF{
                     (String(pages) as NSString).draw(at:CGPoint(x:535,y:800),withAttributes:small)
                 }
                 begin()
+                if let kanyu{
+                    let cg=context.cgContext
+                    let banner=CGRect(x:36,y:y,width:523,height:76)
+                    cg.setFillColor(UIColor(red:0.88,green:0.92,blue:0.87,alpha:1).cgColor);cg.fill(banner)
+                    cg.setStrokeColor(gold.cgColor);cg.setLineWidth(0.8);cg.stroke(banner)
+                    (kanyu.summary as NSString).draw(at:CGPoint(x:48,y:y+8),withAttributes:head)
+                    (kanyu.bearing as NSString).draw(at:CGPoint(x:48,y:y+41),withAttributes:normal)
+                    y+=88
+                    let w:CGFloat=169,h:CGFloat=58,gap:CGFloat=8
+                    for (i,c) in kanyu.cells.enumerated(){
+                        let r=CGRect(x:36+CGFloat(i%3)*(w+gap),y:y+CGFloat(i/3)*(h+gap),width:w,height:h)
+                        cg.setFillColor(UIColor.white.cgColor);cg.fill(r)
+                        cg.setStrokeColor(gold.cgColor);cg.stroke(r)
+                        ((c.palace+"宫") as NSString).draw(at:CGPoint(x:r.minX+9,y:r.minY+6),withAttributes:normal)
+                        (("运 "+c.base+"    山 "+c.mountain+"    向 "+c.face) as NSString).draw(at:CGPoint(x:r.minX+9,y:r.minY+26),withAttributes:normal)
+                        (c.eight as NSString).draw(at:CGPoint(x:r.minX+9,y:r.minY+42),withAttributes:small)
+                    }
+                    y+=3*(h+gap)+12
+                }
                 // Character-safe chunking keeps each measured block below a page.
                 for row in rows.flatMap({$0.components(separatedBy:.newlines)}){
                     let chars=Array(row)
@@ -122,6 +149,12 @@ enum XL22ChartPDF{
             try FileManager.default.setAttributes([.protectionKey:FileProtectionType.complete],ofItemAtPath:url.path)
             guard let doc=PDFDocument(url:url),pages>0,doc.pageCount==pages,
                   (0..<pages).allSatisfy({doc.page(at:$0)?.string?.contains(owner.uuidString)==true}) else{throw Failure.invalid}
+            if let kanyu{
+                guard let raw=doc.string,!raw.contains("\u{FFFD}"),
+                      !raw.unicodeScalars.contains(where:{(0x2E80...0x2EFF).contains($0.value) || (0x2F00...0x2FD5).contains($0.value)}) else{throw Failure.invalid}
+                let flat=raw.filter{!$0.isWhitespace}
+                guard kanyu.rows.allSatisfy({flat.contains($0.filter{!$0.isWhitespace})}) else{throw Failure.invalid}
+            }
             return url
         }catch{try? FileManager.default.removeItem(at:url);throw error}
     }
@@ -154,7 +187,7 @@ struct XL22ChartPosterSnapshot:Codable,Equatable{
               chart.palaces.allSatisfy({ZiweiCore.DZ.indices.contains($0.branch)}),
               chart.palaces.indices.contains(chart.mingGong),chart.palaces.indices.contains(chart.shenGong) else{return nil}
         func stars(_ v:[(star:String,mutagen:String?)])->String{
-            v.isEmpty ? "无表列":v.map{$0.star+($0.mutagen.map{"·"+$0} ?? "")}.joined(separator:"、")
+            v.isEmpty ? "—":v.map{$0.star+($0.mutagen.map{"·"+$0} ?? "")}.joined(separator:"、")
         }
         let cells=chart.palaces.map{p in
             Cell(id:String(p.branch),title:p.name+" "+p.stem+String(ZiweiCore.DZ[p.branch])+(p.isBody ? " · 身":""),
@@ -164,19 +197,36 @@ struct XL22ChartPosterSnapshot:Codable,Equatable{
         return Self(owner:owner,kind:"ziwei",title:"紫微斗数 · 本命十二宫",
                     summary:["生辰："+time(birth.clock),
                              chart.juName+" · 命宫 "+String(ZiweiCore.DZ[chart.mingGong])+" · 身宫 "+String(ZiweiCore.DZ[chart.shenGong]),
-                             "十二宫按实际引擎顺序列示"],cells:cells)
+                             "十二宫按引擎顺序；— 表示该宫无表列星曜"],cells:cells)
     }
     static func qimen(owner:UUID,input:XL22QimenInput?,result:XL22QimenResult)->Self?{
         guard let input,input.owner==owner,input.valid,result.slots.map(\.id)==["4","9","2","3","5","7","8","1","6"] else{return nil}
+        let day:Bool
+        switch result{case .day:day=true;case .hour:day=false}
+        func shown(_ value:String?,fallback:String="—")->String{
+            guard let value,!value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else{return fallback}
+            return value
+        }
         let cells=result.slots.map{s in
-            Cell(id:s.id,title:s.title,lines:["星："+(s.star ?? "无表列"),"门："+(s.door ?? "无表列"),
-                "神："+(s.god ?? "无表列"),"干："+(s.stems ?? "无表列")])
+            let center=s.id=="5"
+            let star=shown(s.star,fallback:center && !day ? "—（寄宫）":"—")
+            let door=shown(s.door,fallback:center ? "—（中五无门）":"—")
+            let god=day ? "不适用（日家）":shown(s.god,fallback:center ? "—（中五）":"—")
+            let stemLabel=day ? "地盘干：":"干（天/地）："
+            return Cell(id:s.id,title:s.title,lines:["星："+star,"门："+door,"神："+god,stemLabel+shown(s.stems)])
         }
         let method:String
         switch input.method{case "chaibu":method="拆补";case "zhiyun":method="置闰";case "rijia":method="日家";default:return nil}
         var summary=["起局："+time(input.clock),result.title+" · "+method,result.pillars.joined(separator:" · ")]
-        if case .hour(let c)=result{summary.append(XL22QimenHeader(chart:c).summary);summary.append(XL22QimenHeader(chart:c).origin)}
-        summary.append("经度："+(input.longitude.map{String(format:"%.4f",$0)} ?? "未启用")+" · 寄宫："+input.jigong+" · 暗干："+(input.angan ? "开":"关"))
+        if case .hour(let c)=result{
+            summary.append(XL22QimenHeader(chart:c).summary);summary.append(XL22QimenHeader(chart:c).origin)
+            summary.append("经度："+(input.longitude.map{String(format:"%.4f",$0)} ?? "未启用")+" · 寄宫："+input.jigong+" · 暗干设置："+(input.angan ? "已启用":"未启用"))
+        }else if case .day(let c)=result{
+            summary.append("节气："+c.jieqi+" · 农历："+c.lunarText)
+            summary.append("日家法：无值符、值使、八神及天盘干")
+            summary.append("旬首、旬空、遁干落宫与暗干设置：本引擎不适用")
+            summary.append("经度："+(input.longitude.map{String(format:"%.4f",$0)} ?? "未启用")+" · 地盘干按日家局数")
+        }
         return Self(owner:owner,kind:"qimen",title:"奇门遁甲 · 九宫盘",summary:summary,cells:cells)
     }
 }
@@ -232,9 +282,11 @@ struct XL22ChartPosterSnapshot:Codable,Equatable{
         let gold=UIColor(red:0.66,green:0.48,blue:0.24,alpha:1)
         let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys]
         let fingerprint=hash(try encoder.encode(snap))
-        let title=try measured([snap.title],in:CGRect(x:48,y:48,width:374,height:54),size:28,minimum:23,bold:true,color:ink)
-        let summary=try measured(snap.summary,in:CGRect(x:48,y:107,width:504,height:133),size:13,minimum:10.5,color:ink)
-        let columns=3,gridY:CGFloat=250,gridBottom:CGFloat=790,gap:CGFloat=7
+        let imageRect=CGRect(x:444,y:48,width:108,height:126)
+        let title=try measured([snap.title],in:CGRect(x:48,y:48,width:380,height:54),size:28,minimum:23,bold:true,color:ink)
+        let summary=try measured(snap.summary,in:CGRect(x:48,y:101,width:380,height:139),size:13,minimum:10.5,color:ink)
+        let headerEnd=max(imageRect.maxY,summary.last?.rect.maxY ?? 101)
+        let columns=3,gridY=headerEnd+13,gridBottom:CGFloat=790,gap:CGFloat=7
         let rows=ziwei ? 4:3
         let w=(504-2*gap)/3
         let h=(gridBottom-gridY-CGFloat(rows-1)*gap)/CGFloat(rows)
@@ -253,13 +305,18 @@ struct XL22ChartPosterSnapshot:Codable,Equatable{
             let cg=context.cgContext
             paper.setFill();cg.fill(CGRect(x:0,y:0,width:600,height:900))
             gold.setStroke();let border=UIBezierPath(roundedRect:CGRect(x:24,y:24,width:552,height:852),cornerRadius:10);border.lineWidth=1.4;border.stroke()
-            let imageRect=CGRect(x:442,y:44,width:110,height:59)
+            let pictureFrame=UIBezierPath(roundedRect:imageRect,cornerRadius:7)
+            gold.withAlphaComponent(0.18).setFill();pictureFrame.fill()
             cg.saveGState()
-            UIBezierPath(roundedRect:imageRect,cornerRadius:6).addClip()
-            let scale=min(imageRect.width/art.size.width,imageRect.height/art.size.height)
+            let inset=imageRect.insetBy(dx:3,dy:3)
+            UIBezierPath(roundedRect:inset,cornerRadius:5).addClip()
+            let scale=max(inset.width/art.size.width,inset.height/art.size.height)
             let s=CGSize(width:art.size.width*scale,height:art.size.height*scale)
-            art.draw(in:CGRect(x:imageRect.midX-s.width/2,y:imageRect.midY-s.height/2,width:s.width,height:s.height))
+            art.draw(in:CGRect(x:inset.midX-s.width/2,y:inset.midY-s.height/2,width:s.width,height:s.height))
             cg.restoreGState()
+            gold.setStroke();pictureFrame.lineWidth=1;pictureFrame.stroke()
+            cg.setStrokeColor(gold.cgColor);cg.setLineWidth(0.7)
+            cg.move(to:CGPoint(x:48,y:gridY-6));cg.addLine(to:CGPoint(x:552,y:gridY-6));cg.strokePath()
             title.forEach{$0.draw()};summary.forEach{$0.draw()}
             for (i,r) in rects.enumerated(){
                 let panel=UIBezierPath(roundedRect:r,cornerRadius:7)

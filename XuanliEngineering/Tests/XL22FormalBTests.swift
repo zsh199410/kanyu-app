@@ -109,6 +109,8 @@ final class XL22FormalBTests:XCTestCase{
             XCTAssertTrue(cell.title.contains(p.name))
             for star in p.majors{XCTAssertTrue(cell.lines[0].contains(star.star))}
             for star in p.minors{XCTAssertTrue(cell.lines[1].contains(star.star))}
+            if p.minors.isEmpty{XCTAssertEqual(cell.lines[1],"辅星：—")}
+            if p.majors.isEmpty{XCTAssertEqual(cell.lines[0],"主星：—")}
         }
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
         defer{try? FileManager.default.removeItem(at:root)}
@@ -122,8 +124,22 @@ final class XL22FormalBTests:XCTestCase{
             XCTAssertEqual(q.cells.map(\.id),["4","9","2","3","5","7","8","1","6"])
             for (cell,slot) in zip(q.cells,result.slots){
                 XCTAssertEqual(cell.title,slot.title)
-                XCTAssertEqual(cell.lines,["星："+(slot.star ?? "无表列"),"门："+(slot.door ?? "无表列"),"神："+(slot.god ?? "无表列"),"干："+(slot.stems ?? "无表列")])
+                func expected(_ value:String?,_ fallback:String="—")->String{
+                    guard let value,!value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else{return fallback}
+                    return value
+                }
+                let day=method=="rijia",center=slot.id=="5"
+                XCTAssertEqual(cell.lines,[
+                    "星："+expected(slot.star,center && !day ? "—（寄宫）":"—"),
+                    "门："+expected(slot.door,center ? "—（中五无门）":"—"),
+                    "神："+(day ? "不适用（日家）":expected(slot.god,center ? "—（中五）":"—")),
+                    (day ? "地盘干：":"干（天/地）：")+expected(slot.stems)])
+                if day{XCTAssertNil(slot.god)}
             }
+            if method=="rijia"{
+                XCTAssertTrue(q.summary.contains("日家法：无值符、值使、八神及天盘干"))
+                XCTAssertTrue(q.summary.contains("旬首、旬空、遁干落宫与暗干设置：本引擎不适用"))
+            }else{XCTAssertTrue(q.summary.contains{$0.contains("暗干设置：已启用")})}
             snapshots.append(q)
         }
         var hashes=Set<String>()

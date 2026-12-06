@@ -264,6 +264,38 @@ final class XL22FormalATests:XCTestCase{
         attachment.name="formal-kanyu-main-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
 
+    @MainActor func testProfessionalKanyuPDFPreservesNinePalacesAndSharedClimate()throws{
+        let owner=UUID(),other=UUID()
+        let input=XL22KanyuInput(owner:owner,year:2024,mode:"true_manual",heading:180,correction:nil,latitude:nil,longitude:nil,epoch:nil)
+        let result=try XCTUnwrap(XL22KanyuResult.compute(input))
+        let date=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        let birth=XL22Birth(owner:owner,clock:date,gender:"M",longitude:nil)
+        let chart=BaziEngine.paipan(clock:date,gender:"M",longitude:nil)
+        let snap=try XCTUnwrap(XL22KanyuPublicationSnapshot.make(owner:owner,result:result,birth:birth,chart:chart))
+        XCTAssertNil(XL22KanyuPublicationSnapshot.make(owner:other,result:result,birth:birth,chart:chart))
+        XCTAssertEqual(snap.cells.map(\.palace),FengshuiEngine.displayPalaces)
+        XCTAssertEqual(Array(snap.rows.prefix(XL22Kanyu.reportRows(result).count)),XL22Kanyu.reportRows(result))
+        for c in snap.cells{
+            XCTAssertEqual(c.base,result.chart.base[c.palace].map(String.init))
+            XCTAssertEqual(c.mountain,result.chart.mtn[c.palace].map(String.init))
+            XCTAssertEqual(c.face,result.chart.face[c.palace].map(String.init))
+        }
+        let x=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        let shared="调候优先喜用："+XL22BaziLegacyReading.elements(x.xi)+"；忌："+XL22BaziLegacyReading.elements(x.ji)
+        XCTAssertTrue(snap.rows.contains(shared))
+        let missing=try XCTUnwrap(XL22KanyuPublicationSnapshot.make(owner:owner,result:result,birth:nil,chart:nil))
+        XCTAssertFalse(missing.rows.contains(shared))
+        XCTAssertThrowsError(try XL22ChartPDF.make(owner:other,title:"堪舆坐向专业报告",rows:snap.rows,kanyu:snap))
+        let url=try XL22ChartPDF.make(owner:owner,title:"堪舆坐向专业报告",rows:snap.rows,kanyu:snap)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        let raw=try XCTUnwrap(doc.string),flat=raw.filter{!$0.isWhitespace}
+        XCTAssertTrue(snap.rows.allSatisfy{flat.contains($0.filter{!$0.isWhitespace})})
+        for i in 0..<doc.pageCount{XCTAssertTrue(doc.page(at:i)?.string?.contains(owner.uuidString)==true)}
+        let a=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
+        a.name="formal-kanyu-professional-report.pdf";a.lifetime = .keepAlways;add(a)
+    }
+
     @MainActor func testFloorReportUsesActualChartAndExportsPDF() throws{
         let owner=UUID()
         let input=XL22KanyuInput(owner:owner,year:2024,mode:"true_manual",heading:180,correction:nil,latitude:nil,longitude:nil,epoch:nil)

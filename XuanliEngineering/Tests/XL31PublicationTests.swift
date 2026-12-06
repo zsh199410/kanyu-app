@@ -80,6 +80,9 @@ final class XL31PublicationTests:XCTestCase {
             }
             XCTAssertEqual(snap.pages[1].lines,expectedTOC)
             XCTAssertEqual(snap.pages[1].lines.count,15)
+            let x=XL22BaziLegacyReading.posterXiJi(chart:bz)
+            XCTAssertTrue(snap.pages[7].lines.contains("调候优先喜用："+XL22BaziLegacyReading.elements(x.xi)+"；忌："+XL22BaziLegacyReading.elements(x.ji)))
+            XCTAssertEqual(Array(snap.pages[7].lines.suffix(XL22PublicationReading.lines(bz).count)),XL22PublicationReading.lines(bz))
         }
 
         XCTAssertThrowsError(try XL31Publication.export(s,expectedOwner:q.id,root:root))

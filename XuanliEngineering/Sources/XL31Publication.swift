@@ -114,7 +114,7 @@ struct XL31PublicationSnapshot {
             ("藏干与十神",hidden+["藏干及十神直接取自引擎，非性格判断。"]),
             ("五行结构",elements+["权重口径：天干各1，藏干本气1／中气0.5／余气0.3；归一化。","该占比是规则数据，不是人体健康或命运评分。"]),
             ("胎元、胎息及命身宫",["胎元："+bz.taiYuan,"胎息："+bz.taiXi,"命宫："+bz.mingGong,"身宫："+bz.shenGong,"起运方向："+bz.qiyunDirection,"起运日期："+bz.qiyunDate]),
-            ("大运序列",decade),
+            ("大运序列",decade+XL22PublicationReading.lines(bz)),
             ("流年干支序列",annual+["只列引擎干支，不生成未经核验的逐年断语。"]),
             ("紫微十二宫 · 上",["五行局："+zw.juName,"命宫："+zw.palaces[zw.mingGong].name+" · "+String(ZiweiCore.DZ[zw.mingGong]),"身宫："+zw.palaces[zw.shenGong].name+" · "+String(ZiweiCore.DZ[zw.shenGong])]+palaceRows(zw.palaces.prefix(6))),
             ("紫微十二宫 · 下",palaceRows(zw.palaces.suffix(6))),
