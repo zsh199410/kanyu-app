@@ -3,7 +3,8 @@ import SwiftUI
 private enum XL22Modal:Identifiable {
     case profile
     case ai(XL22AIRequest)
-    var id:String {switch self{case .profile:return "profile";case .ai(let request):return request.id.uuidString}}
+    case tool(XL22Tool)
+    var id:String {switch self{case .profile:return "profile";case .ai(let request):return request.id.uuidString;case .tool(let tool):return "tool."+tool.rawValue}}
 }
 
 struct XL22Root: View {
@@ -24,7 +25,7 @@ struct XL22Root: View {
                             if let issue=model.error {Text(issue).font(.caption).foregroundStyle(.red)}
                             if model.busy {ProgressView("读取档案")}
                             switch page {
-                            case .home: XL22Home(model:model,select:{selection.wrappedValue=$0},edit:{modal = .profile})
+                            case .home: XL22Home(model:model,select:{selection.wrappedValue=$0},edit:{modal = .profile},open:openTool)
                             case .bazi: XL22Bazi(model:model,edit:{modal = .profile},ai:{modal = .ai($0)})
                             case .ziwei: XL22Ziwei(model:model,edit:{modal = .profile},ai:{modal = .ai($0)}).id(model.owner)
                             case .qimen: XL22Qimen(model:model,edit:{modal = .profile},ai:{modal = .ai($0)}).id(model.owner)
@@ -39,11 +40,19 @@ struct XL22Root: View {
              switch item {
              case .profile: XL22ProfileEditor(model:model)
              case .ai(let request): XL22AISheet(request:request)
+             case .tool(let tool): XL22ToolSheet(tool:tool,model:model)
              }
          }
          .onChange(of:model.owner){_,_ in
              if case .some(.ai(_)) = modal {modal=nil}
+             if case .some(.tool(_)) = modal {modal=nil}
          }
+    }
+    private func openTool(_ tool:XL22Tool) {
+        if tool == .interpretation {
+            guard let owner=model.owner,let chart=model.bazi else {modal = .profile;return}
+            modal = .ai(XL22AIRequest(owner:owner,title:"命理解读",chart:"四柱 "+chart.pillars.joined(separator:" · ")+"；日主 "+chart.rizhu+"；大运 "+chart.dayunGanZhi.joined(separator:" · ")))
+        } else {modal = .tool(tool)}
     }
 }
 struct XL22Header:View {

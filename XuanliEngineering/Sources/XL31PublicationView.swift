@@ -8,6 +8,7 @@ struct XL31PublicationView:View {
     @State private var files:XL31PublicationFiles?
     @State private var status="请选择已有且已保存生辰的档案"
     @State private var busy=false
+    init(store:XLDataStore,initialOwner:UUID?=nil){self.store=store;_selected=State(initialValue:initialOwner)}
     var body:some View{
         Form{
             Section("专业出版候选"){

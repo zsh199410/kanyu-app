@@ -2,17 +2,25 @@ import SwiftUI
 
 struct XL22Home:View {
     @ObservedObject var model:XL22Model
-    let select:(XL14Page)->Void;let edit:()->Void
+    let select:(XL14Page)->Void;let edit:()->Void;let open:(XL22Tool)->Void
     var body:some View{
         VStack(spacing:12){
-            XL22SectionTitle(title:"核心排盘",page:.home)
-            LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:9){
-                tile("八字排盘","四柱 · 五行 · 大运","XL22BaziArt",.bazi)
-                tile("紫微斗数","十二宫 · 星曜 · 四化","XL22ZiweiArt",.ziwei)
-                tile("奇门遁甲","九宫 · 定局 · 值符值使","XL22QimenArt",.qimen)
-                tile("堪舆风水","坐向 · 玄空 · 八宅","XL22KanyuArt",.fengshui)
+            // Locked home reference: native 2x2 entrance cards, then three
+            // application cards and compact tools. Artwork remains independent
+            // of labels and data. Existing high-resolution art is provisional.
+            LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
+                tile("核心排盘","八字 · 四柱排盘","排盘","XL22BaziArt","xl22.tile.bazi"){select(.bazi)}
+                tile("命盘总览","四术实际资料","命盘","XL22ZiweiArt","xl22.home.overview"){open(.overview)}
+                tile("运势分析","大运 · 流年资料","运势","XL22HomeArt","xl22.home.annual"){open(.annual)}
+                tile("命理解读","当前命主 · 本地提示","解读","XL22QimenArt","xl22.home.interpretation"){open(.interpretation)}
+            }.overlay(alignment:.center){
+                Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46)
+                    .padding(4).background(Circle().fill(XL14Palette.ivory))
+                    .overlay{Circle().strokeBorder(XL14Palette.gold,lineWidth:1.5)}
+                    .shadow(color:.black.opacity(0.2),radius:4,y:2)
+                    .allowsHitTesting(false).accessibilityHidden(true)
             }
-            XL14Glass(page:.home){
+            XL14Glass(page:.home,radius:14){
                 VStack(alignment:.leading,spacing:8){
                     XL22SectionTitle(title:"命盘总览",page:.home)
                     if let c=model.bazi{
@@ -20,28 +28,79 @@ struct XL22Home:View {
                         Text("日主 "+c.rizhu+" · "+c.lunarText).font(.caption)
                         XL14Action("查看命局",symbol:"book",page:.home){select(.bazi)}
                     }else{Text("完善命主出生资料后显示实际命盘。");XL14Action("完善档案",symbol:"person.crop.circle.badge.plus",page:.home,action:edit)}
-                }
+                }.frame(maxWidth:.infinity,alignment:.leading)
             }
-            XL22SectionTitle(title:"分析与应用",page:.home)
-            HStack{XL14Action("命局分析",symbol:"chart.bar",page:.home){select(.bazi)};XL14Action("方位分析",symbol:"location.north",page:.home){select(.fengshui)}}
+            HStack(spacing:5){
+                XL14Action("紫微",symbol:"star.circle",page:.home){select(.ziwei)}.accessibilityIdentifier("xl22.tile.ziwei")
+                XL14Action("奇门",symbol:"square.grid.3x3",page:.home){select(.qimen)}.accessibilityIdentifier("xl22.tile.qimen")
+                XL14Action("堪舆",symbol:"location.north",page:.home){select(.fengshui)}.accessibilityIdentifier("xl22.tile.fengshui")
+            }
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:3),spacing:7){
+                application("综合","四术资料","XL22HomeArt",.overview)
+                application("身心补","古籍文化","XL22BaziArt",.classics)
+                application("专属图","命书海报","XL22KanyuArt",.publication)
+            }
+            XL22SectionTitle(title:"常用工具",page:.home)
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:3),spacing:8){
+                quick("古籍","books.vertical",.classics)
+                quick("流年","calendar",.annual)
+                quick("记录","clock.arrow.circlepath",.history)
+                quick("命书","doc.richtext",.publication)
+                quick("模型","cpu",.models)
+                quick("设置","gearshape",.settings)
+            }
+            Text(XLSystemInference.available ? "系统本地模型可用 · GGUF 正式接入待验" : "系统本地模型不可用 · 可管理本地模型文件")
+                .font(.caption).foregroundStyle(.secondary)
             Text("传统文化研习 · 仅以已输入资料计算").font(.caption2).foregroundStyle(.secondary)
         }
     }
-    private func tile(_ title:String,_ detail:String,_ art:String,_ page:XL14Page)->some View{
-        Button{select(page)}label:{
-            ZStack(alignment:.bottomLeading){
+    private func tile(_ title:String,_ detail:String,_ artLabel:String,_ art:String,_ id:String,_ action:@escaping ()->Void)->some View{
+        Button(action:action){
+            ZStack(alignment:.topLeading){
                 GeometryReader { g in
-                    Image(art).resizable().scaledToFill()
-                        .frame(width:g.size.width,height:g.size.height)
-                        .clipped()
+                    Image(art).resizable().scaledToFill().frame(width:g.size.width,height:g.size.height).clipped()
                 }.allowsHitTesting(false).accessibilityHidden(true)
-                LinearGradient(colors:[.clear,.black.opacity(0.83)],startPoint:.top,endPoint:.bottom).allowsHitTesting(false)
-                VStack(alignment:.leading,spacing:3){Text(title).font(.headline);Text(detail).font(.caption2)}.foregroundStyle(.white).padding(9)
-            }.frame(height:116)
-                .clipShape(RoundedRectangle(cornerRadius:13))
-                .overlay{RoundedRectangle(cornerRadius:13).strokeBorder(XL14Palette.gold,lineWidth:1).allowsHitTesting(false)}
+                LinearGradient(colors:[XL14Palette.ivory.opacity(0.98),XL14Palette.ivory.opacity(0.82),.clear],startPoint:.top,endPoint:.bottom).allowsHitTesting(false)
+                VStack(alignment:.leading,spacing:4){
+                    HStack(spacing:5){
+                        Text(artLabel).font(.system(size:10,weight:.semibold)).padding(4)
+                            .foregroundStyle(XL14Palette.ivory).background(XL14Palette.red,in:RoundedRectangle(cornerRadius:5))
+                        Text(title).font(.custom("NotoSerifCJKsc-SemiBold",size:19,relativeTo:.headline)).minimumScaleFactor(0.75)
+                    }
+                    Text(detail).font(.caption2).lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer(minLength:0)
+                }.foregroundStyle(XL14Palette.jade).padding(9)
+            }.frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))
+                .overlay{RoundedRectangle(cornerRadius:14).strokeBorder(LinearGradient(colors:[.white,XL14Palette.gold,XL14Palette.gold],startPoint:.topLeading,endPoint:.bottomTrailing),lineWidth:1.5).allowsHitTesting(false)}
+                .shadow(color:.black.opacity(0.14),radius:4,y:2)
                 .contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityIdentifier("xl22.tile."+page.rawValue)
+        }.buttonStyle(.plain).accessibilityLabel(title+" "+detail).accessibilityIdentifier(id)
+    }
+    private func application(_ title:String,_ detail:String,_ art:String,_ tool:XL22Tool)->some View{
+        Button{open(tool)}label:{
+            ZStack(alignment:.topLeading){
+                GeometryReader{g in Image(art).resizable().scaledToFill().frame(width:g.size.width,height:g.size.height).clipped()}
+                    .allowsHitTesting(false).accessibilityHidden(true)
+                LinearGradient(colors:[Color.black.opacity(0.82),Color.black.opacity(0.08)],startPoint:.top,endPoint:.bottom)
+                VStack(alignment:.leading,spacing:4){
+                    Text(title).font(.custom("NotoSerifCJKsc-SemiBold",size:19,relativeTo:.headline))
+                    Text(detail).font(.caption2)
+                    Spacer(minLength:0)
+                }.foregroundStyle(XL14Palette.ivory).padding(8)
+            }.frame(height:116).clipShape(RoundedRectangle(cornerRadius:13))
+                .overlay{RoundedRectangle(cornerRadius:13).strokeBorder(XL14Palette.gold,lineWidth:1.3).allowsHitTesting(false)}
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityIdentifier("xl22.home.application."+tool.rawValue)
+    }
+    private func quick(_ title:String,_ icon:String,_ tool:XL22Tool)->some View{
+        Button{open(tool)}label:{
+            VStack(spacing:5){Image(systemName:icon).font(.title2).foregroundStyle(XL14Palette.gold);Text(title).font(.caption.weight(.semibold))}
+                .frame(maxWidth:.infinity,minHeight:62)
+                .background(XL14Palette.ivory,in:RoundedRectangle(cornerRadius:11))
+                .overlay{RoundedRectangle(cornerRadius:11).strokeBorder(XL14Palette.gold.opacity(0.8),lineWidth:1).allowsHitTesting(false)}
+                .foregroundStyle(XL14Palette.jade)
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityIdentifier("xl22.home.quick."+tool.rawValue)
     }
 }
 

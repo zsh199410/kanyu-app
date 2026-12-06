@@ -128,17 +128,40 @@ struct XL22AISheet: View {
     @State private var question=""
     @State private var prompt=""
     @State private var issue=""
+    @State private var output=""
+    @State private var work:Task<Void,Never>?
     var body:some View {
         NavigationStack {
             Form {
                 Section("真实排盘摘要"){ Text(request.chart).textSelection(.enabled) }
-                Section("本地AI接口"){ Text("GGUF原生桥仍在独立验证目标；此页面仅生成本地提示词，不发送数据、不模拟解读。").font(.footnote)
-                    TextField("输入问题",text:$question)
-                    Button("生成本地提示词"){ do{prompt=try XLPrompt.build(question:question,chart:request.chart,sources:[]);issue=""}catch{issue=error.localizedDescription} }
+                Section("本地AI接口"){
+                    Text(XLSystemInference.available ? "系统本地模型可用；仅本地生成，不自动发送网络请求。" : "系统本地模型不可用；仍可生成提示词。自定义 GGUF 正式接入待验。").font(.footnote)
+                    TextField("输入问题",text:$question).disabled(work != nil)
+                    Button("生成本地提示词"){ do{prompt=try XLPrompt.build(question:question,chart:request.chart,sources:[]);issue=""}catch{issue=error.localizedDescription} }.disabled(work != nil)
+                    Button("开始系统本地解读"){generate()}.disabled(work != nil || !XLSystemInference.available || question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+                    if work != nil {ProgressView("本地生成中");Button("取消"){work?.cancel()}}
                     if !prompt.isEmpty {Text(prompt).textSelection(.enabled)}
+                    if !output.isEmpty {Text(output).textSelection(.enabled)}
                     if !issue.isEmpty {Text(issue)}
                 }
             }.navigationTitle(request.title).toolbar{ToolbarItem(placement:.confirmationAction){Button("关闭"){dismiss()}}}
+            .onDisappear{work?.cancel()}
+        }
+    }
+    @MainActor private func generate(){
+        guard work==nil,XLSystemInference.available else{return}
+        let q=question,chart=request.chart
+        output="";issue="正在本地生成"
+        work=Task{@MainActor in
+            defer{work=nil}
+            do{
+                let plan=try XL31CitationGuard.prepare(question:q,chart:chart)
+                var draft=""
+                try await XLSystemInference.generate(prompt:plan.prompt){draft=$0}
+                try Task.checkCancellation()
+                let result=try XL31CitationGuard.validate(draft,plan:plan)
+                output=result.text;issue="完成 · 引用已核验"
+            }catch{issue=Task.isCancelled ? "已取消，未展示未核验输出":"失败："+error.localizedDescription}
         }
     }
 }
