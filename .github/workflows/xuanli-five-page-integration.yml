@@ -22,8 +22,11 @@ jobs:
           assert hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest() == "bb9df503ce0800056f98125547d9e0db679d30c5", "Legacy Bazi reference drift"
           lines = old.decode("utf-8").splitlines()
           port = Path("XuanliEngineering/Sources/FormalPages/XL22HomeBazi.swift").read_text()
-          for lo, hi in [(101,168),(419,537)]:
+          for lo, hi in [(101,168),(419,537),(398,419)]:
               assert "\n".join(lines[lo:hi]) in port, f"Legacy Bazi port drift {lo+1}-{hi}"
+          zw = Path("Sources/ZhuanwangModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(zw)).encode()+b"\0"+zw).hexdigest() == "fa1c9fb11b4b99b998247b2567678fb97d9abe1e", "Original Zhuanwang source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22ZhuanwangLegacy.swift").read_bytes() == zw, "Zhuanwang port drift"
           print("Legacy Bazi function/table source parity verified")
           PY
       - name: Build and run formal integration tests
