@@ -14,10 +14,7 @@ struct XL22Home:View {
                 tile("运势分析","大运 · 流年资料","运势","XL22HomeCardAnnual","xl22.home.annual"){open(.annual)}
                 tile("命理解读","性格特质 · 发展建议","解读","XL22HomeRedPlum","xl22.home.interpretation"){open(.interpretation)}
             }.overlay(alignment:.center){
-                Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46)
-                    .padding(4).background(Circle().fill(XL14Palette.ivory))
-                    .overlay{Circle().strokeBorder(XL14Palette.gold,lineWidth:1.5)}
-                    .shadow(color:.black.opacity(0.2),radius:4,y:2)
+                homeMedallion
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
             XL14Glass(page:.home,radius:14){
@@ -54,6 +51,27 @@ struct XL22Home:View {
                 .font(.caption).foregroundStyle(.secondary)
             Text("传统文化研习 · 仅以已输入资料计算").font(.caption2).foregroundStyle(.secondary)
         }
+    }
+    // Decorative reference-aligned jade/gold medallion; not a computed chart.
+    private var homeMedallion:some View {
+        ZStack {
+            Circle().fill(LinearGradient(colors:[XL14Palette.gold,Color(red:0.20,green:0.14,blue:0.07),XL14Palette.gold],startPoint:.topLeading,endPoint:.bottomTrailing))
+            Circle().strokeBorder(XL14Palette.ivory,lineWidth:1.4).padding(2)
+            Circle().strokeBorder(XL14Palette.gold,lineWidth:2).padding(5)
+            ForEach(0..<8) { index in
+                Text(["☰","☱","☲","☳","☴","☵","☶","☷"][index])
+                    .font(.system(size:11,weight:.semibold))
+                    .foregroundStyle(XL14Palette.ivory)
+                    .rotationEffect(.degrees(Double(index)*45))
+                    .offset(y:-31)
+                    .rotationEffect(.degrees(Double(index)*45))
+            }
+            Image("XL22HomeTaijiMedallion").resizable().scaledToFit().frame(width:49,height:49)
+                .background(Circle().fill(XL14Palette.gold))
+                .overlay {Circle().strokeBorder(XL14Palette.ivory,lineWidth:1)}
+        }
+        .frame(width:78,height:78)
+        .shadow(color:.black.opacity(0.24),radius:4,y:2)
     }
     private func tile(_ title:String,_ detail:String,_ artLabel:String,_ art:String,_ id:String,_ action:@escaping ()->Void)->some View{
         Button(action:action){

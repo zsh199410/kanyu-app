@@ -19,7 +19,7 @@ final class XL22BVisualRegressionTests:XCTestCase {
     @MainActor func testCurrentHomeArtworkIsPresentAndDistinct() throws {
         let names=["XL22HomeCoreWaterfall","XL22HomeCardOverview","XL22HomeCardAnnual",
                    "XL22HomeCardCrane","XL22HomeRedPlum","XL22HomeGeneral",
-                   "XL22HomeWellness","XL22HomePersonalChart"]
+                   "XL22HomeWellness","XL22HomePersonalChart","XL22HomeTaijiMedallion"]
         var unique=Set<Data>()
         for name in names {
             let image=try XCTUnwrap(UIImage(named:name),name)
