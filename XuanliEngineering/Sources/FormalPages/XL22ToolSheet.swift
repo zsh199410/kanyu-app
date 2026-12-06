@@ -30,8 +30,8 @@ struct XL22ToolSheet:View{
                     case .annual:annual
                     case .classics:XLClassicsView(store:model.store)
                     case .history:XL22OwnerHistory(store:model.store,owner:model.owner)
-                    case .publication:XL31PublicationView(store:model.store,initialOwner:model.owner)
-                    case .models:XLModelManagerView()
+                    case .publication:XL31PublicationView(store:model.store,initialOwner:model.owner,navigationTitleText:tool.title)
+                    case .models:XLModelManagerView(navigationTitleText:tool.title)
                     case .settings,.interpretation:Text("请从正式入口进入")
                     }
                 }.navigationTitle(tool.title)
