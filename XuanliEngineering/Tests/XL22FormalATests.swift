@@ -181,6 +181,25 @@ final class XL22FormalATests:XCTestCase{
         XCTAssertThrowsError(try XL22ChartPDF.make(owner:owner,title:"",rows:rows))
     }
 
+    @MainActor func testBaziReportUsesCurrentChartEvidence() throws {
+        let d=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        let chart=BaziEngine.paipan(clock:d,gender:"M",longitude:nil)
+        let rows=XL22BaziReportRows.make(chart)
+        XCTAssertTrue(rows.contains("四柱："+chart.pillars.joined(separator:" · ")))
+        XCTAssertTrue(rows.contains("日主："+chart.rizhu))
+        XCTAssertEqual(rows.filter{$0.hasPrefix("藏干十神：")}.count,4)
+        XCTAssertEqual(rows.filter{$0.hasPrefix("大运 ")}.count,chart.dayunGanZhi.count)
+        XCTAssertEqual(rows.filter{$0.hasPrefix("流年 ")}.count,3)
+        let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        XCTAssertTrue(rows.contains{$0.hasPrefix("旧版扶抑初判："+reading.level)})
+        let owner=UUID()
+        let url=try XL22ChartPDF.make(owner:owner,title:"八字命局资料报告",rows:rows)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        XCTAssertGreaterThan(doc.pageCount,0)
+        XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
+    }
+
     func testFloorOrientationUsesConfirmedNorthAndPixelOffsets(){
         XCTAssertEqual(XL22FloorOrientation.palace(x:0,y:-100,northBearing:0),CompassMath.palace(for:0))
         XCTAssertEqual(XL22FloorOrientation.palace(x:100,y:0,northBearing:0),CompassMath.palace(for:90))

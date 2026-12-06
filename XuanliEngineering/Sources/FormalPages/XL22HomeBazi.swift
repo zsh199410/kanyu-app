@@ -129,6 +129,7 @@ struct XL22Bazi:View {
                     XL22BaziSectionContent(c:chart,section:section)
                 }
                 aiButton(chart,owner:owner)
+                XL22ChartReport(owner:owner,title:"八字命局资料报告",page:.bazi,rows:XL22BaziReportRows.make(chart),actionTitle:"导出八字资料 PDF")
             }
         }else{XL14Notice(title:"完善出生资料",message:"无出生资料不生成命盘。",icon:"person.crop.circle",page:.bazi,retry:edit)}
     }
@@ -858,5 +859,43 @@ enum XL22BaziLegacyReading {
         let position=chart.stemShiShen.firstIndex(of:ss)
         let evidence="月令 "+String(branch)+" · 本气 "+String(benQi)+" · "+ss+" · "+(position.map{["年","月","日","时"][$0]+"干见透"} ?? "未透干")
         return (name,evidence,chengBaiCheck(chart:chart,benQiSS:ss))
+    }
+}
+
+
+ // Read-only report presentation using the same chart and legacy rules as the visible page.
+enum XL22BaziReportRows {
+    static func make(_ chart:BaziChart)->[String]{
+        let labels=["年柱","月柱","日柱","时柱"]
+        guard chart.pillars.count==4,chart.stemShiShen.count==4,
+              chart.hideGan.count==4,chart.hideShiShen.count==4,
+              chart.diShi.count==4,chart.naYin.count==4,
+              chart.wuxingPercents.count==5,!chart.rizhu.isEmpty else{return []}
+        var rows=["四柱："+chart.pillars.joined(separator:" · "),"日主："+chart.rizhu]
+        for i in labels.indices{
+            let hidden=zip(chart.hideGan[i],chart.hideShiShen[i]).map{$0.0+" "+$0.1}.joined(separator:" · ")
+            rows.append(labels[i]+"："+chart.pillars[i]+" · "+chart.stemShiShen[i])
+            rows.append("藏干十神："+hidden+"；地势："+chart.diShi[i]+"；纳音："+chart.naYin[i])
+        }
+        let distribution=zip(["木","火","土","金","水"],chart.wuxingPercents).map{$0.0+" "+String(format:"%.1f%%",$0.1)}.joined(separator:" · ")
+        rows.append("五行分布："+distribution)
+        rows.append("五行比例不等于独立身强弱评分。")
+        let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+        let pattern=XL22BaziLegacyReading.pattern(chart)
+        rows.append("旧版扶抑初判："+reading.level+"；同党："+String(format:"%.1f%%",reading.tongDang))
+        rows.append("月令格局候选："+pattern.name)
+        rows.append(pattern.evidence)
+        rows.append(pattern.check)
+        rows.append(XL22BaziLegacyReading.climate(chart))
+        rows.append("调候优先喜用："+XL22BaziLegacyReading.elements(reading.xi)+"；忌："+XL22BaziLegacyReading.elements(reading.ji))
+        rows.append("起运："+chart.qiyunDirection+" · "+chart.qiyunDate)
+        for i in chart.dayunGanZhi.indices{
+            rows.append("大运 "+String(chart.dayunStartYear(i))+"年 · "+chart.dayunGanZhi[i]+" · 运干参考："+XL22BaziLegacyReading.dayunMark(chart:chart,index:i))
+        }
+        for year in XL22BaziLegacyReading.nextThreeYears(chart:chart){
+            rows.append("流年 "+String(year.year)+"年 · "+year.ganzhi+" · 年干十神 "+year.stemSS+" · 年支本气十神 "+year.branchSS+" · 运干参考 "+year.mark)
+        }
+        rows.append("传统规则资料；不提供独立强弱定论或现实事件、健康、财务结果预测。")
+        return rows
     }
 }
