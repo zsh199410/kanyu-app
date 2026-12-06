@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct XLModelManagerView: View {
+    var navigationTitleText: String = "模型文件管理"
     // This view belongs to the validation target, not the final five-page UI.
     @State private var store = XLModelStore(directory: URL.applicationSupportDirectory.appendingPathComponent("XLModels"))
     @State private var downloader = XLModelDownload(staging: URL.applicationSupportDirectory.appendingPathComponent("XLModelStaging"))
@@ -56,7 +57,7 @@ struct XLModelManagerView: View {
                 Text("自定义 GGUF 推理运行时尚未接入。").font(.footnote)
             }
         }
-        .navigationTitle("模型文件管理")
+        .navigationTitle(navigationTitleText)
         .task { await refresh() }
         .onDisappear { work?.cancel() }
         .onChange(of: address) { _ in confirmed = false }
