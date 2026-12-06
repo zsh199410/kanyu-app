@@ -20,6 +20,20 @@ final class XL22FormalBTests:XCTestCase{
         await model.select(b.id);XCTAssertNil(model.ziwei);XCTAssertNil(model.qimen)
         do{try await store.saveQimen(q,owner:b.id);XCTFail("wrong owner accepted")}catch{}
     }
+    @MainActor func testQimenCaseReportUsesExplicitPalaceAndUserFields() throws {
+        let d=try XCTUnwrap(XL22Model.parseClock("2026-11-07 08:00"))
+        let input=XL22QimenInput(owner:UUID(),clock:d,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
+        let result=try XCTUnwrap(XL22QimenResult.compute(input))
+        let slot=try XCTUnwrap(result.slots.first)
+        let topic=try XCTUnwrap(XL22QimenCase.topics.first)
+        let rows=XL22QimenCaseReportRows.make(result:result,slotID:slot.id,topic:topic,question:"用户问题测试",observation:"用户观察测试")
+        XCTAssertTrue(rows.contains("用户填写问题：用户问题测试"))
+        XCTAssertTrue(rows.contains("用户填写观察：用户观察测试"))
+        XCTAssertTrue(rows.contains("核查宫位："+slot.title))
+        XCTAssertTrue(rows.contains("起局依据："+result.receipt))
+        XCTAssertTrue(XL22QimenCaseReportRows.make(result:result,slotID:"invalid",topic:topic,question:"用户问题测试",observation:"").isEmpty)
+        XCTAssertTrue(XL22QimenCaseReportRows.make(result:result,slotID:slot.id,topic:topic,question:" ",observation:"").isEmpty)
+    }
     @MainActor func testThreeMethods(){
         let d=XL22Model.parseClock("2026-11-07 08:00")!,id=UUID()
         for method in ["chaibu","zhiyun","rijia"]{

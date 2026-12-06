@@ -31,6 +31,12 @@ struct XL22QimenCaseWorkspace:View{
                     actions
                     if !status.isEmpty{Text(status).font(.caption).accessibilityIdentifier("xl22.qimen.case.status")}
                     Text("问题与观察由使用者填写；仅将真实盘面交给本地解释，不生成结果保证或行动吉凶概率。").font(.caption2)
+                    if valid,let slot {
+                        XL22ChartReport(owner:input.owner,title:"奇门事项资料报告",page:.qimen,
+                            rows:XL22QimenCaseReportRows.make(result:result,slotID:slot.id,topic:topic,question:question,observation:observation),
+                            actionTitle:"导出奇门事项 PDF")
+                        Text("报告包含所填问题与观察；仅在主动分享时对外发送。").font(.caption2)
+                    }
                 }.padding(.top,8).frame(maxWidth:.infinity,alignment:.leading)}
             }
         }.task{await restore()}
@@ -92,5 +98,23 @@ struct XL22QimenCaseWorkspace:View{
         saving=true;defer{saving=false}
         do{try await store.removeQimenCase(owner:input.owner);question="";observation="";status="已删除事项记录"}
         catch{status="删除失败："+error.localizedDescription}
+    }
+}
+
+
+// Local export: no new inference, and no silent fallback to another palace.
+enum XL22QimenCaseReportRows {
+    static func make(result:XL22QimenResult,slotID:String,topic:String,question:String,observation:String)->[String]{
+        guard XL22QimenCase.topics.contains(topic),
+              !question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
+              question.utf8.count<=4000,observation.utf8.count<=8000,
+              let slot=result.slots.first(where:{$0.id==slotID}) else{return []}
+        let fields=[slot.star,slot.door,slot.god,slot.stems].compactMap{$0}.joined(separator:" · ")
+        return ["事项类别："+topic,"用户填写问题："+question,
+                "用户填写观察："+(observation.isEmpty ? "尚未填写":observation),
+                "当前起局："+result.title,"四柱："+result.pillars.joined(separator:" · "),
+                "起局依据："+result.receipt,"核查宫位："+slot.title,
+                "实际宫位资料："+fields,
+                "仅记录用户所填资料与传统排盘结果，不推断现实事件成败。"]
     }
 }
