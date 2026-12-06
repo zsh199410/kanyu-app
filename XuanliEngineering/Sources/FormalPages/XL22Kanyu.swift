@@ -105,10 +105,24 @@ struct XL22Kanyu:View{
                     Text("不生成综合吉凶分数；旧引擎未定义该评分。").font(.caption2)
                 }}
                 XL22FloorPlanWorkspace(owner:owner,result:r,store:model.store).id(r.input.owner.uuidString+"|"+String(r.input.year)+"|"+r.input.mode+"|"+String(r.trueNorth))
+                XL22ChartReport(owner:owner,title:"堪舆坐向资料报告",page:.fengshui,rows:reportRows(r))
                 XL14Action("生成本地AI提示词",symbol:"sparkles",page:.fengshui){ai(XL22AIRequest(owner:owner,title:"堪舆解读",chart:r.summary+"；"+r.source+"；"+FengshuiEngine.displayPalaces.map{p in p+" 运"+String(r.chart.base[p] ?? 0)+" 山"+String(r.chart.mtn[p] ?? 0)+" 向"+String(r.chart.face[p] ?? 0)}.joined(separator:"；")))}
             }else{Text("请提供建成年与坐山方向，未计算不显示示例飞星盘。").font(.caption)}
         }.onAppear{load()}.onChange(of:model.kanyuInput){_,_ in load()}
         .onChange(of:year){_,_ in changed()}.onChange(of:mode){_,_ in changed()}.onChange(of:bearing){_,_ in changed()}.onChange(of:correction){_,_ in changed()}.onChange(of:lat){_,_ in changed()}.onChange(of:lon){_,_ in changed()}.onChange(of:epoch){_,_ in changed()}
+    }
+    private func reportRows(_ r:XL22KanyuResult)->[String]{
+        var rows=[r.summary,r.source+" · 真北 "+String(format:"%.1f°",r.trueNorth),"建成年 "+String(r.input.year)]
+        for p in FengshuiEngine.displayPalaces{
+            let base=r.chart.base[p].map(String.init) ?? "未列"
+            let mountain=r.chart.mtn[p].map(String.init) ?? "未列"
+            let face=r.chart.face[p].map(String.init) ?? "未列"
+            rows.append(p+"宫 · 运 "+base+" · 山 "+mountain+" · 向 "+face+" · "+(r.eight[p] ?? "无八宅项"))
+            if let a=r.chart.mtn[p],let b=r.chart.face[p],let note=FengshuiEngine.comboNotes["\(a)-\(b)"]{
+                rows.append("传统组合注："+note)
+            }
+        }
+        return rows
     }
     private func load(){
         if let r=model.kanyuInput{year=String(r.year);mode=r.mode;bearing=String(r.heading);correction=r.correction.map{String($0)} ?? "";lat=r.latitude.map{String($0)} ?? "";lon=r.longitude.map{String($0)} ?? "";epoch=r.epoch.map{String($0)} ?? ""}
