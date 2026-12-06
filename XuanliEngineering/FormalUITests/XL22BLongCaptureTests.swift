@@ -53,13 +53,13 @@ final class XL22BLongCaptureTests:XCTestCase {
         XCTAssertGreaterThan(rect.height,200)
         return rect
     }
-    private func move(_ app:XCUIApplication,page:String,up:Bool)throws {
+    private func move(_ app:XCUIApplication,page:String,up:Bool,shortStep:Bool=false)throws {
         let rect=try viewport(app,page:page)
         let origin=app.coordinate(withNormalizedOffset:.zero)
         // Left edge of the scroll viewport, outside the interactive wheel.
         let x=rect.minX+5-app.frame.minX
-        let start=rect.minY+rect.height*(up ? 0.75:0.22)-app.frame.minY
-        let end=rect.minY+rect.height*(up ? 0.22:0.75)-app.frame.minY
+        let start=rect.minY+rect.height*(up ? (shortStep ? 0.68:0.75):0.22)-app.frame.minY
+        let end=rect.minY+rect.height*(up ? (shortStep ? 0.36:0.22):0.75)-app.frame.minY
         origin.withOffset(CGVector(dx:x,dy:start)).press(forDuration:0.08,
             thenDragTo:origin.withOffset(CGVector(dx:x,dy:end)),
             withVelocity:.slow,thenHoldForDuration:0.18)
@@ -96,7 +96,8 @@ final class XL22BLongCaptureTests:XCTestCase {
             rows.append(["index":index,"viewport":[frame.minX-full.minX,frame.minY-full.minY,frame.width,frame.height],
                          "screen":[full.width,full.height],"end_visible":visible])
             if visible {reached=true;break}
-            try move(app,page:page,up:true)
+            // Analysis cards need greater real overlap; preserve the original stitch gate.
+            try move(app,page:page,up:true,shortStep:key=="analysis")
         }
         let metadata:[String:Any]=["key":key,"page":page,"tiles":rows,"reached_bottom":reached]
         let data=try JSONSerialization.data(withJSONObject:metadata,options:[.sortedKeys])
