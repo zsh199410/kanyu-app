@@ -356,7 +356,7 @@ private struct XL22BaziProfessional:View {
             if section == nil || section == .relations {pillarCard;relationsCard}
             if section == nil || section == .analysis || section == .conclusion {readingCard;specialCard}
             if section == nil || section == .years {yearsCard}
-            if section == nil || section == .conclusion {topicsCard}
+            if section == nil || section == .conclusion {topicsCard;XL22BaziTopicReadings(chart:chart)}
             if section == nil || section == .elements || section == .analysis {strengthEvidenceCard}
         }
     }
