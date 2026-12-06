@@ -9,9 +9,22 @@ final class XL22BPageTests:XCTestCase{
         XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
         app.buttons["紫微"].tap()
         XCTAssertTrue(app.staticTexts["xl22.ziwei.receipt"].waitForExistence(timeout:15));shot(app,"B-ziwei")
+        app.buttons["xl22.ziwei.section.analysis"].tap()
+        let ziweiWorkbench=app.buttons["十二宫专题工作台"].firstMatch
+        for _ in 0..<20 where !ziweiWorkbench.isHittable{app.swipeUp()}
+        XCTAssertTrue(ziweiWorkbench.isHittable);ziweiWorkbench.tap()
+        let ziweiReceipt=app.staticTexts["xl22.ziwei.workbench.receipt"]
+        for _ in 0..<8 where !ziweiReceipt.isHittable{app.swipeUp()}
+        XCTAssertTrue(ziweiReceipt.exists);shot(app,"B-ziwei-workbench")
         app.buttons["奇门"].tap()
         let run=app.buttons["xl22.qimen.calculate"];XCTAssertTrue(run.waitForExistence(timeout:10));if !run.isHittable{app.swipeUp()};run.tap()
         let receipt=app.staticTexts["xl22.qimen.receipt"];XCTAssertTrue(receipt.waitForExistence(timeout:15));if !receipt.isHittable{app.swipeUp()};shot(app,"B-qimen")
+        let qimenWorkbench=app.buttons["九宫专项工作台"].firstMatch
+        for _ in 0..<15 where !qimenWorkbench.isHittable{app.swipeUp()}
+        XCTAssertTrue(qimenWorkbench.isHittable);qimenWorkbench.tap()
+        let qimenReceipt=app.staticTexts["xl22.qimen.workbench.receipt"]
+        for _ in 0..<8 where !qimenReceipt.isHittable{app.swipeUp()}
+        XCTAssertTrue(qimenReceipt.exists);shot(app,"B-qimen-workbench")
     }
     private func shot(_ app:XCUIApplication,_ name:String){let a=XCTAttachment(screenshot:app.screenshot());a.name=name;a.lifetime = .keepAlways;add(a)}
 }
