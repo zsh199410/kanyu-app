@@ -1,0 +1,92 @@
+name: Xuanli integrated native runtime qualification
+on:
+  push:
+    branches: [gpt/xuanli-five-page-integration-20261206]
+    paths:
+      - '.github/workflows/xuanli-formal-native-integration.yml'
+      - 'XuanliEngineering/Sources/FormalPages/XL22NativeGGUFSession.swift'
+      - 'XuanliEngineering/Sources/FormalPages/XL22GGUFProbeView.swift'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-candidate:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen sources and native ports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/FormalReview/verify_sources.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path("XuanliEngineering")
+          pins={
+            "Round31/G/Sources/VisibleObservation.swift":"b1e1fca7f174bb26204c7dd2eb3e52d0f337ec85",
+            "NativeGGUF/AppleHarness/Sources/NativeSession.swift":"d8271227af967055804936ef0145900e14cec482",
+            "NativeGGUF/dependencies.lock.json":"45c1e4354906b3132b5b39b8f3f23e2169f784d0",
+            "NativeGGUF/xl_gguf.cpp":"090a97fd3883573a9afe070f3764fbc868401024",
+            "NativeGGUF/AppleHarness/xl_apple_metrics.cpp":"256d48a2c27e1d14b4fb46109f6b697d25a2d8f6",
+            "NativeGGUF/AppleHarness/build-xcframework.sh":"affb240e93b2e568330aeddec74ef5c0a2b84236"
+          }
+          for p,h in pins.items():
+              b=(root/p).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==h,p
+          assert (root/"Sources/FormalPages/XL22VisibleObservation.swift").read_bytes()==(root/"Round31/G/Sources/VisibleObservation.swift").read_bytes()
+          raw=(root/"NativeGGUF/AppleHarness/Sources/NativeSession.swift").read_bytes()
+          assert (root/"Sources/FormalPages/XL22NativeGGUFSession.swift").read_bytes()==b"#if canImport(XLNativeGGUF)\n"+raw+b"#endif\n"
+          PY
+      - name: Build pinned native library
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLNativeIntegrationEvidence"
+          mkdir -p "$E" "$RUNNER_TEMP/llama-pin"
+          git rev-parse HEAD > "$E/source-commit.txt"
+          xcodebuild -version > "$E/xcode.txt"
+          git -C "$RUNNER_TEMP/llama-pin" init
+          git -C "$RUNNER_TEMP/llama-pin" remote add origin https://github.com/ggml-org/llama.cpp.git
+          git -C "$RUNNER_TEMP/llama-pin" fetch --depth=1 origin 74d4f5b041ad837153b0e90fc864b8290e01d8d5
+          git -C "$RUNNER_TEMP/llama-pin" checkout --detach FETCH_HEAD
+          bash XuanliEngineering/NativeGGUF/AppleHarness/build-xcframework.sh "$RUNNER_TEMP/llama-pin" "$RUNNER_TEMP/xl-native" 2>&1 | tee "$E/native-build.log"
+      - name: Stage framework-enabled formal app and build arm64
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLNativeIntegrationEvidence"
+          cd XuanliEngineering
+          command -v xcodegen || brew install xcodegen
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("project.yml")
+          s=p.read_text()
+          anchor="      - package: LunarSwift\n"
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+"      - framework: NativeGGUF/AppleHarness/Generated/XLNativeGGUF.xcframework\n        embed: false\n")
+          anchor="        CODE_SIGNING_ALLOWED: NO\n"
+          assert anchor in s
+          s=s.replace(anchor,'        OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-framework", "Accelerate"]\n'+anchor,1)
+          p.write_text(s)
+          PY
+          cp "$RUNNER_TEMP/llama-pin/LICENSE" Resources/llama-LICENSE.txt
+          cp project.yml "$E/staged-project.yml"
+          xcodegen generate
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/formal-native" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 build 2>&1 | tee "$E/formal-build.log"
+          app="$RUNNER_TEMP/formal-native/Build/Products/Release-iphoneos/XuanliEngineering.app"
+          test -f "$app/XuanliEngineering"
+          test "$(xcrun lipo -archs "$app/XuanliEngineering")" = arm64
+          xcrun vtool -show-build "$app/XuanliEngineering" | tee "$E/platform.txt"
+          grep -E 'platform IOS$' "$E/platform.txt"
+          xcrun nm "$app/XuanliEngineering" > "$E/symbols.txt"
+          grep -E '(_xl_create|_xl_load|_xl_generate)' "$E/symbols.txt" > "$E/native-symbols.txt"
+          test -s "$E/native-symbols.txt"
+          printf 'Framework-enabled formal engineering build only. No device test or release IPA.\n' > "$E/STATUS.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-native-integration-evidence
+          path: XLNativeIntegrationEvidence/
+          if-no-files-found: warn
