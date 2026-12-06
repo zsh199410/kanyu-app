@@ -70,6 +70,7 @@ import CoreLocation
 }
 struct XL19HeadingView: View {
     let active: Bool
+    var applyTrueHeading:((Double)->Void)? = nil
     @StateObject private var sensor = XL19HeadingService()
     @Environment(\.scenePhase) private var phase
     @State private var trueMode = false
@@ -82,15 +83,25 @@ struct XL19HeadingView: View {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     let fresh = sensor.updated.map { abs(context.date.timeIntervalSince($0)) < 10 } ?? false
                     let heading = fresh ? (trueMode ? sensor.trueNorth : sensor.magnetic) : nil
-                    XL19NativeDial(heading: heading)
-                        .aspectRatio(1, contentMode: .fit).frame(maxWidth: 260)
                     if let heading {
+                        XL22MountainDial(degrees:heading).frame(maxWidth:260)
                         Text(heading, format: .number.precision(.fractionLength(1))) + Text("°")
-                    } else { Text("暂无有效方向") }
+                        Text(CompassMath.mountain(for:heading)+"山 · "+(trueMode ? "真北":"磁北")).font(.caption)
+                        if trueMode,let apply=applyTrueHeading,let accuracy=sensor.accuracy,accuracy<=25 {
+                            Button("将真北读数填入坐山"){ 
+                                guard let stamp=sensor.updated,abs(stamp.timeIntervalSinceNow)<10,
+                                      let north=sensor.trueNorth,let acc=sensor.accuracy,acc>=0,acc<=25 else{return}
+                                apply(north)
+                            }.accessibilityIdentifier("xl22.kanyu.sensor.apply")
+                        }
+                    } else {
+                        XL19NativeDial(heading:nil).aspectRatio(1,contentMode:.fit).frame(maxWidth:260)
+                        Text("暂无有效方向")
+                    }
                 }
                 if let accuracy = sensor.accuracy { Text("估计精度 ±\(accuracy, format: .number.precision(.fractionLength(1)))°").font(.caption) }
                 Text(sensor.status).font(.caption)
-                Text("仅显示 CoreLocation 实测方向，不代表堪舆计算或校准成功。").font(.footnote)
+                Text("CoreLocation 实测；真北读数须新鲜且估计精度≤25°才能手动填入。填入后仍须确认坐山朝向与重新排盘。").font(.footnote)
             }.frame(maxWidth: .infinity)
         }.onAppear { sync() }.onDisappear { sensor.stop() }
          .onChange(of: active) { _, _ in sync() }
