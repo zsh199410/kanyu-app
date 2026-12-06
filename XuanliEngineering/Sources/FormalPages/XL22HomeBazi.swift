@@ -111,9 +111,12 @@ struct XL22Bazi:View {
     var body:some View{
         if let c=model.bazi,let owner=model.owner{
             VStack(spacing:12){
-                Picker("八字阅读方式",selection:$mode){
-                    ForEach(XL22BaziMode.allCases,id:\.self){item in Text(item.rawValue).tag(item)}
-                }.pickerStyle(.segmented).accessibilityIdentifier("xl22.bazi.mode")
+                HStack(spacing:5){
+                    ForEach(XL22BaziMode.allCases,id:\.self){item in
+                        XL14Action(item.rawValue,symbol:item == .plain ? "text.bubble":"book.closed",page:.bazi,selected:mode == item){mode=item}
+                            .accessibilityLabel(item.rawValue)
+                    }
+                }
                 if mode == .plain {
                     XL22BaziPlain(chart:c)
                 } else {
@@ -193,7 +196,7 @@ private struct XL22BaziPlain:View {
                 Text("每步大运对应传统十年干支周期，完整命局可查各步起始年份。")
                 Text("以上根据当前命主原始排盘生成；传统术数解读仅供文化研习。").font(.caption2).foregroundStyle(.secondary)
             }.frame(maxWidth:.infinity,alignment:.leading)
-        }.accessibilityIdentifier("xl22.bazi.plain")
+        }
     }
 }
 
