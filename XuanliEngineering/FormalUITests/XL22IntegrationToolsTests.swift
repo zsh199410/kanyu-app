@@ -18,7 +18,14 @@ final class XL22IntegrationToolsTests:XCTestCase{
         XCTAssertTrue(edit.waitForExistence(timeout:15))
         let header=app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS %@ AND label CONTAINS %@","玄理阁","八字 · 紫微 · 奇门 · 堪舆")).firstMatch
         XCTAssertTrue(header.waitForExistence(timeout:10),"Native title and subtitle must remain exposed")
-        XCTAssertTrue(visibleEndpoint(app,header),"Large-text home heading must fit within the scroll viewport")
+        // Capture the initial accessibility viewport before any assertion can abort.
+        shot(app,"integration-home-accessibility-header-initial")
+        let scroll=pageScroll(app)
+        XCTAssertTrue(scroll.exists,"Expected a visible vertical page scroll view, not the horizontal bottom navigation")
+        let frames=app.scrollViews.allElementsBoundByIndex.map{String(describing:$0.frame)}.joined(separator:"; ")
+        let diagnostic="header=\(header.frame); pageScroll=\(scroll.frame); allScrolls=\(frames)"
+        print("XL_HOME_ACCESSIBILITY_VIEWPORT "+diagnostic)
+        XCTAssertTrue(visibleEndpoint(app,header),"Large-text home heading must fit within the scroll viewport: "+diagnostic)
         XCTAssertTrue(bringIntoView(app,edit,up:true,max:12),"Profile editor must remain reachable")
         shot(app,"integration-home-accessibility-header")
         edit.tap()
@@ -103,9 +110,22 @@ final class XL22IntegrationToolsTests:XCTestCase{
     // Additional visual evidence from actual rendered simulator viewports.
     // Do not stitch images or claim coverage when the expected end was not reached.
     private func pageScroll(_ app:XCUIApplication)->XCUIElement {
-        // The first scroll view is the outer vertical page, not its nested
-        // horizontal section controls. Verify its viewport at the call site.
-        app.scrollViews.firstMatch
+        // Accessibility Dynamic Type introduces a horizontal ScrollView in
+        // XL14Shell's bottom navigation. XCTest enumeration is not page order.
+        // Choose the largest on-screen vertical viewport; nested horizontal
+        // controls and off-screen tab content are not the page scroll view.
+        let screen=app.frame
+        let vertical=app.scrollViews.allElementsBoundByIndex.filter { scroll in
+            let frame=scroll.frame
+            let visible=frame.intersection(screen)
+            return !visible.isNull && !visible.isEmpty && frame.height>frame.width
+                && visible.height>visible.width
+        }
+        return vertical.max { lhs,rhs in
+            let a=lhs.frame.intersection(screen)
+            let b=rhs.frame.intersection(screen)
+            return a.width*a.height < b.width*b.height
+        } ?? app.scrollViews.matching(NSPredicate(value:false)).firstMatch
     }
     private func scrollStep(_ app:XCUIApplication,up:Bool,leading:Bool=true){
         let scroll=pageScroll(app)
