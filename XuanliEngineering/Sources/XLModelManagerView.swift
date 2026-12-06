@@ -54,7 +54,10 @@ struct XLModelManagerView: View {
                         Button("删除", role: .destructive) { pendingDelete = model }.disabled(work != nil)
                     }
                 }
-                Text("自定义 GGUF 推理运行时尚未接入。").font(.footnote)
+                Text("归档不等于可推理或中文质量验收。").font(.footnote)
+            }
+            Section("原生 GGUF 运行时专项验证"){
+                XL22GGUFProbeView()
             }
         }
         .navigationTitle(navigationTitleText)
