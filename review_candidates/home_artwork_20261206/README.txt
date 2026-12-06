@@ -1,0 +1,1 @@
+Candidate handoff only. Preserve all original PNG bytes. Header lacks locked-reference right pavilion; plum direction differs; medallion is not the locked gold-jade Taiji. Do not mark visual PASS or unlock IPA. Review header on integration branch, retain existing Taiji, and keep other candidates separate. Do not modify main or frozen contracts.

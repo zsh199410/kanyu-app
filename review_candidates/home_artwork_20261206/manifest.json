@@ -1,0 +1,52 @@
+{
+  "repository": "zsh199410/kanyu-app",
+  "target_branch": "gpt/xuanli-five-page-integration-20261206",
+  "observed_head": "ecd868816eb2271eeaf0e466311fa94c36342a7f",
+  "assets": [
+    {
+      "path": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeSunriseHeader.imageset/art.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "bytes": 2596343,
+      "sha256": "0ce79afa21eb8eb31d89182a68d881993bdb90061242304b5e5f438d23252ecf",
+      "status": "runtime header candidate; visual approval pending",
+      "git_blob_sha": "cfd72bac1bb05ea4fa0b1e8db6d55d4359dd0bc7",
+      "repository_candidate_path": "review_candidates/home_artwork_20261206/sunrise_header.png"
+    },
+    {
+      "path": "review_candidates/plum_branch.png",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 816748,
+      "sha256": "61d2fb492d9b06c5490adf14aae2b42b3c3fec3bfe176fa53f057b07fd93a9be",
+      "status": "independent overlay candidate; do not replace card background directly",
+      "git_blob_sha": "a4f661de5b28c034facf53de2f0454527fc24a21",
+      "repository_candidate_path": "review_candidates/home_artwork_20261206/plum_branch.png"
+    },
+    {
+      "path": "review_candidates/sun_medallion.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2331109,
+      "sha256": "bbd2452649f8a636126dd390da5b9d2daebb1651ca2145dce5620a7146fc1296",
+      "status": "alternative only; retain existing gold-jade Taiji runtime asset",
+      "git_blob_sha": "54d03996b466dab9cfff2cd058e199fcca5537b7",
+      "repository_candidate_path": "review_candidates/home_artwork_20261206/sun_medallion.png"
+    }
+  ],
+  "status": "candidate only; static PNG handoff; remote verification pending",
+  "candidate_branch": "gpt/home-artwork-candidates-20261206",
+  "source_zip_sha256": "f8822c9c45a7e495ca97d11b4fc172018bcef32a2322edd5587523e084829ab0"
+}
