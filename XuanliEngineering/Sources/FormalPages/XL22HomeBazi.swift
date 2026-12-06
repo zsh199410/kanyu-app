@@ -116,6 +116,8 @@ struct XL22Bazi:View {
                 modeControl
                 if mode == .plain {
                     XL22BaziPlain(chart:chart)
+                    XL22StrengthEvidenceCard(chart:chart,plain:true)
+                    XL22BaziTopicReadings(chart:chart,plain:true)
                 } else if mode == .professional {
                     XL22BaziProfessional(chart:chart)
                 } else {
@@ -506,28 +508,78 @@ private struct XL22BaziProfessional:View {
         }
     }
     private var strengthEvidenceCard:some View{
-        let day=chart.rizhu.first!
-        let element=BaziTables.wx[day]?.0 ?? ""
-        let month=chart.hideGan[1].first ?? ""
-        let stems=chart.pillars.map{String($0.prefix(1))}
-        let roots=chart.hideGan.indices.filter{i in
-            chart.hideGan[i].first?.first.flatMap{BaziTables.wx[$0]?.0} == element
-        }
-        let supporting=stems.enumerated().filter{i,s in
-            i != 2 && s.first.flatMap{BaziTables.wx[$0]?.0} == element
-        }.map{$0.element}
-        return XL14Glass(page:.bazi){
-            VStack(alignment:.leading,spacing:7){
-                XL22SectionTitle(title:"身强弱盘面依据",page:.bazi)
-                Text("日主 "+chart.rizhu+" · "+element).font(.headline)
-                Text("月令本气 "+month+" · 月柱 "+chart.monthPillar)
-                Text("同五行本气根："+(roots.isEmpty ? "未见":roots.map{labels[$0]}.joined(separator:"、")))
-                Text("同五行其他透干："+(supporting.isEmpty ? "未见":supporting.joined(separator:"、")))
-                Text("仅列原局可核查事实，不把得令、得地、得势简化为独立评分。").font(.caption2)
-            }.frame(maxWidth:.infinity,alignment:.leading)
-        }
+        XL22StrengthEvidenceCard(chart:chart)
     }
 
+}
+
+
+// Evidence only: separate month qi, actual roots and stem support from legacy
+// percentage classification. No new strength weights or special-pattern verdict.
+struct XL22StrengthEvidence {
+    let dayElement:String
+    let monthStem:Character
+    let monthElement:String
+    let monthRole:String
+    let mainRoots:[Int]
+    let residualRoots:[Int]
+    let supportStems:[Int]
+    let supportRoles:[String]
+    static func compute(pillars:[String])->Self?{
+        guard pillars.count==4,
+              pillars.allSatisfy({$0.count==2}),
+              let day=pillars[2].first,
+              let dayElement=BaziTables.wx[day]?.0,
+              let monthBranch=pillars[1].last,
+              let monthStem=BaziTables.cangGan[monthBranch]?.first,
+              let monthElement=BaziTables.wx[monthStem]?.0 else{return nil}
+        var main:[Int]=[],residual:[Int]=[],support:[Int]=[],roles:[String]=[]
+        for (i,pillar) in pillars.enumerated(){
+            guard let stem=pillar.first,let branch=pillar.last,
+                  BaziTables.wx[stem] != nil,let hidden=BaziTables.cangGan[branch],
+                  let first=hidden.first else{return nil}
+            if BaziTables.wx[first]?.0==dayElement {main.append(i)}
+            else if hidden.dropFirst().contains(where:{BaziTables.wx[$0]?.0==dayElement}){residual.append(i)}
+            if i != 2 {
+                let role=BaziTables.shiShen(day:day,stem:stem)
+                if ["比肩","劫财","正印","偏印"].contains(role){support.append(i);roles.append(role)}
+            }
+        }
+        return Self(dayElement:dayElement,monthStem:monthStem,monthElement:monthElement,
+                    monthRole:BaziTables.shiShen(day:day,stem:monthStem),
+                    mainRoots:main,residualRoots:residual,supportStems:support,supportRoles:roles)
+    }
+}
+private struct XL22StrengthEvidenceCard:View {
+    let chart:BaziChart
+    var plain=false
+    private let labels=["年柱","月柱","日柱","时柱"]
+    private func positions(_ indices:[Int])->String{
+        indices.isEmpty ? "未见" : indices.map{labels[$0]}.joined(separator:"、")
+    }
+    private func rows(_ e:XL22StrengthEvidence)->[String]{
+        let month="月令本气：\(e.monthStem)\(e.monthElement) · \(e.monthRole)"
+        let roots="同五行本气根："+positions(e.mainRoots)
+        let weak="同五行余气根："+positions(e.residualRoots)
+        let supports=zip(e.supportStems,e.supportRoles).map{labels[$0.0]+"·"+$0.1}.joined(separator:"、")
+        return [month,roots,weak,"比劫与印星透干："+(supports.isEmpty ? "未见":supports)]
+    }
+    var body:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:7){
+                XL22SectionTitle(title:plain ? "白话强弱依据":"身强弱独立盘面依据",page:.bazi)
+                if let evidence=XL22StrengthEvidence.compute(pillars:chart.pillars){
+                    Text("日主 "+chart.rizhu+" · "+evidence.dayElement).font(.headline)
+                    let facts=rows(evidence)
+                    ForEach(facts.indices,id:\.self){i in Text(facts[i]).font(.caption)}
+                    if plain{
+                        Text("月令是出生月份的地支；本气和余气是地支内部所藏的天干。比劫代表同类，印星代表生扶。三类资料分开核对，不仅凭数量确定身强或身弱。").font(.caption)
+                    }
+                    Text("独立规则证据已列出；尚无经验证的综合权重与从格定型算法，不生成强弱分数。").font(.caption2)
+                }else{Text("原局资料不足，不能核查。").font(.caption)}
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }.accessibilityIdentifier("xl22.bazi.strength.evidence")
+    }
 }
 
 private struct XL22SpecialReadingCard:View {
