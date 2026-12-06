@@ -198,6 +198,8 @@ final class XL22FormalATests:XCTestCase{
         let doc=try XCTUnwrap(PDFDocument(url:url))
         XCTAssertGreaterThan(doc.pageCount,0)
         XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
+        let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
+        attachment.name="formal-bazi-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
 
     func testFloorOrientationUsesConfirmedNorthAndPixelOffsets(){

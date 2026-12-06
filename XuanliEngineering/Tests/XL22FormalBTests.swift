@@ -1,4 +1,5 @@
 import XCTest
+import PDFKit
 @testable import XuanliEngineering
 final class XL22FormalBTests:XCTestCase{
     @MainActor func testRealZiweiQimenAndIsolation()async throws{
@@ -33,6 +34,13 @@ final class XL22FormalBTests:XCTestCase{
         XCTAssertTrue(rows.contains("起局依据："+result.receipt))
         XCTAssertTrue(XL22QimenCaseReportRows.make(result:result,slotID:"invalid",topic:topic,question:"用户问题测试",observation:"").isEmpty)
         XCTAssertTrue(XL22QimenCaseReportRows.make(result:result,slotID:slot.id,topic:topic,question:" ",observation:"").isEmpty)
+        let url=try XL22ChartPDF.make(owner:input.owner,title:"奇门事项资料报告",rows:rows)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        XCTAssertGreaterThan(doc.pageCount,0)
+        XCTAssertTrue(doc.page(at:0)?.string?.contains(input.owner.uuidString)==true)
+        let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
+        attachment.name="formal-qimen-case-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
     @MainActor func testThreeMethods(){
         let d=XL22Model.parseClock("2026-11-07 08:00")!,id=UUID()
