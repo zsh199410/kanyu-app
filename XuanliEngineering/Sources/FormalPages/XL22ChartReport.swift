@@ -50,7 +50,11 @@ enum XL22ChartPDF{
         format.documentInfo=[kCGPDFContextTitle as String:title]
         let renderer=UIGraphicsPDFRenderer(bounds:size,format:format)
         let url=FileManager.default.temporaryDirectory.appendingPathComponent("XL22-"+UUID().uuidString+".pdf")
-        let head:[NSAttributedString.Key:Any]=[.font:UIFont.boldSystemFont(ofSize:19),.foregroundColor:UIColor.black]
+        let ink=UIColor(red:0.14,green:0.27,blue:0.24,alpha:1)
+        let gold=UIColor(red:0.68,green:0.54,blue:0.29,alpha:1)
+        let headingStyle=NSMutableParagraphStyle()
+        headingStyle.lineBreakMode = .byCharWrapping
+        let head:[NSAttributedString.Key:Any]=[.font:UIFont.boldSystemFont(ofSize:19),.foregroundColor:ink,.paragraphStyle:headingStyle]
         let normal:[NSAttributedString.Key:Any]=[.font:UIFont.systemFont(ofSize:12),.foregroundColor:UIColor.black]
         let small:[NSAttributedString.Key:Any]=[.font:UIFont.systemFont(ofSize:9),.foregroundColor:UIColor.darkGray]
         var pages=0
@@ -59,10 +63,20 @@ enum XL22ChartPDF{
                 var y:CGFloat=0
                 func begin(){
                     context.beginPage();pages+=1;y=42
-                    (title as NSString).draw(at:CGPoint(x:36,y:y),withAttributes:head)
-                    y+=28
+                    let heading=title as NSString
+                    let bounds=heading.boundingRect(with:CGSize(width:523,height:CGFloat.greatestFiniteMagnitude),
+                        options:[.usesLineFragmentOrigin,.usesFontLeading],attributes:head,context:nil)
+                    let titleHeight=max(28,ceil(bounds.height)+5)
+                    heading.draw(with:CGRect(x:36,y:y,width:523,height:titleHeight),
+                        options:[.usesLineFragmentOrigin,.usesFontLeading],attributes:head,context:nil)
+                    y+=titleHeight
                     (("归属："+owner.uuidString) as NSString).draw(at:CGPoint(x:36,y:y),withAttributes:small)
-                    y+=24
+                    y+=19
+                    let cg=context.cgContext
+                    cg.setFillColor(gold.cgColor)
+                    cg.fill(CGRect(x:36,y:y,width:523,height:0.8))
+                    y+=10
+                    cg.fill(CGRect(x:36,y:791,width:523,height:0.8))
                     ("传统文化资料 · 非现实预测" as NSString).draw(at:CGPoint(x:36,y:800),withAttributes:small)
                     (String(pages) as NSString).draw(at:CGPoint(x:535,y:800),withAttributes:small)
                 }
@@ -86,7 +100,7 @@ enum XL22ChartPDF{
             }
             try FileManager.default.setAttributes([.protectionKey:FileProtectionType.complete],ofItemAtPath:url.path)
             guard let doc=PDFDocument(url:url),pages>0,doc.pageCount==pages,
-                  doc.page(at:0)?.string?.contains(owner.uuidString)==true else{throw Failure.invalid}
+                  (0..<pages).allSatisfy({doc.page(at:$0)?.string?.contains(owner.uuidString)==true}) else{throw Failure.invalid}
             return url
         }catch{try? FileManager.default.removeItem(at:url);throw error}
     }

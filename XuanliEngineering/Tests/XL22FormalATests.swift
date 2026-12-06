@@ -179,6 +179,19 @@ final class XL22FormalATests:XCTestCase{
         XCTAssertGreaterThan(doc.pageCount,1)
         XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
         XCTAssertThrowsError(try XL22ChartPDF.make(owner:owner,title:"",rows:rows))
+        for i in 0..<doc.pageCount{
+            XCTAssertTrue(doc.page(at:i)?.string?.contains(owner.uuidString)==true,"Page \(i+1) owner")
+        }
+        let longTitle=String(repeating:"命局资料",count:18)
+        let wrapped=try XL22ChartPDF.make(owner:owner,title:longTitle,rows:["实际资料末尾核验"])
+        defer{try? FileManager.default.removeItem(at:wrapped)}
+        let wrappedDoc=try XCTUnwrap(PDFDocument(url:wrapped))
+        let wrappedPage=try XCTUnwrap(wrappedDoc.page(at:0))
+        let extracted=try XCTUnwrap(wrappedPage.string).filter{!$0.isWhitespace}
+        XCTAssertTrue(extracted.contains(longTitle))
+        XCTAssertTrue(extracted.contains("实际资料末尾核验"))
+        let attachment=XCTAttachment(data:try Data(contentsOf:wrapped),uniformTypeIdentifier:"com.adobe.pdf")
+        attachment.name="formal-long-title-layout.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
 
     @MainActor func testBaziReportUsesCurrentChartEvidence() throws {
