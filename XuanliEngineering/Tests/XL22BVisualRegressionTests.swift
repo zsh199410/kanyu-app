@@ -37,6 +37,14 @@ final class XL22BVisualRegressionTests:XCTestCase {
         let night=try XCTUnwrap(UIImage(named:"XL22HomeArt"))
         XCTAssertNotEqual(try XCTUnwrap(preview.pngData()),try XCTUnwrap(night.pngData()))
     }
+    @MainActor func testOriginalSunriseHeaderIsPresentAndIndependent() throws {
+        let image=try XCTUnwrap(UIImage(named:"XL22HomeSunriseHeader"))
+        let pixels=try XCTUnwrap(image.cgImage)
+        XCTAssertEqual(pixels.width,2172)
+        XCTAssertEqual(pixels.height,724)
+        let preview=try XCTUnwrap(UIImage(named:"XL22HomeLandscapePreview"))
+        XCTAssertNotEqual(try XCTUnwrap(image.pngData()),try XCTUnwrap(preview.pngData()))
+    }
     @MainActor func testReportedHourUsesActualEarthPalace() throws {
         let date=try XCTUnwrap(XL22Model.parseClock("2026-12-06 07:43"))
         let row=XL22QimenInput(owner:UUID(),clock:date,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
