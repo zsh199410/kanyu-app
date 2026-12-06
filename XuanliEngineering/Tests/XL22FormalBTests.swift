@@ -1,5 +1,7 @@
 import XCTest
 import PDFKit
+import UIKit
+import CryptoKit
 @testable import XuanliEngineering
 final class XL22FormalBTests:XCTestCase{
     @MainActor func testRealZiweiQimenAndIsolation()async throws{
@@ -92,6 +94,56 @@ final class XL22FormalBTests:XCTestCase{
         XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
         let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
         attachment.name="formal-ziwei-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
+    }
+
+    @MainActor func testIndependentZiweiAndQimenPostersUseActualOwnerAndPalaces() throws{
+        let owner=UUID(),other=UUID()
+        let date=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        let birth=XL22Birth(owner:owner,clock:date,gender:"M",longitude:nil)
+        let chart=ZiweiEngine.chart(clock:date,gender:birth.gender,longitude:birth.longitude)
+        let z=try XCTUnwrap(XL22ChartPosterSnapshot.ziwei(owner:owner,birth:birth,chart:chart))
+        XCTAssertNil(XL22ChartPosterSnapshot.ziwei(owner:other,birth:birth,chart:chart))
+        XCTAssertEqual(z.cells.count,12)
+        for (cell,p) in zip(z.cells,chart.palaces){
+            XCTAssertEqual(cell.id,String(p.branch))
+            XCTAssertTrue(cell.title.contains(p.name))
+            for star in p.majors{XCTAssertTrue(cell.lines[0].contains(star.star))}
+            for star in p.minors{XCTAssertTrue(cell.lines[1].contains(star.star))}
+        }
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer{try? FileManager.default.removeItem(at:root)}
+        XCTAssertThrowsError(try XL22ChartPoster.make(z,expectedOwner:other,root:root))
+        var snapshots=[z]
+        for method in ["chaibu","zhiyun","rijia"]{
+            let input=XL22QimenInput(owner:owner,clock:date,longitude:nil,method:method,jigong:"kun2",angan:true)
+            let result=try XCTUnwrap(XL22QimenResult.compute(input))
+            let q=try XCTUnwrap(XL22ChartPosterSnapshot.qimen(owner:owner,input:input,result:result))
+            XCTAssertNil(XL22ChartPosterSnapshot.qimen(owner:other,input:input,result:result))
+            XCTAssertEqual(q.cells.map(\.id),["4","9","2","3","5","7","8","1","6"])
+            for (cell,slot) in zip(q.cells,result.slots){
+                XCTAssertEqual(cell.title,slot.title)
+                XCTAssertEqual(cell.lines,["星："+(slot.star ?? "无表列"),"门："+(slot.door ?? "无表列"),"神："+(slot.god ?? "无表列"),"干："+(slot.stems ?? "无表列")])
+            }
+            snapshots.append(q)
+        }
+        var hashes=Set<String>()
+        for (i,snap) in snapshots.enumerated(){
+            let f=try XL22ChartPoster.make(snap,expectedOwner:owner,root:root)
+            let png=try Data(contentsOf:f.png),manifest=try Data(contentsOf:f.manifest)
+            let receipt=try JSONDecoder().decode(XL22ChartPoster.Receipt.self,from:manifest)
+            XCTAssertEqual(f.owner,owner);XCTAssertEqual(receipt.snapshot,snap)
+            XCTAssertEqual(f.png.deletingLastPathComponent().deletingLastPathComponent().lastPathComponent,owner.uuidString)
+            XCTAssertEqual(receipt.pngSHA256,SHA256.hash(data:png).map{String(format:"%02x",$0)}.joined())
+            XCTAssertEqual(receipt.pixels,[1800,2700]);XCTAssertFalse(receipt.visualApproved)
+            let cg=try XCTUnwrap(UIImage(data:png)?.cgImage)
+            XCTAssertEqual(cg.width,1800);XCTAssertEqual(cg.height,2700)
+            XCTAssertTrue(hashes.insert(receipt.pngSHA256).inserted)
+            for (name,bytes,type) in [("poster",png,"public.png"),("manifest",manifest,"public.json")]{
+                let attachment=XCTAttachment(data:bytes,uniformTypeIdentifier:type)
+                attachment.name="formal-"+snap.kind+"-"+String(i)+"-"+name
+                attachment.lifetime = .keepAlways;add(attachment)
+            }
+        }
     }
 
     @MainActor func testThreeMethods(){

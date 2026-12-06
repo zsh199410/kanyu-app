@@ -101,7 +101,7 @@ struct XL22Ziwei:View {
             XL14Action("AI智能解读入口",symbol:"sparkles",page:.ziwei){
                 ai(XL22AIRequest(owner:owner,title:"紫微解读",chart:summary(chart)))
             }
-            XL22ChartReport(owner:owner,title:"紫微斗数资料报告",page:.ziwei,rows:XL22Ziwei.reportRows(chart))
+            XL22ChartReport(owner:owner,title:"紫微斗数资料报告",page:.ziwei,rows:XL22Ziwei.reportRows(chart),poster:XL22ChartPosterSnapshot.ziwei(owner:owner,birth:model.birth,chart:chart))
             Text("排盘依据：当前命主 · 天纪三合").font(.caption2)
                 .accessibilityIdentifier("xl22.ziwei.end")
         }
@@ -374,7 +374,7 @@ struct XL22Qimen:View {
             XL14Action("AI解读入口",symbol:"sparkles",page:.qimen){
                 ai(XL22AIRequest(owner:owner,title:"奇门解读",chart:summary(result)))
             }
-            XL22ChartReport(owner:owner,title:"奇门九宫资料报告",page:.qimen,rows:[summary(result)])
+            XL22ChartReport(owner:owner,title:"奇门九宫资料报告",page:.qimen,rows:[summary(result)],poster:XL22ChartPosterSnapshot.qimen(owner:owner,input:model.qimenInput,result:result))
             Text("排盘依据：当前命主 · 起局参数").font(.caption2)
                 .accessibilityIdentifier("xl22.qimen.end")
         }
