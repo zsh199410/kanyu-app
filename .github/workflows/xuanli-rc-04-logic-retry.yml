@@ -1,0 +1,110 @@
+name: Xuanli 04 independent logic dependency repair (same accepted source)
+on:
+  push:
+    branches: [gpt/xuanli-rc-04-20261206]
+    paths:
+      - '.github/workflows/xuanli-rc-04-logic-retry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xuanli-rc04-logic-retry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  independent-logic:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1a0d64c8edab673e66b2e4421d2cb376ebe6b57
+          persist-credentials: false
+      - name: Assert exact visually accepted candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "f1a0d64c8edab673e66b2e4421d2cb376ebe6b57"
+          mkdir -p "$GITHUB_WORKSPACE/XLRC04Evidence"
+          git rev-parse HEAD | tee "$GITHUB_WORKSPACE/XLRC04Evidence/source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$GITHUB_WORKSPACE/XLRC04Evidence/workflow-commit.txt"
+      - name: Verify frozen engine and artwork contracts
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/FormalReview/verify_sources.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          old = Path("Sources/InterpretModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest() == "bb9df503ce0800056f98125547d9e0db679d30c5", "Legacy Bazi reference drift"
+          lines = old.decode("utf-8").splitlines()
+          port = Path("XuanliEngineering/Sources/FormalPages/XL22HomeBazi.swift").read_text()
+          for lo, hi in [(101,168),(419,537),(398,419)]:
+              assert "\n".join(lines[lo:hi]) in port, f"Legacy Bazi port drift {lo+1}-{hi}"
+          zw = Path("Sources/ZhuanwangModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(zw)).encode()+b"\0"+zw).hexdigest() == "fa1c9fb11b4b99b998247b2567678fb97d9abe1e", "Original Zhuanwang source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22ZhuanwangLegacy.swift").read_bytes() == zw, "Zhuanwang port drift"
+          topic = Path("XuanliEngineering/Sources/FormalPages/XL22BaziLegacyTopics.swift").read_text()
+          year = Path("Sources/YearlyModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(year)).encode()+b"\0"+year).hexdigest() == "274699ad576444b63d2ba72fba4d765f1ad6b4e6", "Original YearEngine source drift"
+          assert "\n".join(year.decode("utf-8").splitlines()[6:77]) in topic, "YearEngine port drift"
+          assert "\n".join(lines[6:28]) in topic, "InterpretItem port drift"
+          assert "\n".join(lines[1218:]).rstrip() in topic, "Legacy topic source drift"
+          detector = Path("XuanliEngineering/Round31/G/Sources/VisibleObservation.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(detector)).encode()+b"\0"+detector).hexdigest() == "b1e1fca7f174bb26204c7dd2eb3e52d0f337ec85", "Observation source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22VisibleObservation.swift").read_bytes()==detector, "Observation port drift"
+          native = Path("XuanliEngineering/NativeGGUF/AppleHarness/Sources/NativeSession.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(native)).encode()+b"\0"+native).hexdigest()=="d8271227af967055804936ef0145900e14cec482", "Native session source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22NativeGGUFSession.swift").read_bytes()==b"#if canImport(XLNativeGGUF)\n"+native+b"#endif\n", "Native session port drift"
+          print("Legacy Bazi function/table source parity verified")
+          PY
+      - name: Replay independent logic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RC_LOGIC_TMP="$(mktemp -d)"
+          trap 'rm -rf "$RC_LOGIC_TMP"' EXIT
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          root=Path("XuanliEngineering")
+          src=root/"Sources/FormalPages/XL22VisibleObservation.swift"
+          raw=src.read_bytes()
+          def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          assert blob(raw)=="b1e1fca7f174bb26204c7dd2eb3e52d0f337ec85"
+          engine=root/"Sources/FormalEngines/KanyuCore.swift"
+          assert blob(engine.read_bytes())=="b8c93209619e3b50bba046478be0ef6ec4b358d5"
+          text=raw.decode("utf-8")
+          begin="enum XL31ObservationError:"
+          end="enum XL31VisibleDetector {"
+          assert text.count(begin)==1 and text.count(end)==1
+          # Byte-identical Foundation-compatible declarations from the actual iOS source.
+          declarations=text[text.index(begin):text.index(end)]
+          assert "struct XL31Observation:Codable,Identifiable" in declarations
+          out=Path(os.environ["RC_LOGIC_TMP"])/"XL31ObservationContract.swift"
+          out.write_text("import Foundation\nimport CoreGraphics\n"+declarations)
+          print("Pinned observation data declarations extracted; no detector stubs or synthetic recognition.")
+          PY
+          export RC_OBSERVATION_SOURCE="$RC_LOGIC_TMP/XL31ObservationContract.swift"
+          cd XuanliEngineering
+          git hash-object Evidence/run-linux.sh
+          test "$(git hash-object Evidence/run-linux.sh)" = "ee2bc4bcb129ab19acd48d5ba5d7b732d5ba6b65"
+          # Replay original tests, with the actual missing dependency files supplied.
+          {
+            swiftc --version
+            git hash-object Sources/AIContracts.swift
+            swiftc Sources/AIContracts.swift Evidence/round15/main.swift -o "$RC_LOGIC_TMP/check15"
+            "$RC_LOGIC_TMP/check15"
+            git hash-object Sources/XLRangeContract.swift
+            swiftc Sources/XLRangeContract.swift Evidence/round16/main.swift -o "$RC_LOGIC_TMP/check16"
+            "$RC_LOGIC_TMP/check16"
+            git hash-object Sources/XLDataStore.swift Evidence/round17/data_test.swift
+            swiftc Sources/AIContracts.swift Sources/XLDataStore.swift Sources/FormalEngines/KanyuCore.swift "$RC_OBSERVATION_SOURCE" Evidence/round17/data_test.swift -o "$RC_LOGIC_TMP/check17"
+            "$RC_LOGIC_TMP/check17"
+          } 2>&1 | tee "$GITHUB_WORKSPACE/XLRC04Evidence/logic.log"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-rc04-independent-logic-retry
+          path: XLRC04Evidence/
+          if-no-files-found: error
