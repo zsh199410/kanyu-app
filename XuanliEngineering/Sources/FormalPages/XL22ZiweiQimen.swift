@@ -346,6 +346,10 @@ struct XL22Qimen:View {
             resultCard(result)
             if case .hour(let c)=result,let i=selected.flatMap(Int.init),let p=c.palaces[i] {XL22QimenDetail(index:i,palace:p)}
             XL22QimenWorkbench(result:result,selected:$selected)
+            if let input=model.qimenInput{
+                XL22QimenCaseWorkspace(input:input,result:result,store:model.store,selected:$selected,ai:ai)
+                    .id(input.owner.uuidString+"|"+String(input.clock.timeIntervalSince1970)+"|"+input.method+"|"+input.jigong+"|"+String(input.angan)+"|"+String(input.longitude ?? 999))
+            }
             XL14Action("AI解读入口",symbol:"sparkles",page:.qimen){
                 ai(XL22AIRequest(owner:owner,title:"奇门解读",chart:summary(result)))
             }
