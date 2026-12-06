@@ -13,11 +13,13 @@ final class XL22CPageTests:XCTestCase{
         let calc=app.buttons["xl22.kanyu.calculate"];if !calc.isHittable{app.swipeUp()};calc.tap()
         let receipt=app.staticTexts["xl22.kanyu.receipt"];XCTAssertTrue(receipt.waitForExistence(timeout:15));XCTAssertTrue(receipt.label.contains("午山子向"));if !receipt.isHittable{app.swipeUp()}
         let a=XCTAttachment(screenshot:app.screenshot());a.name="C-kanyu";a.lifetime = .keepAlways;add(a)
-        let workspace=app.buttons["户型与场景工作台"].firstMatch
+        let workspace=app.buttons["xl22.kanyu.floorplan"].firstMatch
         for _ in 0..<18 where !workspace.isHittable{app.swipeUp()}
         XCTAssertTrue(workspace.isHittable);workspace.tap()
         let scene=app.staticTexts["xl22.kanyu.scene.receipt"]
         for _ in 0..<8 where !scene.isHittable{app.swipeUp()}
+        let tree=XCTAttachment(string:app.debugDescription);tree.name="C-kanyu-workspace-tree";tree.lifetime = .keepAlways;add(tree)
+        let actual=XCTAttachment(screenshot:app.screenshot());actual.name="C-kanyu-workspace-before-assert";actual.lifetime = .keepAlways;add(actual)
         XCTAssertTrue(scene.exists);XCTAssertTrue(scene.label.contains("午山子向"))
         let floorplan=app.descendants(matching:.any)["xl22.kanyu.floorplan.import"].firstMatch
         XCTAssertTrue(floorplan.exists)
