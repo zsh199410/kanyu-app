@@ -148,7 +148,7 @@ struct XL22Ziwei:View {
     private var yearControl:some View {
         XL14Glass(page:.ziwei) {
             Stepper(value:$referenceYear,in:1901...2098) {
-                Text("参考年份 \(referenceYear) 年").font(.subheadline.monospacedDigit())
+                Text("参考年份 \(String(referenceYear)) 年").font(.subheadline.monospacedDigit())
             }.accessibilityIdentifier("xl22.ziwei.referenceYear")
         }
     }
@@ -521,7 +521,7 @@ private struct XL22ZiweiPeriodDetails:View {
     }
     private var decadal:some View {
         VStack(alignment:.leading,spacing:6) {
-            Text("参考 \(year) 年 · 虚岁约 \(reference.age)")
+            Text("参考 \(String(year)) 年 · 虚岁约 \(reference.age)")
             if let p=reference.decadal {
                 Text("当前大限 "+reference.palaceText(p.branch)).font(.headline)
                 Text(p.decadal.map(String.init).joined(separator:"—")+"岁")
@@ -539,7 +539,7 @@ private struct XL22ZiweiPeriodDetails:View {
     }
     private var annual:some View {
         VStack(alignment:.leading,spacing:6) {
-            Text("\(year) \(reference.stem)\(ZiweiCore.DZ[reference.branch])年").font(.headline)
+            Text("\(String(year)) \(reference.stem)\(ZiweiCore.DZ[reference.branch])年").font(.headline)
             Text("流年命宫 "+reference.palaceText(reference.branch))
             Text("小限（虚岁约 \(reference.age)）"+reference.palaceText(reference.smallLimit))
             transformRows(reference.stem)
@@ -556,7 +556,7 @@ private struct XL22ZiweiPeriodDetails:View {
     }
     private var monthly:some View {
         VStack(alignment:.leading,spacing:6) {
-            Text("\(year) 年 · 农历 \(month) 月").font(.headline)
+            Text("\(String(year)) 年 · 农历 \(month) 月").font(.headline)
             Text("斗君 "+reference.palaceText(ZiweiCore.doujun(chart,year:year)))
             Text("流月命宫 "+reference.palaceText(reference.monthBranch))
             Text("月干 "+reference.monthStem)
