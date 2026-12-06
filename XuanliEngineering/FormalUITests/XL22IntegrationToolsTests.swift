@@ -40,10 +40,39 @@ final class XL22IntegrationToolsTests:XCTestCase{
 
     // Additional visual evidence from actual rendered simulator viewports.
     // Do not stitch images or claim coverage when the expected end was not reached.
+    private func pageScroll(_ app:XCUIApplication)->XCUIElement {
+        // The first scroll view is the outer vertical page, not its nested
+        // horizontal section controls. Verify its viewport at the call site.
+        app.scrollViews.firstMatch
+    }
     private func scrollStep(_ app:XCUIApplication,up:Bool){
-        let start=app.coordinate(withNormalizedOffset:CGVector(dx:0.50,dy:up ? 0.72:0.30))
-        let end=app.coordinate(withNormalizedOffset:CGVector(dx:0.50,dy:up ? 0.30:0.72))
+        let scroll=pageScroll(app)
+        guard scroll.exists,scroll.frame.height>scroll.frame.width else {
+            if up{app.swipeUp()}else{app.swipeDown()}
+            return
+        }
+        // Anchor gestures inside the scroll viewport and away from center
+        // ornaments/nested horizontal strips; retain overlapping viewports.
+        let start=scroll.coordinate(withNormalizedOffset:CGVector(dx:0.16,dy:up ? 0.76:0.30))
+        let end=scroll.coordinate(withNormalizedOffset:CGVector(dx:0.16,dy:up ? 0.30:0.76))
         start.press(forDuration:0.12,thenDragTo:end)
+    }
+    private func visibleEndpoint(_ app:XCUIApplication,_ item:XCUIElement)->Bool{
+        guard item.exists else{return false}
+        let scroll=pageScroll(app)
+        guard scroll.exists,scroll.frame.height>scroll.frame.width else{return false}
+        var viewport=scroll.frame.intersection(app.frame)
+        // Exclude the persistent bottom navigation even if an accessibility
+        // scroll frame extends behind the safe-area inset.
+        let tab=app.buttons["首页"].firstMatch
+        if tab.exists,tab.frame.minY>viewport.minY,tab.frame.minY<viewport.maxY{
+            viewport.size.height=tab.frame.minY-viewport.minY
+        }
+        let frame=item.frame
+        guard !viewport.isEmpty,!frame.isEmpty,viewport.contains(frame) else{return false}
+        // Static text has no tap action; require its entire frame inside the
+        // clipped viewport. Interactive endpoints must also be hittable.
+        return item.elementType == .staticText || item.isHittable
     }
     private func bringIntoView(_ app:XCUIApplication,_ item:XCUIElement,up:Bool,max:Int=16)->Bool{
         for _ in 0..<max {
@@ -54,12 +83,15 @@ final class XL22IntegrationToolsTests:XCTestCase{
     }
     private func captureUntil(_ app:XCUIApplication,_ prefix:String,end:XCUIElement,max:Int=24){
         var reached=false
-        for i in 0..<max {
+        for i in 0...max {
             shot(app,prefix+"-"+String(format:"%02d",i))
-            if end.exists && end.isHittable{reached=true;break}
-            scrollStep(app,up:true)
+            if visibleEndpoint(app,end){reached=true;break}
+            if i<max{scrollStep(app,up:true)}
         }
-        let receipt=XCTAttachment(string:"\(prefix): end reached=\(reached); viewport tiles are unstitched")
+        let scroll=pageScroll(app)
+        let endpoint=end.exists ? String(describing:end.frame) : "missing"
+        let viewport=scroll.exists ? String(describing:scroll.frame) : "missing"
+        let receipt=XCTAttachment(string:"\(prefix): end reached=\(reached); endpoint=\(endpoint); scroll=\(viewport); viewport tiles are unstitched")
         receipt.name=prefix+"-coverage";receipt.lifetime = .keepAlways;add(receipt)
         XCTAssertTrue(reached,"Expected visible end of "+prefix)
     }
