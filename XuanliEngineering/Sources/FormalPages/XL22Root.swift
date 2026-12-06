@@ -63,7 +63,14 @@ struct XL22Header:View {
         HStack(spacing:8){
             Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46).accessibilityHidden(true)
             VStack(alignment:.leading,spacing:4){
-                Text(page == .ziwei ? "紫微斗数" : "玄理阁").font(.custom("NotoSerifCJKsc-SemiBold",size:29,relativeTo:.title))
+                HStack(spacing:5){
+                    Text(page == .ziwei ? "紫微斗数" : "玄理阁").font(.custom("NotoSerifCJKsc-SemiBold",size:29,relativeTo:.title))
+                    if page == .home{
+                        Text("国学").font(.system(.caption2,design:.serif).weight(.semibold))
+                            .foregroundStyle(XL14Palette.ivory)
+                            .padding(4).background(XL14Palette.red,in:RoundedRectangle(cornerRadius:3))
+                    }
+                }
                 if page != .home && page != .ziwei {Text(page.label).font(.headline)}
                 Text(subtitle).font(.caption2)
             };Spacer(minLength:0)
