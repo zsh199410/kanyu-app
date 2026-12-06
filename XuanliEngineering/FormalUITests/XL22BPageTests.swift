@@ -13,6 +13,8 @@ final class XL22BPageTests:XCTestCase{
         let ziweiWorkbench=app.buttons["xl22.ziwei.workbench"].firstMatch
         for _ in 0..<20 where !ziweiWorkbench.isHittable{app.swipeUp()}
         XCTAssertTrue(ziweiWorkbench.isHittable);ziweiWorkbench.tap()
+        shot(app,"B-ziwei-expanded")
+        XCTAssertEqual(ziweiWorkbench.value as? String,"已展开","展开按钮必须进入真实展开状态")
         let ziweiReceipt=app.staticTexts["xl22.ziwei.workbench.receipt"]
         for _ in 0..<8 where !ziweiReceipt.isHittable{app.swipeUp()}
         shot(app,"B-ziwei-workbench");XCTAssertTrue(ziweiReceipt.exists)
@@ -22,6 +24,8 @@ final class XL22BPageTests:XCTestCase{
         let qimenWorkbench=app.buttons["xl22.qimen.workbench"].firstMatch
         for _ in 0..<15 where !qimenWorkbench.isHittable{app.swipeUp()}
         XCTAssertTrue(qimenWorkbench.isHittable);qimenWorkbench.tap()
+        shot(app,"B-qimen-expanded")
+        XCTAssertEqual(qimenWorkbench.value as? String,"已展开","展开按钮必须进入真实展开状态")
         let qimenReceipt=app.staticTexts["xl22.qimen.workbench.receipt"]
         for _ in 0..<8 where !qimenReceipt.isHittable{app.swipeUp()}
         shot(app,"B-qimen-workbench");XCTAssertTrue(qimenReceipt.exists)
