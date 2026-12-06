@@ -17,7 +17,7 @@ final class XL22BVisualRegressionTests:XCTestCase {
     // Preserve the historical asset regression above; independently check
     // the actual asset names used by the current seven home entrance cards.
     @MainActor func testCurrentHomeArtworkIsPresentAndDistinct() throws {
-        let names=["XL22HomeCoreWaterfall","XL22HomeCardOverview","XL22HomeCardAnnual",
+        let names=["XL22HomeCoreWaterfall","XL22HomeCoreMountains","XL22HomeCardOverview","XL22HomeCardAnnual",
                    "XL22HomeCardCrane","XL22HomeRedPlum","XL22HomeGeneral",
                    "XL22HomeWellness","XL22HomePersonalChart","XL22HomeTaijiMedallion"]
         var unique=Set<Data>()
