@@ -47,6 +47,7 @@ struct XL22Home:View {
                 quick("记录","clock.arrow.circlepath",.history)
                 quick("命书","doc.richtext",.publication)
                 quick("模型","cpu",.models)
+                quick("手相面相","hand.raised",.observation)
                 quick("设置","gearshape",.settings)
             }
             Text(XLSystemInference.available ? "系统本地模型可用 · GGUF 正式接入待验" : "系统本地模型不可用 · 可管理本地模型文件")
