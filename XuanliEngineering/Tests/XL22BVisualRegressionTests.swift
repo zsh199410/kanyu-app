@@ -30,6 +30,13 @@ final class XL22BVisualRegressionTests:XCTestCase {
         }
         XCTAssertEqual(unique.count,names.count)
     }
+    @MainActor func testLandscapePreviewIsIndependentWideArtwork() throws {
+        let preview=try XCTUnwrap(UIImage(named:"XL22HomeLandscapePreview"))
+        XCTAssertGreaterThan(preview.size.height,0)
+        XCTAssertGreaterThan(preview.size.width / preview.size.height,1.6)
+        let night=try XCTUnwrap(UIImage(named:"XL22HomeArt"))
+        XCTAssertNotEqual(try XCTUnwrap(preview.pngData()),try XCTUnwrap(night.pngData()))
+    }
     @MainActor func testReportedHourUsesActualEarthPalace() throws {
         let date=try XCTUnwrap(XL22Model.parseClock("2026-12-06 07:43"))
         let row=XL22QimenInput(owner:UUID(),clock:date,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
