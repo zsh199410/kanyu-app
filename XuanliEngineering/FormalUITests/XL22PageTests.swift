@@ -44,5 +44,15 @@ final class XL22PageTests:XCTestCase{
         complete.tap()
         XCTAssertTrue(receipt.waitForExistence(timeout:10))
         shot(app,"A-bazi-complete")
+        let analysis=app.buttons["xl22.bazi.section.analysis"]
+        XCTAssertTrue(analysis.waitForExistence(timeout:10))
+        if !analysis.isHittable { app.swipeDown() }
+        XCTAssertTrue(analysis.isHittable);analysis.tap()
+        let strength=app.staticTexts["xl22.bazi.legacy.strength"]
+        for _ in 0..<8 where !strength.isHittable {app.swipeUp()}
+        XCTAssertTrue(strength.isHittable)
+        XCTAssertTrue(["偏强","偏弱","中和"].contains{strength.label.contains($0)})
+        shot(app,"A-bazi-analysis")
+
     }
 }
