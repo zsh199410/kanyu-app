@@ -80,4 +80,18 @@ final class XL22FormalATests:XCTestCase{
             XCTAssertTrue(["喜","忌","中性"].contains(year.mark))
         }
     }
+
+    @MainActor func testLegacyTopicEvidenceAndYearSource() throws {
+        let clock=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        let chart=BaziEngine.paipan(clock:clock,gender:"M",longitude:nil)
+        let topics=XL22BaziLegacyReading.dimensions(chart)
+        XCTAssertEqual(topics.count,25)
+        XCTAssertEqual(Set(topics.map{$0.title}).count,25)
+        XCTAssertTrue(topics.allSatisfy{!$0.conclusion.isEmpty && $0.links.count>=2})
+        XCTAssertTrue(topics.contains{$0.title=="性格性情"})
+        XCTAssertTrue(topics.contains{$0.title=="如何化解（破局调理）"})
+        let year=XL22BaziLegacyReading.YearEngine.report(chart:chart,year:2026)
+        XCTAssertEqual(year.gz,BaziChart.yearGanZhi(2026))
+        XCTAssertFalse(year.lines.isEmpty)
+    }
 }
