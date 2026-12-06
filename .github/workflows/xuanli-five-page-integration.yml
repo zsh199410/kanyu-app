@@ -27,6 +27,12 @@ jobs:
           zw = Path("Sources/ZhuanwangModule.swift").read_bytes()
           assert hashlib.sha1(b"blob "+str(len(zw)).encode()+b"\0"+zw).hexdigest() == "fa1c9fb11b4b99b998247b2567678fb97d9abe1e", "Original Zhuanwang source drift"
           assert Path("XuanliEngineering/Sources/FormalPages/XL22ZhuanwangLegacy.swift").read_bytes() == zw, "Zhuanwang port drift"
+          topic = Path("XuanliEngineering/Sources/FormalPages/XL22BaziLegacyTopics.swift").read_text()
+          year = Path("Sources/YearlyModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(year)).encode()+b"\0"+year).hexdigest() == "274699ad576444b63d2ba72fba4d765f1ad6b4e6", "Original YearEngine source drift"
+          assert "\n".join(year.decode("utf-8").splitlines()[6:77]) in topic, "YearEngine port drift"
+          assert "\n".join(lines[6:28]) in topic, "InterpretItem port drift"
+          assert "\n".join(lines[1218:]).rstrip() in topic, "Legacy topic source drift"
           print("Legacy Bazi function/table source parity verified")
           PY
       - name: Build and run formal integration tests
