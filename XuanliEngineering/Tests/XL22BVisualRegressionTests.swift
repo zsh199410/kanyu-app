@@ -14,6 +14,22 @@ final class XL22BVisualRegressionTests:XCTestCase {
             XCTAssertTrue(unique.insert(bytes).inserted,name)
         }
     }
+    // Preserve the historical asset regression above; independently check
+    // the actual asset names used by the current seven home entrance cards.
+    @MainActor func testCurrentHomeArtworkIsPresentAndDistinct() throws {
+        let names=["XL22HomeCoreWaterfall","XL22HomeCardOverview","XL22HomeCardAnnual",
+                   "XL22HomeCardCrane","XL22HomeRedPlum","XL22HomeGeneral",
+                   "XL22HomeWellness","XL22HomePersonalChart"]
+        var unique=Set<Data>()
+        for name in names {
+            let image=try XCTUnwrap(UIImage(named:name),name)
+            XCTAssertGreaterThan(image.size.width,0,name)
+            XCTAssertGreaterThan(image.size.height,0,name)
+            let bytes=try XCTUnwrap(image.pngData(),name)
+            XCTAssertTrue(unique.insert(bytes).inserted,name)
+        }
+        XCTAssertEqual(unique.count,names.count)
+    }
     @MainActor func testReportedHourUsesActualEarthPalace() throws {
         let date=try XCTUnwrap(XL22Model.parseClock("2026-12-06 07:43"))
         let row=XL22QimenInput(owner:UUID(),clock:date,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
