@@ -21,8 +21,9 @@ struct XL22FloorPlanWorkspace:View {
     @State private var ready=false
     var body:some View{
         XL14Glass(page:.fengshui){
-            DisclosureGroup("户型与场景工作台",isExpanded:$expanded){
-                VStack(alignment:.leading,spacing:10){
+            VStack(alignment:.leading,spacing:8){
+                XL22WorkspaceToggle(title:"户型与场景工作台",id:"xl22.kanyu.floorplan",expanded:$expanded)
+                if expanded { VStack(alignment:.leading,spacing:10){
                     Picker("使用场景",selection:$scene){
                         ForEach(["住宅","办公室","商铺","庭院"],id:\.self){Text($0)}
                     }.accessibilityIdentifier("xl22.kanyu.scene")
@@ -36,8 +37,8 @@ struct XL22FloorPlanWorkspace:View {
                     if !status.isEmpty{Text(status).font(.caption)}
                     sceneDetails
                     saveControls
-                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
-            }.accessibilityIdentifier("xl22.kanyu.floorplan")
+                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8) }
+            }
         }.task(id:picked){await loadImage()}
          .task{await restorePlan()}
          .confirmationDialog("删除当前命主已保存的户型方案？",isPresented:$confirmDelete){
