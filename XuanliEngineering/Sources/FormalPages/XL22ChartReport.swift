@@ -60,14 +60,14 @@ enum XL22ChartPDF{
                     context.beginPage();pages+=1;y=42
                     (title as NSString).draw(at:CGPoint(x:36,y:y),withAttributes:head)
                     y+=28
-                    ("归属："+owner.uuidString as NSString).draw(at:CGPoint(x:36,y:y),withAttributes:small)
+                    (("归属："+owner.uuidString) as NSString).draw(at:CGPoint(x:36,y:y),withAttributes:small)
                     y+=24
                     ("传统文化资料 · 非现实预测" as NSString).draw(at:CGPoint(x:36,y:800),withAttributes:small)
                     (String(pages) as NSString).draw(at:CGPoint(x:535,y:800),withAttributes:small)
                 }
                 begin()
                 // Character-safe chunking keeps each measured block below a page.
-                for row in rows{
+                for row in rows.flatMap({$0.components(separatedBy:.newlines)}){
                     let chars=Array(row)
                     var offset=0
                     while offset<chars.count{
