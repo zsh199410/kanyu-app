@@ -10,9 +10,9 @@ struct XL22Home:View {
             // of labels and data. Existing high-resolution art is provisional.
             LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
                 tile("核心排盘","八字 · 四柱排盘","排盘","XL22BaziArt","xl22.tile.bazi"){select(.bazi)}
-                tile("命盘总览","四术实际资料","命盘","XL22ZiweiArt","xl22.home.overview"){open(.overview)}
+                tile("命盘总览","四柱格局 · 星曜分布","命盘","XL22ZiweiArt","xl22.home.overview"){open(.overview)}
                 tile("运势分析","大运 · 流年资料","运势","XL22HomeArt","xl22.home.annual"){open(.annual)}
-                tile("命理解读","当前命主 · 本地提示","解读","XL22QimenArt","xl22.home.interpretation"){open(.interpretation)}
+                tile("命理解读","性格特质 · 发展建议","解读","XL22QimenArt","xl22.home.interpretation"){open(.interpretation)}
             }.overlay(alignment:.center){
                 Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46)
                     .padding(4).background(Circle().fill(XL14Palette.ivory))
@@ -69,6 +69,9 @@ struct XL22Home:View {
                     }
                     Text(detail).font(.caption2).lineLimit(1).minimumScaleFactor(0.8)
                     Spacer(minLength:0)
+                    HStack{Spacer();Image(systemName:"chevron.right").font(.caption.weight(.semibold))
+                        .padding(6).background(XL14Palette.ivory.opacity(0.88),in:Circle())
+                        .accessibilityHidden(true)}
                 }.foregroundStyle(XL14Palette.jade).padding(9)
             }.frame(height:116).clipShape(RoundedRectangle(cornerRadius:14))
                 .overlay{RoundedRectangle(cornerRadius:14).strokeBorder(LinearGradient(colors:[.white,XL14Palette.gold,XL14Palette.gold],startPoint:.topLeading,endPoint:.bottomTrailing),lineWidth:1.5).allowsHitTesting(false)}
