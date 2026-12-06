@@ -340,9 +340,9 @@ struct XL31PublicationFiles {
         let header=try layout(["命主："+snap.name,"人物 UUID："+snap.owner.uuidString],
                               font:small,x:48,y:124,width:504,bottom:207,gap:5)
         let details=try snap.posterPillarDetails.enumerated().map{i,lines in
-            try layout(lines,font:detail,x:CGFloat(48+i*128)+8,y:318,width:104,bottom:416,gap:2)
+            try layout(lines,font:detail,x:CGFloat(48+i*128)+8,y:330,width:104,bottom:421,gap:2)
         }
-        let summary=try layout(snap.posterSummary,font:caption,x:62,y:697,width:476,bottom:770,gap:4)
+        let summary=try layout(snap.posterSummary,font:small,x:62,y:700,width:476,bottom:775,gap:3)
         let foot=try layout(["规则数据 · 非命运或健康评分","传统文化研习参考，不作为现实决策依据。",
                              "资料指纹："+String(snap.fingerprint.prefix(16))],
                             font:small,x:48,y:789,width:504,bottom:866,gap:3)
