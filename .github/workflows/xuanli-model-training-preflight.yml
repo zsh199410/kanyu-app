@@ -1,0 +1,35 @@
+name: Xuanli single model training data preflight
+on:
+  push:
+    branches: [gpt/xuanli-five-page-integration-20261206]
+    paths:
+      - 'XuanliEngineering/NativeGGUF/Training/**'
+      - '.github/workflows/xuanli-model-training-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  training-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify draft dataset and fail-closed release gate
+        working-directory: XuanliEngineering/NativeGGUF/Training
+        run: |
+          set -euo pipefail
+          python3 -m py_compile train.py verify.py
+          python3 verify.py seed-draft.jsonl --smoke
+          if python3 verify.py seed-draft.jsonl; then
+            echo "Draft incorrectly passed production review gate"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          p=json.load(open("model-policy.json"))
+          assert p["user_visible_local_model_count"]==1
+          assert p["deployment"]["trained_artifact"] is None
+          assert p["deployment"]["sha256"] is None
+          assert p["deployment"]["qualified_runtime"] is False
+          print("Preflight only; no training or model publication")
+          PY

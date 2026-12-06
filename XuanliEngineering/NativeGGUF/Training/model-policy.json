@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "product": "玄理阁 AI Pro",
+  "status": "selected_not_trained_not_installable",
+  "user_visible_local_model_count": 1,
+  "base": {
+    "repository": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "license": "Apache-2.0",
+    "source": "https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc"
+  },
+  "training": {
+    "method": "bf16 LoRA supervised text-only",
+    "reference": "https://unsloth.ai/docs/models/qwen3.5/fine-tune",
+    "rank": 16,
+    "alpha": 16,
+    "max_sequence_length": 2048,
+    "seed": 3407,
+    "minimum_reviewed_train_per_domain": 100,
+    "minimum_reviewed_eval_per_domain": 20,
+    "domains": [
+      "bazi",
+      "ziwei",
+      "qimen",
+      "kanyu",
+      "citation",
+      "cross"
+    ],
+    "draft_seed_not_release_data": true,
+    "exclude_private_records": true,
+    "exclude_quarantined_corpus": true
+  },
+  "deployment": {
+    "format": "GGUF",
+    "quantization": "Q4_K_M",
+    "target": "iPhone 16 Pro Max",
+    "target_context_tokens": 4096,
+    "metal_target": true,
+    "qualified_runtime": false,
+    "trained_artifact": null,
+    "sha256": null,
+    "bytes": null,
+    "default_offline": true,
+    "old_models_engineering_only": true
+  },
+  "release_gate": [
+    "reviewed dataset and independent evaluation",
+    "adapter training receipts",
+    "merged model and GGUF conversion receipts",
+    "verified bytes and SHA256",
+    "native engine compatibility and memory budget",
+    "real device offline inference and lifecycle",
+    "independent review"
+  ]
+}
