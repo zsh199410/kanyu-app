@@ -65,8 +65,13 @@ struct XL22Kanyu:View{
                 if model.owner==nil{Button("先添加命主",action:edit)}
                 if !issue.isEmpty{Text(issue).font(.caption).foregroundStyle(.red)}
                 Button(showSensor ? "关闭传感器读数":"查看设备实测方向"){showSensor.toggle()}
-                if showSensor{XL19HeadingView(active:active && showSensor)}
-                Text("实测方向仅供查看，未做真机验收；本页手动输入不会被标成传感器测量。").font(.caption2)
+                if showSensor{
+                    XL19HeadingView(active:active && showSensor,applyTrueHeading:{degrees in
+                        mode="true_manual";bearing=String(degrees)
+                        issue="已填入实测真北，请核对坐山并手动排盘；保存口径为用户确认的真北。"
+                    })
+                }
+                Text("实测方向可手动填入，未做真机验收；保存仍为用户确认的真北输入，不冒称自动测量凭证。").font(.caption2)
             }}
             if let r=model.kanyu,let owner=model.owner,!dirty{
                 XL14Glass(page:.fengshui){VStack(alignment:.leading,spacing:10){
