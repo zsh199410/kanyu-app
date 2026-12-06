@@ -1,7 +1,7 @@
 name: Xuanli round31 F publication
 on:
   push:
-    branches: [gpt/xuanli-services-20261205]
+    branches: [gpt/xuanli-services-20261205, gpt/xuanli-five-page-integration-20261206]
     paths:
       - 'XuanliEngineering/Round31/F/**'
       - 'XuanliEngineering/Sources/XL31Publication.swift'
@@ -22,6 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p XL31FEvidence
+          git rev-parse HEAD > XL31FEvidence/source-commit.txt
           python3 - <<'PY'
           import glob,re,subprocess
           candidates=[]
