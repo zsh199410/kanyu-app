@@ -286,23 +286,21 @@ private struct XL22BaziProfessional:View {
         }
     }
     private var specialCard:some View{
-        XL14Glass(page:.bazi){
-            VStack(alignment:.leading,spacing:8){
-                XL22SectionTitle(title:"专旺格专项核查",page:.bazi)
-                let result=Zhuanwang.check(pillars:chart.pillars,dayStem:chart.rizhu.first!)
-                Text(result.verdict).font(.headline).accessibilityIdentifier("xl22.bazi.zhuanwang")
-                Text("旺行 "+result.wangWx+" · 日主行 "+result.dayWx+" · 旺行占比 "+String(format:"%.1f",result.wangPct)+"%").font(.caption)
-                Text("一行成势："+(result.cond1 ? "符合" : "未符合")+" · "+result.cond1Via).font(.caption)
-                Text("得令通根："+(result.cond2 ? "符合" : "未符合")+" · 本气根 "+String(result.cond2Roots)+" 处").font(.caption)
-                Text("逆星条件："+(result.cond3 ?? "未执行")).font(.caption)
-                if !result.juName.isEmpty {Text("会合局："+result.juName).font(.caption)}
-                ForEach(result.reasons.indices,id:\.self){i in Text(result.reasons[i]).font(.caption)}
-                ForEach(result.notes.indices,id:\.self){i in Text(result.notes[i]).font(.caption)}
-                let explanation=Zhuanwang.verdictLine(pillars:chart.pillars,dayStem:chart.rizhu.first!)
-                if !explanation.isEmpty {Text(explanation).font(.caption)}
-                Text("旧版C10 v1.0规则：只判专旺；从势仍是待分型候选。结果为传统术数规则产物，不是现实预测。").font(.caption2).foregroundStyle(.secondary)
-            }.frame(maxWidth:.infinity,alignment:.leading)
-        }
+        let result=Zhuanwang.check(pillars:chart.pillars,dayStem:chart.rizhu.first!)
+        let description=Zhuanwang.verdictLine(pillars:chart.pillars,dayStem:chart.rizhu.first!)
+        var rows:[String]=[]
+        let percentage=String(format:"%.1f",result.wangPct)
+        rows.append("旺行 \(result.wangWx) · 日主行 \(result.dayWx) · 旺行占比 \(percentage)%")
+        let first=result.cond1 ? "符合":"未符合"
+        let second=result.cond2 ? "符合":"未符合"
+        rows.append("一行成势：\(first) · \(result.cond1Via)")
+        rows.append("得令通根：\(second) · 本气根 \(result.cond2Roots) 处")
+        rows.append("逆星条件："+(result.cond3 ?? "未执行"))
+        if !result.juName.isEmpty {rows.append("会合局："+result.juName)}
+        rows.append(contentsOf:result.reasons)
+        rows.append(contentsOf:result.notes)
+        if !description.isEmpty {rows.append(description)}
+        return XL22SpecialReadingCard(verdict:result.verdict,rows:rows)
     }
     private var yearsCard:some View{
         XL14Glass(page:.bazi){
@@ -365,6 +363,21 @@ private struct XL22BaziProfessional:View {
         }
     }
 
+}
+
+private struct XL22SpecialReadingCard:View {
+    let verdict:String
+    let rows:[String]
+    var body:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"专旺格专项核查",page:.bazi)
+                Text(verdict).font(.headline).accessibilityIdentifier("xl22.bazi.zhuanwang")
+                ForEach(rows.indices,id:\.self){i in Text(rows[i]).font(.caption)}
+                Text("旧版C10 v1.0规则：只判专旺；从势仍是待分型候选。结果为传统术数规则产物，不是现实预测。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
 }
 
 struct XL22FiveElements:View{
