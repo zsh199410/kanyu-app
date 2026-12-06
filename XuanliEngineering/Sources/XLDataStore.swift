@@ -259,10 +259,12 @@ struct XL22FloorPlan:Codable,Equatable {
     let image:Data?
     let marks:[XL22FloorMark]
     let updated:Date
+    var orientation:XL22FloorOrientationState? = nil
     static let scenes=["住宅","办公室","商铺","庭院"]
     var valid:Bool{
         owner==input.owner && input.valid && Self.scenes.contains(scene)
         && updated.timeIntervalSince1970.isFinite
+        && (orientation.map{$0.valid} ?? true)
         && marks.count<=30 && Set(marks.map(\.id)).count==marks.count
         && marks.allSatisfy{$0.valid}
         && (image.map{!$0.isEmpty && $0.count<=8*1024*1024} ?? marks.isEmpty)
@@ -344,5 +346,17 @@ extension XLDataStore {
     func removeObservation(_ id:UUID,owner:UUID)throws{
         var rows=try observations(owner:owner)
         rows.removeAll{$0.id==id};try write(rows,to:observationURL(owner))
+    }
+}
+
+struct XL22FloorOrientationState:Codable,Equatable{
+    let northBearing:Double
+    let centerX:Double
+    let centerY:Double
+    let confirmed:Bool
+    var valid:Bool{
+        northBearing.isFinite && (0..<360).contains(northBearing)
+        && centerX.isFinite && (0...1).contains(centerX)
+        && centerY.isFinite && (0...1).contains(centerY)
     }
 }
