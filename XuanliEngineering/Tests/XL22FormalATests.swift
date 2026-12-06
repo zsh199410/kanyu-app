@@ -147,4 +147,25 @@ final class XL22FormalATests:XCTestCase{
         let clearedPlan=try await store.floorPlan(owner:a.id)
         XCTAssertNil(clearedQ);XCTAssertNil(clearedPlan)
     }
+
+    @MainActor func testVisibleObservationOwnerBoundAndInvalidPoints() async throws{
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:root)}
+        let store=XLDataStore(root:root)
+        let a=try await store.createProfile(name:"A")
+        let b=try await store.createProfile(name:"B")
+        let point=XL31VisiblePoint(label:"腕点",x:0.3,y:0.4,detectorConfidence:0.9)
+        let row=XL31Observation(id:UUID(),owner:a.id,kind:.hand,photoSHA256:String(repeating:"a",count:64),points:[point],captureQuality:nil,manualTrace:[],method:"Apple Vision · 待人工核对")
+        // Storage fixture only, not a simulated positive photo detection.
+        try await store.saveObservation(row,owner:a.id)
+        let first=try await store.observations(owner:a.id)
+        let second=try await store.observations(owner:b.id)
+        XCTAssertEqual(first.map{$0.id},[row.id]);XCTAssertTrue(second.isEmpty)
+        do{try await store.saveObservation(row,owner:b.id);XCTFail("cross-owner observation accepted")}catch{}
+        XCTAssertFalse(XL31VisiblePoint(label:"腕点",x:1.2,y:0.4,detectorConfidence:0.9).valid)
+        XCTAssertThrowsError(try row.confirmingTrace([CGPoint(x:0.1,y:0.1)]))
+        try await store.removeObservation(row.id,owner:a.id)
+        let cleared=try await store.observations(owner:a.id)
+        XCTAssertTrue(cleared.isEmpty)
+    }
 }
