@@ -618,9 +618,8 @@ private struct XL22ZiweiWorkbench:View {
             VStack(alignment:.leading,spacing:8){
                 XL22WorkspaceToggle(title:"十二宫专题工作台",id:"xl22.ziwei.workbench",expanded:$expanded)
                 if expanded { VStack(alignment:.leading,spacing:10){
-                    Picker("查询宫位",selection:Binding(get:{index},set:{chosen=String($0)})){
-                        ForEach(chart.palaces,id:\.branch){p in Text(p.name+" "+String(ZiweiCore.DZ[p.branch])).tag(p.branch)}
-                    }.accessibilityIdentifier("xl22.ziwei.workbench.palace")
+                    selectedReceipt
+                    palacePicker
                     palaceDetails
                     relatedPalaces
                     transformations
@@ -630,10 +629,20 @@ private struct XL22ZiweiWorkbench:View {
             }
         }
     }
+    private var selectedReceipt:some View{
+        let p=chart.palaces[index]
+        let title=p.name+" · "+p.stem+String(ZiweiCore.DZ[p.branch])
+        return Text(title).font(.headline).accessibilityIdentifier("xl22.ziwei.workbench.receipt")
+    }
+    private var palacePicker:some View{
+        let selection=Binding<Int>(get:{index},set:{chosen=String($0)})
+        return Picker("查询宫位",selection:selection){
+            ForEach(chart.palaces,id:\.branch){p in Text(p.name+" "+String(ZiweiCore.DZ[p.branch])).tag(p.branch)}
+        }.accessibilityIdentifier("xl22.ziwei.workbench.palace")
+    }
     private var palaceDetails:some View{
         let p=chart.palaces[index]
         return VStack(alignment:.leading,spacing:5){
-            Text(p.name+" · "+p.stem+String(ZiweiCore.DZ[p.branch])).font(.headline).accessibilityIdentifier("xl22.ziwei.workbench.receipt")
             Text("大限 "+p.decadal.map(String.init).joined(separator:"—")).font(.caption)
             ForEach(p.majors.indices,id:\.self){i in
                 let s=p.majors[i]
@@ -677,8 +686,8 @@ private struct XL22QimenWorkbench:View {
     }
     private var workspaceContent:some View{
         VStack(alignment:.leading,spacing:10){
-            palacePicker
             selectedSummary
+            palacePicker
             selectedDetail
             XL22WorkbenchRows(title:"全局九宫资料",rows:allRows)
             Text("日家盘不套用时家盘四害或值符值使；仅展示该定局法的实际字段。").font(.caption2)
