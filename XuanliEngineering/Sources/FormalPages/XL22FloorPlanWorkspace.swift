@@ -57,7 +57,7 @@ struct XL22FloorPlanWorkspace:View {
             ZStack{
                 Image(uiImage:picture).resizable().scaledToFit().frame(width:w,height:h)
                 Color.clear.contentShape(Rectangle()).gesture(SpatialTapGesture().onEnded{value in
-                    guard w>0,h>0,marks.count<30 else{return}
+                    guard w>0,h>0,setCenter || marks.count<30 else{return}
                     let x=max(0,min(1,value.location.x/w))
                     let y=max(0,min(1,value.location.y/h))
                     if setCenter{center=CGPoint(x:x,y:y);setCenter=false;return}
@@ -153,6 +153,10 @@ struct XL22FloorPlanWorkspace:View {
                 image=restored
             }
             scene=saved.scene;marks=saved.marks
+            if let orientation=saved.orientation{
+                northBearing=orientation.northBearing;center=CGPoint(x:orientation.centerX,y:orientation.centerY)
+                northConfirmed=orientation.confirmed;showGrid=orientation.confirmed
+            }
             status="已恢复本地户型方案"
         }catch{status="恢复失败："+error.localizedDescription}
     }
@@ -161,14 +165,15 @@ struct XL22FloorPlanWorkspace:View {
         saving=true;defer{saving=false}
         let bytes=image?.jpegData(compressionQuality:0.85)
         if image != nil && bytes==nil{status="图片编码失败";return}
-        let row=XL22FloorPlan(owner:owner,input:result.input,scene:scene,image:bytes,marks:marks,updated:Date())
+        let orientation=XL22FloorOrientationState(northBearing:northBearing,centerX:Double(center.x),centerY:Double(center.y),confirmed:northConfirmed)
+        let row=XL22FloorPlan(owner:owner,input:result.input,scene:scene,image:bytes,marks:marks,updated:Date(),orientation:orientation)
         do{try await store.saveFloorPlan(row,owner:owner);status="方案已保存到当前命主本地档案"}
         catch{status="保存失败："+error.localizedDescription}
     }
     @MainActor private func deletePlan()async{
         guard ready,!saving else{return}
         saving=true;defer{saving=false}
-        do{try await store.removeFloorPlan(owner:owner);image=nil;picked=nil;marks=[];status="已删除保存方案"}
+        do{try await store.removeFloorPlan(owner:owner);image=nil;picked=nil;marks=[];northConfirmed=false;showGrid=false;setCenter=false;status="已删除保存方案"}
         catch{status="删除失败："+error.localizedDescription}
     }
     @MainActor private func loadImage()async{
@@ -182,7 +187,7 @@ struct XL22FloorPlanWorkspace:View {
                     kCGImageSourceThumbnailMaxPixelSize:2048
                 ] as CFDictionary) else {if !Task.isCancelled{status="图片无法读取或超过40MB"};return}
             guard !Task.isCancelled,picked==item else{return}
-            image=UIImage(cgImage:thumb);marks=[];status="图片已导入，可手动标记"
+            image=UIImage(cgImage:thumb);marks=[];center=CGPoint(x:0.5,y:0.5);northBearing=0;northConfirmed=false;showGrid=false;setCenter=false;status="图片已导入，可手动标记"
         }catch{if !Task.isCancelled{status="导入失败："+error.localizedDescription}}
     }
 }
