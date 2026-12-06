@@ -40,7 +40,7 @@ struct XL22LayeredPageBackground:View {
                     XL22BackgroundOrnament(page:page)
                         .opacity(page.dark ? 0.20:0.12)
                     if page.dark {
-                        XL14Particles(page:page,active:active && !reduceMotion).opacity(0.40)
+                        XL14Particles(page:page,active:active && !reduceMotion && !ProcessInfo.processInfo.arguments.contains("--xl22-ui-test")).opacity(0.40)
                     }
                     LinearGradient(colors:[.clear,page.base.opacity(0.78)],startPoint:.center,endPoint:.bottom)
                 }
