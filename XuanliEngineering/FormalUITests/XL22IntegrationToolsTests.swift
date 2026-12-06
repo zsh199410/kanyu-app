@@ -32,6 +32,17 @@ final class XL22IntegrationToolsTests:XCTestCase{
                 let photo=app.descendants(matching:.any)["xl22.observation.import"].firstMatch
                 XCTAssertTrue(photo.waitForExistence(timeout:10))
                 XCTAssertFalse(photo.isEnabled,"Photo import must require explicit consent")
+                let camera=app.buttons["xl22.observation.camera"]
+                XCTAssertTrue(camera.waitForExistence(timeout:10))
+                XCTAssertFalse(camera.isEnabled,"Camera must require explicit consent")
+                let consent=app.switches["xl22.observation.consent"]
+                XCTAssertTrue(consent.waitForExistence(timeout:10))
+                consent.tap()
+                XCTAssertTrue(photo.isEnabled)
+                XCTAssertTrue(camera.isEnabled)
+                consent.tap()
+                XCTAssertFalse(photo.isEnabled)
+                XCTAssertFalse(camera.isEnabled)
             }
             shot(app,"integration-tool-"+key)
             app.buttons["关闭"].tap()

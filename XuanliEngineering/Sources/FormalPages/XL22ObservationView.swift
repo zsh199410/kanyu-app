@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 import UIKit
+import AVFoundation
 
 struct XL22ObservationView:View {
     let owner:UUID?
@@ -8,6 +9,8 @@ struct XL22ObservationView:View {
     @State private var kind:XL31ObservationKind = .hand
     @State private var consent=false
     @State private var picked:PhotosPickerItem?
+    @State private var captured:Data?
+    @State private var cameraPresented=false
     @State private var image:UIImage?
     @State private var record:XL31Observation?
     @State private var trace:[CGPoint]=[]
@@ -30,6 +33,18 @@ struct XL22ObservationView:View {
             }.padding(12)
         }.task(id:owner){await reload()}
         .task(id:picked){await inspect()}
+        .task(id:captured){await inspectCapture()}
+        .fullScreenCover(isPresented:$cameraPresented){
+            XL22ObservationCamera{data in
+                cameraPresented=false
+                guard consent,owner != nil else{return}
+                if let data{
+                    clear()
+                    captured=data
+                }else{status="已取消拍照"}
+            }.ignoresSafeArea()
+        }
+        .onChange(of:trace){_,_ in confirmed=false}
         .onChange(of:kind){_,_ in clear()}
         .onChange(of:consent){_,value in if !value{clear()}}
         .confirmationDialog("删除该本地观察记录？",isPresented:Binding(get:{deleting != nil},set:{if !$0{deleting=nil}})){
@@ -45,6 +60,9 @@ struct XL22ObservationView:View {
                     Text("面部").tag(XL31ObservationKind.face)
                 }.pickerStyle(.segmented).disabled(busy)
                 Toggle("我有权使用此照片，并同意在设备端分析",isOn:$consent).disabled(busy)
+                    .accessibilityIdentifier("xl22.observation.consent")
+                Button("拍摄照片",systemImage:"camera"){Task{await openCamera()}}
+                    .disabled(!consent || busy).accessibilityIdentifier("xl22.observation.camera")
                 PhotosPicker(selection:$picked,matching:.images){
                     Label("选择单人或单手照片",systemImage:"photo")
                 }.disabled(!consent || busy).accessibilityIdentifier("xl22.observation.import")
@@ -88,7 +106,40 @@ struct XL22ObservationView:View {
             }.frame(maxWidth:.infinity,alignment:.leading)
         }
     }
-    private func clear(){picked=nil;image=nil;record=nil;trace=[];confirmed=false;tracing=false}
+    private func clear(){picked=nil;captured=nil;image=nil;record=nil;trace=[];confirmed=false;tracing=false}
+    @MainActor private func openCamera()async{
+        guard consent,owner != nil,!busy else{return}
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else{
+            status="此设备无法使用相机，请从相册选择照片";return
+        }
+        busy=true
+        defer{busy=false}
+        let allowed:Bool
+        switch AVCaptureDevice.authorizationStatus(for:.video){
+        case .authorized:allowed=true
+        case .notDetermined:allowed=await AVCaptureDevice.requestAccess(for:.video)
+        default:allowed=false
+        }
+        guard !Task.isCancelled,consent else{return}
+        guard allowed else{status="相机权限未授权，可在系统设置中修改或从相册选择";return}
+        cameraPresented=true
+    }
+    @MainActor private func inspectCapture()async{
+        guard let data=captured,let owner,consent else{return}
+        let mode=kind
+        record=nil;image=nil;trace=[];confirmed=false;busy=true
+        defer{busy=false;captured=nil}
+        do{
+            guard data.count<=20*1024*1024 else{throw XL31ObservationError.invalidImage}
+            let result=try await Task.detached(priority:.userInitiated){
+                try XL31VisibleDetector.detect(bytes:data,owner:owner,kind:mode)
+            }.value
+            try Task.checkCancellation()
+            guard captured==data,kind==mode,consent else{return}
+            image=try XL31VisibleDetector.image(data);record=result
+            status="已取得拍摄照片可见点，等待人工确认"
+        }catch{if !Task.isCancelled{status=error.localizedDescription}}
+    }
     @MainActor private func inspect()async{
         guard let item=picked,let owner,consent else{return}
         let mode=kind
@@ -123,6 +174,27 @@ struct XL22ObservationView:View {
         guard let owner else{return}
         do{try await store.removeObservation(id,owner:owner);await reload();status="已删除记录"}
         catch{status=error.localizedDescription}
+    }
+}
+private struct XL22ObservationCamera:UIViewControllerRepresentable{
+    let completion:(Data?)->Void
+    func makeUIViewController(context:Context)->UIImagePickerController{
+        let picker=UIImagePickerController()
+        picker.sourceType = .camera
+        picker.mediaTypes=["public.image"]
+        picker.allowsEditing=false
+        picker.delegate=context.coordinator
+        return picker
+    }
+    func updateUIViewController(_ controller:UIImagePickerController,context:Context){}
+    func makeCoordinator()->Coordinator{Coordinator(completion:completion)}
+    final class Coordinator:NSObject,UIImagePickerControllerDelegate,UINavigationControllerDelegate{
+        let completion:(Data?)->Void
+        init(completion:@escaping(Data?)->Void){self.completion=completion}
+        func imagePickerControllerDidCancel(_ picker:UIImagePickerController){completion(nil)}
+        func imagePickerController(_ picker:UIImagePickerController,didFinishPickingMediaWithInfo info:[UIImagePickerController.InfoKey:Any]){
+            completion((info[.originalImage] as? UIImage)?.jpegData(compressionQuality:0.85))
+        }
     }
 }
 private struct XL22ObservationOverlay:View{

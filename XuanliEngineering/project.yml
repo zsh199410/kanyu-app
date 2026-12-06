@@ -25,6 +25,7 @@ targets:
         CFBundleDisplayName: "玄理阁·工程验证"
         NSLocalNetworkUsageDescription: "仅在你主动选择局域网模型时连接指定服务。"
         NSLocationWhenInUseUsageDescription: "仅用于你主动启用的真北方向校验，不保存位置。"
+        NSCameraUsageDescription: "仅在你主动拍摄手掌或面部照片时使用相机，照片仅在设备端分析，不保存、不上传。"
         UIAppFonts:
           - NotoSerifCJKsc-Regular.otf
           - NotoSerifCJKsc-SemiBold.otf
