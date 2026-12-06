@@ -30,6 +30,9 @@ struct XL31PublicationSnapshot {
     let pages:[XL31PublicationPage]
     let pillars:[String]
     let elements:[String]
+    let elementPercents:[Double]
+    let posterPillarDetails:[[String]]
+    let posterSummary:[String]
     let sourceIDs:[String]
     let fingerprint:String
     private static let heads=["年柱","月柱","日柱","时柱"]
@@ -58,6 +61,13 @@ struct XL31PublicationSnapshot {
               !bz.dayunGanZhi.isEmpty,bz.qiyunYear>0 else{throw XL31PublicationError.invalidInput}
         owner=profile.id;name=clean;pillars=bz.pillars
         elements=zip(Self.wx,bz.wuxingPercents).map{label,value in label+" "+String(format:"%.1f%%",value)}
+        elementPercents=bz.wuxingPercents.map{Double($0)}
+        posterPillarDetails=Self.heads.indices.map{i in
+            ["十神："+bz.stemShiShen[i],"星运："+bz.diShi[i],"纳音："+bz.naYin[i],"藏干："+bz.hideGan[i].joined(separator:"、")]
+        }
+        posterSummary=["日主："+bz.rizhu+"    旬空："+bz.xunKong,
+                       "胎元："+bz.taiYuan+"    胎息："+bz.taiXi+"    命宫："+bz.mingGong,
+                       "起运："+bz.qiyunDirection+"    "+bz.qiyunDate]
         let seed=XLClassicsSeed.entries
         guard seed.count==3,Set(seed.map(\.id)).count==3 else{throw XL31PublicationError.invalidInput}
         var citations=[String]()
@@ -240,9 +250,10 @@ struct XL31PublicationFiles {
         let writer=try XL31MappedPDF(regular:font(12),bold:font(26,bold:true))
         for p in snap.pages{
             try writer.beginPage()
+            writer.publicationOrnament(cover:p.number==1)
             try writer.label("玄理阁   /   专业排盘资料",x:52,y:43,width:491,height:26,size:9,bold:false,gold:true)
-            try writer.label(p.title,x:52,y:p.number==1 ? 190:77,width:491,height:p.number==1 ? 95:46,size:p.number==1 ? 36:26,bold:true)
-            var y:CGFloat=p.number==1 ? 300:130
+            try writer.label(p.title,x:52,y:p.number==1 ? 184:77,width:491,height:p.number==1 ? 80:46,size:p.number==1 ? 36:26,bold:true)
+            var y:CGFloat=p.number==1 ? 266:130
             let size:CGFloat=p.number==1 ? 15:12
             for line in p.lines {
                 let sectionHeading=[4:"职业",5:"财运",6:"婚姻",7:"健康"][p.number]==line
@@ -315,25 +326,83 @@ struct XL31PublicationFiles {
         verificationTrace("verification_pass=\(allOK)")
         guard allOK else{throw XL31PublicationError.invalidPDF}
     }
+    // Use the already reviewed mountain artwork; no generated chart data or
+    // unapproved red-sun candidate is substituted for it.
+    static let posterArtworkName="XL22HomeCoreMountains"
     private static func poster(_ snap:XL31PublicationSnapshot)throws->Data{
-        let title=try font(36,bold:true),body=try font(18),small=try font(12),pillar=try font(35,bold:true)
-        let header=try layout(["命主："+snap.name,"人物 UUID："+snap.owner.uuidString],font:small,x:48,y:150,width:504,bottom:248,gap:8)
-        let foot=try layout(["规则数据 · 非命运或健康评分","传统文化研习参考，不作为现实决策依据。","资料指纹："+String(snap.fingerprint.prefix(16))],font:small,x:48,y:740,width:504,bottom:860,gap:7)
+        let title=try font(30,bold:true),body=try font(18,bold:true),small=try font(12)
+        let detail=try font(11),pillar=try font(35,bold:true),caption=try font(14)
+        guard snap.pillars.count==4,snap.posterPillarDetails.count==4,
+              snap.elementPercents.count==5,snap.elements.count==5,
+              snap.elementPercents.allSatisfy({$0.isFinite && (0...100).contains($0)}),
+              let artwork=UIImage(named:posterArtworkName),artwork.size.width>0,artwork.size.height>0
+        else{throw XL31PublicationError.invalidPoster}
+        let header=try layout(["命主："+snap.name,"人物 UUID："+snap.owner.uuidString],
+                              font:small,x:48,y:124,width:504,bottom:207,gap:5)
+        let details=try snap.posterPillarDetails.enumerated().map{i,lines in
+            try layout(lines,font:detail,x:CGFloat(48+i*128)+8,y:318,width:104,bottom:416,gap:2)
+        }
+        let summary=try layout(snap.posterSummary,font:caption,x:62,y:697,width:476,bottom:770,gap:4)
+        let foot=try layout(["规则数据 · 非命运或健康评分","传统文化研习参考，不作为现实决策依据。",
+                             "资料指纹："+String(snap.fingerprint.prefix(16))],
+                            font:small,x:48,y:789,width:504,bottom:866,gap:3)
+        let colors:[UIColor]=[
+            UIColor(red:0.28,green:0.49,blue:0.38,alpha:1),
+            UIColor(red:0.65,green:0.23,blue:0.20,alpha:1),
+            UIColor(red:0.61,green:0.45,blue:0.24,alpha:1),
+            UIColor(red:0.53,green:0.53,blue:0.49,alpha:1),
+            UIColor(red:0.24,green:0.40,blue:0.52,alpha:1)]
         let format=UIGraphicsImageRendererFormat();format.scale=3;format.opaque=true
         let data=UIGraphicsImageRenderer(size:posterSize,format:format).pngData{context in
             let cg=context.cgContext;frame(cg,size:posterSize)
-            label("玄理阁  /  八字排盘",x:48,y:58,width:504,height:70,font:title)
+            func panel(_ rect:CGRect,emphasis:Bool=false){
+                let p=UIBezierPath(roundedRect:rect,cornerRadius:9)
+                (emphasis ? UIColor(red:0.92,green:0.94,blue:0.88,alpha:1) : UIColor.white.withAlphaComponent(0.40)).setFill()
+                p.fill();gold.withAlphaComponent(0.70).setStroke();p.lineWidth=0.8;p.stroke()
+            }
+            func rule(_ y:CGFloat){
+                cg.setStrokeColor(gold.withAlphaComponent(0.75).cgColor);cg.setLineWidth(0.8)
+                cg.move(to:CGPoint(x:48,y:y));cg.addLine(to:CGPoint(x:552,y:y));cg.strokePath()
+            }
+            let artRect=CGRect(x:388,y:46,width:164,height:70)
+            panel(artRect)
+            cg.saveGState()
+            UIBezierPath(roundedRect:artRect.insetBy(dx:2,dy:2),cornerRadius:7).addClip()
+            let scale=min((artRect.width-4)/artwork.size.width,(artRect.height-4)/artwork.size.height)
+            let artSize=CGSize(width:artwork.size.width*scale,height:artwork.size.height*scale)
+            artwork.draw(in:CGRect(x:artRect.midX-artSize.width/2,y:artRect.midY-artSize.height/2,width:artSize.width,height:artSize.height))
+            cg.restoreGState()
+            label("玄理阁 · 八字排盘",x:48,y:53,width:332,height:53,font:title)
+            label("四柱命盘 / 传统文化资料",x:48,y:103,width:330,height:22,font:small,color:gold)
             header.forEach(draw)
+            rule(211)
+            label("四柱细盘",x:48,y:219,width:504,height:30,font:body,color:gold)
             for (i,s) in snap.pillars.enumerated(){
-                let x=CGFloat(48+i*126)
-                cg.setStrokeColor(gold.cgColor);cg.stroke(CGRect(x:x,y:270,width:118,height:150))
-                label(["年柱","月柱","日柱","时柱"][i],x:x+13,y:286,width:100,height:38,font:body)
-                label(s,x:x+12,y:334,width:100,height:72,font:pillar)
+                let x=CGFloat(48+i*128)
+                panel(CGRect(x:x,y:253,width:120,height:172),emphasis:i==2)
+                label(["年柱","月柱","日柱","时柱"][i],x:x+10,y:258,width:100,height:23,font:small,color:gold)
+                label(s,x:x+8,y:278,width:104,height:49,font:pillar)
+                details[i].forEach(draw)
             }
-            label("五行结构",x:48,y:470,width:504,height:40,font:body,color:gold)
-            for (i,s) in snap.elements.enumerated(){
-                label(s,x:58,y:520+CGFloat(i)*37,width:484,height:35,font:body)
+            label("五行结构",x:48,y:440,width:200,height:31,font:body,color:gold)
+            label("引擎归一化权重 · 0–100%",x:260,y:444,width:292,height:24,font:small)
+            panel(CGRect(x:48,y:474,width:504,height:185))
+            for i in snap.elements.indices{
+                let y=CGFloat(484+i*33)
+                label(snap.elements[i],x:60,y:y,width:120,height:26,font:caption)
+                let track=CGRect(x:190,y:y+7,width:344,height:12)
+                UIColor(red:0.86,green:0.85,blue:0.80,alpha:1).setFill()
+                UIBezierPath(roundedRect:track,cornerRadius:6).fill()
+                let w=track.width*CGFloat(snap.elementPercents[i]/100)
+                if w>0{
+                    colors[i].setFill()
+                    UIBezierPath(roundedRect:CGRect(x:track.minX,y:track.minY,width:w,height:track.height),cornerRadius:min(6,w/2)).fill()
+                }
             }
+            panel(CGRect(x:48,y:667,width:504,height:112))
+            label("排盘要点",x:62,y:671,width:476,height:25,font:body,color:gold)
+            summary.forEach(draw)
+            rule(784)
             foot.forEach(draw)
         }
         guard let image=UIImage(data:data)?.cgImage,image.width==1800,image.height==2700 else{throw XL31PublicationError.invalidPoster}
@@ -466,6 +535,30 @@ struct XL31PublicationFiles {
     func beginPage()throws {
         guard page==nil else{throw XL31PublicationError.invalidPDF}
         page="q\n0.97 0.95 0.89 rg 0 0 595 842 re f\n0.59 0.43 0.19 RG 1.25 w 22 22 551 798 re S\n0.70 0.73 0.68 RG 0.5 w 28 28 539 786 re S\nQ\n"
+    }
+    // Vector ornaments only; no rasterized text, additional semantic content
+    // or changes to ToUnicode, glyph metrics, page count or owner checks.
+    func publicationOrnament(cover:Bool){
+        guard page != nil else{return}
+        if cover {
+            page! += """
+            q
+            0.92 0.94 0.88 rg 52 672 491 99 re f
+            0.59 0.43 0.19 RG 0.7 w 52 672 491 99 re S
+            0.69 0.24 0.20 rg
+            440 728 m 440 737 447 744 456 744 c 465 744 472 737 472 728 c
+            472 719 465 712 456 712 c 447 712 440 719 440 728 c f
+            0.72 0.78 0.68 rg 53 672 m 53 694 l 132 740 l 200 703 l 277 752 l
+            360 694 l 411 716 l 490 684 l 542 700 l 542 672 l h f
+            0.34 0.49 0.40 rg 53 672 m 53 687 l 107 710 l 170 685 l 227 726 l
+            308 687 l 374 709 l 429 682 l 485 695 l 542 682 l 542 672 l h f
+            0.59 0.43 0.19 RG 0.6 w 64 678 m 170 678 l 227 715 l 308 678 l 530 678 l S
+            Q
+
+            """
+        } else {
+            page! += "q\n0.59 0.43 0.19 RG 0.6 w 52 716 m 543 716 l S\nQ\n"
+        }
     }
     @discardableResult func label(_ text:String,x:CGFloat,y:CGFloat,width:CGFloat,height:CGFloat,size:CGFloat,bold:Bool,gold:Bool=false)throws->CGFloat {
         guard page != nil,width>0,height>0,size>0 else{throw XL31PublicationError.layout}

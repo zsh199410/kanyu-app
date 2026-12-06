@@ -25,6 +25,14 @@ final class XL31PublicationTests:XCTestCase {
             let cross=try XL32CrossCalculation.calculate(profile:profile,birth:birth,referenceYear:year)
             let bz=BaziEngine.paipan(clock:birth.clock,gender:birth.gender,longitude:birth.longitude)
             XCTAssertEqual(cross.owner,snap.owner);XCTAssertEqual(cross.pillars,snap.pillars)
+            XCTAssertEqual(snap.elementPercents,bz.wuxingPercents.map{Double($0)})
+            XCTAssertEqual(snap.posterPillarDetails,bz.pillars.indices.map{i in
+                ["十神："+bz.stemShiShen[i],"星运："+bz.diShi[i],"纳音："+bz.naYin[i],"藏干："+bz.hideGan[i].joined(separator:"、")]
+            })
+            XCTAssertEqual(snap.posterSummary,["日主："+bz.rizhu+"    旬空："+bz.xunKong,
+                "胎元："+bz.taiYuan+"    胎息："+bz.taiXi+"    命宫："+bz.mingGong,
+                "起运："+bz.qiyunDirection+"    "+bz.qiyunDate])
+            XCTAssertNotNil(UIImage(named:XL31Publication.posterArtworkName))
             let heads=["年柱","月柱","日柱","时柱"]
             let old4=heads.indices.map{i in
                 heads[i]+"  "+bz.pillars[i]+"  干十神："+bz.stemShiShen[i]+"  星运："+bz.diShi[i]+"  纳音："+bz.naYin[i]
@@ -78,6 +86,7 @@ final class XL31PublicationTests:XCTestCase {
         let x=try XL31Publication.export(s,expectedOwner:p.id,root:root,diagnosticFixture:true)
         let y=try XL31Publication.export(t,expectedOwner:q.id,root:root,diagnosticFixture:true)
         XCTAssertNotEqual(x.pdf,y.pdf);XCTAssertNotEqual(x.poster,y.poster)
+        XCTAssertNotEqual(XL31PublicationSnapshot.sha(try Data(contentsOf:x.poster)),XL31PublicationSnapshot.sha(try Data(contentsOf:y.poster)))
         XCTAssertEqual(x.pdf.deletingLastPathComponent().deletingLastPathComponent().lastPathComponent,p.id.uuidString)
         XCTAssertEqual(y.pdf.deletingLastPathComponent().deletingLastPathComponent().lastPathComponent,q.id.uuidString)
         for (files,snap,other) in [(x,s,t),(y,t,s)]{
