@@ -29,6 +29,7 @@ struct XL22FloorPlanWorkspace:View {
             VStack(alignment:.leading,spacing:8){
                 XL22WorkspaceToggle(title:"户型与场景工作台",id:"xl22.kanyu.floorplan",expanded:$expanded)
                 if expanded { VStack(alignment:.leading,spacing:10){
+                    Text(scene+" · "+result.summary).font(.headline).accessibilityIdentifier("xl22.kanyu.scene.receipt")
                     Picker("使用场景",selection:$scene){
                         ForEach(["住宅","办公室","商铺","庭院"],id:\.self){Text($0)}
                     }.accessibilityIdentifier("xl22.kanyu.scene")
@@ -120,7 +121,6 @@ struct XL22FloorPlanWorkspace:View {
     }
     private var sceneDetails:some View{
         VStack(alignment:.leading,spacing:6){
-            Text(scene+" · "+result.summary).font(.headline).accessibilityIdentifier("xl22.kanyu.scene.receipt")
             Text("当前坐向来源："+result.source).font(.caption)
             ForEach(FengshuiEngine.displayPalaces,id:\.self){p in
                 Text(p+"宫 · "+starText(p)).font(.caption)
