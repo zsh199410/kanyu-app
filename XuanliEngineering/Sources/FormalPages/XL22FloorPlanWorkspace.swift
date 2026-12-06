@@ -15,6 +15,11 @@ struct XL22FloorPlanWorkspace:View {
     @State private var scene="住宅"
     @State private var room="大门"
     @State private var palace="中"
+    @State private var showGrid=false
+    @State private var northConfirmed=false
+    @State private var northBearing=0.0
+    @State private var center=CGPoint(x:0.5,y:0.5)
+    @State private var setCenter=false
     @State private var status=""
     @State private var saving=false
     @State private var confirmDelete=false
@@ -31,6 +36,7 @@ struct XL22FloorPlanWorkspace:View {
                         .accessibilityIdentifier("xl22.kanyu.floorplan.import")
                     Text("手动保存到当前命主本地档案；不上传、不自动识别墙体或方位。").font(.caption2)
                     if let image {
+                        orientationControls
                         canvas(image)
                         controls
                     }
@@ -54,8 +60,26 @@ struct XL22FloorPlanWorkspace:View {
                     guard w>0,h>0,marks.count<30 else{return}
                     let x=max(0,min(1,value.location.x/w))
                     let y=max(0,min(1,value.location.y/h))
-                    marks.append(XL22FloorMark(id:UUID(),x:Double(x),y:Double(y),room:room,palace:palace))
+                    if setCenter{center=CGPoint(x:x,y:y);setCenter=false;return}
+                    let assigned = northConfirmed ? XL22FloorOrientation.palace(x:Double(x-center.x)*Double(w),y:Double(y-center.y)*Double(h),northBearing:northBearing) : palace
+                    marks.append(XL22FloorMark(id:UUID(),x:Double(x),y:Double(y),room:room,palace:assigned))
+                    if northConfirmed{status="已按用户确认的图上北向辅助分宫："+assigned+"宫；请人工复核。"}
                 })
+                if showGrid{
+                    Canvas{context,size in
+                        let origin=CGPoint(x:center.x*size.width,y:center.y*size.height)
+                        let radius=min(size.width,size.height)*0.13
+                        context.stroke(Path(ellipseIn:CGRect(x:origin.x-radius,y:origin.y-radius,width:radius*2,height:radius*2)),with:.color(.yellow),lineWidth:1.5)
+                        for i in 0..<8{
+                            let angle=(Double(i)*45+northBearing+22.5)*Double.pi/180
+                            var line=Path()
+                            line.move(to:origin)
+                            let distance=max(size.width,size.height)*1.5
+                            line.addLine(to:CGPoint(x:origin.x+CGFloat(sin(angle))*distance,y:origin.y-CGFloat(cos(angle))*distance))
+                            context.stroke(line,with:.color(.yellow.opacity(0.8)),style:StrokeStyle(lineWidth:1,dash:[4,4]))
+                        }
+                    }.allowsHitTesting(false)
+                }
                 ForEach(marks){mark in
                     Text(mark.room+"·"+mark.palace).font(.caption2.weight(.semibold))
                         .padding(4).background(XL14Palette.ivory,in:Capsule())
@@ -67,11 +91,23 @@ struct XL22FloorPlanWorkspace:View {
         }.aspectRatio(picture.size.width/max(1,picture.size.height),contentMode:.fit)
           .accessibilityLabel("户型标记画布").accessibilityIdentifier("xl22.kanyu.floorplan.canvas")
     }
+    private var orientationControls:some View{
+        VStack(alignment:.leading,spacing:6){
+            Toggle("显示八方辅助线",isOn:$showGrid)
+            Toggle("我已确认图上北向",isOn:$northConfirmed)
+            if northConfirmed{
+                Slider(value:$northBearing,in:0...359,step:1)
+                Text("图上北向："+String(Int(northBearing))+"°（相对图顶顺时针）").font(.caption)
+                Button(setCenter ? "请在图上点选中心":"手动指定房屋中心"){setCenter=true;showGrid=true}
+                Text("辅助分宫按确认北向与中心点计算；不识别墙体、门窗或实际房屋边界。").font(.caption2)
+            }
+        }
+    }
     private var controls:some View{
         VStack(alignment:.leading,spacing:6){
             Picker("区域",selection:$room){ForEach(["大门","客厅","卧室","厨房","书房","办公位","收银台","庭院"],id:\.self){Text($0)}}
             Picker("人工确认宫位",selection:$palace){ForEach(FengshuiEngine.displayPalaces,id:\.self){Text($0)}}
-            Text("选择区域与宫位后点图标记；请以实测方向人工核对宫位。").font(.caption)
+            Text(northConfirmed ? "选择区域后点图，按确认北向辅助分宫；请人工核对。":"选择区域与宫位后点图标记；请以实测方向人工核对宫位。").font(.caption)
             HStack{
                 Button("撤销标记"){if !marks.isEmpty{marks.removeLast()}}.disabled(marks.isEmpty)
                 Spacer()
@@ -148,5 +184,17 @@ struct XL22FloorPlanWorkspace:View {
             guard !Task.isCancelled,picked==item else{return}
             image=UIImage(cgImage:thumb);marks=[];status="图片已导入，可手动标记"
         }catch{if !Task.isCancelled{status="导入失败："+error.localizedDescription}}
+    }
+}
+
+enum XL22FloorOrientation{
+    // x/y are pixel offsets from the manually identified centre. The image
+    // north bearing is a user-confirmed clockwise angle from image top.
+    static func palace(x:Double,y:Double,northBearing:Double)->String{
+        guard x.isFinite,y.isFinite,northBearing.isFinite else{return "中"}
+        if hypot(x,y)<0.001{return "中"}
+        let angle=atan2(x,-y)*180/Double.pi
+        let bearing=CompassMath.normalize(angle-northBearing)
+        return CompassMath.palace(for:bearing)
     }
 }
