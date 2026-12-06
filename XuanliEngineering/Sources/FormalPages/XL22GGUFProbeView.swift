@@ -13,12 +13,18 @@ struct XL22GGUFProbeView:View{
     }
 }
 #if canImport(XLNativeGGUF)
+private struct XL22GGUFProbeReceipt {
+    let native:XL20NativeReceipt
+    let verifiedLoadSeconds:Double
+    let firstOutputSeconds:Double?
+    let unloadSeconds:Double
+}
 private struct XL22NativeGGUFProbe:View{
     private static let digest="2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
     private static let prompt="<|im_start|>user\nWrite a short sentence about the moon.<|im_end|>\n<|im_start|>assistant\n"
     @State private var importer=false
-    @State private var work:Task<XL20NativeReceipt,Error>?
-    @State private var result:XL20NativeReceipt?
+    @State private var work:Task<XL22GGUFProbeReceipt,Error>?
+    @State private var result:XL22GGUFProbeReceipt?
     @State private var status="等待选择锁定的 CPU 测试模型"
     var body:some View{
         VStack(alignment:.leading,spacing:8){
@@ -30,10 +36,21 @@ private struct XL22NativeGGUFProbe:View{
             if work != nil{ProgressView();Button("取消"){work?.cancel()}}
             Text(status).font(.caption).accessibilityIdentifier("xl22.gguf.status")
             if let result{
-                Text(result.output).font(.subheadline).textSelection(.enabled)
-                Text("Token：\(result.tokens) · 耗时：\(result.seconds,format:.number.precision(.fractionLength(2))) 秒").font(.caption)
-                Text("峰值 RSS：\(Double(result.processPeakRSSBytes)/1048576,format:.number.precision(.fractionLength(1))) MiB").font(.caption)
-                Text("预算来源："+result.budgetSource).font(.caption2)
+                Text(result.native.output).font(.subheadline).textSelection(.enabled)
+                Text("校验及加载：\(result.verifiedLoadSeconds,format:.number.precision(.fractionLength(2))) 秒").font(.caption)
+                if let first=result.firstOutputSeconds{
+                    Text("首段非空输出：\(first,format:.number.precision(.fractionLength(2))) 秒").font(.caption)
+                }else{Text("首段输出时间未记录").font(.caption)}
+                Text("Token：\(result.native.tokens) · 生成耗时：\(result.native.seconds,format:.number.precision(.fractionLength(2))) 秒").font(.caption)
+                if result.native.seconds>0{
+                    Text("平均生成速率（含首段等待）：\(Double(result.native.tokens)/result.native.seconds,format:.number.precision(.fractionLength(2))) token/s").font(.caption)
+                }
+                Text("进程历史峰值 RSS：\(Double(result.native.processPeakRSSBytes)/1048576,format:.number.precision(.fractionLength(1))) MiB").font(.caption)
+                Text("加载前可用预算：\(Double(result.native.availableBeforeBytes)/1048576,format:.number.precision(.fractionLength(1))) MiB").font(.caption)
+                Text("实际预算上限：\(Double(result.native.budgetBytes)/1048576,format:.number.precision(.fractionLength(1))) MiB").font(.caption)
+                Text("预算来源："+result.native.budgetSource).font(.caption2)
+                Text("原生卸载返回成功：\(result.unloadSeconds,format:.number.precision(.fractionLength(3))) 秒；不代表进程 RSS 已回落。").font(.caption)
+                Text("首段输出按首次非空原生回调计时，不等于精确首 token。").font(.caption2)
             }
         }.fileImporter(isPresented:$importer,allowedContentTypes:[.data],allowsMultipleSelection:false){selection in
             do{if let url=try selection.get().first{start(url)}}catch{status=error.localizedDescription}
@@ -48,18 +65,30 @@ private struct XL22NativeGGUFProbe:View{
             defer{if access{url.stopAccessingSecurityScopedResource()}}
             try Task.checkCancellation()
             let session=try XL20NativeSession()
+            let loadStart=ProcessInfo.processInfo.systemUptime
             try session.load(url:url,expectedSHA256:digest)
-            defer{try? session.unload()}
+            let loadSeconds=ProcessInfo.processInfo.systemUptime-loadStart
+            var unloaded=false
+            defer{if !unloaded{try? session.unload()}}
             try Task.checkCancellation()
-            let receipt=try session.generate(prompt:prompt,shouldCancel:{Task.isCancelled})
+            let generationStart=ProcessInfo.processInfo.systemUptime
+            var firstOutput:Double?
+            let receipt=try session.generate(prompt:prompt,firstToken:{
+                firstOutput=ProcessInfo.processInfo.systemUptime-generationStart
+            },shouldCancel:{Task.isCancelled})
             try Task.checkCancellation()
-            return receipt
+            let unloadStart=ProcessInfo.processInfo.systemUptime
+            try session.unload()
+            unloaded=true
+            let unloadSeconds=ProcessInfo.processInfo.systemUptime-unloadStart
+            try Task.checkCancellation()
+            return XL22GGUFProbeReceipt(native:receipt,verifiedLoadSeconds:loadSeconds,firstOutputSeconds:firstOutput,unloadSeconds:unloadSeconds)
         }
         work=worker
         Task{@MainActor in
             defer{work=nil}
             do{let receipt=try await worker.value;guard !worker.isCancelled else{status="已取消";return}
-                result=receipt;status="原生推理完成；中文质量和正式设备整合待验"
+                result=receipt;status="原生推理及卸载返回成功；中文质量和正式设备整合待验"
             }catch{
                 if worker.isCancelled{status="已取消"}
                 else if let error=error as? XL20NativeError{status="原生错误码："+String(error.code)}

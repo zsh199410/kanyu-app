@@ -52,7 +52,11 @@ final class XL20NativeSession {
         let reader = try FileHandle(forReadingFrom: url)
         defer { try? reader.close() }
         var hash = SHA256()
-        while let chunk = try reader.read(upToCount: 1_048_576), !chunk.isEmpty { hash.update(data: chunk) }
+        while let chunk = try reader.read(upToCount: 1_048_576), !chunk.isEmpty {
+            try Task.checkCancellation()
+            hash.update(data: chunk)
+        }
+        try Task.checkCancellation()
         return hash.finalize().map { String(format: "%02x", $0) }.joined()
     }
     func load(url: URL, expectedSHA256: String, maximumBudget: UInt64 = 768 * 1024 * 1024) throws {
@@ -82,6 +86,7 @@ final class XL20NativeSession {
         budgetSource = "os_proc_available_memory"
         #endif
         print("XL20_BUDGET available=\(availableBeforeBytes) budget=\(budgetBytes) source=\(budgetSource)")
+        try Task.checkCancellation()
         let rc = url.path.withCString { xl_load(handle, $0, budgetBytes) }
         guard rc == XL_OK else { throw XL20NativeError(code: rc) }
     }
