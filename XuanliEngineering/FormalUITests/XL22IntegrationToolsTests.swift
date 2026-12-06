@@ -7,6 +7,23 @@ final class XL22IntegrationToolsTests:XCTestCase{
         let a=XCTAttachment(screenshot:app.screenshot());a.name=name;a.lifetime = .keepAlways;add(a)
         let tree=XCTAttachment(string:app.debugDescription);tree.name=name+"-tree";tree.lifetime = .keepAlways;add(tree)
     }
+    // Exercise the home-only accessible header without assuming the optional
+    // sunrise asset has been approved and installed yet.
+    func testHomeHeaderAccessibilityType() throws {
+        let app=XCUIApplication()
+        app.launchArguments=["--xl22-ui-test","--xl22-reset",
+                             "-UIPreferredContentSizeCategoryName","UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        let edit=app.buttons["xl22.edit"]
+        XCTAssertTrue(edit.waitForExistence(timeout:15))
+        let header=app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS %@ AND label CONTAINS %@","玄理阁","八字 · 紫微 · 奇门 · 堪舆")).firstMatch
+        XCTAssertTrue(header.waitForExistence(timeout:10),"Native title and subtitle must remain exposed")
+        XCTAssertTrue(visibleEndpoint(app,header),"Large-text home heading must fit within the scroll viewport")
+        XCTAssertTrue(bringIntoView(app,edit,up:true,max:12),"Profile editor must remain reachable")
+        shot(app,"integration-home-accessibility-header")
+        edit.tap()
+        XCTAssertTrue(app.textFields["xl22.name"].waitForExistence(timeout:15))
+    }
     func testHomeToolsRealDestinations() throws {
         let app=XCUIApplication()
         app.launchArguments=["--xl22-ui-test","--xl22-reset"];app.launch()
