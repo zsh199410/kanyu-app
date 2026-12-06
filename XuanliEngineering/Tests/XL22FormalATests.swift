@@ -180,4 +180,14 @@ final class XL22FormalATests:XCTestCase{
         XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
         XCTAssertThrowsError(try XL22ChartPDF.make(owner:owner,title:"",rows:rows))
     }
+
+    func testFloorOrientationUsesConfirmedNorthAndPixelOffsets(){
+        XCTAssertEqual(XL22FloorOrientation.palace(x:0,y:-100,northBearing:0),CompassMath.palace(for:0))
+        XCTAssertEqual(XL22FloorOrientation.palace(x:100,y:0,northBearing:0),CompassMath.palace(for:90))
+        XCTAssertEqual(XL22FloorOrientation.palace(x:100,y:0,northBearing:90),CompassMath.palace(for:0))
+        XCTAssertEqual(XL22FloorOrientation.palace(x:0,y:-100,northBearing:90),CompassMath.palace(for:270))
+        XCTAssertEqual(XL22FloorOrientation.palace(x:0,y:0,northBearing:0),"中")
+        XCTAssertFalse(XL22FloorOrientationState(northBearing:360,centerX:0.5,centerY:0.5,confirmed:true).valid)
+        XCTAssertFalse(XL22FloorOrientationState(northBearing:0,centerX:1.2,centerY:0.5,confirmed:true).valid)
+    }
 }
