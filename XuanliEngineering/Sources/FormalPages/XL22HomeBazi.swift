@@ -9,7 +9,7 @@ struct XL22Home:View {
             // application cards and compact tools. Artwork remains independent
             // of labels and data. Four distinct archived motifs use native composition; the red-plum and three application motifs are reference-aligned candidates pending screenshot review.
             LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
-                tile("核心排盘","八字 · 四柱排盘","排盘","XL22HomeCardBazi","xl22.tile.bazi"){select(.bazi)}
+                tile("核心排盘","八字 · 四柱排盘","排盘","XL22HomeCoreWaterfall","xl22.tile.bazi"){select(.bazi)}
                 tile("命盘总览","四柱格局 · 星曜分布","命盘","XL22HomeCardOverview","xl22.home.overview"){open(.overview)}
                 tile("运势分析","大运 · 流年资料","运势","XL22HomeCardAnnual","xl22.home.annual"){open(.annual)}
                 tile("命理解读","性格特质 · 发展建议","解读","XL22HomeRedPlum","xl22.home.interpretation"){open(.interpretation)}
@@ -87,9 +87,9 @@ struct XL22Home:View {
         ZStack(alignment:.bottomTrailing){
             XL14Palette.ivory
             switch art {
-            case "XL22HomeCardBazi":
-                Image(art).resizable().scaledToFill()
-                    .frame(width:size.width,height:size.height*0.78,alignment:.bottomTrailing).clipped()
+            case "XL22HomeCoreWaterfall":
+                Image(art).resizable().scaledToFit()
+                    .frame(width:size.width,height:size.height*0.62,alignment:.bottom).clipped()
             case "XL22HomeCardOverview":
                 Image(art).resizable().scaledToFit()
                     .frame(width:size.width*0.83,height:size.height*1.08)
