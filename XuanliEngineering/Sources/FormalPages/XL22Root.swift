@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private enum XL22Modal:Identifiable {
     case profile
@@ -59,7 +60,10 @@ struct XL22Header:View {
     let page:XL14Page
     private var image:String {switch page{case .home:return "XL22HomeArt";case .bazi:return "XL22BaziArt";case .ziwei:return "XL22ZiweiArt";case .qimen:return "XL22QimenArt";case .fengshui:return "XL22KanyuArt"}}
     private var subtitle:String {switch page{case .home:return "八字 · 紫微 · 奇门 · 堪舆";case .bazi:return "四柱排盘 · 命局分析";case .ziwei:return "命宫 · 三方四正";case .qimen:return "定局 · 九宫 · 值符值使";case .fengshui:return "罗盘定向 · 玄空八宅"}}
-    var body:some View {
+    // A dedicated home banner is optional until the approved independent artwork
+    // is delivered. Never replace the shared page background or crop a wide
+    // banner into the legacy 96x82 thumbnail.
+    private var heading:some View {
         HStack(spacing:8){
             Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46).accessibilityHidden(true)
             VStack(alignment:.leading,spacing:4){
@@ -73,9 +77,37 @@ struct XL22Header:View {
                 }
                 if page != .home && page != .ziwei {Text(page.label).font(.headline)}
                 Text(subtitle).font(.caption2)
-            };Spacer(minLength:0)
-            Image(image).resizable().scaledToFill().frame(width:96,height:82).clipped().clipShape(RoundedRectangle(cornerRadius:10)).accessibilityHidden(true)
-        }.padding(8).accessibilityElement(children:.combine)
+            }
+        }
+    }
+    var body:some View {
+        Group {
+            if page == .home, let banner = UIImage(named:"XL22HomeSunriseHeader") {
+                heading
+                    .padding(8)
+                    .frame(maxWidth:.infinity,minHeight:98,alignment:.leading)
+                    .background {
+                        ZStack(alignment:.trailing) {
+                            XL14Palette.ivory
+                            Image(uiImage:banner).resizable().scaledToFit()
+                                .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.trailing)
+                            LinearGradient(stops:[
+                                .init(color:XL14Palette.ivory.opacity(0.96),location:0),
+                                .init(color:XL14Palette.ivory.opacity(0.85),location:0.28),
+                                .init(color:XL14Palette.ivory.opacity(0.20),location:0.52),
+                                .init(color:.clear,location:0.70)
+                            ],startPoint:.leading,endPoint:.trailing)
+                        }.allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius:10))
+            } else {
+                HStack(spacing:8){
+                    heading
+                    Spacer(minLength:0)
+                    Image(image).resizable().scaledToFill().frame(width:96,height:82).clipped().clipShape(RoundedRectangle(cornerRadius:10)).accessibilityHidden(true)
+                }.padding(8)
+            }
+        }.accessibilityElement(children:.combine)
     }
 }
 struct XL22ProfileBar:View {
