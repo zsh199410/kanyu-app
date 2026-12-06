@@ -107,9 +107,17 @@ struct XL22Home:View {
 struct XL22Bazi:View {
     @ObservedObject var model:XL22Model
     let edit:()->Void;let ai:(XL22AIRequest)->Void
+    @State private var mode:XL22BaziMode = .complete
     var body:some View{
         if let c=model.bazi,let owner=model.owner{
             VStack(spacing:12){
+                Picker("八字阅读方式",selection:$mode){
+                    ForEach(XL22BaziMode.allCases,id:\.self){item in Text(item.rawValue).tag(item)}
+                }.pickerStyle(.segmented).accessibilityIdentifier("xl22.bazi.mode")
+                if mode == .plain {
+                    XL22BaziPlain(chart:c)
+                } else {
+                    if mode == .professional {XL22BaziProfessional(chart:c)}
                 XL14Glass(page:.bazi){
                     VStack(alignment:.leading,spacing:8){
                         XL22SectionTitle(title:"八字排盘",page:.bazi)
@@ -150,11 +158,94 @@ struct XL22Bazi:View {
                     }
                 }
                 XL14Glass(page:.bazi){VStack(alignment:.leading,spacing:5){XL22SectionTitle(title:"命局资料",page:.bazi);Text("胎元 "+c.taiYuan+" · 胎息 "+c.taiXi);Text("命宫 "+c.mingGong+" · 身宫 "+c.shenGong);Text(c.prevJieQiText+" · "+c.nextJieQiText).font(.caption);Text(c.nextJieQiGapText).font(.caption)}.frame(maxWidth:.infinity,alignment:.leading)}
+                    if mode == .complete {XL22BaziProfessional(chart:c)}
+                }
                 XL14Action("生成本地AI提示词",symbol:"sparkles",page:.bazi){ai(XL22AIRequest(owner:owner,title:"八字解读",chart:"四柱 "+c.pillars.joined(separator:" ")+"；日主 "+c.rizhu+"；五行 "+c.wuxingPercents.map{String(format:"%.1f",$0)}.joined(separator:"/")+"；大运 "+c.dayunGanZhi.joined(separator:" ")))}
             }
         }else{XL14Notice(title:"完善出生资料",message:"无出生资料不生成命盘。",icon:"person.crop.circle",page:.bazi,retry:edit)}
     }
 }
+
+private enum XL22BaziMode:String,CaseIterable {
+    case professional="专业版",plain="白话版",complete="完整命局"
+}
+
+private struct XL22BaziPlain:View {
+    let chart:BaziChart
+    private let names=["木","火","土","金","水"]
+    private var distribution:String {
+        zip(names,chart.wuxingPercents).map{pair in pair.0+" "+String(format:"%.1f",pair.1)+"%"}.joined(separator:" · ")
+    }
+    var body:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:12){
+                XL22SectionTitle(title:"白话命局",page:.bazi)
+                Text("四柱："+chart.pillars.joined(separator:" · ")).accessibilityIdentifier("xl22.bazi.plain.pillars")
+                Text("日主是出生日的天干。此命局日主为"+chart.rizhu+"，传统八字以此作为分析其他干支关系的起点。")
+                Text("五行分布："+distribution)
+                Text("这些比例反映原排盘的天干、藏干加权分布，不等于命局强弱、喜用神或吉凶结论。")
+                Text("十神是相对于日主的五行和阴阳关系；不直接等同于性格或命运。原局各柱十神见专业版。")
+                Text("大运："+chart.qiyunDirection+"，起运日期 "+chart.qiyunDate+"。")
+                Text("每步大运对应传统十年干支周期，完整命局可查各步起始年份。")
+                Text("以上根据当前命主原始排盘生成；传统术数解读仅供文化研习。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }.accessibilityIdentifier("xl22.bazi.plain")
+    }
+}
+
+private struct XL22BaziProfessional:View {
+    let chart:BaziChart
+    private let labels=["年柱","月柱","日柱","时柱"]
+    private var relations:[String] {
+        guard let day=chart.rizhu.first,let element=BaziTables.wx[day]?.0 else{return []}
+        var seen=Set<String>()
+        var rows:[String]=[]
+        for (i,pillar) in chart.pillars.enumerated(){
+            guard let stem=pillar.first,let branch=pillar.last else{continue}
+            for r in BaziTables.pillarRelations(pillars:chart.pillars,dayWx:BaziTables.wxIdxOfName(element),sourcePillar:i,sourceStem:stem,sourceBranch:branch,sourceLabel:labels[i]){
+                if seen.insert(r.text).inserted{rows.append(r.text)}
+            }
+        }
+        return rows
+    }
+    var body:some View{
+        VStack(spacing:12){
+            XL14Glass(page:.bazi){
+                VStack(alignment:.leading,spacing:8){
+                    XL22SectionTitle(title:"专业细盘",page:.bazi)
+                    Text("四柱十神 · 藏干 · 神煞").font(.caption).accessibilityIdentifier("xl22.bazi.professional")
+                    let stars=BaziTables.shenSha(chart)
+                    ForEach(0..<4,id:\.self){i in
+                        VStack(alignment:.leading,spacing:4){
+                            Text(labels[i]+" "+chart.pillars[i]+" · "+chart.stemShiShen[i]).font(.headline)
+                            Text("藏干十神："+zip(chart.hideGan[i],chart.hideShiShen[i]).map{pair in pair.0+" "+pair.1}.joined(separator:" · ")).font(.caption)
+                            Text("地势 "+chart.diShi[i]+" · 纳音 "+chart.naYin[i]).font(.caption)
+                            Text("神煞："+(stars[i].isEmpty ? "无表列项目" : stars[i].joined(separator:" · "))).font(.caption)
+                        }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,4)
+                    }
+                    Text("神煞为传统查表结果，不作为独立吉凶判断。").font(.caption2)
+                }.frame(maxWidth:.infinity,alignment:.leading)
+            }
+            XL14Glass(page:.bazi){
+                VStack(alignment:.leading,spacing:6){
+                    XL22SectionTitle(title:"原局干支关系",page:.bazi)
+                    let rows=relations
+                    if rows.isEmpty{Text("原引擎未列出对应关系。").font(.caption)}
+                    ForEach(rows,id:\.self){line in Text(line).font(.caption)}
+                    Text("按既有查表引擎展示关系；不另行断定合化成立或事件发生。").font(.caption2).foregroundStyle(.secondary)
+                }.frame(maxWidth:.infinity,alignment:.leading)
+            }
+            XL14Glass(page:.bazi){
+                VStack(alignment:.leading,spacing:6){
+                    XL22SectionTitle(title:"解读依据与边界",page:.bazi)
+                    Text("主要十神（按原表计频）："+BaziTables.dominantShiShen(chart:chart))
+                    Text("独立身强弱、格局、调候及喜用神专业引擎尚需正式接入并核验；不从五行比例推断。").font(.caption)
+                }.frame(maxWidth:.infinity,alignment:.leading)
+            }
+        }
+    }
+}
+
 struct XL22FiveElements:View{
     let values:[Double]
     static let colors:[Color]=[.green,.red,.brown,.yellow,.blue]
