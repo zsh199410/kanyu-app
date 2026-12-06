@@ -50,10 +50,14 @@ public struct XL14NavigationIcon: View {
     let page:XL14Page; let selected:Bool; let chrome:XL14Page
     public init(page:XL14Page,selected:Bool,chrome:XL14Page) {self.page=page;self.selected=selected;self.chrome=chrome}
     public var body:some View {
-        Image(systemName:XL14NavigationSymbols.name(page,selected:selected))
-            .font(.title3).frame(width:38,height:38)
-            .background {if selected {Circle().fill(chrome.accent)}}
-            .foregroundStyle(XL14NavigationSymbols.foreground(selected:selected,chrome:chrome))
+        ZStack {
+            Circle().fill(selected ? chrome.accent : chrome.base.opacity(0.45))
+            Circle().strokeBorder(XL14Palette.gold.opacity(selected ? 0.92:0.35),lineWidth:selected ? 1.5:0.75)
+            if selected {Circle().inset(by:3).strokeBorder(XL14Palette.gold.opacity(0.45),lineWidth:0.5)}
+            Image(systemName:XL14NavigationSymbols.name(page,selected:selected))
+                .font(.system(size:18,weight:selected ? .semibold:.regular))
+                .foregroundStyle(XL14NavigationSymbols.foreground(selected:selected,chrome:chrome))
+        }.frame(width:38,height:38)
             .accessibilityHidden(true)
     }
 }
