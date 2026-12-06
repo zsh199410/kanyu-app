@@ -44,6 +44,7 @@ struct XL22FloorPlanWorkspace:View {
                     if !status.isEmpty{Text(status).font(.caption)}
                     sceneDetails
                     saveControls
+                    XL22ChartReport(owner:owner,title:"户型与场景资料报告",page:.fengshui,rows:floorReportRows,actionTitle:"导出户型场景 PDF")
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8) }
             }
         }.task(id:picked){await loadImage()}
@@ -101,6 +102,7 @@ struct XL22FloorPlanWorkspace:View {
                 Text("图上北向："+String(Int(northBearing))+"°（相对图顶顺时针）").font(.caption)
                 Button(setCenter ? "请在图上点选中心":"手动指定房屋中心"){setCenter=true;showGrid=true}
                 Text("辅助分宫按确认北向与中心点计算；黄圈内为辅助中心区（图短边的13%半径），并非流派精确立极；不识别墙体、门窗或实际房屋边界。").font(.caption2)
+                if !marks.isEmpty{Text("调整北向或中心后，既有标记保留原宫位；请复核或重新标记。").font(.caption2)}
             }
         }
     }
@@ -127,6 +129,24 @@ struct XL22FloorPlanWorkspace:View {
             }
             Text("仅列当前坐向的传统飞星与八宅数据；建筑安全、消防、采光和通风应依据实际规范及专业意见。").font(.caption2)
         }
+    }
+    private var floorReportRows:[String]{
+        var rows=["场景："+scene,"坐向："+result.summary,"坐向来源："+result.source,"真北："+String(format:"%.1f°",result.trueNorth),"建成年："+String(result.input.year)]
+        if image != nil{
+            rows.append(northConfirmed ? "图上北向（用户确认）："+String(format:"%.0f°",northBearing) : "图上北向未确认；宫位为用户手动选择。")
+            if northConfirmed{rows.append(String(format:"图上中心：横向 %.1f%%，纵向 %.1f%%",Double(center.x)*100,Double(center.y)*100))}
+        }else{rows.append("尚未导入户型图。")}
+        rows.append("用户当前标记："+String(marks.count)+" 处；不含原始照片。")
+        for mark in marks{
+            rows.append(mark.room+" · "+mark.palace+"宫 · "+starText(mark.palace))
+            rows.append(String(format:"图上位置：横向 %.1f%%，纵向 %.1f%%",mark.x*100,mark.y*100))
+            if let a=result.chart.mtn[mark.palace],let b=result.chart.face[mark.palace],let note=FengshuiEngine.comboNotes["\(a)-\(b)"]{rows.append("传统组合注："+note)}
+        }
+        rows.append("现有标记保留用户标记时的宫位；调整图上方向后需人工复核。")
+        rows.append("九宫实际排盘资料")
+        rows.append(contentsOf:FengshuiEngine.displayPalaces.map{$0+"宫 · "+starText($0)})
+        rows.append("本报告为当前工作台资料；不包含建筑结构识别、现实安全判断或未经验证的评分。")
+        return rows
     }
     private func starText(_ p:String)->String{
         guard let base=result.chart.base[p],let m=result.chart.mtn[p],let f=result.chart.face[p] else{return "未取得飞星"}

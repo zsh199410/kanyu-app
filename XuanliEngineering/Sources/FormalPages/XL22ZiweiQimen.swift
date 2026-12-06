@@ -84,6 +84,7 @@ struct XL22Ziwei:View {
                 if period != .natal {periodCard(chart)}
                 if let i=chosen.flatMap(Int.init),chart.palaces.indices.contains(i) {detailCard(chart,at:i)}
                 readingCard(chart)
+                XL22ZiweiEncyclopedia(chart:chart)
             case .analysis:
                 analysisCard(chart)
                 XL22ZiweiWorkbench(chart:chart,chosen:$chosen)
@@ -241,6 +242,9 @@ struct XL22Ziwei:View {
                 Text(title)
                 ForEach(stars.indices,id:\.self){i in Text(stars[i])}
                 ForEach(fly.indices,id:\.self){i in Text(fly[i]).font(.caption)}
+                Divider()
+                XL22ZiweiPlainPalace(chart:chart,index:i)
+                XL22ZiweiPalaceReading(chart:chart,index:i)
             }.frame(maxWidth:.infinity,alignment:.leading)
         }
     }
@@ -268,7 +272,12 @@ struct XL22Ziwei:View {
             let stars=p.majors.map{starText($0.star,$0.mutagen)}+p.minors.map{starText($0.star,$0.mutagen)}
             rows.append(p.name+" "+String(ZiweiCore.DZ[p.branch])+" · "+(stars.isEmpty ? "无表列星曜":stars.joined(separator:"、")))
             rows.append("大限 "+p.decadal.map(String.init).joined(separator:"—"))
+            let brightness=p.majors.map{s in s.star+" · "+ZiweiBrightness.of(s.star,branch:p.branch)}
+            if !brightness.isEmpty{rows.append("主星亮度表："+brightness.joined(separator:"、"))}
+            let fly=ZiweiCore.flyFrom(chart,branch:p.branch).map{$0.kind+" "+$0.star+" → "+$0.target}
+            if !fly.isEmpty{rows.append("宫干飞化："+fly.joined(separator:"；"))}
         }
+        rows.append("本命资料及传统规则依据，不预测现实事件。")
         return rows
     }
     private func summary(_ chart:ZiweiChart)->String {
@@ -798,5 +807,23 @@ struct XL22WorkspaceToggle:View{
             }.frame(minHeight:44).contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityLabel(title).accessibilityValue(expanded ? "已展开":"已收起")
          .accessibilityIdentifier(id)
+    }
+}
+
+private struct XL22ZiweiPlainPalace:View{
+    let chart:ZiweiChart
+    let index:Int
+    private var rows:[String]{
+        let p=chart.palaces[index]
+        let main=p.majors.map{$0.star}.joined(separator:"、")
+        let minor=p.minors.map{$0.star}.joined(separator:"、")
+        let relation=[(p.branch+4)%12,(p.branch+8)%12,(p.branch+6)%12].map{chart.palaces[$0].name}.joined(separator:"、")
+        return ["正在查看"+p.name+"，地支为"+String(ZiweiCore.DZ[p.branch])+"。",main.isEmpty ? "本宫没有表列主星，需要连同相关宫位阅读。":"本宫主星："+main+"。",minor.isEmpty ? "本宫没有表列辅星。":"本宫辅星："+minor+"。","三方四正是本宫与另外三个相关宫位： "+relation+"。","亮度、四化及大限属于传统排盘术语，不是能力评分或现实事件保证。"]
+    }
+    var body:some View{
+        VStack(alignment:.leading,spacing:5){
+            Text("通俗解读 · 当前宫位").font(.headline).accessibilityIdentifier("xl22.ziwei.plain.receipt")
+            ForEach(rows.indices,id:\.self){i in Text(rows[i]).font(.caption)}
+        }.frame(maxWidth:.infinity,alignment:.leading)
     }
 }

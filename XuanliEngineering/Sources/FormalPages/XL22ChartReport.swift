@@ -8,13 +8,14 @@ struct XL22ChartReport:View{
     let title:String
     let page:XL14Page
     let rows:[String]
+    var actionTitle="生成资料报告 PDF"
     @State private var url:URL?
     @State private var status=""
     @State private var busy=false
     var body:some View{
         XL14Glass(page:page){
             VStack(alignment:.leading,spacing:8){
-                XL14Action("生成资料报告 PDF",symbol:"doc.richtext",page:page,enabled:!busy && !rows.isEmpty){export()}
+                XL14Action(actionTitle,symbol:"doc.richtext",page:page,enabled:!busy && !rows.isEmpty){export()}
                 if let url{ShareLink(item:url){Label("分享当前命主报告",systemImage:"square.and.arrow.up")}}
                 if !status.isEmpty{Text(status).font(.caption)}
                 Text("仅导出当前排盘资料，不生成医疗、财富或吉凶评分。").font(.caption2)
