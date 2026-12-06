@@ -727,3 +727,53 @@ enum YearEngine {
         return out
     }
 }
+
+
+import SwiftUI
+
+struct XL22BaziTopicReadings:View{
+    let chart:BaziChart
+    @State private var chosen=0
+    private var items:[XL22BaziLegacyReading.InterpretItem]{
+        XL22BaziLegacyReading.dimensions(chart)
+    }
+    var body:some View{
+        XL14Glass(page:.bazi){
+            VStack(alignment:.leading,spacing:8){
+                XL22SectionTitle(title:"专题专业解读",page:.bazi)
+                let rows=items
+                Text("旧版规则专题 · "+String(rows.count)+" 项").font(.caption)
+                    .accessibilityIdentifier("xl22.bazi.topics.count")
+                if rows.indices.contains(chosen){
+                    Picker("专题",selection:$chosen){
+                        ForEach(rows.indices,id:\.self){i in Text(rows[i].title).tag(i)}
+                    }.accessibilityIdentifier("xl22.bazi.topics.selector")
+                    XL22BaziTopicDetail(item:rows[chosen])
+                }
+                Text("旧版取象及应用规则仅用于传统文化研习，不是科学评估，也不是现实决策依据。").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+}
+private struct XL22BaziTopicDetail:View{
+    let item:XL22BaziLegacyReading.InterpretItem
+    private var allowReading:Bool{
+        // Keep interpretive outputs separate from medical, financial and other consequential advice.
+        ["性格性情","十神做功","天赋能力","工作形态","贵人与人际","出行迁移","名声声誉","幸运颜色与数字","适合方位"].contains(item.title)
+    }
+    var body:some View{
+        VStack(alignment:.leading,spacing:7){
+            Text(item.title).font(.headline).accessibilityIdentifier("xl22.bazi.topics.title")
+            ForEach(item.links.indices,id:\.self){i in
+                Text(item.links[i].label).font(.subheadline.weight(.semibold))
+                Text(item.links[i].text).font(.caption)
+            }
+            if allowReading{
+                Text("旧版传统取象（非事实判断）").font(.caption.weight(.semibold))
+                Text(item.conclusion).font(.caption)
+            }else{
+                Text("仅呈现原规则及盘面依据；不根据命盘预测疾病、寿命、投资收益、职业成败或家庭事件。").font(.caption)
+            }
+        }.frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
