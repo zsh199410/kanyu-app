@@ -23,14 +23,15 @@ struct XL22QimenCaseWorkspace:View{
     }
     var body:some View{
         XL14Glass(page:.qimen){
-            DisclosureGroup("实战事项工作台",isExpanded:$expanded){
-                VStack(alignment:.leading,spacing:10){
+            VStack(alignment:.leading,spacing:8){
+                XL22WorkspaceToggle(title:"实战事项工作台",id:"xl22.qimen.case",expanded:$expanded)
+                if expanded {VStack(alignment:.leading,spacing:10){
                     inputFields
                     if let slot {facts(slot)}
                     actions
-                    if !status.isEmpty{Text(status).font(.caption)}
+                    if !status.isEmpty{Text(status).font(.caption).accessibilityIdentifier("xl22.qimen.case.status")}
                     Text("问题与观察由使用者填写；仅将真实盘面交给本地解释，不生成结果保证或行动吉凶概率。").font(.caption2)
-                }.padding(.top,8).frame(maxWidth:.infinity,alignment:.leading)
+                }.padding(.top,8).frame(maxWidth:.infinity,alignment:.leading)}
             }
         }.task{await restore()}
          .confirmationDialog("删除当前命主已存事项？",isPresented:$confirmDelete){
