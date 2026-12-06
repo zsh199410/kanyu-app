@@ -94,4 +94,24 @@ final class XL22FormalATests:XCTestCase{
         XCTAssertEqual(year.gz,BaziChart.yearGanZhi(2026))
         XCTAssertFalse(year.lines.isEmpty)
     }
+
+    func testIndependentStrengthEvidenceFromPillars() throws {
+        let supported=try XCTUnwrap(XL22StrengthEvidence.compute(pillars:["甲寅","乙卯","甲子","壬申"]))
+        XCTAssertEqual(supported.dayElement,"木")
+        XCTAssertEqual(supported.monthStem,"乙")
+        XCTAssertEqual(supported.monthRole,"劫财")
+        XCTAssertEqual(supported.mainRoots,[0,1])
+        XCTAssertEqual(supported.residualRoots,[])
+        XCTAssertEqual(supported.supportStems,[0,1,3])
+        XCTAssertEqual(supported.supportRoles,["比肩","劫财","偏印"])
+        let noMainRoot=try XCTUnwrap(XL22StrengthEvidence.compute(pillars:["庚申","丙午","甲戌","辛酉"]))
+        XCTAssertEqual(noMainRoot.monthRole,"伤官")
+        XCTAssertTrue(noMainRoot.mainRoots.isEmpty)
+        XCTAssertTrue(noMainRoot.residualRoots.isEmpty)
+        XCTAssertTrue(noMainRoot.supportStems.isEmpty)
+        let weakRoots=try XCTUnwrap(XL22StrengthEvidence.compute(pillars:["戊辰","己未","甲午","庚申"]))
+        XCTAssertEqual(weakRoots.residualRoots,[0,1])
+        XCTAssertNil(XL22StrengthEvidence.compute(pillars:["甲寅"]))
+        XCTAssertNil(XL22StrengthEvidence.compute(pillars:["甲寅","乙卯","甲子","XY"]))
+    }
 }
