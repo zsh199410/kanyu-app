@@ -608,11 +608,16 @@ private struct XL22ZiweiPeriodDetails:View {
 // The shared navigation component, selection and all other pages are untouched.
 struct XL22BViewport:ViewModifier {
     let page:XL14Page
+    @ScaledMetric(relativeTo:.body) private var bottomClearance:CGFloat=76
     @ViewBuilder func body(content:Content)->some View {
+        // The custom persistent tab strip overlays the page on iOS 26.
+        // Run 47622053834: at maximum scroll the home footer was y=810.7...824.0
+        // while the tab button started at y=769.7. Reserve the same viewport
+        // clearance already used by Ziwei/Qimen for every formal page.
+        let viewport=content.padding(.bottom,bottomClearance).clipped()
         if page == .ziwei || page == .qimen {
-            content.padding(.bottom,76).clipped()
-                .accessibilityIdentifier("xl22."+page.rawValue+".scroll")
-        } else {content}
+            viewport.accessibilityIdentifier("xl22."+page.rawValue+".scroll")
+        } else {viewport}
     }
 }
 
