@@ -37,4 +37,94 @@ final class XL22IntegrationToolsTests:XCTestCase{
             app.buttons["关闭"].tap()
         }
     }
+
+    // Additional visual evidence from actual rendered simulator viewports.
+    // Do not stitch images or claim coverage when the expected end was not reached.
+    private func scrollStep(_ app:XCUIApplication,up:Bool){
+        let start=app.coordinate(withNormalizedOffset:CGVector(dx:0.50,dy:up ? 0.72:0.30))
+        let end=app.coordinate(withNormalizedOffset:CGVector(dx:0.50,dy:up ? 0.30:0.72))
+        start.press(forDuration:0.12,thenDragTo:end)
+    }
+    private func bringIntoView(_ app:XCUIApplication,_ item:XCUIElement,up:Bool,max:Int=16)->Bool{
+        for _ in 0..<max {
+            if item.exists && item.isHittable{return true}
+            scrollStep(app,up:up)
+        }
+        return item.exists && item.isHittable
+    }
+    private func captureUntil(_ app:XCUIApplication,_ prefix:String,end:XCUIElement,max:Int=24){
+        var reached=false
+        for i in 0..<max {
+            shot(app,prefix+"-"+String(format:"%02d",i))
+            if end.exists && end.isHittable{reached=true;break}
+            scrollStep(app,up:true)
+        }
+        let receipt=XCTAttachment(string:"\(prefix): end reached=\(reached); viewport tiles are unstitched")
+        receipt.name=prefix+"-coverage";receipt.lifetime = .keepAlways;add(receipt)
+        XCTAssertTrue(reached,"Expected visible end of "+prefix)
+    }
+    func testFivePageLowerSectionEvidence() throws {
+        let app=XCUIApplication()
+        app.launchArguments=["--xl22-ui-test","--xl22-reset"];app.launch()
+        let edit=app.buttons["xl22.edit"];XCTAssertTrue(edit.waitForExistence(timeout:15));edit.tap()
+        let name=app.textFields["xl22.name"];XCTAssertTrue(name.waitForExistence(timeout:20));name.tap();name.typeText("Audit Visual Evidence")
+        app.buttons["xl22.create"].tap()
+        let clock=app.textFields["xl22.clock"];XCTAssertTrue(clock.waitForExistence(timeout:10));clock.tap();clock.typeText("1990-01-01 12:00")
+        app.buttons["xl22.save"].tap()
+        XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
+        captureUntil(app,"visual-home",end:app.staticTexts["传统文化研习 · 仅以已输入资料计算"],max:12)
+
+        app.buttons["八字"].tap()
+        XCTAssertTrue(app.staticTexts["xl22.bazi.receipt"].waitForExistence(timeout:15))
+        captureUntil(app,"visual-bazi-chart",end:app.buttons["生成本地AI提示词"],max:20)
+        let years=app.buttons["xl22.bazi.section.years"]
+        XCTAssertTrue(bringIntoView(app,years,up:false,max:24));years.tap()
+        captureUntil(app,"visual-bazi-years",end:app.buttons["生成本地AI提示词"],max:24)
+        let relations=app.buttons["xl22.bazi.section.relations"]
+        XCTAssertTrue(bringIntoView(app,years,up:false,max:24))
+        if !relations.isHittable{years.swipeLeft()}
+        XCTAssertTrue(relations.isHittable);relations.tap()
+        captureUntil(app,"visual-bazi-relations",end:app.buttons["生成本地AI提示词"],max:20)
+        let elements=app.buttons["xl22.bazi.section.elements"]
+        XCTAssertTrue(bringIntoView(app,relations,up:false,max:24))
+        if !elements.isHittable{relations.swipeLeft()}
+        XCTAssertTrue(elements.isHittable);elements.tap()
+        captureUntil(app,"visual-bazi-elements",end:app.buttons["生成本地AI提示词"],max:20)
+
+        app.buttons["紫微"].tap()
+        XCTAssertTrue(app.staticTexts["xl22.ziwei.receipt"].waitForExistence(timeout:15))
+        captureUntil(app,"visual-ziwei-natal",end:app.staticTexts["xl22.ziwei.end"],max:24)
+        let analysis=app.buttons["xl22.ziwei.section.analysis"]
+        XCTAssertTrue(bringIntoView(app,analysis,up:false,max:24));analysis.tap()
+        let ziwei=app.buttons["xl22.ziwei.workbench"]
+        XCTAssertTrue(bringIntoView(app,ziwei,up:true,max:24));ziwei.tap()
+        XCTAssertEqual(ziwei.value as? String,"已展开")
+        captureUntil(app,"visual-ziwei-workbench",end:app.staticTexts["xl22.ziwei.end"],max:24)
+
+        app.buttons["奇门"].tap()
+        let calculate=app.buttons["xl22.qimen.calculate"]
+        XCTAssertTrue(calculate.waitForExistence(timeout:10))
+        XCTAssertTrue(bringIntoView(app,calculate,up:true));calculate.tap()
+        XCTAssertTrue(app.staticTexts["xl22.qimen.receipt"].waitForExistence(timeout:15))
+        let qimen=app.buttons["xl22.qimen.workbench"]
+        captureUntil(app,"visual-qimen-grid",end:qimen,max:24)
+        qimen.tap();XCTAssertEqual(qimen.value as? String,"已展开")
+        let caseButton=app.buttons["xl22.qimen.case"]
+        captureUntil(app,"visual-qimen-workbench",end:caseButton,max:24)
+        caseButton.tap();XCTAssertEqual(caseButton.value as? String,"已展开")
+        captureUntil(app,"visual-qimen-case",end:app.staticTexts["xl22.qimen.end"],max:24)
+
+        app.buttons["堪舆"].tap()
+        let year=app.textFields["xl22.kanyu.year"]
+        XCTAssertTrue(year.waitForExistence(timeout:10));year.tap();year.typeText("2024")
+        let heading=app.textFields["xl22.kanyu.bearing"];heading.tap();heading.typeText("180")
+        let survey=app.buttons["xl22.kanyu.calculate"]
+        XCTAssertTrue(bringIntoView(app,survey,up:true));survey.tap()
+        let receipt=app.staticTexts["xl22.kanyu.receipt"]
+        XCTAssertTrue(receipt.waitForExistence(timeout:15));XCTAssertTrue(receipt.label.contains("午山子向"))
+        let floor=app.buttons["xl22.kanyu.floorplan"]
+        captureUntil(app,"visual-kanyu-chart",end:floor,max:24)
+        floor.tap();XCTAssertEqual(floor.value as? String,"已展开")
+        captureUntil(app,"visual-kanyu-workspace",end:app.buttons["生成本地AI提示词"],max:24)
+    }
 }
