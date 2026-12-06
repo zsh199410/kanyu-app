@@ -87,6 +87,7 @@ struct XL22Ziwei:View {
             case .analysis:
                 analysisCard(chart)
                 XL22ZiweiWorkbench(chart:chart,chosen:$chosen)
+                XL22ZiweiEncyclopedia(chart:chart)
             case .year:
                 yearControl
                 XL22ZiweiPeriodDetails(chart:chart,period:.decadal,year:referenceYear,month:lunarMonth)
@@ -607,6 +608,7 @@ private struct XL22ZiweiWorkbench:View {
                     palaceDetails
                     relatedPalaces
                     transformations
+                    XL22ZiweiPalaceReading(chart:chart,index:index)
                     Text("按实际命盘及宫位关系展示，不将传统星曜推演视为现实事件定论。").font(.caption2)
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
             }.accessibilityIdentifier("xl22.ziwei.workbench")
@@ -706,5 +708,53 @@ private struct XL22WorkbenchRows:View {
             Text(title).font(.headline)
             ForEach(rows.indices,id:\.self){i in Text(rows[i]).font(.caption)}
         }.frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
+
+private struct XL22ZiweiPalaceReading:View{
+    let chart:ZiweiChart
+    let index:Int
+    private var lines:[String]{
+        let palace=chart.palaces[index]
+        return palace.majors.compactMap{star in
+            let note=ZiweiReading.palaceRoles[palace.name]?[star.star] ?? ZiweiReading.starNature[star.star]
+            return note.map{star.star+" · "+$0}
+        }
+    }
+    var body:some View{
+        VStack(alignment:.leading,spacing:5){
+            Text("宫位传统取象").font(.headline)
+            if lines.isEmpty{Text("本宫无可直接匹配的主星释义；查三方四正，不补造断语。").font(.caption)}
+            ForEach(lines.indices,id:\.self){i in Text(lines[i]).font(.caption)}
+            Text("来源：正式工程星曜性情库及宫位角色注（天纪三合）。非典籍逐字原文，非现实预测。").font(.caption2)
+        }.frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
+private struct XL22ZiweiEncyclopedia:View{
+    let chart:ZiweiChart
+    @State private var expanded=false
+    @State private var star="紫微"
+    private var names:[String]{ZiweiReading.starNature.keys.sorted()}
+    private var placements:[String]{
+        chart.palaces.compactMap{p in
+            let found=p.majors.contains{$0.star==star} || p.minors.contains{$0.star==star}
+            guard found else{return nil}
+            let brightness=ZiweiBrightness.of(star,branch:p.branch)
+            return p.name+" · "+String(ZiweiCore.DZ[p.branch])+" · "+(brightness.isEmpty ? "无表列亮度":brightness)
+        }
+    }
+    var body:some View{
+        XL14Glass(page:.ziwei){
+            DisclosureGroup("星曜百科",isExpanded:$expanded){
+                VStack(alignment:.leading,spacing:7){
+                    Picker("主星",selection:$star){ForEach(names,id:\.self){Text($0).tag($0)}}
+                    Text(star+" · 星曜释义").font(.headline).accessibilityIdentifier("xl22.ziwei.encyclopedia.star")
+                    Text(ZiweiReading.starNature[star] ?? "未取得星曜释义").font(.caption)
+                    XL22WorkbenchRows(title:"当前命盘实际落宫",rows:placements)
+                    if placements.isEmpty{Text("当前盘未找到该星").font(.caption)}
+                    Text("传统星曜取象及亮度表，不代表人的能力、资产、健康或真实事件。").font(.caption2)
+                }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
+            }
+        }
     }
 }
