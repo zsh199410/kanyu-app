@@ -262,8 +262,13 @@ private struct XL22BaziDecades:View {
 private struct XL22BaziDecadeDetail:View{
     let chart:BaziChart
     let index:Int
+    @State private var selectedYear:Int?
     private var start:Int{chart.dayunStartYear(index)}
     private var years:[Int]{Array(start..<(start+10))}
+    private var currentYear:Int{
+        if let selectedYear,years.contains(selectedYear){return selectedYear}
+        return start
+    }
     var body:some View{
         VStack(alignment:.leading,spacing:6){
             Text(chart.dayunGanZhi[index]+"大运 · "+String(start)+"—"+String(start+9)).font(.headline)
@@ -272,13 +277,36 @@ private struct XL22BaziDecadeDetail:View{
             ForEach(years,id:\.self){year in
                 let gz=BaziChart.yearGanZhi(year)
                 let ss=BaziTables.shiShen(day:chart.rizhu.first!,stem:gz.first!)
-                HStack{
-                    Text(String(year)+" 年")
-                    Spacer()
-                    Text(gz)
-                    Text(ss)
-                }.font(.caption).accessibilityIdentifier("xl22.bazi.decade.year."+String(year))
+                Button{selectedYear=year}label:{
+                    HStack{
+                        Text(String(year)+" 年")
+                        Spacer()
+                        Text(gz)
+                        Text(ss)
+                    }.font(.caption).padding(.vertical,5)
+                    .contentShape(Rectangle())
+                }.buttonStyle(.plain)
+                .accessibilityIdentifier("xl22.bazi.decade.year."+String(year))
+                .accessibilityAddTraits(currentYear==year ? .isSelected:[])
             }
+            XL22AnnualEvidence(chart:chart,year:currentYear)
+        }.frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
+private struct XL22AnnualEvidence:View {
+    let chart:BaziChart
+    let year:Int
+    private var report:XL22BaziLegacyReading.YearEngine.YearReport{
+        XL22BaziLegacyReading.YearEngine.report(chart:chart,year:year)
+    }
+    var body:some View{
+        VStack(alignment:.leading,spacing:6){
+            Divider()
+            Text(String(year)+" 年 · "+report.gz).font(.headline)
+                .accessibilityIdentifier("xl22.bazi.annual.receipt")
+            Text("传统引动等级："+report.level).font(.caption)
+            ForEach(report.lines.indices,id:\.self){i in Text(report.lines[i]).font(.caption)}
+            Text("旧版逐年四查规则；引动等级并非真实事件发生概率或健康、财务风险评估。").font(.caption2)
         }.frame(maxWidth:.infinity,alignment:.leading)
     }
 }
