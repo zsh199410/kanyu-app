@@ -62,4 +62,22 @@ final class XL22FormalATests:XCTestCase{
             }
         }
     }
+
+    @MainActor func testZhuanwangAndYearsLegacyReference() throws {
+        let pure=Zhuanwang.check(pillars:["甲寅","乙卯","甲寅","乙卯"],dayStem:"甲")
+        XCTAssertEqual(pure.verdict,"真成")
+        XCTAssertTrue(pure.cond1);XCTAssertTrue(pure.cond2);XCTAssertEqual(pure.cond3,"无逆")
+        let reverse=Zhuanwang.check(pillars:["庚申","乙卯","甲寅","乙卯"],dayStem:"甲")
+        XCTAssertEqual(reverse.cond3,"强逆")
+        let d=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        let chart=BaziEngine.paipan(clock:d,gender:"M",longitude:nil)
+        let years=XL22BaziLegacyReading.nextThreeYears(chart:chart)
+        XCTAssertEqual(years.count,3)
+        XCTAssertEqual(years.map{$0.year},Array(Calendar.current.component(.year,from:Date())..<(Calendar.current.component(.year,from:Date())+3)))
+        for year in years {
+            XCTAssertEqual(year.ganzhi,BaziChart.yearGanZhi(year.year))
+            XCTAssertEqual(year.stemSS,BaziTables.shiShen(day:chart.rizhu.first!,stem:year.ganzhi.first!))
+            XCTAssertTrue(["喜","忌","中性"].contains(year.mark))
+        }
+    }
 }
