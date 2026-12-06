@@ -16,6 +16,8 @@ final class XL22CPageTests:XCTestCase{
         let workspace=app.buttons["xl22.kanyu.floorplan"].firstMatch
         for _ in 0..<18 where !workspace.isHittable{app.swipeUp()}
         XCTAssertTrue(workspace.isHittable);workspace.tap()
+        let expandedTree=XCTAttachment(string:app.debugDescription);expandedTree.name="C-kanyu-expanded-tree";expandedTree.lifetime = .keepAlways;add(expandedTree)
+        XCTAssertEqual(workspace.value as? String,"已展开","展开按钮必须进入真实展开状态")
         let scene=app.staticTexts["xl22.kanyu.scene.receipt"]
         for _ in 0..<8 where !scene.isHittable{app.swipeUp()}
         let tree=XCTAttachment(string:app.debugDescription);tree.name="C-kanyu-workspace-tree";tree.lifetime = .keepAlways;add(tree)
