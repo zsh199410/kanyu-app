@@ -1,7 +1,19 @@
 import XCTest
+import UIKit
 @testable import XuanliEngineering
 
 final class XL22BVisualRegressionTests:XCTestCase {
+    @MainActor func testHomeEntranceArtworkIsPresentAndDistinct() throws {
+        let names=["XL22HomeCardBazi","XL22HomeCardOverview","XL22HomeCardAnnual","XL22HomeCardReading","XL22HomeCardCrane"]
+        var unique=Set<Data>()
+        for name in names {
+            let image=try XCTUnwrap(UIImage(named:name),name)
+            XCTAssertGreaterThan(image.size.width,0)
+            XCTAssertGreaterThan(image.size.height,0)
+            let bytes=try XCTUnwrap(image.pngData(),name)
+            XCTAssertTrue(unique.insert(bytes).inserted,name)
+        }
+    }
     @MainActor func testReportedHourUsesActualEarthPalace() throws {
         let date=try XCTUnwrap(XL22Model.parseClock("2026-12-06 07:43"))
         let row=XL22QimenInput(owner:UUID(),clock:date,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)

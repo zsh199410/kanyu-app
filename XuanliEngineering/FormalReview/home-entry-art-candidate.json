@@ -1,47 +1,65 @@
 {
-  "status": "candidate_pending_locked_reference_visual_review",
-  "source_commit": "147ec03cbc0c0233ed7afee67a2727aa2729102c",
-  "note": "Reuse existing independent artwork verbatim, not full-screen captures. PNG IHDR checked; actual visual correspondence and rendered cropping remain unverified. Existing frozen artwork remains unchanged.",
+  "status": "replacement_candidate_pending_native_visual_review",
+  "source_commit": "eee47972a1e89e6e979de0ef2a66ade427369645",
+  "reference": "handoff/xuanli/20261205/reference/home.png",
+  "reference_blob": "e0ccc712aff4988387643341e0b2ea08dcbd5141",
+  "replaces": "2852c1b8a97717f7ca825844aa3802ab66ca252b",
+  "note": "Source previews were inspected against the locked home image; native composition matches motifs rather than claiming identical drawing. Pine landscape includes pavilion, sun, crane and plum accents; plum shade and compass crop differ. No screenshot cropping or frozen artwork edits. Real device scale, edge quality and rendered fidelity pending.",
   "assets": [
     {
       "name": "XL22HomeCardBazi",
-      "source": "Resources/V3Art/lv_gemini_home_card_bazi.png",
+      "source": "handoff/xuanli/20261205/legacy-candidates/lv_pro_HeaderHomeLandscape.png",
       "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardBazi.imageset/art.png",
-      "git_blob_sha": "39be199da7e350b0a34b29ebaacb2d82010867f3",
-      "width": 1024,
-      "height": 1024,
-      "color_type": 6,
-      "bit_depth": 8
+      "git_blob_sha": "3bf88a49338ba1fe2e89576bfeb468da55334f15",
+      "width": 860,
+      "height": 480,
+      "bit_depth": 8,
+      "color_type": 2,
+      "motif": "青山松柏山水"
     },
     {
       "name": "XL22HomeCardOverview",
-      "source": "Resources/V3Art/lv_gemini_home_card_ziwei.png",
+      "source": "handoff/xuanli/20261205/legacy-candidates/lv_pro_FengshuiLuopan.png",
       "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardOverview.imageset/art.png",
-      "git_blob_sha": "66f5d61f0a1aa62f034e59d84f3b2307c23efc27",
-      "width": 1024,
-      "height": 1024,
+      "git_blob_sha": "8ecbfb34721656206fcc909f29d21a905b0829df",
+      "width": 360,
+      "height": 360,
+      "bit_depth": 8,
       "color_type": 6,
-      "bit_depth": 8
+      "motif": "金色罗盘（仅装饰）"
     },
     {
       "name": "XL22HomeCardAnnual",
-      "source": "Resources/V3Art/lv_gemini_home_fortune_sunrise.png",
+      "source": "handoff/xuanli/20261205/legacy-candidates/lv_pro_HomeFooterWaves.png",
       "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardAnnual.imageset/art.png",
-      "git_blob_sha": "799bac326d24a98a27b2d50120c148c841755257",
-      "width": 1024,
-      "height": 1024,
+      "git_blob_sha": "cb297b9c4fe343d4febe17d00daa78c5013913e8",
+      "width": 860,
+      "height": 269,
+      "bit_depth": 8,
       "color_type": 6,
-      "bit_depth": 8
+      "motif": "青金浪纹"
     },
     {
       "name": "XL22HomeCardReading",
-      "source": "Resources/V3Art/lv_gemini_home_ai_sage.png",
+      "source": "handoff/xuanli/20261205/legacy-candidates/R03_home_plum_branch.png",
       "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardReading.imageset/art.png",
-      "git_blob_sha": "e8c1e8ce5ad18356bf7cc27f168cbae92302595f",
-      "width": 1024,
-      "height": 1024,
+      "git_blob_sha": "af99a14859b1cfb453db75b70733a5e5a56424ff",
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
       "color_type": 6,
-      "bit_depth": 8
+      "motif": "梅花枝"
+    },
+    {
+      "name": "XL22HomeCardCrane",
+      "source": "handoff/xuanli/20261205/legacy-candidates/lv_pro_ZiweiCrane.png",
+      "target": "XuanliEngineering/Resources/XLArtwork.xcassets/XL22HomeCardCrane.imageset/art.png",
+      "git_blob_sha": "36456b11f9660f66d1170f556bc574e786495a6f",
+      "width": 300,
+      "height": 270,
+      "bit_depth": 8,
+      "color_type": 6,
+      "motif": "仙鹤独立图层"
     }
   ]
 }

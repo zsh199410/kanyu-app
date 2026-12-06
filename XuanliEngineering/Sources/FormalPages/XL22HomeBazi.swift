@@ -7,7 +7,7 @@ struct XL22Home:View {
         VStack(spacing:12){
             // Locked home reference: native 2x2 entrance cards, then three
             // application cards and compact tools. Artwork remains independent
-            // of labels and data. Four distinct archived entry illustrations are candidates pending locked-reference visual review.
+            // of labels and data. Four distinct archived motifs use native composition; exact reference fidelity remains unverified.
             LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
                 tile("核心排盘","八字 · 四柱排盘","排盘","XL22HomeCardBazi","xl22.tile.bazi"){select(.bazi)}
                 tile("命盘总览","四柱格局 · 星曜分布","命盘","XL22HomeCardOverview","xl22.home.overview"){open(.overview)}
@@ -59,9 +59,11 @@ struct XL22Home:View {
         Button(action:action){
             ZStack(alignment:.topLeading){
                 GeometryReader { g in
-                    Image(art).resizable().scaledToFill().frame(width:g.size.width,height:g.size.height).clipped()
+                    entranceArtwork(art,size:g.size)
                 }.allowsHitTesting(false).accessibilityHidden(true)
-                LinearGradient(colors:[XL14Palette.ivory.opacity(0.98),XL14Palette.ivory.opacity(0.82),.clear],startPoint:.top,endPoint:.bottom).allowsHitTesting(false)
+                LinearGradient(stops:[.init(color:XL14Palette.ivory.opacity(0.98),location:0),
+                    .init(color:XL14Palette.ivory.opacity(0.86),location:0.37),
+                    .init(color:.clear,location:0.68)],startPoint:.top,endPoint:.bottom).allowsHitTesting(false)
                 VStack(alignment:.leading,spacing:4){
                     HStack(spacing:5){
                         Text(artLabel).font(.system(size:10,weight:.semibold)).padding(4)
@@ -79,6 +81,32 @@ struct XL22Home:View {
                 .shadow(color:.black.opacity(0.14),radius:4,y:2)
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityLabel(title+" "+detail).accessibilityIdentifier(id)
+    }
+    // Separate decorative layers: the compass is artwork, never a measurement.
+    private func entranceArtwork(_ art:String,size:CGSize)->some View{
+        ZStack(alignment:.bottomTrailing){
+            XL14Palette.ivory
+            switch art {
+            case "XL22HomeCardBazi":
+                Image(art).resizable().scaledToFill()
+                    .frame(width:size.width,height:size.height*0.78,alignment:.bottomTrailing).clipped()
+            case "XL22HomeCardOverview":
+                Image(art).resizable().scaledToFit()
+                    .frame(width:size.width*0.83,height:size.height*1.08)
+                    .offset(x:size.width*0.20,y:size.height*0.37)
+            case "XL22HomeCardAnnual":
+                Image(art).resizable().scaledToFit().frame(width:size.width)
+                Image("XL22HomeCardCrane").resizable().scaledToFit()
+                    .frame(width:size.width*0.41,height:size.height*0.62)
+                    .padding(.trailing,8).padding(.bottom,5)
+            case "XL22HomeCardReading":
+                Image(art).resizable().scaledToFit()
+                    .frame(width:size.width*0.82,height:size.height*0.94)
+                    .offset(x:size.width*0.09,y:size.height*0.16)
+            default:
+                EmptyView()
+            }
+        }.frame(width:size.width,height:size.height).clipped()
     }
     private func application(_ title:String,_ detail:String,_ art:String,_ tool:XL22Tool)->some View{
         Button{open(tool)}label:{
