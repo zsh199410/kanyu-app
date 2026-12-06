@@ -23,6 +23,35 @@ final class XL22IntegrationToolsTests:XCTestCase{
             shot(app,id)
             app.buttons["关闭"].tap()
         }
+        // The decorative 78pt medallion overlaps the inner corners of the
+        // four entrance cards. Tap inside that shared visual region, not
+        // merely at each accessibility element's center.
+        for (id,title,right,bottom) in [
+            ("xl22.tile.bazi","",true,true),
+            ("xl22.home.overview","命盘总览",false,true),
+            ("xl22.home.annual","运势资料",true,false),
+            ("xl22.home.interpretation","命理解读",false,false)
+        ] {
+            let item=app.buttons[id]
+            XCTAssertTrue(item.waitForExistence(timeout:10),id)
+            XCTAssertTrue(item.isHittable,id)
+            let frame=item.frame
+            XCTAssertGreaterThan(frame.width,44,id)
+            XCTAssertGreaterThan(frame.height,44,id)
+            XCTAssertTrue(visibleEndpoint(app,item),"Entrance must be fully visible: "+id)
+            let x:CGFloat=right ? 1-12/frame.width : 12/frame.width
+            let y:CGFloat=bottom ? 1-12/frame.height : 12/frame.height
+            item.coordinate(withNormalizedOffset:CGVector(dx:x,dy:y)).tap()
+            if id == "xl22.tile.bazi" {
+                XCTAssertTrue(app.staticTexts["xl22.bazi.receipt"].waitForExistence(timeout:15),id)
+                app.buttons["首页"].tap()
+                XCTAssertTrue(app.staticTexts["xl22.home.pillars"].waitForExistence(timeout:15))
+            } else {
+                XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout:10),id)
+                app.buttons["关闭"].tap()
+            }
+        }
+        shot(app,"integration-home-medallion-hit-regression")
         for (key,title) in [("classics","古籍知识库"),("history","历史记录"),("publication","命书与海报"),("models","模型管理"),("observation","手相面相"),("settings","设置")]{
             let item=app.buttons["xl22.home.quick."+key]
             for _ in 0..<7 where !item.isHittable{app.swipeUp()}
