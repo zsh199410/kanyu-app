@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum XL22Tool:String,Identifiable {
-    case overview,annual,interpretation,classics,history,publication,models,settings
+    case overview,annual,interpretation,classics,history,publication,models,settings,observation
     var id:String{rawValue}
     var title:String{
         switch self{
@@ -12,6 +12,7 @@ enum XL22Tool:String,Identifiable {
         case .history:return "历史记录"
         case .publication:return "命书与海报"
         case .models:return "模型管理"
+        case .observation:return "手相面相"
         case .settings:return "设置"
         }
     }
@@ -32,6 +33,7 @@ struct XL22ToolSheet:View{
                     case .history:XL22OwnerHistory(store:model.store,owner:model.owner)
                     case .publication:XL31PublicationView(store:model.store,initialOwner:model.owner,navigationTitleText:tool.title)
                     case .models:XLModelManagerView(navigationTitleText:tool.title)
+                    case .observation:XL22ObservationView(owner:model.owner,store:model.store).id(model.owner)
                     case .settings,.interpretation:Text("请从正式入口进入")
                     }
                 }.navigationTitle(tool.title)
