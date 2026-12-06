@@ -17,7 +17,7 @@ struct XL22Root: View {
         XL14Shell(selection:selection){page in
             NavigationStack {
                 ZStack {
-                    XL14Background(page:page)
+                    XL22LayeredPageBackground(page:page,active:model.page == page && modal == nil)
                     ScrollView {
                         VStack(spacing:12) {
                             XL22Header(page:page)
