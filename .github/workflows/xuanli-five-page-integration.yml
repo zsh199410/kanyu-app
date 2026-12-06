@@ -15,6 +15,17 @@ jobs:
         run: |
           set -euo pipefail
           python3 XuanliEngineering/FormalReview/verify_sources.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          old = Path("Sources/InterpretModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest() == "bb9df503ce0800056f98125547d9e0db679d30c5", "Legacy Bazi reference drift"
+          lines = old.decode("utf-8").splitlines()
+          port = Path("XuanliEngineering/Sources/FormalPages/XL22HomeBazi.swift").read_text()
+          for lo, hi in [(101,168),(419,537)]:
+              assert "\n".join(lines[lo:hi]) in port, f"Legacy Bazi port drift {lo+1}-{hi}"
+          print("Legacy Bazi function/table source parity verified")
+          PY
       - name: Build and run formal integration tests
         shell: bash
         run: |
