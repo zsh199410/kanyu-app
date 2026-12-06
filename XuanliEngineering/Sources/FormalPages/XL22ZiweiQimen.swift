@@ -398,12 +398,15 @@ struct XL22Qimen:View {
             }
         }
     }
-    private func summary(_ result:XL22QimenResult)->String {
+    static func reportRows(_ result:XL22QimenResult)->[String] {
         let rows=result.slots.map { s -> String in
             let data=[s.star,s.door,s.god,s.stems].compactMap{$0}.joined(separator:" ")
             return s.title+" "+data
         }
-        return result.title+"\n"+result.receipt+"\n"+rows.joined(separator:"\n")
+        return [result.title,result.receipt]+rows
+    }
+    private func summary(_ result:XL22QimenResult)->String {
+        Self.reportRows(result).joined(separator:"\n")
     }
     private func load() {
         if let row=model.qimenInput {clock=row.clock;longitude=row.longitude.map{String($0)} ?? "";method=row.method;jigong=row.jigong;angan=row.angan}

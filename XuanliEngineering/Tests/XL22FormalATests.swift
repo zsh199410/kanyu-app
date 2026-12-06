@@ -234,6 +234,36 @@ final class XL22FormalATests:XCTestCase{
         attachment.name="formal-bazi-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
 
+    @MainActor func testMainKanyuChartPDFContainsActualFlyingStarsAndBearing() throws {
+        let owner=UUID()
+        let input=XL22KanyuInput(owner:owner,year:2024,mode:"true_manual",heading:180,correction:nil,latitude:nil,longitude:nil,epoch:nil)
+        let result=try XCTUnwrap(XL22KanyuResult.compute(input))
+        let rows=XL22Kanyu.reportRows(result)
+        XCTAssertEqual(rows.first,result.summary)
+        XCTAssertTrue(rows.contains("建成年 2024"))
+        let url=try XL22ChartPDF.make(owner:owner,title:"堪舆坐向资料报告",rows:rows)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        XCTAssertGreaterThan(doc.pageCount,0)
+        let raw=try XCTUnwrap(doc.string)
+        XCTAssertFalse(raw.contains("\u{FFFD}"))
+        let text=raw.filter{!$0.isWhitespace}
+        XCTAssertTrue(text.contains(result.summary.filter{!$0.isWhitespace}))
+        for palace in FengshuiEngine.displayPalaces{
+            let base=try XCTUnwrap(result.chart.base[palace])
+            let mountain=try XCTUnwrap(result.chart.mtn[palace])
+            let face=try XCTUnwrap(result.chart.face[palace])
+            let expected=palace+"宫 · 运 "+String(base)+" · 山 "+String(mountain)+" · 向 "+String(face)+" · "+(result.eight[palace] ?? "无八宅项")
+            XCTAssertTrue(rows.contains(expected),palace)
+            XCTAssertTrue(text.contains(expected.filter{!$0.isWhitespace}),palace)
+        }
+        for i in 0..<doc.pageCount{
+            XCTAssertTrue(doc.page(at:i)?.string?.contains(owner.uuidString)==true)
+        }
+        let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
+        attachment.name="formal-kanyu-main-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
+    }
+
     @MainActor func testFloorReportUsesActualChartAndExportsPDF() throws{
         let owner=UUID()
         let input=XL22KanyuInput(owner:owner,year:2024,mode:"true_manual",heading:180,correction:nil,latitude:nil,longitude:nil,epoch:nil)
