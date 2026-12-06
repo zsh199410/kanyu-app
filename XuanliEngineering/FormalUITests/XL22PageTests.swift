@@ -28,5 +28,21 @@ final class XL22PageTests:XCTestCase{
         if !receiptFound { shot(app,"A-bazi-failure") }
         XCTAssertTrue(receiptFound)
         shot(app,"A-bazi")
+        // Additive coverage: original full-chart receipt remains required.
+        let plain=app.buttons["白话版"]
+        XCTAssertTrue(plain.waitForExistence(timeout:10))
+        plain.tap()
+        XCTAssertTrue(app.staticTexts["xl22.bazi.plain.pillars"].waitForExistence(timeout:10))
+        shot(app,"A-bazi-plain")
+        let professional=app.buttons["专业版"]
+        XCTAssertTrue(professional.waitForExistence(timeout:10))
+        professional.tap()
+        XCTAssertTrue(app.staticTexts["xl22.bazi.professional"].waitForExistence(timeout:10))
+        shot(app,"A-bazi-professional")
+        let complete=app.buttons["完整命局"]
+        XCTAssertTrue(complete.waitForExistence(timeout:10))
+        complete.tap()
+        XCTAssertTrue(receipt.waitForExistence(timeout:10))
+        shot(app,"A-bazi-complete")
     }
 }
