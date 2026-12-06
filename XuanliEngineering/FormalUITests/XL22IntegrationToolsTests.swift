@@ -23,11 +23,16 @@ final class XL22IntegrationToolsTests:XCTestCase{
             shot(app,id)
             app.buttons["关闭"].tap()
         }
-        for (key,title) in [("classics","古籍知识库"),("history","历史记录"),("publication","命书与海报"),("models","模型管理"),("settings","设置")]{
+        for (key,title) in [("classics","古籍知识库"),("history","历史记录"),("publication","命书与海报"),("models","模型管理"),("observation","手相面相"),("settings","设置")]{
             let item=app.buttons["xl22.home.quick."+key]
             for _ in 0..<7 where !item.isHittable{app.swipeUp()}
             XCTAssertTrue(item.isHittable,key);item.tap()
             XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout:10),key)
+            if key=="observation"{
+                let photo=app.descendants(matching:.any)["xl22.observation.import"].firstMatch
+                XCTAssertTrue(photo.waitForExistence(timeout:10))
+                XCTAssertFalse(photo.isEnabled,"Photo import must require explicit consent")
+            }
             shot(app,"integration-tool-"+key)
             app.buttons["关闭"].tap()
         }
