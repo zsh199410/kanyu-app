@@ -131,8 +131,14 @@ struct XL22FloorPlanWorkspace:View {
         }
     }
     private var floorReportRows:[String]{
+        Self.reportRows(result:result,scene:scene,hasImage:image != nil,marks:marks,
+            northConfirmed:northConfirmed,northBearing:northBearing,center:center)
+    }
+    static func reportRows(result:XL22KanyuResult,scene:String,hasImage:Bool,marks:[XL22FloorMark],
+                           northConfirmed:Bool,northBearing:Double,center:CGPoint)->[String]{
+        func starText(_ p:String)->String{Self.reportStarText(result:result,p)}
         var rows=["场景："+scene,"坐向："+result.summary,"坐向来源："+result.source,"真北："+String(format:"%.1f°",result.trueNorth),"建成年："+String(result.input.year)]
-        if image != nil{
+        if hasImage{
             rows.append(northConfirmed ? "图上北向（用户确认）："+String(format:"%.0f°",northBearing) : "图上北向未确认；宫位为用户手动选择。")
             if northConfirmed{rows.append(String(format:"图上中心：横向 %.1f%%，纵向 %.1f%%",Double(center.x)*100,Double(center.y)*100))}
         }else{rows.append("尚未导入户型图。")}
@@ -148,7 +154,8 @@ struct XL22FloorPlanWorkspace:View {
         rows.append("本报告为当前工作台资料；不包含建筑结构识别、现实安全判断或未经验证的评分。")
         return rows
     }
-    private func starText(_ p:String)->String{
+    private func starText(_ p:String)->String{Self.reportStarText(result:result,p)}
+    private static func reportStarText(result:XL22KanyuResult,_ p:String)->String{
         guard let base=result.chart.base[p],let m=result.chart.mtn[p],let f=result.chart.face[p] else{return "未取得飞星"}
         return "运 "+String(base)+" 山 "+String(m)+" 向 "+String(f)+" · "+(result.eight[p] ?? "无八宅项")
     }

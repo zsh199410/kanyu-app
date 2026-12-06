@@ -202,6 +202,33 @@ final class XL22FormalATests:XCTestCase{
         attachment.name="formal-bazi-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
 
+    @MainActor func testFloorReportUsesActualChartAndExportsPDF() throws{
+        let owner=UUID()
+        let input=XL22KanyuInput(owner:owner,year:2024,mode:"true_manual",heading:180,correction:nil,latitude:nil,longitude:nil,epoch:nil)
+        let result=try XCTUnwrap(XL22KanyuResult.compute(input))
+        let mark=XL22FloorMark(id:UUID(),x:0.5,y:0.25,room:"大门",palace:"离")
+        let rows=XL22FloorPlanWorkspace.reportRows(result:result,scene:"住宅",hasImage:true,marks:[mark],
+            northConfirmed:true,northBearing:0,center:CGPoint(x:0.5,y:0.5))
+        XCTAssertTrue(rows.contains("坐向："+result.summary))
+        XCTAssertTrue(rows.contains("图上北向（用户确认）：0°"))
+        XCTAssertTrue(rows.contains("用户当前标记：1 处；不含原始照片。"))
+        XCTAssertTrue(rows.contains{$0.hasPrefix("大门 · 离宫 · ")})
+        for palace in FengshuiEngine.displayPalaces{
+            let base=try XCTUnwrap(result.chart.base[palace])
+            let mountain=try XCTUnwrap(result.chart.mtn[palace])
+            let face=try XCTUnwrap(result.chart.face[palace])
+            let expected=palace+"宫 · 运 "+String(base)+" 山 "+String(mountain)+" 向 "+String(face)
+            XCTAssertTrue(rows.contains{$0.hasPrefix(expected)},palace)
+        }
+        let url=try XL22ChartPDF.make(owner:owner,title:"户型与场景资料报告",rows:rows)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        XCTAssertGreaterThan(doc.pageCount,0)
+        XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
+        let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
+        attachment.name="formal-kanyu-floorplan-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
+    }
+
     func testFloorOrientationUsesConfirmedNorthAndPixelOffsets(){
         XCTAssertEqual(XL22FloorOrientation.palace(x:0,y:-100,northBearing:0),CompassMath.palace(for:0))
         XCTAssertEqual(XL22FloorOrientation.palace(x:100,y:0,northBearing:0),CompassMath.palace(for:90))

@@ -101,7 +101,7 @@ struct XL22Ziwei:View {
             XL14Action("AI智能解读入口",symbol:"sparkles",page:.ziwei){
                 ai(XL22AIRequest(owner:owner,title:"紫微解读",chart:summary(chart)))
             }
-            XL22ChartReport(owner:owner,title:"紫微斗数资料报告",page:.ziwei,rows:reportRows(chart))
+            XL22ChartReport(owner:owner,title:"紫微斗数资料报告",page:.ziwei,rows:XL22Ziwei.reportRows(chart))
             Text("排盘依据：当前命主 · 天纪三合").font(.caption2)
                 .accessibilityIdentifier("xl22.ziwei.end")
         }
@@ -266,8 +266,9 @@ struct XL22Ziwei:View {
             }
         }
     }
-    private func reportRows(_ chart:ZiweiChart)->[String]{
-        var rows=[summary(chart),"本命十二宫及主辅星"]
+    static func reportRows(_ chart:ZiweiChart)->[String]{
+        func starText(_ star:String,_ mutagen:String?)->String {star+(mutagen.map{"·"+$0} ?? "")}
+        var rows=[reportSummary(chart),"本命十二宫及主辅星"]
         for p in chart.palaces {
             let stars=p.majors.map{starText($0.star,$0.mutagen)}+p.minors.map{starText($0.star,$0.mutagen)}
             rows.append(p.name+" "+String(ZiweiCore.DZ[p.branch])+" · "+(stars.isEmpty ? "无表列星曜":stars.joined(separator:"、")))
@@ -280,7 +281,8 @@ struct XL22Ziwei:View {
         rows.append("本命资料及传统规则依据，不预测现实事件。")
         return rows
     }
-    private func summary(_ chart:ZiweiChart)->String {
+    private func summary(_ chart:ZiweiChart)->String {Self.reportSummary(chart)}
+    private static func reportSummary(_ chart:ZiweiChart)->String {
         let lines=chart.palaces.map { p -> String in
             let main=p.majors.map{$0.star}.joined(separator:"、")
             let minor=p.minors.map{$0.star}.joined(separator:"、")

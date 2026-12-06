@@ -42,6 +42,27 @@ final class XL22FormalBTests:XCTestCase{
         let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
         attachment.name="formal-qimen-case-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
     }
+    @MainActor func testZiweiReportUsesActualTwelvePalacesAndExportsPDF() throws{
+        let date=try XCTUnwrap(XL22Model.parseClock("1990-01-01 12:00"))
+        let chart=ZiweiEngine.chart(clock:date,gender:"M",longitude:nil)
+        let rows=XL22Ziwei.reportRows(chart)
+        XCTAssertEqual(chart.palaces.count,12)
+        for palace in chart.palaces{
+            let prefix=palace.name+" "+String(ZiweiCore.DZ[palace.branch])+" · "
+            let row=try XCTUnwrap(rows.first{$0.hasPrefix(prefix)},prefix)
+            for star in palace.majors{XCTAssertTrue(row.contains(star.star),prefix)}
+            for star in palace.minors{XCTAssertTrue(row.contains(star.star),prefix)}
+        }
+        let owner=UUID()
+        let url=try XL22ChartPDF.make(owner:owner,title:"紫微斗数资料报告",rows:rows)
+        defer{try? FileManager.default.removeItem(at:url)}
+        let doc=try XCTUnwrap(PDFDocument(url:url))
+        XCTAssertGreaterThan(doc.pageCount,0)
+        XCTAssertTrue(doc.page(at:0)?.string?.contains(owner.uuidString)==true)
+        let attachment=XCTAttachment(data:try Data(contentsOf:url),uniformTypeIdentifier:"com.adobe.pdf")
+        attachment.name="formal-ziwei-report.pdf";attachment.lifetime = .keepAlways;add(attachment)
+    }
+
     @MainActor func testThreeMethods(){
         let d=XL22Model.parseClock("2026-11-07 08:00")!,id=UUID()
         for method in ["chaibu","zhiyun","rijia"]{
