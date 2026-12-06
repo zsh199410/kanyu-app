@@ -57,6 +57,7 @@ struct XL22Root: View {
     }
 }
 struct XL22Header:View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let page:XL14Page
     private var image:String {switch page{case .home:return "XL22HomeArt";case .bazi:return "XL22BaziArt";case .ziwei:return "XL22ZiweiArt";case .qimen:return "XL22QimenArt";case .fengshui:return "XL22KanyuArt"}}
     private var subtitle:String {switch page{case .home:return "八字 · 紫微 · 奇门 · 堪舆";case .bazi:return "四柱排盘 · 命局分析";case .ziwei:return "命宫 · 三方四正";case .qimen:return "定局 · 九宫 · 值符值使";case .fengshui:return "罗盘定向 · 玄空八宅"}}
@@ -82,7 +83,26 @@ struct XL22Header:View {
     }
     var body:some View {
         Group {
-            if page == .home, let banner = UIImage(named:"XL22HomeSunriseHeader") {
+            if page == .home && dynamicTypeSize.isAccessibilitySize {
+                // Keep enlarged native text on an opaque surface rather than
+                // extending the title across the artwork or its gradient.
+                VStack(alignment:.leading,spacing:8){
+                    heading
+                        .frame(maxWidth:.infinity,alignment:.leading)
+                        .fixedSize(horizontal:false,vertical:true)
+                    if let banner = UIImage(named:"XL22HomeSunriseHeader") {
+                        Image(uiImage:banner).resizable().scaledToFit()
+                            .frame(maxWidth:.infinity)
+                            .allowsHitTesting(false).accessibilityHidden(true)
+                    } else {
+                        Image(image).resizable().scaledToFit()
+                            .frame(maxWidth:.infinity,maxHeight:120)
+                            .allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }.padding(8)
+                    .background(XL14Palette.ivory)
+                    .clipShape(RoundedRectangle(cornerRadius:10))
+            } else if page == .home, let banner = UIImage(named:"XL22HomeSunriseHeader") {
                 // Let the artwork participate in layout: a 3:1 image must
                 // determine its full-width height, not inherit the height of
                 // a short text-only background. Larger Dynamic Type can
