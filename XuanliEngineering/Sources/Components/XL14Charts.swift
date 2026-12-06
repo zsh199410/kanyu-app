@@ -27,7 +27,17 @@ public struct XL14ZiweiWheel: View {
                     GeometryReader { g in
                         let side = min(g.size.width,g.size.height), angle = rotation + dragRotation
                         ZStack {
-                            if let centerArt { Image(centerArt).resizable().scaledToFit().frame(width: side * 0.46, height: side * 0.46).accessibilityHidden(true) }
+                            if let centerArt {
+                                if showMajorStars {
+                                    Image(centerArt).resizable().scaledToFill()
+                                        .frame(width: side * 0.46, height: side * 0.46)
+                                        .clipShape(Circle())
+                                        .overlay { Circle().strokeBorder(XL14Palette.gold.opacity(0.65),lineWidth:0.8) }
+                                        .accessibilityHidden(true)
+                                } else {
+                                    Image(centerArt).resizable().scaledToFit().frame(width: side * 0.46, height: side * 0.46).accessibilityHidden(true)
+                                }
+                            }
                             ForEach(Array(slots.enumerated()), id: \.element.id) { i, slot in
                                 let mid = Double(i) * 30 - 90 + angle
                                 let w = XL14Wedge(start: mid - 14.6, end: mid + 14.6, inner: 0.49)
@@ -38,12 +48,16 @@ public struct XL14ZiweiWheel: View {
                                             Text(slot.title).font(.system(size:max(8,side*0.029),weight:.semibold))
                                                 .foregroundStyle(XL14Palette.ivory)
                                                 .lineLimit(1).minimumScaleFactor(0.65)
-                                            Text(slot.mainStars.isEmpty ? "无主星" : slot.mainStars.map{($0.components(separatedBy:"·").first ?? $0)}.joined(separator:"\n"))
-                                                .font(.system(size:max(8,side*0.026),weight:.medium))
-                                                .foregroundStyle(XL14Palette.gold)
-                                                .lineLimit(2).minimumScaleFactor(0.65)
+                                            // Read the actual engine star string; no localization or alias lookup.
+                                            ForEach(Array((slot.mainStars.isEmpty ? ["无主星"] : slot.mainStars).enumerated()),id:\.offset) { _, raw in
+                                                Text(verbatim:raw.components(separatedBy:"·").first ?? raw)
+                                                    .font(.system(size:max(10,side*0.032),weight:.semibold))
+                                                    .foregroundStyle(XL14Palette.gold)
+                                                    .lineLimit(1).minimumScaleFactor(0.85)
+                                            }
                                         }.multilineTextAlignment(.center)
-                                         .frame(width:side*0.18,height:side*0.16)
+                                         .environment(\.locale,Locale(identifier:"zh_Hans_CN"))
+                                         .frame(width:side*0.19,height:side*0.16)
                                     } else {
                                         Text(slot.title).font(.caption2.weight(.semibold)).foregroundStyle(XL14Palette.ivory).lineLimit(1)
                                     }

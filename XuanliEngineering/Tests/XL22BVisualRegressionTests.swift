@@ -1,0 +1,37 @@
+import XCTest
+@testable import XuanliEngineering
+
+final class XL22BVisualRegressionTests:XCTestCase {
+    @MainActor func testReportedHourUsesActualEarthPalace() throws {
+        let date=try XCTUnwrap(XL22Model.parseClock("2026-12-06 07:43"))
+        let row=XL22QimenInput(owner:UUID(),clock:date,longitude:nil,method:"chaibu",jigong:"kun2",angan:true)
+        let result=try XCTUnwrap(XL22QimenResult.compute(row))
+        guard case .hour(let c)=result else {XCTFail("Expected time chart");return}
+        XCTAssertEqual(c.pillars,["丙午","己亥","甲寅","戊辰"])
+        XCTAssertFalse(c.yang)
+        XCTAssertEqual(c.ju,8)
+        let leader=try XCTUnwrap(QimenEngine.xunShou(hourPillar:c.pillars[3]))
+        XCTAssertEqual(leader.xun,"甲子")
+        XCTAssertEqual(leader.dun,"戊")
+        XCTAssertEqual(c.xunShou,leader.xun)
+        XCTAssertEqual(c.palaces[8]?.diStem,"戊")
+        XCTAssertEqual(c.kongWang,"戌亥")
+        XCTAssertEqual(c.zhiFuStar,QimenEngine.baseStar[8])
+        XCTAssertEqual(c.zhiShiDoor,QimenEngine.baseDoor[8])
+        XCTAssertEqual(c.zhiFuStar,"任")
+        XCTAssertEqual(c.zhiShiDoor,"生")
+        let header=XL22QimenHeader(chart:c)
+        XCTAssertEqual(header.summary,"值符 任 · 值使 生 · 旬空 戌亥")
+        XCTAssertEqual(header.origin,"旬首 甲子 · 遁干 戊 · 地盘 艮8宫")
+    }
+    func testSameXunDifferentJuDoesNotImplySameStarDoor() throws {
+        let a=try XCTUnwrap(QimenEngine.chart(ju:1,yang:false,hourStem:"戊",hourBranch:"辰"))
+        let b=try XCTUnwrap(QimenEngine.chart(ju:8,yang:false,hourStem:"戊",hourBranch:"辰"))
+        XCTAssertEqual(a.xunShou,b.xunShou)
+        XCTAssertEqual(a.kongWang,b.kongWang)
+        XCTAssertEqual(a.zhiFuStar,"蓬")
+        XCTAssertEqual(a.zhiShiDoor,"休")
+        XCTAssertEqual(b.zhiFuStar,"任")
+        XCTAssertEqual(b.zhiShiDoor,"生")
+    }
+}

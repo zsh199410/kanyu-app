@@ -33,6 +33,24 @@ enum XL22QimenResult {
         }
     }
 }
+// Read-only presentation receipt. Xun leader is not a fixed star/door
+// pair: the original engine locates its hidden stem on the actual earth plate.
+struct XL22QimenHeader {
+    let chart:QimenEngine.Chart
+    var summary:String {
+        "值符 "+chart.zhiFuStar+" · 值使 "+chart.zhiShiDoor+" · 旬空 "+chart.kongWang
+    }
+    var origin:String {
+        guard let hour=chart.pillars.last,
+              let leader=QimenEngine.xunShou(hourPillar:hour),
+              leader.xun==chart.xunShou,
+              let palace=chart.palaces.first(where:{$0.value.diStem==leader.dun})?.key,
+              let name=QimenEngine.palaceName[palace] else {
+            return "旬首 "+chart.xunShou+" · 遁干落宫待核"
+        }
+        return "旬首 "+leader.xun+" · 遁干 "+leader.dun+" · 地盘 "+name+"\(palace)宫"
+    }
+}
 struct XL22Ziwei:View {
     @ObservedObject var model:XL22Model
     let edit:()->Void
@@ -338,7 +356,13 @@ struct XL22Qimen:View {
                 XL22SectionTitle(title:"本局概览",page:.qimen)
                 Text(result.title).font(.title2).accessibilityIdentifier("xl22.qimen.receipt")
                 Text(result.pillars.joined(separator:" · ")).font(.caption)
-                if case .hour(let c)=result {Text("值符 "+c.zhiFuStar+" · 值使 "+c.zhiShiDoor+" · 旬空 "+c.kongWang).font(.caption)}
+                if case .hour(let c)=result {
+                    let header=XL22QimenHeader(chart:c)
+                    Text(verbatim:header.summary).font(.subheadline)
+                        .accessibilityIdentifier("xl22.qimen.zhi")
+                    Text(verbatim:header.origin).font(.caption)
+                        .accessibilityIdentifier("xl22.qimen.xun.origin")
+                }
                 XL14QimenGrid(slots:result.slots,selected:$selected)
                     .accessibilityIdentifier("xl22.qimen.grid")
                 Text(result.receipt).font(.caption2)
@@ -543,7 +567,10 @@ private struct XL22ZiweiPeriodDetails:View {
     private func transformRows(_ stem:String)->some View {
         VStack(alignment:.leading,spacing:4) {
             Text(stem+"干四化").font(.caption.weight(.semibold))
-            ForEach(reference.transforms(stem),id:\.self){row in Text(row).font(.caption)}
+            ForEach(reference.transforms(stem),id:\.self){row in
+                Text(verbatim:row).font(.subheadline.weight(.medium))
+                    .environment(\.locale,Locale(identifier:"zh_Hans_CN"))
+            }
         }
     }
 }
