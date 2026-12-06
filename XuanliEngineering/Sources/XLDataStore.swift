@@ -323,3 +323,26 @@ extension XLDataStore {
         if fm.fileExists(atPath:url.path){try fm.removeItem(at:url)}
     }
 }
+
+
+// User-confirmed visible landmarks only; no photos, identity matching or traits.
+extension XLDataStore {
+    private func observationURL(_ owner:UUID)->URL{root.appendingPathComponent("observations-"+owner.uuidString+".json")}
+    func observations(owner:UUID)throws->[XL31Observation]{
+        try requireOwner(owner)
+        let rows=try read([XL31Observation].self,from:observationURL(owner),empty:[])
+        guard rows.count<=100,Set(rows.map(\.id)).count==rows.count,
+              rows.allSatisfy({$0.owner==owner && $0.valid}) else{throw XLDataError.corrupt}
+        return rows
+    }
+    func saveObservation(_ row:XL31Observation,owner:UUID)throws{
+        guard row.owner==owner,row.valid else{throw XLDataError.invalidRecord}
+        var rows=try observations(owner:owner)
+        guard rows.count<100,!rows.contains(where:{$0.id==row.id}) else{throw XLDataError.capacity}
+        rows.insert(row,at:0);try write(rows,to:observationURL(owner))
+    }
+    func removeObservation(_ id:UUID,owner:UUID)throws{
+        var rows=try observations(owner:owner)
+        rows.removeAll{$0.id==id};try write(rows,to:observationURL(owner))
+    }
+}
