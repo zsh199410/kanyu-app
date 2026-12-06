@@ -368,6 +368,7 @@ struct XL31PublicationFiles {
         let code:Int
         let unicode:String
         let advance:CGFloat
+        let bounds:CGRect
         let drawing:String
     }
     private struct FontBank {
@@ -458,7 +459,7 @@ struct XL31PublicationFiles {
         let code=banks[index].glyphs.count+1
         let n=Self.n
         let proc="\(n(advance)) 0 \(n(bounds.minX)) \(n(bounds.minY)) \(n(bounds.maxX)) \(n(bounds.maxY)) d1\n"+drawing
-        banks[index].glyphs.append(Glyph(code:code,unicode:Self.hex(value),advance:advance,drawing:proc))
+        banks[index].glyphs.append(Glyph(code:code,unicode:Self.hex(value),advance:advance,bounds:bounds,drawing:proc))
         let result=Token(bank:index,code:code,advance:advance)
         lookup[key]=result;return result
     }
@@ -519,7 +520,18 @@ struct XL31PublicationFiles {
         }
         cmap += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n"
         let mapping=stream(cmap)
-        return add("<< /Type /Font /Subtype /Type3 /FontBBox [-3000 -3000 5000 5000] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << \(charProcs) >> /Encoding << /Type /Encoding /Differences [1 \(names)] >> /FirstChar 1 /LastChar \(glyphs.count) /Widths [\(widths)] /Resources << >> /ToUnicode \(mapping) 0 R >>")
+        // Enclose the actual d1 glyph bounds in font units, including spaces.
+        // A huge fixed FontBBox makes text selection extend off the page even
+        // though the painted outlines are inside the page. Round outward so
+        // this dictionary never clips a glyph when its d1 metrics are rounded.
+        let limits:[CGFloat]=[
+            floor(glyphs.map{$0.bounds.minX}.min() ?? 0),
+            floor(glyphs.map{$0.bounds.minY}.min() ?? 0),
+            ceil(glyphs.map{$0.bounds.maxX}.max() ?? 0),
+            ceil(glyphs.map{$0.bounds.maxY}.max() ?? 0)
+        ]
+        let fontBBox=limits.map{Self.n($0)}.joined(separator:" ")
+        return add("<< /Type /Font /Subtype /Type3 /FontBBox [\(fontBBox)] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << \(charProcs) >> /Encoding << /Type /Encoding /Differences [1 \(names)] >> /FirstChar 1 /LastChar \(glyphs.count) /Widths [\(widths)] /Resources << >> /ToUnicode \(mapping) 0 R >>")
     }
     func finish(snapshot:XL31PublicationSnapshot)throws->Data {
         guard page==nil,pages.count==12,!banks.isEmpty else{throw XL31PublicationError.invalidPDF}
