@@ -1,0 +1,465 @@
+name: Xuanli 04 Ziwei return-scroll verification and full RC
+on:
+  push:
+    branches: [gpt/xuanli-rc-04-20261206]
+    paths:
+      - '.github/workflows/xuanli-rc-04-ios-return-retry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xuanli-rc04-ios-return-retry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  targeted-scroll:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1a0d64c8edab673e66b2e4421d2cb376ebe6b57
+          persist-credentials: false
+      - name: Assert exact visually accepted candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "f1a0d64c8edab673e66b2e4421d2cb376ebe6b57"
+          mkdir -p "$GITHUB_WORKSPACE/XLRC04Evidence"
+          git rev-parse HEAD | tee "$GITHUB_WORKSPACE/XLRC04Evidence/source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$GITHUB_WORKSPACE/XLRC04Evidence/workflow-commit.txt"
+      - name: Verify frozen engine and artwork contracts
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/FormalReview/verify_sources.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          old = Path("Sources/InterpretModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest() == "bb9df503ce0800056f98125547d9e0db679d30c5", "Legacy Bazi reference drift"
+          lines = old.decode("utf-8").splitlines()
+          port = Path("XuanliEngineering/Sources/FormalPages/XL22HomeBazi.swift").read_text()
+          for lo, hi in [(101,168),(419,537),(398,419)]:
+              assert "\n".join(lines[lo:hi]) in port, f"Legacy Bazi port drift {lo+1}-{hi}"
+          zw = Path("Sources/ZhuanwangModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(zw)).encode()+b"\0"+zw).hexdigest() == "fa1c9fb11b4b99b998247b2567678fb97d9abe1e", "Original Zhuanwang source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22ZhuanwangLegacy.swift").read_bytes() == zw, "Zhuanwang port drift"
+          topic = Path("XuanliEngineering/Sources/FormalPages/XL22BaziLegacyTopics.swift").read_text()
+          year = Path("Sources/YearlyModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(year)).encode()+b"\0"+year).hexdigest() == "274699ad576444b63d2ba72fba4d765f1ad6b4e6", "Original YearEngine source drift"
+          assert "\n".join(year.decode("utf-8").splitlines()[6:77]) in topic, "YearEngine port drift"
+          assert "\n".join(lines[6:28]) in topic, "InterpretItem port drift"
+          assert "\n".join(lines[1218:]).rstrip() in topic, "Legacy topic source drift"
+          detector = Path("XuanliEngineering/Round31/G/Sources/VisibleObservation.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(detector)).encode()+b"\0"+detector).hexdigest() == "b1e1fca7f174bb26204c7dd2eb3e52d0f337ec85", "Observation source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22VisibleObservation.swift").read_bytes()==detector, "Observation port drift"
+          native = Path("XuanliEngineering/NativeGGUF/AppleHarness/Sources/NativeSession.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(native)).encode()+b"\0"+native).hexdigest()=="d8271227af967055804936ef0145900e14cec482", "Native session source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22NativeGGUFSession.swift").read_bytes()==b"#if canImport(XLNativeGGUF)\n"+native+b"#endif\n", "Native session port drift"
+          print("Legacy Bazi function/table source parity verified")
+          PY
+      - name: Apply audited test-only scroll fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, difflib, re
+          p=Path("XuanliEngineering/FormalUITests/XL22IntegrationToolsTests.swift")
+          raw=p.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="cd230e32085218446d3cd85f61cbd30ea5363022"
+          s=raw.decode("utf-8")
+          def replace_once(a,b):
+              global s
+              assert s.count(a)==1, a
+              s=s.replace(a,b)
+          helper = r"""    // Real touch fallback from the independently passing B3 long-page test.
+              // Use app-relative screen coordinates in the 12pt outer page margin,
+              // outside the interactive wheel. No programmatic scroll or app state mutation.
+              private func ziweiEdgeScrollStep(_ app:XCUIApplication,up:Bool){
+                  let scroll=pageScroll(app)
+                  guard scroll.exists,scroll.identifier=="xl22.ziwei.scroll" else{
+                      scrollStep(app,up:up);return
+                  }
+                  var rect=scroll.frame.intersection(app.frame)
+                  let tab=app.buttons["首页"].firstMatch
+                  if tab.exists,tab.frame.minY>rect.minY,tab.frame.minY<rect.maxY{
+                      rect.size.height=tab.frame.minY-rect.minY
+                  }
+                  guard rect.height>200,rect.width>20 else{scrollStep(app,up:up);return}
+                  let origin=app.coordinate(withNormalizedOffset:.zero)
+                  let x=rect.minX+5-app.frame.minX
+                  let start=rect.minY+rect.height*(up ? 0.68:0.36)-app.frame.minY
+                  let end=rect.minY+rect.height*(up ? 0.36:0.68)-app.frame.minY
+                  print("XL_RC04_EDGE_DRAG scroll=\(scroll.identifier) viewport=\(rect) x=\(x) from=\(start) to=\(end)")
+                  origin.withOffset(CGVector(dx:x,dy:start)).press(forDuration:0.08,
+                      thenDragTo:origin.withOffset(CGVector(dx:x,dy:end)),
+                      withVelocity:.slow,thenHoldForDuration:0.18)
+                  Thread.sleep(forTimeInterval:0.55)
+              }
+          """
+          replace_once("    private func visibleEndpoint(",helper+"    private func visibleEndpoint(")
+          replace_once("        var leading=true\n        for i in 0...max {","        var leading=true\n        var ziweiStalls=0\n        var useZiweiEdge=false\n        for i in 0...max {")
+          replace_once("""                if let previousFrame,abs(previousFrame.minY-current.minY)<1 {
+                              leading.toggle()
+                          }""","""                if let previousFrame {
+                              let delta=previousFrame.minY-current.minY
+                              print("XL_RC04_SCROLL_DELTA \\(prefix) \\(i): \\(delta)")
+                              if abs(delta)<1 {
+                                  leading.toggle()
+                                  if prefix.hasPrefix("visual-ziwei-"){
+                                      ziweiStalls+=1
+                                      if ziweiStalls>=2{useZiweiEdge=true}
+                                  }
+                              }else{ziweiStalls=0}
+                          }""")
+          replace_once("                scrollStep(app,up:true,leading:leading)","""                if useZiweiEdge{
+                              ziweiEdgeScrollStep(app,up:true)
+                          }else{
+                              scrollStep(app,up:true,leading:leading)
+                          }""")
+          replace_once("""    private func bringIntoView(_ app:XCUIApplication,_ item:XCUIElement,up:Bool,max:Int=16)->Bool{
+                  for _ in 0..<max {
+                      if item.exists && item.isHittable{return true}
+                      scrollStep(app,up:up)
+                  }
+                  return item.exists && item.isHittable
+              }""",r"""    private func bringIntoView(_ app:XCUIApplication,_ item:XCUIElement,up:Bool,max:Int=16)->Bool{
+                  let scroll=pageScroll(app)
+                  // Keep all non-Ziwei navigation unchanged.
+                  if scroll.exists && scroll.identifier=="xl22.ziwei.scroll" {
+                      let request=up ? "forward":"return"
+                      var previousY:CGFloat?
+                      for i in 0...max {
+                          let exists=item.exists
+                          let targetFrame=exists ? item.frame : CGRect.null
+                          let hittable=exists && item.isHittable
+                          let visible=exists && visibleEndpoint(app,item)
+                          var viewport=pageScroll(app).frame.intersection(app.frame)
+                          let tab=app.buttons["首页"].firstMatch
+                          if tab.exists,tab.frame.minY>viewport.minY,tab.frame.minY<viewport.maxY{
+                              viewport.size.height=tab.frame.minY-viewport.minY
+                          }
+                          let delta=exists ? previousY.map{String(describing:targetFrame.minY-$0)} ?? "first":"missing"
+                          print("XL_RC04_ZIWEI_SEEK \(request) step=\(i) target=\(exists ? item.identifier : "missing") exists=\(exists) frame=\(targetFrame) viewport=\(viewport) visible=\(visible) hittable=\(hittable) deltaY=\(delta)")
+                          if exists{previousY=targetFrame.minY}
+                          if i==0 || (visible && hittable) || i==max{
+                              shot(app,"rc04-ziwei-seek-\(request)-\(i)")
+                          }
+                          if visible && hittable{return true}
+                          if i==max{break}
+                          // Real touch on the same 5pt edge already verified in the natal capture.
+                          // Keep the original direction and maximum gesture budget.
+                          ziweiEdgeScrollStep(app,up:up)
+                      }
+                      return false
+                  }
+                  for _ in 0..<max {
+                      if item.exists && item.isHittable{return true}
+                      scrollStep(app,up:up)
+                  }
+                  return item.exists && item.isHittable
+              }""")
+          assert re.findall(r"\bfunc\s+(test\w+)\s*\(",raw.decode())==re.findall(r"\bfunc\s+(test\w+)\s*\(",s)
+          assert [x.strip() for x in raw.decode().splitlines() if "XCTAssert" in x]==[x.strip() for x in s.splitlines() if "XCTAssert" in x]
+          assert "for i in 0...max {" in s and "max:Int=24" in s
+          p.write_text(s)
+          e=Path("XLRC04Evidence")
+          (e/"test-harness.patch").write_text("".join(difflib.unified_diff(raw.decode().splitlines(True),s.splitlines(True),fromfile="original/"+str(p),tofile="rc/"+str(p))))
+          (e/"test-harness-source.sha256").write_text(hashlib.sha256(s.encode()).hexdigest()+"\n")
+          print((e/"test-harness.patch").read_text())
+          PY
+          test "$(git diff --name-only)" = "XuanliEngineering/FormalUITests/XL22IntegrationToolsTests.swift"
+          git diff --exit-code -- XuanliEngineering/Sources XuanliEngineering/Resources
+      - name: Select Xcode 26 and generate exact candidate project
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob,re,subprocess
+          candidates=[]
+          for p in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([p+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:candidates.append((tuple(map(int,m.groups())),p))
+          if not candidates:raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(candidates)[1]+'/Contents/Developer'],check=True)
+          PY
+          xcodebuild -version | tee XLRC04Evidence/xcode.txt
+          xcrun simctl list devices available -j > XLRC04Evidence/devices.json
+          command -v xcodegen || brew install xcodegen
+          cd XuanliEngineering
+          xcodegen generate
+      - name: Replay entire previously failing five-page test
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLRC04Evidence"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          printf '%s\n' "$device" > "$E/simulator-udid.txt"
+          find XuanliEngineering/Tests XuanliEngineering/FormalUITests -type f -name '*.swift' | sort > "$E/test-source-inventory.txt"
+          cd XuanliEngineering
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xlrc04" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -only-testing:XuanliFormalUITests/XL22IntegrationToolsTests/testFivePageLowerSectionEvidence test 2>&1 | tee "$E/test.log"
+      - name: Export test summary and actual attachments
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLRC04Evidence"
+          test -d "$E/tests.xcresult"
+          xcrun xcresulttool get test-results summary --path "$E/tests.xcresult" --format json > "$E/test-summary.json"
+          xcrun xcresulttool get test-results tests --path "$E/tests.xcresult" --format json > "$E/test-tree.json"
+          xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/attachments"
+          test -f "$E/attachments/manifest.json"
+          find "$E/attachments" -type f -exec shasum -a 256 {} + > "$E/attachments.sha256"
+      - name: Verify targeted test and actual return gesture evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("XLRC04Evidence")
+          s=json.loads((root/"test-summary.json").read_text())
+          tree=(root/"test-tree.json").read_text()
+          log=(root/"test.log").read_text()
+          assert s["failedTests"]==0 and s["skippedTests"]==0 and s["passedTests"]==1,s
+          assert "testFivePageLowerSectionEvidence" in tree
+          assert any("XL_RC04_ZIWEI_SEEK return" in line and "visible=true" in line and "hittable=true" in line for line in log.splitlines()),"No verified analysis return"
+          for key in ("visual-ziwei-natal","visual-ziwei-workbench","visual-qimen-case","visual-kanyu-workspace"):
+              assert any("XL_VISUAL_STEP "+key in line and "visible=true" in line for line in log.splitlines()),key
+          print("Targeted five-page test passed with actual Ziwei return and terminal coverage.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-rc04-targeted-return
+          path: XLRC04Evidence/
+          if-no-files-found: error
+  full-ios:
+    needs: targeted-scroll
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1a0d64c8edab673e66b2e4421d2cb376ebe6b57
+          persist-credentials: false
+      - name: Assert exact visually accepted candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "f1a0d64c8edab673e66b2e4421d2cb376ebe6b57"
+          mkdir -p "$GITHUB_WORKSPACE/XLRC04Evidence"
+          git rev-parse HEAD | tee "$GITHUB_WORKSPACE/XLRC04Evidence/source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$GITHUB_WORKSPACE/XLRC04Evidence/workflow-commit.txt"
+      - name: Verify frozen engine and artwork contracts
+        run: |
+          set -euo pipefail
+          python3 XuanliEngineering/FormalReview/verify_sources.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          old = Path("Sources/InterpretModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest() == "bb9df503ce0800056f98125547d9e0db679d30c5", "Legacy Bazi reference drift"
+          lines = old.decode("utf-8").splitlines()
+          port = Path("XuanliEngineering/Sources/FormalPages/XL22HomeBazi.swift").read_text()
+          for lo, hi in [(101,168),(419,537),(398,419)]:
+              assert "\n".join(lines[lo:hi]) in port, f"Legacy Bazi port drift {lo+1}-{hi}"
+          zw = Path("Sources/ZhuanwangModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(zw)).encode()+b"\0"+zw).hexdigest() == "fa1c9fb11b4b99b998247b2567678fb97d9abe1e", "Original Zhuanwang source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22ZhuanwangLegacy.swift").read_bytes() == zw, "Zhuanwang port drift"
+          topic = Path("XuanliEngineering/Sources/FormalPages/XL22BaziLegacyTopics.swift").read_text()
+          year = Path("Sources/YearlyModule.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(year)).encode()+b"\0"+year).hexdigest() == "274699ad576444b63d2ba72fba4d765f1ad6b4e6", "Original YearEngine source drift"
+          assert "\n".join(year.decode("utf-8").splitlines()[6:77]) in topic, "YearEngine port drift"
+          assert "\n".join(lines[6:28]) in topic, "InterpretItem port drift"
+          assert "\n".join(lines[1218:]).rstrip() in topic, "Legacy topic source drift"
+          detector = Path("XuanliEngineering/Round31/G/Sources/VisibleObservation.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(detector)).encode()+b"\0"+detector).hexdigest() == "b1e1fca7f174bb26204c7dd2eb3e52d0f337ec85", "Observation source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22VisibleObservation.swift").read_bytes()==detector, "Observation port drift"
+          native = Path("XuanliEngineering/NativeGGUF/AppleHarness/Sources/NativeSession.swift").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(native)).encode()+b"\0"+native).hexdigest()=="d8271227af967055804936ef0145900e14cec482", "Native session source drift"
+          assert Path("XuanliEngineering/Sources/FormalPages/XL22NativeGGUFSession.swift").read_bytes()==b"#if canImport(XLNativeGGUF)\n"+native+b"#endif\n", "Native session port drift"
+          print("Legacy Bazi function/table source parity verified")
+          PY
+      - name: Apply audited test-only scroll fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, difflib, re
+          p=Path("XuanliEngineering/FormalUITests/XL22IntegrationToolsTests.swift")
+          raw=p.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="cd230e32085218446d3cd85f61cbd30ea5363022"
+          s=raw.decode("utf-8")
+          def replace_once(a,b):
+              global s
+              assert s.count(a)==1, a
+              s=s.replace(a,b)
+          helper = r"""    // Real touch fallback from the independently passing B3 long-page test.
+              // Use app-relative screen coordinates in the 12pt outer page margin,
+              // outside the interactive wheel. No programmatic scroll or app state mutation.
+              private func ziweiEdgeScrollStep(_ app:XCUIApplication,up:Bool){
+                  let scroll=pageScroll(app)
+                  guard scroll.exists,scroll.identifier=="xl22.ziwei.scroll" else{
+                      scrollStep(app,up:up);return
+                  }
+                  var rect=scroll.frame.intersection(app.frame)
+                  let tab=app.buttons["首页"].firstMatch
+                  if tab.exists,tab.frame.minY>rect.minY,tab.frame.minY<rect.maxY{
+                      rect.size.height=tab.frame.minY-rect.minY
+                  }
+                  guard rect.height>200,rect.width>20 else{scrollStep(app,up:up);return}
+                  let origin=app.coordinate(withNormalizedOffset:.zero)
+                  let x=rect.minX+5-app.frame.minX
+                  let start=rect.minY+rect.height*(up ? 0.68:0.36)-app.frame.minY
+                  let end=rect.minY+rect.height*(up ? 0.36:0.68)-app.frame.minY
+                  print("XL_RC04_EDGE_DRAG scroll=\(scroll.identifier) viewport=\(rect) x=\(x) from=\(start) to=\(end)")
+                  origin.withOffset(CGVector(dx:x,dy:start)).press(forDuration:0.08,
+                      thenDragTo:origin.withOffset(CGVector(dx:x,dy:end)),
+                      withVelocity:.slow,thenHoldForDuration:0.18)
+                  Thread.sleep(forTimeInterval:0.55)
+              }
+          """
+          replace_once("    private func visibleEndpoint(",helper+"    private func visibleEndpoint(")
+          replace_once("        var leading=true\n        for i in 0...max {","        var leading=true\n        var ziweiStalls=0\n        var useZiweiEdge=false\n        for i in 0...max {")
+          replace_once("""                if let previousFrame,abs(previousFrame.minY-current.minY)<1 {
+                              leading.toggle()
+                          }""","""                if let previousFrame {
+                              let delta=previousFrame.minY-current.minY
+                              print("XL_RC04_SCROLL_DELTA \\(prefix) \\(i): \\(delta)")
+                              if abs(delta)<1 {
+                                  leading.toggle()
+                                  if prefix.hasPrefix("visual-ziwei-"){
+                                      ziweiStalls+=1
+                                      if ziweiStalls>=2{useZiweiEdge=true}
+                                  }
+                              }else{ziweiStalls=0}
+                          }""")
+          replace_once("                scrollStep(app,up:true,leading:leading)","""                if useZiweiEdge{
+                              ziweiEdgeScrollStep(app,up:true)
+                          }else{
+                              scrollStep(app,up:true,leading:leading)
+                          }""")
+          replace_once("""    private func bringIntoView(_ app:XCUIApplication,_ item:XCUIElement,up:Bool,max:Int=16)->Bool{
+                  for _ in 0..<max {
+                      if item.exists && item.isHittable{return true}
+                      scrollStep(app,up:up)
+                  }
+                  return item.exists && item.isHittable
+              }""",r"""    private func bringIntoView(_ app:XCUIApplication,_ item:XCUIElement,up:Bool,max:Int=16)->Bool{
+                  let scroll=pageScroll(app)
+                  // Keep all non-Ziwei navigation unchanged.
+                  if scroll.exists && scroll.identifier=="xl22.ziwei.scroll" {
+                      let request=up ? "forward":"return"
+                      var previousY:CGFloat?
+                      for i in 0...max {
+                          let exists=item.exists
+                          let targetFrame=exists ? item.frame : CGRect.null
+                          let hittable=exists && item.isHittable
+                          let visible=exists && visibleEndpoint(app,item)
+                          var viewport=pageScroll(app).frame.intersection(app.frame)
+                          let tab=app.buttons["首页"].firstMatch
+                          if tab.exists,tab.frame.minY>viewport.minY,tab.frame.minY<viewport.maxY{
+                              viewport.size.height=tab.frame.minY-viewport.minY
+                          }
+                          let delta=exists ? previousY.map{String(describing:targetFrame.minY-$0)} ?? "first":"missing"
+                          print("XL_RC04_ZIWEI_SEEK \(request) step=\(i) target=\(exists ? item.identifier : "missing") exists=\(exists) frame=\(targetFrame) viewport=\(viewport) visible=\(visible) hittable=\(hittable) deltaY=\(delta)")
+                          if exists{previousY=targetFrame.minY}
+                          if i==0 || (visible && hittable) || i==max{
+                              shot(app,"rc04-ziwei-seek-\(request)-\(i)")
+                          }
+                          if visible && hittable{return true}
+                          if i==max{break}
+                          // Real touch on the same 5pt edge already verified in the natal capture.
+                          // Keep the original direction and maximum gesture budget.
+                          ziweiEdgeScrollStep(app,up:up)
+                      }
+                      return false
+                  }
+                  for _ in 0..<max {
+                      if item.exists && item.isHittable{return true}
+                      scrollStep(app,up:up)
+                  }
+                  return item.exists && item.isHittable
+              }""")
+          assert re.findall(r"\bfunc\s+(test\w+)\s*\(",raw.decode())==re.findall(r"\bfunc\s+(test\w+)\s*\(",s)
+          assert [x.strip() for x in raw.decode().splitlines() if "XCTAssert" in x]==[x.strip() for x in s.splitlines() if "XCTAssert" in x]
+          assert "for i in 0...max {" in s and "max:Int=24" in s
+          p.write_text(s)
+          e=Path("XLRC04Evidence")
+          (e/"test-harness.patch").write_text("".join(difflib.unified_diff(raw.decode().splitlines(True),s.splitlines(True),fromfile="original/"+str(p),tofile="rc/"+str(p))))
+          (e/"test-harness-source.sha256").write_text(hashlib.sha256(s.encode()).hexdigest()+"\n")
+          print((e/"test-harness.patch").read_text())
+          PY
+          test "$(git diff --name-only)" = "XuanliEngineering/FormalUITests/XL22IntegrationToolsTests.swift"
+          git diff --exit-code -- XuanliEngineering/Sources XuanliEngineering/Resources
+      - name: Select Xcode 26 and generate exact candidate project
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob,re,subprocess
+          candidates=[]
+          for p in glob.glob('/Applications/Xcode*.app'):
+              m=re.search(r'Xcode (\d+)\.(\d+)',subprocess.run([p+'/Contents/Developer/usr/bin/xcodebuild','-version'],capture_output=True,text=True).stdout)
+              if m and int(m.group(1))>=26:candidates.append((tuple(map(int,m.groups())),p))
+          if not candidates:raise SystemExit('Xcode 26+ unavailable')
+          subprocess.run(['sudo','xcode-select','-s',max(candidates)[1]+'/Contents/Developer'],check=True)
+          PY
+          xcodebuild -version | tee XLRC04Evidence/xcode.txt
+          xcrun simctl list devices available -j > XLRC04Evidence/devices.json
+          command -v xcodegen || brew install xcodegen
+          cd XuanliEngineering
+          xcodegen generate
+      - name: Run every unit and formal UI test without filters
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLRC04Evidence"
+          device=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) if "iOS" in k for x in d[k] if x.get("isAvailable") and x["name"].startswith("iPhone")))' "$E/devices.json")
+          printf '%s\n' "$device" > "$E/simulator-udid.txt"
+          find XuanliEngineering/Tests XuanliEngineering/FormalUITests -type f -name '*.swift' | sort > "$E/test-source-inventory.txt"
+          cd XuanliEngineering
+          xcodebuild -project XuanliEngineering.xcodeproj -scheme XuanliEngineering -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/xlrc04" -resultBundlePath "$E/tests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test 2>&1 | tee "$E/test.log"
+      - name: Export test summary and actual attachments
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/XLRC04Evidence"
+          test -d "$E/tests.xcresult"
+          xcrun xcresulttool get test-results summary --path "$E/tests.xcresult" --format json > "$E/test-summary.json"
+          xcrun xcresulttool get test-results tests --path "$E/tests.xcresult" --format json > "$E/test-tree.json"
+          xcrun xcresulttool export attachments --path "$E/tests.xcresult" --output-path "$E/attachments"
+          test -f "$E/attachments/manifest.json"
+          find "$E/attachments" -type f -exec shasum -a 256 {} + > "$E/attachments.sha256"
+      - name: Verify both targets were exercised and no failed or skipped tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          root=Path("XLRC04Evidence")
+          summary=json.loads((root/"test-summary.json").read_text())
+          tree=json.loads((root/"test-tree.json").read_text())
+          print(json.dumps(summary,ensure_ascii=False,indent=2))
+          assert summary["failedTests"]==0,summary
+          assert summary["skippedTests"]==0,summary
+          assert summary["passedTests"]>0,summary
+          raw=json.dumps(tree,ensure_ascii=False)
+          for target in ("XuanliEngineeringTests","XuanliFormalUITests"):
+              assert target in raw,target
+          for path in (root/"test-source-inventory.txt").read_text().splitlines():
+              source=Path(path).read_text()
+              for name in re.findall(r'\bfunc\s+(test\w+)\s*\(',source):
+                  assert name in raw, f"Test not present in result tree: {path}:{name}"
+          print("All declared XCTest methods accounted for; zero failed or skipped.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xuanli-rc04-full-ios-return-retry
+          path: XLRC04Evidence/
+          if-no-files-found: error
