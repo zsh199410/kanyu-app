@@ -7,12 +7,12 @@ struct XL22Home:View {
         VStack(spacing:12){
             // Locked home reference: native 2x2 entrance cards, then three
             // application cards and compact tools. Artwork remains independent
-            // of labels and data. Four distinct archived motifs use native composition; exact reference fidelity remains unverified.
+            // of labels and data. Four distinct archived motifs use native composition; the red-plum and three application motifs are reference-aligned candidates pending screenshot review.
             LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
                 tile("核心排盘","八字 · 四柱排盘","排盘","XL22HomeCardBazi","xl22.tile.bazi"){select(.bazi)}
                 tile("命盘总览","四柱格局 · 星曜分布","命盘","XL22HomeCardOverview","xl22.home.overview"){open(.overview)}
                 tile("运势分析","大运 · 流年资料","运势","XL22HomeCardAnnual","xl22.home.annual"){open(.annual)}
-                tile("命理解读","性格特质 · 发展建议","解读","XL22HomeCardReading","xl22.home.interpretation"){open(.interpretation)}
+                tile("命理解读","性格特质 · 发展建议","解读","XL22HomeRedPlum","xl22.home.interpretation"){open(.interpretation)}
             }.overlay(alignment:.center){
                 Image("XLBrand").resizable().scaledToFit().frame(width:46,height:46)
                     .padding(4).background(Circle().fill(XL14Palette.ivory))
@@ -36,9 +36,9 @@ struct XL22Home:View {
                 XL14Action("堪舆定向",symbol:"location.north",page:.home){select(.fengshui)}.accessibilityIdentifier("xl22.tile.fengshui")
             }
             LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:3),spacing:7){
-                application("综合","四术资料","XL22HomeArt",.overview)
-                application("身心补","古籍文化","XL22BaziArt",.classics)
-                application("专属图","命书海报","XL22KanyuArt",.publication)
+                application("综合","四术资料","XL22HomeGeneral",.overview)
+                application("身心补","古籍文化","XL22HomeWellness",.classics)
+                application("专属图","命书海报","XL22HomePersonalChart",.publication)
             }
             XL22SectionTitle(title:"常用工具",page:.home)
             LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:3),spacing:8){
@@ -99,10 +99,9 @@ struct XL22Home:View {
                 Image("XL22HomeCardCrane").resizable().scaledToFit()
                     .frame(width:size.width*0.41,height:size.height*0.62)
                     .padding(.trailing,8).padding(.bottom,5)
-            case "XL22HomeCardReading":
-                Image(art).resizable().scaledToFit()
-                    .frame(width:size.width*0.82,height:size.height*0.94)
-                    .offset(x:size.width*0.09,y:size.height*0.16)
+            case "XL22HomeRedPlum":
+                Image(art).resizable().scaledToFill()
+                    .frame(width:size.width,height:size.height*0.78,alignment:.bottomTrailing).clipped()
             default:
                 EmptyView()
             }
@@ -111,18 +110,30 @@ struct XL22Home:View {
     private func application(_ title:String,_ detail:String,_ art:String,_ tool:XL22Tool)->some View{
         Button{open(tool)}label:{
             ZStack(alignment:.topLeading){
-                GeometryReader{g in Image(art).resizable().scaledToFill().frame(width:g.size.width,height:g.size.height).clipped()}
-                    .allowsHitTesting(false).accessibilityHidden(true)
-                LinearGradient(colors:[Color.black.opacity(0.82),Color.black.opacity(0.08)],startPoint:.top,endPoint:.bottom)
+                GeometryReader{g in
+                    ZStack(alignment:.bottom){
+                        applicationTone(art)
+                        Image(art).resizable().scaledToFill()
+                            .frame(width:g.size.width,height:g.size.height*0.78,alignment:.bottom).clipped()
+                    }.frame(width:g.size.width,height:g.size.height).clipped()
+                }.allowsHitTesting(false).accessibilityHidden(true)
+                LinearGradient(stops:[.init(color:applicationTone(art),location:0),.init(color:applicationTone(art).opacity(0.92),location:0.28),.init(color:.clear,location:0.62)],startPoint:.top,endPoint:.bottom).allowsHitTesting(false)
                 VStack(alignment:.leading,spacing:4){
                     Text(title).font(.custom("NotoSerifCJKsc-SemiBold",size:19,relativeTo:.headline))
                     Text(detail).font(.caption2)
                     Spacer(minLength:0)
-                }.foregroundStyle(XL14Palette.ivory).padding(8)
+                }.foregroundStyle(art == "XL22HomeWellness" ? XL14Palette.jade : XL14Palette.ivory).padding(8)
             }.frame(height:116).clipShape(RoundedRectangle(cornerRadius:13))
                 .overlay{RoundedRectangle(cornerRadius:13).strokeBorder(XL14Palette.gold,lineWidth:1.3).allowsHitTesting(false)}
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityIdentifier("xl22.home.application."+tool.rawValue)
+    }
+    private func applicationTone(_ art:String)->Color{
+        switch art{
+        case "XL22HomeGeneral":return XL14Palette.jade
+        case "XL22HomePersonalChart":return XL14Palette.red
+        default:return XL14Palette.ivory
+        }
     }
     private func quick(_ title:String,_ icon:String,_ tool:XL22Tool)->some View{
         Button{open(tool)}label:{
