@@ -185,6 +185,10 @@ private struct XL22BaziPlain:View {
                 Text("五行分布："+distribution)
                 Text("这些比例反映原排盘的天干、藏干加权分布，不等于命局强弱、喜用神或吉凶结论。")
                 Text("十神是相对于日主的五行和阴阳关系；不直接等同于性格或命运。原局各柱十神见专业版。")
+                let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+                Text("旧版扶抑初步归类："+reading.level+"。这只是按日主与生扶元素的占比做的初筛，不是独立强弱评分。")
+                Text("传统调候用于参考出生月份的寒热。"+XL22BaziLegacyReading.climate(chart))
+                Text("旧版调候优先参考元素："+XL22BaziLegacyReading.elements(reading.xi)+"；不是现实事件预测。")
                 Text("大运："+chart.qiyunDirection+"，起运日期 "+chart.qiyunDate+"。")
                 Text("每步大运对应传统十年干支周期，完整命局可查各步起始年份。")
                 Text("以上根据当前命主原始排盘生成；传统术数解读仅供文化研习。").font(.caption2).foregroundStyle(.secondary)
@@ -239,7 +243,31 @@ private struct XL22BaziProfessional:View {
                 VStack(alignment:.leading,spacing:6){
                     XL22SectionTitle(title:"解读依据与边界",page:.bazi)
                     Text("主要十神（按原表计频）："+BaziTables.dominantShiShen(chart:chart))
-                    Text("独立身强弱、格局、调候及喜用神专业引擎尚需正式接入并核验；不从五行比例推断。").font(.caption)
+                    Text("独立身强弱引擎尚未正式接入；以下沿用旧版扶抑初判，不将比例冒称独立评分。").font(.caption)
+                    let reading=XL22BaziLegacyReading.posterXiJi(chart:chart)
+                    let pattern=XL22BaziLegacyReading.pattern(chart)
+                    Divider()
+                    Text("扶抑初判："+reading.level+" · 同党 "+String(format:"%.1f",reading.tongDang)+"%").font(.headline).accessibilityIdentifier("xl22.bazi.legacy.strength")
+                    Text("旧版分档：同党≥55%偏强、≤40%偏弱；属于应用初判，非独立强弱定论。").font(.caption)
+                    Text("月令格局候选："+pattern.name).font(.headline).accessibilityIdentifier("xl22.bazi.legacy.pattern")
+                    Text(pattern.evidence).font(.caption)
+                    Text(pattern.check).font(.caption)
+                    Text("成败核查仅检查十神见否，未综合合冲刑及身旺量级。").font(.caption2)
+                    Divider()
+                    Text(XL22BaziLegacyReading.climate(chart)).font(.subheadline).accessibilityIdentifier("xl22.bazi.legacy.climate")
+                    Text("调候方向："+XL22BaziLegacyReading.elements(reading.tiaoHou))
+                    Text("调候优先喜用："+XL22BaziLegacyReading.elements(reading.xi)).accessibilityIdentifier("xl22.bazi.legacy.favorable")
+                    Text("忌："+XL22BaziLegacyReading.elements(reading.ji)+" · 中性："+XL22BaziLegacyReading.elements(reading.neutral))
+                    Text("中和盘不预设喜忌；专旺、从势及其他特殊格局须另核，不以本初判定论。").font(.caption2)
+                    Divider()
+                    Text("大运逐运参考（旧版按运干标记）").font(.headline)
+                    ForEach(chart.dayunGanZhi.indices,id:\.self){i in
+                        HStack{
+                            Text(String(chart.dayunStartYear(i))+" 年 · "+chart.dayunGanZhi[i])
+                            Spacer()
+                            Text(XL22BaziLegacyReading.dayunMark(chart:chart,index:i))
+                        }.font(.caption)
+                    }
                 }.frame(maxWidth:.infinity,alignment:.leading)
             }
         }
@@ -261,5 +289,215 @@ struct XL22FiveElements:View{
             }
             Text("五行").font(.caption.weight(.semibold))
         }.padding(10).accessibilityLabel("五行占比分布图")
+    }
+}
+
+// Read-only compatibility port of Sources/InterpretModule.swift blob bb9df503ce0800056f98125547d9e0db679d30c5.
+// Original function bodies retained; only the namespace and presentation adapter are new.
+// This is the legacy preliminary classification, not an independent strength engine.
+enum XL22BaziLegacyReading {
+    private static let wxNames = ["木", "火", "土", "金", "水"]
+    private static func wxIndex(of stem: Character) -> Int {
+        switch stem { case "甲", "乙": return 0; case "丙", "丁": return 1
+        case "戊", "己": return 2; case "庚", "辛": return 3; default: return 4 }
+    }
+
+    // 扶抑分档（喜忌条、C8、预测单的唯一来源）：同党＝日主行＋印行
+    static func fuYi(chart ch: BaziChart) -> (level: String, shengWo: Int, tongDang: Double) {
+        let dayWx = wxIndex(of: ch.rizhu.first!)
+        let shengWo = (dayWx + 4) % 5  // 生我者：木←水 火←木 土←火 金←土 水←金
+        let tongDang = ch.wuxingPercents[dayWx] + ch.wuxingPercents[shengWo]
+        let level = tongDang >= 55 ? "偏强" : (tongDang <= 40 ? "偏弱" : "中和")
+        return (level, shengWo, tongDang)
+    }
+
+    // 调候喜用元素（按提及顺序）：穷通精选查表命中则取表述所指五行，否则寒月[火]、热月[水]
+    static func tiaoHouWx(chart ch: BaziChart) -> [Int] {
+        let dayStem = ch.rizhu.first!
+        let monthBranch = ch.monthPillar.last!
+        if let hit = tiaoHouTable[dayStem]?[monthBranch] {
+            var out: [Int] = []
+            for c in hit where "甲乙丙丁戊己庚辛壬癸".contains(c) {
+                let w = wxIndex(of: c)
+                if !out.contains(w) { out.append(w) }
+            }
+            return out
+        }
+        if ["亥", "子", "丑"].contains(monthBranch) { return [1] }
+        if ["巳", "午", "未"].contains(monthBranch) { return [4] }
+        return []
+    }
+
+    /// 预测单喜忌（本工作室定论）：扶抑初判＋调候优先。
+    /// 规则：调候喜用（查表＞寒热粗筛）直接入喜；扶抑喜用中与调候冲突者（寒月金水、热月火土）剔除；
+    /// 扶抑忌用中被调候点名者、及调候喜用所生之行，不入忌；其余为中性（可用）。
+    /// 例·周囿廷（己未日、子月、偏强）：调候[火木]、冲突[金水] → 喜[火木]、忌[金水]、中性[土]，与案例档定论一致。
+    static func posterXiJi(chart ch: BaziChart) -> (xi: [Int], ji: [Int], neutral: [Int], level: String, tongDang: Double, tiaoHou: [Int]) {
+        let dayWx = wxIndex(of: ch.rizhu.first!)
+        let (level, shengWo, tongDang) = fuYi(chart: ch)
+        let th = tiaoHouWx(chart: ch)
+        if level == "中和" { return ([], [], [0, 1, 2, 3, 4], level, tongDang, th) }
+        let monthBranch = ch.monthPillar.last!
+        var conflict: Set<Int> = []
+        if ["亥", "子", "丑"].contains(monthBranch) { conflict = [3, 4] }
+        else if ["巳", "午", "未"].contains(monthBranch) { conflict = [1, 2] }
+        conflict.subtract(th)
+        let fuYiXi: Set<Int> = level == "偏强" ? [(dayWx + 1) % 5, (dayWx + 2) % 5, (dayWx + 3) % 5] : [shengWo, dayWx]
+        let fuYiJi: Set<Int> = level == "偏强" ? [shengWo, dayWx] : [(dayWx + 1) % 5, (dayWx + 2) % 5, (dayWx + 3) % 5]
+        let generated: Set<Int> = Set(th.map { ($0 + 1) % 5 })  // 生：木→火 火→土 土→金 金→水 水→木
+        let xi = Set(th).union(fuYiXi.subtracting(conflict))
+        let ji = conflict.union(fuYiJi.subtracting(th).subtracting(generated))
+        let neutral = Set([0, 1, 2, 3, 4]).subtracting(xi).subtracting(ji)
+        return (xi.sorted(), ji.sorted(), neutral.sorted(), level, tongDang, th)
+    }
+
+    /// 大运逐运喜忌（与预测单同口径：调候优先；中和盘标中性）
+    static func dayunMark(chart ch: BaziChart, index i: Int) -> String {
+        guard i < ch.dayunGanZhi.count else { return "中性" }
+        let xj = posterXiJi(chart: ch)
+        if xj.level == "中和" { return "中性" }
+        let w = wxIndex(of: ch.dayunGanZhi[i].first!)
+        if xj.xi.contains(w) { return "喜" }
+        if xj.ji.contains(w) { return "忌" }
+        return "中性"
+    }
+
+    /// 取解盘条目结论（按标题顺序回退），供海报与速览卡共用；调用方先算一次 interpret() 再传 items
+    // 穷通调候精选查表（2026-10-31 批次二 19 格；2026-11-08 批次三补齐甲木十二月整行；2026-11-09 乙木批补齐乙木十二月整行＋批次二 17 格复核，共 40 格）；
+    // 批次三回源：《穷通宝鉴》甲木十二月原文逐月核对（libokang 全文版，与维基文库整理表交叉核对一致），表述为通说要点，非原文照录。
+    // 订正：甲-子原格「丙火解冻为先，癸水滋润次之」与原文抵牾——原文「十一月甲木，木性生寒，丁先庚後，丙火佐之。癸水司權，為火金之病」，癸水为病非次用，已改「丁火为先，庚金次之，丙火佐之」。
+    // 乙木批订正 8 格（戊亥、庚巳、庚子、辛午、壬子、壬亥、癸子、癸午），乙丑为三冬总论衍生格。见研究文档 C3-调候查表-乙木十二月-2026-11-09.md。
+    // 未入表的格子一律回落寒热粗筛并标注层级，不许凭记忆补填。
+    private static let tiaoHouTable: [Character: [Character: String]] = [
+        "甲": ["寅": "先丙后癸", "卯": "庚金为先，丁火戊土次之", "辰": "庚金为先，壬水次之",
+             "巳": "癸水为先，丁火次之", "午": "癸水为先，丁火次之，庚金再次", "未": "丁火为先，庚金次之",
+             "申": "丁火为先，庚金次之", "酉": "丁火为先，丙火次之，庚金再次", "戌": "丁火为先，癸水壬水次之",
+             "亥": "庚丁为先，丙火次之", "子": "丁火为先，庚金次之，丙火佐之", "丑": "庚金为先，丁火次之"],
+        "乙": ["寅": "丙火为先，癸水次之", "卯": "丙火为先，癸水次之", "辰": "癸水为先，丙火次之",
+             "巳": "癸水为先，辛金次之", "午": "癸水为先，丙火次之", "未": "丙火为先，癸水次之",
+             "申": "丙火为先，癸水次之，己土再次", "酉": "癸水为先，丙火次之", "戌": "癸水为先，辛金次之",
+             "亥": "丙火为先，戊土次之", "子": "丙火解冻为先", "丑": "丙火为先"],
+        "丙": ["寅": "壬水为先，庚金次之", "卯": "壬水为先，己土再次", "辰": "壬水为先，甲木次之，庚金再次",
+             "巳": "壬水为先，庚金次之，癸水再次", "午": "壬水为先，庚金发源次之", "未": "壬水为先，庚金次之",
+             "申": "壬水为先，戊土再次", "酉": "壬水为先，癸水再次", "戌": "甲木为先，壬水次之，癸水再次",
+             "亥": "甲木为先，戊土次之，庚金再次", "子": "壬水为先，戊土次之，己土再次", "丑": "壬水为先，甲木次之"],
+        "丁": ["寅": "庚金为先", "卯": "庚金为先，甲木次之", "辰": "甲木为先，庚金次之",
+             "巳": "甲木为先，庚金次之", "午": "壬水为先，庚金次之", "未": "甲木为先，壬水次之",
+             "申": "甲木为先，丙火次之", "酉": "甲木为先，丙火次之，庚金再次", "戌": "甲木为先，庚金次之",
+             "亥": "甲木为先，庚金次之", "子": "甲木为先，庚金次之", "丑": "甲木为先，庚金次之"],
+        "戊": ["子": "丙火为先，甲木次之", "亥": "甲木为先，丙火次之"],
+        "己": ["子": "丙火为先，甲木次之", "亥": "丙火为先，甲木次之"],
+        "庚": ["巳": "壬水为先，戊土次之，丙火佐之", "子": "丁火为先，甲木次之，丙火再次"],
+        "辛": ["子": "丙火为先，壬水次之", "午": "壬水为先，己土次之，癸水再次"],
+        "壬": ["子": "戊土为先，丙火次之", "亥": "戊土为先，丙火次之，庚金再次"],
+        "癸": ["子": "丙火解冻为先，辛金次之", "午": "庚金为先，辛金壬水次之"],
+    ]
+
+    // C2 格局成败核查（2026-11-07，学习日志第 49 轮回灌）：
+    // 来源：《子平正法》之十六〈论用神格局成败救应〉（后学陈氏，新浪博客，现代博客对《子平真诠》〈论用神成败救应〉的逐格展开，非典籍原文）。
+    // 只查十神见否（透干＋藏干）；合、冲、刑与身旺量级未入本查，未见忌字不等于全格无破。
+    // 输出三档：格有成象／成中有败／有败有救，并点名在局的忌字与救字。
+    private static func chengBaiCheck(chart ch: BaziChart, benQiSS: String) -> String {
+        let posNames = ["年", "月", "日", "时"]
+        func whereIs(_ ss: String) -> String {
+            if let i = ch.stemShiShen.firstIndex(of: ss) {
+                return "透于\(posNames[i])干"
+            }
+            for i in 0..<4 {
+                if let j = ch.hideShiShen[i].firstIndex(of: ss) {
+                    return "藏于\(posNames[i])支\(ch.hideGan[i][j])"
+                }
+            }
+            return "在局"
+        }
+        func present(_ ss: String) -> Bool {
+            return ch.stemShiShen.contains(ss) || ch.hideShiShen.flatMap { $0 }.contains(ss)
+        }
+        func found(_ names: [String]) -> [String] {
+            return names.filter { present($0) }
+        }
+        func describe(_ names: [String]) -> String {
+            return names.map { "\($0)（\(whereIs($0))）" }.joined(separator: "、")
+        }
+        // 伤官格：忌形态为「生财带煞」（财与煞同现）；救形态「生财透杀而杀逢合」涉及合化，本查不判定
+        if benQiSS == "伤官" {
+            let cai = found(["正财", "偏财"])
+            let sha = found(["七杀"])
+            if cai.isEmpty || sha.isEmpty {
+                return "格有成象：本查常见形态内未见「生财带煞」（财与七杀须同现才计忌）。"
+            }
+            return "成中有败：生财带煞——\(describe(cai))与\(describe(sha))同现；救形态「生财透杀而杀逢合」涉及合化，本查不判定。"
+        }
+        // 阳刃格（仅阳干）：忌形态为「无官煞」与「透官被伤」；救为重印护官杀；「透杀被合」涉及合化，本查不判定
+        if benQiSS == "劫财" && BaziTables.wx[ch.rizhu.first!]?.1 == 1 {
+            let guan = found(["正官"])
+            let sha = found(["七杀"])
+            let shang = found(["伤官"])
+            let yin = found(["正印", "偏印"])
+            if guan.isEmpty && sha.isEmpty {
+                return "成中有败：刃格无官煞（正官、七杀皆未在局）；救形态「重印护官杀」须先有官杀可护，本查未见救字。"
+            }
+            if !guan.isEmpty && !shang.isEmpty {
+                if yin.isEmpty {
+                    return "成中有败：透官被伤——\(describe(shang))坏官，未见印星护官。"
+                }
+                return "有败有救：透官被伤——\(describe(shang))坏官，\(describe(yin))在局可护官。"
+            }
+            return "格有成象：官杀在局，本查常见形态内未见「透官被伤」；「透杀被合」涉及合化，本查不判定。"
+        }
+        // 建禄月劫格（比肩＋阴干劫财）：忌形态为「无财官透煞印」；救形态「伤被合／煞被合」涉及合化，本查不判定
+        if benQiSS == "比肩" || (benQiSS == "劫财" && BaziTables.wx[ch.rizhu.first!]?.1 == 0) {
+            let caiGuan = found(["正财", "偏财", "正官"])
+            let shaYin = found(["七杀", "正印", "偏印"])
+            if caiGuan.isEmpty && !shaYin.isEmpty {
+                return "成中有败：无财官而透煞印——\(describe(shaYin))在局；救形态「用官遇伤而伤被合／用财带煞而煞被合」涉及合化，本查不判定。"
+            }
+            return "格有成象：本查常见形态内未见「无财官透煞印」。"
+        }
+        // 其余七格：按附录逐格忌／救表查十神见否
+        let table: [String: (ji: [String], jiu: [String])] = [
+            "正官": (["伤官"], ["正印", "偏印"]),
+            "正财": (["比肩", "劫财", "七杀"], ["食神", "伤官", "正官"]),
+            "偏财": (["比肩", "劫财", "七杀"], ["食神", "伤官", "正官"]),
+            "正印": (["正财", "偏财"], ["比肩", "劫财"]),
+            "偏印": (["正财", "偏财"], ["比肩", "劫财"]),
+            "食神": (["偏印"], ["七杀"]),
+            "七杀": (["正财", "偏财", "正印", "偏印"], ["食神", "伤官"]),
+        ]
+        guard let entry = table[benQiSS] else {
+            return "本查未覆盖该格。"
+        }
+        let jiFound = found(entry.ji)
+        let jiuFound = found(entry.jiu)
+        if jiFound.isEmpty {
+            return "格有成象：本查常见形态内未见忌字。"
+        }
+        if jiuFound.isEmpty {
+            return "成中有败：忌字\(describe(jiFound))在局坏格，未见救字。"
+        }
+        if benQiSS == "食神" {
+            return "有败有救：忌字\(describe(jiFound))在局，\(describe(jiuFound))在局可就杀成格（格转煞格，另按煞格看）。"
+        }
+        return "有败有救：忌字\(describe(jiFound))在局，救字\(describe(jiuFound))在局。"
+    }
+
+    static func elements(_ indices:[Int])->String {
+        indices.isEmpty ? "无固定项目" : indices.map{wxNames[$0]}.joined(separator:"、")
+    }
+    static func climate(_ chart:BaziChart)->String {
+        let stem=chart.rizhu.first!, branch=chart.monthPillar.last!
+        if let hit=tiaoHouTable[stem]?[branch] {return "调候精选查表（通说要点，非原文）："+hit}
+        let indices=tiaoHouWx(chart:chart)
+        return indices.isEmpty ? "未入精选表，寒热粗筛无方向" : "未入精选表；寒热粗筛："+elements(indices)
+    }
+    static func pattern(_ chart:BaziChart)->(name:String,evidence:String,check:String) {
+        let day=chart.rizhu.first!, branch=chart.monthPillar.last!
+        let benQi=BaziTables.cangGan[branch]!.first!
+        let ss=BaziTables.shiShen(day:day,stem:benQi)
+        let yangDay=BaziTables.wx[day]?.1 == 1
+        let name=ss == "比肩" ? "建禄格" : (ss == "劫财" ? (yangDay ? "羊刃格" : "月劫格") : ss+"格")
+        let position=chart.stemShiShen.firstIndex(of:ss)
+        let evidence="月令 "+String(branch)+" · 本气 "+String(benQi)+" · "+ss+" · "+(position.map{["年","月","日","时"][$0]+"干见透"} ?? "未透干")
+        return (name,evidence,chengBaiCheck(chart:chart,benQiSS:ss))
     }
 }
