@@ -916,5 +916,17 @@
     "before": "let options = FaceLandmarkerOptions()",
     "after": "var options = FaceLandmarkerOptions()",
     "count": 1
+  },
+  {
+    "path": "project.yml",
+    "before": "        SWIFT_VERSION: \"5.9\"",
+    "after": "        SWIFT_VERSION: \"5.9\"\n        MARKETING_VERSION: \"1.0\"\n        CURRENT_PROJECT_VERSION: \"647\"",
+    "count": 1
+  },
+  {
+    "path": "project.yml",
+    "before": "        CFBundleShortVersionString: \"4.6\"",
+    "after": "        CFBundleShortVersionString: \"$(MARKETING_VERSION)\"",
+    "count": 1
   }
 ]
