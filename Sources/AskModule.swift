@@ -187,8 +187,8 @@ final class LocalAskController: ObservableObject {
         store.clear(id)
     }
 
-    func clearHistory() {
-        guard let id = selectedID else { return }
+    func clearHistory(expectedOwnerID: UUID?) {
+        guard let id = selectedID, id == expectedOwnerID else { return }
         cancel()
         result = nil
         store.clear(id)
@@ -203,8 +203,9 @@ final class LocalAskController: ObservableObject {
         catch { notice = "历史文件无法读取，原数据已保留；不会自动覆盖。" }
     }
 
-    func submit(peopleStore: PeopleStore, provider: any LocalAIProvider = AppleLocalAIProvider()) {
+    func submit(peopleStore: PeopleStore, provider: (any LocalAIProvider)? = nil) {
         guard !busy else { return }
+        let provider = provider ?? AppleLocalAIProvider()
         guard let id = selectedID, let person = peopleStore.people.first(where: { $0.id == id }),
               let snapshot = LocalBaziFactSource.snapshot(person) else {
             notice = "请选择有效人物档案；本试点仅支持 1900–2100 年的八字盘面。"
@@ -265,6 +266,7 @@ struct AskView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var controller = LocalAskController.shared
     @State private var showClear = false
+    @State private var clearOwner: UUID?
 
     private var selection: Binding<UUID?> {
         Binding(get: { controller.selectedID }, set: { id in
@@ -318,9 +320,12 @@ struct AskView: View {
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
                     if controller.selectedID != nil {
-                        Button("清除当前人物的新历史", role: .destructive) { showClear = true }
+                        Button("清除当前人物的新历史", role: .destructive) {
+                            clearOwner = controller.selectedID
+                            showClear = true
+                        }
                             .confirmationDialog("清除当前人物的新历史？", isPresented: $showClear) {
-                                Button("清除", role: .destructive) { controller.clearHistory() }
+                                Button("清除", role: .destructive) { controller.clearHistory(expectedOwnerID: clearOwner) }
                                 Button("取消", role: .cancel) {}
                             }
                     }
