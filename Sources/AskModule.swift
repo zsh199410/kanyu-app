@@ -384,6 +384,12 @@ final class LocalAskController: ObservableObject {
         notice = ""
     }
 
+    func refreshAfterRestore(_ people: [Person]) {
+        inputsChanged()
+        reconcile(people)
+        reloadHistory()
+    }
+
     private func reloadHistory() {
         history = []
         guard let id = selectedID else { return }
@@ -532,7 +538,7 @@ struct AskView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle("保存当前人物问答记录", isOn: $controller.keepHistory)
-                    Text("默认不保存新记录。新历史按 UUID 分开，当前仅本机存储，暂未加入 App 手动备份包。")
+                    Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。")
                         .font(.caption).foregroundStyle(Ky.sub)
                     if controller.hasLegacyHistory {
                         Text("旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。")

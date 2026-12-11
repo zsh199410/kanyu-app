@@ -12,7 +12,13 @@ for name in ['Tests/BackupIntegrityTests.swift','Tests/VerificationIsolationTest
     assert (root/name).read_bytes().startswith(original(name)), name
 contract=json.loads((root/'docs/codex-647/supplemental-source-contract.json').read_text())
 assert hashlib.sha256(original(contract['path'])).hexdigest() == contract['before_sha256']
-assert hashlib.sha256((root/contract['path']).read_bytes()).hexdigest() == contract['after_sha256']
+# Preserve the independently reviewed archive bytes, then admit only the exact AI payload entry.
+previous_archive = subprocess.check_output(['git','show','51e8896a4823bae33a38c0b276715f09b064fe98:'+contract['path']],cwd=root)
+assert hashlib.sha256(previous_archive).hexdigest() == contract['after_sha256']
+old = b'"verify-marks.json", "recent-tools-v2.json"]'
+new = b'"verify-marks.json", "recent-tools-v2.json", LocalAIBackup.filename]'
+assert previous_archive.count(old) == 1
+assert (root/contract['path']).read_bytes() == previous_archive.replace(old,new)
 assert (root/'design/verify_v6.py').read_bytes()==original('design/verify_v6.py')
 # M01 authorized two exact local-package registration additions; all prior settings stay exact.
 expected_project = original('project.yml')

@@ -15,6 +15,7 @@ struct BackupView: View {
     @State private var confirmingRestore = false
     @State private var note = ""
     @State private var icloudNote = ""
+    @State private var includeLocalAIHistory = false
 
     private var docs: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -47,6 +48,9 @@ struct BackupView: View {
                     Text("人物 \(peopleStore.people.count) 位 · 前瞻 \(forecastStore.entries.count) 条 · 手相面相 \(palmStore.records.count) 条记录".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     Text("导出为 Kanyu-Backup-日期-唯一标识.zip，可存入系统「文件」或发微信；换机后从文件导入一键恢复。照片原件不在包内。".scriptConverted)
+                        .font(.caption).foregroundStyle(Ky.sub)
+                    Toggle("将新版本地 AI 问答加入本地 ZIP".scriptConverted, isOn: $includeLocalAIHistory)
+                    Text("默认不包含。ZIP 未加密，可能含私人问题及盘面；不加入 App 的 iCloud 同步。旧版未归属问答不导入新历史。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     HStack(spacing: 10) {
                         Button {
@@ -139,6 +143,11 @@ struct BackupView: View {
                 try history.write(to: tmp.appendingPathComponent("recent-tools-v2.json"), options: .atomic)
                 count += 1
             }
+            if includeLocalAIHistory,
+               let data = try LocalAIBackup(defaults: .standard).export(owners: Set(peopleStore.people.map(\.id))) {
+                try data.write(to: tmp.appendingPathComponent(LocalAIBackup.filename), options: .atomic)
+                count += 1
+            }
             guard count > 0 else {
                 throw BackupExportArchive.Failure.noData
             }
@@ -166,7 +175,12 @@ struct BackupView: View {
             return "恢复已停止：\(error.localizedDescription)。本机原数据未改动。"
         }
         do {
-            let result = try importFiles(from: payloadDir)
+            // New AI payload requires a verified manual manifest; legacy imports keep their existing behavior.
+            if fm.fileExists(atPath: payloadDir.appendingPathComponent(LocalAIBackup.filename).path),
+               try BackupIntegrity.validate(in: payloadDir, fileManager: fm) == nil {
+                throw LocalAIBackup.Failure.malformed
+            }
+            let result = try importFiles(from: payloadDir, includeAIHistory: true)
             try? fm.removeItem(at: tmp)
             return validationNote + " " + result
         } catch {
@@ -187,6 +201,7 @@ struct BackupView: View {
         let verifyMarks: [String: Bool]?
         let legacyMarks: [String: Bool]?
         let recentHistory: [String: Any]
+        let aiHistory: [String: Any]
     }
 
     private var restoreFileNames: [String] {
@@ -212,7 +227,8 @@ struct BackupView: View {
             fileData: data,
             verifyMarks: UserDefaults.standard.dictionary(forKey: VerifyStore.key) as? [String: Bool],
             legacyMarks: UserDefaults.standard.dictionary(forKey: VerifyStore.legacyKey) as? [String: Bool],
-            recentHistory: AllToolsData.recentBackupSnapshot()
+            recentHistory: AllToolsData.recentBackupSnapshot(),
+            aiHistory: LocalAIBackup(defaults: .standard).snapshot()
         )
     }
 
@@ -228,6 +244,7 @@ struct BackupView: View {
             }
         }
         AllToolsData.rollbackRecentBackup(snapshot.recentHistory)
+        LocalAIBackup(defaults: .standard).rollback(snapshot.aiHistory)
         peopleStore.people = snapshot.people
         forecastStore.entries = snapshot.forecasts
         palmStore.records = snapshot.palms
@@ -244,19 +261,24 @@ struct BackupView: View {
     }
 
     /// 从已解开的目录导入四类数据；任一解析或写入失败时回滚全部内存、文件与回验标记。
-    private func importFiles(from dir: URL) throws -> String {
+    private func importFiles(from dir: URL, includeAIHistory: Bool = false) throws -> String {
         let fm = FileManager.default
         guard try BackupExportArchive.hasRestorablePayload(in: dir, fileManager: fm) else {
             throw BackupExportArchive.Failure.noData
         }
+        if !includeAIHistory && fm.fileExists(atPath: dir.appendingPathComponent(LocalAIBackup.filename).path) {
+            throw LocalAIBackup.Failure.malformed
+        }
+        LocalAskController.shared.inputsChanged()
+        defer { LocalAskController.shared.refreshAfterRestore(peopleStore.people) }
         return try BackupRestoreTransaction.perform(
             snapshot: { try captureRestoreSnapshot(fileManager: fm) },
-            apply: { try applyImportFiles(from: dir, fileManager: fm) },
+            apply: { try applyImportFiles(from: dir, fileManager: fm, includeAIHistory: includeAIHistory) },
             rollback: { try rollbackRestore($0, fileManager: fm) }
         )
     }
 
-    private func applyImportFiles(from dir: URL, fileManager fm: FileManager) throws -> String {
+    private func applyImportFiles(from dir: URL, fileManager fm: FileManager, includeAIHistory: Bool) throws -> String {
         var parts: [String] = []
         let decoder = JSONDecoder()
 
@@ -335,6 +357,16 @@ struct BackupView: View {
         if fm.fileExists(atPath: historyURL.path) {
             try AllToolsData.restoreRecentBackup(Data(contentsOf: historyURL))
             parts.append("最近使用记录已恢复（旧记录保持未归属）")
+        }
+
+        let aiURL = dir.appendingPathComponent(LocalAIBackup.filename)
+        if includeAIHistory && fm.fileExists(atPath: aiURL.path) {
+            let attributes = try fm.attributesOfItem(atPath: aiURL.path)
+            guard (attributes[.type] as? FileAttributeType) == .typeRegular,
+                  let size = attributes[.size] as? NSNumber,
+                  size.intValue <= LocalAIBackup.maxBytes else { throw LocalAIBackup.Failure.malformed }
+            try LocalAIBackup(defaults: .standard).merge(Data(contentsOf: aiURL), owners: Set(peopleStore.people.map(\.id)))
+            parts.append("本地 AI 问答已按 UUID 合并")
         }
 
         // Store import methods report errors through a banner and do not throw.

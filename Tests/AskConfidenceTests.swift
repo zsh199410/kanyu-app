@@ -119,3 +119,35 @@ final class LocalMultiFactSourceTests: XCTestCase {
         }
     }
 }
+
+final class LocalAIManualBackupTests: XCTestCase {
+    func testScopedRoundTripAndConflictingUUIDRejected() throws {
+        let suite = "LocalAIManualBackupTests." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let history = LocalAIHistory(defaults: defaults)
+        let backup = LocalAIBackup(defaults: defaults)
+        let a = UUID(), b = UUID()
+        let record = LocalAIHistoryRecord(id: UUID(), ownerID: a, question: "四柱", facts: [],
+            capturedAt: Date(timeIntervalSince1970: 100), rule: "test", source: "test")
+        let legacy = Data("old".utf8)
+        defaults.set(legacy, forKey: LocalAIHistory.legacyKey)
+        try history.append(record, ownerID: a)
+        let exported = try XCTUnwrap(backup.export(owners: [a,b]))
+        let snapshot = backup.snapshot()
+        history.clear(a)
+        try backup.merge(exported, owners: [a,b])
+        try backup.merge(exported, owners: [a,b])
+        XCTAssertEqual(try history.read(a), [record])
+        XCTAssertTrue(try history.read(b).isEmpty)
+        XCTAssertThrowsError(try backup.merge(exported, owners: [b]))
+        let conflict = LocalAIHistoryRecord(id: record.id, ownerID: b, question: "其他", facts: [],
+            capturedAt: record.capturedAt, rule: "test", source: "test")
+        let data = try JSONEncoder().encode(LocalAIBackup.Archive(schemaVersion: 2, records: [conflict]))
+        XCTAssertThrowsError(try backup.merge(data, owners: [a,b]))
+        history.clear(a)
+        backup.rollback(snapshot)
+        XCTAssertEqual(try history.read(a), [record])
+        XCTAssertEqual(defaults.data(forKey: LocalAIHistory.legacyKey), legacy)
+    }
+}
