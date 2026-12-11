@@ -135,6 +135,10 @@ struct BackupView: View {
                 try data.write(to: tmp.appendingPathComponent("verify-marks-v1-unassigned.json"), options: .atomic)
                 count += 1
             }
+            if let history = try AllToolsData.recentBackupData() {
+                try history.write(to: tmp.appendingPathComponent("recent-tools-v2.json"), options: .atomic)
+                count += 1
+            }
             guard count > 0 else {
                 throw BackupExportArchive.Failure.noData
             }
@@ -182,6 +186,7 @@ struct BackupView: View {
         let fileData: [String: Data]
         let verifyMarks: [String: Bool]?
         let legacyMarks: [String: Bool]?
+        let recentHistory: [String: Any]
     }
 
     private var restoreFileNames: [String] {
@@ -206,7 +211,8 @@ struct BackupView: View {
             existingFiles: existing,
             fileData: data,
             verifyMarks: UserDefaults.standard.dictionary(forKey: VerifyStore.key) as? [String: Bool],
-            legacyMarks: UserDefaults.standard.dictionary(forKey: VerifyStore.legacyKey) as? [String: Bool]
+            legacyMarks: UserDefaults.standard.dictionary(forKey: VerifyStore.legacyKey) as? [String: Bool],
+            recentHistory: AllToolsData.recentBackupSnapshot()
         )
     }
 
@@ -221,6 +227,7 @@ struct BackupView: View {
                 try fm.removeItem(at: url)
             }
         }
+        AllToolsData.rollbackRecentBackup(snapshot.recentHistory)
         peopleStore.people = snapshot.people
         forecastStore.entries = snapshot.forecasts
         palmStore.records = snapshot.palms
@@ -260,7 +267,7 @@ struct BackupView: View {
                     || (try? decoder.decode([Person].self, from: data)) != nil else {
                 throw CocoaError(.fileReadCorruptFile, userInfo: [NSFilePathErrorKey: peopleURL.path])
             }
-            parts.append("人物 \(peopleStore.importData(data)) 位")
+            parts.append("人物 \(try peopleStore.importDataChecked(data)) 位")
         }
 
         let forecastsURL = dir.appendingPathComponent("forecasts.json")
@@ -324,6 +331,12 @@ struct BackupView: View {
             parts.append("旧回验标记已保留为待归属（未自动套用）")
         }
 
+        let historyURL = dir.appendingPathComponent("recent-tools-v2.json")
+        if fm.fileExists(atPath: historyURL.path) {
+            try AllToolsData.restoreRecentBackup(Data(contentsOf: historyURL))
+            parts.append("最近使用记录已恢复（旧记录保持未归属）")
+        }
+
         // Store import methods report errors through a banner and do not throw.
         // Commit authoritative in-memory values using throwing writes so the
         // surrounding transaction can detect persistence failures and roll back.
@@ -354,6 +367,8 @@ struct BackupView: View {
         guard let dir = icloudDir() else { return "未登录 iCloud 或容器不可用。" }
         let fm = FileManager.default
         do {
+            // Reject malformed local history before touching an existing cloud backup.
+            let history = try AllToolsData.recentBackupData()
             try fm.createDirectory(at: dir, withIntermediateDirectories: true)
             var n = 0
             for f in sourceFiles where fm.fileExists(atPath: f.url.path) {
@@ -368,6 +383,14 @@ struct BackupView: View {
                 }
                 n += 1
             }
+            let historyTarget = dir.appendingPathComponent("recent-tools-v2.json")
+            if let history = history {
+                try history.write(to: historyTarget, options: .atomic)
+                n += 1
+            } else if fm.fileExists(atPath: historyTarget.path) {
+                // Do not retain a previous device's history in the new backup.
+                try fm.removeItem(at: historyTarget)
+            }
             guard n > 0 else { return "本地没有可备份的数据文件。" }
             NSUbiquitousKeyValueStore.default.set(Date().timeIntervalSince1970, forKey: "kanyu.lastBackup")
             NSUbiquitousKeyValueStore.default.synchronize()
@@ -381,7 +404,8 @@ struct BackupView: View {
         guard let dir = icloudDir() else { return "未登录 iCloud 或容器不可用。" }
         let fm = FileManager.default
         guard fm.fileExists(atPath: dir.appendingPathComponent("people.json").path)
-            || fm.fileExists(atPath: dir.appendingPathComponent("forecasts.json").path) else {
+            || fm.fileExists(atPath: dir.appendingPathComponent("forecasts.json").path)
+            || fm.fileExists(atPath: dir.appendingPathComponent("recent-tools-v2.json").path) else {
             return "iCloud 里还没有备份文件。"
         }
         do {

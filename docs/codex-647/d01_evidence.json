@@ -1,0 +1,83 @@
+{
+  "kind": "static evidence inventory; not Swift execution",
+  "reviewed_commit": "d41748d6f9042e760fef22a5777309d723bcea72",
+  "production_mru_call_sites": [
+    {
+      "file": "Sources/PeopleModule.swift",
+      "line": 108,
+      "source": "if persistPeople() { AllToolsData.removeRecent(personID: p.id) }"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 193,
+      "source": "static func recordRecent(tool id: String, ownerID: UUID?) {"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 198,
+      "source": "static func recordRecent(person p: Person) {"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 203,
+      "source": "static func removeRecent(personID: UUID) {"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 208,
+      "source": "static func recentEntries(people: [Person], ownerID: UUID?) -> [RecentEntry] {"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 371,
+      "source": "let recents = AllToolsData.recentEntries(people: peopleStore.people, ownerID: peopleStore.currentPerson?.id)"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 436,
+      "source": "AllToolsData.recordRecent(tool: item.id, ownerID: peopleStore.currentPerson?.id)"
+    },
+    {
+      "file": "Sources/AllToolsView.swift",
+      "line": 449,
+      "source": ".simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: item.id, ownerID: peopleStore.currentPerson?.id) })"
+    },
+    {
+      "file": "Sources/KanyuApp.swift",
+      "line": 1878,
+      "source": "let recents = AllToolsData.recentEntries(people: peopleStore.people, ownerID: peopleStore.currentPerson?.id)"
+    },
+    {
+      "file": "Sources/KanyuApp.swift",
+      "line": 1896,
+      "source": ".simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: \"astro\", ownerID: peopleStore.currentPerson?.id) })"
+    },
+    {
+      "file": "Sources/KanyuApp.swift",
+      "line": 1900,
+      "source": ".simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: \"synastry\", ownerID: peopleStore.currentPerson?.id) })"
+    },
+    {
+      "file": "Sources/KanyuApp.swift",
+      "line": 1906,
+      "source": ".simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: \"wealth\", ownerID: peopleStore.currentPerson?.id) })"
+    },
+    {
+      "file": "Sources/KanyuApp.swift",
+      "line": 1910,
+      "source": ".simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: \"ganzhi\", ownerID: peopleStore.currentPerson?.id) })"
+    }
+  ],
+  "backup_contains_mru_reference": false,
+  "existing_xctest_methods": [
+    "testPersonAndGeneralScopesNeverReadLegacyOrEachOther",
+    "testForeignAndMalformedEntriesAreRejectedAndUUIDsNormalized",
+    "testDeduplicationAndSixItemLimit",
+    "testRemovalKeepsOtherScopesAndLegacy"
+  ],
+  "scope_key_literals": [
+    "\"recentTools.v2.person.\"",
+    "\"recentTools.v2.general\"",
+    "\"recentTools.v1\""
+  ]
+}

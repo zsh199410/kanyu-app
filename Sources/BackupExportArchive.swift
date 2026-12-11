@@ -70,7 +70,7 @@ enum BackupExportArchive {
         let directoryAttributes = try fm.attributesOfItem(atPath: directory.path)
         guard (directoryAttributes[.type] as? FileAttributeType) == .typeDirectory else { throw Failure.unsafePayload }
         let names = ["people.json", "forecasts.json", "palm_records.json", "index.json",
-                     "verify-marks-v2.json", "verify-marks-v1-unassigned.json", "verify-marks.json"]
+                     "verify-marks-v2.json", "verify-marks-v1-unassigned.json", "verify-marks.json", "recent-tools-v2.json"]
         var found = false
         for name in names + [BackupIntegrity.manifestName] {
             let attributes: [FileAttributeKey: Any]

@@ -63,13 +63,17 @@ final class PeopleStore: ObservableObject {
     }
     func setCurrentPerson(_ p: Person?) { currentPersonId = p?.id }
     private(set) var loadedSchemaVersion = 0   // 读档时 meta 的版本（无 meta 的旧档为 0）；将来改形状时按此分支迁移
+    private let storageURL: URL?
     private var fileURL: URL {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        storageURL ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("people.json")
     }
-    init() {
+    init(storageURL: URL? = nil) {
+        self.storageURL = storageURL
         load()
-        if let s = UserDefaults.standard.string(forKey: "currentPersonId"),
+        // Injected storage is an independent store; never attach the device's
+        // selected profile to a synthetic or separately managed data file.
+        if storageURL == nil, let s = UserDefaults.standard.string(forKey: "currentPersonId"),
            let id = UUID(uuidString: s),
            people.contains(where: { $0.id == id }) {
             currentPersonId = id
@@ -87,41 +91,95 @@ final class PeopleStore: ObservableObject {
 
     private func persistPeople() -> Bool {
         do {
-            let data = try JSONEncoder().encode(people)
-            try data.write(to: fileURL, options: .atomic)
-            DataProtection.applyComplete(to: fileURL)
-            StoreSchema.writeMeta(for: fileURL, count: people.count)
+            try persistPeopleThrowing()
             return true
         } catch {
             AppErrorCenter.shared.report("人物档案保存失败，刚才的改动可能没存入：请重试，仍失败请先导出备份再联系助手。")
             return false
         }
     }
+    private func persistPeopleThrowing() throws {
+        let data = try JSONEncoder().encode(people)
+        try data.write(to: fileURL, options: .atomic)
+        DataProtection.applyComplete(to: fileURL)
+        StoreSchema.writeMeta(for: fileURL, count: people.count)
+    }
     func upsert(_ p: Person) {
         if let i = people.firstIndex(where: { $0.id == p.id }) { people[i] = p } else { people.append(p) }
         save()
     }
     func remove(_ p: Person) {
+        let original = people
         people.removeAll { $0.id == p.id }
+        // Commit the selection and history changes only after durable deletion.
+        guard persistPeople() else {
+            people = original
+            return
+        }
         if currentPersonId == p.id { currentPersonId = nil }
-        // Purge v2 history only after the deletion is persisted successfully.
-        if persistPeople() { AllToolsData.removeRecent(personID: p.id) }
+        AllToolsData.removeRecent(personID: p.id)
     }
     func exportData() -> Data {
         (try? JSONEncoder().encode(PeopleExport(schemaVersion: StoreSchema.current, people: people))) ?? Data()
     }
+    enum ImportFailure: LocalizedError {
+        case conflictingUUID
+        var errorDescription: String? {
+            "同一 UUID 存在不同内容；请保留原导入文件并核对冲突，勿按姓名猜测归属"
+        }
+    }
+
+    /// Preflight the entire batch before changing memory or disk. UUID equality
+    /// is case independent; names are never used to infer ownership.
+    static func mergedImport(existing: [Person], incoming: [Person]) throws -> [Person] {
+        var byID: [UUID: Person] = [:]
+        for person in existing {
+            if let prior = byID[person.id], prior != person { throw ImportFailure.conflictingUUID }
+            byID[person.id] = person
+        }
+        var staged = existing
+        for person in incoming {
+            if let prior = byID[person.id] {
+                guard prior == person else { throw ImportFailure.conflictingUUID }
+            } else {
+                byID[person.id] = person
+                staged.append(person)
+            }
+        }
+        return staged
+    }
+
     @discardableResult
     func importData(_ data: Data) -> Int {
-        // 先按带版本导出包解，失败再按无版本旧格式（纯数组）解；版本高于当前也照收（v1 形状未变）
-        let list: [Person]?
-        if let wrapped = try? JSONDecoder().decode(PeopleExport.self, from: data) { list = wrapped.people }
-        else { list = try? JSONDecoder().decode([Person].self, from: data) }
-        guard let list = list else { return 0 }
-        var n = 0
-        for p in list where !people.contains(where: { $0.id == p.id }) { people.append(p); n += 1 }
-        if n > 0 { save() }
-        return n
+        do {
+            return try importDataChecked(data)
+        } catch {
+            AppErrorCenter.shared.report("人物导入已停止：\(error.localizedDescription)。本机档案未改动。")
+            return 0
+        }
     }
+
+    /// Throwing entry point lets a surrounding backup transaction roll back
+    /// all stores instead of treating a rejected import as a successful no-op.
+    @discardableResult
+    func importDataChecked(_ data: Data) throws -> Int {
+        let list: [Person]
+        if let wrapped = try? JSONDecoder().decode(PeopleExport.self, from: data) { list = wrapped.people }
+        else { list = try JSONDecoder().decode([Person].self, from: data) }
+        let original = people
+        let staged = try Self.mergedImport(existing: original, incoming: list)
+        let added = staged.count - original.count
+        guard added > 0 else { return 0 }
+        people = staged
+        do {
+            try persistPeopleThrowing()
+        } catch {
+            people = original
+            throw error
+        }
+        return added
+    }
+
 }
 
 struct PeopleView: View {
