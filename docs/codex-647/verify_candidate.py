@@ -14,5 +14,13 @@ contract=json.loads((root/'docs/codex-647/supplemental-source-contract.json').re
 assert hashlib.sha256(original(contract['path'])).hexdigest() == contract['before_sha256']
 assert hashlib.sha256((root/contract['path']).read_bytes()).hexdigest() == contract['after_sha256']
 assert (root/'design/verify_v6.py').read_bytes()==original('design/verify_v6.py')
-assert (root/'project.yml').read_bytes()==original('project.yml')
+# M01 authorized two exact local-package registration additions; all prior settings stay exact.
+expected_project = original('project.yml')
+for before, after in [
+    (b'packages:\n  ZIPFoundation:', b'packages:\n  KanyuPilotKit:\n    path: Packages/KanyuPilotKit\n  ZIPFoundation:'),
+    (b'    dependencies:\n      - package: ZIPFoundation', b'    dependencies:\n      - package: KanyuPilotKit\n      - package: ZIPFoundation')
+]:
+    assert expected_project.count(before) == 1
+    expected_project = expected_project.replace(before, after)
+assert (root/'project.yml').read_bytes() == expected_project
 print('PASS: original 164 contracts preserved, old tests retained, supplemental source bytes, gate and version unchanged')

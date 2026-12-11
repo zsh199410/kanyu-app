@@ -4,6 +4,8 @@ options:
   deploymentTarget:
     iOS: "17.0"
 packages:
+  KanyuPilotKit:
+    path: Packages/KanyuPilotKit
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
     from: "0.9.19"
@@ -25,6 +27,7 @@ targets:
       - Sources
       - Resources
     dependencies:
+      - package: KanyuPilotKit
       - package: ZIPFoundation
       - package: LunarSwift
       - package: mediapipe
