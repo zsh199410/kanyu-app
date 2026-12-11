@@ -132,6 +132,188 @@ enum LocalBaziFactSource {
     }
 }
 
+enum LocalFactScope: String, CaseIterable, Identifiable {
+    case bazi = "八字", ziwei = "紫微", cross = "双术合参", chenggu = "称骨"
+    case qimen = "奇门", meihua = "梅花", yunqi = "五运六气", fengshui = "流年紫白", astro = "星命"
+    var id: String { rawValue }
+    var usesEventTime: Bool { self == .qimen || self == .meihua }
+    var usesYear: Bool { self == .yunqi || self == .fengshui }
+}
+struct LocalFactInput: Equatable {
+    var scope: LocalFactScope = .bazi
+    var eventTime = Date()
+    var year = ""
+    var longitude = ""
+    var latitude = ""
+    var qimenCorrectTime = false
+}
+struct LocalFactRules: Equatable {
+    let baziSect: Int
+    let leapNext: Bool
+    let lateZiNext: Bool
+    static var current: Self {
+        Self(baziSect: AppSettings.baziSect, leapNext: AppSettings.ziweiLeapNext,
+             lateZiNext: AppSettings.ziweiLateZiNext)
+    }
+}
+
+@MainActor
+enum LocalMultiFactSource {
+    private static var beijing: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+        return c
+    }
+    static func coordinate(_ text: String, maximum: Double) -> Double? {
+        guard let v = Double(text.trimmingCharacters(in: .whitespacesAndNewlines)),
+              v.isFinite, (-maximum...maximum).contains(v) else { return nil }
+        return v
+    }
+    static func validClock(_ d: Date, longitude: Double?) -> Bool {
+        guard d.timeIntervalSince1970.isFinite,
+              d >= beijing.date(from: DateComponents(year: 1902, month: 1, day: 1))!,
+              d < beijing.date(from: DateComponents(year: 2099, month: 1, day: 1))!
+        else { return false }
+        // Keep corrected dates inside legacy engines' supported 1901...2099 bounds.
+        let corrected = longitude.map { TrueSolarTime.corrected(clock: d, longitude: $0, calendar: beijing) } ?? d
+        return (1901...2099).contains(beijing.component(.year, from: corrected))
+    }
+    static func snapshot(_ person: Person, input: LocalFactInput) -> LocalAIFactSnapshot? {
+        let rules = LocalFactRules.current
+        let now = Date()
+        var rows: [(String, String, String)] = []
+        var rule = input.scope.rawValue + " · UTC+08:00"
+        func add(_ id: String, _ title: String, _ value: String) {
+            if !value.isEmpty { rows.append((id, title, value)) }
+        }
+        func build() -> LocalAIFactSnapshot? {
+            guard !rows.isEmpty, Set(rows.map { $0.0 }).count == rows.count else { return nil }
+            return LocalAIFactSnapshot(id: UUID(), ownerID: person.id, capturedAt: now,
+                rule: rule, facts: rows.map { LocalAIFact(id: $0.0, title: $0.1, value: $0.2) })
+        }
+
+        // Calendar/event facts belong to the selected record, but are not a personal natal chart.
+        if input.scope.usesYear {
+            guard let year = Int(input.year.trimmingCharacters(in: .whitespacesAndNewlines)),
+                  (1900...2100).contains(year) else { return nil }
+            rule += " · 指定公历年 \(year) · 年度传统分类，非个人诊断/宅盘"
+            if input.scope == .yunqi {
+                let a = YunQiFacts.annual(year: year)
+                add("year", "年干支", a.yearGanZhi)
+                add("yun", "岁运", a.yun + "运" + a.tai)
+                add("sitian", "司天", a.sitian)
+                add("zaiquan", "在泉", a.zaiquan)
+                for i in a.steps.indices {
+                    add("qi_\(i)", a.steps[i], "主气：" + a.zhu[i] + "；客气：" + a.ke[i])
+                }
+            } else {
+                let center = FengshuiEngine.annualStar(year: year)
+                let plate = FengshuiEngine.fly(center: center, forward: true)
+                rule += " · 流年入中顺飞，不含宅向/山向盘"
+                add("center", "流年入中星", "\(center) · " + FengshuiEngine.starNames[center])
+                for (i, palace) in FengshuiEngine.displayPalaces.enumerated() {
+                    if let star = plate[palace], FengshuiEngine.starNames.indices.contains(star) {
+                        add("palace_\(i)", palace + "宫", "\(star) · " + FengshuiEngine.starNames[star])
+                    }
+                }
+            }
+            return build()
+        }
+
+        if input.scope.usesEventTime {
+            let lon = coordinate(input.longitude, maximum: 180)
+            if input.scope == .meihua || input.qimenCorrectTime {
+                guard lon != nil else { return nil }
+            }
+            let usedLon = input.scope == .meihua || input.qimenCorrectTime ? lon : nil
+            guard validClock(input.eventTime, longitude: usedLon) else { return nil }
+            rule += " · 起局：" + DisplayTimeReceipt.beijing(input.eventTime)
+            rule += usedLon.map { " · 经度 \($0)°（校正）" } ?? " · 不校正"
+            if input.scope == .qimen {
+                guard let c = QimenEngine.chart(for: input.eventTime, longitude: usedLon, jigong: .kun2, angan: true) else { return nil }
+                rule += " · 拆补法、恒寄坤二、布暗干 · 八字晚子时 sect \(rules.baziSect)"
+                add("pillars", "起局四柱", c.pillars.joined(separator: " · "))
+                add("ju", "阴阳遁/局数", (c.yang ? "阳遁" : "阴遁") + "\(c.ju)局")
+                add("jieqi", "节气/三元", c.jieqi + " · " + c.sanyuan)
+                add("zhifu", "值符", c.zhiFuStar + " · \(c.zhiFuPalace)宫")
+                add("zhishi", "值使", c.zhiShiDoor + " · \(c.zhiShiPalace)宫")
+                add("xunshou", "旬首/空亡", c.xunShou + " · " + c.kongWang)
+                for (k, p) in c.palaces.sorted(by: { $0.key < $1.key }) {
+                    let fields = [p.diStem, p.tianStem ?? "—", p.star ?? "—", p.door ?? "—", p.god ?? "—"]
+                    add("palace_\(k)", "\(k)宫（地干/天干/星/门/神）", fields.joined(separator: " · "))
+                }
+            } else {
+                guard let longitude = usedLon else { return nil }
+                // Pure engine call, no page action/automatic ForecastStore entry.
+                let c = MeihuaEngine.divinate(clock: input.eventTime, lon: longitude, question: "")
+                rule += " · 梅花年月日时起卦 · 闰月后半归下月"
+                add("ben", "本卦", c.ben.name)
+                add("hu", "互卦", c.hu.name)
+                add("bian", "变卦", c.bian.name)
+                add("moving", "动爻", "\(c.moving)")
+                add("tiyong", "体用关系", c.tiyongLabel)
+                add("shi_ying", "世/应", "\(c.shi) / \(c.ying)")
+                add("lunar", "起卦农历", "\(c.yearBranch)年 \(c.month)月 \(c.day)日 \(c.hourBranch)时")
+            }
+            return build()
+        }
+
+        guard person.birthEpoch.isFinite, ["M", "F"].contains(person.gender),
+              !person.useLongitude || (person.longitude.isFinite && (-180.0...180.0).contains(person.longitude))
+        else { return nil }
+        let lon: Double? = person.useLongitude ? person.longitude : nil
+        guard validClock(person.birthDate, longitude: lon) else { return nil }
+        rule += " · 出生钟表：" + DisplayTimeReceipt.beijing(person.birthDate)
+        if input.scope == .astro {
+            guard let x = coordinate(input.longitude, maximum: 180),
+                  let y = coordinate(input.latitude, maximum: 89.0),
+                  validClock(person.birthDate, longitude: x) else { return nil }
+            let c = AstroEngine.calculate(birthDate: person.birthDate, longitude: x, latitude: y)
+            rule += " · 明确输入经度 \(x)° / 纬度 \(y)° · 原引擎真太阳时/等宫制近似"
+            add("sun", "太阳", c.sunSign.rawValue + String(format: " %.2f°", c.sunDegree))
+            add("moon", "月亮", c.moonSign.rawValue + String(format: " %.2f°", c.moonDegree))
+            add("asc", "上升", c.ascSign.rawValue + String(format: " %.2f°", c.ascDegree))
+            return build()
+        }
+        if input.scope == .bazi { return LocalBaziFactSource.snapshot(person) }
+        rule += lon.map { " · 经度 \($0)°（校正）" } ?? " · 钟表时间"
+        rule += " · 八字晚子时 sect \(rules.baziSect)"
+        if input.scope == .chenggu {
+            let b = BaziEngine.paipan(clock: person.birthDate, gender: person.gender, longitude: lon)
+            guard let c = ChengguEngine.from(chart: b) else { return nil }
+            rule += " · 传统称骨查表，不引用寿命、富贵断语"
+            add("total", "合计（钱）", "\(c.total)")
+            for (i, row) in c.rows.enumerated() {
+                add("weight_\(i)", row.part + "重", row.key + " · \(row.qian)钱")
+            }
+            return build()
+        }
+        let z = ZiweiEngine.chart(clock: person.birthDate, gender: person.gender, longitude: lon)
+        rule += " · 紫微闰月归" + (rules.leapNext ? "下月" : "本月") + " · 晚子时" + (rules.lateZiNext ? "次日" : "当日")
+        guard z.palaces.count == 12, z.palaces.indices.contains(z.mingGong), z.palaces.indices.contains(z.shenGong) else { return nil }
+        if input.scope == .ziwei {
+            add("ming", "命宫", String(ZiweiCore.DZ[z.mingGong]))
+            add("shen", "身宫", String(ZiweiCore.DZ[z.shenGong]))
+            add("ju", "五行局", z.juName)
+            add("lunar", "农历", z.lunarText)
+            for (i,p) in z.palaces.enumerated() {
+                let stars = (p.majors + p.minors).map { $0.star + ($0.mutagen.map { "化" + $0 } ?? "") }
+                add("palace_\(i)", p.name + "宫", p.stem + String(ZiweiCore.DZ[i]) + " · " + stars.joined(separator: "、"))
+            }
+        } else if input.scope == .cross {
+            let b = BaziEngine.paipan(clock: person.birthDate, gender: person.gender, longitude: lon)
+            guard Set(z.palaces.map(\.name)).isSuperset(of: ["官禄","财帛","田宅","夫妻","疾厄"]) else { return nil }
+            rule += " · 合参引擎只取盘面信号，不显示综合断语或健康推断"
+            let vs = BaziZiweiCrossEngine.verdicts(bazi: b, ziwei: z)
+            for (i,v) in vs.enumerated() where v.title != "健康" {
+                add("cross_bazi_\(i)", v.title + "·八字信号", v.bazi)
+                add("cross_ziwei_\(i)", v.title + "·紫微信号", v.ziwei)
+            }
+        } else { return nil }
+        return build()
+    }
+}
+
 @MainActor
 final class LocalAskController: ObservableObject {
     static let shared = LocalAskController()
@@ -196,6 +378,12 @@ final class LocalAskController: ObservableObject {
         notice = "已清除当前人物的新版本地历史。"
     }
 
+    func inputsChanged() {
+        cancel()
+        result = nil
+        notice = ""
+    }
+
     private func reloadHistory() {
         history = []
         guard let id = selectedID else { return }
@@ -203,17 +391,17 @@ final class LocalAskController: ObservableObject {
         catch { notice = "历史文件无法读取，原数据已保留；不会自动覆盖。" }
     }
 
-    func submit(peopleStore: PeopleStore, provider: (any LocalAIProvider)? = nil) {
+    func submit(peopleStore: PeopleStore, input: LocalFactInput = LocalFactInput(), provider: (any LocalAIProvider)? = nil) {
         guard !busy else { return }
         let provider = provider ?? AppleLocalAIProvider()
         guard let id = selectedID, let person = peopleStore.people.first(where: { $0.id == id }),
-              let snapshot = LocalBaziFactSource.snapshot(person) else {
-            notice = "请选择有效人物档案；本试点仅支持 1900–2100 年的八字盘面。"
+              let snapshot = LocalMultiFactSource.snapshot(person, input: input) else {
+            notice = "资料或所选口径无效。请核对人物、年份（1900–2100）、起局/出生时间（1902–2098）及必需经纬度。"
             return
         }
         let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard (2...200).contains(q.count) else { notice = "问题须为 2–200 字。"; return }
-        let sect = AppSettings.baziSect
+        let rules = LocalFactRules.current
         selectedPerson = person
         notice = ""
         result = nil
@@ -246,7 +434,7 @@ final class LocalAskController: ObservableObject {
             }
             guard !Task.isCancelled, self.gate.accepts(ticket), self.selectedID == id,
                   peopleStore?.people.first(where: { $0.id == id }) == person,
-                  AppSettings.baziSect == sect, self.enabled == useModel else { return }
+                  LocalFactRules.current == rules, self.enabled == useModel else { return }
             let record = LocalAIHistoryRecord(id: ticket.id, ownerID: id, question: q,
                 facts: chosen, capturedAt: snapshot.capturedAt, rule: snapshot.rule, source: source)
             self.result = record
@@ -267,6 +455,7 @@ struct AskView: View {
     @StateObject private var controller = LocalAskController.shared
     @State private var showClear = false
     @State private var clearOwner: UUID?
+    @State private var input = LocalFactInput()
 
     private var selection: Binding<UUID?> {
         Binding(get: { controller.selectedID }, set: { id in
@@ -279,7 +468,7 @@ struct AskView: View {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("本地智能问答").font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
-                    Text("本地试点 · 八字事实筛选").font(.subheadline).foregroundStyle(Ky.sub)
+                    Text("本地试点 · 九类原生事实筛选").font(.subheadline).foregroundStyle(Ky.sub)
                     Toggle("启用端侧 AI", isOn: $controller.enabled)
                     Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用" : "Apple Intelligence 暂不可用", systemImage: "cpu")
                         .font(.callout).foregroundStyle(Ky.sub)
@@ -290,6 +479,36 @@ struct AskView: View {
                     Text("请选择人物").tag(nil as UUID?)
                     ForEach(peopleStore.people) { p in Text(p.name).tag(Optional(p.id)) }
                 }.pickerStyle(.menu)
+                VStack(alignment: .leading, spacing: 8) {
+                    Picker("事实来源", selection: $input.scope) {
+                        ForEach(LocalFactScope.allCases) { scope in Text(scope.rawValue).tag(scope) }
+                    }
+                    .pickerStyle(.menu)
+                    if input.scope.usesYear {
+                        TextField("公历年份（1900–2100）", text: $input.year).keyboardType(.numberPad)
+                        Text("年度传统分类，人物仅作为记录归属。").font(.caption).foregroundStyle(Ky.sub)
+                    }
+                    if input.scope.usesEventTime {
+                        DatePicker("起局钟表时间（北京）", selection: $input.eventTime)
+                            .environment(\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)
+                        if input.scope == .qimen {
+                            Toggle("真太阳时校正", isOn: $input.qimenCorrectTime)
+                            Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。").font(.caption).foregroundStyle(Ky.sub)
+                        }
+                    }
+                    if input.scope == .astro || input.scope == .meihua || (input.scope == .qimen && input.qimenCorrectTime) {
+                        TextField("明确输入经度（东正西负）", text: $input.longitude)
+                            .keyboardType(.numbersAndPunctuation)
+                    }
+                    if input.scope == .astro {
+                        TextField("明确输入纬度（北正南负）", text: $input.latitude)
+                            .keyboardType(.numbersAndPunctuation)
+                        Text("沿用原星命近似算法，明确输入经纬度，不使用地点默认值。").font(.caption).foregroundStyle(Ky.sub)
+                    }
+                }
+                .textFieldStyle(.roundedBorder)
+                .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 14))
+                .disabled(controller.busy)
                 Text("模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。")
                     .font(.caption).foregroundStyle(Ky.sub)
                 TextField("例如：四柱与日主是什么", text: $controller.question)
@@ -297,7 +516,7 @@ struct AskView: View {
                     .disabled(controller.busy)
                 HStack {
                     Button {
-                        controller.submit(peopleStore: peopleStore)
+                        controller.submit(peopleStore: peopleStore, input: input)
                     } label: {
                         Label(controller.enabled ? "筛选盘面事实" : "查看本机盘面", systemImage: "sparkles")
                     }
@@ -340,6 +559,7 @@ struct AskView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { controller.reconcile(peopleStore.people) }
         .onChange(of: peopleStore.people) { _, people in controller.reconcile(people) }
+        .onChange(of: input) { _, _ in controller.inputsChanged() }
         .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel() } }
         .onDisappear { controller.cancel() }
     }

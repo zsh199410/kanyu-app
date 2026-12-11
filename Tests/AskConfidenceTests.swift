@@ -78,3 +78,44 @@ final class LocalAIContractTests: XCTestCase {
         XCTAssertEqual(defaults.data(forKey: LocalAIHistory.legacyKey), old)
     }
 }
+
+final class LocalMultiFactSourceTests: XCTestCase {
+    @MainActor
+    func testAnnualFactsAndExplicitCoordinateBoundaries() throws {
+        let p = Person(name: "合成样本", birthEpoch: 1_000_000_000, useLongitude: false)
+        var input = LocalFactInput()
+        input.scope = .fengshui
+        input.year = "2026"
+        let f = try XCTUnwrap(LocalMultiFactSource.snapshot(p, input: input))
+        XCTAssertEqual(f.ownerID, p.id)
+        XCTAssertEqual(f.facts.first(where: { $0.id == "center" })?.value, "1 · 一白")
+        XCTAssertEqual(f.facts.count, 10)
+        input.scope = .yunqi
+        let y = try XCTUnwrap(LocalMultiFactSource.snapshot(p, input: input))
+        XCTAssertEqual(y.facts.count, 10)
+        XCTAssertEqual(y.facts.first(where: { $0.id == "sitian" })?.value, YunQiFacts.annual(year: 2026).sitian)
+        input.year = "2101"
+        XCTAssertNil(LocalMultiFactSource.snapshot(p, input: input))
+        input.scope = .astro
+        XCTAssertNil(LocalMultiFactSource.snapshot(p, input: input))
+        XCTAssertNil(LocalMultiFactSource.coordinate("nan", maximum: 180))
+        XCTAssertNil(LocalMultiFactSource.coordinate("181", maximum: 180))
+        XCTAssertEqual(LocalMultiFactSource.coordinate("-180", maximum: 180), -180)
+    }
+
+    @MainActor
+    func testBirthAndEventSourcesUseUniqueFactIDs() throws {
+        let p = Person(name: "合成样本", birthEpoch: 1_000_000_000, useLongitude: false)
+        var input = LocalFactInput()
+        input.eventTime = Date(timeIntervalSince1970: 1_700_000_000)
+        input.longitude = "120"
+        input.latitude = "30"
+        for scope in [LocalFactScope.bazi, .ziwei, .cross, .chenggu, .qimen, .meihua, .astro] {
+            input.scope = scope
+            let s = try XCTUnwrap(LocalMultiFactSource.snapshot(p, input: input), scope.rawValue)
+            XCTAssertEqual(s.ownerID, p.id)
+            XCTAssertFalse(s.facts.isEmpty)
+            XCTAssertEqual(Set(s.facts.map(\.id)).count, s.facts.count)
+        }
+    }
+}

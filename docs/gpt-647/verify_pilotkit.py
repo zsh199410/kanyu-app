@@ -18,6 +18,8 @@ assert (root/'Sources/DisplayTimeReceipt.swift').read_text()=="// M01: compatibi
 assert (root/'Sources/TrueSolarTime.swift').read_text()=="// M01: compatibility facade; unchanged calculation is implemented in KanyuPilotKit.\nimport KanyuPilotKit\n\ntypealias TrueSolarTime = KanyuPilotKit.TrueSolarTime\n"
 before=json.loads(at(base,'design/ui-patches-v6.json'))
 after=json.loads((root/'design/ui-patches-v6.json').read_text())
-assert len(before)==182 and len(after)==185 and after[:182]==before
+assert len(before)==182 and after[:182]==before
+pilot=json.loads(at('c475d26db5e706dc0182a9b0c5d342355b13b2b8','design/ui-patches-v6.json'))
+assert len(pilot)==185 and after[:185]==pilot and len(after)==201
 assert (root/'design/verify_v6.py').read_bytes()==at(base,'design/verify_v6.py')
 print('PASS: exact pilotkit blobs, frozen time formulas, facades and prior contracts')
