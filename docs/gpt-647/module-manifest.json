@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "kanyu-pilot-kit",
+      "status": "candidate",
+      "version": "0.1.0",
+      "path": "Packages/KanyuPilotKit",
+      "product": "KanyuPilotKit",
+      "platform": "iOS 17+",
+      "entrypoints": [
+        "TrueSolarTime",
+        "DisplayTimeReceipt",
+        "ToolHelpContentView"
+      ],
+      "dependencies": [],
+      "files": {
+        "Package.swift": "95c9218e4471a56c8ac2d0117617d8ce43041cf8",
+        "Sources/KanyuPilotKit/DisplayTimeReceipt.swift": "e69ffe37a7abe0b08e2d4af3c8db2052ec9a70fd",
+        "Sources/KanyuPilotKit/TrueSolarTime.swift": "c67fdba5eec4696d8214affdeeb142410b824234",
+        "Sources/KanyuPilotKit/ToolHelpContentView.swift": "7ab6df58f071e6ea02067702f53720005a3e3a59",
+        "Tests/KanyuPilotKitTests/TimeParityTests.swift": "d7b07d03ccdcb8b92064a3fa4fbc5560c9fe78d9"
+      },
+      "sourceBaseline": "65a10210bb2a291dabb9ac8b12bde0c8c75a9565",
+      "rollback": "revert the M01 candidate commit as a unit"
+    }
+  ]
+}

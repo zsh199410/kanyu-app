@@ -1,0 +1,23 @@
+import json, subprocess
+from pathlib import Path
+root=Path(__file__).resolve().parents[2]
+def at(commit,path):
+    return subprocess.check_output(['git','show',commit+':'+path],cwd=root)
+base='65a10210bb2a291dabb9ac8b12bde0c8c75a9565'
+manifest=json.loads((root/'docs/gpt-647/module-manifest.json').read_text())
+module=manifest['modules'][0]
+assert module['path']=='Packages/KanyuPilotKit' and module['dependencies']==[]
+for path,sha in {"Package.swift":"95c9218e4471a56c8ac2d0117617d8ce43041cf8","Sources/KanyuPilotKit/DisplayTimeReceipt.swift":"e69ffe37a7abe0b08e2d4af3c8db2052ec9a70fd","Sources/KanyuPilotKit/TrueSolarTime.swift":"c67fdba5eec4696d8214affdeeb142410b824234","Sources/KanyuPilotKit/ToolHelpContentView.swift":"7ab6df58f071e6ea02067702f53720005a3e3a59","Tests/KanyuPilotKitTests/TimeParityTests.swift":"d7b07d03ccdcb8b92064a3fa4fbc5560c9fe78d9"}.items():
+    full=module['path']+'/'+path
+    assert module['files'][path]==sha
+    assert subprocess.check_output(['git','hash-object',full],cwd=root,text=True).strip()==sha, full
+for name in ['TrueSolarTime','DisplayTimeReceipt']:
+    new=(root/('Packages/KanyuPilotKit/Sources/KanyuPilotKit/'+name+'.swift')).read_bytes()
+    assert new.replace(b'public enum ',b'enum ').replace(b'public static func ',b'static func ')==at(base,'Sources/'+name+'.swift'), name
+assert (root/'Sources/DisplayTimeReceipt.swift').read_text()=="// M01: compatibility facade; unchanged Beijing display receipt is in KanyuPilotKit.\nimport KanyuPilotKit\n\ntypealias DisplayTimeReceipt = KanyuPilotKit.DisplayTimeReceipt\n"
+assert (root/'Sources/TrueSolarTime.swift').read_text()=="// M01: compatibility facade; unchanged calculation is implemented in KanyuPilotKit.\nimport KanyuPilotKit\n\ntypealias TrueSolarTime = KanyuPilotKit.TrueSolarTime\n"
+before=json.loads(at(base,'design/ui-patches-v6.json'))
+after=json.loads((root/'design/ui-patches-v6.json').read_text())
+assert len(before)==182 and len(after)==185 and after[:182]==before
+assert (root/'design/verify_v6.py').read_bytes()==at(base,'design/verify_v6.py')
+print('PASS: exact pilotkit blobs, frozen time formulas, facades and prior contracts')
