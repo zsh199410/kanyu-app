@@ -118,6 +118,7 @@ final class PeopleStore: ObservableObject {
         }
         if currentPersonId == p.id { currentPersonId = nil }
         AllToolsData.removeRecent(personID: p.id)
+        if storageURL == nil { LocalAskController.shared.personRemoved(p.id) }
     }
     func exportData() -> Data {
         (try? JSONEncoder().encode(PeopleExport(schemaVersion: StoreSchema.current, people: people))) ?? Data()

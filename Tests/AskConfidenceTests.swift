@@ -30,3 +30,51 @@ final class AskConfidenceTests: XCTestCase {
         XCTAssertEqual(try response(confidence: "中").confidenceLabel, "中")
     }
 }
+
+final class LocalAIContractTests: XCTestCase {
+    func testSelectionIsOnlyOriginalWhitelistedFacts() {
+        let f = LocalAIFact(id: "p", title: "四柱", value: "甲子")
+        XCTAssertEqual(LocalAISelection.validate("[\"p\"]", facts: [f]), [f])
+        XCTAssertEqual(LocalAISelection.validate("[]", facts: [f]), [])
+        XCTAssertNil(LocalAISelection.validate("[\"other\"]", facts: [f]))
+        XCTAssertNil(LocalAISelection.validate("[\"p\",\"p\"]", facts: [f]))
+        XCTAssertNil(LocalAISelection.validate("预测断语", facts: [f]))
+        XCTAssertNil(LocalAISelection.validate("[\"p\"] trailing", facts: [f]))
+    }
+    func testRequestGateRejectsABAAndStaleCompletion() {
+        let a = UUID(), b = UUID()
+        var gate = LocalAIRequestGate()
+        let t1 = gate.begin(ownerID: a, snapshotID: UUID())
+        let t2 = gate.begin(ownerID: b, snapshotID: UUID())
+        let t3 = gate.begin(ownerID: a, snapshotID: UUID())
+        XCTAssertFalse(gate.accepts(t1)); XCTAssertFalse(gate.accepts(t2))
+        gate.finish(t1)
+        XCTAssertTrue(gate.accepts(t3))
+        gate.invalidate(ownerID: b)
+        XCTAssertTrue(gate.accepts(t3))
+        gate.invalidate(ownerID: a)
+        XCTAssertFalse(gate.accepts(t3))
+    }
+    func testHistoryScopeLegacyAndCorruption() throws {
+        let suite = "LocalAIContractTests." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let history = LocalAIHistory(defaults: defaults)
+        let a = UUID(), b = UUID()
+        let old = Data("legacy".utf8)
+        defaults.set(old, forKey: LocalAIHistory.legacyKey)
+        let record = LocalAIHistoryRecord(id: UUID(), ownerID: a, question: "四柱", facts: [],
+                                          capturedAt: Date(), rule: "test", source: "facts")
+        try history.append(record, ownerID: a)
+        try history.append(record, ownerID: a)
+        XCTAssertEqual(try history.read(a), [record])
+        XCTAssertTrue(try history.read(b).isEmpty)
+        XCTAssertThrowsError(try history.append(record, ownerID: b))
+        defaults.set("bad", forKey: LocalAIHistory.key(a))
+        XCTAssertThrowsError(try history.append(record, ownerID: a))
+        XCTAssertEqual(defaults.string(forKey: LocalAIHistory.key(a)), "bad")
+        history.clear(a)
+        XCTAssertTrue(try history.read(a).isEmpty)
+        XCTAssertEqual(defaults.data(forKey: LocalAIHistory.legacyKey), old)
+    }
+}
