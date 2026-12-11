@@ -1875,7 +1875,7 @@ struct HomePageView: View {
     private var recentToolsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             KySectionTitle(title: "最近使用", trailing: "最近打开的人物与工具")
-            let recents = AllToolsData.recentEntries(people: peopleStore.people)
+            let recents = AllToolsData.recentEntries(people: peopleStore.people, ownerID: peopleStore.currentPerson?.id)
             if recents.isEmpty {
                 Text("打开任意工具或人物后，这里会显示最近使用，方便一键回到上次的盘。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
@@ -1893,21 +1893,21 @@ struct HomePageView: View {
                     NavigationLink { if let item = AllToolsData.item(for: "astro") { ContextualToolDestination(item: item) } } label: {
                         compactBentoTile("sparkles", "星命合参", "八字 × 西洋星盘 · 双术印证", Ky.gold)
                     }.buttonStyle(.plain)
-                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "astro") })
+                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "astro", ownerID: peopleStore.currentPerson?.id) })
                     NavigationLink { SynastryView() } label: {
                         compactBentoTile("heart.circle.fill", "合盘合婚", "合婚四看 · 喜用互补", Ky.cinnabar)
                     }.buttonStyle(.plain)
-                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "synastry") })
+                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "synastry", ownerID: peopleStore.currentPerson?.id) })
                 }
                 HStack(spacing: 10) {
                     NavigationLink { WealthView() } label: {
                         compactBentoTile("yensign.circle.fill", "八字论财", "财星 · 财库 · 财运大运", Ky.gold)
                     }.buttonStyle(.plain)
-                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "wealth") })
+                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "wealth", ownerID: peopleStore.currentPerson?.id) })
                     NavigationLink { GanZhiLookupView() } label: {
                         compactBentoTile("magnifyingglass.circle.fill", "干支反查", "由四柱反推公历生辰", Ky.qingdai)
                     }.buttonStyle(.plain)
-                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "ganzhi") })
+                        .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: "ganzhi", ownerID: peopleStore.currentPerson?.id) })
                 }
             }
         }

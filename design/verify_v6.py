@@ -45,6 +45,17 @@ def refine_home_v6(text):
     before = '            RootTabView()\n'
     assert text.count(before) == 1, "QA host anchor drift"
     text = text.replace(before, '            RootTabView()\n                .modifier(V6ExportQAHost())\n')
+    # D01: exact, reviewed UUID scope call sites; keep all other App bytes protected.
+    recent_scope_changes = [
+        ("AllToolsData.recentEntries(people: peopleStore.people)", "AllToolsData.recentEntries(people: peopleStore.people, ownerID: peopleStore.currentPerson?.id)"),
+        ("AllToolsData.recordRecent(tool: \"astro\")", "AllToolsData.recordRecent(tool: \"astro\", ownerID: peopleStore.currentPerson?.id)"),
+        ("AllToolsData.recordRecent(tool: \"synastry\")", "AllToolsData.recordRecent(tool: \"synastry\", ownerID: peopleStore.currentPerson?.id)"),
+        ("AllToolsData.recordRecent(tool: \"wealth\")", "AllToolsData.recordRecent(tool: \"wealth\", ownerID: peopleStore.currentPerson?.id)"),
+        ("AllToolsData.recordRecent(tool: \"ganzhi\")", "AllToolsData.recordRecent(tool: \"ganzhi\", ownerID: peopleStore.currentPerson?.id)"),
+    ]
+    for before, after in recent_scope_changes:
+        assert text.count(before) == 1, "D01 recent scope anchor drift"
+        text = text.replace(before, after)
     return text
 
 def home_layout_v6(text):
@@ -158,7 +169,7 @@ for name,a,b in pairs:
     value = ratio(a,b)
     assert value>=4.5, (name,value)
     lines.append(f'| {name} | {value:.2f}:1 |')
-lines += ['', '已核对：排盘引擎保持冻结；其他变更仅限精确合同登记的 UI、导出与备份修复；Tests/UITests/Resources 文件与基线逐字节相同；Swift/JSON/Web 主要语义色一致；海报几何预算通过。',
+lines += ['', '已核对：排盘引擎保持冻结；其他变更仅限精确合同登记的 UI、导出、备份与 D01 人物隔离修复；Tests/UITests/Resources 文件清单保持不变，内容须匹配已登记精确合同；Swift/JSON/Web 主要语义色一致；海报几何预算通过。',
           '此结果不是 Xcode 编译、截图、VoiceOver 或真机性能验收。']
 (ROOT/'docs/design-v6/STATIC-VERIFICATION.md').write_text('\n'.join(lines)+'\n')
 print('PASS: protected files, reviewed exact diff, Swift/CSS palette parity, text contrast pairs and export geometry')

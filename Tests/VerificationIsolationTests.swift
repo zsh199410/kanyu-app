@@ -41,3 +41,78 @@ final class VerificationIsolationTests: XCTestCase {
         XCTAssertNil(defaults.dictionary(forKey: VerifyStore.key))
     }
 }
+
+final class RecentToolHistoryIsolationTests: XCTestCase {
+    private let a = UUID(uuidString: "aaaaaaaa-0000-4000-8000-000000000001")!
+    private let b = UUID(uuidString: "bbbbbbbb-0000-4000-8000-000000000002")!
+    private let ids: Set<String> = ["astro", "wealth", "ask", "yearly", "interpret", "compass", "poster", "reportcenter"]
+
+    private func withStore(_ body: (UserDefaults, RecentToolHistory) -> Void) {
+        let suite = "RecentToolHistoryIsolationTests." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        body(defaults, RecentToolHistory(defaults: defaults, knownToolIDs: ids))
+    }
+
+    func testPersonAndGeneralScopesNeverReadLegacyOrEachOther() {
+        withStore { defaults, history in
+            defaults.set(["wealth", "astro"], forKey: "recentTools.v1")
+            XCTAssertTrue(history.entries(ownerID: a).isEmpty)
+            XCTAssertTrue(history.entries(ownerID: b).isEmpty)
+            XCTAssertTrue(history.entries(ownerID: nil).isEmpty)
+            history.record("astro", ownerID: a)
+            history.record("wealth", ownerID: b)
+            history.record("ask", ownerID: nil)
+            XCTAssertEqual(history.entries(ownerID: a), ["astro"])
+            XCTAssertEqual(history.entries(ownerID: b), ["wealth"])
+            XCTAssertEqual(history.entries(ownerID: nil), ["ask"])
+            XCTAssertEqual(defaults.stringArray(forKey: "recentTools.v1"), ["wealth", "astro"])
+            XCTAssertEqual(RecentToolHistory(defaults: defaults, knownToolIDs: ids).entries(ownerID: a), ["astro"])
+        }
+    }
+
+    func testForeignAndMalformedEntriesAreRejectedAndUUIDsNormalized() {
+        withStore { defaults, history in
+            history.record("person:" + b.uuidString, ownerID: a)
+            history.record("person:" + a.uuidString, ownerID: nil)
+            history.record("unknown", ownerID: a)
+            XCTAssertTrue(history.entries(ownerID: a).isEmpty)
+            XCTAssertTrue(history.entries(ownerID: nil).isEmpty)
+            defaults.set(["person:" + b.uuidString, "unknown", "astro", "astro",
+                          "person:" + a.uuidString.lowercased(), "person:" + a.uuidString],
+                         forKey: RecentToolHistory.key(ownerID: a))
+            XCTAssertEqual(history.entries(ownerID: a), ["astro", "person:" + a.uuidString])
+            history.record("person:" + a.uuidString.lowercased(), ownerID: a)
+            XCTAssertEqual(history.entries(ownerID: a), ["person:" + a.uuidString, "astro"])
+            defaults.set("wrong-type", forKey: RecentToolHistory.key(ownerID: b))
+            XCTAssertTrue(history.entries(ownerID: b).isEmpty)
+            history.record("wealth", ownerID: b)
+            XCTAssertEqual(history.entries(ownerID: b), ["wealth"])
+        }
+    }
+
+    func testDeduplicationAndSixItemLimit() {
+        withStore { _, history in
+            for id in ["astro", "wealth", "ask", "yearly", "interpret", "compass", "poster"] {
+                history.record(id, ownerID: a)
+            }
+            XCTAssertEqual(history.entries(ownerID: a), ["poster", "compass", "interpret", "yearly", "ask", "wealth"])
+            history.record("ask", ownerID: a)
+            XCTAssertEqual(history.entries(ownerID: a), ["ask", "poster", "compass", "interpret", "yearly", "wealth"])
+        }
+    }
+
+    func testRemovalKeepsOtherScopesAndLegacy() {
+        withStore { defaults, history in
+            defaults.set(["ask"], forKey: "recentTools.v1")
+            history.record("astro", ownerID: a)
+            history.record("wealth", ownerID: b)
+            history.record("poster", ownerID: nil)
+            history.remove(personID: b)
+            XCTAssertTrue(history.entries(ownerID: b).isEmpty)
+            XCTAssertEqual(history.entries(ownerID: a), ["astro"])
+            XCTAssertEqual(history.entries(ownerID: nil), ["poster"])
+            XCTAssertEqual(defaults.stringArray(forKey: "recentTools.v1"), ["ask"])
+        }
+    }
+}
