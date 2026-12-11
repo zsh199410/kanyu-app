@@ -298,6 +298,7 @@ struct AllToolsData {
 
 // MARK: - 工具目标页（HomePageView 最近使用共用；风水勘察走切 Tab，不进此 switch）
 
+@MainActor
 @ViewBuilder
 func toolDestination(for item: ToolItem, person: Person, chart: BaziChart) -> some View {
     switch item.id {

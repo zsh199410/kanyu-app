@@ -1,0 +1,3 @@
+# Unified CI repair 01
+Run 48791363925 / job 150004995337 failed during Swift compilation at AllToolsView.swift:361: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context. Before failure: original and supplemental gates, standalone package tests (2/2), XcodeGen passed. No iOS test execution, device build, PDF/poster validation or IPA.
+Fix: isolate the shared toolDestination function to @MainActor; existing AskView isolation remains. One exact contract appended, all previous 215 entries unchanged; historical replay verified byte-for-byte. No test skip or relaxed gate. Follow-up non-publishing CI required. Qwen remains outside this fix.

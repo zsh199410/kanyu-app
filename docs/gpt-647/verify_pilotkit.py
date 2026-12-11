@@ -22,6 +22,8 @@ assert len(before)==182 and after[:182]==before
 pilot=json.loads(at('c475d26db5e706dc0182a9b0c5d342355b13b2b8','design/ui-patches-v6.json'))
 assert len(pilot)==185 and after[:185]==pilot
 nine=json.loads(at('51e8896a4823bae33a38c0b276715f09b064fe98','design/ui-patches-v6.json'))
-assert len(nine)==201 and after[:201]==nine and len(after)==215
+assert len(nine)==201 and after[:201]==nine
+unified=json.loads(at('dd30a8bb76aa2e4759cf3720c283026b8ebd99fa','design/ui-patches-v6.json'))
+assert len(unified)==215 and after[:215]==unified and len(after)==216
 assert (root/'design/verify_v6.py').read_bytes()==at(base,'design/verify_v6.py')
 print('PASS: exact pilotkit blobs, frozen time formulas, facades and prior contracts')
