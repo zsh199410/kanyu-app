@@ -1,4 +1,5 @@
 import SwiftUI
+import Foundation
 
 struct ContextualToolDestination: View {
     let item: ToolItem
@@ -44,7 +45,7 @@ struct ContextualToolDestination: View {
 
 // 全部工具二级页（UI 2.0 P0 新建，2026-11-08）：收纳审计 §3.2 的全部专项工具，零删除。
 // 分组：排盘／历法择吉／知识库／工具；含搜索（KySearchBar）与分类（KyFilterBar）。
-// 「最近使用」读 UserDefaults 键 "recentTools.v1"（人物／工具 id 列表，见 AllToolsData）。
+// 「最近使用」按当前人物 UUID 分键；未选人物使用独立通用作用域。旧 v1 保留，不自动归属。
 
 // MARK: - 工具清单数据（HomePageView 06 层共用）
 
@@ -79,9 +80,52 @@ enum RecentEntry: Identifiable {
     }
 }
 
+// D01: storage is scoped by UUID, not display name or the legacy global list.
+// Callers serialize mutations on the main actor. Tests use an isolated suite.
+struct RecentToolHistory {
+    let defaults: UserDefaults
+    let knownToolIDs: Set<String>
+    static let limit = 6
+
+    static func key(ownerID: UUID?) -> String {
+        if let ownerID = ownerID {
+            return "recentTools.v2.person." + ownerID.uuidString.lowercased()
+        }
+        return "recentTools.v2.general"
+    }
+
+    private func normalized(_ entry: String, ownerID: UUID?) -> String? {
+        if knownToolIDs.contains(entry) { return entry }
+        guard entry.hasPrefix("person:"), let ownerID = ownerID,
+              let id = UUID(uuidString: String(entry.dropFirst("person:".count))),
+              id == ownerID else { return nil }
+        return "person:" + id.uuidString
+    }
+
+    func entries(ownerID: UUID?) -> [String] {
+        let stored = defaults.stringArray(forKey: Self.key(ownerID: ownerID)) ?? []
+        var seen = Set<String>()
+        return Array(stored.compactMap { normalized($0, ownerID: ownerID) }
+            .filter { seen.insert($0).inserted }.prefix(Self.limit))
+    }
+
+    func record(_ entry: String, ownerID: UUID?) {
+        guard let entry = normalized(entry, ownerID: ownerID) else { return }
+        var list = entries(ownerID: ownerID)
+        list.removeAll { $0 == entry }
+        list.insert(entry, at: 0)
+        defaults.set(Array(list.prefix(Self.limit)), forKey: Self.key(ownerID: ownerID))
+    }
+
+    func remove(personID: UUID) {
+        defaults.removeObject(forKey: Self.key(ownerID: personID))
+    }
+}
+
 struct AllToolsData {
+    // v1 belongs to an unknown owner; retain it unchanged for legacy rollback.
     static let recentKey = "recentTools.v1"
-    static let recentLimit = 6
+    static let recentLimit = RecentToolHistory.limit
 
     static let allItems: [ToolItem] = [
         ToolItem(id: "learning", title: "白话使用指南", desc: "七大主题 · 操作步骤 · 术语解释", icon: "book.closed.fill", color: Ky.qingdai, group: .knowledge),
@@ -139,36 +183,41 @@ struct AllToolsData {
         allItems.first(where: { $0.id == id })
     }
 
-    /// 记一次最近使用（工具 id 或 "person:<uuid>"，去重后置顶，上限 6 条）
-    static func recordRecent(tool id: String) {
-        var list: [String] = []
-        if let stored = UserDefaults.standard.stringArray(forKey: recentKey) { list = stored }
-        list.removeAll(where: { $0 == id })
-        list.insert(id, at: 0)
-        if list.count > recentLimit { list = Array(list.prefix(recentLimit)) }
-        UserDefaults.standard.set(list, forKey: recentKey)
+    @MainActor
+    private static func historyStore() -> RecentToolHistory {
+        RecentToolHistory(defaults: .standard, knownToolIDs: Set(allItems.map(\.id)))
     }
 
+    /// The owner must be captured from the actual tool-navigation context.
+    @MainActor
+    static func recordRecent(tool id: String, ownerID: UUID?) {
+        historyStore().record(id, ownerID: ownerID)
+    }
+
+    @MainActor
     static func recordRecent(person p: Person) {
-        recordRecent(tool: "person:" + p.id.uuidString)
+        historyStore().record("person:" + p.id.uuidString, ownerID: p.id)
     }
 
-    /// 最近使用条目（按记录顺序；人物 id 解析不到档案时跳过）
-    static func recentEntries(people: [Person]) -> [RecentEntry] {
-        var out: [RecentEntry] = []
-        if let stored = UserDefaults.standard.stringArray(forKey: recentKey) {
-            for key in stored {
-                if key.hasPrefix("person:") {
-                    let idString = String(key.dropFirst("person:".count))
-                    if let id = UUID(uuidString: idString), let p = people.first(where: { $0.id == id }) {
-                        out.append(.person(p))
-                    }
-                } else if let item = item(for: key) {
-                    out.append(.tool(item))
-                }
-            }
+    @MainActor
+    static func removeRecent(personID: UUID) {
+        historyStore().remove(personID: personID)
+    }
+
+    @MainActor
+    static func recentEntries(people: [Person], ownerID: UUID?) -> [RecentEntry] {
+        if let ownerID = ownerID, !people.contains(where: { $0.id == ownerID }) {
+            return []
         }
-        return out
+        return historyStore().entries(ownerID: ownerID).compactMap { key in
+            if key.hasPrefix("person:"),
+               let id = UUID(uuidString: String(key.dropFirst("person:".count))),
+               let person = people.first(where: { $0.id == id }) {
+                return .person(person)
+            }
+            if let tool = item(for: key) { return .tool(tool) }
+            return nil
+        }
     }
 }
 
@@ -319,7 +368,7 @@ struct AllToolsView: View {
 
     @ViewBuilder
     private var recentSection: some View {
-        let recents = AllToolsData.recentEntries(people: peopleStore.people)
+        let recents = AllToolsData.recentEntries(people: peopleStore.people, ownerID: peopleStore.currentPerson?.id)
         if !recents.isEmpty {
             KySectionTitle(title: "最近使用", trailing: "最近打开的人物与工具")
             ScrollView(.horizontal, showsIndicators: false) {
@@ -384,7 +433,7 @@ struct AllToolsView: View {
     private func toolRow(_ item: ToolItem) -> some View {
         if item.id == "workbench" {
             Button {
-                AllToolsData.recordRecent(tool: item.id)
+                AllToolsData.recordRecent(tool: item.id, ownerID: peopleStore.currentPerson?.id)
                 selectedTab = 4
             } label: {
                 rowLabel(item)
@@ -397,7 +446,7 @@ struct AllToolsView: View {
                 rowLabel(item)
             }
             .buttonStyle(.plain)
-            .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: item.id) })
+            .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: item.id, ownerID: peopleStore.currentPerson?.id) })
         }
     }
 

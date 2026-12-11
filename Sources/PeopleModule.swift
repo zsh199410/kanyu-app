@@ -83,14 +83,18 @@ final class PeopleStore: ObservableObject {
             try? FileManager.default.copyItem(at: fileURL, to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json"))
         }
     }
-    func save() {
+    func save() { _ = persistPeople() }
+
+    private func persistPeople() -> Bool {
         do {
             let data = try JSONEncoder().encode(people)
             try data.write(to: fileURL, options: .atomic)
             DataProtection.applyComplete(to: fileURL)
             StoreSchema.writeMeta(for: fileURL, count: people.count)
+            return true
         } catch {
             AppErrorCenter.shared.report("人物档案保存失败，刚才的改动可能没存入：请重试，仍失败请先导出备份再联系助手。")
+            return false
         }
     }
     func upsert(_ p: Person) {
@@ -100,7 +104,8 @@ final class PeopleStore: ObservableObject {
     func remove(_ p: Person) {
         people.removeAll { $0.id == p.id }
         if currentPersonId == p.id { currentPersonId = nil }
-        save()
+        // Purge v2 history only after the deletion is persisted successfully.
+        if persistPeople() { AllToolsData.removeRecent(personID: p.id) }
     }
     func exportData() -> Data {
         (try? JSONEncoder().encode(PeopleExport(schemaVersion: StoreSchema.current, people: people))) ?? Data()
