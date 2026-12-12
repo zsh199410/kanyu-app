@@ -1,0 +1,17 @@
+[
+  {
+    "path": "Sources/ThreeScopeAudit.swift",
+    "before": "        let zDetail = \"相关本命宫位：\" + (expectedPalaces.isEmpty ? \"无指定\" : expectedPalaces.joined(separator: \"、\")) +\n            (missingNames.isEmpty ? \"\" : \"；缺少宫位：\" + missingNames.joined(separator: \"、\")) +\n            (missingBase.isEmpty ? \"\" : \"；缺少基础字段：\" + missingBase.joined(separator: \"、\")) +\n            ((z.receipt.isEmpty || z.receipt == \"未提供口径\") ? \"；缺少计算口径\" : \"\")",
+    "after": "        var zDetail = \"相关本命宫位：\" + (expectedPalaces.isEmpty ? \"无指定\" : expectedPalaces.joined(separator: \"、\"))\n        if !missingNames.isEmpty { zDetail += \"；缺少宫位：\" + missingNames.joined(separator: \"、\") }\n        if !missingBase.isEmpty { zDetail += \"；缺少基础字段：\" + missingBase.joined(separator: \"、\") }\n        if z.receipt.isEmpty || z.receipt == \"未提供口径\" { zDetail += \"；缺少计算口径\" }"
+  },
+  {
+    "path": "Sources/ThreeTopicAnalysisView.swift",
+    "before": "        return (intro + [\"\", \"【三术证据核查】\"] + audit.map { $0.title + \"：\" + $0.detail } + sections.flatMap { section in\n            [\"\", section.title, section.receipt] + (section.facts.isEmpty\n                ? [\"本主题暂无对应来源条目。\"]\n                : section.facts.map { $0.title + \"：\" + $0.value })\n        }).joined(separator: \"\\n\")",
+    "after": "        var lines = intro\n        lines.append(\"\")\n        lines.append(\"【三术证据核查】\")\n        for row in audit {\n            lines.append(row.title + \"：\" + row.detail)\n        }\n        for section in sections {\n            lines.append(\"\")\n            lines.append(section.title)\n            lines.append(section.receipt)\n            if section.facts.isEmpty { lines.append(\"本主题暂无对应来源条目。\") }\n            for fact in section.facts { lines.append(fact.title + \"：\" + fact.value) }\n        }\n        return lines.joined(separator: \"\\n\")"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "professionalControls\nfloorArchiveControls\n\n// 2.",
+    "after": "professionalControls\nfloorArchiveControls\nif let image = userImage {\n    NavigationLink {\n        ProfessionalFloorMeasureView(image: image)\n    } label: {\n        Label(\"户型比例测量与矩形候选\", systemImage: \"ruler\")\n    }.buttonStyle(.bordered)\n}\n\n// 2."
+  }
+]

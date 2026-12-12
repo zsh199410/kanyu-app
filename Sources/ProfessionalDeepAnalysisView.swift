@@ -60,7 +60,10 @@ struct ProfessionalDeepAnalysisView: View {
                     ForEach(output) { section in
                         VStack(alignment: .leading, spacing: 7) {
                             Text(section.id).font(.headline)
-                            Text(section.source).font(.caption).foregroundStyle(Ky.sub)
+                            Label(section.source, systemImage: "doc.text.magnifyingglass")
+                                .font(.caption).foregroundStyle(Ky.sub)
+                            Text("本轮引用 \(section.facts.count) 条原始依据")
+                                .font(.caption2).foregroundStyle(Ky.sub)
                             if section.facts.isEmpty { Text("暂无可核验依据。").font(.caption) }
                             ForEach(section.facts) { fact in
                                 Text(fact.title).font(.subheadline.weight(.semibold))

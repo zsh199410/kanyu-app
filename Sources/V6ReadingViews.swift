@@ -31,20 +31,19 @@ struct V6ReadingTopicLinks: View {
             Text("基于当前命主本命盘，按主题阅读已有解读。")
                 .font(.footnote).foregroundStyle(Ky.sub)
             NavigationLink {
+                ProfessionalWorkbenchView()
+            } label: {
+                ProfessionalNavigationCard(title: "五大专业工作台", subtitle: "八字、紫微、奇门、堪舆、择吉", symbol: "square.grid.2x2")
+            }.buttonStyle(.plain).accessibilityIdentifier("home.professional")
+            NavigationLink {
                 ThreeScopeWorkbench()
             } label: {
-                Label("三术联合工作台", systemImage: "circle.hexagongrid")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-                    .background(Ky.card, in: RoundedRectangle(cornerRadius: 12))
+                ProfessionalNavigationCard(title: "三术联合工作台", subtitle: "五主题分析与古籍依据研读", symbol: "circle.hexagongrid")
             }.buttonStyle(.plain)
             NavigationLink {
                 LocalAIControlCenter()
             } label: {
-                Label("本地 AI 控制中心", systemImage: "cpu")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-                    .background(Ky.card, in: RoundedRectangle(cornerRadius: 12))
+                ProfessionalNavigationCard(title: "本地 AI 控制中心", subtitle: "模型状态、授权与隐私设置", symbol: "cpu")
             }.buttonStyle(.plain)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {

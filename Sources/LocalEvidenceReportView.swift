@@ -33,6 +33,10 @@ struct LocalEvidenceReportView: View {
                 if let pdf {
                     ShareLink(item: pdf) { Label("分享 PDF", systemImage: "doc.richtext") }
                         .buttonStyle(.bordered)
+                    NavigationLink {
+                        ProfessionalReportImageView(pdf: pdf)
+                    } label: { Label("生成高清报告长图", systemImage: "photo.on.rectangle.angled") }
+                        .buttonStyle(.bordered)
                     Button(archived ? "已保存至资料报告归档" : "保存至资料报告归档") {
                         do {
                             guard CGPDFDocument(pdf as CFURL)?.numberOfPages ?? 0 > 0 else { throw ExportError.incomplete }
