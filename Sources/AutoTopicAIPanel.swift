@@ -94,11 +94,19 @@ struct AutoTopicAIPanel: View {
             return
         }
 
+        do { try await AutomaticLocalAIQueue.shared.acquire() } catch { return }
+        defer { AutomaticLocalAIQueue.shared.release() }
+        guard !Task.isCancelled, request == current else { return }
         await qwen.refresh()
         guard !Task.isCancelled, request == current else { return }
         let question = current.topic == .wellbeing
             ? "只筛选日主、十神及藏干等传统八字结构，不推断健康或疾病。"
             : "选择与" + current.topic.rawValue + "主题直接相关的八字与紫微原生盘面信号。"
+        let boundedFacts = AutomaticLocalAIQueue.bounded(question: question, facts: snapshot.facts)
+        guard !boundedFacts.isEmpty else {
+            output = Output(request: current, facts: [], source: "本次资料超过端侧输入预算，原生解读照常显示。", rule: snapshot.rule)
+            return
+        }
         let providers: [any LocalAIProvider] = [QwenLocalProvider(), AppleLocalAIProvider()]
         var attempted = false
         for provider in providers {
@@ -106,9 +114,9 @@ struct AutoTopicAIPanel: View {
             guard provider.isAvailable else { continue }
             attempted = true
             do {
-                let raw = try await provider.select(question: question, facts: snapshot.facts)
+                let raw = try await provider.select(question: question, facts: boundedFacts)
                 guard !Task.isCancelled, request == current else { return }
-                guard let selected = LocalAISelection.validate(raw, facts: snapshot.facts) else { continue }
+                guard let selected = LocalAISelection.validate(raw, facts: boundedFacts) else { continue }
                 output = Output(request: current, facts: selected,
                     source: provider.displayName + (selected.isEmpty ? " · 未选出相关事实" : " · 本机筛选 · 原始盘面事实"),
                     rule: snapshot.rule)

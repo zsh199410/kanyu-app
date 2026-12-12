@@ -67,16 +67,24 @@ struct AutoModuleAIPanel: View {
         running = true
         defer { if !Task.isCancelled && request == current { running = false } }
         do { try await Task.sleep(nanoseconds: 400_000_000) } catch { return }
+        do { try await AutomaticLocalAIQueue.shared.acquire() } catch { return }
+        defer { AutomaticLocalAIQueue.shared.release() }
+        guard !Task.isCancelled, request == current else { return }
         await qwen.refresh()
         guard !Task.isCancelled, request == current else { return }
         let question = "筛选与" + current.title + "直接相关的原始资料要点；不预测、不诊断、不提供行动建议。"
+        let boundedFacts = AutomaticLocalAIQueue.bounded(question: question, facts: current.facts)
+        guard !boundedFacts.isEmpty else {
+            output = Output(request: current, selected: [], source: "本次资料超过端侧输入预算，原生内容照常显示。")
+            return
+        }
         for provider in [QwenLocalProvider() as any LocalAIProvider, AppleLocalAIProvider() as any LocalAIProvider] {
             guard !Task.isCancelled, request == current else { return }
             guard provider.isAvailable else { continue }
             do {
-                let raw = try await provider.select(question: question, facts: current.facts)
+                let raw = try await provider.select(question: question, facts: boundedFacts)
                 guard !Task.isCancelled, request == current else { return }
-                guard let selected = LocalAISelection.validate(raw, facts: current.facts) else { continue }
+                guard let selected = LocalAISelection.validate(raw, facts: boundedFacts) else { continue }
                 output = Output(request: current, selected: selected, source: provider.displayName + " · 本机筛选 · 原文不改")
                 return
             } catch {

@@ -13,7 +13,7 @@ assert len(prior)==201 and current[:201]==prior
 unified=json.loads(at('dd30a8bb76aa2e4759cf3720c283026b8ebd99fa','design/ui-patches-v6.json'))
 assert len(unified)==215 and current[:215]==unified
 green=json.loads(at('f3e03bf14d4d6fc3304d4cd5f84a2e5a39eb2061','design/ui-patches-v6.json'))
-assert len(green)==216 and current[:216]==green and len(current)==252 and current[:233]==json.loads(subprocess.check_output(['git','show','1a6c677f10973fa33d5662fd9cee81a7806734df:design/ui-patches-v6.json'],cwd=root)) and current[:226]==json.loads(subprocess.check_output(['git','show','cdaac2537a891e78d7ed5a198abf88fa5102d689:design/ui-patches-v6.json'],cwd=root))
+assert len(green)==216 and current[:216]==green and len(current)==259 and current[:252]==json.loads(subprocess.check_output(['git','show','28e161882071cdb5d2555d898a46d1bb0734940d:design/ui-patches-v6.json'],cwd=root)) and current[:233]==json.loads(subprocess.check_output(['git','show','1a6c677f10973fa33d5662fd9cee81a7806734df:design/ui-patches-v6.json'],cwd=root)) and current[:226]==json.loads(subprocess.check_output(['git','show','cdaac2537a891e78d7ed5a198abf88fa5102d689:design/ui-patches-v6.json'],cwd=root))
 old_router=at('dd30a8bb76aa2e4759cf3720c283026b8ebd99fa','Sources/AllToolsView.swift')
 anchor="@ViewBuilder\nfunc toolDestination(for item: ToolItem, person: Person, chart: BaziChart) -> some View {".encode()
 assert old_router.count(anchor)==1
