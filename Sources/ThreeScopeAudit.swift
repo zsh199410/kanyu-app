@@ -57,7 +57,7 @@ enum ThreeScopeAudit {
         // The actual native adapter uses p.name + "宫"; preserve this exact naming.
         let expectedPalaces = topic.natalPalaces.filter { $0 != "身宫" }
         let missingNames = expectedPalaces.filter { name in
-            !zRows.contains { $0.id.hasPrefix("palace_") && $0.title == name }
+            !zRows.contains { $0.id.hasPrefix("palace_") && ($0.title == name || $0.title == name + "宫") }
         }
         let missingBase = mainIDs.filter { id in !zRows.contains { $0.id == id } }
         let zState: State = zRows.isEmpty ? .unavailable :
