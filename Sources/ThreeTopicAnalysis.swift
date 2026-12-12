@@ -53,7 +53,7 @@ enum ThreeTopicAnalysis {
         let natal = pick(topic.baziIDs, bazi)
         var starRows = pick(["ming", "shen", "ju"], ziwei)
         for name in topic.natalPalaces {
-            starRows += ziwei.filter { $0.id.hasPrefix("palace_") && $0.title == name && !$0.value.isEmpty }
+            starRows += ziwei.filter { $0.id.hasPrefix("palace_") && ($0.title == name || $0.title == name + "宫") && !$0.value.isEmpty }
         }
         var eventRows = pick(["pillars", "ju", "jieqi", "zhifu", "zhishi"], qimen)
         if let palace { eventRows += pick(["palace_\(palace)"], qimen) }
