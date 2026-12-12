@@ -1,0 +1,17 @@
+[
+  {
+    "path": "Sources/ProfessionalReportImageView.swift",
+    "before": "guard let doc = CGPDFDocument(pdf as CFURL), !doc.isLocked,",
+    "after": "guard let doc = CGPDFDocument(pdf as CFURL), (!doc.isEncrypted || doc.isUnlocked),"
+  },
+  {
+    "path": "Sources/ThreeTopicAnalysisView.swift",
+    "before": "        return (intro + sections.flatMap { section in",
+    "after": "        let audit = ThreeScopeAudit.inspect(topic: topic, palace: palace == 0 ? nil : palace, sections: sections)\n        return (intro + [\"\", \"【三术证据核查】\"] + audit.map { $0.title + \"：\" + $0.detail } + sections.flatMap { section in"
+  },
+  {
+    "path": "Sources/ThreeTopicAnalysisView.swift",
+    "before": "                        ForEach(sections) { section in",
+    "after": "                        ThreeScopeAuditPanel(rows: ThreeScopeAudit.inspect(topic: topic,\n                            palace: palace == 0 ? nil : palace, sections: sections))\n                        ForEach(sections) { section in"
+  }
+]

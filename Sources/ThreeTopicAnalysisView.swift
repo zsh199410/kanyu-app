@@ -34,7 +34,8 @@ struct ThreeTopicAnalysisView: View {
                      "事项起局：" + DisplayTimeReceipt.beijing(snapshot.event),
                      "奇门选宫：" + (palace == 0 ? "未指定" : "\(palace)宫（人工选择）"),
                      "本命与事项盘分层显示，既有双术信号不等同三术裁决，不提供事件概率。"]
-        return (intro + sections.flatMap { section in
+        let audit = ThreeScopeAudit.inspect(topic: topic, palace: palace == 0 ? nil : palace, sections: sections)
+        return (intro + ["", "【三术证据核查】"] + audit.map { $0.title + "：" + $0.detail } + sections.flatMap { section in
             ["", section.title, section.receipt] + (section.facts.isEmpty
                 ? ["本主题暂无对应来源条目。"]
                 : section.facts.map { $0.title + "：" + $0.value })
@@ -68,6 +69,8 @@ struct ThreeTopicAnalysisView: View {
                         let facts = ThreeTopicAnalysis.balanced(sections).map {
                             LocalAIFact(id: $0.id, title: $0.title, value: $0.value)
                         }
+                        ThreeScopeAuditPanel(rows: ThreeScopeAudit.inspect(topic: topic,
+                            palace: palace == 0 ? nil : palace, sections: sections))
                         ForEach(sections) { section in
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(section.title).font(.headline)
