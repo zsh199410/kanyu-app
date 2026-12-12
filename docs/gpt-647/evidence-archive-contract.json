@@ -38,5 +38,10 @@
     "path": "Sources/LocalAIControlCenter.swift",
     "before": "                    NavigationLink(\"离线古籍智库\") { LocalClassicsResearchView() }.buttonStyle(.bordered)",
     "after": "                    NavigationLink(\"离线古籍智库\") { LocalClassicsResearchView() }.buttonStyle(.bordered)\n                    NavigationLink(\"资料报告归档\") { EvidenceReportArchiveView() }.buttonStyle(.bordered)"
+  },
+  {
+    "path": "Sources/ThreeScopeWorkbench.swift",
+    "before": "                    ForEach(current.groups) { group in",
+    "after": "                    NavigationLink {\n                        ThreeTopicAnalysisView(snapshot: current)\n                    } label: {\n                        Label(\"三术主题分析 · 五大方向\", systemImage: \"list.bullet.rectangle\")\n                    }.buttonStyle(KyPrimaryButton())\n                    ForEach(current.groups) { group in"
   }
 ]

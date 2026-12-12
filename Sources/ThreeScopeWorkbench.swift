@@ -103,6 +103,11 @@ struct ThreeScopeWorkbench: View {
                 if let current {
                     AutoModuleAIPanel(title: "三术联合", facts: current.selectedInput,
                                       rule: "各术独立收据 · 原生要点筛选，不产生新裁决", reportEvidence: current.report, reportOwnerID: current.person.id)
+                    NavigationLink {
+                        ThreeTopicAnalysisView(snapshot: current)
+                    } label: {
+                        Label("三术主题分析 · 五大方向", systemImage: "list.bullet.rectangle")
+                    }.buttonStyle(KyPrimaryButton())
                     ForEach(current.groups) { group in
                         VStack(alignment: .leading, spacing: 10) {
                             Text(group.title).font(.headline).foregroundStyle(Ky.ink)

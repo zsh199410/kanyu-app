@@ -88,5 +88,15 @@
     "path": "Sources/AutoModuleAIPanel.swift",
     "before": "output.selected.map { $0.title + \"：\" + $0.value }.joined(separator: \"\\n\"))",
     "after": "output.selected.map { $0.title + \"：\" + $0.value }.joined(separator: \"\\n\"), ownerID: reportOwnerID)"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "    private func run(_ current: Request) async {\n        output = nil",
+    "after": "    private func run(_ current: Request) async {\n        guard !Task.isCancelled, request == current else { return }\n        output = nil"
+  },
+  {
+    "path": "Sources/AutoTopicAIPanel.swift",
+    "before": "    private func run(_ current: Request) async {\n        output = nil",
+    "after": "    private func run(_ current: Request) async {\n        guard !Task.isCancelled, request == current else { return }\n        output = nil"
   }
 ]

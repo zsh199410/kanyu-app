@@ -78,6 +78,7 @@ struct AutoTopicAIPanel: View {
     }
 
     private func run(_ current: Request) async {
+        guard !Task.isCancelled, request == current else { return }
         output = nil
         running = false
         guard current.enabled, current.active, !current.manualBusy, !current.modelWorking,

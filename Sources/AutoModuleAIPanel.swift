@@ -75,6 +75,7 @@ struct AutoModuleAIPanel: View {
     }
 
     private func run(_ current: Request) async {
+        guard !Task.isCancelled, request == current else { return }
         output = nil
         running = false
         guard current.allowed, current.active, !current.busy, !current.facts.isEmpty,
