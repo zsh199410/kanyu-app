@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "331cd45019973978d5826faff228519d2390af97"
+          test "$(git rev-parse HEAD^)" = "5a27ff121cb509b9dfa3b649fc4d1c0892133dcb"
           git diff --check cdaac2537a891e78d7ed5a198abf88fa5102d689 HEAD
           git diff --exit-code ca34fc7ba1d4a82981fc34724abd1490b98e411e cdaac2537a891e78d7ed5a198abf88fa5102d689
           git merge-base --is-ancestor 5bed46b51763395637e05036395028a580d72676 HEAD
@@ -41,6 +41,7 @@ jobs:
           python3 docs/gpt-647/verify_classics_retrieval.py
           python3 docs/gpt-647/verify_evidence_archive.py
           python3 docs/gpt-647/verify_three_topic_analysis.py
+          python3 docs/gpt-647/verify_classics_compiler_fix.py
 
       - name: Select Xcode 26 (iOS 26 SDK / Liquid Glass)
         run: |

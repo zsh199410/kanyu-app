@@ -19,13 +19,24 @@ struct LocalClassicsResearchView: View {
     }
 
     private var report: String {
-        (["离线古籍检索报告", "本地库版本：" + ClassicsData.version, "检索词：" + submitted,
-          "原文、既有白话疏解与校勘分开列示；文本相关性不代表规则适用或预测有效性。"] +
-          results.flatMap { entry in
-            ["", entry.book + " · " + entry.chapter + " · 第\(entry.lineNumber)句",
-             "出处：" + entry.source, "原文：" + entry.original, "既有白话：" + entry.paraphrase,
-             "校勘：" + (entry.note.isEmpty ? "本库未记录异文" : entry.note), "来源链接：" + entry.sourceURL]
-          }).joined(separator: "\n")
+        var lines: [String] = [
+            "离线古籍检索报告",
+            "本地库版本：" + ClassicsData.version,
+            "检索词：" + submitted,
+            "原文、既有白话疏解与校勘分开列示；文本相关性不代表规则适用或预测有效性。"
+        ]
+        for entry in results {
+            let heading = "\(entry.book) · \(entry.chapter) · 第\(entry.lineNumber)句"
+            let note = entry.note.isEmpty ? "本库未记录异文" : entry.note
+            lines.append("")
+            lines.append(heading)
+            lines.append("出处：" + entry.source)
+            lines.append("原文：" + entry.original)
+            lines.append("既有白话：" + entry.paraphrase)
+            lines.append("校勘：" + note)
+            lines.append("来源链接：" + entry.sourceURL)
+        }
+        return lines.joined(separator: "\n")
     }
 
     private func search() {
