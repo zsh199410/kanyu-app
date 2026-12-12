@@ -110,7 +110,10 @@ private struct ProfessionalNatalView: View {
                 facts += result.elementPercents.enumerated().map { i, value in
                     LocalAIFact(id: "element_\(i)", title: names[i] + " · 原五行占比", value: String(format: "%.1f%%", value))
                 }
-                receipt = "原八字引擎 · 晚子时口径 \(currentRules.baziSect) · 十神不计日主 · 地支关系沿用原查表优先级"
+                // Put the established rule receipts before the detailed counts for the local AI budget.
+                let ruleFacts = ProfessionalBaziRuleEvidence.facts(chart: chart)
+                facts.insert(contentsOf: ruleFacts, at: 1)
+                receipt = "原八字引擎 · 晚子时口径 \(currentRules.baziSect) · 十神不计日主 · 原生格局、扶抑、调候、通关依据；传统初判非实证预测"
             case .ziwei:
                 let chart = ZiweiEngine.cachedChart(clock: person.birthDate, gender: person.gender, longitude: longitude)
                 let result = try ProfessionalEvidenceAdapter.ziwei(chart, focus: focus)

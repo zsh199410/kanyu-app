@@ -15,8 +15,9 @@ jobs:
           fetch-depth: 0
       - name: Exact workbench scope
         run: |
-          git diff --check fd7646a1c1b524f7ca21f956047bf81d27c56eb4 HEAD
-          python3 docs/gpt-647/verify_professional_workbench.py
+          git diff --check 15aa79d02c84e92a8528c0b6a1588b81de1cd618 HEAD
+          python3 docs/gpt-647/verify_professional_rule_integration.py
+          python3 docs/gpt-647/verify_classics_compiler_fix.py
       - name: Independent modules
         run: |
           swift test --package-path Packages/KanyuBaziEvidenceKit
