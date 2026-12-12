@@ -15,14 +15,17 @@ jobs:
           fetch-depth: 0
       - name: Exact workbench scope
         run: |
-          git diff --check 6a62b0c6a46f043f853934913029e2334fb43177 HEAD
-          python3 docs/gpt-647/verify_professional_four_track_safety.py
+          git diff --check 4c6b9d821a99bfcd4345fa3894bb16667ec8ace5 HEAD
+          python3 docs/gpt-647/verify_professional_floor_archive.py
           python3 docs/gpt-647/verify_classics_compiler_fix.py
       - name: Independent modules
         run: |
           swift test --package-path Packages/KanyuBaziEvidenceKit
           swift test --package-path Packages/KanyuPalaceEvidenceKit
           swift test --package-path Packages/KanyuSiteDateEvidenceKit
+          mkdir -p build
+          swiftc Sources/ProfessionalFloorArchive.swift docs/gpt-647/ProfessionalFloorArchiveSmoke.swift -o build/floor-archive-smoke
+          build/floor-archive-smoke
       - name: Generate project
         run: |
           X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)

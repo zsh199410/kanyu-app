@@ -7,6 +7,11 @@ let professionalOrientation: ProfessionalFloorOrientation?
 @State private var planRotation = 0.0
 @State private var roomName = ""
 @State private var roomMarks: [String: String] = [:]
+@State private var viewportWidth = 0.0
+@State private var archiveStatus = ""
+@State private var confirmSave = false
+@State private var confirmRemove = false
+@EnvironmentObject private var surveyStore: SurveyStore
 
 init(professionalOrientation: ProfessionalFloorOrientation? = nil) {
     self.professionalOrientation = professionalOrientation
@@ -189,6 +194,7 @@ Text(overlayOpacity, format: .percent.precision(.fractionLength(0)))
 .kyCard()
 
 professionalControls
+floorArchiveControls
 
 // 2. 核心压盘交互视口（户型底图 + 拖拽中宫 + 九宫覆盖）
 VStack(spacing: 8) {
@@ -252,7 +258,17 @@ p.move(to: CGPoint(x: 0, y: 13)); p.addLine(to: CGPoint(x: 26, y: 13))
 }
 .offset(centerOffset).allowsHitTesting(false)
 }
-.frame(height: 310).clipShape(RoundedRectangle(cornerRadius: 18))
+.frame(height: 310)
+.background {
+    GeometryReader { g in
+        Color.clear.onAppear { viewportWidth = Double(g.size.width) }
+            .onChange(of: g.size.width) { _, width in
+                viewportWidth = Double(width); roomMarks = [:]
+                archiveStatus = "画布尺寸改变，请重新对齐并标注。"
+            }
+    }
+}
+.clipShape(RoundedRectangle(cornerRadius: 18))
 .overlay(RoundedRectangle(cornerRadius: 18).stroke(Ky.line, lineWidth: 1))
 
 HStack {
@@ -347,9 +363,10 @@ if let o = professionalOrientation {
             .font(.caption).foregroundStyle(Ky.sub)
         Text("导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。")
             .font(.caption)
-        Slider(value: $planRotation, in: -180...180, step: 1)
+        Slider(value: Binding(get: { planRotation }, set: { value in
+            if planRotation != value { planRotation = value; roomMarks = [:] }
+        }), in: -180...180, step: 1)
             .accessibilityLabel("九宫图层手动旋转")
-            .onChange(of: planRotation) { _, _ in roomMarks = [:] }
         Text("图层相对南上北下旋转 \(Int(planRotation))°")
             .font(.caption).monospacedDigit()
         Button("恢复南上北下") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)
@@ -364,12 +381,88 @@ if let o = professionalOrientation {
                 Text(key + "宫 · " + (roomMarks[key] ?? "")).font(.caption)
             }
             Button("清除房间标注") { roomMarks = [:] }.buttonStyle(.bordered)
-            Text("标注仅本页内存，不自动识别房间、不测量尺寸、不写入案件。")
+            Text("房间由人工标注，不自动识别、不测量尺寸。仅绑定案件测点时可主动保存。")
                 .font(.caption2).foregroundStyle(Ky.sub)
         }
     }.kyCard()
 }
 
+}
+
+private var archiveContext: (UUID, UUID)? {
+    guard useProfessionalOrientation, let o = professionalOrientation,
+          let pair = ProfessionalFloorArchive.identity(o.sourceIdentity),
+          surveyStore.cases.contains(where: { c in
+              c.id == pair.0 && c.headings.contains(where: { $0.id == pair.1 })
+          }) else { return nil }
+    return pair
+}
+
+private func archiveStore(_ caseID: UUID) -> ProfessionalFloorArchive {
+    // Use the existing case directory so normal case deletion also removes this record.
+    ProfessionalFloorArchive(root: surveyStore.caseDir(caseID).appendingPathComponent("ProfessionalFloorPlans", isDirectory: true))
+}
+
+private func saveFloor() {
+    guard let pair = archiveContext, let o = professionalOrientation,
+          let image = userImage?.jpegData(compressionQuality: 0.82) else {
+        archiveStatus = "无可保存的案件户型图。"; return
+    }
+    do {
+        let record = ProfessionalFloorArchive.Record(caseID: pair.0, measurementID: pair.1,
+            sit: o.sit, period: selectedPeriod, year: o.year, receipt: o.receipt,
+            rotation: planRotation, offsetX: Double(centerOffset.width), offsetY: Double(centerOffset.height),
+            viewportWidth: viewportWidth, marks: roomMarks, image: image)
+        try archiveStore(pair.0).save(record)
+        archiveStatus = "已保存至本机案件目录。"
+    } catch { archiveStatus = "保存失败：请检查图纸大小、画布及标注。" }
+}
+
+private func restoreFloor() {
+    guard let pair = archiveContext, let o = professionalOrientation else { return }
+    do {
+        guard let record = try archiveStore(pair.0).load(caseID: pair.0, measurementID: pair.1,
+            sit: o.sit, period: selectedPeriod, year: o.year, receipt: o.receipt, viewportWidth: viewportWidth) else {
+            archiveStatus = "本测点暂无已保存户型。"; return
+        }
+        guard let image = UIImage(data: record.image) else { archiveStatus = "保存图纸无法解码。"; return }
+        selectedPhotoItem = nil
+        userImage = image
+        planRotation = record.rotation
+        centerOffset = CGSize(width: CGFloat(record.offsetX), height: CGFloat(record.offsetY))
+        lastOffset = centerOffset
+        roomMarks = record.marks
+        archiveStatus = "已读取本测点户型，请核对图纸方向及标注。"
+    } catch { archiveStatus = "无法恢复：测点、元运、收据或画布不一致，或存档已损坏。" }
+}
+
+@ViewBuilder
+private var floorArchiveControls: some View {
+    if archiveContext != nil {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("案件户型本地存档").font(.headline)
+            Text("同一案件测点保留一份图纸和标注，主动保存会覆盖旧存档。")
+                .font(.caption).foregroundStyle(Ky.sub)
+            Button("保存 / 覆盖本测点户型") { confirmSave = true }
+                .buttonStyle(.bordered).disabled(userImage == nil || viewportWidth < 100)
+            Button("恢复已保存户型") { restoreFloor() }.buttonStyle(.bordered)
+                .disabled(viewportWidth < 100)
+            Button("删除已保存户型", role: .destructive) { confirmRemove = true }.buttonStyle(.bordered)
+            if !archiveStatus.isEmpty { Text(archiveStatus).font(.caption) }
+        }.kyCard()
+            .confirmationDialog("覆盖本测点的旧户型存档？", isPresented: $confirmSave) {
+                Button("确认保存") { saveFloor() }
+                Button("取消", role: .cancel) {}
+            }
+            .confirmationDialog("删除本测点的户型存档？", isPresented: $confirmRemove) {
+                Button("删除", role: .destructive) {
+                    guard let pair = archiveContext else { return }
+                    do { try archiveStore(pair.0).remove(caseID: pair.0, measurementID: pair.1); archiveStatus = "存档已删除。" }
+                    catch { archiveStatus = "删除失败。" }
+                }
+                Button("取消", role: .cancel) {}
+            }
+    }
 }
 
 private func palaceOverlayCell(palace: String) -> some View {
