@@ -35,11 +35,20 @@ struct ThreeTopicAnalysisView: View {
                      "奇门选宫：" + (palace == 0 ? "未指定" : "\(palace)宫（人工选择）"),
                      "本命与事项盘分层显示，既有双术信号不等同三术裁决，不提供事件概率。"]
         let audit = ThreeScopeAudit.inspect(topic: topic, palace: palace == 0 ? nil : palace, sections: sections)
-        return (intro + ["", "【三术证据核查】"] + audit.map { $0.title + "：" + $0.detail } + sections.flatMap { section in
-            ["", section.title, section.receipt] + (section.facts.isEmpty
-                ? ["本主题暂无对应来源条目。"]
-                : section.facts.map { $0.title + "：" + $0.value })
-        }).joined(separator: "\n")
+        var lines = intro
+        lines.append("")
+        lines.append("【三术证据核查】")
+        for row in audit {
+            lines.append(row.title + "：" + row.detail)
+        }
+        for section in sections {
+            lines.append("")
+            lines.append(section.title)
+            lines.append(section.receipt)
+            if section.facts.isEmpty { lines.append("本主题暂无对应来源条目。") }
+            for fact in section.facts { lines.append(fact.title + "：" + fact.value) }
+        }
+        return lines.joined(separator: "\n")
     }
 
     var body: some View {

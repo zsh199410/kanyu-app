@@ -15,13 +15,15 @@ jobs:
           fetch-depth: 0
       - name: Exact scope and narrative contract
         run: |
-          git diff --check f7ccf42b5783b775418a83fb6a66708fafcec7c4 HEAD
-          python3 docs/gpt-647/verify_three_scope_audit_followup.py
+          git diff --check cf42c0dac75a531f2a5038d7dae347b735de82b1 HEAD
+          python3 docs/gpt-647/verify_floor_measure_followup.py
           mkdir -p build
           swiftc Sources/LocalAIContracts.swift Sources/ProfessionalNarrativeContract.swift docs/gpt-647/ProfessionalNarrativeSmoke.swift -o build/narrative-smoke
           build/narrative-smoke
           swiftc Sources/ThreeTopicAnalysis.swift Sources/ThreeScopeAudit.swift docs/gpt-647/ThreeScopeAuditSmoke.swift -o build/scope-audit-smoke
           build/scope-audit-smoke
+          swiftc Sources/ProfessionalFloorMeasureMath.swift docs/gpt-647/ProfessionalFloorMeasureSmoke.swift -o build/floor-measure-smoke
+          build/floor-measure-smoke
       - name: Compile Qwen and native app (no model download)
         run: |
           set -o pipefail

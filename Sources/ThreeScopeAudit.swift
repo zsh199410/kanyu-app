@@ -62,10 +62,10 @@ enum ThreeScopeAudit {
         let missingBase = mainIDs.filter { id in !zRows.contains { $0.id == id } }
         let zState: State = zRows.isEmpty ? .unavailable :
             (missingNames.isEmpty && missingBase.isEmpty && z.receipt != "未提供口径" && !z.receipt.isEmpty ? .present : .partial)
-        let zDetail = "相关本命宫位：" + (expectedPalaces.isEmpty ? "无指定" : expectedPalaces.joined(separator: "、")) +
-            (missingNames.isEmpty ? "" : "；缺少宫位：" + missingNames.joined(separator: "、")) +
-            (missingBase.isEmpty ? "" : "；缺少基础字段：" + missingBase.joined(separator: "、")) +
-            ((z.receipt.isEmpty || z.receipt == "未提供口径") ? "；缺少计算口径" : "")
+        var zDetail = "相关本命宫位：" + (expectedPalaces.isEmpty ? "无指定" : expectedPalaces.joined(separator: "、"))
+        if !missingNames.isEmpty { zDetail += "；缺少宫位：" + missingNames.joined(separator: "、") }
+        if !missingBase.isEmpty { zDetail += "；缺少基础字段：" + missingBase.joined(separator: "、") }
+        if z.receipt.isEmpty || z.receipt == "未提供口径" { zDetail += "；缺少计算口径" }
         let ziwei = Row(id: "ziwei", title: "紫微本命依据", state: zState,
                          detail: zDetail, evidenceIDs: refs(z, zRows))
         let dual: Row
