@@ -1396,5 +1396,53 @@
     "before": "            if cachedMatches.isEmpty { computeMatches(for: event) }",
     "after": "            computeMatches(for: event)",
     "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    BaziResultView(chart: ch, name: name)",
+    "after": "                    BaziResultView(chart: ch, name: name)\n                    AutoModuleAIPanel(title: \"八字\", facts: ModuleAIFacts.bazi(ch), rule: \"当前四柱排盘 · 原始结构\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                    ZiweiReadingView(chart: ch)",
+    "after": "                    ZiweiReadingView(chart: ch)\n                    AutoModuleAIPanel(title: \"紫微\", facts: ModuleAIFacts.ziwei(ch), rule: \"当前十二宫 · 原始星曜与四化\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                    patternCard(ch)",
+    "after": "                    patternCard(ch)\n                    AutoModuleAIPanel(title: \"奇门\", facts: ModuleAIFacts.qimen(ch), rule: \"当前时家盘 · \" + dingju + \" · \" + jigong.name + \" · \" + (angan ? \"布暗干\" : \"不布暗干\") + \" · \" + (solar ? \"真太阳时\" : \"北京时间\"))",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "                let lines = TodayFortune.lines(chart: ch)",
+    "after": "                let lines = TodayFortune.lines(chart: ch)\n                AutoModuleAIPanel(title: \"今日运势\", facts: lines.enumerated().map { i, line in LocalAIFact(id: \"today_\\(i)\", title: line.title, value: line.text + \" · 依据：\" + line.basis) }, rule: \"今日传统规则 · 原生三行\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "                AlmanacCalendarCard(date: $date)",
+    "after": "                AlmanacCalendarCard(date: $date)\n                AutoModuleAIPanel(title: \"黄历\", facts: ModuleAIFacts.almanac(date), rule: \"当前选定日期 · 历书原始宜忌\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                KySectionTitle(title: \"宜「\\(event)」吉日\", trailing: \"共 \\(cachedMatches.count) 天\")",
+    "after": "                KySectionTitle(title: \"宜「\\(event)」吉日\", trailing: \"共 \\(cachedMatches.count) 天\")\n                if !cachedMatches.isEmpty {\n                    AutoModuleAIPanel(title: \"择吉 · \" + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: item.id + \" · \" + item.yiLine + \" · \" + item.jiLine) }, rule: \"当前筛选结果前30项 · 范围 \\(horizon) 天；不更改原排序或宜忌\")\n                }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                YunQiView(year: year)",
+    "after": "                YunQiView(year: year)\n                AutoModuleAIPanel(title: \"五运六气\", facts: ModuleAIFacts.yunqi(year), rule: \"传统年度分类 · 非健康诊断\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziZiweiCrossEngine.swift",
+    "before": "            ForEach(vs, id: \\.title) { v in",
+    "after": "            AutoModuleAIPanel(title: \"双术合参\", facts: vs.enumerated().filter { $0.element.title != \"健康\" }.flatMap { i, v in [LocalAIFact(id: \"b_\\(i)\", title: v.title + \"·八字信号\", value: v.bazi), LocalAIFact(id: \"z_\\(i)\", title: v.title + \"·紫微信号\", value: v.ziwei)] }, rule: \"八字与紫微独立信号 · 不新增预测\")\n            ForEach(vs, id: \\.title) { v in",
+    "count": 1
   }
 ]

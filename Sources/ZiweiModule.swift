@@ -247,6 +247,7 @@ struct ZiweiHomeView: View {
                     ZiweiBoardView(chart: ch, name: name)
                     ZiweiYearView(chart: ch)
                     ZiweiReadingView(chart: ch)
+                    AutoModuleAIPanel(title: "紫微", facts: ModuleAIFacts.ziwei(ch), rule: "当前十二宫 · 原始星曜与四化")
                     NavigationLink { ZiweiPosterSheetView(chart: ch, name: name) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "photo.artframe")

@@ -242,6 +242,7 @@ struct CrossCheckCard: View {
                 Spacer()
                 Text("八字定大势 · 紫微定场景".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
             }
+            AutoModuleAIPanel(title: "双术合参", facts: vs.enumerated().filter { $0.element.title != "健康" }.flatMap { i, v in [LocalAIFact(id: "b_\(i)", title: v.title + "·八字信号", value: v.bazi), LocalAIFact(id: "z_\(i)", title: v.title + "·紫微信号", value: v.ziwei)] }, rule: "八字与紫微独立信号 · 不新增预测")
             ForEach(vs, id: \.title) { v in
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {

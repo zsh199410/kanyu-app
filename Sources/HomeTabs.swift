@@ -227,6 +227,9 @@ struct ZejiView: View {
                 }.kyCard()
 
                 KySectionTitle(title: "宜「\(event)」吉日", trailing: "共 \(cachedMatches.count) 天")
+                if !cachedMatches.isEmpty {
+                    AutoModuleAIPanel(title: "择吉 · " + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: item.id + " · " + item.yiLine + " · " + item.jiLine) }, rule: "当前筛选结果前30项 · 范围 \(horizon) 天；不更改原排序或宜忌")
+                }
 
                 if cachedMatches.isEmpty {
                     VStack(spacing: 8) {
@@ -508,6 +511,7 @@ struct YunQiPageView: View {
                         .font(.caption).foregroundStyle(Ky.qingdai)
                 }.kyCard()
                 YunQiView(year: year)
+                AutoModuleAIPanel(title: "五运六气", facts: ModuleAIFacts.yunqi(year), rule: "传统年度分类 · 非健康诊断")
                 Text("依据：中运出《素问·天元纪大论》，主气六步与司天在泉出《素问·六元正纪大论》《六微旨大论》体系，与 Web /api/wuyunliuqi 同口径；季度提示只讲节律，不落病名。金标准见 Web tools/tests/test_wuyunliuqi.py（12 年份＋5 人小运逐项复算）。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
