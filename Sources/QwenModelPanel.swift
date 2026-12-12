@@ -76,7 +76,13 @@ struct QwenModelPanel: View {
             Text(model.installed ? "文件已安装（推理前完整校验）" : "未安装完整模型")
                 .font(.callout).foregroundStyle(Ky.sub)
             if !QwenEngine.eligibleDevice { Text("当前设备不满足试点运行条件。").font(.caption).foregroundStyle(Ky.sub) }
-            if model.total > 0 { ProgressView(value: Double(model.done), total: Double(model.total)) }
+            if model.total > 0 {
+                ProgressView(value: Double(model.done), total: Double(model.total))
+                Text(String(format: "已下载 %.0f%% · %.0f / %.0f MB",
+                            Double(model.done) * 100 / Double(model.total),
+                            Double(model.done) / 1_000_000, Double(model.total) / 1_000_000))
+                    .font(.caption).foregroundStyle(Ky.sub)
+            }
             if !model.status.isEmpty { Text(model.status).font(.caption).foregroundStyle(Ky.sub) }
             HStack {
                 if model.working {
