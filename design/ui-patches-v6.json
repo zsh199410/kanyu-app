@@ -1510,5 +1510,47 @@
     "before": "                        wealthCard(p: p, ch: ch)",
     "after": "                        wealthCard(p: p, ch: ch)\n                        AutoModuleAIPanel(title: \"八字论财\", facts: ModuleAIFacts.bazi(ch), rule: \"传统十神及岁运结构 · 不提供投资建议\")",
     "count": 1
+  },
+  {
+    "path": "Sources/SynastryModule.swift",
+    "before": "        let xa = xiYong(of: ca); let xb = xiYong(of: cb)",
+    "after": "        let xa = xiYong(of: ca); let xb = xiYong(of: cb)\n        AutoModuleAIPanel(title: \"合盘\", facts: ModuleAIFacts.group([ca, cb]), rule: \"甲乙两盘的匿名原始结构 · 不判定婚姻结果\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                    memberCards(ps)",
+    "after": "                    memberCards(ps)\n                    AutoModuleAIPanel(title: \"全家盘\", facts: ModuleAIFacts.group(ps.map { chart(of: $0) }), rule: \"明确选择的三盘 · 仅按序号区分，不作家庭关系预测\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)",
+    "after": "                Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)\n                AutoModuleAIPanel(title: \"相法测量记录\", facts: [LocalAIFact(id: \"kind\", title: \"记录类别\", value: record.kind), LocalAIFact(id: \"points\", title: \"已存标注点数量\", value: \"\\(record.linesFlat.count / 2)\")], rule: \"仅整理本机测量记录元数据 · 不读取照片或推断健康、性格及命运\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "            ForEach(store.entries) { e in",
+    "after": "            if !store.entries.isEmpty {\n                AutoModuleAIPanel(title: \"前瞻回验\", facts: [\"待验\", \"命中\", \"部分\", \"未中\"].map { status in LocalAIFact(id: status, title: status, value: \"\\(store.entries.filter { $0.status == status }.count) 条\") }, rule: \"本地冻结记录状态计数 · 不读取断语原文、不修改登记\")\n            }\n            ForEach(store.entries) { e in",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "                    baziqaCard(data.baziqa)",
+    "after": "                    baziqaCard(data.baziqa)\n                    AutoModuleAIPanel(title: \"历史回测\", facts: [LocalAIFact(id: \"total\", title: \"离线总账样本数\", value: \"\\(data.baziqa.total)\"), LocalAIFact(id: \"correct\", title: \"总账标记正确数\", value: \"\\(data.baziqa.correct)\"), LocalAIFact(id: \"accuracy\", title: \"总账准确率\", value: percentText(data.baziqa.accuracy))], rule: \"仅整理原页面已取得的总账统计 · 不新增联网请求、不证明预测有效性\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        let charts = picked.map { chart($0) }",
+    "after": "                        let charts = picked.map { chart($0) }\n                        AutoModuleAIPanel(title: \"多人比盘\", facts: ModuleAIFacts.group(charts), rule: \"已选命盘匿名原值 · 不评价个人优劣\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/LuckyGuideModule.swift",
+    "before": "                overviewCard",
+    "after": "                overviewCard\n                AutoModuleAIPanel(title: \"传统应用指南\", facts: ModuleAIFacts.bazi(chart), rule: \"仅整理传统盘面事实 · 不宣称开运功效\")",
+    "count": 1
   }
 ]

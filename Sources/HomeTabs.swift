@@ -430,6 +430,7 @@ struct CompareView: View {
 
                     if picked.count >= 2 {
                         let charts = picked.map { chart($0) }
+                        AutoModuleAIPanel(title: "多人比盘", facts: ModuleAIFacts.group(charts), rule: "已选命盘匿名原值 · 不评价个人优劣")
                         let sameRizhu = Set(charts.map { $0.rizhu }).count == 1
                         let sameDay = Set(charts.map { $0.dayPillar }).count == 1
                         if sameRizhu || sameDay {

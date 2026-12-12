@@ -118,6 +118,7 @@ struct FamilyChartView: View {
                 pickerCard
                 if let ps = pickedDistinct {
                     memberCards(ps)
+                    AutoModuleAIPanel(title: "全家盘", facts: ModuleAIFacts.group(ps.map { chart(of: $0) }), rule: "明确选择的三盘 · 仅按序号区分，不作家庭关系预测")
                     pairCards(ps)
                     crossCards(ps)
                     posterSection(ps)

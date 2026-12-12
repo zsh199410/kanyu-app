@@ -103,6 +103,15 @@ enum ModuleAIFacts {
          f("growth", "十二长生", c.diShi.joined(separator: " · ")),
          f("empty", "旬空", c.xunKong)] + decades(c)
     }
+    static func group(_ charts: [BaziChart]) -> [LocalAIFact] {
+        charts.enumerated().flatMap { i, c in
+            let prefix = "第\(i + 1)盘 · "
+            return [f("group_\(i)_pillars", prefix + "四柱", c.pillars.joined(separator: " · ")),
+                    f("group_\(i)_master", prefix + "日主", c.rizhu),
+                    f("group_\(i)_day", prefix + "日柱", c.dayPillar),
+                    f("group_\(i)_gods", prefix + "四干十神", c.stemShiShen.joined(separator: " · "))]
+        }
+    }
     static func decades(_ c: BaziChart) -> [LocalAIFact] {
         c.dayunGanZhi.enumerated().map { i, gz in
             f("decade_\(i)", "大运 \(c.dayunStartYear(i))–\(c.dayunStartYear(i) + 9)", gz)
