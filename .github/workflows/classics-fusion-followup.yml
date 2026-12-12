@@ -1,3 +1,4 @@
+# rerun 2026-12-13 isUnlocked fix validation
 name: Classics fusion and long image followup (no release)
 on:
   push:
