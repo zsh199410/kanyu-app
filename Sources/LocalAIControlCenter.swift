@@ -21,6 +21,7 @@ struct LocalAIControlCenter: View {
                     LabeledContent("Apple Intelligence", value: AppleLocalAIProvider().isAvailable ? "可用" : "不可用")
                     LabeledContent("Qwen", value: qwen.available ? "可用" : "未就绪")
                     NavigationLink("手动本地问答") { AskView() }.buttonStyle(.bordered)
+                    NavigationLink("离线古籍智库") { LocalClassicsResearchView() }.buttonStyle(.bordered)
                 }.kyCard()
                 QwenModelPanel(model: qwen, inferenceBusy: controller.busy).kyCard()
                 VStack(alignment: .leading, spacing: 8) {

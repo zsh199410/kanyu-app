@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "55fed318dd0eade21d4ad8ab8718319a2488dae7"
+          test "$(git rev-parse HEAD^)" = "5916ae4600b01a347d324b159da4e3a4ece10932"
           git diff --check cdaac2537a891e78d7ed5a198abf88fa5102d689 HEAD
           git diff --exit-code ca34fc7ba1d4a82981fc34724abd1490b98e411e cdaac2537a891e78d7ed5a198abf88fa5102d689
           git merge-base --is-ancestor 5bed46b51763395637e05036395028a580d72676 HEAD
@@ -38,6 +38,7 @@ jobs:
           python3 docs/gpt-647/verify_auto_module_ai.py
           python3 docs/gpt-647/verify_ai_reuse.py
           python3 docs/gpt-647/verify_three_scope_workbench.py
+          python3 docs/gpt-647/verify_classics_retrieval.py
 
       - name: Select Xcode 26 (iOS 26 SDK / Liquid Glass)
         run: |
@@ -48,6 +49,12 @@ jobs:
 
       - name: Standalone local module tests
         run: swift test --package-path Packages/KanyuPilotKit
+
+      - name: Independent local classics retrieval smoke tests
+        run: |
+          mkdir -p build
+          swiftc Sources/ClassicRetrievalIndex.swift docs/gpt-647/ClassicRetrievalSmoke.swift -o build/classic-retrieval-smoke
+          build/classic-retrieval-smoke
 
       - name: Qwen package compile and metadata unit tests (no weights)
         run: |
@@ -102,8 +109,41 @@ jobs:
           for key, value in expected.items():
               print(f"{key}: {p.get(key)}")
               assert p.get(key) == value, (key, p.get(key), value)
-          print("PASS actual application identity; validation only, no IPA or release")
+          print("PASS actual application identity; candidate artifact only, no release")
           PY
+
+      - name: Assemble unsigned candidate IPA after successful validation
+        run: |
+          set -euo pipefail
+          mkdir -p build/ipa/Payload
+          ditto build/DD/Build/Products/Release-iphoneos/Kanyu.app build/ipa/Payload/Kanyu.app
+          (cd build/ipa && ditto -c -k --sequesterRsrc Payload Kanyu-1.0-647-unsigned.ipa)
+          python3 - <<'PY'
+          import plistlib, zipfile, hashlib
+          from pathlib import Path
+          p = Path("build/ipa/Kanyu-1.0-647-unsigned.ipa")
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              info = plistlib.loads(z.read("Payload/Kanyu.app/Info.plist"))
+              assert info["CFBundleIdentifier"] == "com.kanyu.survey"
+              assert info["CFBundleShortVersionString"] == "1.0"
+              assert info["CFBundleVersion"] == "647"
+              assert "Payload/Kanyu.app/" + info["CFBundleExecutable"] in z.namelist()
+          with p.open("rb") as f:
+              digest = hashlib.file_digest(f, "sha256").hexdigest()
+          (p.parent / "SHA256SUMS.txt").write_text(digest + "  " + p.name + "\n")
+          print(digest)
+          PY
+
+      - name: Upload unsigned candidate IPA (no release or tag)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kanyu-1.0-647-unsigned-${{ github.sha }}
+          path: |
+            build/ipa/Kanyu-1.0-647-unsigned.ipa
+            build/ipa/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Preserve diagnostic evidence
         if: always()

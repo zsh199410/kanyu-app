@@ -95,6 +95,10 @@ struct ThreeScopeWorkbench: View {
                 } else {
                     NavigationLink("先选择人物档案") { PeopleView() }.buttonStyle(KyPrimaryButton())
                 }
+                NavigationLink {
+                    LocalClassicsResearchView()
+                } label: { Label("检索古籍依据", systemImage: "books.vertical") }
+                    .buttonStyle(.bordered)
                 if !error.isEmpty { Text(error).font(.footnote).foregroundStyle(Ky.cinnabar) }
                 if let current {
                     AutoModuleAIPanel(title: "三术联合", facts: current.selectedInput,
