@@ -8,6 +8,12 @@ packages:
     path: Packages/KanyuPilotKit
   KanyuQwenKit:
     path: Packages/KanyuQwenKit
+  KanyuBaziEvidenceKit:
+    path: Packages/KanyuBaziEvidenceKit
+  KanyuPalaceEvidenceKit:
+    path: Packages/KanyuPalaceEvidenceKit
+  KanyuSiteDateEvidenceKit:
+    path: Packages/KanyuSiteDateEvidenceKit
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
     from: "0.9.19"
@@ -31,6 +37,12 @@ targets:
     dependencies:
       - package: KanyuPilotKit
       - package: KanyuQwenKit
+      - package: KanyuBaziEvidenceKit
+      - package: KanyuPalaceEvidenceKit
+        product: KanyuZiweiEvidence
+      - package: KanyuPalaceEvidenceKit
+        product: KanyuQimenEvidence
+      - package: KanyuSiteDateEvidenceKit
       - package: ZIPFoundation
       - package: LunarSwift
       - package: mediapipe
@@ -68,8 +80,15 @@ targets:
     platform: iOS
     sources:
       - Tests
+      - ProfessionalTests
     dependencies:
       - target: Kanyu
+      - package: KanyuBaziEvidenceKit
+      - package: KanyuPalaceEvidenceKit
+        product: KanyuZiweiEvidence
+      - package: KanyuPalaceEvidenceKit
+        product: KanyuQimenEvidence
+      - package: KanyuSiteDateEvidenceKit
   KanyuUITests:
     type: bundle.ui-testing
     platform: iOS

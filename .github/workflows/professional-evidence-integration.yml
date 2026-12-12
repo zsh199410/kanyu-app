@@ -1,0 +1,49 @@
+name: Professional evidence adapter validation (no release)
+on:
+  push:
+    branches: [gpt/bazi-pro-evidence-kit-20261212]
+    paths: [.github/workflows/professional-evidence-integration.yml]
+permissions:
+  contents: read
+concurrency:
+  group: professional-evidence-adapter
+  cancel-in-progress: false
+jobs:
+  adapter:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Exact scope and protected sources
+        run: |
+          git diff --check f2e4558ee4b8e6a50c787060879038021d492ca6 HEAD
+          python3 docs/gpt-647/verify_professional_adapter.py
+      - name: Independent package tests
+        run: |
+          swift test --package-path Packages/KanyuBaziEvidenceKit
+          swift test --package-path Packages/KanyuPalaceEvidenceKit
+          swift test --package-path Packages/KanyuSiteDateEvidenceKit
+      - name: Select Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - name: Generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Original golden cases and professional adapter tests
+        run: |
+          set -o pipefail
+          mkdir -p build
+          DEST=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for v in d.values() for x in v if 'iPhone' in x.get('name','') and x.get('isAvailable',True)))")
+          xcodebuild test -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/AdapterDD -clonedSourcePackagesDirPath build/SourcePackages -resultBundlePath build/AdapterTests.xcresult -only-testing:KanyuTests/ProfessionalEvidenceIntegrationTests -only-testing:KanyuTests/GoldenChartsTests -only-testing:KanyuTests/ZiweiGoldenTests -only-testing:KanyuTests/QimenTests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/adapter-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: professional-adapter-evidence
+          path: build/adapter-tests.log
+          if-no-files-found: ignore
+          retention-days: 7
