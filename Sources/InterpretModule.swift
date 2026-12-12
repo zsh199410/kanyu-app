@@ -819,6 +819,7 @@ struct InterpretView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(16)
                         .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 16))
                 }.buttonStyle(.plain)
+                AutoModuleAIPanel(title: "完整八字解读", facts: ModuleAIFacts.bazi(chart), rule: "当前命盘结构 · 解读原文不改")
                 // 顶部总控栏：分类胶囊＋全文听书＋搜索
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {

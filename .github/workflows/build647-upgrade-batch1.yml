@@ -1,0 +1,184 @@
+name: Build 647 upgrade batch 1 validation only
+on:
+  push:
+    branches: [gpt/build647-full-upgrade-batch1-20261212]
+    paths: [.github/workflows/build647-upgrade-batch1.yml]
+permissions:
+  contents: read
+concurrency:
+  group: build647-upgrade-batch1
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check exact integrated candidate ancestry
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "5a27ff121cb509b9dfa3b649fc4d1c0892133dcb"
+          git diff --check cdaac2537a891e78d7ed5a198abf88fa5102d689 HEAD
+          git diff --exit-code ca34fc7ba1d4a82981fc34724abd1490b98e411e cdaac2537a891e78d7ed5a198abf88fa5102d689
+          git merge-base --is-ancestor 5bed46b51763395637e05036395028a580d72676 HEAD
+          echo "validated upgrade source: $GITHUB_SHA"
+      - name: Verify protected engines and design contracts
+        run: |
+          python3 design/verify_v6.py
+          python3 design/verify_web_source.py
+          python3 docs/codex-647/verify_candidate.py
+          python3 docs/gpt-647/verify_local_ai.py
+          python3 docs/gpt-647/verify_pilotkit.py
+          python3 docs/gpt-647/verify_unified_integration.py
+          python3 docs/gpt-647/verify_qwen_snapshot.py --self-test
+          python3 docs/gpt-647/verify_auto_topic_ai.py
+          python3 docs/gpt-647/verify_auto_module_ai.py
+          python3 docs/gpt-647/verify_ai_reuse.py
+          python3 docs/gpt-647/verify_three_scope_workbench.py
+          python3 docs/gpt-647/verify_classics_retrieval.py
+          python3 docs/gpt-647/verify_evidence_archive.py
+          python3 docs/gpt-647/verify_three_topic_analysis.py
+          python3 docs/gpt-647/verify_classics_compiler_fix.py
+
+      - name: Select Xcode 26 (iOS 26 SDK / Liquid Glass)
+        run: |
+          ls /Applications | grep -i xcode || true
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+
+      - name: Standalone local module tests
+        run: swift test --package-path Packages/KanyuPilotKit
+
+      - name: Independent local classics retrieval smoke tests
+        run: |
+          mkdir -p build
+          swiftc Sources/ClassicRetrievalIndex.swift docs/gpt-647/ClassicRetrievalSmoke.swift -o build/classic-retrieval-smoke
+          build/classic-retrieval-smoke
+          swiftc Sources/EvidenceReportArchive.swift docs/gpt-647/EvidenceArchiveSmoke.swift -o build/evidence-archive-smoke
+          build/evidence-archive-smoke
+          swiftc Sources/ThreeTopicAnalysis.swift docs/gpt-647/ThreeTopicSmoke.swift -o build/three-topic-smoke
+          build/three-topic-smoke
+
+      - name: Qwen package compile and metadata unit tests (no weights)
+        run: |
+          set -o pipefail
+          xcrun swift --version
+          mkdir -p build
+          swift test --package-path Packages/KanyuQwenKit 2>&1 | tee build/qwen-package-tests.log
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Unit and UI regression tests
+        run: |
+          set -o pipefail
+          mkdir -p build
+          DEST=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; u=[x['udid'] for v in d.values() for x in v if 'iPhone' in x.get('name','') and x.get('isAvailable', True)]; print(u[0] if u else '')")
+          echo "simulator UDID: $DEST"
+          test -n "$DEST"
+          xcodebuild test -clonedSourcePackagesDirPath build/SourcePackages -derivedDataPath build/SimulatorDD -resultBundlePath build/TestResults.xcresult -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/tests.log
+
+      - name: Verify durable report archive from existing tests
+        run: |
+          python3 design/verify_archive_outputs.py
+          swift design/verify_report_receipts.swift build/report-samples
+
+      - name: Render all poster variants from the Debug app
+        run: python3 design/run_poster_render_qa.py
+
+      - name: Verify complete text in the actual PDF reports
+        run: swift design/verify_report_text.swift build/report-samples build/poster-samples/report-expected-text.json
+
+      - name: Validate unsigned device build with project version settings
+        run: |
+          set -o pipefail
+          xcodebuild -project Kanyu.xcodeproj -scheme Kanyu -clonedSourcePackagesDirPath build/SourcePackages \
+            -sdk iphoneos -configuration Release \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -derivedDataPath build/DD build 2>&1 | tee build/device-build.log
+
+      - name: Validate actual application identity
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          path = Path("build/DD/Build/Products/Release-iphoneos/Kanyu.app/Info.plist")
+          with path.open("rb") as f:
+              p = plistlib.load(f)
+          expected = {"CFBundleIdentifier":"com.kanyu.survey","CFBundleShortVersionString":"1.0","CFBundleVersion":"647","MinimumOSVersion":"17.0"}
+          for key, value in expected.items():
+              print(f"{key}: {p.get(key)}")
+              assert p.get(key) == value, (key, p.get(key), value)
+          print("PASS actual application identity; candidate artifact only, no release")
+          PY
+
+      - name: Assemble unsigned candidate IPA after successful validation
+        run: |
+          set -euo pipefail
+          mkdir -p build/ipa/Payload
+          ditto build/DD/Build/Products/Release-iphoneos/Kanyu.app build/ipa/Payload/Kanyu.app
+          (cd build/ipa && ditto -c -k --sequesterRsrc Payload Kanyu-1.0-647-unsigned.ipa)
+          python3 - <<'PY'
+          import plistlib, zipfile, hashlib
+          from pathlib import Path
+          p = Path("build/ipa/Kanyu-1.0-647-unsigned.ipa")
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              info = plistlib.loads(z.read("Payload/Kanyu.app/Info.plist"))
+              assert info["CFBundleIdentifier"] == "com.kanyu.survey"
+              assert info["CFBundleShortVersionString"] == "1.0"
+              assert info["CFBundleVersion"] == "647"
+              assert "Payload/Kanyu.app/" + info["CFBundleExecutable"] in z.namelist()
+          with p.open("rb") as f:
+              digest = hashlib.file_digest(f, "sha256").hexdigest()
+          (p.parent / "SHA256SUMS.txt").write_text(digest + "  " + p.name + "\n")
+          print(digest)
+          PY
+
+      - name: Upload unsigned candidate IPA (no release or tag)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kanyu-1.0-647-unsigned-${{ github.sha }}
+          path: |
+            build/ipa/Kanyu-1.0-647-unsigned.ipa
+            build/ipa/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build647-unified-validation-logs
+          path: |
+            build/tests.log
+            build/device-build.log
+            build/qwen-package-tests.log
+            Packages/KanyuQwenKit/Package.resolved
+            Kanyu.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          if-no-files-found: ignore
+          retention-days: 7
+
+  pinned-model-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify fixed revision public metadata only
+        run: |
+          python3 - <<'PY'
+          import runpy
+          m=runpy.run_path('docs/gpt-647/verify_qwen_snapshot.py')
+          meta=m['fetch_metadata']()
+          records=m['parse_metadata'](meta)
+          print('PASS: fixed model revision and all required file metadata; no model download or inference')
+          for name in sorted(records):
+              print(name, records[name])
+          PY

@@ -228,6 +228,7 @@ struct ChengguView: View {
                     .background(Ky.cinnabar.opacity(0.07))
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 if let r = result {
+                    AutoModuleAIPanel(title: "称骨", facts: r.rows.enumerated().map { i, row in LocalAIFact(id: "weight_\(i)", title: row.part + "重", value: row.key + " · " + ChengguEngine.fmtWeight(row.qian)) }, rule: "四重查表原值 · 不推断寿命或富贵")
                     VStack(alignment: .leading, spacing: 8) {
                         KySectionTitle(title: "四重称重明细", trailing: "年／月／日／时")
                         ForEach(r.rows.indices, id: \.self) { i in

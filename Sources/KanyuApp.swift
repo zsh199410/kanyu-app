@@ -2928,6 +2928,9 @@ struct AnalysisView: View {
                 }
                 Text("出生年以立春为界：立春前出生归上一年；只记年份、立春前后未核对者，命卦定不了精确值，须核对后再定。".scriptConverted).font(.caption).foregroundStyle(.secondary)
             }
+            Section("本地 AI · 堪舆盘面") {
+                AutoModuleAIPanel(title: "堪舆", facts: ModuleAIFacts.fengshui(period: period, sit: sitMountain, face: faceMountain, chart: chart, annualYear: annualYear), rule: "当前案件的原生坐向、元运与飞星 · 手选或实测以定盘收据为准")
+            }
             Section("本地结论（分层）".scriptConverted) {
                 ForEach(conclusionLines, id: \.self) { Text($0).font(.callout) }
                 Button {

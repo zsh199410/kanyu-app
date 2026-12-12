@@ -30,6 +30,22 @@ struct V6ReadingTopicLinks: View {
             Text("主题解读").font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.ink)
             Text("基于当前命主本命盘，按主题阅读已有解读。")
                 .font(.footnote).foregroundStyle(Ky.sub)
+            NavigationLink {
+                ThreeScopeWorkbench()
+            } label: {
+                Label("三术联合工作台", systemImage: "circle.hexagongrid")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)
+                    .background(Ky.card, in: RoundedRectangle(cornerRadius: 12))
+            }.buttonStyle(.plain)
+            NavigationLink {
+                LocalAIControlCenter()
+            } label: {
+                Label("本地 AI 控制中心", systemImage: "cpu")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)
+                    .background(Ky.card, in: RoundedRectangle(cornerRadius: 12))
+            }.buttonStyle(.plain)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(V6ReadingTopic.allCases) { topic in
@@ -68,6 +84,7 @@ struct V6ReadingTopicView: View {
                             Text("先读结论，再展开本盘依据；时间范围和适用条件以条目原文为准。")
                                 .font(.subheadline).foregroundStyle(Ky.sub)
                         }
+                        AutoTopicAIPanel(person: person, topic: topic)
                         if items.isEmpty {
                             Text("当前盘暂无这一主题的条目，可进入完整解读查看其他内容。")
                                 .font(.body).foregroundStyle(Ky.sub).kyCard()

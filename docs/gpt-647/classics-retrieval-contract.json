@@ -1,0 +1,12 @@
+[
+  {
+    "path": "Sources/LocalAIControlCenter.swift",
+    "before": "                    NavigationLink(\"手动本地问答\") { AskView() }.buttonStyle(.bordered)",
+    "after": "                    NavigationLink(\"手动本地问答\") { AskView() }.buttonStyle(.bordered)\n                    NavigationLink(\"离线古籍智库\") { LocalClassicsResearchView() }.buttonStyle(.bordered)"
+  },
+  {
+    "path": "Sources/ThreeScopeWorkbench.swift",
+    "before": "                if !error.isEmpty { Text(error).font(.footnote).foregroundStyle(Ky.cinnabar) }",
+    "after": "                NavigationLink {\n                    LocalClassicsResearchView()\n                } label: { Label(\"检索古籍依据\", systemImage: \"books.vertical\") }\n                    .buttonStyle(.bordered)\n                if !error.isEmpty { Text(error).font(.footnote).foregroundStyle(Ky.cinnabar) }"
+  }
+]

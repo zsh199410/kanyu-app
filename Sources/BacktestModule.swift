@@ -209,6 +209,7 @@ struct BacktestView: View {
                 }
                 if let data = data {
                     baziqaCard(data.baziqa)
+                    AutoModuleAIPanel(title: "历史回测", facts: [LocalAIFact(id: "total", title: "离线总账样本数", value: "\(data.baziqa.total)"), LocalAIFact(id: "correct", title: "总账标记正确数", value: "\(data.baziqa.correct)"), LocalAIFact(id: "accuracy", title: "总账准确率", value: percentText(data.baziqa.accuracy))], rule: "仅整理原页面已取得的总账统计 · 不新增联网请求、不证明预测有效性")
                     forecastCard(data.forecasts)
                     marksCard(data.verifyMarks)
                     yearCard(data.forecasts.byYear)
