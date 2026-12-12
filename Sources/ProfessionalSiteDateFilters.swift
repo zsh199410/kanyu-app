@@ -5,6 +5,8 @@ struct ProfessionalFloorOrientation: Equatable {
     let period: Int
     let year: Int
     let receipt: String
+    // Internal context identity is not exported or sent to the model.
+    var sourceIdentity: String? = nil
     var face: String {
         guard let i = CompassMath.mountains.firstIndex(of: sit) else { return "未定位" }
         return CompassMath.mountains[(i + 12) % 24]

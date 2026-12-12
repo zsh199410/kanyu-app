@@ -11,6 +11,7 @@ struct ProfessionalDeepAnalysisView: View {
     @Environment(\.scenePhase) private var phase
     @ObservedObject private var controller = LocalAskController.shared
     @ObservedObject private var qwen = QwenModelState.shared
+    @AppStorage("kanyu.localai.autoTopic") private var automatic = true
     @State private var attempt = UUID()
     @State private var output: [Section] = []
     @State private var completed: Request?
@@ -33,7 +34,7 @@ struct ProfessionalDeepAnalysisView: View {
     }
     private var request: Request {
         .init(attempt: attempt, ownerID: ownerID, title: title, receipt: receipt, facts: facts,
-              allowed: controller.enabled, busy: controller.busy || qwen.working, active: phase == .active)
+              allowed: controller.enabled && automatic, busy: controller.busy || qwen.working, active: phase == .active)
     }
     private var report: String {
         var lines = [title + " · 本地 AI 分主题解读", receipt, "模型仅选择原生依据 ID，以下文字由原资料组装；不构成独立预测或诊断。"]
@@ -52,6 +53,7 @@ struct ProfessionalDeepAnalysisView: View {
                 Text("本地 AI 深度解读").font(KanyuV6.Typography.pageTitle)
                 Text("三轮独立取证：结构要点、规则及关联、限制与分歧。模型只选原始依据，应用按主题组织；不自由生成断语。").font(.footnote).foregroundStyle(Ky.sub)
                 if !controller.enabled { Toggle("启用端侧 AI", isOn: $controller.enabled) }
+                else if !automatic { Toggle("启用自动筛选", isOn: $automatic) }
                 if current.busy { Text("本机模型或手动问答忙碌。").font(.caption) }
                 if running { ProgressView("分主题取证中") }
                 if completed == current {

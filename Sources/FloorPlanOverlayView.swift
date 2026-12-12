@@ -188,33 +188,7 @@ Text(overlayOpacity, format: .percent.precision(.fractionLength(0)))
 }
 .kyCard()
 
-if let o = professionalOrientation {
-    VStack(alignment: .leading, spacing: 8) {
-        Text(useProfessionalOrientation ? o.fullReceipt : "已切换其他坐向，原测量收据不再适用。")
-            .font(.caption).foregroundStyle(Ky.sub)
-        Text("导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。")
-            .font(.caption)
-        Slider(value: $planRotation, in: -180...180, step: 1)
-            .accessibilityLabel("九宫图层手动旋转")
-        Text("图层相对南上北下旋转 \(Int(planRotation))°")
-            .font(.caption).monospacedDigit()
-        Button("恢复南上北下") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)
-        if userImage != nil {
-            TextField("手动标注房间名（当前 \(selectedPalace) 宫）", text: $roomName)
-                .textFieldStyle(.roundedBorder)
-            Button("记录此宫房间标注") {
-                let name = roomName.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !name.isEmpty { roomMarks[selectedPalace] = String(name.prefix(40)); roomName = "" }
-            }.buttonStyle(.bordered)
-            ForEach(roomMarks.keys.sorted(), id: \.self) { key in
-                Text(key + "宫 · " + (roomMarks[key] ?? "")).font(.caption)
-            }
-            Button("清除房间标注") { roomMarks = [:] }.buttonStyle(.bordered)
-            Text("标注仅本页内存，不自动识别房间、不测量尺寸、不写入案件。")
-                .font(.caption2).foregroundStyle(Ky.sub)
-        }
-    }.kyCard()
-}
+professionalControls
 
 // 2. 核心压盘交互视口（户型底图 + 拖拽中宫 + 九宫覆盖）
 VStack(spacing: 8) {
@@ -222,7 +196,7 @@ HStack {
 Text("📐 户型图透视压盘区（南上北下）".scriptConverted).font(.system(size: 11.5, weight:.bold, design:.serif)).foregroundStyle(Ky.sub)
 Spacer()
 Button {
-withAnimation(KyMotion.dragSpring) { centerOffset = .zero; lastOffset = .zero}
+withAnimation(KyMotion.dragSpring) { centerOffset = .zero; lastOffset = .zero; roomMarks = [:] }
 } label: {
 HStack(spacing: 3) {
 Image(systemName: "arrow.counterclockwise")
@@ -263,6 +237,7 @@ centerOffset = CGSize(width: lastOffset.width + val.translation.width, height: l
 }
 .onEnded { val in
 lastOffset = CGSize(width: lastOffset.width + val.translation.width, height: lastOffset.height + val.translation.height)
+roomMarks = [:]
 }
 )
 
@@ -291,7 +266,7 @@ Text(userImage == nil ? "导入真实户型图".scriptConverted : "更换户型�
 .onChange(of: selectedPhotoItem) { _, newItem in
 Task {
 if let data = try? await newItem?.loadTransferable(type: Data.self),
-let ui = UIImage(data: data) {
+let ui = UIImage(data: data), selectedPhotoItem == newItem {
 userImage = ui
 roomMarks = [:]; planRotation = 0; centerOffset = .zero; lastOffset = .zero
 }
@@ -324,6 +299,7 @@ if overlayMode == 0 {
 let m = xuanKongChart.mtn[selectedPalace] ?? 5
 let f = xuanKongChart.face[selectedPalace] ?? 5
 let b = xuanKongChart.base[selectedPalace] ?? 9
+let annual = professionalOrientation.flatMap { o in FengshuiEngine.fly(center: FengshuiEngine.annualStar(year: o.year), forward: true)[selectedPalace] }
 let comboKey = "\(min(m, f))-\(max(m, f))"
 let note = FengshuiEngine.comboNotes[comboKey] ?? ""
 
@@ -332,6 +308,9 @@ HStack(spacing: 12) {
 Text("山星 \(m)（人丁健康）").font(.system(size: 12, weight:.bold)).foregroundStyle(Ky.qingdai)
 Text("向星 \(f)（财帛进气）".scriptConverted).font(.system(size: 12, weight:.bold)).foregroundStyle(Ky.cinnabar)
 Text("运星 \(b)".scriptConverted).font(.system(size: 12)).foregroundStyle(Ky.sub)
+}
+if useProfessionalOrientation, let o = professionalOrientation, let annual {
+Text("流年 \(o.year) · 年星 \(annual)").font(.caption).foregroundStyle(Ky.sub)
 }
 if !note.isEmpty {
 Text("• 飞星凶意提示：\(note)".scriptConverted).font(.system(size: 11.5)).foregroundStyle(Ky.cinnabar)
@@ -358,6 +337,39 @@ Text(baZhaiRoomAdvice(palace: selectedPalace, isGood: bz.isGood, name: bz.name).
 .background(Ky.bg)
 .navigationTitle("户型图立极压盘".scriptConverted)
 .navigationBarTitleDisplayMode(.inline)
+}
+
+@ViewBuilder
+private var professionalControls: some View {
+if let o = professionalOrientation {
+    VStack(alignment: .leading, spacing: 8) {
+        Text(useProfessionalOrientation ? o.receipt + " · 当前\(selectedPeriod)运 · 坐" + o.sit + "向" + o.face : "已切换其他坐向，原测量收据不再适用。")
+            .font(.caption).foregroundStyle(Ky.sub)
+        Text("导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。")
+            .font(.caption)
+        Slider(value: $planRotation, in: -180...180, step: 1)
+            .accessibilityLabel("九宫图层手动旋转")
+            .onChange(of: planRotation) { _, _ in roomMarks = [:] }
+        Text("图层相对南上北下旋转 \(Int(planRotation))°")
+            .font(.caption).monospacedDigit()
+        Button("恢复南上北下") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)
+        if userImage != nil {
+            TextField("手动标注房间名（当前 \(selectedPalace) 宫）", text: $roomName)
+                .textFieldStyle(.roundedBorder)
+            Button("记录此宫房间标注") {
+                let name = roomName.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !name.isEmpty { roomMarks[selectedPalace] = String(name.prefix(40)); roomName = "" }
+            }.buttonStyle(.bordered)
+            ForEach(roomMarks.keys.sorted(), id: \.self) { key in
+                Text(key + "宫 · " + (roomMarks[key] ?? "")).font(.caption)
+            }
+            Button("清除房间标注") { roomMarks = [:] }.buttonStyle(.bordered)
+            Text("标注仅本页内存，不自动识别房间、不测量尺寸、不写入案件。")
+                .font(.caption2).foregroundStyle(Ky.sub)
+        }
+    }.kyCard()
+}
+
 }
 
 private func palaceOverlayCell(palace: String) -> some View {

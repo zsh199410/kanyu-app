@@ -259,17 +259,18 @@ private struct ProfessionalSiteView: View {
         if source == 2, let c = store.cases.first(where: { $0.id == caseID }),
            let h = c.headings.last(where: { $0.pointName == "大门外朝内" && $0.trueNorth >= 0 }) {
             return measured(degree: h.trueNorth, accuracy: h.headingAccuracy, spread: h.sampleSpread, tilt: h.tiltDegrees,
-                date: h.timestamp, label: "所选案件原测点 · 大门外朝内")
+                date: h.timestamp, label: "所选案件原测点 · 大门外朝内",
+                sourceIdentity: c.id.uuidString + "/" + h.id.uuidString)
         }
         return nil
     }
 
-    private func measured(degree: Double, accuracy: Double, spread: Double, tilt: Double, date: Date, label: String) -> ProfessionalFloorOrientation? {
+    private func measured(degree: Double, accuracy: Double, spread: Double, tilt: Double, date: Date, label: String, sourceIdentity: String? = nil) -> ProfessionalFloorOrientation? {
         guard degree.isFinite, (0..<360).contains(degree) else { return nil }
         let quality = ProfessionalSiteQuality.describe(accuracy: accuracy, spread: spread, tilt: tilt)
         let bearing = String(format: "%.1f°", degree)
         let receipt = label + " · 真北 " + bearing + " · " + DisplayTimeReceipt.beijing(date) + " · " + quality
-        return .init(sit: CompassMath.mountain(for: degree), period: period, year: year, receipt: receipt)
+        return .init(sit: CompassMath.mountain(for: degree), period: period, year: year, receipt: receipt, sourceIdentity: sourceIdentity)
     }
 
     private func calculate() {
