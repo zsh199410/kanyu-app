@@ -28,5 +28,12 @@ for before, after in [
 ]:
     assert expected_project.count(before) == 1
     expected_project = expected_project.replace(before, after)
+# AI03: admit only the exact local Qwen package registration.
+for before, after in [
+    (b'  KanyuPilotKit:\n    path: Packages/KanyuPilotKit\n', b'  KanyuPilotKit:\n    path: Packages/KanyuPilotKit\n  KanyuQwenKit:\n    path: Packages/KanyuQwenKit\n'),
+    (b'      - package: KanyuPilotKit\n      - package: ZIPFoundation', b'      - package: KanyuPilotKit\n      - package: KanyuQwenKit\n      - package: ZIPFoundation')
+]:
+    assert expected_project.count(before)==1
+    expected_project=expected_project.replace(before,after)
 assert (root/'project.yml').read_bytes() == expected_project
 print('PASS: original 164 contracts preserved, old tests retained, supplemental source bytes, gate and version unchanged')

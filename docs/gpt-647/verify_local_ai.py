@@ -13,7 +13,9 @@ assert len(pilot_contracts)==185 and actual[:185]==pilot_contracts
 nine_contracts=json.loads(subprocess.check_output(['git','show','51e8896a4823bae33a38c0b276715f09b064fe98:design/ui-patches-v6.json'],cwd=root))
 assert len(nine_contracts)==201 and actual[:201]==nine_contracts
 unified=json.loads(subprocess.check_output(['git','show','dd30a8bb76aa2e4759cf3720c283026b8ebd99fa:design/ui-patches-v6.json'],cwd=root))
-assert len(unified)==215 and actual[:215]==unified and len(actual)==216
+assert len(unified)==215 and actual[:215]==unified
+green=json.loads(subprocess.check_output(['git','show','f3e03bf14d4d6fc3304d4cd5f84a2e5a39eb2061:design/ui-patches-v6.json'],cwd=root))
+assert len(green)==216 and actual[:216]==green and len(actual)==226
 assert subprocess.check_output(['git','hash-object','Sources/LocalAIContracts.swift'],cwd=root,text=True).strip()=='630929d8a6096cd4120238ffb53a5a41887226e2'
 assert not any(s in (root/'Sources/AskModule.swift').read_text() for s in ['URLSession','https://','FreeLLMAPI','enum AskClient'])
 print('PASS: prior contracts, tested local core blob, no old Ask HTTP client')

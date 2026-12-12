@@ -2,6 +2,7 @@
 // compatibility tests; no former HTTP client is included.
 import SwiftUI
 import Foundation
+import KanyuQwenKit
 #if canImport(FoundationModels)
 import FoundationModels
 #endif
@@ -430,7 +431,7 @@ final class LocalAskController: ObservableObject {
                     let raw = try await provider.select(question: q, facts: snapshot.facts)
                     if let validated = LocalAISelection.validate(raw, facts: snapshot.facts) {
                         chosen = validated
-                        source = "Apple 端侧模型筛选 · 事实原文"
+                        source = provider.displayName + " · 端侧筛选 · 事实原文"
                     } else {
                         source = "模型输出未通过白名单校验：仅展示本机盘面"
                     }
@@ -462,6 +463,8 @@ struct AskView: View {
     @State private var showClear = false
     @State private var clearOwner: UUID?
     @State private var input = LocalFactInput()
+    @StateObject private var qwen = QwenModelState.shared
+    @AppStorage("kanyu.localai.useQwen") private var useQwen = false
 
     private var selection: Binding<UUID?> {
         Binding(get: { controller.selectedID }, set: { id in
@@ -478,7 +481,14 @@ struct AskView: View {
                     Toggle("启用端侧 AI", isOn: $controller.enabled)
                     Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用" : "Apple Intelligence 暂不可用", systemImage: "cpu")
                         .font(.callout).foregroundStyle(Ky.sub)
-                    Text("仅使用设备上的 Apple 模型；不向旧问答服务器上传问题或人物资料。Qwen 尚未接入，当前没有云模型或自动模型下载。")
+                    Picker("端侧模型", selection: $useQwen) {
+                        Text("Apple Intelligence").tag(false)
+                        Text("Qwen 本地").tag(true)
+                    }.pickerStyle(.segmented).disabled(controller.busy || qwen.working)
+                    Text("所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。")
+                        .font(.caption).foregroundStyle(Ky.sub)
+                    QwenModelPanel(model: qwen, inferenceBusy: controller.busy)
+                    Text("仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。")
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 14))
                 Picker("命主", selection: selection) {
@@ -522,7 +532,11 @@ struct AskView: View {
                     .disabled(controller.busy)
                 HStack {
                     Button {
-                        controller.submit(peopleStore: peopleStore, input: input)
+                        if useQwen {
+                            controller.submit(peopleStore: peopleStore, input: input, provider: QwenLocalProvider())
+                        } else {
+                            controller.submit(peopleStore: peopleStore, input: input)
+                        }
                     } label: {
                         Label(controller.enabled ? "筛选盘面事实" : "查看本机盘面", systemImage: "sparkles")
                     }
@@ -564,10 +578,12 @@ struct AskView: View {
         .navigationTitle("本地智能问答")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { controller.reconcile(peopleStore.people) }
+        .task { await qwen.refresh() }
+        .onChange(of: useQwen) { _, _ in controller.inputsChanged() }
         .onChange(of: peopleStore.people) { _, people in controller.reconcile(people) }
         .onChange(of: input) { _, _ in controller.inputsChanged() }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel() } }
-        .onDisappear { controller.cancel() }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel(); qwen.cancel() } }
+        .onDisappear { controller.cancel(); qwen.cancel() }
     }
 
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {

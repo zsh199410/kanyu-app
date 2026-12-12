@@ -6,6 +6,8 @@ options:
 packages:
   KanyuPilotKit:
     path: Packages/KanyuPilotKit
+  KanyuQwenKit:
+    path: Packages/KanyuQwenKit
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
     from: "0.9.19"
@@ -28,6 +30,7 @@ targets:
       - Resources
     dependencies:
       - package: KanyuPilotKit
+      - package: KanyuQwenKit
       - package: ZIPFoundation
       - package: LunarSwift
       - package: mediapipe

@@ -11,7 +11,9 @@ prior=json.loads(at('51e8896a4823bae33a38c0b276715f09b064fe98','design/ui-patche
 current=json.loads((root/'design/ui-patches-v6.json').read_text())
 assert len(prior)==201 and current[:201]==prior
 unified=json.loads(at('dd30a8bb76aa2e4759cf3720c283026b8ebd99fa','design/ui-patches-v6.json'))
-assert len(unified)==215 and current[:215]==unified and len(current)==216
+assert len(unified)==215 and current[:215]==unified
+green=json.loads(at('f3e03bf14d4d6fc3304d4cd5f84a2e5a39eb2061','design/ui-patches-v6.json'))
+assert len(green)==216 and current[:216]==green and len(current)==226
 old_router=at('dd30a8bb76aa2e4759cf3720c283026b8ebd99fa','Sources/AllToolsView.swift')
 anchor="@ViewBuilder\nfunc toolDestination(for item: ToolItem, person: Person, chart: BaziChart) -> some View {".encode()
 assert old_router.count(anchor)==1
