@@ -1,4 +1,5 @@
 import SwiftUI
+import KanyuPilotKit
 
 /// Each registered tool must have an explicit input, workflow and interpretation note.
 enum ToolHelpContent {
@@ -31,7 +32,7 @@ enum ToolHelpContent {
         "shahandbook": ["根据现场问题选择测法、形势或形煞主题。", "先核对现场照片、距离与方位，再读传统解释和现实改善建议；把采光、通风、噪声等可观察问题单列。", "传统化解方法不能替代结构、消防、用电等专业检查；不保证改动后一定改变人生结果。"],
         "compass": ["具有可用磁力计的设备，允许定位并远离磁干扰。", "放平设备，等待稳定；分清真北、磁北和坐向，多点复测后锁定，将读数和质量信息带入案件。", "模拟器不证明传感器精度，山界附近必须保留误差范围；磁吸配件和钢筋会干扰读数。"],
         "floorplan": ["准备有可靠比例与方位的户型图或现场照片。", "导入底图，校正方向，确定分析范围和中心，调整罗盘位置与大小，再核对坐向并保存截图。", "拖动叠图不会自动纠正底图变形或比例错误；中心位置和测量角度应可追踪。"],
-        "ask": ["此功能联网。发送前核对页面列出的字段：问题原文，以及选中人物的姓名、生辰、性别、经度与时间校正选项；再提出具体可核对的问题。", "查看回答引用的事实与依据；将回答中的盘面字段和引擎输出逐项核对，保存仍不确定的部分。", "回答不能凭空补全出生资料或伪造出处；服务不可用、信息不足或存在口径差异时需要说明。"],
+        "ask": ["选择已核对出生资料的人物；端侧 AI 默认关闭，按需开启。当前试点支持九类本机事实；按所选来源明确输入时间、年份或经纬度，不向旧问答服务器发送资料。", "输入具体盘面问题，查看模型筛选的原始事实与计算口径。设备不支持或模型失败时只展示本机盘面，不自动接入云模型。", "模型筛选不等于自由解读或现实预测；新历史默认不保存，旧版全局历史不自动归属。Qwen 仍未接入；当前只筛选既有原生字段，不作自由断语。"],
         "lucky": ["选择人物，了解推荐采用的五行取用与场景。", "先读推荐理由和适用范围，再选择日常颜色或搭配，记录个人偏好与舒适度。", "颜色、数字或配饰不保证改变命运，不应据此替代现实行动或额外购买不需要的物品。"],
         "annual": ["选择人物和起始年份，核对报告覆盖的十二年。", "先读年度概览，再展开各年条件与依据，比较连续变化；需要细节时回到逐年分析。", "年度摘要不能代表每个月或每天，跨年和节气边界需要额外核对。"],
         "accessory": ["按材质、用途或来源筛选，结合实际佩戴需求。", "先看材质说明、来源与可信度，再结合喜好、过敏情况和预算作选择。", "材质与传统象义的对应不代表已验证功效；不应以配饰代替医疗、理财或其他必要行动。"],
@@ -46,18 +47,8 @@ enum ToolHelpContent {
 struct ToolHelpView: View {
     let item: ToolItem
     var body: some View {
-        List {
-            Section { Text(item.desc.scriptConverted).font(.body).lineSpacing(5) }
-            let notes = ToolHelpContent.entries[item.id] ?? []
-            ForEach(Array(notes.enumerated()), id: \.offset) { index, note in
-                Section {
-                    Text(note.scriptConverted).font(.body).lineSpacing(6).textSelection(.enabled)
-                } header: {
-                    Text(["使用前准备", "操作与阅读顺序", "如何理解结果与限制"][min(index, 2)])
-                }
-            }
-        }
-        .navigationTitle(item.title.scriptConverted)
-        .navigationBarTitleDisplayMode(.inline)
+        ToolHelpContentView(title: item.title.scriptConverted,
+                            description: item.desc.scriptConverted,
+                            notes: (ToolHelpContent.entries[item.id] ?? []).map { $0.scriptConverted })
     }
 }

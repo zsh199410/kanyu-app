@@ -1,0 +1,7 @@
+{
+  "path": "Sources/BackupExportArchive.swift",
+  "base_commit": "d41748d6f9042e760fef22a5777309d723bcea72",
+  "before_sha256": "bcd2f08d3dc2d49e07562156a2ff3940ab2943f78fe3737a6daeaa0ebaacc969",
+  "after_sha256": "76e609ba32424d2581202c19d129f14d3aa22b4e845c0907dbe06d8597571bb0",
+  "reason": "File absent at historical verifier baseline; keep original verifier unchanged and supplement exact-byte check."
+}

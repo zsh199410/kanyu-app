@@ -117,6 +117,72 @@ struct RecentToolHistory {
         defaults.set(Array(list.prefix(Self.limit)), forKey: Self.key(ownerID: ownerID))
     }
 
+    enum BackupFailure: LocalizedError {
+        case invalidHistory, conflictingHistory
+        var errorDescription: String? {
+            switch self {
+            case .invalidHistory: return "最近使用记录格式或人物作用域无效；未自动修正或丢弃记录。"
+            case .conflictingHistory: return "备份与本机最近使用记录冲突；已停止恢复，请分别保留两份备份后处理。"
+            }
+        }
+    }
+
+    private static func isHistoryKey(_ key: String) -> Bool {
+        key == "recentTools.v1" || key.hasPrefix("recentTools.v2.")
+    }
+
+    // Snapshot raw values, including malformed local values, for exact transaction rollback.
+    func backupSnapshot() -> [String: Any] {
+        defaults.dictionaryRepresentation().filter { Self.isHistoryKey($0.key) }
+    }
+
+    func rollbackBackup(_ snapshot: [String: Any]) {
+        for key in backupSnapshot().keys { defaults.removeObject(forKey: key) }
+        for (key, value) in snapshot { defaults.set(value, forKey: key) }
+    }
+
+    private func validateBackup(_ payload: [String: [String]]) throws {
+        for (key, entries) in payload {
+            // Legacy entries have no trustworthy owner and remain opaque and unassigned.
+            if key == "recentTools.v1" { continue }
+            let owner: UUID?
+            if key == Self.key(ownerID: nil) { owner = nil }
+            else {
+                let prefix = "recentTools.v2.person."
+                guard key.hasPrefix(prefix),
+                      let id = UUID(uuidString: String(key.dropFirst(prefix.count))),
+                      Self.key(ownerID: id) == key else { throw BackupFailure.invalidHistory }
+                owner = id
+            }
+            guard entries.count <= Self.limit, Set(entries).count == entries.count,
+                  entries.allSatisfy({ normalized($0, ownerID: owner) == $0 }) else {
+                throw BackupFailure.invalidHistory
+            }
+        }
+    }
+
+    func backupData() throws -> Data? {
+        let snapshot = backupSnapshot()
+        guard !snapshot.isEmpty else { return nil }
+        guard let payload = snapshot as? [String: [String]] else { throw BackupFailure.invalidHistory }
+        try validateBackup(payload)
+        return try JSONEncoder().encode(payload)
+    }
+
+    func restoreBackup(_ data: Data) throws {
+        let payload = try JSONDecoder().decode([String: [String]].self, from: data)
+        try validateBackup(payload)
+        // Validate all conflicts before the first mutation. Never overwrite either history.
+        for (key, entries) in payload {
+            if let local = defaults.object(forKey: key) {
+                guard let localEntries = local as? [String], localEntries == entries else {
+                    throw BackupFailure.conflictingHistory
+                }
+            }
+        }
+        for (key, entries) in payload { defaults.set(entries, forKey: key) }
+    }
+
     func remove(personID: UUID) {
         defaults.removeObject(forKey: Self.key(ownerID: personID))
     }
@@ -188,6 +254,15 @@ struct AllToolsData {
         RecentToolHistory(defaults: .standard, knownToolIDs: Set(allItems.map(\.id)))
     }
 
+    @MainActor
+    static func recentBackupData() throws -> Data? { try historyStore().backupData() }
+    @MainActor
+    static func recentBackupSnapshot() -> [String: Any] { historyStore().backupSnapshot() }
+    @MainActor
+    static func rollbackRecentBackup(_ snapshot: [String: Any]) { historyStore().rollbackBackup(snapshot) }
+    @MainActor
+    static func restoreRecentBackup(_ data: Data) throws { try historyStore().restoreBackup(data) }
+
     /// The owner must be captured from the actual tool-navigation context.
     @MainActor
     static func recordRecent(tool id: String, ownerID: UUID?) {
@@ -223,6 +298,7 @@ struct AllToolsData {
 
 // MARK: - 工具目标页（HomePageView 最近使用共用；风水勘察走切 Tab，不进此 switch）
 
+@MainActor
 @ViewBuilder
 func toolDestination(for item: ToolItem, person: Person, chart: BaziChart) -> some View {
     switch item.id {

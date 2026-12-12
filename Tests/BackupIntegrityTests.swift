@@ -157,3 +157,95 @@ final class BackupIntegrityTests: XCTestCase {
     }
 
 }
+
+/// D02: batch preflight preserves both local and incoming evidence on conflict.
+@MainActor
+final class PeopleImportSafetyTests: XCTestCase {
+    private let a = UUID(uuidString: "AAAAAAAA-0000-4000-8000-000000000001")!
+    private let b = UUID(uuidString: "BBBBBBBB-0000-4000-8000-000000000002")!
+    private func person(_ id: UUID, birth: Double = 0) -> Person {
+        Person(id: id, name: "合成同名", birthEpoch: birth)
+    }
+
+    func testSameNameWithDifferentUUIDsRemainsDistinct() throws {
+        let merged = try PeopleStore.mergedImport(existing: [person(a)], incoming: [person(b)])
+        XCTAssertEqual(merged.map(\.id), [a, b])
+    }
+
+    func testCaseEquivalentUUIDAndRepeatedImportAreIdempotent() throws {
+        let lower = try XCTUnwrap(UUID(uuidString: a.uuidString.lowercased()))
+        let original = [person(a)]
+        let once = try PeopleStore.mergedImport(existing: original, incoming: [person(lower), person(lower)])
+        XCTAssertEqual(once, original)
+        XCTAssertEqual(try PeopleStore.mergedImport(existing: once, incoming: original), original)
+    }
+
+    func testConflictAfterValidNewRecordRejectsEntireBatch() {
+        let original = [person(a)]
+        XCTAssertThrowsError(try PeopleStore.mergedImport(existing: original, incoming: [person(b), person(a, birth: 86400)]))
+        XCTAssertEqual(original, [person(a)])
+    }
+
+    func testConflictingDuplicatesWithinIncomingBatchAreRejected() {
+        XCTAssertThrowsError(try PeopleStore.mergedImport(existing: [], incoming: [person(a), person(a, birth: 86400)]))
+    }
+
+    func testConflictingExistingUUIDsAreNotSilentlyRepaired() {
+        XCTAssertThrowsError(try PeopleStore.mergedImport(existing: [person(a), person(a, birth: 86400)], incoming: [person(b)]))
+    }
+
+    func testMissingOrMalformedUUIDIsNotRegenerated() throws {
+        let encoded = try JSONEncoder().encode(person(a))
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        object.removeValue(forKey: "id")
+        XCTAssertThrowsError(try JSONDecoder().decode(Person.self, from: JSONSerialization.data(withJSONObject: object)))
+        object["id"] = "not-a-uuid"
+        XCTAssertThrowsError(try JSONDecoder().decode(Person.self, from: JSONSerialization.data(withJSONObject: object)))
+    }
+
+    func testImportWriteFailureRestoresOriginalPeople() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PeopleImportFailure-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        // An existing directory cannot be overwritten by the JSON atomic write.
+        // Initialization with injected storage does not read/write currentPersonId.
+        let store = PeopleStore(storageURL: directory)
+        let original = [person(a)]
+        store.people = original
+        XCTAssertNil(store.currentPersonId)
+        let payload = try JSONEncoder().encode([person(b)])
+        XCTAssertThrowsError(try store.importDataChecked(payload))
+        XCTAssertEqual(store.people, original)
+        XCTAssertNil(store.currentPersonId)
+        var isDirectory: ObjCBool = false
+        XCTAssertTrue(FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory))
+        XCTAssertTrue(isDirectory.boolValue)
+    }
+
+    func testRemoveWriteFailurePreservesOriginalPeople() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PeopleRemoveFailure-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = PeopleStore(storageURL: directory)
+        let original = [person(a), person(b)]
+        store.people = original
+        XCTAssertNil(store.currentPersonId)
+        store.remove(original[0])
+        XCTAssertEqual(store.people, original)
+        XCTAssertNil(store.currentPersonId)
+        var isDirectory: ObjCBool = false
+        XCTAssertTrue(FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory))
+        XCTAssertTrue(isDirectory.boolValue)
+    }
+
+    func testVersionedAndLegacyExportDecodePreserveUUIDs() throws {
+        let array = [person(a), person(b)]
+        let encoder = JSONEncoder()
+        let decoder = JSONDecoder()
+        XCTAssertEqual(try decoder.decode([Person].self, from: encoder.encode(array)), array)
+        let wrapped = PeopleExport(schemaVersion: 1, people: array)
+        XCTAssertEqual(try decoder.decode(PeopleExport.self, from: encoder.encode(wrapped)).people, array)
+    }
+}

@@ -1,0 +1,17 @@
+test_backup_file_list_has_four_data_files (__main__.Observations.test_backup_file_list_has_four_data_files) ... ok
+test_case_variant_uuid_does_not_add (__main__.Observations.test_case_variant_uuid_does_not_add) ... ok
+test_duplicate_ids_in_incoming_first_wins (__main__.Observations.test_duplicate_ids_in_incoming_first_wins) ... ok
+test_duplicate_import_is_idempotent (__main__.Observations.test_duplicate_import_is_idempotent) ... ok
+test_legacy_marks_preserved_separately (__main__.Observations.test_legacy_marks_preserved_separately) ... ok
+test_same_name_different_uuid_preserved_in_people (__main__.Observations.test_same_name_different_uuid_preserved_in_people) ... ok
+test_same_name_forecast_production_filter_anchor (__main__.Observations.test_same_name_forecast_production_filter_anchor) ... ok
+test_same_name_palm_filter_cannot_disambiguate (__main__.Observations.test_same_name_palm_filter_cannot_disambiguate) ... ok
+test_same_name_palm_production_filter_anchor (__main__.Observations.test_same_name_palm_production_filter_anchor) ... ok
+test_same_uuid_changed_birth_is_skipped (__main__.Observations.test_same_uuid_changed_birth_is_skipped) ... ok
+test_source_import_loop_is_still_a_skip_on_duplicate (__main__.Observations.test_source_import_loop_is_still_a_skip_on_duplicate) ... ok
+test_verified_shapes_array_and_wrapper (__main__.Observations.test_verified_shapes_array_and_wrapper) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.010s
+
+OK

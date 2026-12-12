@@ -1,0 +1,14 @@
+PASS metadata correct
+PASS wrong revision
+PASS wrong repository
+PASS missing configuration
+PASS duplicate record
+PASS unexpected traversal
+PASS incorrect independently pinned weight
+PASS local files correct
+PASS same-size corrupt weights
+PASS corrupt config
+PASS missing file
+PASS unverified extra weights
+PASS symlink rejection
+PASS 13/13 synthetic checks; no network or real model inference

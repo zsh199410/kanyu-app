@@ -1,0 +1,14 @@
+PASS empty export
+PASS restore two owners
+PASS idempotent merge
+PASS unknown owner
+PASS conflicting ID
+PASS duplicate ID
+PASS capacity no silent loss
+PASS rejections preserve records
+PASS wrong schema
+PASS malformed JSON
+PASS snapshot rollback
+PASS legacy unchanged
+PASS reject orphan export
+PASS 13/13 synthetic checks

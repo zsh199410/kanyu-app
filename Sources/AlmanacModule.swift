@@ -364,9 +364,20 @@ struct AlmanacCalendarCard: View {
 }
 
 // MARK: - 五运六气（岁运/司天在泉/主客气，《素问》体系通参）
-struct YunQiView: View {
-    let year: Int
-    var body: some View {
+// Shared exact annual classification, extracted without changing the original formulas.
+enum YunQiFacts {
+    struct Annual {
+        let safeY: Int
+        let yearGanZhi: String
+        let yun: String
+        let tai: String
+        let sitian: String
+        let zaiquan: String
+        let ke: [String]
+        let zhu: [String]
+        let steps: [String]
+    }
+    static func annual(year: Int) -> Annual {
         let safeY = min(max(year, 1900), 2100)
         let solar = Solar.fromYmdHms(year: safeY, month: 7, day: 1, hour: 12, minute: 0)
         let sIdx = ((solar.lunar.yearGanIndex % 10) + 10) % 10
@@ -389,8 +400,20 @@ struct YunQiView: View {
         let ke = (0..<6).map { seq[(siPos - 2 + $0 + 6) % 6] }
         let zhu = ["厥阴风木", "少阴君火", "少阳相火", "太阴湿土", "阳明燥金", "太阳寒水"]
         let steps = ["初之气", "二之气", "三之气", "四之气", "五之气", "终之气"]
+        return Annual(safeY: safeY, yearGanZhi: String(stems[sIdx]) + String(Array("子丑寅卯辰巳午未申酉戌亥")[bIdx]),
+                      yun: yun, tai: tai, sitian: sitian, zaiquan: zaiquan, ke: ke, zhu: zhu, steps: steps)
+    }
+}
+
+struct YunQiView: View {
+    let year: Int
+    var body: some View {
+        let data = YunQiFacts.annual(year: year)
+        let safeY = data.safeY, yun = data.yun, tai = data.tai
+        let sitian = data.sitian, zaiquan = data.zaiquan
+        let ke = data.ke, zhu = data.zhu, steps = data.steps
         VStack(alignment: .leading, spacing: 8) {
-            KySectionTitle(title: "五运六气", trailing: "\(safeY) \(stems[sIdx])\(Array("子丑寅卯辰巳午未申酉戌亥")[bIdx])年")
+            KySectionTitle(title: "五运六气", trailing: "\(safeY) \(data.yearGanZhi)年")
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("大运统岁".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
