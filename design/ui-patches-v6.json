@@ -1480,5 +1480,35 @@
     "before": "// 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）",
     "after": "// 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）\nAutoModuleAIPanel(title: \"星命\", facts: [LocalAIFact(id: \"sun\", title: \"太阳\", value: astro.sunSign.rawValue), LocalAIFact(id: \"moon\", title: \"月亮\", value: astro.moonSign.rawValue), LocalAIFact(id: \"asc\", title: \"上升\", value: astro.ascSign.rawValue), LocalAIFact(id: \"day_master\", title: \"八字日主\", value: chart.rizhu)], rule: \"当前星盘原生结果 · 等宫制近似\")",
     "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": "                headerCard\n                pillarStripCard",
+    "after": "                headerCard\n                AutoModuleAIPanel(title: \"深度图表\", facts: ModuleAIFacts.bazi(chart), rule: \"当前图表所用四柱及岁运\")\n                pillarStripCard",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                // 顶部总控栏：分类胶囊＋全文听书＋搜索",
+    "after": "                AutoModuleAIPanel(title: \"完整八字解读\", facts: ModuleAIFacts.bazi(chart), rule: \"当前命盘结构 · 解读原文不改\")\n                // 顶部总控栏：分类胶囊＋全文听书＋搜索",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "after": "                if !shown.isEmpty {\n                    AutoModuleAIPanel(title: \"报告中心\", facts: Dictionary(grouping: shown, by: { $0.kind }).keys.sorted().map { kind in LocalAIFact(id: kind, title: kind, value: \"\\(shown.filter { $0.kind == kind }.count) 份\") }, rule: \"当前可见档案的类型计数 · 不读取文件内容或姓名\")\n                }\n                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                AlmanacCalendarCard(date: $date)",
+    "after": "                AlmanacCalendarCard(date: $date)\n                AutoModuleAIPanel(title: \"干支日历\", facts: ModuleAIFacts.almanac(date), rule: \"所选日期 · 原生历书\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        wealthCard(p: p, ch: ch)",
+    "after": "                        wealthCard(p: p, ch: ch)\n                        AutoModuleAIPanel(title: \"八字论财\", facts: ModuleAIFacts.bazi(ch), rule: \"传统十神及岁运结构 · 不提供投资建议\")",
+    "count": 1
   }
 ]

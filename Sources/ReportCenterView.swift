@@ -223,6 +223,9 @@ struct ReportCenterView: View {
                     .pickerStyle(.segmented)
                 }
                 // G8：年度报告区段——有指定人物时链到该人当年年度报告页；无指定人物时只链档案。
+                if !shown.isEmpty {
+                    AutoModuleAIPanel(title: "报告中心", facts: Dictionary(grouping: shown, by: { $0.kind }).keys.sorted().map { kind in LocalAIFact(id: kind, title: kind, value: "\(shown.filter { $0.kind == kind }.count) 份") }, rule: "当前可见档案的类型计数 · 不读取文件内容或姓名")
+                }
                 KyHomeSection(title: "年度报告", trailing: "") {
                     VStack(spacing: 8) {
                         if let p = person {

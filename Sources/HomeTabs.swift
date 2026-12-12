@@ -59,6 +59,7 @@ struct MonthCalendarTabView: View {
         ScrollView {
             LazyVStack(spacing: 14) {
                 AlmanacCalendarCard(date: $date)
+                AutoModuleAIPanel(title: "干支日历", facts: ModuleAIFacts.almanac(date), rule: "所选日期 · 原生历书")
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(info.dayInGanZhi + "日")
@@ -305,6 +306,7 @@ struct WealthView: View {
                     PersonQuickBar(store: peopleStore, selectedID: selectedID) { p in selectedID = p.id }
                     if let p = person, let ch = chart {
                         wealthCard(p: p, ch: ch)
+                        AutoModuleAIPanel(title: "八字论财", facts: ModuleAIFacts.bazi(ch), rule: "传统十神及岁运结构 · 不提供投资建议")
                     }
                 }
                 Text("论财纪律：财星多不等于发财，原局无财亦不等于穷（须查食伤生财、禄当财看及大运补财）；须结合日主承载力与岁运引动综合看。".scriptConverted)
