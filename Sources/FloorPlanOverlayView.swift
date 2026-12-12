@@ -195,6 +195,13 @@ Text(overlayOpacity, format: .percent.precision(.fractionLength(0)))
 
 professionalControls
 floorArchiveControls
+if let image = userImage {
+    NavigationLink {
+        ProfessionalFloorMeasureView(image: image)
+    } label: {
+        Label("户型比例测量与矩形候选", systemImage: "ruler")
+    }.buttonStyle(.bordered)
+}
 
 // 2. 核心压盘交互视口（户型底图 + 拖拽中宫 + 九宫覆盖）
 VStack(spacing: 8) {

@@ -34,11 +34,21 @@ struct ThreeTopicAnalysisView: View {
                      "事项起局：" + DisplayTimeReceipt.beijing(snapshot.event),
                      "奇门选宫：" + (palace == 0 ? "未指定" : "\(palace)宫（人工选择）"),
                      "本命与事项盘分层显示，既有双术信号不等同三术裁决，不提供事件概率。"]
-        return (intro + sections.flatMap { section in
-            ["", section.title, section.receipt] + (section.facts.isEmpty
-                ? ["本主题暂无对应来源条目。"]
-                : section.facts.map { $0.title + "：" + $0.value })
-        }).joined(separator: "\n")
+        let audit = ThreeScopeAudit.inspect(topic: topic, palace: palace == 0 ? nil : palace, sections: sections)
+        var lines = intro
+        lines.append("")
+        lines.append("【三术证据核查】")
+        for row in audit {
+            lines.append(row.title + "：" + row.detail)
+        }
+        for section in sections {
+            lines.append("")
+            lines.append(section.title)
+            lines.append(section.receipt)
+            if section.facts.isEmpty { lines.append("本主题暂无对应来源条目。") }
+            for fact in section.facts { lines.append(fact.title + "：" + fact.value) }
+        }
+        return lines.joined(separator: "\n")
     }
 
     var body: some View {
@@ -68,6 +78,8 @@ struct ThreeTopicAnalysisView: View {
                         let facts = ThreeTopicAnalysis.balanced(sections).map {
                             LocalAIFact(id: $0.id, title: $0.title, value: $0.value)
                         }
+                        ThreeScopeAuditPanel(rows: ThreeScopeAudit.inspect(topic: topic,
+                            palace: palace == 0 ? nil : palace, sections: sections))
                         ForEach(sections) { section in
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(section.title).font(.headline)
@@ -86,6 +98,12 @@ struct ThreeTopicAnalysisView: View {
                         AutoModuleAIPanel(title: "三术主题 · " + topic.rawValue, facts: facts,
                             rule: "跨来源轮询取证 · 不推断新裁决",
                             reportEvidence: report(sections), reportOwnerID: snapshot.person.id)
+                        NavigationLink {
+                            ProfessionalNarrativeView(title: "三术主题 · " + topic.rawValue,
+                                person: snapshot.person, rules: snapshot.rules,
+                                receipt: report(sections), facts: facts)
+                        } label: { Label("试用本地 AI 生成式解读", systemImage: "text.bubble") }
+                            .buttonStyle(.bordered)
                         NavigationLink {
                             ProfessionalClassicsFusionView(title: "三术主题 · " + topic.rawValue,
                                 person: snapshot.person, rules: snapshot.rules,

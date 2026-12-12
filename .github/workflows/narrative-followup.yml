@@ -1,0 +1,43 @@
+# rerun 2026-12-13 palace-title fix validation v2
+name: Local narrative trial validation (no release)
+on:
+  push:
+    branches: [gpt/build647-grounded-narrative-followup-20261212]
+    paths: [.github/workflows/narrative-followup.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Exact scope and narrative contract
+        run: |
+          git diff --check a25f2e4520cbd2e8b005a43d38ef74dcb163cd1b HEAD
+          python3 docs/gpt-647/verify_professional_navigation.py
+          mkdir -p build
+          swiftc Sources/LocalAIContracts.swift Sources/ProfessionalNarrativeContract.swift docs/gpt-647/ProfessionalNarrativeSmoke.swift -o build/narrative-smoke
+          build/narrative-smoke
+          swiftc Sources/ThreeTopicAnalysis.swift Sources/ThreeScopeAudit.swift docs/gpt-647/ThreeScopeAuditSmoke.swift -o build/scope-audit-smoke
+          build/scope-audit-smoke
+          swiftc Sources/ProfessionalFloorMeasureMath.swift docs/gpt-647/ProfessionalFloorMeasureSmoke.swift -o build/floor-measure-smoke
+          build/floor-measure-smoke
+      - name: Compile Qwen and native app (no model download)
+        run: |
+          set -o pipefail
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          swift test --package-path Packages/KanyuQwenKit
+          brew install xcodegen
+          xcodegen generate
+          DEST=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for v in d.values() for x in v if 'iPhone' in x.get('name','') and x.get('isAvailable',True)))")
+          xcodebuild test -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/FollowupDD -clonedSourcePackagesDirPath build/SourcePackages -only-testing:KanyuTests/ProfessionalReportImageTests -only-testing:KanyuTests/ThreeScopeNativeAuditTests -only-testing:KanyuUITests/ProfessionalNavigationTests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/narrative-followup.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: narrative-trial-logs
+          path: build/narrative-followup.log
+          if-no-files-found: ignore

@@ -20,10 +20,23 @@ struct LocalAIControlCenter: View {
                         .font(.footnote).foregroundStyle(Ky.sub)
                     LabeledContent("Apple Intelligence", value: AppleLocalAIProvider().isAvailable ? "可用" : "不可用")
                     LabeledContent("Qwen", value: qwen.available ? "可用" : "未就绪")
-                    NavigationLink("手动本地问答") { AskView() }.buttonStyle(.bordered)
-                    NavigationLink("离线古籍智库") { LocalClassicsResearchView() }.buttonStyle(.bordered)
-                    NavigationLink("资料报告归档") { EvidenceReportArchiveView() }.buttonStyle(.bordered)
-                    NavigationLink("五大专业工作台") { ProfessionalWorkbenchView() }.buttonStyle(.bordered)
+                    Text("自动模式整理原生依据；生成式研读需在对应三术或古籍页面主动确认。")
+                        .font(.caption).foregroundStyle(Ky.sub)
+                }.kyCard()
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("工作入口").font(.headline)
+                    NavigationLink { AskView() } label: {
+                        ProfessionalNavigationCard(title: "手动本地问答", subtitle: "选择本次问题与原生事实", symbol: "bubble.left.and.bubble.right")
+                    }.buttonStyle(.plain)
+                    NavigationLink { LocalClassicsResearchView() } label: {
+                        ProfessionalNavigationCard(title: "离线古籍智库", subtitle: "原文与出处检索", symbol: "books.vertical")
+                    }.buttonStyle(.plain)
+                    NavigationLink { EvidenceReportArchiveView() } label: {
+                        ProfessionalNavigationCard(title: "资料报告归档", subtitle: "浏览主动保存的资料", symbol: "doc.text")
+                    }.buttonStyle(.plain)
+                    NavigationLink { ProfessionalWorkbenchView() } label: {
+                        ProfessionalNavigationCard(title: "五大专业工作台", subtitle: "原生专业工具与 AI 取证", symbol: "square.grid.2x2")
+                    }.buttonStyle(.plain)
                 }.kyCard()
                 QwenModelPanel(model: qwen, inferenceBusy: controller.busy).kyCard()
                 VStack(alignment: .leading, spacing: 8) {
