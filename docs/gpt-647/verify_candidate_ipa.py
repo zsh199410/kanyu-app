@@ -14,7 +14,7 @@ def verify(path: Path) -> str:
         assert z.testzip() is None, 'CRC failure'
         prefix = 'Payload/Kanyu.app/'
         info = plistlib.loads(z.read(prefix + 'Info.plist'))
-        expected = {'CFBundleIdentifier': 'com.kanyu.survey', 'CFBundleShortVersionString': '1.0', 'CFBundleVersion': 648', 'MinimumOSVersion': '17.0'}
+        expected = {'CFBundleIdentifier': 'com.kanyu.survey', 'CFBundleShortVersionString': '1.0', 'CFBundleVersion': '648', 'MinimumOSVersion': '17.0'}
         for key, value in expected.items():
             assert info.get(key) == value, (key, info.get(key), value)
         exe = info.get('CFBundleExecutable')
