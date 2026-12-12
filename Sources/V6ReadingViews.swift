@@ -68,6 +68,7 @@ struct V6ReadingTopicView: View {
                             Text("先读结论，再展开本盘依据；时间范围和适用条件以条目原文为准。")
                                 .font(.subheadline).foregroundStyle(Ky.sub)
                         }
+                        AutoTopicAIPanel(person: person, topic: topic)
                         if items.isEmpty {
                             Text("当前盘暂无这一主题的条目，可进入完整解读查看其他内容。")
                                 .font(.body).foregroundStyle(Ky.sub).kyCard()
