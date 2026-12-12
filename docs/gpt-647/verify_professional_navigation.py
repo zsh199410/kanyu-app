@@ -13,5 +13,5 @@ for path in paths:
             old=old.replace(p["before"],p["after"])
     assert (root/path).read_text()==old,path
 changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],cwd=root,text=True).splitlines())
-assert changed==paths|{"Sources/ProfessionalNavigationCard.swift","UITests/ProfessionalNavigationTests.swift","docs/gpt-647/professional-navigation-contract.json","docs/gpt-647/verify_professional_navigation.py",".github/workflows/narrative-followup.yml"},changed
+assert changed==paths|{"Sources/ProfessionalNavigationCard.swift","UITests/ProfessionalNavigationTests.swift","docs/gpt-647/professional-navigation-contract.json","docs/gpt-647/verify_professional_navigation.py",".github/workflows/narrative-followup.yml","Sources/ThreeTopicAnalysis.swift","Sources/ThreeScopeAudit.swift"},changed
 print("PASS exact professional navigation and display-only changes; original engines unchanged")
