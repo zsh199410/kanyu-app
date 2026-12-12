@@ -87,6 +87,12 @@ struct ThreeTopicAnalysisView: View {
                             rule: "跨来源轮询取证 · 不推断新裁决",
                             reportEvidence: report(sections), reportOwnerID: snapshot.person.id)
                         NavigationLink {
+                            ProfessionalClassicsFusionView(title: "三术主题 · " + topic.rawValue,
+                                person: snapshot.person, rules: snapshot.rules,
+                                receipt: report(sections), facts: facts)
+                        } label: { Label("三术 × 古籍依据研读", systemImage: "books.vertical") }
+                            .buttonStyle(.bordered)
+                        NavigationLink {
                             LocalEvidenceReportView(title: "三术主题资料报告", report: report(sections), ownerID: snapshot.person.id)
                         } label: { Label("查看并导出主题报告", systemImage: "doc.text") }
                             .buttonStyle(KyPrimaryButton())

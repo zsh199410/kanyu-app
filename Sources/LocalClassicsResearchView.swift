@@ -7,7 +7,7 @@ struct LocalClassicsResearchView: View {
     @State private var submitted = ""
     @State private var results: [ClassicEvidenceEntry] = []
 
-    private static let corpus: [ClassicEvidenceEntry] = ClassicsData.books.flatMap { book in
+    static let corpus: [ClassicEvidenceEntry] = ClassicsData.books.flatMap { book in
         book.chapters.filter { $0.status == "included" }.flatMap { chapter in
             chapter.lines.filter { !$0.orig.isEmpty }.map { line in
                 ClassicEvidenceEntry(id: book.id + "/" + chapter.id + "/" + line.id,

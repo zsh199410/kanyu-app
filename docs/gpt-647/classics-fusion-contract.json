@@ -1,0 +1,12 @@
+[
+  {
+    "path": "Sources/LocalClassicsResearchView.swift",
+    "before": "    private static let corpus: [ClassicEvidenceEntry]",
+    "after": "    static let corpus: [ClassicEvidenceEntry]"
+  },
+  {
+    "path": "Sources/ThreeTopicAnalysisView.swift",
+    "before": "                        NavigationLink {\n                            LocalEvidenceReportView(title: \"三术主题资料报告\", report: report(sections), ownerID: snapshot.person.id)",
+    "after": "                        NavigationLink {\n                            ProfessionalClassicsFusionView(title: \"三术主题 · \" + topic.rawValue,\n                                person: snapshot.person, rules: snapshot.rules,\n                                receipt: report(sections), facts: facts)\n                        } label: { Label(\"三术 × 古籍依据研读\", systemImage: \"books.vertical\") }\n                            .buttonStyle(.bordered)\n                        NavigationLink {\n                            LocalEvidenceReportView(title: \"三术主题资料报告\", report: report(sections), ownerID: snapshot.person.id)"
+  }
+]
