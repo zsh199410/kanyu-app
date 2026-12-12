@@ -1,3 +1,4 @@
+# rerun 2026-12-13 palace-title fix validation
 name: Local narrative trial validation (no release)
 on:
   push:
