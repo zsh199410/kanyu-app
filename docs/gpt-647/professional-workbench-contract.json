@@ -1,0 +1,22 @@
+[
+  {
+    "path": "Sources/LocalAIControlCenter.swift",
+    "before": "                    NavigationLink(\"资料报告归档\") { EvidenceReportArchiveView() }.buttonStyle(.bordered)",
+    "after": "                    NavigationLink(\"资料报告归档\") { EvidenceReportArchiveView() }.buttonStyle(.bordered)\n                    NavigationLink(\"五大专业工作台\") { ProfessionalWorkbenchView() }.buttonStyle(.bordered)"
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "    @State private var cachedMatches: [ZejiItem] = []",
+    "after": "    @State private var cachedMatches: [ZejiItem] = []\n    @State private var professionalContext: ProfessionalDateContext?"
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        cachedMatches = out\n        filteredCount = filtered",
+    "after": "        cachedMatches = out\n        filteredCount = filtered\n        professionalContext = ProfessionalDateContext(\n            snapshot: ProfessionalEvidenceAdapter.dates(out, event: ev, owner: person?.id,\n                receipt: \"原择吉筛选 · 北京时间 · 保留原生标记\", start: start, horizon: horizon),\n            person: person, rules: LocalFactRules.current)"
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                if cachedMatches.isEmpty {\n                    VStack(spacing: 8) {",
+    "after": "                if let context = professionalContext,\n                   context.matches(person: zejiPerson, event: event, horizon: horizon),\n                   cachedMatches.count >= 2 {\n                    NavigationLink {\n                        ProfessionalDateComparisonView(context: context)\n                    } label: {\n                        Label(\"专业择吉 · 对照 2–4 个候选日期\", systemImage: \"calendar.badge.checkmark\")\n                    }.buttonStyle(.bordered)\n                }\n\n                if cachedMatches.isEmpty {\n                    VStack(spacing: 8) {"
+  }
+]

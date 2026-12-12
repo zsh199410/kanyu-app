@@ -110,6 +110,7 @@ struct ZejiView: View {
     @State private var event = "嫁娶"
     @State private var horizon = 30
     @State private var cachedMatches: [ZejiItem] = []
+    @State private var professionalContext: ProfessionalDateContext?
     private static let events = ["嫁娶", "纳采", "开市", "入宅", "移徙", "安葬", "动土", "出行", "祈福", "修造", "立券", "交易"]
 
     struct ZejiItem: Identifiable {
@@ -174,6 +175,10 @@ struct ZejiView: View {
         }
         cachedMatches = out
         filteredCount = filtered
+        professionalContext = ProfessionalDateContext(
+            snapshot: ProfessionalEvidenceAdapter.dates(out, event: ev, owner: person?.id,
+                receipt: "原择吉筛选 · 北京时间 · 保留原生标记", start: start, horizon: horizon),
+            person: person, rules: LocalFactRules.current)
     }
 
     private static let clashMap: [String: String] = ["子": "午", "午": "子", "丑": "未", "未": "丑", "寅": "申", "申": "寅", "卯": "酉", "酉": "卯", "辰": "戌", "戌": "辰", "巳": "亥", "亥": "巳"]
@@ -230,6 +235,16 @@ struct ZejiView: View {
                 KySectionTitle(title: "宜「\(event)」吉日", trailing: "共 \(cachedMatches.count) 天")
                 if !cachedMatches.isEmpty {
                     AutoModuleAIPanel(title: "择吉 · " + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: item.id + " · " + item.yiLine + " · " + item.jiLine) }, rule: "当前筛选结果前30项 · 范围 \(horizon) 天；不更改原排序或宜忌")
+                }
+
+                if let context = professionalContext,
+                   context.matches(person: zejiPerson, event: event, horizon: horizon),
+                   cachedMatches.count >= 2 {
+                    NavigationLink {
+                        ProfessionalDateComparisonView(context: context)
+                    } label: {
+                        Label("专业择吉 · 对照 2–4 个候选日期", systemImage: "calendar.badge.checkmark")
+                    }.buttonStyle(.bordered)
                 }
 
                 if cachedMatches.isEmpty {

@@ -23,6 +23,7 @@ struct LocalAIControlCenter: View {
                     NavigationLink("手动本地问答") { AskView() }.buttonStyle(.bordered)
                     NavigationLink("离线古籍智库") { LocalClassicsResearchView() }.buttonStyle(.bordered)
                     NavigationLink("资料报告归档") { EvidenceReportArchiveView() }.buttonStyle(.bordered)
+                    NavigationLink("五大专业工作台") { ProfessionalWorkbenchView() }.buttonStyle(.bordered)
                 }.kyCard()
                 QwenModelPanel(model: qwen, inferenceBusy: controller.busy).kyCard()
                 VStack(alignment: .leading, spacing: 8) {
