@@ -876,6 +876,7 @@ struct ClassicChapterView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
                 Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
+                AutoModuleAIPanel(title: "古籍 · " + chapter.title, facts: chapter.lines.prefix(20).map { ln in LocalAIFact(id: ln.id, title: "第\(ln.n)句 · " + chapter.source, value: ln.orig) }, rule: "本章已收录原文前20句 · 不生成引文")
                 ForEach(chapter.lines) { ln in
                     VStack(alignment: .leading, spacing: 4) {
                         Text("原文 \(ln.n)：" + ln.orig).font(.callout).foregroundStyle(Ky.ink)

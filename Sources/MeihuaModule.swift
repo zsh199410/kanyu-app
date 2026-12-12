@@ -1116,6 +1116,7 @@ struct MeihuaView: View {
                 }
                 if let r = result {
                     resultView(r)
+                    AutoModuleAIPanel(title: "梅花", facts: [LocalAIFact(id: "ben", title: "本卦", value: r.ben.name), LocalAIFact(id: "hu", title: "互卦", value: r.hu.name), LocalAIFact(id: "bian", title: "变卦", value: r.bian.name), LocalAIFact(id: "moving", title: "动爻", value: "\(r.moving)"), LocalAIFact(id: "tiyong", title: "体用", value: r.tiyongLabel)], rule: "当前已生成卦象 · 不自动登记")
                 } else {
                     KyEmptyState(icon: "moon.stars.fill", title: "尚未起卦", message: "只做时间起卦：一事一断的占卜辅助线，不编断语。起卦后自动进前瞻登记，到期回验。", actionTitle: "现在起卦", action: { cast(register: true) })
                 }

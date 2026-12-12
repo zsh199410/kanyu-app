@@ -88,6 +88,7 @@ struct AutoModuleAIPanel: View {
     }
 }
 
+@MainActor
 enum ModuleAIFacts {
     private static func f(_ id: String, _ title: String, _ value: String) -> LocalAIFact {
         LocalAIFact(id: id, title: title, value: value)

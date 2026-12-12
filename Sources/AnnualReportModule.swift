@@ -77,6 +77,7 @@ struct AnnualReportView: View {
                 }.kyCard()
 
                 KySectionTitle(title: "逐年直断（原文）", trailing: "\(summary.reports.count) 年")
+                AutoModuleAIPanel(title: "年度报告", facts: summary.reports.map { r in LocalAIFact(id: "year_\(r.year)", title: "\(r.year) · \(r.gz)", value: "传统规则定级：" + r.level) }, rule: "当前报告连续12个流年 · 原生定级，不改报告")
                 ForEach(summary.reports.indices, id: \.self) { i in
                     let r = summary.reports[i]
                     let st = levelStyle(r.level)

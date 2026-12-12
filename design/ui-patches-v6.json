@@ -1444,5 +1444,41 @@
     "before": "            ForEach(vs, id: \\.title) { v in",
     "after": "            AutoModuleAIPanel(title: \"双术合参\", facts: vs.enumerated().filter { $0.element.title != \"健康\" }.flatMap { i, v in [LocalAIFact(id: \"b_\\(i)\", title: v.title + \"·八字信号\", value: v.bazi), LocalAIFact(id: \"z_\\(i)\", title: v.title + \"·紫微信号\", value: v.ziwei)] }, rule: \"八字与紫微独立信号 · 不新增预测\")\n            ForEach(vs, id: \\.title) { v in",
     "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "                DayunTimelineSection(chart: chart)",
+    "after": "                DayunTimelineSection(chart: chart)\n                AutoModuleAIPanel(title: \"人生岁运\", facts: ModuleAIFacts.decades(chart), rule: \"本盘大运起止与干支\")",
+    "count": 2
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "                KySectionTitle(title: \"逐年直断（原文）\", trailing: \"\\(summary.reports.count) 年\")",
+    "after": "                KySectionTitle(title: \"逐年直断（原文）\", trailing: \"\\(summary.reports.count) 年\")\n                AutoModuleAIPanel(title: \"年度报告\", facts: summary.reports.map { r in LocalAIFact(id: \"year_\\(r.year)\", title: \"\\(r.year) · \\(r.gz)\", value: \"传统规则定级：\" + r.level) }, rule: \"当前报告连续12个流年 · 原生定级，不改报告\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ClassicsModule.swift",
+    "before": "                Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+    "after": "                Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)\n                AutoModuleAIPanel(title: \"古籍 · \" + chapter.title, facts: chapter.lines.prefix(20).map { ln in LocalAIFact(id: ln.id, title: \"第\\(ln.n)句 · \" + chapter.source, value: ln.orig) }, rule: \"本章已收录原文前20句 · 不生成引文\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "                    resultView(r)",
+    "after": "                    resultView(r)\n                    AutoModuleAIPanel(title: \"梅花\", facts: [LocalAIFact(id: \"ben\", title: \"本卦\", value: r.ben.name), LocalAIFact(id: \"hu\", title: \"互卦\", value: r.hu.name), LocalAIFact(id: \"bian\", title: \"变卦\", value: r.bian.name), LocalAIFact(id: \"moving\", title: \"动爻\", value: \"\\(r.moving)\"), LocalAIFact(id: \"tiyong\", title: \"体用\", value: r.tiyongLabel)], rule: \"当前已生成卦象 · 不自动登记\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChengguModule.swift",
+    "before": "                if let r = result {",
+    "after": "                if let r = result {\n                    AutoModuleAIPanel(title: \"称骨\", facts: r.rows.enumerated().map { i, row in LocalAIFact(id: \"weight_\\(i)\", title: row.part + \"重\", value: row.key + \" · \" + ChengguEngine.fmtWeight(row.qian)) }, rule: \"四重查表原值 · 不推断寿命或富贵\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "// 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）",
+    "after": "// 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）\nAutoModuleAIPanel(title: \"星命\", facts: [LocalAIFact(id: \"sun\", title: \"太阳\", value: astro.sunSign.rawValue), LocalAIFact(id: \"moon\", title: \"月亮\", value: astro.moonSign.rawValue), LocalAIFact(id: \"asc\", title: \"上升\", value: astro.ascSign.rawValue), LocalAIFact(id: \"day_master\", title: \"八字日主\", value: chart.rizhu)], rule: \"当前星盘原生结果 · 等宫制近似\")",
+    "count": 1
   }
 ]
