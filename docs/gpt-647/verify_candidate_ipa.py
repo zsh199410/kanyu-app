@@ -31,7 +31,7 @@ def smoke() -> None:
         root = Path(tmp)
         app = root / 'Payload/Kanyu.app'
         app.mkdir(parents=True)
-        info = {'CFBundleIdentifier':'com.kanyu.survey', 'CFBundleShortVersionString':'1.0', 'CFBundleVersion':'647', 'MinimumOSVersion':'17.0', 'CFBundleExecutable':'Kanyu'}
+        info = {'CFBundleIdentifier':'com.kanyu.survey', 'CFBundleShortVersionString':'1.0', 'CFBundleVersion':'648', 'MinimumOSVersion':'17.0', 'CFBundleExecutable':'Kanyu'}
         (app / 'Info.plist').write_bytes(plistlib.dumps(info))
         (app / 'Kanyu').write_bytes(b'synthetic executable, not a device binary')
         good = root / 'good.ipa'
