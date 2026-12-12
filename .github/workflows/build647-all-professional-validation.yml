@@ -9,7 +9,16 @@ concurrency:
   group: build647-all-professional-handoff
   cancel-in-progress: false
 jobs:
+  packaging-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check archive root, version and hash
+        run: python3 docs/gpt-647/verify_candidate_ipa.py --self-test
+
   validate:
+    needs: packaging-smoke
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -20,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "8d9986e675d18fcf915abf61eaa0f429cd6c2b07"
+          test "$(git rev-parse HEAD^)" = "bac76cd6f92012c567cfc5a87a1a7eb8eb962209"
           git diff --check cdaac2537a891e78d7ed5a198abf88fa5102d689 HEAD
           git diff --exit-code ca34fc7ba1d4a82981fc34724abd1490b98e411e cdaac2537a891e78d7ed5a198abf88fa5102d689
           git merge-base --is-ancestor 5bed46b51763395637e05036395028a580d72676 HEAD
@@ -133,25 +142,11 @@ jobs:
       - name: Assemble unsigned candidate IPA after successful validation
         run: |
           set -euo pipefail
+          rm -rf build/ipa
           mkdir -p build/ipa/Payload
-          ditto build/DD/Build/Products/Release-iphoneos/Kanyu.app build/ipa/Payload/Kanyu.app
-          (cd build/ipa && ditto -c -k --sequesterRsrc Payload Kanyu-1.0-647-unsigned.ipa)
-          python3 - <<'PY'
-          import plistlib, zipfile, hashlib
-          from pathlib import Path
-          p = Path("build/ipa/Kanyu-1.0-647-unsigned.ipa")
-          with zipfile.ZipFile(p) as z:
-              assert z.testzip() is None
-              info = plistlib.loads(z.read("Payload/Kanyu.app/Info.plist"))
-              assert info["CFBundleIdentifier"] == "com.kanyu.survey"
-              assert info["CFBundleShortVersionString"] == "1.0"
-              assert info["CFBundleVersion"] == "647"
-              assert "Payload/Kanyu.app/" + info["CFBundleExecutable"] in z.namelist()
-          with p.open("rb") as f:
-              digest = hashlib.file_digest(f, "sha256").hexdigest()
-          (p.parent / "SHA256SUMS.txt").write_text(digest + "  " + p.name + "\n")
-          print(digest)
-          PY
+          cp -R "build/DD/Build/Products/Release-iphoneos/Kanyu.app" build/ipa/Payload/
+          (cd build/ipa && zip -qry Kanyu-1.0-647-unsigned.ipa Payload)
+          python3 docs/gpt-647/verify_candidate_ipa.py build/ipa/Kanyu-1.0-647-unsigned.ipa
 
       - name: Upload unsigned candidate IPA (no release or tag)
         uses: actions/upload-artifact@v4

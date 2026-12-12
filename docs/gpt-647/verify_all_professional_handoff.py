@@ -21,7 +21,8 @@ diff=[{"path":p,"main":a.get(p),"professional":b.get(p)} for p in sorted(a.keys(
 assert m["delta"]==diff
 expected=dict(b)
 expected[".github/workflows/build647-upgrade-batch1.yml"]=a[".github/workflows/build647-upgrade-batch1.yml"]
-extra={".github/workflows/build647-all-professional-validation.yml","docs/gpt-647/all-professional-handoff-manifest.json","docs/gpt-647/verify_all_professional_handoff.py","docs/gpt-647/MUSE-HANDOFF-20261212.md"}
+extra={"docs/gpt-647/verify_candidate_ipa.py",".github/workflows/build647-all-professional-validation.yml","docs/gpt-647/all-professional-handoff-manifest.json","docs/gpt-647/verify_all_professional_handoff.py","docs/gpt-647/MUSE-HANDOFF-20261212.md"}
+assert h["docs/gpt-647/verify_candidate_ipa.py"]=="7a1e3a06a85550a3c6b01d2016aa12d530857f26"
 assert set(h)==set(expected)|extra,(set(h)-set(expected)-extra,set(expected)-set(h))
 for path,sha in expected.items():
     if path=="docs/gpt-647/BaziEvidenceKit.md":
