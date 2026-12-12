@@ -71,6 +71,7 @@ final class ProfessionalEvidenceIntegrationTests: XCTestCase {
         }
         XCTAssertEqual(rows.first { $0.name == "中" }?.annual, 1)
     }
+    @MainActor
     func testDateAdapterNativeAlmanacFields() throws {
         let owner = UUID()
         var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(secondsFromGMT: 28800)!

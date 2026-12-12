@@ -168,6 +168,7 @@ private struct ProfessionalNatalView: View {
 
 @MainActor
 private struct ProfessionalQimenView: View {
+    @State private var subject = ProfessionalQimenSubject.wealth
     @State private var first = Date()
     @State private var second = Date().addingTimeInterval(7200)
     @State private var facts: [LocalAIFact] = []
@@ -181,7 +182,8 @@ private struct ProfessionalQimenView: View {
               let b = QimenEngine.chart(for: second, longitude: nil, jigong: .kun2, angan: true) else {
             error = "请选择两个不同且受支持的事项时刻。"; return
         }
-        let rule = "拆补法 · 恒寄坤二 · 布暗干 · 北京时间 · 无经度修正"
+        let rule = a.receiptText() + " · 北京时间 · 八字晚子时 sect \(LocalFactRules.current.baziSect)"
+        guard a.receiptText() == b.receiptText() else { error = "两局计算口径不同。"; return }
         let x = ProfessionalEvidenceAdapter.qimen(a, receipt: rule)
         let y = ProfessionalEvidenceAdapter.qimen(b, receipt: rule)
         do {
@@ -189,6 +191,8 @@ private struct ProfessionalQimenView: View {
             receipt = rule + "\nA：" + DisplayTimeReceipt.beijing(first) + "\nB：" + DisplayTimeReceipt.beijing(second)
             facts = [LocalAIFact(id: "summary", title: "局数与值符值使",
                 value: "A \(x.yang ? "阳" : "阴")遁\(x.ju)局 · 值符\(x.chief)宫 · 值使\(x.envoy)宫\nB \(y.yang ? "阳" : "阴")遁\(y.ju)局 · 值符\(y.chief)宫 · 值使\(y.envoy)宫")]
+            let subjectFacts = ProfessionalQimenSubjectEvidence.facts(subject: subject, first: a, second: b)
+            facts.append(contentsOf: subjectFacts)
             func detail(_ p: QimenEvidence.Palace) -> String {
                 [p.ground, p.heaven ?? "—", p.star ?? "—", p.door ?? "—", p.god ?? "—",
                  "寄星：" + (p.hostedStar ?? "—"), "寄干：" + (p.hostedStem ?? "—"),
@@ -209,6 +213,9 @@ private struct ProfessionalQimenView: View {
             LazyVStack(alignment: .leading, spacing: 12) {
                 Text("双时局对照").font(KanyuV6.Typography.pageTitle)
                 VStack {
+                    Picker("事项取证", selection: $subject) {
+                        ForEach(ProfessionalQimenSubject.allCases) { item in Text(item.rawValue).tag(item) }
+                    }
                     DatePicker("事项时间 A", selection: $first)
                     DatePicker("事项时间 B", selection: $second)
                     Button("比较两个时局") { calculate() }.buttonStyle(KyPrimaryButton())
@@ -220,6 +227,7 @@ private struct ProfessionalQimenView: View {
         }.background(Ky.bg).navigationTitle("奇门 Pro")
             .onChange(of: first) { _, _ in facts = []; error = "" }
             .onChange(of: second) { _, _ in facts = []; error = "" }
+            .onChange(of: subject) { _, _ in facts = []; error = "" }
     }
 }
 

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "ProfessionalTests/ProfessionalEvidenceIntegrationTests.swift",
+    "before": "    func testDateAdapterNativeAlmanacFields() throws {",
+    "after": "    @MainActor\n    func testDateAdapterNativeAlmanacFields() throws {"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "private struct ProfessionalQimenView: View {\n    @State private var first = Date()",
+    "after": "private struct ProfessionalQimenView: View {\n    @State private var subject = ProfessionalQimenSubject.wealth\n    @State private var first = Date()"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "        let rule = \"拆补法 · 恒寄坤二 · 布暗干 · 北京时间 · 无经度修正\"\n        let x = ProfessionalEvidenceAdapter.qimen(a, receipt: rule)",
+    "after": "        let rule = a.receiptText() + \" · 北京时间 · 八字晚子时 sect \\(LocalFactRules.current.baziSect)\"\n        guard a.receiptText() == b.receiptText() else { error = \"两局计算口径不同。\"; return }\n        let x = ProfessionalEvidenceAdapter.qimen(a, receipt: rule)"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "            func detail(_ p: QimenEvidence.Palace) -> String {",
+    "after": "            let subjectFacts = ProfessionalQimenSubjectEvidence.facts(subject: subject, first: a, second: b)\n            facts.append(contentsOf: subjectFacts)\n            func detail(_ p: QimenEvidence.Palace) -> String {"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "                    DatePicker(\"事项时间 A\", selection: $first)",
+    "after": "                    Picker(\"事项取证\", selection: $subject) {\n                        ForEach(ProfessionalQimenSubject.allCases) { item in Text(item.rawValue).tag(item) }\n                    }\n                    DatePicker(\"事项时间 A\", selection: $first)"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "            .onChange(of: second) { _, _ in facts = []; error = \"\" }\n    }\n}\n\n@MainActor\nprivate struct ProfessionalSiteView",
+    "after": "            .onChange(of: second) { _, _ in facts = []; error = \"\" }\n            .onChange(of: subject) { _, _ in facts = []; error = \"\" }\n    }\n}\n\n@MainActor\nprivate struct ProfessionalSiteView"
+  }
+]

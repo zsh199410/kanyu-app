@@ -15,8 +15,8 @@ jobs:
           fetch-depth: 0
       - name: Exact workbench scope
         run: |
-          git diff --check b2ef60b93afeda7893a25a9b9109dba9c49c13b7 HEAD
-          python3 docs/gpt-647/verify_professional_ziwei_period.py
+          git diff --check bb5a4cc540817495691eaac8f1848ad2776c5e21 HEAD
+          python3 docs/gpt-647/verify_professional_qimen_subject.py
           python3 docs/gpt-647/verify_classics_compiler_fix.py
       - name: Independent modules
         run: |
