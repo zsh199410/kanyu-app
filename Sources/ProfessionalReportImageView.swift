@@ -14,7 +14,7 @@ enum ProfessionalReportImageExport {
     }
 
     static func render(pdf: URL, root: URL) throws -> [ImagePart] {
-        guard let doc = CGPDFDocument(pdf as CFURL), !doc.isLocked,
+        guard let doc = CGPDFDocument(pdf as CFURL), doc.isUnlocked,
               (1...ProfessionalReportImagePlan.maxPages).contains(doc.numberOfPages) else { throw Failure.invalidPDF }
         let width = ProfessionalReportImagePlan.width
         var pages: [CGPDFPage] = []
