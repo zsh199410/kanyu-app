@@ -107,6 +107,7 @@ struct ZejiView: View {
     }
 
     @State private var event = "嫁娶"
+    @State private var horizon = 30
     @State private var cachedMatches: [ZejiItem] = []
     private static let events = ["嫁娶", "纳采", "开市", "入宅", "移徙", "安葬", "动土", "出行", "祈福", "修造", "立券", "交易"]
 
@@ -135,7 +136,7 @@ struct ZejiView: View {
         let yearBr: String? = pchart.map { String($0.pillars[0].last ?? "?") }
         var out: [ZejiItem] = []
         var filtered = 0
-        for i in 0..<30 {
+        for i in 0..<horizon {
             guard let d = cal.date(byAdding: .day, value: i, to: start) else { continue }
             let info = AlmanacLunarCache.dayInfo(for: d)
             if info.dayYi.contains(ev) {
@@ -199,7 +200,14 @@ struct ZejiView: View {
                         .font(.caption).foregroundStyle(Ky.sub)
                 }
                 VStack(alignment: .leading, spacing: 10) {
-                    KySectionTitle(title: "择吉事项", trailing: "近 30 天历书初筛")
+                    KySectionTitle(title: "择吉事项", trailing: "近 \(horizon) 天历书初筛")
+                    Picker("筛选范围", selection: $horizon) {
+                        ForEach([7, 30, 90], id: \.self) { days in
+                            Text("\(days)天").tag(days)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: horizon) { _ in computeMatches(for: event) }
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                         ForEach(Self.events, id: \.self) { e in
                             let isSel = event == e
@@ -223,7 +231,7 @@ struct ZejiView: View {
                 if cachedMatches.isEmpty {
                     VStack(spacing: 8) {
                         Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
-                        Text("近 30 天内历书无宜「\(event)」之日".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
+                        Text("近 \(horizon) 天内历书无宜「\(event)」之日".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text("可切换上方其他事项，或在黄历页翻看下月日期。".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
@@ -267,7 +275,7 @@ struct ZejiView: View {
         .background(Ky.bg)
         .navigationTitle(Text("择吉通参".scriptConverted)).navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            if cachedMatches.isEmpty { computeMatches(for: event) }
+            computeMatches(for: event)
         }
     }
 }
