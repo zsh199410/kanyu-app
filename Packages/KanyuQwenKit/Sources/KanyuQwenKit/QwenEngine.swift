@@ -5,7 +5,26 @@ import MLXLMCommon
 import Tokenizers
 
 // No implicit network access from generation. Only a user-initiated install calls the public model host.
-private final class ModelRedirectGuard: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+private final class ModelRedirectGuard: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    var onProgress: (@Sendable (Int64) -> Void)?
+    var continuation: CheckedContinuation<(URL, URLResponse), Error>?
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
+                    didWriteData bytesWritten: Int64, totalBytesWritten: Int64,
+                    totalBytesExpectedToWrite: Int64) {
+        onProgress?(totalBytesWritten)
+    }
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
+                    didFinishDownloadingTo location: URL) {
+        let keep = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        do {
+            try FileManager.default.moveItem(at: location, to: keep)
+            continuation?.resume(returning: (keep, downloadTask.response ?? URLResponse()))
+        } catch { continuation?.resume(throwing: error) }
+        continuation = nil
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        if let error { continuation?.resume(throwing: error); continuation = nil }
+    }
     static func allowed(_ url: URL?) -> Bool {
         guard let u = url, u.scheme == "https", u.user == nil, u.password == nil,
               u.port == nil || u.port == 443, let h = u.host?.lowercased() else { return false }
@@ -164,7 +183,8 @@ public actor QwenEngine {
         config.urlCredentialStorage = nil
         config.urlCache = nil
         config.timeoutIntervalForResource = 3600
-        let session = URLSession(configuration: config, delegate: ModelRedirectGuard(), delegateQueue: nil)
+        let guardDelegate = ModelRedirectGuard()
+        let session = URLSession(configuration: config, delegate: guardDelegate, delegateQueue: nil)
         defer { session.invalidateAndCancel() }
         let base = "https://huggingface.co/"
         let metaURL = URL(string: base + "api/models/" + QwenManifest.model + "/revision/" + QwenManifest.revision + "?blobs=true")!
@@ -194,7 +214,15 @@ public actor QwenEngine {
             guard let free, free > e.size + 500_000_000 else { throw QwenFailure.space }
             progress(verified, m.totalBytes, "正在下载 " + e.name)
             let url = URL(string: base + QwenManifest.model + "/resolve/" + QwenManifest.revision + "/" + e.name)!
-            let (temp, response) = try await session.download(from: url)
+            let baseDone = verified, totalAll = m.totalBytes, fileName = e.name
+            guardDelegate.onProgress = { written in
+                progress(baseDone + written, totalAll, "正在下载 " + fileName)
+            }
+            let (temp, response) = try await withCheckedThrowingContinuation { (cont: CheckedContinuation<(URL, URLResponse), Error>) in
+                guardDelegate.continuation = cont
+                session.downloadTask(with: url).resume()
+            }
+            guardDelegate.onProgress = nil
             defer { try? fm.removeItem(at: temp) }
             try Task.checkCancellation()
             guard let h = response as? HTTPURLResponse, h.statusCode == 200, ModelRedirectGuard.allowed(h.url),
