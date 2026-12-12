@@ -1,4 +1,4 @@
-# synthesized tree validation 2026-12-13 v3
+# synthesized tree validation 2026-12-13 v4 rerun after UI timeout
 name: Build 647 all professional candidate (Muse handoff, no release)
 on:
   push:
