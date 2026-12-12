@@ -78,6 +78,8 @@ private struct ProfessionalNatalView: View {
     let mode: Mode
     @EnvironmentObject private var peopleStore: PeopleStore
     @State private var focus = 0
+    @State private var periodYear = Calendar(identifier: .gregorian).component(.year, from: Date())
+    @State private var periodMonth = 1
     @State private var facts: [LocalAIFact] = []
     @State private var receipt = ""
     @State private var rules: LocalFactRules?
@@ -126,7 +128,9 @@ private struct ProfessionalNatalView: View {
                     LocalAIFact(id: "flight_" + row.kind, title: "宫干化" + row.kind,
                         value: row.star + " → " + (row.target == "—" ? "原引擎未定位" : row.target))
                 }
-                receipt = "原紫微引擎 · 地支序 \(focus) · 三方四正与宫干飞化 · 闰月归下月 \(currentRules.leapNext) · 晚子换日 \(currentRules.lateZiNext)"
+                let periodFacts = try ProfessionalZiweiPeriodEvidence.facts(chart: chart, year: periodYear, lunarMonth: periodMonth)
+                facts.insert(contentsOf: periodFacts, at: 0)
+                receipt = "原紫微引擎 · 地支序 \(focus) · 三方四正、宫干飞化、大限/流年/流月/小限 · \(periodYear)年农历\(periodMonth)月 · 闰月归下月 \(currentRules.leapNext) · 晚子换日 \(currentRules.lateZiNext)"
             }
             guard currentRules == LocalFactRules.current else { facts = []; return }
             rules = currentRules
@@ -142,6 +146,12 @@ private struct ProfessionalNatalView: View {
                     Picker("地支宫位", selection: $focus) {
                         ForEach(0..<12, id: \.self) { i in Text(String(ZiweiCore.DZ[i]) + "宫").tag(i) }
                     }.onChange(of: focus) { _, _ in facts = []; rules = nil }
+                    Stepper("流年 \(periodYear)", value: $periodYear, in: 1950...2100)
+                        .onChange(of: periodYear) { _, _ in facts = []; rules = nil }
+                    Stepper("农历流月 \(periodMonth)", value: $periodMonth, in: 1...12)
+                        .onChange(of: periodMonth) { _, _ in facts = []; rules = nil }
+                    Text("流年按原引擎年中定干支；流月使用农历月序，不另推闰月。出生前的年份不生成限运资料。")
+                        .font(.caption).foregroundStyle(Ky.sub)
                 }
                 Button("生成原生证据") { load() }.buttonStyle(KyPrimaryButton())
                 if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
