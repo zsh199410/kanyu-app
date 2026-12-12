@@ -292,6 +292,7 @@ Text("真太阳时校正 \(String(format: "%.1f", corrMinutes)) 分钟 · 经度
 .font(.caption2).foregroundStyle(Ky.sub).padding(.horizontal, 4)
 
 // 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）
+AutoModuleAIPanel(title: "星命", facts: [LocalAIFact(id: "sun", title: "太阳", value: astro.sunSign.rawValue), LocalAIFact(id: "moon", title: "月亮", value: astro.moonSign.rawValue), LocalAIFact(id: "asc", title: "上升", value: astro.ascSign.rawValue), LocalAIFact(id: "day_master", title: "八字日主", value: chart.rizhu)], rule: "当前星盘原生结果 · 等宫制近似")
 Picker("分类".scriptConverted, selection: $selectedTab) {
 Text("东西合参".scriptConverted).tag(0)
 Text("西洋星盘 (等宫制)".scriptConverted).tag(1)

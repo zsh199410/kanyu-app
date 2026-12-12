@@ -1,0 +1,72 @@
+[
+  {
+    "path": "Sources/ProfessionalSiteDateFilters.swift",
+    "before": "    let receipt: String\n    var face: String {",
+    "after": "    let receipt: String\n    // Internal context identity is not exported or sent to the model.\n    var sourceIdentity: String? = nil\n    var face: String {"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "date: h.timestamp, label: \"所选案件原测点 · 大门外朝内\")",
+    "after": "date: h.timestamp, label: \"所选案件原测点 · 大门外朝内\",\n                sourceIdentity: c.id.uuidString + \"/\" + h.id.uuidString)"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "date: Date, label: String) -> ProfessionalFloorOrientation? {",
+    "after": "date: Date, label: String, sourceIdentity: String? = nil) -> ProfessionalFloorOrientation? {"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "return .init(sit: CompassMath.mountain(for: degree), period: period, year: year, receipt: receipt)",
+    "after": "return .init(sit: CompassMath.mountain(for: degree), period: period, year: year, receipt: receipt, sourceIdentity: sourceIdentity)"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "if let o = professionalOrientation {\n    VStack(alignment: .leading, spacing: 8) {\n        Text(useProfessionalOrientation ? o.fullReceipt : \"已切换其他坐向，原测量收据不再适用。\")\n            .font(.caption).foregroundStyle(Ky.sub)\n        Text(\"导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。\")\n            .font(.caption)\n        Slider(value: $planRotation, in: -180...180, step: 1)\n            .accessibilityLabel(\"九宫图层手动旋转\")\n        Text(\"图层相对南上北下旋转 \\(Int(planRotation))°\")\n            .font(.caption).monospacedDigit()\n        Button(\"恢复南上北下\") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)\n        if userImage != nil {\n            TextField(\"手动标注房间名（当前 \\(selectedPalace) 宫）\", text: $roomName)\n                .textFieldStyle(.roundedBorder)\n            Button(\"记录此宫房间标注\") {\n                let name = roomName.trimmingCharacters(in: .whitespacesAndNewlines)\n                if !name.isEmpty { roomMarks[selectedPalace] = String(name.prefix(40)); roomName = \"\" }\n            }.buttonStyle(.bordered)\n            ForEach(roomMarks.keys.sorted(), id: \\.self) { key in\n                Text(key + \"宫 · \" + (roomMarks[key] ?? \"\")).font(.caption)\n            }\n            Button(\"清除房间标注\") { roomMarks = [:] }.buttonStyle(.bordered)\n            Text(\"标注仅本页内存，不自动识别房间、不测量尺寸、不写入案件。\")\n                .font(.caption2).foregroundStyle(Ky.sub)\n        }\n    }.kyCard()\n}\n\n",
+    "after": "professionalControls\n\n"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "private func palaceOverlayCell(palace: String) -> some View {",
+    "after": "@ViewBuilder\nprivate var professionalControls: some View {\nif let o = professionalOrientation {\n    VStack(alignment: .leading, spacing: 8) {\n        Text(useProfessionalOrientation ? o.receipt + \" · 当前\\(selectedPeriod)运 · 坐\" + o.sit + \"向\" + o.face : \"已切换其他坐向，原测量收据不再适用。\")\n            .font(.caption).foregroundStyle(Ky.sub)\n        Text(\"导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。\")\n            .font(.caption)\n        Slider(value: $planRotation, in: -180...180, step: 1)\n            .accessibilityLabel(\"九宫图层手动旋转\")\n            .onChange(of: planRotation) { _, _ in roomMarks = [:] }\n        Text(\"图层相对南上北下旋转 \\(Int(planRotation))°\")\n            .font(.caption).monospacedDigit()\n        Button(\"恢复南上北下\") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)\n        if userImage != nil {\n            TextField(\"手动标注房间名（当前 \\(selectedPalace) 宫）\", text: $roomName)\n                .textFieldStyle(.roundedBorder)\n            Button(\"记录此宫房间标注\") {\n                let name = roomName.trimmingCharacters(in: .whitespacesAndNewlines)\n                if !name.isEmpty { roomMarks[selectedPalace] = String(name.prefix(40)); roomName = \"\" }\n            }.buttonStyle(.bordered)\n            ForEach(roomMarks.keys.sorted(), id: \\.self) { key in\n                Text(key + \"宫 · \" + (roomMarks[key] ?? \"\")).font(.caption)\n            }\n            Button(\"清除房间标注\") { roomMarks = [:] }.buttonStyle(.bordered)\n            Text(\"标注仅本页内存，不自动识别房间、不测量尺寸、不写入案件。\")\n                .font(.caption2).foregroundStyle(Ky.sub)\n        }\n    }.kyCard()\n}\n\n}\n\nprivate func palaceOverlayCell(palace: String) -> some View {"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "withAnimation(KyMotion.dragSpring) { centerOffset = .zero; lastOffset = .zero}",
+    "after": "withAnimation(KyMotion.dragSpring) { centerOffset = .zero; lastOffset = .zero; roomMarks = [:] }"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "lastOffset = CGSize(width: lastOffset.width + val.translation.width, height: lastOffset.height + val.translation.height)\n}",
+    "after": "lastOffset = CGSize(width: lastOffset.width + val.translation.width, height: lastOffset.height + val.translation.height)\nroomMarks = [:]\n}"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "let ui = UIImage(data: data) {\nuserImage = ui",
+    "after": "let ui = UIImage(data: data), selectedPhotoItem == newItem {\nuserImage = ui"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "let b = xuanKongChart.base[selectedPalace] ?? 9\nlet comboKey",
+    "after": "let b = xuanKongChart.base[selectedPalace] ?? 9\nlet annual = professionalOrientation.flatMap { o in FengshuiEngine.fly(center: FengshuiEngine.annualStar(year: o.year), forward: true)[selectedPalace] }\nlet comboKey"
+  },
+  {
+    "path": "Sources/FloorPlanOverlayView.swift",
+    "before": "Text(\"运星 \\(b)\".scriptConverted).font(.system(size: 12)).foregroundStyle(Ky.sub)\n}\nif !note.isEmpty",
+    "after": "Text(\"运星 \\(b)\".scriptConverted).font(.system(size: 12)).foregroundStyle(Ky.sub)\n}\nif useProfessionalOrientation, let o = professionalOrientation, let annual {\nText(\"流年 \\(o.year) · 年星 \\(annual)\").font(.caption).foregroundStyle(Ky.sub)\n}\nif !note.isEmpty"
+  },
+  {
+    "path": "Sources/ProfessionalDeepAnalysisView.swift",
+    "before": "    @ObservedObject private var qwen = QwenModelState.shared\n",
+    "after": "    @ObservedObject private var qwen = QwenModelState.shared\n    @AppStorage(\"kanyu.localai.autoTopic\") private var automatic = true\n"
+  },
+  {
+    "path": "Sources/ProfessionalDeepAnalysisView.swift",
+    "before": "allowed: controller.enabled, busy: controller.busy || qwen.working",
+    "after": "allowed: controller.enabled && automatic, busy: controller.busy || qwen.working"
+  },
+  {
+    "path": "Sources/ProfessionalDeepAnalysisView.swift",
+    "before": "                if !controller.enabled { Toggle(\"启用端侧 AI\", isOn: $controller.enabled) }",
+    "after": "                if !controller.enabled { Toggle(\"启用端侧 AI\", isOn: $controller.enabled) }\n                else if !automatic { Toggle(\"启用自动筛选\", isOn: $automatic) }"
+  }
+]

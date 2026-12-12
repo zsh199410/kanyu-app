@@ -1,0 +1,5 @@
+{
+  "path": "Sources/ProfessionalWorkbenchView.swift",
+  "before": "                receipt = \"原八字引擎 · 晚子时口径 \\(currentRules.baziSect) · 十神不计日主 · 地支关系沿用原查表优先级\"",
+  "after": "                // Put the established rule receipts before the detailed counts for the local AI budget.\n                let ruleFacts = ProfessionalBaziRuleEvidence.facts(chart: chart)\n                facts.insert(contentsOf: ruleFacts, at: 1)\n                receipt = \"原八字引擎 · 晚子时口径 \\(currentRules.baziSect) · 十神不计日主 · 原生格局、扶抑、调候、通关依据；传统初判非实证预测\""
+}

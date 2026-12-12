@@ -170,6 +170,7 @@ struct YearByYearView: View {
                 }.kyCard()
 
                 DayunTimelineSection(chart: chart)
+                AutoModuleAIPanel(title: "人生岁运", facts: ModuleAIFacts.decades(chart), rule: "本盘大运起止与干支")
 
                 ForEach(displayYears, id: \.self) { y in
                     let r = YearEngine.report(chart: chart, year: y)
@@ -339,6 +340,7 @@ struct LifePlanView: View {
                 }.kyCard()
 
                 DayunTimelineSection(chart: chart)
+                AutoModuleAIPanel(title: "人生岁运", facts: ModuleAIFacts.decades(chart), rule: "本盘大运起止与干支")
 
                 // 阶段总纲卡（选全部时展示全部阶段总纲，选单阶段时只置顶展示该阶段总纲）
                 KySectionTitle(title: "阶段总规划", trailing: selectedStage < 0 ? "八阶段全览" : stages[selectedStage].name)

@@ -66,6 +66,7 @@ struct SynastryView: View {
     @ViewBuilder private func resultCards(a: Person, b: Person) -> some View {
         let ca = chart(of: a); let cb = chart(of: b)
         let xa = xiYong(of: ca); let xb = xiYong(of: cb)
+        AutoModuleAIPanel(title: "合盘", facts: ModuleAIFacts.group([ca, cb]), rule: "甲乙两盘的匿名原始结构 · 不判定婚姻结果")
         let names = ["木", "火", "土", "金", "水"]
         let strongA = names[ca.wuxingPercents.indices.max(by: { ca.wuxingPercents[$0] < ca.wuxingPercents[$1] })!]
         let strongB = names[cb.wuxingPercents.indices.max(by: { cb.wuxingPercents[$0] < cb.wuxingPercents[$1] })!]

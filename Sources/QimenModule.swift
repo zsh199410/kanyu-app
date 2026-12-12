@@ -1239,6 +1239,7 @@ struct QimenHomeView: View {
                     changshengCard(ch)
                     if let rj = rijiaChart { rijiaCard(rj) }
                     patternCard(ch)
+                    AutoModuleAIPanel(title: "奇门", facts: ModuleAIFacts.qimen(ch), rule: "当前时家盘 · " + dingju + " · " + jigong.name + " · " + (angan ? "布暗干" : "不布暗干") + " · " + (solar ? "真太阳时" : "北京时间"))
                     yongShenCard()
                     glossaryCard()
                     NavigationLink("奇门案例库（8 条已验）") { QimenCasesView() }

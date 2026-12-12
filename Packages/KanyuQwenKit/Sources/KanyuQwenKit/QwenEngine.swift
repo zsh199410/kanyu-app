@@ -48,6 +48,31 @@ public actor QwenEngine {
     public static let expectedWeightBytes: Int64 = QwenManifest.weightBytes
     private let fm = FileManager.default
     private var active = false
+    private var warmModel: ModelContainer?
+    private var idleEviction: Task<Void, Never>?
+    private var warmGeneration = UUID()
+
+    private func discardWarmModel() {
+        idleEviction?.cancel()
+        idleEviction = nil
+        warmModel = nil
+        warmGeneration = UUID()
+    }
+
+    private func scheduleIdleEviction() {
+        idleEviction?.cancel()
+        let generation = UUID()
+        warmGeneration = generation
+        idleEviction = Task { [weak self] in
+            do { try await Task.sleep(nanoseconds: 45_000_000_000) } catch { return }
+            await self?.evictIfIdle(generation)
+        }
+    }
+
+    private func evictIfIdle(_ generation: UUID) {
+        guard !active, warmGeneration == generation else { return }
+        discardWarmModel()
+    }
 
     public nonisolated static var eligibleDevice: Bool {
         #if os(iOS) && !targetEnvironment(simulator)
@@ -122,6 +147,7 @@ public actor QwenEngine {
     public func install(progress: @escaping @Sendable (Int64, Int64, String) -> Void) async throws {
         guard Self.eligibleDevice, Self.thermallySafe else { throw QwenFailure.unsupported }
         guard !active else { throw QwenFailure.busy }
+        discardWarmModel()
         active = true
         defer { active = false }
         var folder = try root
@@ -186,6 +212,7 @@ public actor QwenEngine {
 
     public func remove() throws {
         guard !active else { throw QwenFailure.busy }
+        discardWarmModel()
         for name in ["installed", "staging"] {
             let p = try directory(name)
             if fm.fileExists(atPath: p.path) { try fm.removeItem(at: p) }
@@ -193,25 +220,47 @@ public actor QwenEngine {
     }
 
     public func select(prompt: String) async throws -> String {
-        guard Self.eligibleDevice, Self.thermallySafe else { throw QwenFailure.unsupported }
         guard !active else { throw QwenFailure.busy }
+        guard Self.eligibleDevice, Self.thermallySafe else {
+            discardWarmModel()
+            throw QwenFailure.unsupported
+        }
         guard prompt.utf8.count <= 12_000 else { throw QwenFailure.prompt }
+        idleEviction?.cancel()
         active = true
-        defer { active = false }
+        var completed = false
+        defer {
+            active = false
+            if completed && Self.thermallySafe && !ProcessInfo.processInfo.isLowPowerModeEnabled {
+                scheduleIdleEviction()
+            } else {
+                discardWarmModel()
+            }
+        }
         let dir = try directory("installed")
         guard isInstalled() else { throw QwenFailure.notInstalled }
         let m = try receipt(dir)
+        // Preserve the complete integrity check even when reusing the in-memory container.
         guard try filesMatch(dir, m, hash: true) else { throw QwenFailure.integrity }
         try Task.checkCancellation()
         guard Self.thermallySafe else { throw QwenFailure.unsupported }
-        // This overload accepts only a local directory and local tokenizer; no Downloader is supplied.
-        let model = try await LLMModelFactory.shared.loadContainer(from: dir, using: LocalTokenizerLoader())
+        if ProcessInfo.processInfo.isLowPowerModeEnabled { discardWarmModel() }
+        let model: ModelContainer
+        if let cached = warmModel {
+            model = cached
+        } else {
+            // Only the local directory and tokenizer are supplied; no downloader.
+            model = try await LLMModelFactory.shared.loadContainer(from: dir, using: LocalTokenizerLoader())
+            try Task.checkCancellation()
+            if !ProcessInfo.processInfo.isLowPowerModeEnabled { warmModel = model }
+        }
         try Task.checkCancellation()
         let chat = ChatSession(model, instructions: "只返回原始事实ID的JSON数组，不调用工具。",
                                generateParameters: .init(maxTokens: 96, maxKVSize: 4096, temperature: 0),
                                additionalContext: ["enable_thinking": false])
         let answer = try await chat.respond(to: prompt)
         try Task.checkCancellation()
+        completed = true
         return answer
     }
 }

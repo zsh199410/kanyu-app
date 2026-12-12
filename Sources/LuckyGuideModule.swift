@@ -118,6 +118,7 @@ struct LuckyGuideView: View {
                     favoritesCard
                 }
                 overviewCard
+                AutoModuleAIPanel(title: "传统应用指南", facts: ModuleAIFacts.bazi(chart), rule: "仅整理传统盘面事实 · 不宣称开运功效")
                 colorCard
                 numberDirectionCard
                 sceneCard(id: "服装", title: "服装", rows: clothingRows)

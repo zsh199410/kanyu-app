@@ -59,6 +59,7 @@ struct MonthCalendarTabView: View {
         ScrollView {
             LazyVStack(spacing: 14) {
                 AlmanacCalendarCard(date: $date)
+                AutoModuleAIPanel(title: "干支日历", facts: ModuleAIFacts.almanac(date), rule: "所选日期 · 原生历书")
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(info.dayInGanZhi + "日")
@@ -107,7 +108,9 @@ struct ZejiView: View {
     }
 
     @State private var event = "嫁娶"
+    @State private var horizon = 30
     @State private var cachedMatches: [ZejiItem] = []
+    @State private var professionalContext: ProfessionalDateContext?
     private static let events = ["嫁娶", "纳采", "开市", "入宅", "移徙", "安葬", "动土", "出行", "祈福", "修造", "立券", "交易"]
 
     struct ZejiItem: Identifiable {
@@ -135,7 +138,7 @@ struct ZejiView: View {
         let yearBr: String? = pchart.map { String($0.pillars[0].last ?? "?") }
         var out: [ZejiItem] = []
         var filtered = 0
-        for i in 0..<30 {
+        for i in 0..<horizon {
             guard let d = cal.date(byAdding: .day, value: i, to: start) else { continue }
             let info = AlmanacLunarCache.dayInfo(for: d)
             if info.dayYi.contains(ev) {
@@ -172,6 +175,10 @@ struct ZejiView: View {
         }
         cachedMatches = out
         filteredCount = filtered
+        professionalContext = ProfessionalDateContext(
+            snapshot: ProfessionalEvidenceAdapter.dates(out, event: ev, owner: person?.id,
+                receipt: "原择吉筛选 · 北京时间 · 保留原生标记", start: start, horizon: horizon),
+            person: person, rules: LocalFactRules.current)
     }
 
     private static let clashMap: [String: String] = ["子": "午", "午": "子", "丑": "未", "未": "丑", "寅": "申", "申": "寅", "卯": "酉", "酉": "卯", "辰": "戌", "戌": "辰", "巳": "亥", "亥": "巳"]
@@ -199,7 +206,14 @@ struct ZejiView: View {
                         .font(.caption).foregroundStyle(Ky.sub)
                 }
                 VStack(alignment: .leading, spacing: 10) {
-                    KySectionTitle(title: "择吉事项", trailing: "近 30 天历书初筛")
+                    KySectionTitle(title: "择吉事项", trailing: "近 \(horizon) 天历书初筛")
+                    Picker("筛选范围", selection: $horizon) {
+                        ForEach([7, 30, 90], id: \.self) { days in
+                            Text("\(days)天").tag(days)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: horizon) { _ in computeMatches(for: event) }
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                         ForEach(Self.events, id: \.self) { e in
                             let isSel = event == e
@@ -219,11 +233,24 @@ struct ZejiView: View {
                 }.kyCard()
 
                 KySectionTitle(title: "宜「\(event)」吉日", trailing: "共 \(cachedMatches.count) 天")
+                if !cachedMatches.isEmpty {
+                    AutoModuleAIPanel(title: "择吉 · " + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: item.id + " · " + item.yiLine + " · " + item.jiLine) }, rule: "当前筛选结果前30项 · 范围 \(horizon) 天；不更改原排序或宜忌")
+                }
+
+                if let context = professionalContext,
+                   context.matches(person: zejiPerson, event: event, horizon: horizon),
+                   cachedMatches.count >= 2 {
+                    NavigationLink {
+                        ProfessionalDateComparisonView(context: context)
+                    } label: {
+                        Label("专业择吉 · 对照 2–4 个候选日期", systemImage: "calendar.badge.checkmark")
+                    }.buttonStyle(.bordered)
+                }
 
                 if cachedMatches.isEmpty {
                     VStack(spacing: 8) {
                         Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
-                        Text("近 30 天内历书无宜「\(event)」之日".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
+                        Text("近 \(horizon) 天内历书无宜「\(event)」之日".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text("可切换上方其他事项，或在黄历页翻看下月日期。".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
@@ -267,7 +294,7 @@ struct ZejiView: View {
         .background(Ky.bg)
         .navigationTitle(Text("择吉通参".scriptConverted)).navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            if cachedMatches.isEmpty { computeMatches(for: event) }
+            computeMatches(for: event)
         }
     }
 }
@@ -294,6 +321,7 @@ struct WealthView: View {
                     PersonQuickBar(store: peopleStore, selectedID: selectedID) { p in selectedID = p.id }
                     if let p = person, let ch = chart {
                         wealthCard(p: p, ch: ch)
+                        AutoModuleAIPanel(title: "八字论财", facts: ModuleAIFacts.bazi(ch), rule: "传统十神及岁运结构 · 不提供投资建议")
                     }
                 }
                 Text("论财纪律：财星多不等于发财，原局无财亦不等于穷（须查食伤生财、禄当财看及大运补财）；须结合日主承载力与岁运引动综合看。".scriptConverted)
@@ -417,6 +445,7 @@ struct CompareView: View {
 
                     if picked.count >= 2 {
                         let charts = picked.map { chart($0) }
+                        AutoModuleAIPanel(title: "多人比盘", facts: ModuleAIFacts.group(charts), rule: "已选命盘匿名原值 · 不评价个人优劣")
                         let sameRizhu = Set(charts.map { $0.rizhu }).count == 1
                         let sameDay = Set(charts.map { $0.dayPillar }).count == 1
                         if sameRizhu || sameDay {
@@ -500,6 +529,7 @@ struct YunQiPageView: View {
                         .font(.caption).foregroundStyle(Ky.qingdai)
                 }.kyCard()
                 YunQiView(year: year)
+                AutoModuleAIPanel(title: "五运六气", facts: ModuleAIFacts.yunqi(year), rule: "传统年度分类 · 非健康诊断")
                 Text("依据：中运出《素问·天元纪大论》，主气六步与司天在泉出《素问·六元正纪大论》《六微旨大论》体系，与 Web /api/wuyunliuqi 同口径；季度提示只讲节律，不落病名。金标准见 Web tools/tests/test_wuyunliuqi.py（12 年份＋5 人小运逐项复算）。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }

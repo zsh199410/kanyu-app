@@ -1,0 +1,17 @@
+[
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "    @State private var focus = 0\n    @State private var facts:",
+    "after": "    @State private var focus = 0\n    @State private var periodYear = Calendar(identifier: .gregorian).component(.year, from: Date())\n    @State private var periodMonth = 1\n    @State private var facts:"
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "                receipt = \"原紫微引擎 · 地支序 \\(focus) · 三方四正与宫干飞化 · 闰月归下月 \\(currentRules.leapNext) · 晚子换日 \\(currentRules.lateZiNext)\"",
+    "after": "                let periodFacts = try ProfessionalZiweiPeriodEvidence.facts(chart: chart, year: periodYear, lunarMonth: periodMonth)\n                facts.insert(contentsOf: periodFacts, at: 0)\n                receipt = \"原紫微引擎 · 地支序 \\(focus) · 三方四正、宫干飞化、大限/流年/流月/小限 · \\(periodYear)年农历\\(periodMonth)月 · 闰月归下月 \\(currentRules.leapNext) · 晚子换日 \\(currentRules.lateZiNext)\""
+  },
+  {
+    "path": "Sources/ProfessionalWorkbenchView.swift",
+    "before": "                    }.onChange(of: focus) { _, _ in facts = []; rules = nil }\n                }\n                Button(\"生成原生证据\")",
+    "after": "                    }.onChange(of: focus) { _, _ in facts = []; rules = nil }\n                    Stepper(\"流年 \\(periodYear)\", value: $periodYear, in: 1950...2100)\n                        .onChange(of: periodYear) { _, _ in facts = []; rules = nil }\n                    Stepper(\"农历流月 \\(periodMonth)\", value: $periodMonth, in: 1...12)\n                        .onChange(of: periodMonth) { _, _ in facts = []; rules = nil }\n                    Text(\"流年按原引擎年中定干支；流月使用农历月序，不另推闰月。出生前的年份不生成限运资料。\")\n                        .font(.caption).foregroundStyle(Ky.sub)\n                }\n                Button(\"生成原生证据\")"
+  }
+]

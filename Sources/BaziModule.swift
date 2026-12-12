@@ -490,6 +490,7 @@ struct BaziHomeView: View {
                 }
                 if let ch = chart, !isStale {
                     BaziResultView(chart: ch, name: name)
+                    AutoModuleAIPanel(title: "八字", facts: ModuleAIFacts.bazi(ch), rule: "当前四柱排盘 · 原始结构")
                     NavigationLink {
                         HeCanPosterSheetView(
                             bazi: ch,

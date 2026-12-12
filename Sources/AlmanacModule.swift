@@ -141,6 +141,7 @@ struct AlmanacView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 AlmanacCalendarCard(date: $date)
+                AutoModuleAIPanel(title: "黄历", facts: ModuleAIFacts.almanac(date), rule: "当前选定日期 · 历书原始宜忌")
 
                 // 头卡：干支日＋农历＋宿
                 VStack(alignment: .leading, spacing: 8) {
@@ -686,6 +687,7 @@ struct TodayFortuneCard: View {
             }
             if let ch = chart {
                 let lines = TodayFortune.lines(chart: ch)
+                AutoModuleAIPanel(title: "今日运势", facts: lines.enumerated().map { i, line in LocalAIFact(id: "today_\(i)", title: line.title, value: line.text + " · 依据：" + line.basis) }, rule: "今日传统规则 · 原生三行")
                 ForEach(lines) { ln in
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(alignment: .top, spacing: 6) {

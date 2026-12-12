@@ -117,50 +117,39 @@ struct KyPersonSwitcher: View {
                     .buttonStyle(.plain)
 
                     VStack(alignment: .leading, spacing: 4) {
-                        HStack(spacing: 6) {
-                            Text(p.name)
-                                .font(.system(size: 18, weight: .bold, design: .serif))
-                                .foregroundStyle(Ky.ink)
-                            if !p.relation.isEmpty {
-                                KyBadge(text: p.relation, color: Ky.qingdai)
-                            }
-                            if p.gender == "M" {
-                                KyBadge(text: "乾造", color: Ky.gold)
-                            } else if p.gender == "F" {
-                                KyBadge(text: "坤造", color: Ky.gold)
-                            }
-                            if !dayMasterElement.isEmpty {
-                                KyBadge(text: "日主" + dayMasterElement, color: elementTint)
-                            }
+                        Text(p.name.isEmpty ? "未命名" : p.name)
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(Ky.ink)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .accessibilityAddTraits(.isHeader)
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 5) { personBadges(p) }
+                            VStack(alignment: .leading, spacing: 4) { personBadges(p) }
                         }
                         Text(baziSummary.scriptConverted)
                             .font(KyV2.tabular(12.5, weight: .medium))
                             .foregroundStyle(Ky.sub)
-                            .lineLimit(1)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-
-                    Spacer(minLength: 0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .layoutPriority(1)
 
                     // 切换命主与新建按钮
-                    HStack(spacing: 6) {
+                    VStack(spacing: 6) {
                         Button {
                             KyV6.impact(.light)
                             onSwitchPerson()
                         } label: {
-                            HStack(spacing: 3) {
-                                Image(systemName: "arrow.left.arrow.right")
-                                Text("切换".scriptConverted)
-                            }
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(Ky.qingdai)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .frame(minHeight: KyV6.minTapTarget)
-                            .background(Ky.elevated)
-                            .clipShape(Capsule())
+                            Image(systemName: "arrow.left.arrow.right")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Ky.qingdai)
+                                .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
+                                .background(Ky.elevated)
+                                .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
-
+                        .accessibilityLabel("切换命主")
                         Button {
                             KyV6.impact(.light)
                             onNewPerson()
@@ -206,6 +195,21 @@ struct KyPersonSwitcher: View {
             }
         }
         .kyCard()
+    }
+
+    @ViewBuilder
+    private func personBadges(_ p: Person) -> some View {
+                            if !p.relation.isEmpty {
+                                KyBadge(text: p.relation, color: Ky.qingdai)
+                            }
+                            if p.gender == "M" {
+                                KyBadge(text: "乾造", color: Ky.gold)
+                            } else if p.gender == "F" {
+                                KyBadge(text: "坤造", color: Ky.gold)
+                            }
+                            if !dayMasterElement.isEmpty {
+                                KyBadge(text: "日主" + dayMasterElement, color: elementTint)
+                            }
     }
 }
 

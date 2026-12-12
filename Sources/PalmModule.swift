@@ -1000,6 +1000,7 @@ struct PalmRecordDetailView: View {
                     }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)
+                AutoModuleAIPanel(title: "相法测量记录", facts: [LocalAIFact(id: "kind", title: "记录类别", value: record.kind), LocalAIFact(id: "points", title: "已存标注点数量", value: "\(record.linesFlat.count / 2)")], rule: "仅整理本机测量记录元数据 · 不读取照片或推断健康、性格及命运")
                 NavigationLink { PalmPosterSheetView(record: record, store: store) } label: {
                     HStack(spacing: 6) {
                         KySettingsRow(icon: "photo.artframe", title: "生成鉴定海报", subtitle: "三线测量图 · 掌型指比／三停比例 · 相法综合断语", tint: Ky.gold)

@@ -1354,5 +1354,209 @@
     "before": "      - package: KanyuPilotKit\n      - package: ZIPFoundation",
     "after": "      - package: KanyuPilotKit\n      - package: KanyuQwenKit\n      - package: ZIPFoundation",
     "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        HStack(spacing: 6) {\n                            Text(p.name)\n                                .font(.system(size: 18, weight: .bold, design: .serif))\n                                .foregroundStyle(Ky.ink)\n                            if !p.relation.isEmpty {",
+    "after": "                        Text(p.name.isEmpty ? \"未命名\" : p.name)\n                            .font(.headline.weight(.bold))\n                            .foregroundStyle(Ky.ink)\n                            .lineLimit(1)\n                            .truncationMode(.tail)\n                            .accessibilityAddTraits(.isHeader)\n                        ViewThatFits(in: .horizontal) {\n                            HStack(spacing: 5) { personBadges(p) }\n                            VStack(alignment: .leading, spacing: 4) { personBadges(p) }\n                        }\n                        Text(baziSummary.scriptConverted)\n                            .font(KyV2.tabular(12.5, weight: .medium))\n                            .foregroundStyle(Ky.sub)\n                            .fixedSize(horizontal: false, vertical: true)\n                    }\n                    .frame(maxWidth: .infinity, alignment: .leading)\n                    .layoutPriority(1)\n\n                    // 切换命主与新建按钮\n                    VStack(spacing: 6) {\n                        Button {\n                            KyV6.impact(.light)\n                            onSwitchPerson()\n                        } label: {\n                            Image(systemName: \"arrow.left.arrow.right\")\n                                .font(.system(size: 15, weight: .semibold))\n                                .foregroundStyle(Ky.qingdai)\n                                .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)\n                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                        }\n                        .buttonStyle(.plain)\n                        .accessibilityLabel(\"切换命主\")\n                        Button {\n                            KyV6.impact(.light)\n                            onNewPerson()\n                        } label: {\n                            Image(systemName: \"plus\")\n                                .font(.system(size: 13, weight: .bold))\n                                .foregroundStyle(Ky.ink)\n                                .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)\n                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                        }\n                        .buttonStyle(.plain)\n                        .accessibilityLabel(\"快速新建档案\")\n                    }\n                }\n            } else {\n                // 空档案引导态\n                HStack(spacing: 12) {\n                    Image(systemName: \"person.badge.plus\")\n                        .font(.system(size: 24))\n                        .foregroundStyle(Ky.qingdai)\n                        .frame(width: 48, height: 48)\n                        .background(Ky.elevated)\n                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))\n                    VStack(alignment: .leading, spacing: 3) {\n                        Text(\"尚未建立命主档案\")\n                            .font(.system(size: 16, weight: .bold, design: .serif))\n                            .foregroundStyle(Ky.ink)\n                        Text(\"建档后，八字、紫微、合参及个人择吉将自动联动\".scriptConverted)\n                            .font(.system(size: 12))\n                            .foregroundStyle(Ky.sub)\n                    }\n                    Spacer()\n                    Button(action: onNewPerson) { Text(\"立即建档\".scriptConverted) }\n                        .font(.system(size: 12.5, weight: .bold))\n                        .foregroundStyle(.white)\n                        .padding(.horizontal, 12)\n                        .padding(.vertical, 8)\n                        .background(Ky.qingdai)\n                        .clipShape(Capsule())\n                        .buttonStyle(.plain)\n                }\n            }\n        }\n        .kyCard()\n    }\n\n    @ViewBuilder\n    private func personBadges(_ p: Person) -> some View {\n                            if !p.relation.isEmpty {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "\n                        }\n                        Text(baziSummary.scriptConverted)\n                            .font(KyV2.tabular(12.5, weight: .medium))\n                            .foregroundStyle(Ky.sub)\n                            .lineLimit(1)\n                    }\n\n                    Spacer(minLength: 0)\n\n                    // 切换命主与新建按钮\n                    HStack(spacing: 6) {\n                        Button {\n                            KyV6.impact(.light)\n                            onSwitchPerson()\n                        } label: {\n                            HStack(spacing: 3) {\n                                Image(systemName: \"arrow.left.arrow.right\")\n                                Text(\"切换\".scriptConverted)\n                            }\n                            .font(.system(size: 12, weight: .semibold))\n                            .foregroundStyle(Ky.qingdai)\n                            .padding(.horizontal, 10)\n                            .padding(.vertical, 7)\n                            .frame(minHeight: KyV6.minTapTarget)\n                            .background(Ky.elevated)\n                            .clipShape(Capsule())\n                        }\n                        .buttonStyle(.plain)\n\n                        Button {\n                            KyV6.impact(.light)\n                            onNewPerson()\n                        } label: {\n                            Image(systemName: \"plus\")\n                                .font(.system(size: 13, weight: .bold))\n                                .foregroundStyle(Ky.ink)\n                                .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)\n                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                        }\n                        .buttonStyle(.plain)\n                        .accessibilityLabel(\"快速新建档案\")\n                    }\n                }\n            } else {\n                // 空档案引导态\n                HStack(spacing: 12) {\n                    Image(systemName: \"person.badge.plus\")\n                        .font(.system(size: 24))\n                        .foregroundStyle(Ky.qingdai)\n                        .frame(width: 48, height: 48)\n                        .background(Ky.elevated)\n                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))\n                    VStack(alignment: .leading, spacing: 3) {\n                        Text(\"尚未建立命主档案\")\n                            .font(.system(size: 16, weight: .bold, design: .serif))\n                            .foregroundStyle(Ky.ink)\n                        Text(\"建档后，八字、紫微、合参及个人择吉将自动联动\".scriptConverted)\n                            .font(.system(size: 12))\n                            .foregroundStyle(Ky.sub)\n                    }\n                    Spacer()\n                    Button(action: onNewPerson) { Text(\"立即建档\".scriptConverted) }\n                        .font(.system(size: 12.5, weight: .bold))\n                        .foregroundStyle(.white)\n                        .padding(.horizontal, 12)\n                        .padding(.vertical, 8)\n                        .background(Ky.qingdai)\n                        .clipShape(Capsule())\n                        .buttonStyle(.plain)\n                }\n            }\n        }\n        .kyCard()\n    }\n}\n",
+    "after": "\n    }\n}\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "    @State private var event = \"嫁娶\"\n    @State private var cachedMatches",
+    "after": "    @State private var event = \"嫁娶\"\n    @State private var horizon = 30\n    @State private var cachedMatches",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        for i in 0..<30 {",
+    "after": "        for i in 0..<horizon {",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                    KySectionTitle(title: \"择吉事项\", trailing: \"近 30 天历书初筛\")",
+    "after": "                    KySectionTitle(title: \"择吉事项\", trailing: \"近 \\(horizon) 天历书初筛\")\n                    Picker(\"筛选范围\", selection: $horizon) {\n                        ForEach([7, 30, 90], id: \\.self) { days in\n                            Text(\"\\(days)天\").tag(days)\n                        }\n                    }\n                    .pickerStyle(.segmented)\n                    .onChange(of: horizon) { _ in computeMatches(for: event) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Text(\"近 30 天内历书无宜「\\(event)」之日\".scriptConverted)",
+    "after": "Text(\"近 \\(horizon) 天内历书无宜「\\(event)」之日\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "            if cachedMatches.isEmpty { computeMatches(for: event) }",
+    "after": "            computeMatches(for: event)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    BaziResultView(chart: ch, name: name)",
+    "after": "                    BaziResultView(chart: ch, name: name)\n                    AutoModuleAIPanel(title: \"八字\", facts: ModuleAIFacts.bazi(ch), rule: \"当前四柱排盘 · 原始结构\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                    ZiweiReadingView(chart: ch)",
+    "after": "                    ZiweiReadingView(chart: ch)\n                    AutoModuleAIPanel(title: \"紫微\", facts: ModuleAIFacts.ziwei(ch), rule: \"当前十二宫 · 原始星曜与四化\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                    patternCard(ch)",
+    "after": "                    patternCard(ch)\n                    AutoModuleAIPanel(title: \"奇门\", facts: ModuleAIFacts.qimen(ch), rule: \"当前时家盘 · \" + dingju + \" · \" + jigong.name + \" · \" + (angan ? \"布暗干\" : \"不布暗干\") + \" · \" + (solar ? \"真太阳时\" : \"北京时间\"))",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "                let lines = TodayFortune.lines(chart: ch)",
+    "after": "                let lines = TodayFortune.lines(chart: ch)\n                AutoModuleAIPanel(title: \"今日运势\", facts: lines.enumerated().map { i, line in LocalAIFact(id: \"today_\\(i)\", title: line.title, value: line.text + \" · 依据：\" + line.basis) }, rule: \"今日传统规则 · 原生三行\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "                AlmanacCalendarCard(date: $date)",
+    "after": "                AlmanacCalendarCard(date: $date)\n                AutoModuleAIPanel(title: \"黄历\", facts: ModuleAIFacts.almanac(date), rule: \"当前选定日期 · 历书原始宜忌\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                KySectionTitle(title: \"宜「\\(event)」吉日\", trailing: \"共 \\(cachedMatches.count) 天\")",
+    "after": "                KySectionTitle(title: \"宜「\\(event)」吉日\", trailing: \"共 \\(cachedMatches.count) 天\")\n                if !cachedMatches.isEmpty {\n                    AutoModuleAIPanel(title: \"择吉 · \" + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: item.id + \" · \" + item.yiLine + \" · \" + item.jiLine) }, rule: \"当前筛选结果前30项 · 范围 \\(horizon) 天；不更改原排序或宜忌\")\n                }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                YunQiView(year: year)",
+    "after": "                YunQiView(year: year)\n                AutoModuleAIPanel(title: \"五运六气\", facts: ModuleAIFacts.yunqi(year), rule: \"传统年度分类 · 非健康诊断\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziZiweiCrossEngine.swift",
+    "before": "            ForEach(vs, id: \\.title) { v in",
+    "after": "            AutoModuleAIPanel(title: \"双术合参\", facts: vs.enumerated().filter { $0.element.title != \"健康\" }.flatMap { i, v in [LocalAIFact(id: \"b_\\(i)\", title: v.title + \"·八字信号\", value: v.bazi), LocalAIFact(id: \"z_\\(i)\", title: v.title + \"·紫微信号\", value: v.ziwei)] }, rule: \"八字与紫微独立信号 · 不新增预测\")\n            ForEach(vs, id: \\.title) { v in",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "                DayunTimelineSection(chart: chart)",
+    "after": "                DayunTimelineSection(chart: chart)\n                AutoModuleAIPanel(title: \"人生岁运\", facts: ModuleAIFacts.decades(chart), rule: \"本盘大运起止与干支\")",
+    "count": 2
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "                KySectionTitle(title: \"逐年直断（原文）\", trailing: \"\\(summary.reports.count) 年\")",
+    "after": "                KySectionTitle(title: \"逐年直断（原文）\", trailing: \"\\(summary.reports.count) 年\")\n                AutoModuleAIPanel(title: \"年度报告\", facts: summary.reports.map { r in LocalAIFact(id: \"year_\\(r.year)\", title: \"\\(r.year) · \\(r.gz)\", value: \"传统规则定级：\" + r.level) }, rule: \"当前报告连续12个流年 · 原生定级，不改报告\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ClassicsModule.swift",
+    "before": "                Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+    "after": "                Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)\n                AutoModuleAIPanel(title: \"古籍 · \" + chapter.title, facts: chapter.lines.prefix(20).map { ln in LocalAIFact(id: ln.id, title: \"第\\(ln.n)句 · \" + chapter.source, value: ln.orig) }, rule: \"本章已收录原文前20句 · 不生成引文\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "                    resultView(r)",
+    "after": "                    resultView(r)\n                    AutoModuleAIPanel(title: \"梅花\", facts: [LocalAIFact(id: \"ben\", title: \"本卦\", value: r.ben.name), LocalAIFact(id: \"hu\", title: \"互卦\", value: r.hu.name), LocalAIFact(id: \"bian\", title: \"变卦\", value: r.bian.name), LocalAIFact(id: \"moving\", title: \"动爻\", value: \"\\(r.moving)\"), LocalAIFact(id: \"tiyong\", title: \"体用\", value: r.tiyongLabel)], rule: \"当前已生成卦象 · 不自动登记\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChengguModule.swift",
+    "before": "                if let r = result {",
+    "after": "                if let r = result {\n                    AutoModuleAIPanel(title: \"称骨\", facts: r.rows.enumerated().map { i, row in LocalAIFact(id: \"weight_\\(i)\", title: row.part + \"重\", value: row.key + \" · \" + ChengguEngine.fmtWeight(row.qian)) }, rule: \"四重查表原值 · 不推断寿命或富贵\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "// 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）",
+    "after": "// 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）\nAutoModuleAIPanel(title: \"星命\", facts: [LocalAIFact(id: \"sun\", title: \"太阳\", value: astro.sunSign.rawValue), LocalAIFact(id: \"moon\", title: \"月亮\", value: astro.moonSign.rawValue), LocalAIFact(id: \"asc\", title: \"上升\", value: astro.ascSign.rawValue), LocalAIFact(id: \"day_master\", title: \"八字日主\", value: chart.rizhu)], rule: \"当前星盘原生结果 · 等宫制近似\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": "                headerCard\n                pillarStripCard",
+    "after": "                headerCard\n                AutoModuleAIPanel(title: \"深度图表\", facts: ModuleAIFacts.bazi(chart), rule: \"当前图表所用四柱及岁运\")\n                pillarStripCard",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                // 顶部总控栏：分类胶囊＋全文听书＋搜索",
+    "after": "                AutoModuleAIPanel(title: \"完整八字解读\", facts: ModuleAIFacts.bazi(chart), rule: \"当前命盘结构 · 解读原文不改\")\n                // 顶部总控栏：分类胶囊＋全文听书＋搜索",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "after": "                if !shown.isEmpty {\n                    AutoModuleAIPanel(title: \"报告中心\", facts: Dictionary(grouping: shown, by: { $0.kind }).keys.sorted().map { kind in LocalAIFact(id: kind, title: kind, value: \"\\(shown.filter { $0.kind == kind }.count) 份\") }, rule: \"当前可见档案的类型计数 · 不读取文件内容或姓名\")\n                }\n                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                AlmanacCalendarCard(date: $date)",
+    "after": "                AlmanacCalendarCard(date: $date)\n                AutoModuleAIPanel(title: \"干支日历\", facts: ModuleAIFacts.almanac(date), rule: \"所选日期 · 原生历书\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        wealthCard(p: p, ch: ch)",
+    "after": "                        wealthCard(p: p, ch: ch)\n                        AutoModuleAIPanel(title: \"八字论财\", facts: ModuleAIFacts.bazi(ch), rule: \"传统十神及岁运结构 · 不提供投资建议\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/SynastryModule.swift",
+    "before": "        let xa = xiYong(of: ca); let xb = xiYong(of: cb)",
+    "after": "        let xa = xiYong(of: ca); let xb = xiYong(of: cb)\n        AutoModuleAIPanel(title: \"合盘\", facts: ModuleAIFacts.group([ca, cb]), rule: \"甲乙两盘的匿名原始结构 · 不判定婚姻结果\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                    memberCards(ps)",
+    "after": "                    memberCards(ps)\n                    AutoModuleAIPanel(title: \"全家盘\", facts: ModuleAIFacts.group(ps.map { chart(of: $0) }), rule: \"明确选择的三盘 · 仅按序号区分，不作家庭关系预测\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)",
+    "after": "                Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)\n                AutoModuleAIPanel(title: \"相法测量记录\", facts: [LocalAIFact(id: \"kind\", title: \"记录类别\", value: record.kind), LocalAIFact(id: \"points\", title: \"已存标注点数量\", value: \"\\(record.linesFlat.count / 2)\")], rule: \"仅整理本机测量记录元数据 · 不读取照片或推断健康、性格及命运\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "            ForEach(store.entries) { e in",
+    "after": "            if !store.entries.isEmpty {\n                AutoModuleAIPanel(title: \"前瞻回验\", facts: [\"待验\", \"命中\", \"部分\", \"未中\"].map { status in LocalAIFact(id: status, title: status, value: \"\\(store.entries.filter { $0.status == status }.count) 条\") }, rule: \"本地冻结记录状态计数 · 不读取断语原文、不修改登记\")\n            }\n            ForEach(store.entries) { e in",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "                    baziqaCard(data.baziqa)",
+    "after": "                    baziqaCard(data.baziqa)\n                    AutoModuleAIPanel(title: \"历史回测\", facts: [LocalAIFact(id: \"total\", title: \"离线总账样本数\", value: \"\\(data.baziqa.total)\"), LocalAIFact(id: \"correct\", title: \"总账标记正确数\", value: \"\\(data.baziqa.correct)\"), LocalAIFact(id: \"accuracy\", title: \"总账准确率\", value: percentText(data.baziqa.accuracy))], rule: \"仅整理原页面已取得的总账统计 · 不新增联网请求、不证明预测有效性\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        let charts = picked.map { chart($0) }",
+    "after": "                        let charts = picked.map { chart($0) }\n                        AutoModuleAIPanel(title: \"多人比盘\", facts: ModuleAIFacts.group(charts), rule: \"已选命盘匿名原值 · 不评价个人优劣\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/LuckyGuideModule.swift",
+    "before": "                overviewCard",
+    "after": "                overviewCard\n                AutoModuleAIPanel(title: \"传统应用指南\", facts: ModuleAIFacts.bazi(chart), rule: \"仅整理传统盘面事实 · 不宣称开运功效\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "after": "                KyHomeSection(title: \"AI 辅助资料报告\", trailing: \"\") {\n                    NavigationLink {\n                        EvidenceReportArchiveView(ownerID: scope == 1 ? nil : person?.id)\n                    } label: {\n                        annualEntryRow(icon: \"doc.text.fill\", title: \"资料报告归档\",\n                                       subtitle: \"三术原生与 AI 辅助报告 · UUID 隔离 · 主动保存\")\n                    }.buttonStyle(.plain)\n                }\n                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "count": 1
   }
 ]

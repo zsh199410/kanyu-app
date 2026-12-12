@@ -2,6 +2,22 @@ import SwiftUI
 import PhotosUI
 
 struct FloorPlanOverlayView: View {
+let professionalOrientation: ProfessionalFloorOrientation?
+@State private var useProfessionalOrientation = true
+@State private var planRotation = 0.0
+@State private var roomName = ""
+@State private var roomMarks: [String: String] = [:]
+@State private var viewportWidth = 0.0
+@State private var archiveStatus = ""
+@State private var confirmSave = false
+@State private var confirmRemove = false
+@EnvironmentObject private var surveyStore: SurveyStore
+
+init(professionalOrientation: ProfessionalFloorOrientation? = nil) {
+    self.professionalOrientation = professionalOrientation
+    _selectedPeriod = State(initialValue: professionalOrientation?.period ?? 9)
+}
+
 @EnvironmentObject var lockStore: CompassLockStore
 @State private var selectedPeriod: Int = 9 // 默认下元九运 (2024–2043)
 @State private var selectedOrientationIndex: Int = 0 // 默认子山午向
@@ -35,6 +51,12 @@ HouseOrientation(name: "乾山巽向（坐西北朝东南）", sitMtn: "乾", si
 ]
 
 private var currentOri: HouseOrientation {
+if useProfessionalOrientation, let o = professionalOrientation,
+   let idx = CompassMath.mountains.firstIndex(of: o.sit) {
+    return HouseOrientation(name: "专业坐向：" + o.sit + "山" + o.face + "向",
+        sitMtn: o.sit, sitPal: CompassMath.palace(for: Double(idx) * 15),
+        faceMtn: o.face, facePal: CompassMath.palace(for: Double((idx + 12) % 24) * 15), desc: o.receipt)
+}
 // G4 罗盘锁定：坐向由锁定真北度数经 CompassMath＋坐向口径推导（不改 8 预设与飞星／八宅计算）。
 if useLockOrientation, let lock = lockStore.lock {
 let sf = lock.sitFace()
@@ -98,14 +120,22 @@ KySeal(text: "三元九运")
 
 HStack(spacing: 8) {
 Menu {
+if let o = professionalOrientation {
+    Button("本次专业坐向：" + o.sit + "山" + o.face + "向") {
+        useProfessionalOrientation = true; useLockOrientation = false
+        roomMarks = [:]
+    }
+}
 if let lock = lockStore.lock {
 let sf = lock.sitFace()
 let lockLabel = "罗盘锁定：" + sf.sit + "山" + sf.face + "向（真北 " + String(format: "%.1f°", lock.trueNorth) + "）"
-Button(lockLabel) { useLockOrientation = true }
+Button(lockLabel) { useLockOrientation = true; useProfessionalOrientation = false; roomMarks = [:] }
 }
 ForEach(orientations.indices, id: \.self) { idx in
 Button(orientations[idx].name) {
 useLockOrientation = false
+useProfessionalOrientation = false
+roomMarks = [:]
 selectedOrientationIndex = idx
 }
 }
@@ -122,9 +152,13 @@ Image(systemName: "chevron.down").font(.caption2)
 Spacer()
 
 Picker("元运".scriptConverted, selection: $selectedPeriod) {
-Text("九运 (2024–43)").tag(9)
-Text("八运 (2004–23)").tag(8)
-Text("七运 (1984–03)").tag(7)
+if professionalOrientation != nil {
+    ForEach(1...9, id: \.self) { p in Text("\(p)运").tag(p) }
+} else {
+    Text("九运 (2024–43)").tag(9)
+    Text("八运 (2004–23)").tag(8)
+    Text("七运 (1984–03)").tag(7)
+}
 }
 .pickerStyle(.menu).font(.system(size: 11))
 }
@@ -159,13 +193,16 @@ Text(overlayOpacity, format: .percent.precision(.fractionLength(0)))
 }
 .kyCard()
 
+professionalControls
+floorArchiveControls
+
 // 2. 核心压盘交互视口（户型底图 + 拖拽中宫 + 九宫覆盖）
 VStack(spacing: 8) {
 HStack {
 Text("📐 户型图透视压盘区（南上北下）".scriptConverted).font(.system(size: 11.5, weight:.bold, design:.serif)).foregroundStyle(Ky.sub)
 Spacer()
 Button {
-withAnimation(KyMotion.dragSpring) { centerOffset = .zero; lastOffset = .zero}
+withAnimation(KyMotion.dragSpring) { centerOffset = .zero; lastOffset = .zero; roomMarks = [:] }
 } label: {
 HStack(spacing: 3) {
 Image(systemName: "arrow.counterclockwise")
@@ -198,7 +235,7 @@ palaceOverlayCell(palace: palace)
 }
 }
 }
-.padding(6).frame(width: 290, height: 290).offset(centerOffset)
+.padding(6).frame(width: 290, height: 290).rotationEffect(.degrees(planRotation)).offset(centerOffset)
 .gesture(
 DragGesture()
 .onChanged { val in
@@ -206,6 +243,7 @@ centerOffset = CGSize(width: lastOffset.width + val.translation.width, height: l
 }
 .onEnded { val in
 lastOffset = CGSize(width: lastOffset.width + val.translation.width, height: lastOffset.height + val.translation.height)
+roomMarks = [:]
 }
 )
 
@@ -220,7 +258,17 @@ p.move(to: CGPoint(x: 0, y: 13)); p.addLine(to: CGPoint(x: 26, y: 13))
 }
 .offset(centerOffset).allowsHitTesting(false)
 }
-.frame(height: 310).clipShape(RoundedRectangle(cornerRadius: 18))
+.frame(height: 310)
+.background {
+    GeometryReader { g in
+        Color.clear.onAppear { viewportWidth = Double(g.size.width) }
+            .onChange(of: g.size.width) { _, width in
+                viewportWidth = Double(width); roomMarks = [:]
+                archiveStatus = "画布尺寸改变，请重新对齐并标注。"
+            }
+    }
+}
+.clipShape(RoundedRectangle(cornerRadius: 18))
 .overlay(RoundedRectangle(cornerRadius: 18).stroke(Ky.line, lineWidth: 1))
 
 HStack {
@@ -234,8 +282,9 @@ Text(userImage == nil ? "导入真实户型图".scriptConverted : "更换户型�
 .onChange(of: selectedPhotoItem) { _, newItem in
 Task {
 if let data = try? await newItem?.loadTransferable(type: Data.self),
-let ui = UIImage(data: data) {
+let ui = UIImage(data: data), selectedPhotoItem == newItem {
 userImage = ui
+roomMarks = [:]; planRotation = 0; centerOffset = .zero; lastOffset = .zero
 }
 }
 }
@@ -244,7 +293,7 @@ Spacer()
 
 if userImage != nil {
 Button("恢复示范图".scriptConverted) {
-userImage = nil; selectedPhotoItem = nil
+userImage = nil; selectedPhotoItem = nil; roomMarks = [:]; planRotation = 0
 }
 .font(.system(size: 11)).foregroundStyle(Ky.sub)
 }
@@ -266,6 +315,7 @@ if overlayMode == 0 {
 let m = xuanKongChart.mtn[selectedPalace] ?? 5
 let f = xuanKongChart.face[selectedPalace] ?? 5
 let b = xuanKongChart.base[selectedPalace] ?? 9
+let annual = professionalOrientation.flatMap { o in FengshuiEngine.fly(center: FengshuiEngine.annualStar(year: o.year), forward: true)[selectedPalace] }
 let comboKey = "\(min(m, f))-\(max(m, f))"
 let note = FengshuiEngine.comboNotes[comboKey] ?? ""
 
@@ -274,6 +324,9 @@ HStack(spacing: 12) {
 Text("山星 \(m)（人丁健康）").font(.system(size: 12, weight:.bold)).foregroundStyle(Ky.qingdai)
 Text("向星 \(f)（财帛进气）".scriptConverted).font(.system(size: 12, weight:.bold)).foregroundStyle(Ky.cinnabar)
 Text("运星 \(b)".scriptConverted).font(.system(size: 12)).foregroundStyle(Ky.sub)
+}
+if useProfessionalOrientation, let o = professionalOrientation, let annual {
+Text("流年 \(o.year) · 年星 \(annual)").font(.caption).foregroundStyle(Ky.sub)
 }
 if !note.isEmpty {
 Text("• 飞星凶意提示：\(note)".scriptConverted).font(.system(size: 11.5)).foregroundStyle(Ky.cinnabar)
@@ -300,6 +353,116 @@ Text(baZhaiRoomAdvice(palace: selectedPalace, isGood: bz.isGood, name: bz.name).
 .background(Ky.bg)
 .navigationTitle("户型图立极压盘".scriptConverted)
 .navigationBarTitleDisplayMode(.inline)
+}
+
+@ViewBuilder
+private var professionalControls: some View {
+if let o = professionalOrientation {
+    VStack(alignment: .leading, spacing: 8) {
+        Text(useProfessionalOrientation ? o.receipt + " · 当前\(selectedPeriod)运 · 坐" + o.sit + "向" + o.face : "已切换其他坐向，原测量收据不再适用。")
+            .font(.caption).foregroundStyle(Ky.sub)
+        Text("导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。")
+            .font(.caption)
+        Slider(value: Binding(get: { planRotation }, set: { value in
+            if planRotation != value { planRotation = value; roomMarks = [:] }
+        }), in: -180...180, step: 1)
+            .accessibilityLabel("九宫图层手动旋转")
+        Text("图层相对南上北下旋转 \(Int(planRotation))°")
+            .font(.caption).monospacedDigit()
+        Button("恢复南上北下") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)
+        if userImage != nil {
+            TextField("手动标注房间名（当前 \(selectedPalace) 宫）", text: $roomName)
+                .textFieldStyle(.roundedBorder)
+            Button("记录此宫房间标注") {
+                let name = roomName.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !name.isEmpty { roomMarks[selectedPalace] = String(name.prefix(40)); roomName = "" }
+            }.buttonStyle(.bordered)
+            ForEach(roomMarks.keys.sorted(), id: \.self) { key in
+                Text(key + "宫 · " + (roomMarks[key] ?? "")).font(.caption)
+            }
+            Button("清除房间标注") { roomMarks = [:] }.buttonStyle(.bordered)
+            Text("房间由人工标注，不自动识别、不测量尺寸。仅绑定案件测点时可主动保存。")
+                .font(.caption2).foregroundStyle(Ky.sub)
+        }
+    }.kyCard()
+}
+
+}
+
+private var archiveContext: (UUID, UUID)? {
+    guard useProfessionalOrientation, let o = professionalOrientation,
+          let pair = ProfessionalFloorArchive.identity(o.sourceIdentity),
+          surveyStore.cases.contains(where: { c in
+              c.id == pair.0 && c.headings.contains(where: { $0.id == pair.1 })
+          }) else { return nil }
+    return pair
+}
+
+private func archiveStore(_ caseID: UUID) -> ProfessionalFloorArchive {
+    // Use the existing case directory so normal case deletion also removes this record.
+    ProfessionalFloorArchive(root: surveyStore.caseDir(caseID).appendingPathComponent("ProfessionalFloorPlans", isDirectory: true))
+}
+
+private func saveFloor() {
+    guard let pair = archiveContext, let o = professionalOrientation,
+          let image = userImage?.jpegData(compressionQuality: 0.82) else {
+        archiveStatus = "无可保存的案件户型图。"; return
+    }
+    do {
+        let record = ProfessionalFloorArchive.Record(caseID: pair.0, measurementID: pair.1,
+            sit: o.sit, period: selectedPeriod, year: o.year, receipt: o.receipt,
+            rotation: planRotation, offsetX: Double(centerOffset.width), offsetY: Double(centerOffset.height),
+            viewportWidth: viewportWidth, marks: roomMarks, image: image)
+        try archiveStore(pair.0).save(record)
+        archiveStatus = "已保存至本机案件目录。"
+    } catch { archiveStatus = "保存失败：请检查图纸大小、画布及标注。" }
+}
+
+private func restoreFloor() {
+    guard let pair = archiveContext, let o = professionalOrientation else { return }
+    do {
+        guard let record = try archiveStore(pair.0).load(caseID: pair.0, measurementID: pair.1,
+            sit: o.sit, period: selectedPeriod, year: o.year, receipt: o.receipt, viewportWidth: viewportWidth) else {
+            archiveStatus = "本测点暂无已保存户型。"; return
+        }
+        guard let image = UIImage(data: record.image) else { archiveStatus = "保存图纸无法解码。"; return }
+        selectedPhotoItem = nil
+        userImage = image
+        planRotation = record.rotation
+        centerOffset = CGSize(width: CGFloat(record.offsetX), height: CGFloat(record.offsetY))
+        lastOffset = centerOffset
+        roomMarks = record.marks
+        archiveStatus = "已读取本测点户型，请核对图纸方向及标注。"
+    } catch { archiveStatus = "无法恢复：测点、元运、收据或画布不一致，或存档已损坏。" }
+}
+
+@ViewBuilder
+private var floorArchiveControls: some View {
+    if archiveContext != nil {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("案件户型本地存档").font(.headline)
+            Text("同一案件测点保留一份图纸和标注，主动保存会覆盖旧存档。")
+                .font(.caption).foregroundStyle(Ky.sub)
+            Button("保存 / 覆盖本测点户型") { confirmSave = true }
+                .buttonStyle(.bordered).disabled(userImage == nil || viewportWidth < 100)
+            Button("恢复已保存户型") { restoreFloor() }.buttonStyle(.bordered)
+                .disabled(viewportWidth < 100)
+            Button("删除已保存户型", role: .destructive) { confirmRemove = true }.buttonStyle(.bordered)
+            if !archiveStatus.isEmpty { Text(archiveStatus).font(.caption) }
+        }.kyCard()
+            .confirmationDialog("覆盖本测点的旧户型存档？", isPresented: $confirmSave) {
+                Button("确认保存") { saveFloor() }
+                Button("取消", role: .cancel) {}
+            }
+            .confirmationDialog("删除本测点的户型存档？", isPresented: $confirmRemove) {
+                Button("删除", role: .destructive) {
+                    guard let pair = archiveContext else { return }
+                    do { try archiveStore(pair.0).remove(caseID: pair.0, measurementID: pair.1); archiveStatus = "存档已删除。" }
+                    catch { archiveStatus = "删除失败。" }
+                }
+                Button("取消", role: .cancel) {}
+            }
+    }
 }
 
 private func palaceOverlayCell(palace: String) -> some View {
