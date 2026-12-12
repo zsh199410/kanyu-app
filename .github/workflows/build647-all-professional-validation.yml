@@ -1,7 +1,8 @@
+# synthesized tree validation 2026-12-13
 name: Build 647 all professional candidate (Muse handoff, no release)
 on:
   push:
-    branches: [gpt/build647-all-professional-handoff-20261212]
+    branches: [gpt/build647-all-professional-handoff-20261212, gpt/build647-successor]
     paths: [.github/workflows/build647-all-professional-validation.yml]
 permissions:
   contents: read
