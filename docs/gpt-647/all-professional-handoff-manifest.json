@@ -1,0 +1,246 @@
+{
+  "main": "4daba46916553dd7d3ea9a2d63aa951b4b2f1427",
+  "professional": "f67d8006e9c0c25ac65c6b723cca35e3db7fde1c",
+  "delta": [
+    {
+      "path": ".github/workflows/build647-upgrade-batch1.yml",
+      "main": "b2254cc01abb8eaa50ff63c222c126d9e64af96b",
+      "professional": "61d4687e063dd7b03f7aadcad4f324badc27f387"
+    },
+    {
+      "path": ".github/workflows/professional-evidence-integration.yml",
+      "main": null,
+      "professional": "c5efa0fc8f028eec3cf3ab72d5c005a8b4a63eea"
+    },
+    {
+      "path": ".github/workflows/professional-workbench-validation.yml",
+      "main": null,
+      "professional": "941abf5dce47b29342fa46cec64f2c8ae63887ab"
+    },
+    {
+      "path": "Packages/KanyuBaziEvidenceKit/Package.swift",
+      "main": null,
+      "professional": "5c8bf25b95d65b114a5c3f3e3f8f1d727a97ab30"
+    },
+    {
+      "path": "Packages/KanyuBaziEvidenceKit/Sources/KanyuBaziEvidenceKit/BaziEvidence.swift",
+      "main": null,
+      "professional": "4c700da26acc34f285458f1ca92590212388890c"
+    },
+    {
+      "path": "Packages/KanyuBaziEvidenceKit/Tests/KanyuBaziEvidenceKitTests/BaziEvidenceTests.swift",
+      "main": null,
+      "professional": "3bdf75ba2619c9ef19dbe15d96fed76a691584b9"
+    },
+    {
+      "path": "Packages/KanyuPalaceEvidenceKit/Package.swift",
+      "main": null,
+      "professional": "c5095fbaa9ff979930c9dc9fde531d18b60a4dd2"
+    },
+    {
+      "path": "Packages/KanyuPalaceEvidenceKit/Sources/KanyuQimenEvidence/QimenEvidence.swift",
+      "main": null,
+      "professional": "1d30da3e0a40b43ea535bbc57274908245b8f083"
+    },
+    {
+      "path": "Packages/KanyuPalaceEvidenceKit/Sources/KanyuZiweiEvidence/ZiweiEvidence.swift",
+      "main": null,
+      "professional": "3e759d0faea3341c0a7b451eb374b4e116a85ada"
+    },
+    {
+      "path": "Packages/KanyuPalaceEvidenceKit/Tests/PalaceEvidenceTests/PalaceEvidenceTests.swift",
+      "main": null,
+      "professional": "27b516521331f61ebc35dfedb7215d0690393b5e"
+    },
+    {
+      "path": "Packages/KanyuSiteDateEvidenceKit/Package.swift",
+      "main": null,
+      "professional": "5111e93cc8e0973cec2425e405daf3df7d3dbfec"
+    },
+    {
+      "path": "Packages/KanyuSiteDateEvidenceKit/Sources/KanyuSiteDateEvidenceKit/Evidence.swift",
+      "main": null,
+      "professional": "6cb8282a0455065c28b3df60662ab02a217fa25a"
+    },
+    {
+      "path": "Packages/KanyuSiteDateEvidenceKit/Tests/KanyuSiteDateEvidenceKitTests/EvidenceTests.swift",
+      "main": null,
+      "professional": "0433a8fa7b4b2b605176b12ec0d38eb87c77d875"
+    },
+    {
+      "path": "ProfessionalTests/ProfessionalEvidenceIntegrationTests.swift",
+      "main": null,
+      "professional": "552d5022bcbd8ce6ad3c3149b8ba9883ad5e1f35"
+    },
+    {
+      "path": "ProfessionalTests/ProfessionalQimenSubjectTests.swift",
+      "main": null,
+      "professional": "c96fc4d0c2fbfe28db68b245085d509090f6b2d8"
+    },
+    {
+      "path": "ProfessionalTests/ProfessionalSiteDateFilterTests.swift",
+      "main": null,
+      "professional": "e87231c1f11374354fb31629e0cebc4a14cf4a5e"
+    },
+    {
+      "path": "ProfessionalTests/ProfessionalZiweiPeriodTests.swift",
+      "main": null,
+      "professional": "865e6c4da717b7dd5a6985b2d8a99acb86658788"
+    },
+    {
+      "path": "Sources/FloorPlanOverlayView.swift",
+      "main": "7852a4b62da38f4ea580c4190592bd3ffb43c673",
+      "professional": "ffb7ec4ba90358ad4899cac39cc761061f625cfe"
+    },
+    {
+      "path": "Sources/HomeTabs.swift",
+      "main": "42615c98cd9289fe6afab44a62e94a880a9565b5",
+      "professional": "51d329c64b15d8130130124715122e1d65d03bda"
+    },
+    {
+      "path": "Sources/LocalAIControlCenter.swift",
+      "main": "6596e4f332c629b1c96e31a4e0645ebff5b8a06f",
+      "professional": "c99b7612424ab33b9766210c5348046abc5a5691"
+    },
+    {
+      "path": "Sources/ProfessionalBaziRuleEvidence.swift",
+      "main": null,
+      "professional": "d475325ab8e68d2d22364e3687bb1a4ba9b1e73e"
+    },
+    {
+      "path": "Sources/ProfessionalDeepAnalysisView.swift",
+      "main": null,
+      "professional": "b54bcba9bb6a6c74124606b2f315d4c9af3d4c45"
+    },
+    {
+      "path": "Sources/ProfessionalEvidenceAdapter.swift",
+      "main": null,
+      "professional": "6a894c6fc3dc0e17bd650dd81c0ab444f435973a"
+    },
+    {
+      "path": "Sources/ProfessionalFloorArchive.swift",
+      "main": null,
+      "professional": "80cbd61281392d1d5affda0d2a4c485992f72c6c"
+    },
+    {
+      "path": "Sources/ProfessionalQimenSubjectEvidence.swift",
+      "main": null,
+      "professional": "c588fad9a05b5d6a2853542766464d5f52d4f9f5"
+    },
+    {
+      "path": "Sources/ProfessionalSiteDateFilters.swift",
+      "main": null,
+      "professional": "1b32ebd52746fc276df286c06607ee70c01948fa"
+    },
+    {
+      "path": "Sources/ProfessionalWorkbenchView.swift",
+      "main": null,
+      "professional": "d2208793422cb6afa9e377fffa7264cb6b41b489"
+    },
+    {
+      "path": "Sources/ProfessionalZiweiPeriodEvidence.swift",
+      "main": null,
+      "professional": "9ec751708b6bdab6128193e40b6d09684de50010"
+    },
+    {
+      "path": "docs/gpt-647/BaziEvidenceKit.md",
+      "main": null,
+      "professional": "64e351f0650a9400bca30547837fc653b3cd2030"
+    },
+    {
+      "path": "docs/gpt-647/PalaceEvidenceKit.md",
+      "main": null,
+      "professional": "cf81cca23beec0a49b64e5d856945a3118f7210f"
+    },
+    {
+      "path": "docs/gpt-647/ProfessionalFloorArchiveSmoke.swift",
+      "main": null,
+      "professional": "30cd2abaf273b7662a741c44034d6f513c0c2565"
+    },
+    {
+      "path": "docs/gpt-647/SiteDateEvidenceKit.md",
+      "main": null,
+      "professional": "4d0bd30de23aa03c3e05c727de5d17ed33bcc4bd"
+    },
+    {
+      "path": "docs/gpt-647/professional-floor-archive-contract.json",
+      "main": null,
+      "professional": "30ed8e1bde6ded853276c92cfae59dbd7d767cbf"
+    },
+    {
+      "path": "docs/gpt-647/professional-four-track-contract.json",
+      "main": null,
+      "professional": "306cad37fe141751a420bfc4ee4ecce215da682a"
+    },
+    {
+      "path": "docs/gpt-647/professional-four-track-safety.json",
+      "main": null,
+      "professional": "4bda83e41a65f3d79788f4e6815c5996fdd99408"
+    },
+    {
+      "path": "docs/gpt-647/professional-qimen-subject-contract.json",
+      "main": null,
+      "professional": "e23c6cb31158c6818e6a7475beee9ba557b642fa"
+    },
+    {
+      "path": "docs/gpt-647/professional-rule-integration.json",
+      "main": null,
+      "professional": "102e1178ffc9245654a51e3b92fe131f0753754b"
+    },
+    {
+      "path": "docs/gpt-647/professional-workbench-contract.json",
+      "main": null,
+      "professional": "6671671c62d6f2fbd88496d7417bd240074b37bd"
+    },
+    {
+      "path": "docs/gpt-647/professional-ziwei-period-contract.json",
+      "main": null,
+      "professional": "72100cabcf7e07af0fd9fe78e1e98a416144d9c5"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_adapter.py",
+      "main": null,
+      "professional": "c521cb3ca99322a1d904b2ae9ea5f5d58fe70714"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_floor_archive.py",
+      "main": null,
+      "professional": "afe0c5fcb1d1d79f0537a8812651561827e9cfab"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_four_track.py",
+      "main": null,
+      "professional": "9c9b3f042e0f7a440a8d199ab7d518f009bd4743"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_four_track_safety.py",
+      "main": null,
+      "professional": "ee0b7cf7f2eabe48989d3658514eae6f34205c69"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_qimen_subject.py",
+      "main": null,
+      "professional": "8c82b7bcbfce5fad15f84edc32e8eca41b90ea63"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_rule_integration.py",
+      "main": null,
+      "professional": "960e71d72f7de7a61841e96b3fe59b8ac868867d"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_workbench.py",
+      "main": null,
+      "professional": "95f989cbfd7eca9c9548b4f50ecf0152635390de"
+    },
+    {
+      "path": "docs/gpt-647/verify_professional_ziwei_period.py",
+      "main": null,
+      "professional": "d4fa53b51e6f79d4b6b9248e0069fc850b1ed335"
+    },
+    {
+      "path": "project.yml",
+      "main": "65918e918f212bbb80d790eb18dad3cc76b742bf",
+      "professional": "c4eeb0f5606f7055d622c07c81bdf1005d0cabe2"
+    }
+  ]
+}
