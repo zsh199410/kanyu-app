@@ -129,6 +129,16 @@ enum ModuleAIFacts {
                 f("yi", "宜", i.dayYi.joined(separator: " · ")), f("ji", "忌", i.dayJi.joined(separator: " · ")),
                 f("xiu", "二十八宿", i.xiuText), f("jieqi", "相邻节气", i.jieQiText)]
     }
+    static func fengshui(period: Int, sit: String, face: String, chart: FengshuiEngine.Chart, annualYear: Int) -> [LocalAIFact] {
+        var rows = [f("orientation", "坐向", sit + "山" + face + "向"), f("period", "元运", "\(period)运"),
+                    f("annual", "流年入中星", "\(annualYear)年 · \(FengshuiEngine.annualStar(year: annualYear))")]
+        for (i, palace) in FengshuiEngine.displayPalaces.enumerated() {
+            if let m = chart.mtn[palace], let v = chart.face[palace], let b = chart.base[palace] {
+                rows.append(f("palace_\(i)", palace + "宫", "山星 \(m) · 向星 \(v) · 运星 \(b)"))
+            }
+        }
+        return rows
+    }
     static func yunqi(_ year: Int) -> [LocalAIFact] {
         let a = YunQiFacts.annual(year: year)
         return [f("year", "年干支", a.yearGanZhi), f("yun", "岁运", a.yun + "运" + a.tai),

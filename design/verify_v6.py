@@ -99,7 +99,12 @@ def apply_ui_patches(path, value):
     return value
 
 # P2 permits only these exact UI layout transformations; all other app code stays protected.
-assert mask_app(home_layout_v6(original('Sources/KanyuApp.swift'))) == mask_app((ROOT/'Sources/KanyuApp.swift').read_text()), 'Engine or other app code changed'
+expected_app = home_layout_v6(original('Sources/KanyuApp.swift'))
+fs_before = "            Section(\"本地结论（分层）\".scriptConverted) {"
+fs_after = "            Section(\"本地 AI · 堪舆盘面\") {\n                AutoModuleAIPanel(title: \"堪舆\", facts: ModuleAIFacts.fengshui(period: period, sit: sitMountain, face: faceMountain, chart: chart, annualYear: annualYear), rule: \"当前案件的原生坐向、元运与飞星 · 手选或实测以定盘收据为准\")\n            }\n            Section(\"本地结论（分层）\".scriptConverted) {"
+assert expected_app.count(fs_before) == 1, 'Fengshui AI UI anchor drift'
+expected_app = expected_app.replace(fs_before, fs_after)
+assert mask_app(expected_app) == mask_app((ROOT/'Sources/KanyuApp.swift').read_text()), 'Engine or other app code changed'
 # Keep everything outside the first card wrapper unchanged, including the complete settings code.
 def mask_card(text):
     a = text.index('extension View {\n', text.index('struct KyWorkspaceHeading'))
