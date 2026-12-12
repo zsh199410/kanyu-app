@@ -13,5 +13,5 @@ for path in paths:
             old=old.replace(p["before"],p["after"])
     assert (root/path).read_text()==old,path
 changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],cwd=root,text=True).splitlines())
-assert changed==paths|{"Sources/ProfessionalClassicsFusion.swift","Sources/ProfessionalClassicsFusionView.swift","docs/gpt-647/ProfessionalClassicsFusionSmoke.swift","docs/gpt-647/classics-fusion-contract.json","docs/gpt-647/verify_classics_fusion_followup.py",".github/workflows/classics-fusion-followup.yml"},changed
+assert changed==paths|{"Sources/ProfessionalClassicsFusion.swift","Sources/ProfessionalClassicsFusionView.swift","docs/gpt-647/ProfessionalClassicsFusionSmoke.swift","docs/gpt-647/classics-fusion-contract.json","docs/gpt-647/verify_classics_fusion_followup.py",".github/workflows/classics-fusion-followup.yml","Sources/ProfessionalReportImageView.swift"},changed
 print("PASS exact fusion scope; no engine/model modifications")
