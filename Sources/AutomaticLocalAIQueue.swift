@@ -17,12 +17,19 @@ final class AutomaticLocalAIQueue {
         let inserted: TimeInterval
     }
     private var cache: [String: CacheEntry] = [:]
+    private var cacheEpoch = UUID()
+
+    func clearCache() {
+        cache.removeAll()
+        cacheEpoch = UUID()
+    }
     private let cacheLifetime: TimeInterval = 120
     private let cacheLimit = 16
 
     // Only a digest and a validated ID array live in memory. No chart text or disk cache.
     func select(provider: any LocalAIProvider, question: String, facts: [LocalAIFact]) async throws -> String {
         try Task.checkCancellation()
+        let epoch = cacheEpoch
         let now = ProcessInfo.processInfo.systemUptime
         cache = cache.filter { now - $0.value.inserted < cacheLifetime }
         let encoder = JSONEncoder()
@@ -33,7 +40,7 @@ final class AutomaticLocalAIQueue {
            LocalAISelection.validate(hit.raw, facts: facts) != nil { return hit.raw }
         let raw = try await provider.select(question: question, facts: facts)
         try Task.checkCancellation()
-        if LocalAISelection.validate(raw, facts: facts) != nil {
+        if epoch == cacheEpoch, LocalAISelection.validate(raw, facts: facts) != nil {
             if cache.count >= cacheLimit, let oldest = cache.min(by: { $0.value.inserted < $1.value.inserted }) {
                 cache.removeValue(forKey: oldest.key)
             }

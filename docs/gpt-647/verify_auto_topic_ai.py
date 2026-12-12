@@ -9,7 +9,11 @@ path="Sources/V6ReadingViews.swift"
 before=old(path)
 anchor=b"                        if items.isEmpty {"
 assert before.count(anchor)==1
-assert (root/path).read_bytes()==before.replace(anchor,b"                        AutoTopicAIPanel(person: person, topic: topic)\n"+anchor)
+expected=before.replace(anchor,b"                        AutoTopicAIPanel(person: person, topic: topic)\n"+anchor)
+nav_before="            ScrollView(.horizontal, showsIndicators: false) {".encode("utf-8")
+nav_after="            NavigationLink {\n                ThreeScopeWorkbench()\n            } label: {\n                Label(\"三术联合工作台\", systemImage: \"circle.hexagongrid\")\n                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)\n                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)\n                    .background(Ky.card, in: RoundedRectangle(cornerRadius: 12))\n            }.buttonStyle(.plain)\n            NavigationLink {\n                LocalAIControlCenter()\n            } label: {\n                Label(\"本地 AI 控制中心\", systemImage: \"cpu\")\n                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)\n                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)\n                    .background(Ky.card, in: RoundedRectangle(cornerRadius: 12))\n            }.buttonStyle(.plain)\n            ScrollView(.horizontal, showsIndicators: false) {".encode("utf-8")
+assert expected.count(nav_before)==1
+assert (root/path).read_bytes()==expected.replace(nav_before,nav_after)
 for path in ["Sources/LocalAIContracts.swift","Sources/AskModule.swift","Sources/QwenModelPanel.swift",".github/workflows/build.yml"]:
     assert (root/path).read_bytes()==old(path),path
 s=(root/"Sources/AutoTopicAIPanel.swift").read_text()

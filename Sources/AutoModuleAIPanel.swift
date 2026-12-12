@@ -6,6 +6,7 @@ struct AutoModuleAIPanel: View {
     let title: String
     let facts: [LocalAIFact]
     let rule: String
+    var reportEvidence: String? = nil
     @Environment(\.scenePhase) private var phase
     @ObservedObject private var controller = LocalAskController.shared
     @ObservedObject private var qwen = QwenModelState.shared
@@ -51,6 +52,16 @@ struct AutoModuleAIPanel: View {
                     }
                 }
                 Text(rule).font(.caption2).foregroundStyle(Ky.sub)
+                if let reportEvidence, !output.selected.isEmpty {
+                    NavigationLink {
+                        LocalEvidenceReportView(title: title + " · AI 辅助资料报告",
+                            report: reportEvidence + "\n\nAI 辅助筛选：" + output.source + "\n" +
+                            output.selected.map { $0.title + "：" + $0.value }.joined(separator: "\n"))
+                    } label: {
+                        Label("查看并导出 AI 辅助报告", systemImage: "doc.text")
+                            .font(.subheadline.weight(.semibold))
+                    }.buttonStyle(.bordered)
+                }
             } else if running {
                 ProgressView("本机筛选中")
             }

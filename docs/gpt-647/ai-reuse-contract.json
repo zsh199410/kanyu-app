@@ -43,5 +43,30 @@
     "path": "Sources/AutoTopicAIPanel.swift",
     "before": "let raw = try await provider.select(question: question, facts: boundedFacts)",
     "after": "let raw = try await AutomaticLocalAIQueue.shared.select(provider: provider, question: question, facts: boundedFacts)"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "    let rule: String\n    @Environment",
+    "after": "    let rule: String\n    var reportEvidence: String? = nil\n    @Environment"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "                Text(rule).font(.caption2).foregroundStyle(Ky.sub)",
+    "after": "                Text(rule).font(.caption2).foregroundStyle(Ky.sub)\n                if let reportEvidence, !output.selected.isEmpty {\n                    NavigationLink {\n                        LocalEvidenceReportView(title: title + \" · AI 辅助资料报告\",\n                            report: reportEvidence + \"\\n\\nAI 辅助筛选：\" + output.source + \"\\n\" +\n                            output.selected.map { $0.title + \"：\" + $0.value }.joined(separator: \"\\n\"))\n                    } label: {\n                        Label(\"查看并导出 AI 辅助报告\", systemImage: \"doc.text\")\n                            .font(.subheadline.weight(.semibold))\n                    }.buttonStyle(.bordered)\n                }"
+  },
+  {
+    "path": "Sources/AutomaticLocalAIQueue.swift",
+    "before": "    private var cache: [String: CacheEntry] = [:]",
+    "after": "    private var cache: [String: CacheEntry] = [:]\n    private var cacheEpoch = UUID()\n\n    func clearCache() {\n        cache.removeAll()\n        cacheEpoch = UUID()\n    }"
+  },
+  {
+    "path": "Sources/AutomaticLocalAIQueue.swift",
+    "before": "        let now = ProcessInfo.processInfo.systemUptime",
+    "after": "        let epoch = cacheEpoch\n        let now = ProcessInfo.processInfo.systemUptime"
+  },
+  {
+    "path": "Sources/AutomaticLocalAIQueue.swift",
+    "before": "        if LocalAISelection.validate(raw, facts: facts) != nil {",
+    "after": "        if epoch == cacheEpoch, LocalAISelection.validate(raw, facts: facts) != nil {"
   }
 ]
