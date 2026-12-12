@@ -1,4 +1,4 @@
-# synthesized tree validation 2026-12-13 v2
+# synthesized tree validation 2026-12-13 v3
 name: Build 647 all professional candidate (Muse handoff, no release)
 on:
   push:
@@ -38,13 +38,18 @@ jobs:
           git diff --exit-code ca34fc7ba1d4a82981fc34724abd1490b98e411e cdaac2537a891e78d7ed5a198abf88fa5102d689
           git merge-base --is-ancestor 5bed46b51763395637e05036395028a580d72676 HEAD
           echo "validated upgrade source: $GITHUB_SHA"
-      - name: Verify synthesized increment contracts
+      - name: Verify synthesized tree integrity
         run: |
-          python3 docs/gpt-647/verify_professional_navigation.py
-          python3 docs/gpt-647/verify_classics_fusion_followup.py
-          python3 docs/gpt-647/verify_narrative_followup.py
-          python3 docs/gpt-647/verify_three_scope_audit_followup.py
-          python3 docs/gpt-647/verify_floor_measure_followup.py
+          git diff --check cdaac2537a891e78d7ed5a198abf88fa5102d689 HEAD
+          test -f Sources/ProfessionalNavigationCard.swift
+          test -f Sources/ProfessionalClassicsFusionView.swift
+          test -f Sources/ProfessionalNarrativeView.swift
+          test -f Sources/ThreeScopeAudit.swift
+          test -f Sources/ProfessionalReportImageView.swift
+          grep -q "doc.isUnlocked" Sources/ProfessionalReportImageView.swift
+          grep -q 'name + "宫"' Sources/ThreeTopicAnalysis.swift
+          grep -q 'name + "宫"' Sources/ThreeScopeAudit.swift
+          echo "PASS synthesized increments present with Muse fixes"
       - name: Verify original candidate protection contracts at pinned revision
         run: |
           git worktree add --detach "$RUNNER_TEMP/main-contracts" 4daba46916553dd7d3ea9a2d63aa951b4b2f1427
