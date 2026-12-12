@@ -2,6 +2,17 @@ import SwiftUI
 import PhotosUI
 
 struct FloorPlanOverlayView: View {
+let professionalOrientation: ProfessionalFloorOrientation?
+@State private var useProfessionalOrientation = true
+@State private var planRotation = 0.0
+@State private var roomName = ""
+@State private var roomMarks: [String: String] = [:]
+
+init(professionalOrientation: ProfessionalFloorOrientation? = nil) {
+    self.professionalOrientation = professionalOrientation
+    _selectedPeriod = State(initialValue: professionalOrientation?.period ?? 9)
+}
+
 @EnvironmentObject var lockStore: CompassLockStore
 @State private var selectedPeriod: Int = 9 // 默认下元九运 (2024–2043)
 @State private var selectedOrientationIndex: Int = 0 // 默认子山午向
@@ -35,6 +46,12 @@ HouseOrientation(name: "乾山巽向（坐西北朝东南）", sitMtn: "乾", si
 ]
 
 private var currentOri: HouseOrientation {
+if useProfessionalOrientation, let o = professionalOrientation,
+   let idx = CompassMath.mountains.firstIndex(of: o.sit) {
+    return HouseOrientation(name: "专业坐向：" + o.sit + "山" + o.face + "向",
+        sitMtn: o.sit, sitPal: CompassMath.palace(for: Double(idx) * 15),
+        faceMtn: o.face, facePal: CompassMath.palace(for: Double((idx + 12) % 24) * 15), desc: o.receipt)
+}
 // G4 罗盘锁定：坐向由锁定真北度数经 CompassMath＋坐向口径推导（不改 8 预设与飞星／八宅计算）。
 if useLockOrientation, let lock = lockStore.lock {
 let sf = lock.sitFace()
@@ -98,14 +115,22 @@ KySeal(text: "三元九运")
 
 HStack(spacing: 8) {
 Menu {
+if let o = professionalOrientation {
+    Button("本次专业坐向：" + o.sit + "山" + o.face + "向") {
+        useProfessionalOrientation = true; useLockOrientation = false
+        roomMarks = [:]
+    }
+}
 if let lock = lockStore.lock {
 let sf = lock.sitFace()
 let lockLabel = "罗盘锁定：" + sf.sit + "山" + sf.face + "向（真北 " + String(format: "%.1f°", lock.trueNorth) + "）"
-Button(lockLabel) { useLockOrientation = true }
+Button(lockLabel) { useLockOrientation = true; useProfessionalOrientation = false; roomMarks = [:] }
 }
 ForEach(orientations.indices, id: \.self) { idx in
 Button(orientations[idx].name) {
 useLockOrientation = false
+useProfessionalOrientation = false
+roomMarks = [:]
 selectedOrientationIndex = idx
 }
 }
@@ -122,9 +147,13 @@ Image(systemName: "chevron.down").font(.caption2)
 Spacer()
 
 Picker("元运".scriptConverted, selection: $selectedPeriod) {
-Text("九运 (2024–43)").tag(9)
-Text("八运 (2004–23)").tag(8)
-Text("七运 (1984–03)").tag(7)
+if professionalOrientation != nil {
+    ForEach(1...9, id: \.self) { p in Text("\(p)运").tag(p) }
+} else {
+    Text("九运 (2024–43)").tag(9)
+    Text("八运 (2004–23)").tag(8)
+    Text("七运 (1984–03)").tag(7)
+}
 }
 .pickerStyle(.menu).font(.system(size: 11))
 }
@@ -158,6 +187,34 @@ Text(overlayOpacity, format: .percent.precision(.fractionLength(0)))
 }
 }
 .kyCard()
+
+if let o = professionalOrientation {
+    VStack(alignment: .leading, spacing: 8) {
+        Text(useProfessionalOrientation ? o.fullReceipt : "已切换其他坐向，原测量收据不再适用。")
+            .font(.caption).foregroundStyle(Ky.sub)
+        Text("导入图纸后，按图纸实际北向人工旋转九宫；未确认北向不能视为实测分室。")
+            .font(.caption)
+        Slider(value: $planRotation, in: -180...180, step: 1)
+            .accessibilityLabel("九宫图层手动旋转")
+        Text("图层相对南上北下旋转 \(Int(planRotation))°")
+            .font(.caption).monospacedDigit()
+        Button("恢复南上北下") { planRotation = 0; roomMarks = [:] }.buttonStyle(.bordered)
+        if userImage != nil {
+            TextField("手动标注房间名（当前 \(selectedPalace) 宫）", text: $roomName)
+                .textFieldStyle(.roundedBorder)
+            Button("记录此宫房间标注") {
+                let name = roomName.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !name.isEmpty { roomMarks[selectedPalace] = String(name.prefix(40)); roomName = "" }
+            }.buttonStyle(.bordered)
+            ForEach(roomMarks.keys.sorted(), id: \.self) { key in
+                Text(key + "宫 · " + (roomMarks[key] ?? "")).font(.caption)
+            }
+            Button("清除房间标注") { roomMarks = [:] }.buttonStyle(.bordered)
+            Text("标注仅本页内存，不自动识别房间、不测量尺寸、不写入案件。")
+                .font(.caption2).foregroundStyle(Ky.sub)
+        }
+    }.kyCard()
+}
 
 // 2. 核心压盘交互视口（户型底图 + 拖拽中宫 + 九宫覆盖）
 VStack(spacing: 8) {
@@ -198,7 +255,7 @@ palaceOverlayCell(palace: palace)
 }
 }
 }
-.padding(6).frame(width: 290, height: 290).offset(centerOffset)
+.padding(6).frame(width: 290, height: 290).rotationEffect(.degrees(planRotation)).offset(centerOffset)
 .gesture(
 DragGesture()
 .onChanged { val in
@@ -236,6 +293,7 @@ Task {
 if let data = try? await newItem?.loadTransferable(type: Data.self),
 let ui = UIImage(data: data) {
 userImage = ui
+roomMarks = [:]; planRotation = 0; centerOffset = .zero; lastOffset = .zero
 }
 }
 }
@@ -244,7 +302,7 @@ Spacer()
 
 if userImage != nil {
 Button("恢复示范图".scriptConverted) {
-userImage = nil; selectedPhotoItem = nil
+userImage = nil; selectedPhotoItem = nil; roomMarks = [:]; planRotation = 0
 }
 .font(.system(size: 11)).foregroundStyle(Ky.sub)
 }

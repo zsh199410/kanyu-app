@@ -28,6 +28,10 @@ private struct ProfessionalFactsView: View {
             AutoModuleAIPanel(title: title, facts: facts, rule: receipt,
                 reportEvidence: report, reportOwnerID: ownerID)
             NavigationLink {
+                ProfessionalDeepAnalysisView(title: title, receipt: receipt, facts: facts, ownerID: ownerID)
+            } label: { Label("本地 AI 深度解读", systemImage: "brain") }
+                .buttonStyle(.bordered)
+            NavigationLink {
                 LocalEvidenceReportView(title: title, report: report, ownerID: ownerID)
             } label: { Label("查看并导出完整资料", systemImage: "doc.text") }
                 .buttonStyle(KyPrimaryButton())
@@ -233,48 +237,103 @@ private struct ProfessionalQimenView: View {
 
 @MainActor
 private struct ProfessionalSiteView: View {
+    @EnvironmentObject private var lockStore: CompassLockStore
+    @EnvironmentObject private var store: SurveyStore
+    @State private var source = 0
+    @State private var caseID: UUID?
     @State private var sit = 0
     @State private var period = 9
     @State private var year = 2026
     @State private var facts: [LocalAIFact] = []
-    @State private var receipt = ""
+    @State private var generated: ProfessionalFloorOrientation?
     @State private var error = ""
 
+    private var orientation: ProfessionalFloorOrientation? {
+        if source == 0 {
+            return .init(sit: CompassMath.mountains[sit], period: period, year: year, receipt: "手选（非实测）")
+        }
+        if source == 1, let l = lockStore.lock {
+            return measured(degree: l.trueNorth, accuracy: l.accuracy, spread: l.spread, tilt: l.tilt,
+                date: l.timestamp, label: "罗盘锁定 · \(l.declinationSourceText) · 样本 \(l.samples)")
+        }
+        if source == 2, let c = store.cases.first(where: { $0.id == caseID }),
+           let h = c.headings.last(where: { $0.pointName == "大门外朝内" && $0.trueNorth >= 0 }) {
+            return measured(degree: h.trueNorth, accuracy: h.headingAccuracy, spread: h.sampleSpread, tilt: h.tiltDegrees,
+                date: h.timestamp, label: "所选案件原测点 · 大门外朝内")
+        }
+        return nil
+    }
+
+    private func measured(degree: Double, accuracy: Double, spread: Double, tilt: Double, date: Date, label: String) -> ProfessionalFloorOrientation? {
+        guard degree.isFinite, (0..<360).contains(degree) else { return nil }
+        let quality = ProfessionalSiteQuality.describe(accuracy: accuracy, spread: spread, tilt: tilt)
+        let bearing = String(format: "%.1f°", degree)
+        let receipt = label + " · 真北 " + bearing + " · " + DisplayTimeReceipt.beijing(date) + " · " + quality
+        return .init(sit: CompassMath.mountain(for: degree), period: period, year: year, receipt: receipt)
+    }
+
     private func calculate() {
-        facts = []; error = ""
-        let face = (sit + 12) % 24
-        let s = CompassMath.mountains[sit], f = CompassMath.mountains[face]
-        let chart = FengshuiEngine.chart(period: period, sitMountain: s,
-            sitPalace: CompassMath.palace(for: Double(sit) * 15), faceMountain: f,
+        facts = []; generated = nil; error = ""
+        guard let o = orientation, let idx = CompassMath.mountains.firstIndex(of: o.sit) else {
+            error = "没有有效坐向，请先锁定实测或选择有大门测点的案件。"; return
+        }
+        let face = (idx + 12) % 24
+        let chart = FengshuiEngine.chart(period: o.period, sitMountain: o.sit,
+            sitPalace: CompassMath.palace(for: Double(idx) * 15), faceMountain: CompassMath.mountains[face],
             facePalace: CompassMath.palace(for: Double(face) * 15))
         do {
-            let rows = try ProfessionalEvidenceAdapter.site(chart, annualYear: year)
-            receipt = "手选（非实测） · 坐 \(s) 向 \(f) · \(period)运 · 流年 \(year) · 原生玄空飞星下卦"
-            facts = rows.map { p in LocalAIFact(id: "site_" + p.name, title: p.name + "宫",
-                value: "运星 \(p.base) · 山星 \(p.mountain) · 向星 \(p.facing) · 年星 \(p.annual)") }
+            let rows = try ProfessionalEvidenceAdapter.site(chart, annualYear: o.year)
+            let eight = FengshuiEngine.youNian(house: CompassMath.palace(for: Double(idx) * 15))
+            facts = rows.map { p in
+                let stars = "运星 \(p.base) · 山星 \(p.mountain) · 向星 \(p.facing) · 年星 \(p.annual)"
+                return LocalAIFact(id: "site_" + p.name, title: p.name + "宫",
+                    value: stars + " · 八宅 " + (eight[p.name] ?? "中宫不列"))
+            }
+            generated = o
         } catch { self.error = "四层九宫证据校验失败。" }
     }
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                Text("四层飞星资料").font(KanyuV6.Typography.pageTitle)
-                VStack {
-                    Picker("手选坐山", selection: $sit) {
-                        ForEach(0..<24, id: \.self) { i in Text(CompassMath.mountains[i]).tag(i) }
+                Text("实测与户型联动").font(KanyuV6.Typography.pageTitle)
+                VStack(alignment: .leading) {
+                    Picker("坐向来源", selection: $source) {
+                        Text("手选").tag(0); Text("罗盘锁定").tag(1); Text("案件测点").tag(2)
+                    }.pickerStyle(.segmented)
+                    if source == 0 {
+                        Picker("手选坐山", selection: $sit) {
+                            ForEach(0..<24, id: \.self) { i in Text(CompassMath.mountains[i]).tag(i) }
+                        }
+                    } else if source == 1 {
+                        NavigationLink("打开实测罗盘并锁定") { CompassStandaloneView() }.buttonStyle(.bordered)
+                    } else {
+                        Picker("案件", selection: $caseID) {
+                            Text("请选择").tag(UUID?.none)
+                            ForEach(store.cases) { c in Text(c.surveyCase.name).tag(Optional(c.id)) }
+                        }
+                        Text("只读取所选案件最后一条大门外朝内记录，不修改案件。").font(.caption)
                     }
-                    Text("对向：" + CompassMath.mountains[(sit + 12) % 24])
+                    if let o = orientation {
+                        Text(o.receipt).font(.caption).foregroundStyle(Ky.sub)
+                        Text("坐向：" + o.sit + "山" + o.face + "向")
+                    }
                     Stepper("元运 \(period)", value: $period, in: 1...9)
                     Stepper("流年 \(year)", value: $year, in: 2000...2050)
-                    Button("生成四层飞星") { calculate() }.buttonStyle(KyPrimaryButton())
+                    Button("生成四层飞星及八宅") { calculate() }.buttonStyle(KyPrimaryButton())
                 }.kyCard()
                 if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
-                if !facts.isEmpty { ProfessionalFactsView(title: "堪舆四层飞星资料", receipt: receipt, facts: facts) }
+                if let o = generated, o == orientation, !facts.isEmpty {
+                    NavigationLink {
+                        FloorPlanOverlayView(professionalOrientation: o)
+                    } label: { Label("导入户型并使用本次坐向", systemImage: "square.grid.3x3") }
+                        .buttonStyle(.bordered)
+                    ProfessionalFactsView(title: "堪舆四层飞星资料", receipt: o.fullReceipt, facts: facts)
+                } else if generated != nil {
+                    Text("坐向、元运或来源已改变，请重新生成。").foregroundStyle(Ky.cinnabar)
+                }
             }.padding(16)
         }.background(Ky.bg).navigationTitle("堪舆 Pro")
-            .onChange(of: sit) { _, _ in facts = [] }
-            .onChange(of: period) { _, _ in facts = [] }
-            .onChange(of: year) { _, _ in facts = [] }
     }
 }
 
@@ -297,6 +356,24 @@ struct ProfessionalDateComparisonView: View {
     let context: ProfessionalDateContext
     @EnvironmentObject private var peopleStore: PeopleStore
     @State private var ids: [String] = []
+    @State private var weekend = false
+    @State private var special = false
+    @State private var avoidJi = true
+    @State private var secondary = ""
+
+    private var filtered: [DateEvidence.Candidate] {
+        context.snapshot.candidates.filter { row in
+            let info = AlmanacLunarCache.dayInfo(for: row.date)
+            return ProfessionalDateFilter.matches(date: row.date, nativeSpecial: row.nativeSpecial,
+                yi: info.dayYi, ji: info.dayJi, event: context.snapshot.event,
+                secondary: secondary, weekend: weekend, special: special, avoidJi: avoidJi)
+        }
+    }
+
+    private var filterReceipt: String {
+        "周末：" + (weekend ? "仅周末" : "不限") + " · 专属：" + (special ? "仅原生标记" : "不限") +
+        " · 排除事项忌：" + (avoidJi ? "是" : "否") + " · 兼办：" + (secondary.isEmpty ? "无" : secondary)
+    }
 
     private var valid: Bool {
         let person = context.person.flatMap { p in peopleStore.people.first { $0.id == p.id } }
@@ -313,7 +390,17 @@ struct ProfessionalDateComparisonView: View {
                 if !valid {
                     Text("命主、日期或口径改变，请返回择吉重新筛选。").foregroundStyle(Ky.cinnabar)
                 } else {
-                    ForEach(context.snapshot.candidates, id: \.id) { candidate in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Toggle("仅周末", isOn: $weekend)
+                        Toggle("仅原生专属标记", isOn: $special).disabled(context.person == nil)
+                        Toggle("排除同时列入忌的主事项", isOn: $avoidJi)
+                        Picker("兼办事项（同日宜且不忌）", selection: $secondary) {
+                            Text("不限").tag("")
+                            ForEach(["嫁娶","纳采","开市","入宅","移徙","安葬","动土","出行","祈福","修造","立券","交易"].filter { $0 != context.snapshot.event }, id: \.self) { Text($0).tag($0) }
+                        }
+                        Text("符合条件 \(filtered.count) / 原候选 \(context.snapshot.candidates.count)").font(.caption)
+                    }.kyCard()
+                    ForEach(filtered, id: \.id) { candidate in
                         Button {
                             if ids.contains(candidate.id) { ids.removeAll { $0 == candidate.id } }
                             else if ids.count < 4 { ids.append(candidate.id) }
@@ -326,10 +413,11 @@ struct ProfessionalDateComparisonView: View {
                             }.frame(minHeight: 44)
                         }.buttonStyle(.plain).disabled(ids.count == 4 && !ids.contains(candidate.id)).kyCard()
                     }
-                    if let selected = try? DateEvidence.compare(context.snapshot, ids: ids,
+                    if Set(ids).isSubset(of: Set(filtered.map(\.id))),
+                       let selected = try? DateEvidence.compare(context.snapshot, ids: ids,
                         event: context.snapshot.event, owner: context.snapshot.owner, receipt: context.snapshot.receipt) {
                         ProfessionalFactsView(title: "择吉日期对照资料",
-                            receipt: context.snapshot.receipt + " · " + context.snapshot.event,
+                            receipt: context.snapshot.receipt + " · " + context.snapshot.event + " · " + filterReceipt,
                             facts: selected.map { row in LocalAIFact(id: row.id, title: row.id,
                                 value: row.yi + "\n" + row.ji + "\n原生专属标记：" + (row.nativeSpecial ? "是" : "否")) },
                             ownerID: context.snapshot.owner)
@@ -337,5 +425,9 @@ struct ProfessionalDateComparisonView: View {
                 }
             }.padding(16)
         }.background(Ky.bg).navigationTitle("择吉 Pro")
+            .onChange(of: weekend) { _, _ in ids = [] }
+            .onChange(of: special) { _, _ in ids = [] }
+            .onChange(of: avoidJi) { _, _ in ids = [] }
+            .onChange(of: secondary) { _, _ in ids = [] }
     }
 }
