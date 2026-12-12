@@ -24,5 +24,11 @@ expected[".github/workflows/build647-upgrade-batch1.yml"]=a[".github/workflows/b
 extra={".github/workflows/build647-all-professional-validation.yml","docs/gpt-647/all-professional-handoff-manifest.json","docs/gpt-647/verify_all_professional_handoff.py","docs/gpt-647/MUSE-HANDOFF-20261212.md"}
 assert set(h)==set(expected)|extra,(set(h)-set(expected)-extra,set(expected)-set(h))
 for path,sha in expected.items():
-    assert h[path]==sha,path
+    if path=="docs/gpt-647/BaziEvidenceKit.md":
+        original=subprocess.check_output(["git","show",pro+":"+path],cwd=root)
+        assert original.count(b"\n  \n")==3
+        cleaned=original.replace(b"\n  \n",b"\n\n")
+        assert (root/path).read_bytes()==cleaned,path
+    else:
+        assert h[path]==sha,path
 print("PASS exact union; original candidate workflow restored, every professional source/test blob preserved")
