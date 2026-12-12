@@ -8,7 +8,7 @@ def old(path):
 p=root/"docs/gpt-647/ai-reuse-contract.json"
 prior=json.loads(old("docs/gpt-647/ai-reuse-contract.json"))
 current=json.loads(p.read_text())
-assert current[:len(prior)]==prior and len(current)==len(prior)+5
+assert current[:len(prior)]==prior and len(current)==len(prior)+9
 for path in ["design/ui-patches-v6.json","Sources/LocalAIContracts.swift","Sources/AskModule.swift",".github/workflows/build.yml"]:
     assert (root/path).read_bytes()==old(path),path
 work=(root/"Sources/ThreeScopeWorkbench.swift").read_text()

@@ -10,7 +10,12 @@ assert {p["path"] for p in patches}=={"Sources/LocalAIControlCenter.swift","Sour
 for p in patches:
     prior=old(p["path"]).decode("utf-8")
     assert prior.count(p["before"])==1
-    assert (root/p["path"]).read_text()==prior.replace(p["before"],p["after"])
+    expected=prior.replace(p["before"],p["after"])
+    for extra in json.loads((root/"docs/gpt-647/evidence-archive-contract.json").read_text()):
+        if extra["path"]==p["path"]:
+            assert expected.count(extra["before"])==1
+            expected=expected.replace(extra["before"],extra["after"])
+    assert (root/p["path"]).read_text()==expected
 for path in ["Sources/ClassicsModule.swift","Sources/LocalAIContracts.swift","Sources/AskModule.swift","design/ui-patches-v6.json",".github/workflows/build.yml"]:
     assert (root/path).read_bytes()==old(path),path
 view=(root/"Sources/LocalClassicsResearchView.swift").read_text()

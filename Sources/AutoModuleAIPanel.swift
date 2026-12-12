@@ -7,6 +7,7 @@ struct AutoModuleAIPanel: View {
     let facts: [LocalAIFact]
     let rule: String
     var reportEvidence: String? = nil
+    var reportOwnerID: UUID? = nil
     @Environment(\.scenePhase) private var phase
     @ObservedObject private var controller = LocalAskController.shared
     @ObservedObject private var qwen = QwenModelState.shared
@@ -18,6 +19,8 @@ struct AutoModuleAIPanel: View {
         let title: String
         let facts: [LocalAIFact]
         let rule: String
+        let reportOwnerID: UUID?
+        let reportEvidence: String?
         let active: Bool
         let allowed: Bool
         let busy: Bool
@@ -28,7 +31,8 @@ struct AutoModuleAIPanel: View {
         let source: String
     }
     private var request: Request {
-        Request(title: title, facts: facts, rule: rule, active: phase == .active,
+        Request(title: title, facts: facts, rule: rule, reportOwnerID: reportOwnerID,
+                reportEvidence: reportEvidence, active: phase == .active,
                 allowed: controller.enabled && automatic, busy: controller.busy || qwen.working)
     }
 
@@ -56,7 +60,7 @@ struct AutoModuleAIPanel: View {
                     NavigationLink {
                         LocalEvidenceReportView(title: title + " · AI 辅助资料报告",
                             report: reportEvidence + "\n\nAI 辅助筛选：" + output.source + "\n" +
-                            output.selected.map { $0.title + "：" + $0.value }.joined(separator: "\n"))
+                            output.selected.map { $0.title + "：" + $0.value }.joined(separator: "\n"), ownerID: reportOwnerID)
                     } label: {
                         Label("查看并导出 AI 辅助报告", systemImage: "doc.text")
                             .font(.subheadline.weight(.semibold))

@@ -2,11 +2,13 @@ import SwiftUI
 import UIKit
 import CoreText
 
-// Explicit export only; no automatic file creation or archive mutation.
+// Explicit export and explicit archive only; no automatic file creation.
 @MainActor
 struct LocalEvidenceReportView: View {
     let title: String
     let report: String
+    var ownerID: UUID? = nil
+    @State private var archived = false
     @State private var pdf: URL?
     @State private var error = ""
 
@@ -21,6 +23,7 @@ struct LocalEvidenceReportView: View {
                 Button("生成 PDF") {
                     do {
                         pdf = try Self.makePDF(title: title, report: report)
+                        archived = false
                         error = ""
                     } catch {
                         pdf = nil
@@ -30,6 +33,19 @@ struct LocalEvidenceReportView: View {
                 if let pdf {
                     ShareLink(item: pdf) { Label("分享 PDF", systemImage: "doc.richtext") }
                         .buttonStyle(.bordered)
+                    Button(archived ? "已保存至资料报告归档" : "保存至资料报告归档") {
+                        do {
+                            guard CGPDFDocument(pdf as CFURL)?.numberOfPages ?? 0 > 0 else { throw ExportError.incomplete }
+                            _ = try EvidenceReportArchiveView.store().save(pdf: Data(contentsOf: pdf),
+                                                                          title: title, ownerID: ownerID)
+                            archived = true
+                            error = ""
+                        } catch {
+                            self.error = "归档失败，原 PDF 仍可分享。"
+                        }
+                    }.buttonStyle(.bordered).disabled(archived)
+                    NavigationLink("查看资料报告归档") { EvidenceReportArchiveView(ownerID: ownerID) }
+                        .buttonStyle(.bordered)
                 }
                 if !error.isEmpty { Text(error).font(.caption).foregroundStyle(Ky.cinnabar) }
                 Text(report).font(.body).lineSpacing(5).textSelection(.enabled)
@@ -38,6 +54,8 @@ struct LocalEvidenceReportView: View {
         }
         .background(Ky.bg)
         .navigationTitle("资料报告").navigationBarTitleDisplayMode(.inline)
+        .onChange(of: report) { _, _ in pdf = nil; archived = false; error = "" }
+        .onChange(of: ownerID) { _, _ in pdf = nil; archived = false; error = "" }
     }
 
     private enum ExportError: Error { case incomplete }

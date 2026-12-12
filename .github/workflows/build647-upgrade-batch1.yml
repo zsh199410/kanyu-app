@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "5916ae4600b01a347d324b159da4e3a4ece10932"
+          test "$(git rev-parse HEAD^)" = "5b2a2719d47f1786709c69dd81e44628553b3dd5"
           git diff --check cdaac2537a891e78d7ed5a198abf88fa5102d689 HEAD
           git diff --exit-code ca34fc7ba1d4a82981fc34724abd1490b98e411e cdaac2537a891e78d7ed5a198abf88fa5102d689
           git merge-base --is-ancestor 5bed46b51763395637e05036395028a580d72676 HEAD
@@ -39,6 +39,7 @@ jobs:
           python3 docs/gpt-647/verify_ai_reuse.py
           python3 docs/gpt-647/verify_three_scope_workbench.py
           python3 docs/gpt-647/verify_classics_retrieval.py
+          python3 docs/gpt-647/verify_evidence_archive.py
 
       - name: Select Xcode 26 (iOS 26 SDK / Liquid Glass)
         run: |
@@ -55,6 +56,8 @@ jobs:
           mkdir -p build
           swiftc Sources/ClassicRetrievalIndex.swift docs/gpt-647/ClassicRetrievalSmoke.swift -o build/classic-retrieval-smoke
           build/classic-retrieval-smoke
+          swiftc Sources/EvidenceReportArchive.swift docs/gpt-647/EvidenceArchiveSmoke.swift -o build/evidence-archive-smoke
+          build/evidence-archive-smoke
 
       - name: Qwen package compile and metadata unit tests (no weights)
         run: |

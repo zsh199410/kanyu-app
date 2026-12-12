@@ -1,0 +1,42 @@
+[
+  {
+    "path": "Sources/LocalEvidenceReportView.swift",
+    "before": "// Explicit export only; no automatic file creation or archive mutation.",
+    "after": "// Explicit export and explicit archive only; no automatic file creation."
+  },
+  {
+    "path": "Sources/LocalEvidenceReportView.swift",
+    "before": "    let report: String\n    @State private var pdf: URL?",
+    "after": "    let report: String\n    var ownerID: UUID? = nil\n    @State private var archived = false\n    @State private var pdf: URL?"
+  },
+  {
+    "path": "Sources/LocalEvidenceReportView.swift",
+    "before": "                        pdf = try Self.makePDF(title: title, report: report)\n                        error = \"\"",
+    "after": "                        pdf = try Self.makePDF(title: title, report: report)\n                        archived = false\n                        error = \"\""
+  },
+  {
+    "path": "Sources/LocalEvidenceReportView.swift",
+    "before": "                    ShareLink(item: pdf) { Label(\"分享 PDF\", systemImage: \"doc.richtext\") }\n                        .buttonStyle(.bordered)",
+    "after": "                    ShareLink(item: pdf) { Label(\"分享 PDF\", systemImage: \"doc.richtext\") }\n                        .buttonStyle(.bordered)\n                    Button(archived ? \"已保存至资料报告归档\" : \"保存至资料报告归档\") {\n                        do {\n                            guard CGPDFDocument(pdf as CFURL)?.numberOfPages ?? 0 > 0 else { throw ExportError.incomplete }\n                            _ = try EvidenceReportArchiveView.store().save(pdf: Data(contentsOf: pdf),\n                                                                          title: title, ownerID: ownerID)\n                            archived = true\n                            error = \"\"\n                        } catch {\n                            self.error = \"归档失败，原 PDF 仍可分享。\"\n                        }\n                    }.buttonStyle(.bordered).disabled(archived)\n                    NavigationLink(\"查看资料报告归档\") { EvidenceReportArchiveView(ownerID: ownerID) }\n                        .buttonStyle(.bordered)"
+  },
+  {
+    "path": "Sources/LocalEvidenceReportView.swift",
+    "before": "        .navigationTitle(\"资料报告\").navigationBarTitleDisplayMode(.inline)",
+    "after": "        .navigationTitle(\"资料报告\").navigationBarTitleDisplayMode(.inline)\n        .onChange(of: report) { _, _ in pdf = nil; archived = false; error = \"\" }\n        .onChange(of: ownerID) { _, _ in pdf = nil; archived = false; error = \"\" }"
+  },
+  {
+    "path": "Sources/ThreeScopeWorkbench.swift",
+    "before": "rule: \"各术独立收据 · 原生要点筛选，不产生新裁决\", reportEvidence: current.report)",
+    "after": "rule: \"各术独立收据 · 原生要点筛选，不产生新裁决\", reportEvidence: current.report, reportOwnerID: current.person.id)"
+  },
+  {
+    "path": "Sources/ThreeScopeWorkbench.swift",
+    "before": "LocalEvidenceReportView(title: \"三术原生资料报告\", report: current.report)",
+    "after": "LocalEvidenceReportView(title: \"三术原生资料报告\", report: current.report, ownerID: current.person.id)"
+  },
+  {
+    "path": "Sources/LocalAIControlCenter.swift",
+    "before": "                    NavigationLink(\"离线古籍智库\") { LocalClassicsResearchView() }.buttonStyle(.bordered)",
+    "after": "                    NavigationLink(\"离线古籍智库\") { LocalClassicsResearchView() }.buttonStyle(.bordered)\n                    NavigationLink(\"资料报告归档\") { EvidenceReportArchiveView() }.buttonStyle(.bordered)"
+  }
+]

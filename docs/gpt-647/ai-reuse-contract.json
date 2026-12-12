@@ -68,5 +68,25 @@
     "path": "Sources/AutomaticLocalAIQueue.swift",
     "before": "        if LocalAISelection.validate(raw, facts: facts) != nil {",
     "after": "        if epoch == cacheEpoch, LocalAISelection.validate(raw, facts: facts) != nil {"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "    var reportEvidence: String? = nil",
+    "after": "    var reportEvidence: String? = nil\n    var reportOwnerID: UUID? = nil"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "        let rule: String\n        let active: Bool",
+    "after": "        let rule: String\n        let reportOwnerID: UUID?\n        let reportEvidence: String?\n        let active: Bool"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "Request(title: title, facts: facts, rule: rule, active: phase == .active,",
+    "after": "Request(title: title, facts: facts, rule: rule, reportOwnerID: reportOwnerID,\n                reportEvidence: reportEvidence, active: phase == .active,"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "output.selected.map { $0.title + \"：\" + $0.value }.joined(separator: \"\\n\"))",
+    "after": "output.selected.map { $0.title + \"：\" + $0.value }.joined(separator: \"\\n\"), ownerID: reportOwnerID)"
   }
 ]
