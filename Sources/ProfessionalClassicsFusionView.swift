@@ -72,6 +72,11 @@ struct ProfessionalClassicsFusionView: View {
                                 rule: "盘面和古籍来源独立，相关性不等于规则适用；仅筛选原文",
                                 reportEvidence: report, reportOwnerID: person.id)
                             NavigationLink {
+                                ProfessionalNarrativeView(title: "双来源研读 · " + bundle.query,
+                                    person: person, rules: rules, receipt: report, facts: bundle.modelFacts)
+                            } label: { Label("试用本地 AI 生成式研读", systemImage: "text.bubble") }
+                                .buttonStyle(.bordered)
+                            NavigationLink {
                                 ProfessionalDeepAnalysisView(title: "双来源研读 · " + bundle.query,
                                     receipt: "古籍相关性不代表盘面规则适用。完整盘面及出处见联合研读报告。",
                                     facts: bundle.modelFacts, ownerID: person.id)

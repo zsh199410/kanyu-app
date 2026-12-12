@@ -87,6 +87,12 @@ struct ThreeTopicAnalysisView: View {
                             rule: "跨来源轮询取证 · 不推断新裁决",
                             reportEvidence: report(sections), reportOwnerID: snapshot.person.id)
                         NavigationLink {
+                            ProfessionalNarrativeView(title: "三术主题 · " + topic.rawValue,
+                                person: snapshot.person, rules: snapshot.rules,
+                                receipt: report(sections), facts: facts)
+                        } label: { Label("试用本地 AI 生成式解读", systemImage: "text.bubble") }
+                            .buttonStyle(.bordered)
+                        NavigationLink {
                             ProfessionalClassicsFusionView(title: "三术主题 · " + topic.rawValue,
                                 person: snapshot.person, rules: snapshot.rules,
                                 receipt: report(sections), facts: facts)
