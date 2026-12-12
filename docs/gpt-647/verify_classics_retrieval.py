@@ -16,10 +16,15 @@ for p in patches:
             assert expected.count(extra["before"])==1
             expected=expected.replace(extra["before"],extra["after"])
     assert (root/p["path"]).read_text()==expected
-for path in ["Sources/ClassicsModule.swift","Sources/LocalAIContracts.swift","Sources/AskModule.swift","design/ui-patches-v6.json",".github/workflows/build.yml"]:
+for path in ["Sources/ClassicsModule.swift","Sources/LocalAIContracts.swift","Sources/AskModule.swift",".github/workflows/build.yml"]:
     assert (root/path).read_bytes()==old(path),path
 view=(root/"Sources/LocalClassicsResearchView.swift").read_text()
 for token in ['status == "included"', "line.orig", "line.baihua", "line.note", "book.sourceURL", "ClassicRetrievalIndex.search", "AutoModuleAIPanel", "reportEvidence: report"]:
     assert token in view,token
 assert "URLSession" not in view
 print("PASS exact integration, original corpus unchanged, no new remote retrieval")
+
+# Only the appended archive navigation patch may extend the previous UI contracts.
+archive_prior=json.loads(subprocess.check_output(["git","show","4ae25559fb7a0b43ba6bc8e37b721467e11e34ab:design/ui-patches-v6.json"],cwd=root))
+archive_current=json.loads((root/"design/ui-patches-v6.json").read_text())
+assert len(archive_prior)==259 and archive_current[:259]==archive_prior and len(archive_current)==260

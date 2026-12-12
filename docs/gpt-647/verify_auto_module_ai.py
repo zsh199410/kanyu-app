@@ -7,7 +7,7 @@ def old(path):
     return subprocess.check_output(["git","show",base+":"+path],cwd=root)
 contracts=json.loads((root/"design/ui-patches-v6.json").read_text())
 prior=json.loads(old("design/ui-patches-v6.json"))
-assert len(prior)==233 and contracts[:233]==prior and len(contracts)==259
+assert len(prior)==233 and contracts[:233]==prior and len(contracts)==260
 for path in {p["path"] for p in contracts[233:]}:
     expected=old(path).decode("utf-8")
     for p in contracts[233:]:
@@ -36,3 +36,6 @@ for token in ["while occupied","Task.checkCancellation()","prompt.utf8.count <= 
 print("PASS: shared automatic inference scheduling and bounded original-fact inputs; static only")
 
 # Qwen runtime change is verified separately by exact patch replay.
+
+last=json.loads(subprocess.check_output(["git","show","4ae25559fb7a0b43ba6bc8e37b721467e11e34ab:design/ui-patches-v6.json"],cwd=root))
+assert len(last)==259 and contracts[:259]==last

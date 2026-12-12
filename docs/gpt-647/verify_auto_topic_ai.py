@@ -26,6 +26,6 @@ print("PASS: automatic topic integration, unchanged engines/manual history, sour
 import json
 prior_contracts = json.loads(old("design/ui-patches-v6.json"))
 current_contracts = json.loads((root/"design/ui-patches-v6.json").read_text())
-assert len(prior_contracts)==233 and current_contracts[:233]==prior_contracts and len(current_contracts)==259
+assert len(prior_contracts)==233 and current_contracts[:233]==prior_contracts and len(current_contracts)==260
 
 # Qwen runtime change is verified separately by exact patch replay.

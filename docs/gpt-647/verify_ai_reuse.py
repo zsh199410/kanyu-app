@@ -21,6 +21,11 @@ for token in ["filesMatch(dir, m, hash: true)","warmModel: ModelContainer?","45_
 queue=(root/"Sources/AutomaticLocalAIQueue.swift").read_text()
 for token in ["SHA256.hash(data: bytes)","cacheLifetime: TimeInterval = 120","cacheLimit = 16","LocalAISelection.validate(raw, facts: facts)","Task.checkCancellation()"]:
     assert token in queue,token
-for path in ["design/ui-patches-v6.json","Sources/LocalAIContracts.swift","Sources/AskModule.swift",".github/workflows/build.yml","Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenManifest.swift"]:
+for path in ["Sources/LocalAIContracts.swift","Sources/AskModule.swift",".github/workflows/build.yml","Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenManifest.swift"]:
     assert (root/path).read_bytes()==old(path),path
 print("PASS: exact runtime reuse contract, preserved full verification and local-only cache; static only")
+
+# Only the appended archive navigation patch may extend the previous UI contracts.
+archive_prior=json.loads(subprocess.check_output(["git","show","4ae25559fb7a0b43ba6bc8e37b721467e11e34ab:design/ui-patches-v6.json"],cwd=root))
+archive_current=json.loads((root/"design/ui-patches-v6.json").read_text())
+assert len(archive_prior)==259 and archive_current[:259]==archive_prior and len(archive_current)==260

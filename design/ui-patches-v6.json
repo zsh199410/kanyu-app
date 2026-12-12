@@ -1552,5 +1552,11 @@
     "before": "                overviewCard",
     "after": "                overviewCard\n                AutoModuleAIPanel(title: \"传统应用指南\", facts: ModuleAIFacts.bazi(chart), rule: \"仅整理传统盘面事实 · 不宣称开运功效\")",
     "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "after": "                KyHomeSection(title: \"AI 辅助资料报告\", trailing: \"\") {\n                    NavigationLink {\n                        EvidenceReportArchiveView(ownerID: scope == 1 ? nil : person?.id)\n                    } label: {\n                        annualEntryRow(icon: \"doc.text.fill\", title: \"资料报告归档\",\n                                       subtitle: \"三术原生与 AI 辅助报告 · UUID 隔离 · 主动保存\")\n                    }.buttonStyle(.plain)\n                }\n                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
+    "count": 1
   }
 ]
