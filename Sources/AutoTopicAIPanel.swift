@@ -114,7 +114,7 @@ struct AutoTopicAIPanel: View {
             guard provider.isAvailable else { continue }
             attempted = true
             do {
-                let raw = try await provider.select(question: question, facts: boundedFacts)
+                let raw = try await AutomaticLocalAIQueue.shared.select(provider: provider, question: question, facts: boundedFacts)
                 guard !Task.isCancelled, request == current else { return }
                 guard let selected = LocalAISelection.validate(raw, facts: boundedFacts) else { continue }
                 output = Output(request: current, facts: selected,

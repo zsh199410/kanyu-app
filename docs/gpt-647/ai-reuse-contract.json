@@ -1,0 +1,47 @@
+[
+  {
+    "path": "Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenEngine.swift",
+    "before": "    private var active = false",
+    "after": "    private var active = false\n    private var warmModel: ModelContainer?\n    private var idleEviction: Task<Void, Never>?\n    private var warmGeneration = UUID()\n\n    private func discardWarmModel() {\n        idleEviction?.cancel()\n        idleEviction = nil\n        warmModel = nil\n        warmGeneration = UUID()\n    }\n\n    private func scheduleIdleEviction() {\n        idleEviction?.cancel()\n        let generation = UUID()\n        warmGeneration = generation\n        idleEviction = Task { [weak self] in\n            do { try await Task.sleep(nanoseconds: 45_000_000_000) } catch { return }\n            await self?.evictIfIdle(generation)\n        }\n    }\n\n    private func evictIfIdle(_ generation: UUID) {\n        guard !active, warmGeneration == generation else { return }\n        discardWarmModel()\n    }"
+  },
+  {
+    "path": "Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenEngine.swift",
+    "before": "        guard !active else { throw QwenFailure.busy }\n        active = true\n        defer { active = false }\n        var folder = try root",
+    "after": "        guard !active else { throw QwenFailure.busy }\n        discardWarmModel()\n        active = true\n        defer { active = false }\n        var folder = try root"
+  },
+  {
+    "path": "Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenEngine.swift",
+    "before": "    public func remove() throws {\n        guard !active else { throw QwenFailure.busy }\n        for name",
+    "after": "    public func remove() throws {\n        guard !active else { throw QwenFailure.busy }\n        discardWarmModel()\n        for name"
+  },
+  {
+    "path": "Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenEngine.swift",
+    "before": "        guard Self.eligibleDevice, Self.thermallySafe else { throw QwenFailure.unsupported }\n        guard !active else { throw QwenFailure.busy }\n        guard prompt.utf8.count <= 12_000 else { throw QwenFailure.prompt }\n        active = true\n        defer { active = false }\n        let dir = try directory(\"installed\")\n        guard isInstalled() else { throw QwenFailure.notInstalled }\n        let m = try receipt(dir)\n        guard try filesMatch(dir, m, hash: true) else { throw QwenFailure.integrity }\n        try Task.checkCancellation()\n        guard Self.thermallySafe else { throw QwenFailure.unsupported }\n        // This overload accepts only a local directory and local tokenizer; no Downloader is supplied.\n        let model = try await LLMModelFactory.shared.loadContainer(from: dir, using: LocalTokenizerLoader())",
+    "after": "        guard !active else { throw QwenFailure.busy }\n        guard Self.eligibleDevice, Self.thermallySafe else {\n            discardWarmModel()\n            throw QwenFailure.unsupported\n        }\n        guard prompt.utf8.count <= 12_000 else { throw QwenFailure.prompt }\n        idleEviction?.cancel()\n        active = true\n        var completed = false\n        defer {\n            active = false\n            if completed && Self.thermallySafe && !ProcessInfo.processInfo.isLowPowerModeEnabled {\n                scheduleIdleEviction()\n            } else {\n                discardWarmModel()\n            }\n        }\n        let dir = try directory(\"installed\")\n        guard isInstalled() else { throw QwenFailure.notInstalled }\n        let m = try receipt(dir)\n        // Preserve the complete integrity check even when reusing the in-memory container.\n        guard try filesMatch(dir, m, hash: true) else { throw QwenFailure.integrity }\n        try Task.checkCancellation()\n        guard Self.thermallySafe else { throw QwenFailure.unsupported }\n        if ProcessInfo.processInfo.isLowPowerModeEnabled { discardWarmModel() }\n        let model: ModelContainer\n        if let cached = warmModel {\n            model = cached\n        } else {\n            // Only the local directory and tokenizer are supplied; no downloader.\n            model = try await LLMModelFactory.shared.loadContainer(from: dir, using: LocalTokenizerLoader())\n            try Task.checkCancellation()\n            if !ProcessInfo.processInfo.isLowPowerModeEnabled { warmModel = model }\n        }"
+  },
+  {
+    "path": "Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenEngine.swift",
+    "before": "        let answer = try await chat.respond(to: prompt)\n        try Task.checkCancellation()\n        return answer",
+    "after": "        let answer = try await chat.respond(to: prompt)\n        try Task.checkCancellation()\n        completed = true\n        return answer"
+  },
+  {
+    "path": "Sources/AutomaticLocalAIQueue.swift",
+    "before": "import Foundation",
+    "after": "import Foundation\nimport CryptoKit"
+  },
+  {
+    "path": "Sources/AutomaticLocalAIQueue.swift",
+    "before": "    private var occupied = false",
+    "after": "    private var occupied = false\n\n    private struct CacheInput: Encodable {\n        let provider: String\n        let question: String\n        let facts: [LocalAIFact]\n    }\n    private struct CacheEntry {\n        let raw: String\n        let inserted: TimeInterval\n    }\n    private var cache: [String: CacheEntry] = [:]\n    private let cacheLifetime: TimeInterval = 120\n    private let cacheLimit = 16\n\n    // Only a digest and a validated ID array live in memory. No chart text or disk cache.\n    func select(provider: any LocalAIProvider, question: String, facts: [LocalAIFact]) async throws -> String {\n        try Task.checkCancellation()\n        let now = ProcessInfo.processInfo.systemUptime\n        cache = cache.filter { now - $0.value.inserted < cacheLifetime }\n        let encoder = JSONEncoder()\n        encoder.outputFormatting = [.sortedKeys]\n        let bytes = try encoder.encode(CacheInput(provider: provider.displayName, question: question, facts: facts))\n        let key = SHA256.hash(data: bytes).map { String(format: \"%02x\", $0) }.joined()\n        if provider.isAvailable, let hit = cache[key],\n           LocalAISelection.validate(hit.raw, facts: facts) != nil { return hit.raw }\n        let raw = try await provider.select(question: question, facts: facts)\n        try Task.checkCancellation()\n        if LocalAISelection.validate(raw, facts: facts) != nil {\n            if cache.count >= cacheLimit, let oldest = cache.min(by: { $0.value.inserted < $1.value.inserted }) {\n                cache.removeValue(forKey: oldest.key)\n            }\n            cache[key] = CacheEntry(raw: raw, inserted: ProcessInfo.processInfo.systemUptime)\n        }\n        return raw\n    }"
+  },
+  {
+    "path": "Sources/AutoModuleAIPanel.swift",
+    "before": "let raw = try await provider.select(question: question, facts: boundedFacts)",
+    "after": "let raw = try await AutomaticLocalAIQueue.shared.select(provider: provider, question: question, facts: boundedFacts)"
+  },
+  {
+    "path": "Sources/AutoTopicAIPanel.swift",
+    "before": "let raw = try await provider.select(question: question, facts: boundedFacts)",
+    "after": "let raw = try await AutomaticLocalAIQueue.shared.select(provider: provider, question: question, facts: boundedFacts)"
+  }
+]

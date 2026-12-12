@@ -20,7 +20,7 @@ for token in ["controller.enabled && automatic","phase == .active","request == c
     assert token in s,token
 for token in ["URLSession","LocalAIHistory(",".install(",".submit(","ForecastStore"]:
     assert token not in s,token
-for path in ["Sources/LocalAIContracts.swift","Sources/AskModule.swift","Sources/QwenModelPanel.swift","Packages/KanyuQwenKit/Sources/KanyuQwenKit/QwenEngine.swift",".github/workflows/build.yml"]:
+for path in ["Sources/LocalAIContracts.swift","Sources/AskModule.swift","Sources/QwenModelPanel.swift",".github/workflows/build.yml"]:
     assert (root/path).read_bytes()==old(path),path
 print("PASS: exact module UI patch replay, prior contracts, original engines and AI privacy guards; static only")
 
@@ -34,3 +34,5 @@ queue=(root/"Sources/AutomaticLocalAIQueue.swift").read_text()
 for token in ["while occupied","Task.checkCancellation()","prompt.utf8.count <= 8000","facts.prefix(32)"]:
     assert token in queue,token
 print("PASS: shared automatic inference scheduling and bounded original-fact inputs; static only")
+
+# Qwen runtime change is verified separately by exact patch replay.
