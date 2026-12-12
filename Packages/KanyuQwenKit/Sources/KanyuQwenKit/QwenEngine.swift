@@ -1,0 +1,217 @@
+import Foundation
+import CryptoKit
+import MLXLLM
+import MLXLMCommon
+import Tokenizers
+
+// No implicit network access from generation. Only a user-initiated install calls the public model host.
+private final class ModelRedirectGuard: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+    static func allowed(_ url: URL?) -> Bool {
+        guard let u = url, u.scheme == "https", u.user == nil, u.password == nil,
+              u.port == nil || u.port == 443, let h = u.host?.lowercased() else { return false }
+        return h == "huggingface.co" || h.hasSuffix(".huggingface.co") || h == "hf.co" || h.hasSuffix(".hf.co")
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+                    completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(Self.allowed(request.url) && request.httpMethod == "GET" ? request : nil)
+    }
+}
+
+private struct LocalTokenizer: MLXLMCommon.Tokenizer {
+    let upstream: any Tokenizers.Tokenizer
+    func encode(text: String, addSpecialTokens: Bool) -> [Int] { upstream.encode(text: text, addSpecialTokens: addSpecialTokens) }
+    func decode(tokenIds: [Int], skipSpecialTokens: Bool) -> String { upstream.decode(tokens: tokenIds, skipSpecialTokens: skipSpecialTokens) }
+    func convertTokenToId(_ token: String) -> Int? { upstream.convertTokenToId(token) }
+    func convertIdToToken(_ id: Int) -> String? { upstream.convertIdToToken(id) }
+    var bosToken: String? { upstream.bosToken }
+    var eosToken: String? { upstream.eosToken }
+    var unknownToken: String? { upstream.unknownToken }
+    func applyChatTemplate(messages: [[String: any Sendable]], tools: [[String: any Sendable]]?,
+                           additionalContext: [String: any Sendable]?) throws -> [Int] {
+        guard tools == nil || tools?.isEmpty == true else { throw QwenFailure.prompt }
+        let tokens = try upstream.applyChatTemplate(messages: messages, tools: nil, additionalContext: additionalContext)
+        guard tokens.count <= 4096 else { throw QwenFailure.prompt }
+        return tokens
+    }
+}
+
+private struct LocalTokenizerLoader: MLXLMCommon.TokenizerLoader {
+    func load(from directory: URL) async throws -> any MLXLMCommon.Tokenizer {
+        LocalTokenizer(upstream: try await AutoTokenizer.from(modelFolder: directory))
+    }
+}
+
+public actor QwenEngine {
+    public static let shared = QwenEngine()
+    public static let title = "Qwen3.5-2B · 4-bit"
+    public static let expectedWeightBytes: Int64 = QwenManifest.weightBytes
+    private let fm = FileManager.default
+    private var active = false
+
+    public nonisolated static var eligibleDevice: Bool {
+        #if os(iOS) && !targetEnvironment(simulator)
+        return ProcessInfo.processInfo.physicalMemory >= 6_000_000_000
+        #else
+        return false
+        #endif
+    }
+    private nonisolated static var thermallySafe: Bool {
+        let s = ProcessInfo.processInfo.thermalState
+        return s != .serious && s != .critical
+    }
+
+    private var root: URL {
+        get throws { try fm.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                               appropriateFor: nil, create: true).appendingPathComponent("KanyuQwen", isDirectory: true) }
+    }
+    private func directory(_ name: String) throws -> URL { try root.appendingPathComponent(name, isDirectory: true) }
+    private func ensureDirectory(_ url: URL) throws {
+        if !fm.fileExists(atPath: url.path) { try fm.createDirectory(at: url, withIntermediateDirectories: true) }
+        let v = try url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard v.isDirectory == true, v.isSymbolicLink != true else { throw QwenFailure.unsafeDirectory }
+    }
+    private func receipt(_ dir: URL) throws -> QwenManifest {
+        let p = dir.appendingPathComponent(QwenManifest.receiptName)
+        let attrs = try p.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        guard attrs.isRegularFile == true, attrs.isSymbolicLink != true,
+              let size = attrs.fileSize, size > 0, size <= 2_000_000 else { throw QwenFailure.integrity }
+        let m = try JSONDecoder().decode(QwenManifest.self, from: Data(contentsOf: p))
+        try m.validate()
+        return m
+    }
+
+    public func isInstalled() -> Bool {
+        do {
+            let dir = try directory("installed")
+            let v = try dir.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+            guard v.isDirectory == true, v.isSymbolicLink != true else { return false }
+            let m = try receipt(dir)
+            return try filesMatch(dir, m, hash: false)
+        } catch { return false }
+    }
+
+    private func matches(_ url: URL, _ e: QwenManifest.Entry, hash: Bool) throws -> Bool {
+        try Task.checkCancellation()
+        let a = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        guard a.isRegularFile == true, a.isSymbolicLink != true, a.fileSize.map(Int64.init) == e.size else { return false }
+        if !hash { return true }
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var sha = SHA256(), git = Insecure.SHA1()
+        if e.algorithm == "git-sha1" { git.update(data: Data("blob \(e.size)\0".utf8)) }
+        var read: Int64 = 0
+        while let chunk = try handle.read(upToCount: 1_048_576), !chunk.isEmpty {
+            try Task.checkCancellation()
+            read += Int64(chunk.count)
+            guard read <= e.size else { return false }
+            if e.algorithm == "sha256" { sha.update(data: chunk) } else { git.update(data: chunk) }
+        }
+        let digest = e.algorithm == "sha256" ? sha.finalize().map { String(format: "%02x", $0) }.joined()
+                                             : git.finalize().map { String(format: "%02x", $0) }.joined()
+        return read == e.size && digest == e.digest
+    }
+
+    private func filesMatch(_ dir: URL, _ m: QwenManifest, hash: Bool) throws -> Bool {
+        let names = Set(try fm.contentsOfDirectory(atPath: dir.path))
+        guard names == QwenManifest.required.union([QwenManifest.receiptName]) else { return false }
+        for e in m.files where try !matches(dir.appendingPathComponent(e.name), e, hash: hash) { return false }
+        return true
+    }
+
+    public func install(progress: @escaping @Sendable (Int64, Int64, String) -> Void) async throws {
+        guard Self.eligibleDevice, Self.thermallySafe else { throw QwenFailure.unsupported }
+        guard !active else { throw QwenFailure.busy }
+        active = true
+        defer { active = false }
+        var folder = try root
+        try ensureDirectory(folder)
+        var attrs = URLResourceValues(); attrs.isExcludedFromBackup = true
+        try folder.setResourceValues(attrs)
+        let installed = try directory("installed"), stage = try directory("staging")
+        guard !fm.fileExists(atPath: installed.path) else { throw QwenFailure.alreadyInstalled }
+        try ensureDirectory(stage)
+        let config = URLSessionConfiguration.ephemeral
+        config.allowsCellularAccess = false
+        config.allowsExpensiveNetworkAccess = false
+        config.httpShouldSetCookies = false
+        config.urlCredentialStorage = nil
+        config.urlCache = nil
+        config.timeoutIntervalForResource = 3600
+        let session = URLSession(configuration: config, delegate: ModelRedirectGuard(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
+        let base = "https://huggingface.co/"
+        let metaURL = URL(string: base + "api/models/" + QwenManifest.model + "/revision/" + QwenManifest.revision + "?blobs=true")!
+        progress(0, 0, "核对固定版本清单")
+        let (bytes, metaResponse) = try await session.bytes(from: metaURL)
+        guard let http = metaResponse as? HTTPURLResponse, http.statusCode == 200, http.url?.host == "huggingface.co" else { throw QwenFailure.network }
+        var data = Data()
+        for try await byte in bytes {
+            try Task.checkCancellation()
+            guard data.count < 2_000_000 else { throw QwenFailure.metadata }
+            data.append(byte)
+        }
+        let m = try QwenManifest.parse(data)
+        let allowed = QwenManifest.required.union([QwenManifest.receiptName])
+        guard Set(try fm.contentsOfDirectory(atPath: stage.path)).isSubset(of: allowed) else { throw QwenFailure.unsafeDirectory }
+        var verified: Int64 = 0
+        for e in m.files {
+            try Task.checkCancellation()
+            let target = stage.appendingPathComponent(e.name)
+            if fm.fileExists(atPath: target.path) {
+                if try matches(target, e, hash: true) { verified += e.size; progress(verified, m.totalBytes, "已校验 " + e.name); continue }
+                let v = try target.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+                guard v.isRegularFile == true, v.isSymbolicLink != true else { throw QwenFailure.unsafeDirectory }
+                try fm.removeItem(at: target)
+            }
+            let free = try folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage
+            guard let free, free > e.size + 500_000_000 else { throw QwenFailure.space }
+            progress(verified, m.totalBytes, "正在下载 " + e.name)
+            let url = URL(string: base + QwenManifest.model + "/resolve/" + QwenManifest.revision + "/" + e.name)!
+            let (temp, response) = try await session.download(from: url)
+            defer { try? fm.removeItem(at: temp) }
+            try Task.checkCancellation()
+            guard let h = response as? HTTPURLResponse, h.statusCode == 200, ModelRedirectGuard.allowed(h.url),
+                  try matches(temp, e, hash: true) else { throw QwenFailure.integrity }
+            try fm.moveItem(at: temp, to: target)
+            verified += e.size
+            progress(verified, m.totalBytes, "已校验 " + e.name)
+        }
+        try JSONEncoder().encode(m).write(to: stage.appendingPathComponent(QwenManifest.receiptName), options: .atomic)
+        guard try filesMatch(stage, m, hash: false) else { throw QwenFailure.integrity }
+        try Task.checkCancellation()
+        try fm.moveItem(at: stage, to: installed)
+        progress(m.totalBytes, m.totalBytes, "文件已安装")
+    }
+
+    public func remove() throws {
+        guard !active else { throw QwenFailure.busy }
+        for name in ["installed", "staging"] {
+            let p = try directory(name)
+            if fm.fileExists(atPath: p.path) { try fm.removeItem(at: p) }
+        }
+    }
+
+    public func select(prompt: String) async throws -> String {
+        guard Self.eligibleDevice, Self.thermallySafe else { throw QwenFailure.unsupported }
+        guard !active else { throw QwenFailure.busy }
+        guard prompt.utf8.count <= 12_000 else { throw QwenFailure.prompt }
+        active = true
+        defer { active = false }
+        let dir = try directory("installed")
+        guard isInstalled() else { throw QwenFailure.notInstalled }
+        let m = try receipt(dir)
+        guard try filesMatch(dir, m, hash: true) else { throw QwenFailure.integrity }
+        try Task.checkCancellation()
+        guard Self.thermallySafe else { throw QwenFailure.unsupported }
+        // This overload accepts only a local directory and local tokenizer; no Downloader is supplied.
+        let model = try await LLMModelFactory.shared.loadContainer(from: dir, using: LocalTokenizerLoader())
+        try Task.checkCancellation()
+        let chat = ChatSession(model, instructions: "只返回原始事实ID的JSON数组，不调用工具。",
+                               generateParameters: .init(maxTokens: 96, maxKVSize: 4096, temperature: 0),
+                               additionalContext: ["enable_thinking": false])
+        let answer = try await chat.respond(to: prompt)
+        try Task.checkCancellation()
+        return answer
+    }
+}

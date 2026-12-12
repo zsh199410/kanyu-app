@@ -1294,5 +1294,65 @@
     "before": "@ViewBuilder\nfunc toolDestination(for item: ToolItem, person: Person, chart: BaziChart) -> some View {",
     "after": "@MainActor\n@ViewBuilder\nfunc toolDestination(for item: ToolItem, person: Person, chart: BaziChart) -> some View {",
     "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "import SwiftUI\nimport Foundation\n",
+    "after": "import SwiftUI\nimport Foundation\nimport KanyuQwenKit\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "source = \"Apple 端侧模型筛选 · 事实原文\"",
+    "after": "source = provider.displayName + \" · 端侧筛选 · 事实原文\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "    @State private var input = LocalFactInput()\n",
+    "after": "    @State private var input = LocalFactInput()\n    @StateObject private var qwen = QwenModelState.shared\n    @AppStorage(\"kanyu.localai.useQwen\") private var useQwen = false\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                    Text(\"仅使用设备上的 Apple 模型；不向旧问答服务器上传问题或人物资料。Qwen 尚未接入，当前没有云模型或自动模型下载。\")",
+    "after": "                    Picker(\"端侧模型\", selection: $useQwen) {\n                        Text(\"Apple Intelligence\").tag(false)\n                        Text(\"Qwen 本地\").tag(true)\n                    }.pickerStyle(.segmented).disabled(controller.busy || qwen.working)\n                    Text(\"所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。\")\n                        .font(.caption).foregroundStyle(Ky.sub)\n                    QwenModelPanel(model: qwen, inferenceBusy: controller.busy)\n                    Text(\"仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                        controller.submit(peopleStore: peopleStore, input: input)",
+    "after": "                        if useQwen {\n                            controller.submit(peopleStore: peopleStore, input: input, provider: QwenLocalProvider())\n                        } else {\n                            controller.submit(peopleStore: peopleStore, input: input)\n                        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "        .onAppear { controller.reconcile(peopleStore.people) }",
+    "after": "        .onAppear { controller.reconcile(peopleStore.people) }\n        .task { await qwen.refresh() }\n        .onChange(of: useQwen) { _, _ in controller.inputsChanged() }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "        .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel() } }\n        .onDisappear { controller.cancel() }",
+    "after": "        .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel(); qwen.cancel() } }\n        .onDisappear { controller.cancel(); qwen.cancel() }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ToolHelpModule.swift",
+    "before": "Qwen 仍未接入；当前只筛选既有原生字段，不作自由断语。",
+    "after": "Qwen 为主动下载、完整校验后使用的本地试点；不可用时只展示原生盘面，不作自由断语。",
+    "count": 1
+  },
+  {
+    "path": "project.yml",
+    "before": "  KanyuPilotKit:\n    path: Packages/KanyuPilotKit\n",
+    "after": "  KanyuPilotKit:\n    path: Packages/KanyuPilotKit\n  KanyuQwenKit:\n    path: Packages/KanyuQwenKit\n",
+    "count": 1
+  },
+  {
+    "path": "project.yml",
+    "before": "      - package: KanyuPilotKit\n      - package: ZIPFoundation",
+    "after": "      - package: KanyuPilotKit\n      - package: KanyuQwenKit\n      - package: ZIPFoundation",
+    "count": 1
   }
 ]
