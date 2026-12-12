@@ -15,8 +15,8 @@ jobs:
           fetch-depth: 0
       - name: Exact scope and narrative contract
         run: |
-          git diff --check cf42c0dac75a531f2a5038d7dae347b735de82b1 HEAD
-          python3 docs/gpt-647/verify_floor_measure_followup.py
+          git diff --check a25f2e4520cbd2e8b005a43d38ef74dcb163cd1b HEAD
+          python3 docs/gpt-647/verify_professional_navigation.py
           mkdir -p build
           swiftc Sources/LocalAIContracts.swift Sources/ProfessionalNarrativeContract.swift docs/gpt-647/ProfessionalNarrativeSmoke.swift -o build/narrative-smoke
           build/narrative-smoke
@@ -33,7 +33,7 @@ jobs:
           brew install xcodegen
           xcodegen generate
           DEST=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for v in d.values() for x in v if 'iPhone' in x.get('name','') and x.get('isAvailable',True)))")
-          xcodebuild test -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/FollowupDD -clonedSourcePackagesDirPath build/SourcePackages -only-testing:KanyuTests/ProfessionalReportImageTests -only-testing:KanyuTests/ThreeScopeNativeAuditTests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/narrative-followup.log
+          xcodebuild test -project Kanyu.xcodeproj -scheme Kanyu -destination "platform=iOS Simulator,id=$DEST" -derivedDataPath build/FollowupDD -clonedSourcePackagesDirPath build/SourcePackages -only-testing:KanyuTests/ProfessionalReportImageTests -only-testing:KanyuTests/ThreeScopeNativeAuditTests -only-testing:KanyuUITests/ProfessionalNavigationTests CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build/narrative-followup.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

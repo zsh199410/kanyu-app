@@ -10,6 +10,14 @@ private struct ProfessionalFactsView: View {
     let receipt: String
     let facts: [LocalAIFact]
     var ownerID: UUID? = nil
+    @State private var query = ""
+    @State private var showReceipt = false
+
+    private var visibleFacts: [LocalAIFact] {
+        let keyword = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !keyword.isEmpty else { return facts }
+        return facts.filter { $0.title.localizedStandardContains(keyword) || $0.value.localizedStandardContains(keyword) }
+    }
 
     private var report: String {
         ([title, receipt, "以下为原生计算资料与传统规则记录，不代表经过科学验证的预测。"] +
@@ -18,8 +26,24 @@ private struct ProfessionalFactsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(receipt).font(.footnote).foregroundStyle(Ky.sub)
-            ForEach(facts) { fact in
+            DisclosureGroup("计算口径与来源", isExpanded: $showReceipt) {
+                Text(receipt).font(.footnote).foregroundStyle(Ky.sub).textSelection(.enabled)
+            }.tint(Ky.qingdai).kyCard()
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("原生资料").font(.headline)
+                    Spacer()
+                    Text("\(visibleFacts.count)/\(facts.count) 条").font(.caption).foregroundStyle(Ky.sub)
+                }
+                TextField("查找资料标题或正文", text: $query)
+                    .textFieldStyle(.roundedBorder).accessibilityIdentifier("professional.fact.search")
+                Text("搜索只影响当前列表，不改变 AI 输入或完整报告。")
+                    .font(.caption2).foregroundStyle(Ky.sub)
+            }.kyCard()
+            if visibleFacts.isEmpty {
+                Text("没有匹配资料，可清空检索词。").font(.footnote).foregroundStyle(Ky.sub)
+            }
+            ForEach(visibleFacts) { fact in
                 VStack(alignment: .leading, spacing: 4) {
                     Text(fact.title).font(.subheadline.weight(.semibold))
                     Text(fact.value).font(.footnote).textSelection(.enabled)
@@ -49,26 +73,52 @@ struct ProfessionalWorkbenchView: View {
                 Text("五大专业工作台").font(KanyuV6.Typography.pageTitle)
                 Text("独立证据模块与原生排盘联动，保留原算法、计算口径及资料来源。")
                     .font(.footnote).foregroundStyle(Ky.sub)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("当前命主").font(.caption).foregroundStyle(Ky.sub)
+                    if let person = peopleStore.currentPerson {
+                        Text(person.name.isEmpty ? "未命名命主" : person.name)
+                            .font(KanyuV6.Typography.cardTitle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text("尚未选择命主").font(.headline)
+                    }
+                    NavigationLink("选择或管理命主") { PeopleView() }
+                        .buttonStyle(.bordered).frame(minHeight: KyV6.minTapTarget)
+                    Text("八字和紫微使用当前人物；奇门按事项时间，堪舆按坐向。")
+                        .font(.caption).foregroundStyle(Ky.sub)
+                }.kyCard()
+                Text("本命专业分析").font(.headline).foregroundStyle(Ky.ink)
                 if let person = peopleStore.currentPerson {
-                    Text("当前命主：" + person.name).font(.headline).kyCard()
                     NavigationLink { ProfessionalNatalView(person: person, mode: .bazi) } label: {
-                        Label("八字 Pro · 十神显藏与地支关系", systemImage: "list.bullet.rectangle")
-                    }.buttonStyle(.bordered)
+                        ProfessionalNavigationCard(title: "八字 Pro", subtitle: "十神显藏、格局与五行依据", symbol: "list.bullet.rectangle")
+                    }.buttonStyle(.plain).accessibilityIdentifier("professional.bazi")
                     NavigationLink { ProfessionalNatalView(person: person, mode: .ziwei) } label: {
-                        Label("紫微 Pro · 三方四正与飞化", systemImage: "moon.stars")
-                    }.buttonStyle(.bordered)
+                        ProfessionalNavigationCard(title: "紫微 Pro", subtitle: "三方四正、四化与多层限运", symbol: "moon.stars")
+                    }.buttonStyle(.plain).accessibilityIdentifier("professional.ziwei")
                 } else {
-                    NavigationLink("选择命主") { PeopleView() }.buttonStyle(.bordered)
+                    Text("选择人物后可进入八字、紫微专业分析。")
+                        .font(.footnote).foregroundStyle(Ky.sub).kyCard()
                 }
+                Text("事项与空间").font(.headline).foregroundStyle(Ky.ink)
                 NavigationLink { ProfessionalQimenView() } label: {
-                    Label("奇门 Pro · 双时局对照", systemImage: "square.grid.3x3")
-                }.buttonStyle(.bordered)
+                    ProfessionalNavigationCard(title: "奇门 Pro", subtitle: "七类事项、双时局对照", symbol: "square.grid.3x3")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.qimen")
                 NavigationLink { ProfessionalSiteView() } label: {
-                    Label("堪舆 Pro · 手选坐向及四层飞星", systemImage: "location.north.line")
-                }.buttonStyle(.bordered)
+                    ProfessionalNavigationCard(title: "堪舆 Pro", subtitle: "罗盘、案件测点、户型与飞星", symbol: "location.north.line")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.site")
                 NavigationLink { ZejiView() } label: {
-                    Label("择吉 Pro · 原生筛选与日期对照", systemImage: "calendar")
-                }.buttonStyle(.bordered)
+                    ProfessionalNavigationCard(title: "择吉 Pro", subtitle: "原生筛选、多条件日期对照", symbol: "calendar")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.date")
+                Text("联合研读与资料").font(.headline).foregroundStyle(Ky.ink)
+                NavigationLink { ThreeScopeWorkbench() } label: {
+                    ProfessionalNavigationCard(title: "三术联合工作台", subtitle: "本命与事项分层、五主题联合证据", symbol: "circle.hexagongrid")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.three")
+                NavigationLink { LocalClassicsResearchView() } label: {
+                    ProfessionalNavigationCard(title: "离线古籍智库", subtitle: "原文、出处与校勘检索", symbol: "books.vertical")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.classics")
+                NavigationLink { EvidenceReportArchiveView() } label: {
+                    ProfessionalNavigationCard(title: "资料报告归档", subtitle: "查看已主动保存的 PDF 资料", symbol: "doc.text")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.archive")
             }.padding(16)
         }.background(Ky.bg)
         .navigationTitle("专业工作台").navigationBarTitleDisplayMode(.inline)
