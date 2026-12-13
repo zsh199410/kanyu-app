@@ -14,6 +14,16 @@ struct ClassicEvidenceEntry: Equatable, Identifiable, Sendable {
 }
 
 enum ClassicRetrievalIndex {
+    private static let cacheLock = NSLock()
+    private static var fieldCache: [String: [String]] = [:]
+    private static func normalizedFields(_ entry: ClassicEvidenceEntry) -> [String] {
+        cacheLock.lock(); defer { cacheLock.unlock() }
+        if let hit = fieldCache[entry.id] { return hit }
+        let fields = [entry.original, entry.chapter, entry.book, entry.paraphrase, entry.note].map(normalized)
+        if fieldCache.count >= 512 { fieldCache.removeAll() }
+        fieldCache[entry.id] = fields
+        return fields
+    }
     static let synonyms: [String: [String]] = [
         "调候": ["寒暖", "燥湿", "冬夏"],
         "格局": ["成格", "破格", "月令"],
@@ -34,10 +44,9 @@ enum ClassicRetrievalIndex {
             .components(separatedBy: CharacterSet.whitespacesAndNewlines
                 .union(.punctuationCharacters).union(.symbols))
             .filter { !$0.isEmpty })
-        let fields: [(String, String)] = [("原文", entry.original), ("篇名", entry.chapter),
-            ("书名", entry.book), ("白话", entry.paraphrase), ("校勘", entry.note)]
-        return fields.compactMap { name, value in
-            terms.contains { normalized(value).contains($0) } ? name : nil
+        let names = ["原文", "篇名", "书名", "白话", "校勘"]
+        return zip(names, normalizedFields(entry)).compactMap { name, value in
+            terms.contains { value.contains($0) } ? name : nil
         }
     }
     private static func normalized(_ value: String) -> String {
@@ -54,11 +63,8 @@ enum ClassicRetrievalIndex {
         let phrase = terms.count == 1 ? terms[0] : normalized(query).trimmingCharacters(in: .whitespacesAndNewlines)
         var ranked: [(entry: ClassicEvidenceEntry, score: Int)] = []
         for entry in entries {
-            let original = normalized(entry.original)
-            let chapter = normalized(entry.chapter)
-            let book = normalized(entry.book)
-            let paraphrase = normalized(entry.paraphrase)
-            let note = normalized(entry.note)
+            let f = normalizedFields(entry)
+            let original = f[0], chapter = f[1], book = f[2], paraphrase = f[3], note = f[4]
             var score = original.contains(phrase) ? 30 : 0
             var allMatched = true
             for term in terms {
