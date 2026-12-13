@@ -50,6 +50,8 @@ struct LocalAIControlCenter: View {
                     if !notice.isEmpty { Text(notice).font(.caption).foregroundStyle(Ky.sub) }
                     Text("不会自动下载权重、上传命盘或写入自动问答历史。")
                         .font(.caption).foregroundStyle(Ky.sub)
+                    Text("大白话：排盘、古籍检索、AI 解读都在本机完成，不出网；只有你手动点下载模型时才联网。Qwen 模型为开源权重（Apache-2.0 许可证），下载后存本机，可随时删除释放空间；Apple Intelligence 为系统端侧能力，不可用时明示不可用，不假装可用、不静默转云端。")
+                        .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
             }.padding(16).padding(.bottom, 60)
         }
