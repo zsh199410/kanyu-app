@@ -44,6 +44,14 @@ enum BackupExportArchive {
         let destination = root.appendingPathComponent("Kanyu-Restore-\(UUID().uuidString)", isDirectory: true)
         do {
             try fm.unzipItem(at: archive, to: destination)
+            let base = destination.standardizedFileURL.path
+            if let walker = fm.enumerator(at: destination, includingPropertiesForKeys: nil) {
+                for case let url as URL in walker {
+                    guard url.standardizedFileURL.path.hasPrefix(base + "/") else {
+                        throw Failure.unsafePayload
+                    }
+                }
+            }
             return destination
         } catch {
             try? fm.removeItem(at: destination)
