@@ -79,6 +79,9 @@ struct LocalClassicsResearchView: View {
                                 Text(entry.book + " · " + entry.chapter).font(.headline)
                                 Text(entry.source + " · 第\(entry.lineNumber)句").font(.caption).foregroundStyle(Ky.sub)
                                 Text(entry.original).font(.body).textSelection(.enabled)
+                                Text("命中字段：" + ClassicRetrievalIndex.hitFields(submitted, entry: entry).joined(separator: "、")
+                                    + "（含同义扩展词；只查库内原文，未收录不补造）")
+                                    .font(.caption).foregroundStyle(Ky.sub)
                                 DisclosureGroup("既有白话与校勘") {
                                     VStack(alignment: .leading, spacing: 6) {
                                         Text(entry.paraphrase).font(.footnote)
