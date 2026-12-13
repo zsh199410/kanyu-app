@@ -39,4 +39,21 @@ enum ProfessionalDateFilter {
         if weekend && ![1, 7].contains(cal.component(.weekday, from: date)) { return false }
         return true
     }
+    static func explain(date: Date, nativeSpecial: Bool, yi: [String], ji: [String], event: String,
+                        secondary: String, weekend: Bool, special: Bool, avoidJi: Bool) -> [String] {
+        var lines: [String] = []
+        lines.append("主事项「" + event + "」：" + (yi.contains(event) ? "在当日宜" : "不在当日宜（排除）"))
+        if avoidJi { lines.append("事项忌排除：" + (ji.contains(event) ? "主事项同时列入忌（排除）" : "主事项未列入忌")) }
+        if special { lines.append("原生专属标记：" + (nativeSpecial ? "有" : "无（排除）")) }
+        if !secondary.isEmpty {
+            lines.append("兼办「" + secondary + "」：" + (yi.contains(secondary) && !ji.contains(secondary)
+                ? "同日宜且不忌" : "未同日宜或列入忌（排除）"))
+        }
+        if weekend {
+            var cal = Calendar(identifier: .gregorian)
+            cal.timeZone = TimeZone(secondsFromGMT: 28800)!
+            lines.append("周末条件：" + ([1, 7].contains(cal.component(.weekday, from: date)) ? "是周末" : "非周末（排除）"))
+        }
+        return lines
+    }
 }
