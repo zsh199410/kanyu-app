@@ -48,6 +48,20 @@ enum ProfessionalNarrativeContract {
         guard !draft.evidenceIDs.isEmpty,
               !text.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
               !text.contains("://") else { return nil }
+        let cited = facts.filter { draft.evidenceIDs.contains($0.id) }
+            .map { $0.title + $0.value }.joined()
+        let stems = "甲乙丙丁戊己庚辛壬癸", branches = "子丑寅卯辰巳午未申酉戌亥"
+        let chars = Array(text)
+        for i in chars.indices.dropLast() where stems.contains(chars[i]) && branches.contains(chars[i + 1]) {
+            guard cited.contains(String([chars[i], chars[i + 1]])) else { return nil }
+        }
+        var digits = ""
+        for ch in text + " " {
+            if ch.isNumber { digits.append(ch) } else {
+                if !digits.isEmpty && !cited.contains(digits) { return nil }
+                digits = ""
+            }
+        }
         return Draft(text: text, evidenceIDs: draft.evidenceIDs)
     }
 }
