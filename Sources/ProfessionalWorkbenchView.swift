@@ -469,8 +469,17 @@ struct ProfessionalDateComparisonView: View {
                         event: context.snapshot.event, owner: context.snapshot.owner, receipt: context.snapshot.receipt) {
                         ProfessionalFactsView(title: "择吉日期对照资料",
                             receipt: context.snapshot.receipt + " · " + context.snapshot.event + " · " + filterReceipt,
-                            facts: selected.map { row in LocalAIFact(id: row.id, title: row.id,
-                                value: row.yi + "\n" + row.ji + "\n原生专属标记：" + (row.nativeSpecial ? "是" : "否")) },
+                            facts: selected.map { row in
+                            let info = AlmanacLunarCache.dayInfo(for: row.date)
+                            let why = ProfessionalDateFilter.explain(date: row.date, nativeSpecial: row.nativeSpecial,
+                                yi: info.dayYi, ji: info.dayJi, event: context.snapshot.event,
+                                secondary: secondary, weekend: weekend, special: special, avoidJi: avoidJi)
+                            return LocalAIFact(id: row.id, title: row.id,
+                                    value: "大白话：先看这天宜忌原文，再看每个筛选条件为何命中；条件全过才入选，不替人取舍。\n"
+                                    + row.yi + "\n" + row.ji + "\n原生专属标记：" + (row.nativeSpecial ? "是" : "否")
+                                    + "\n\n" + why.joined(separator: "\n"))
+                        } + [LocalAIFact(id: "multi_person_note", title: "多命主冲突核查",
+                            value: "本次快照仅含当前命主的原生专属标记，其他命主的宜忌/冲煞不在快照数据内，未做多人对照，不补造；需多人同看时逐人重新筛选对照。")],
                             ownerID: context.snapshot.owner)
                     }
                 }
