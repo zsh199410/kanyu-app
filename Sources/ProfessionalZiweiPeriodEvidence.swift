@@ -30,6 +30,8 @@ enum ProfessionalZiweiPeriodEvidence {
             ? active[0].name + " · " + active[0].decadal.map(String.init).joined(separator: "–") + "岁"
             : "原生大限无唯一匹配，不推断"
         var rows: [LocalAIFact] = [
+            .init(id: "period_guide", title: "限运导读（大限·流年·流月）",
+                value: "大白话：大限管十年大方向，流年管这一年，流月管这个月；三层命宫落在哪、本命哪一宫被引动，逐层看。四化沿用原引擎口径（与紫微页同一套四化表），不混用其他流派结果；只列落点事实，不下吉凶断语。"),
             .init(id: "period_age", title: "限运年份及虚岁", value: "\(year) \(stem)\(ZiweiCore.DZ[branch]) · 虚岁 \(age)（原引擎公历年差口径）"),
             .init(id: "period_decade", title: "本年大限宫", value: decade),
             .init(id: "period_year", title: "流年命宫", value: chart.palaces[branch].name),
@@ -43,6 +45,21 @@ enum ProfessionalZiweiPeriodEvidence {
                 rows.append(.init(id: "period_\(prefix)_\(m.kind)", title: label + "化" + m.kind,
                                   value: m.star + " → " + target))
             }
+        }
+        if active.count == 1, let decadePalace = active.first {
+            for m in ZiweiCore.mutagens(ofStem: decadePalace.stem) {
+                let target = ZiweiCore.palaceOf(chart, star: m.star)?.name ?? "原引擎未定位"
+                rows.append(.init(id: "period_decade_\(m.kind)", title: "大限化" + m.kind,
+                                  value: decadePalace.stem + "干 · " + m.star + " → " + target))
+            }
+            let relation: String
+            if branch == decadePalace.branch { relation = "流年命宫与大限宫同宫（本命" + decadePalace.name + "）" }
+            else if abs(branch - decadePalace.branch) == 6 { relation = "流年命宫冲大限宫（流年落本命" + chart.palaces[branch].name + "，对宫为大限" + decadePalace.name + "）" }
+            else { relation = "流年命宫落本命" + chart.palaces[branch].name + "，与大限宫（本命" + decadePalace.name + "）非同宫非对冲" }
+            rows.append(.init(id: "period_overlap", title: "限运叠加（大限×流年）", value: relation))
+        } else {
+            rows.append(.init(id: "period_overlap", title: "限运叠加（大限×流年）",
+                              value: "原生大限无唯一匹配，大限四化与叠加关系不推断。"))
         }
         for b in 0..<12 {
             rows.append(.init(id: "period_map_\(b)", title: "流年宫名对照 · " + String(ZiweiCore.DZ[b]),
