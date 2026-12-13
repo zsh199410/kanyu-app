@@ -200,7 +200,7 @@ private struct ProfessionalNatalView: View {
                     Picker("地支宫位", selection: $focus) {
                         ForEach(0..<12, id: \.self) { i in Text(String(ZiweiCore.DZ[i]) + "宫").tag(i) }
                     }.onChange(of: focus) { _, _ in facts = []; rules = nil }
-                    Stepper("流年 \(periodYear)", value: $periodYear, in: 1950...2100)
+                    Stepper("流年 \(periodYear)", value: $periodYear, in: 1950...2100).accessibilityValue("\(periodYear)年")
                         .onChange(of: periodYear) { _, _ in facts = []; rules = nil }
                     Stepper("农历流月 \(periodMonth)", value: $periodMonth, in: 1...12)
                         .onChange(of: periodMonth) { _, _ in facts = []; rules = nil }
@@ -370,7 +370,7 @@ private struct ProfessionalSiteView: View {
                         Text("坐向：" + o.sit + "山" + o.face + "向")
                     }
                     Stepper("元运 \(period)", value: $period, in: 1...9)
-                    Stepper("流年 \(year)", value: $year, in: 2000...2050)
+                    Stepper("流年 \(year)", value: $year, in: 2000...2050).accessibilityValue("\(year)年")
                     Button("生成四层飞星及八宅") { calculate() }.buttonStyle(KyPrimaryButton())
                 }.kyCard()
                 if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
