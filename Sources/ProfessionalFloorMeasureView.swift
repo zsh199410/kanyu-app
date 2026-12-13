@@ -50,8 +50,14 @@ struct ProfessionalFloorMeasureView: View {
                     }
                     Button("检测矩形边界候选") { detect(normalized) }.buttonStyle(.bordered)
                     if !rectangles.isEmpty {
-                        Text("检测到 \(rectangles.count) 个视觉矩形候选；橙色边框可能是房间、家具、图框或其他图形。")
+                        Text("检测到 \(rectangles.count) 个视觉矩形候选（按面积从大到小）；橙色边框可能是房间、家具、图框或其他图形，不自动认定为房间。")
                             .font(.caption)
+                        ForEach(Array(rectangles.enumerated()), id: \.offset) { index, polygon in
+                            Text(candidateText(index: index, polygon: polygon, bitmap: normalized))
+                                .font(.caption).foregroundStyle(Ky.sub)
+                        }
+                        Text("大白话：面积占比是候选框占整张图纸的比例，长宽比看框是方是长，长边方向角只是图纸上的倾斜角度、不是房屋坐向；坐向以罗盘锁定为准，候选框须人工核对是不是房间。")
+                            .font(.caption).foregroundStyle(Ky.sub)
                         Button("清除候选边框") { rectangles = []; status = "" }.buttonStyle(.bordered)
                     }
                 }
@@ -143,7 +149,31 @@ struct ProfessionalFloorMeasureView: View {
                     P(x: Double($0.x), y: 1 - Double($0.y))
                 }
             }.filter { $0.allSatisfy(\.valid) }
+            rectangles.sort { polygonArea($0) > polygonArea($1) }
             status = rectangles.isEmpty ? "没有可靠矩形候选，可继续人工选点。" : "候选仅供人工核对，不自动认定为房间。"
         } catch { status = "本机边界候选检测失败，可继续人工选点。" }
+    }
+    private func polygonArea(_ polygon: [P]) -> Double {
+        guard polygon.count >= 3 else { return 0 }
+        var sum = 0.0
+        for i in polygon.indices {
+            let a = polygon[i], b = polygon[(i + 1) % polygon.count]
+            sum += a.x * b.y - b.x * a.y
+        }
+        return abs(sum) / 2
+    }
+    private func candidateText(index: Int, polygon: [P], bitmap: UIImage) -> String {
+        let w = Double(bitmap.size.width), h = Double(bitmap.size.height)
+        var sides: [(length: Double, angle: Double)] = []
+        for i in polygon.indices {
+            let a = polygon[i], b = polygon[(i + 1) % polygon.count]
+            let dx = (b.x - a.x) * w, dy = (b.y - a.y) * h
+            sides.append((hypot(dx, dy), atan2(dy, dx) * 180 / .pi))
+        }
+        let lengths = sides.map(\.length).sorted()
+        let ratio = (lengths.first ?? 0) > 0 ? (lengths.last ?? 0) / (lengths.first ?? 1) : 0
+        var angle = sides.max { $0.length < $1.length }?.angle ?? 0
+        if angle < 0 { angle += 180 }
+        return "候选\(index + 1)：面积占比约 \(String(format: "%.1f", polygonArea(polygon) * 100))% · 长宽比约 \(String(format: "%.2f", ratio)) · 长边方向角约 \(String(format: "%.0f", angle))°（图纸坐标）"
     }
 }
