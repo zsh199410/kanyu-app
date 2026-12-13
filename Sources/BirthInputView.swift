@@ -807,7 +807,7 @@ private struct TimePickerSheet: View {
                             Text(mode == 0 ? "\(d)" : Self.lunarDays[d - 1])
                                 .font(.subheadline).fontWeight(isSel ? .bold : .regular)
                             if mode == 1 {
-                                Text(solarDayText(d)).font(.system(size: 9))
+                                Text(solarDayText(d)).font(.caption2)
                                     .foregroundStyle(isSel ? Color.white.opacity(0.85) : Ky.sub)
                             }
                         }
@@ -851,7 +851,7 @@ private struct TimePickerSheet: View {
                     Button { pickBranch(i) } label: {
                         VStack(spacing: 1) {
                             Text(Self.branches[i]).font(.system(.subheadline, design: .serif)).fontWeight(.bold)
-                            Text(Self.branchRange[i]).font(.system(size: 9))
+                            Text(Self.branchRange[i]).font(.caption2)
                                 .foregroundStyle(active ? Color.white.opacity(0.85) : Ky.sub)
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
