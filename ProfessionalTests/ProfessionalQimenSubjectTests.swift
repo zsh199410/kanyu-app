@@ -9,13 +9,13 @@ final class ProfessionalQimenSubjectTests: XCTestCase {
             let rows = ProfessionalQimenSubjectEvidence.facts(subject: subject, first: a, second: b)
             XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
             let original = try XCTUnwrap(QimenGlossary.yongShen.first { $0.0 == subject.rawValue })
-            XCTAssertTrue(rows[0].value.contains(original.1))
+            XCTAssertTrue(rows[1].value.contains(original.1))
             let markers = ProfessionalQimenSubjectEvidence.markers(subject)
-            XCTAssertEqual(rows.count, markers.count + 1)
+            XCTAssertEqual(rows.count, markers.count + 4)
             for (i, marker) in markers.enumerated() {
                 for chart in [a,b] {
                     for (n,p) in chart.palaces where marker.matches(n,p,chart) {
-                        XCTAssertTrue(rows[i+1].value.contains("\(n)宫"))
+                        XCTAssertTrue(rows[i+2].value.contains("\(n)宫"))
                     }
                 }
             }
