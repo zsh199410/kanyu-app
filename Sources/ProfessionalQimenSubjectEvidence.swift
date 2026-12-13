@@ -37,7 +37,9 @@ enum ProfessionalQimenSubjectEvidence {
 
     static func facts(subject: ProfessionalQimenSubject, first: QimenEngine.Chart, second: QimenEngine.Chart) -> [LocalAIFact] {
         let glossary = QimenGlossary.yongShen.first { $0.0 == subject.rawValue }?.1 ?? "原速查未提供"
-        var output: [LocalAIFact] = [.init(id: "subject_basis", title: subject.rawValue + " · 原用神速查",
+        var output: [LocalAIFact] = [.init(id: "subject_guide", title: subject.rawValue + " · 用神导读",
+            value: "大白话：下面按原速查表把这类事项要看的门、神、干逐个定位到两局九宫，候选并列由人取舍，算法不替人定用神、不下吉凶断语；四害与原格局标记一并列出，成立与否以原引擎标记为准。"),
+        .init(id: "subject_basis", title: subject.rawValue + " · 原用神速查",
             value: glossary + "\n仅定位原生字段，不作吉凶、医疗、投资或法律结论；干层候选不等同确定用神。")]
         func details(_ ch: QimenEngine.Chart, marker: Marker) -> String {
             var rows: [String] = []
@@ -65,6 +67,36 @@ enum ProfessionalQimenSubjectEvidence {
             output.append(.init(id: "subject_marker_\(i)", title: marker.name,
                 value: "A：\n" + a + "\nB：\n" + b))
         }
+        func patternRows(_ ch: QimenEngine.Chart) -> String {
+            var rows: [String] = []
+            for n in 1...9 {
+                guard let p = ch.palaces[n] else { continue }
+                var flags: [String] = []
+                if p.siHaiKong { flags.append("空亡") }
+                if p.siHaiJiXing { flags.append("击刑") }
+                if p.siHaiRuMu { flags.append("入墓") }
+                if p.siHaiMenPo { flags.append("门迫") }
+                let pats = p.patterns.map { $0.name + "（" + $0.note + "）" }
+                if !pats.isEmpty || !flags.isEmpty {
+                    rows.append("\(n)宫：格局 " + (pats.isEmpty ? "原引擎未标记" : pats.joined(separator: "、"))
+                        + " · 四害 " + (flags.isEmpty ? "原引擎未标记" : flags.joined(separator: "、")))
+                }
+            }
+            return rows.isEmpty ? "九宫均无原格局/四害标记" : rows.joined(separator: "\n")
+        }
+        output.append(.init(id: "subject_patterns", title: "格局与四害逐宫核对",
+            value: "A：\n" + patternRows(first) + "\nB：\n" + patternRows(second)
+                + "\n仅转述原引擎标记，不另判吉格凶格。"))
+        func markerPalaces(_ ch: QimenEngine.Chart, _ marker: Marker) -> [Int] {
+            (1...9).filter { n in ch.palaces[n].map { marker.matches(n, $0, ch) } ?? false }
+        }
+        let diffs = markers(subject).map { marker -> String in
+            let a = markerPalaces(first, marker), b = markerPalaces(second, marker)
+            let fmt = { (xs: [Int]) in xs.isEmpty ? "未定位" : xs.map { "\($0)宫" }.joined(separator: "、") }
+            return marker.name + "：A " + fmt(a) + " → B " + fmt(b) + (a == b ? "（落宫相同）" : "（落宫不同）")
+        }
+        output.append(.init(id: "subject_diff", title: "双时局用神落宫差异",
+            value: diffs.joined(separator: "\n") + "\n只列落宫差异事实，不评哪局更吉。"))
         return output
     }
 }
