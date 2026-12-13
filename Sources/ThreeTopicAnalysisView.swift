@@ -41,6 +41,13 @@ struct ThreeTopicAnalysisView: View {
         for row in audit {
             lines.append(row.title + "：" + row.detail)
         }
+        lines.append("")
+        lines.append("各术证据分开呈现，不投票、不加权、不出综合分；缺失明示，不补位编造。")
+        for section in sections {
+            lines.append(section.title + (section.facts.isEmpty
+                ? "：本主题无对应证据（缺失）"
+                : "：本主题有 \(section.facts.count) 条原生证据"))
+        }
         for section in sections {
             lines.append("")
             lines.append(section.title)
@@ -80,7 +87,18 @@ struct ThreeTopicAnalysisView: View {
                         }
                         ThreeScopeAuditPanel(rows: ThreeScopeAudit.inspect(topic: topic,
                             palace: palace == 0 ? nil : palace, sections: sections))
-                        ForEach(sections) { section in
+                        VStack(alignment: .leading, spacing: 8) {
+                Text("一致与分歧").font(.headline)
+                Text("各术证据分开呈现：同向只说明证据并列，分歧不投票、不加权、不出综合分，裁决留人。缺哪术证据明示缺失，不补位编造。")
+                    .font(.footnote).foregroundStyle(Ky.sub)
+                ForEach(sections) { section in
+                    Text(section.title + (section.facts.isEmpty
+                        ? "：本主题无对应证据（缺失）"
+                        : "：本主题有 \(section.facts.count) 条原生证据"))
+                        .font(.footnote)
+                }
+            }.kyCard()
+            ForEach(sections) { section in
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(section.title).font(.headline)
                                 if section.facts.isEmpty {
