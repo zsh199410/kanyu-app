@@ -2908,7 +2908,7 @@ struct AnalysisView: View {
                 ForEach(comboLines, id: \.self) { Text($0).font(.caption).foregroundStyle(.orange) }
             }
             Section("流年飞星（入中星沿洛书顺飞）".scriptConverted) {
-                Stepper("年份：\(annualYear)（\(FengshuiEngine.starNames[FengshuiEngine.annualStar(year: annualYear)])入中）", value: $annualYear, in: 2000...2050)
+                Stepper("年份：\(annualYear)（\(FengshuiEngine.starNames[FengshuiEngine.annualStar(year: annualYear)])入中）", value: $annualYear, in: 2000...2050).accessibilityValue("\(annualYear)年")
                 annualGrid
             }
             Section("八宅（宅卦 \(sitPalace) · \(FengshuiEngine.group(of: sitPalace))宅）".scriptConverted) {
