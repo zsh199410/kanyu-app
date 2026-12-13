@@ -329,6 +329,7 @@ struct CompassStandaloneView: View {
     @State private var collectHint = ""
     @State private var collectTask: Task<Void, Never>? = nil
     @State private var justLocked = false
+    @State private var pendingLock: CompassLock? = nil
     @State private var createdCaseName = ""
     // 第4批新增状态（只影响显示，不进采样／锁定／存储）。
     @State private var smoothedHeading: Double = -1 // 航向圆周平滑后的显示读数
@@ -676,6 +677,7 @@ struct CompassStandaloneView: View {
     // ±20–35° 只进备选桶；磁场异常／未放平／精度更差不采；8 次满即锁，超时 4 次以上亦锁）。
     private func startCollect() {
         collecting = true
+        pendingLock = nil
         trueSamples = []
         magSamples = []
         weakTrue = []
@@ -780,6 +782,12 @@ struct CompassStandaloneView: View {
             timestamp: Date(),
             samples: trueSamples.count,
             spread: r)
+        let gateFailed = r < 0.85 || (lowAccuracy && r < 0.90)
+        if gateFailed {
+            pendingLock = lock
+            collectHint = "未锁定：采样集中度 \(String(format: "%.2f", r)) 偏低\(lowAccuracy ? "（且为低精度备选样本）" : "")，读数四散、坐山可能不准。建议远离钢筋电器、画 8 字校准后重测；确认要用可点下方「仍要锁定」。"
+            return
+        }
         lockStore.setLock(lock)
         justLocked = true
         KyV6.impact(.light)
@@ -962,6 +970,21 @@ struct CompassStandaloneView: View {
             }
             .buttonStyle(KyPrimaryButton())
             .disabled(collecting)
+            if let pending = pendingLock, !collecting {
+                Button {
+                    lockStore.setLock(pending)
+                    pendingLock = nil
+                    justLocked = true
+                    KyV6.impact(.light)
+                    collectHint = "已按你的确认锁定（集中度 \(String(format: "%.2f", pending.spread))，质量不达标已标注；能重测尽量重测）"
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { justLocked = false }
+                } label: {
+                    Text("仍要锁定（质量不达标，我确认）".scriptConverted)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.bordered)
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
