@@ -1084,7 +1084,7 @@ struct ARTrackView: View {
                 }
                 .disabled(!ARTrackRecorder.supported)
                 .padding(.bottom, 28)
-                if savedTip { Text("✓ 轨迹已保存").foregroundStyle(.green).padding(.bottom, 10) }
+                if savedTip { Text("✓ 轨迹已保存").foregroundStyle(Ky.jade).padding(.bottom, 10) }
             }
         }
         .navigationTitle(task.title)
@@ -1164,10 +1164,10 @@ struct RoomScanView: View {
                 RoomCaptureRepresentable(controller: controller)
                     .ignoresSafeArea(edges: .horizontal)
                 VStack(spacing: 8) {
-                    Text(task.instruction.scriptConverted).font(.caption).foregroundStyle(.secondary)
+                    Text(task.instruction.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         .multilineTextAlignment(.center).padding(.horizontal)
                     if !controller.failedText.isEmpty {
-                        Text(controller.failedText.scriptConverted).font(.caption).foregroundStyle(.red)
+                        Text(controller.failedText.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)
                     }
                     if controller.finished {
                         Button { save() } label: { Text("保存这个房间的模型".scriptConverted) }
@@ -1184,7 +1184,7 @@ struct RoomScanView: View {
                         }
                         .buttonStyle(.borderedProminent)
                     }
-                    if savedTip { Text("✓ 已保存，可继续扫下一间".scriptConverted).foregroundStyle(.green).font(.caption) }
+                    if savedTip { Text("✓ 已保存，可继续扫下一间".scriptConverted).foregroundStyle(Ky.jade).font(.caption) }
                 }
                 .padding()
             } else {
@@ -2395,7 +2395,7 @@ struct NewCaseView: View {
                     }
                     .onDelete { c.residents.remove(atOffsets: $0) }
                     Button("＋ 添加常住人") { c.residents.append(Resident()) }
-                    Text("出生年以立春为界：立春前出生归上一年；只记年份、立春前后未核对者，命卦定不了精确值，须核对后再定。".scriptConverted).font(.caption).foregroundStyle(.secondary)
+                    Text("出生年以立春为界：立春前出生归上一年；只记年份、立春前后未核对者，命卦定不了精确值，须核对后再定。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                 }
             }
             .navigationTitle("新建勘察")
@@ -2435,7 +2435,7 @@ struct CaseDetailView: View {
                         let done = tasks.filter { d.taskDone[$0.id] == true }.count
                         ProgressView(value: Double(done), total: Double(max(1, tasks.count)))
                         Text("任务 \(done)/\(tasks.count) 已完成 · 罗盘 \(d.headings.count) 个 · 已采集媒体 \(d.media.count) 项".scriptConverted)
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(Ky.sub)
                     }
                     Section("基本信息".scriptConverted) {
                         LabeledContent("类型", value: d.surveyCase.type.rawValue)
@@ -2454,7 +2454,7 @@ struct CaseDetailView: View {
                                 Text(h.pointName)
                                 Spacer()
                                 Text("真北 \(CompassMath.format(h.trueNorth)) \(h.mountain)山")
-                                    .foregroundStyle(.secondary).font(.callout)
+                                    .foregroundStyle(Ky.sub).font(.callout)
                             }
                         }
                         .onDelete { idx in
@@ -2475,7 +2475,7 @@ struct CaseDetailView: View {
                         } label: { Label { Text("风水知识卡（速查）".scriptConverted) } icon: { Image(systemName: "books.vertical") } }
                         if !d.analysisText.isEmpty {
                             Text("已存本地结论：\(d.analysisText.components(separatedBy: "\n").first ?? "")…")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(Ky.sub)
                         }
                     }
                     Section("任务单".scriptConverted) {
@@ -2488,7 +2488,7 @@ struct CaseDetailView: View {
                                         .foregroundStyle((draft?.taskDone[task.id] ?? false) ? .green : .secondary)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(task.title).font(.body)
-                                        Text(kindText(task.kind).scriptConverted).font(.caption).foregroundStyle(.secondary)
+                                        Text(kindText(task.kind).scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                                     }
                                 }
                             }
@@ -2504,7 +2504,7 @@ struct CaseDetailView: View {
                         if let url = exportURL {
                             ShareLink(item: url) { Label { Text("发送数据包".scriptConverted) } icon: { Image(systemName: "paperplane") } }
                             Text("数据包含：原图＋烙印图＋视频＋罗盘轨迹＋data.json＋勘察摘要。用聊天软件发回即可。".scriptConverted)
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(Ky.sub)
                         }
                     }
                 }
@@ -2525,7 +2525,7 @@ struct CaseDetailView: View {
                     Text("将删除选中的罗盘读数，现场实测读数删后须重返现场重测，无备份。".scriptConverted)
                 }
             } else {
-                Text("案件不存在").foregroundStyle(.secondary)
+                Text("案件不存在").foregroundStyle(Ky.sub)
             }
         }
         .onAppear {
@@ -2581,10 +2581,10 @@ struct CaseDetailView: View {
             let dev = abs(abs(CompassMath.shortestDiff(from: out.trueNorth, to: inn.trueNorth)) - 180)
             if dev > 10 {
                 Text("互校提醒：大门朝外/朝内应差 180°，实差偏差 \(String(format: "%.0f°", dev))——其中一个测点多半受了磁干扰，建议换位置重测。")
-                    .font(.caption).foregroundStyle(.orange)
+                    .font(.caption).foregroundStyle(Ky.cinnabar)
             } else {
                 Text("互校通过：大门朝外/朝内互差 180° 偏差仅 \(String(format: "%.0f°", dev))，坐向可信。")
-                    .font(.caption).foregroundStyle(.green)
+                    .font(.caption).foregroundStyle(Ky.jade)
             }
         }
     }
@@ -2636,7 +2636,7 @@ struct CompassView: View {
                             .font(.caption)
                             .foregroundStyle(motion.isLevelForCompass ? .green : .orange)
                         Text("倾斜时罗盘会漂，记录只采放平时的读数并取平均。".scriptConverted)
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(Ky.sub)
                     }
                 }
                 VStack(spacing: 4) {
@@ -2644,13 +2644,13 @@ struct CompassView: View {
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                     let d = location.displayTrueHeading
                     Text((d >= 0 ? "\(CompassMath.mountain(for: d))山 · \(CompassMath.palace(for: d))宫" : "等待罗盘…").scriptConverted)
-                        .font(.headline).foregroundStyle(.secondary)
+                        .font(.headline).foregroundStyle(Ky.sub)
                     Text(("磁北 \(CompassMath.format(location.displayMagneticHeading))" +
                          (location.declination != nil ? " · 磁偏角 \(String(format: "%+.1f°", location.declination!))（系统按定位自动校正）" : "")).scriptConverted)
-                        .font(.caption).foregroundStyle(.secondary)
-                    Text("定位：\(location.coordinateText)").font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Ky.sub)
+                    Text("定位：\(location.coordinateText)").font(.caption).foregroundStyle(Ky.sub)
                     if let warn = location.accuracyWarning {
-                        Text(warn.scriptConverted).font(.caption).foregroundStyle(.orange).multilineTextAlignment(.center)
+                        Text(warn.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).multilineTextAlignment(.center)
                     }
                     if motion.fieldMicroTesla >= 0 {
                         Text("磁场强度 \(String(format: "%.0f", motion.fieldMicroTesla)) 微特（地磁场正常 25–65）\(motion.fieldAbnormal ? "：异常，附近有磁干扰" : "")")
@@ -2665,7 +2665,7 @@ struct CompassView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("精度自检（校准好后可达 ±5° 左右）".scriptConverted).font(.caption).fontWeight(.semibold)
                         Text("1. 摘掉磁吸手机壳、磁吸支架（能让读数偏几十度）\n2. 离汽车、钢筋、电器 2 米以上\n3. 手腕画 8 字三圈校准\n4. 设置 → 隐私与安全性 → 定位服务 → 系统服务：打开「指南针校准」和「运动校准与距离」".scriptConverted)
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(Ky.sub)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
@@ -2687,10 +2687,10 @@ struct CompassView: View {
                 }
                 .buttonStyle(KyPrimaryButton())
                 if !collectHint.isEmpty {
-                    Text(collectHint.scriptConverted).font(.caption).foregroundStyle(.secondary)
+                    Text(collectHint.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                 }
                 Text("测法：手机端平、远离汽车钢筋电器；每个测点原地慢转半圈等读数稳定后再记录。坐向以真北读数为准入盘，磁北读数留作互校。".scriptConverted)
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Ky.sub)
                 if !draft.headings.isEmpty {
                     Divider()
                     ForEach(draft.headings, id: \.id) { h in
@@ -2698,7 +2698,7 @@ struct CompassView: View {
                             HStack {
                                 Text(h.pointName).font(.callout)
                                 Spacer()
-                                Text("\(CompassMath.format(h.trueNorth)) \(h.mountain)山").font(.callout).foregroundStyle(.secondary)
+                                Text("\(CompassMath.format(h.trueNorth)) \(h.mountain)山").font(.callout).foregroundStyle(Ky.sub)
                             }
                             if h.headingAccuracy >= 0 || h.tiltDegrees >= 0 || h.sampleSpread >= 0 {
                                 Text("精度 ±\(Int(h.headingAccuracy))° · 倾斜 \(h.tiltDegrees >= 0 ? String(format: "%.1f°", h.tiltDegrees) : "—") · 集中度 \(h.sampleSpread >= 0 ? String(format: "%.2f", h.sampleSpread) : "—")\((h.sampleSpread >= 0 && h.sampleSpread < 0.9) || h.headingAccuracy > 15 ? "（这条不太稳，建议重测）" : "")".scriptConverted)
@@ -2891,7 +2891,7 @@ struct AnalysisView: View {
                     Picker("坐山（未测罗盘时手选）", selection: $manualMountain) {
                         ForEach(CompassMath.mountains, id: \.self) { Text($0).tag($0) }
                     }
-                    Text("提示：先在罗盘页记录「大门外朝内」再回来，定盘以实测为准。".scriptConverted).font(.caption).foregroundStyle(.orange)
+                    Text("提示：先在罗盘页记录「大门外朝内」再回来，定盘以实测为准。".scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)
                 }
                 LabeledContent("坐向", value: "\(sitMountain)山\(faceMountain)向 · 坐\(sitPalace)宫向\(facePalace)宫")
                 LabeledContent("建成年", value: buildYear > 0 ? "\(buildYear)" : "未填（暂按九运）")
@@ -2905,7 +2905,7 @@ struct AnalysisView: View {
             Section("玄空飞星盘（\(period)运 · 下卦）左上山星 右上向星 下运星".scriptConverted) {
                 chartGrid
                 patternNote
-                ForEach(comboLines, id: \.self) { Text($0).font(.caption).foregroundStyle(.orange) }
+                ForEach(comboLines, id: \.self) { Text($0).font(.caption).foregroundStyle(Ky.cinnabar) }
             }
             Section("流年飞星（入中星沿洛书顺飞）".scriptConverted) {
                 Stepper("年份：\(annualYear)（\(FengshuiEngine.starNames[FengshuiEngine.annualStar(year: annualYear)])入中）", value: $annualYear, in: 2000...2050).accessibilityValue("\(annualYear)年")
@@ -2926,7 +2926,7 @@ struct AnalysisView: View {
                         residentGuaRow(r, gua: FengshuiEngine.mingGua(birthYear: y, gender: r.gender))
                     }
                 }
-                Text("出生年以立春为界：立春前出生归上一年；只记年份、立春前后未核对者，命卦定不了精确值，须核对后再定。".scriptConverted).font(.caption).foregroundStyle(.secondary)
+                Text("出生年以立春为界：立春前出生归上一年；只记年份、立春前后未核对者，命卦定不了精确值，须核对后再定。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             }
             Section("本地 AI · 堪舆盘面") {
                 AutoModuleAIPanel(title: "堪舆", facts: ModuleAIFacts.fengshui(period: period, sit: sitMountain, face: faceMountain, chart: chart, annualYear: annualYear), rule: "当前案件的原生坐向、元运与飞星 · 手选或实测以定盘收据为准")
@@ -2939,7 +2939,7 @@ struct AnalysisView: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { savedTip = false }
                 } label: { Label(savedTip ? "✓ 已存入案件（随数据包回传）" : "把结论存入案件", systemImage: "square.and.arrow.down") }
                 Text("口径：本地推演为流派应用层规则计算，现场先行参考；正式断宅以数据包回传复核为准（见工作手册分工）。".scriptConverted)
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Ky.sub)
             }
         }
         .scrollContentBackground(.hidden)
@@ -2953,9 +2953,9 @@ struct AnalysisView: View {
             ForEach(FengshuiEngine.displayPalaces, id: \.self) { p in
                 if p == "中" {
                     VStack(spacing: 2) {
-                        Text("中宫".scriptConverted).font(.caption).foregroundStyle(.secondary)
+                        Text("中宫".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         Text("\(period)").font(.title3).fontWeight(.bold)
-                        Text("\(period)运".scriptConverted).font(.caption2).foregroundStyle(.secondary)
+                        Text("\(period)运".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     }
                     .frame(maxWidth: .infinity, minHeight: 74)
                     .background(Color.secondary.opacity(0.08))
@@ -2969,7 +2969,7 @@ struct AnalysisView: View {
                             Text("\(f)").foregroundStyle(FengshuiEngine.vigor(f, period: period).good > 0 ? .green : (FengshuiEngine.vigor(f, period: period).good < 0 ? .red : .primary))
                         }.font(.headline)
                         Text("\(p) · \(FengshuiEngine.palaceDirection[p] ?? "")").font(.caption).fontWeight(.medium)
-                        Text("运 \(b)".scriptConverted).font(.caption2).foregroundStyle(.secondary)
+                        Text("运 \(b)".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     }
                     .padding(6)
                     .frame(maxWidth: .infinity, minHeight: 74)
@@ -2990,7 +2990,7 @@ struct AnalysisView: View {
                     Text(p == "中" ? "\(c)" : "\(grid[p] ?? 5)")
                         .font(.headline)
                         .foregroundStyle((grid[p] ?? 5) == 5 ? .red : .primary)
-                    Text(p).font(.caption2).foregroundStyle(.secondary)
+                    Text(p).font(.caption2).foregroundStyle(Ky.sub)
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(Color.secondary.opacity(0.08))
@@ -3004,15 +3004,15 @@ struct AnalysisView: View {
         let mSit = chart.mtn[sitPalace] ?? 0, fFace = chart.face[facePalace] ?? 0
         let mFace = chart.mtn[facePalace] ?? 0, fSit = chart.face[sitPalace] ?? 0
         if mSit == period && fFace == period {
-            Text("格局：旺山旺向——坐方山星当旺、向方水星当旺，坐后见山、向前见水为上局。".scriptConverted).font(.callout).foregroundStyle(.green)
+            Text("格局：旺山旺向——坐方山星当旺、向方水星当旺，坐后见山、向前见水为上局。".scriptConverted).font(.callout).foregroundStyle(Ky.jade)
         } else if mFace == period && fSit == period {
-            Text("格局：上山下水——旺星错位：坐方宜见水、向方宜见山（或以动线/门路化解），断语须结合峦头。".scriptConverted).font(.callout).foregroundStyle(.orange)
+            Text("格局：上山下水——旺星错位：坐方宜见水、向方宜见山（或以动线/门路化解），断语须结合峦头。".scriptConverted).font(.callout).foregroundStyle(Ky.cinnabar)
         } else if mFace == period && fFace == period {
             Text("格局：双星到向——向首旺气集中，利财利门面，坐后宜实不宜虚。".scriptConverted).font(.callout)
         } else if mSit == period && fSit == period {
             Text("格局：双星到坐——坐山旺气集中，利丁利健康，向前宜开阔。".scriptConverted).font(.callout)
         } else {
-            Text("格局：无成格——按各宫山向星旺衰逐宫论，重点看向首、坐宫与门位所在宫。".scriptConverted).font(.callout).foregroundStyle(.secondary)
+            Text("格局：无成格——按各宫山向星旺衰逐宫论，重点看向首、坐宫与门位所在宫。".scriptConverted).font(.callout).foregroundStyle(Ky.sub)
         }
     }
 
@@ -3146,7 +3146,7 @@ struct ShaHandbookView: View {
         List {
             Section {
                 Text("每个煞讲清四件事：怎么识别、哪里不好（先讲可观察的实害）、传统主应什么（标注层级，不作病灾断言）、怎么化解（L1 结构→L2 流派→L3 民俗，禁止混卖）。".scriptConverted)
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Ky.sub)
             }
             ForEach(ShaLibrary.entries) { e in
                 NavigationLink {
@@ -3154,7 +3154,7 @@ struct ShaHandbookView: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(e.name.scriptConverted).font(.headline)
-                        Text("\(e.category) · \(e.identify)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        Text("\(e.category) · \(e.identify)").font(.caption).foregroundStyle(Ky.sub).lineLimit(1)
                     }
                 }
             }
@@ -3174,7 +3174,7 @@ struct ShaDetailView: View {
             Section("哪里不好".scriptConverted) { Text(entry.why.scriptConverted).font(.callout) }
             Section("有什么影响（传统主应）".scriptConverted) { Text(entry.impact.scriptConverted).font(.callout) }
             Section("怎么化解（分层）".scriptConverted) { Text(entry.remedy.scriptConverted).font(.callout) }
-            Section { Text("层级说明：L1 结构/功能调整（可由建筑、卫生、人体工学独立解释，先做）；L2 流派应用（只在所据流派内成立）；L3 民俗/象征（心理安顿，不承诺效力）。".scriptConverted).font(.caption).foregroundStyle(.secondary) }
+            Section { Text("层级说明：L1 结构/功能调整（可由建筑、卫生、人体工学独立解释，先做）；L2 流派应用（只在所据流派内成立）；L3 民俗/象征（心理安顿，不承诺效力）。".scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
         }
         .scrollContentBackground(.hidden)
         .background(Ky.bg)
@@ -3216,7 +3216,7 @@ struct RemoteView: View {
                 .disabled(busy || uploadToken.isEmpty)
                 if uploadToken.isEmpty {
                     Text("先填上传口令才能上传。上传后助手在服务器端直接取回分析，不必再用聊天软件发文件。".scriptConverted)
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Ky.sub)
                 }
                 if !status.isEmpty { Text(status).font(.callout) }
             }
@@ -3362,7 +3362,7 @@ struct ShaJudgeView: View {
                     .foregroundStyle(level.hasPrefix("重") ? .red : (level.hasPrefix("中") ? .orange : .secondary))
                 Text(advice).font(.callout)
                 Text("辅助变量提醒：反光看时段、路冲看昼夜车流、工地动土看工期、高层看本户窗实见——定级时一并考虑，必要时在备注注明。".scriptConverted)
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Ky.sub)
                 Button {
                     let prev = draft.taskNotes["实景判定"] ?? ""
                     draft.taskNotes["实景判定"] = prev.isEmpty ? judgeLine : prev + "\n" + judgeLine
@@ -3370,7 +3370,7 @@ struct ShaJudgeView: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { savedTip = false }
                 } label: { Label(savedTip ? "✓ 已存入案件（随数据包回传）" : "存入案件判定记录", systemImage: "square.and.arrow.down") }
                 if let saved = draft.taskNotes["实景判定"], !saved.isEmpty {
-                    Text(saved).font(.caption).foregroundStyle(.secondary)
+                    Text(saved).font(.caption).foregroundStyle(Ky.sub)
                 }
             }
         }
@@ -3404,7 +3404,7 @@ struct KnowledgeView: View {
                 Section(card.0) { Text(card.1).font(.callout) }
             }
             Section("来源".scriptConverted) {
-                Text("本卡片为风水堪舆专窗知识库（00–08）的离线精简版，口径以工作手册五条定调为准；完整版与出处在知识库，随安装包升级更新。".scriptConverted).font(.caption).foregroundStyle(.secondary)
+                Text("本卡片为风水堪舆专窗知识库（00–08）的离线精简版，口径以工作手册五条定调为准；完整版与出处在知识库，随安装包升级更新。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             }
         }
         .scrollContentBackground(.hidden)
@@ -3563,7 +3563,7 @@ struct CaptureView: View {
             VStack {
                 // 罗盘叠加条（录像时同样可见；视频轨迹同步写入数据包）
                 HStack(spacing: 10) {
-                    Image(systemName: "location.north.fill").foregroundStyle(.red)
+                    Image(systemName: "location.north.fill").foregroundStyle(Ky.cinnabar)
                     Text("真北 \(CompassMath.format(location.displayTrueHeading))")
                         .font(.headline)
                     if location.displayTrueHeading >= 0 {
@@ -3651,7 +3651,7 @@ struct CaptureView: View {
                 }
                 if !tiltWarn.isEmpty {
                     Text(tiltWarn).font(.caption).padding(8).background(.black.opacity(0.6))
-                        .foregroundStyle(.orange).clipShape(Capsule())
+                        .foregroundStyle(Ky.cinnabar).clipShape(Capsule())
                 }
                 HStack(spacing: 10) {
                     ForEach([1.0, 2.0, 3.0], id: \.self) { z in
