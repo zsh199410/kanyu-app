@@ -80,7 +80,7 @@ enum KanyuV6 {
         static let buttonHeight: CGFloat = 52
         static let minimumHitTarget: CGFloat = 44
         static let hairline: CGFloat = 0.7
-        static let pressScale: CGFloat = 0.985
+        static let pressScale: CGFloat = 0.97
         static let posterWidth: CGFloat = 540
         static let posterScale: CGFloat = 2
         static let posterTextInset: CGFloat = 32
@@ -95,9 +95,11 @@ enum KanyuV6 {
         static let numeric = Font.body.monospacedDigit()
     }
     enum Motion {
-        static let press = Animation.easeOut(duration: 0.18)
-        static let selection = Animation.spring(response: 0.28, dampingFraction: 0.88)
-        static let disclosure = Animation.easeInOut(duration: 0.24)
+        static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)
+        static let selection = Animation.spring(response: 0.375, dampingFraction: 0.657)
+        static let disclosure = Animation.spring(response: 0.39, dampingFraction: 0.744)
+        static let pop = Animation.spring(response: 0.276, dampingFraction: 0.351)
+        static let fade = Animation.spring(response: 0.307, dampingFraction: 0.781)
         static let flyline = Animation.easeOut(duration: 0.45)
     }
     struct Theme {
