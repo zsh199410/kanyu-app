@@ -18,8 +18,9 @@ final class NavigationSmokeTests: XCTestCase {
             let tab = app.tabBars.buttons[title]
             XCTAssertTrue(tab.waitForExistence(timeout: 30), title)
             tab.tap()
-            if !tab.isSelected { tab.tap() }
-            XCTAssertTrue(tab.isSelected, title)
+            let selected = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "isSelected == true"), object: tab)
+            XCTAssertEqual(XCTWaiter().wait(for: [selected], timeout: 10), .completed, title)
             let heading = app.descendants(matching: .any).matching(identifier: "workspace." + workspace).firstMatch
             XCTAssertTrue(heading.waitForExistence(timeout: 10), title)
             let shot = XCTAttachment(screenshot: app.screenshot())
@@ -28,11 +29,16 @@ final class NavigationSmokeTests: XCTestCase {
             add(shot)
         }
         let guide = app.buttons["home.learning"]
-        for _ in 0..<5 {
-            if guide.isHittable { break }
+        XCTAssertTrue(guide.waitForExistence(timeout: 10))
+        for _ in 0..<8 where !guide.isHittable {
             app.swipeUp()
+            let hittable = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "isHittable == true"), object: guide)
+            _ = XCTWaiter().wait(for: [hittable], timeout: 2)
         }
-        XCTAssertTrue(guide.isHittable)
+        let guideHittable = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "isHittable == true"), object: guide)
+        XCTAssertEqual(XCTWaiter().wait(for: [guideHittable], timeout: 10), .completed)
         guide.tap()
         XCTAssertTrue(app.navigationBars["白话使用指南"].waitForExistence(timeout: 10))
         let shot = XCTAttachment(screenshot: app.screenshot())
