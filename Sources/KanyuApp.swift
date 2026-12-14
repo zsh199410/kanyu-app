@@ -1320,10 +1320,15 @@ enum Ky {
 /// 标准取现行已收敛值（状态切换以 0.2s 居多），不采纳第四篇的 0.25s／0.3s spring——改慢无收益；
 /// 飞线 0.75s 与呼吸高光 1.1s 是第2批／P0 定好的行为，冻结不动。
 enum KyMotion {
-    static let toggle = Animation.easeInOut(duration: 0.2)      // 状态切换（折叠／选中／筛选）
+    static let soft = Animation.spring(response: 0.39, dampingFraction: 0.744)
+    static let settle = Animation.spring(response: 0.375, dampingFraction: 0.657)
+    static let pop = Animation.spring(response: 0.276, dampingFraction: 0.351)
+    static let fade = Animation.spring(response: 0.307, dampingFraction: 0.781)
+    static let follow = Animation.spring(response: 0.209, dampingFraction: 0.833)
+    static let toggle = soft      // 状态切换（折叠／选中／筛选）
     static let flyline = Animation.linear(duration: 0.75)       // 紫微飞线三段渐进
     static let breathing = Animation.easeInOut(duration: 1.1).repeatForever(autoreverses: true) // 呼吸高光循环
-    static let dragSpring = Animation.spring()                   // 拖拽回弹（户型中宫复位）
+    static let dragSpring = settle                   // 拖拽回弹（户型中宫复位）
 }
 
 // Type alias keeps the existing initializer and installs the style through SwiftUI,
