@@ -1,4 +1,4 @@
-# synthesized tree validation 2026-12-14 v16 build 656
+# synthesized tree validation 2026-12-14 v17 build 656
 name: Build 647 all professional candidate (Muse handoff, no release)
 on:
   push:
