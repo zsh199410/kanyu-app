@@ -7,11 +7,10 @@ final class ProfessionalNavigationTests: XCTestCase {
     private func scrollUntilHittable(_ element: XCUIElement, in app: XCUIApplication,
                                      _ message: String) {
         for _ in 0..<12 where !(element.exists && element.isHittable) {
-            if element.exists && element.frame.minY < app.frame.minY + 120 {
-                app.swipeDown()
-            } else {
-                app.swipeUp()
-            }
+            let startY: CGFloat = (element.exists && element.frame.minY < app.frame.minY + 120) ? 0.35 : 0.65
+            let endY: CGFloat = startY == 0.35 ? 0.65 : 0.35
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: endY)))
             let hittable = XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "isHittable == true"), object: element)
             _ = XCTWaiter().wait(for: [hittable], timeout: 2)
