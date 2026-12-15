@@ -13,6 +13,13 @@ struct ClassicEvidenceEntry: Equatable, Identifiable, Sendable {
     let sourceURL: String
 }
 
+/// 658：一次检索的完整结果。`totalCount` 是截断前的全部命中数，
+/// `entries` 是按 `limit` 截断后实际展示的条目，两者不可混报。
+struct ClassicSearchOutcome: Equatable, Sendable {
+    let entries: [ClassicEvidenceEntry]
+    let totalCount: Int
+}
+
 enum ClassicRetrievalIndex {
     private static let cacheLock = NSLock()
     private static var fieldCache: [String: [String]] = [:]
@@ -24,62 +31,157 @@ enum ClassicRetrievalIndex {
         fieldCache[entry.id] = fields
         return fields
     }
+
+    /// 658 AND/OR 语义明示（与 `searchDetailed` 实现逐项对应，改实现须同步改此文案）：
+    /// 多个检索词之间是 AND；单个词与其扩展词之间是 OR。
+    static let querySemantics = "多词为 AND：每个词都须命中；每词的同义/关联扩展为 OR：原词或任一扩展词命中即可。"
+
+    /// 658 字段权重（排序分，非相关性百分比，更非预测有效性）。
+    /// 顺序与 `normalizedFields` 的字段顺序一致：原文、篇名、书名、白话、校勘。
+    static let fieldWeights: [(name: String, points: Int)] = [
+        ("原文", 16), ("篇名", 8), ("书名", 4), ("白话", 3), ("校勘", 1),
+    ]
+    /// 整串检索词在原文中完整出现时的额外加分。
+    static let phraseBonus = 30
+    /// 仅靠扩展词（非原词）命中时，该词得分折半（向下取整、最低 1 分），
+    /// 使原词命中恒排在同等字段的扩展词命中之前。
+    static let weightNote = "排序权重：原文16、篇名8、书名4、白话3、校勘1；整串原文命中+30；仅扩展词命中折半。"
+
+    /// 同义/关联扩展表。658 纪律：每条须能在当前本地库底本
+    /// （《滴天髓》《子平真诠》，见 ClassicsData）原文或篇名中找到依据，
+    /// 无依据不加；扩展词是检索关联词，不宣称与原词严格同义。
+    /// 旧表「四化/飞星/坐向/择吉」四组及「冬夏」在当前库原文中零命中
+    /// （相应底本未收录），本批删除，待底本收录后再按出处补回；
+    /// 「格局→月令」非同义亦非篇名关联，一并删除（月令另有「提纲」一条）。
     static let synonyms: [String: [String]] = [
-        "调候": ["寒暖", "燥湿", "冬夏"],
-        "格局": ["成格", "破格", "月令"],
+        // 《滴天髓》通神论二十九《寒暖》、三十《燥湿》；「调候」本身原文未见，仅作入口词。
+        "调候": ["寒暖", "燥湿"],
+        // 《子平真诠》論四吉神能破格、論四凶神能成格。
+        "格局": ["成格", "破格"],
+        // 《子平真诠》論用神、論喜忌干支有別；喜神/忌神为关联词，非用神同义词。
         "用神": ["喜神", "忌神"],
         "喜忌": ["喜神", "忌神"],
-        "四化": ["化禄", "化权", "化科", "化忌"],
-        "飞星": ["玄空", "九宫"],
-        "坐向": ["坐山", "向山"],
-        "择吉": ["宜忌", "建除"],
+        // 《滴天髓》通神论十五《月令》：「月令乃提纲之府」。
+        "月令": ["提纲"],
+        "提纲": ["月令"],
+        // 《滴天髓》通神论十七《衰旺》篇名，句中作「旺衰之真机」，两式互通。
+        "衰旺": ["旺衰"],
+        "旺衰": ["衰旺"],
+        // 《子平真诠》論用神配氣候得失；寒暖/燥湿为《滴天髓》对应篇名，属关联扩展。
+        "气候": ["氣候", "寒暖", "燥湿"],
+        "氣候": ["气候", "寒暖", "燥湿"],
+        // 以下为简繁对应：简体见《滴天髓》篇名/原文，繁体见《子平真诠》篇名/原文。
+        "伤官": ["傷官"],
+        "傷官": ["伤官"],
+        "印绶": ["印綬"],
+        "印綬": ["印绶"],
+        "阳刃": ["陽刃"],
+        "陽刃": ["阳刃"],
+        "建禄": ["建祿"],
+        "建祿": ["建禄"],
+        "杂格": ["雜格"],
+        "雜格": ["杂格"],
+        "行运": ["行運"],
+        "行運": ["行运"],
     ]
     static func expandedTerms(_ terms: [String]) -> [String] {
         var all = terms
         for term in terms { all += synonyms[term] ?? [] }
         return Array(Set(all)).sorted()
     }
+
+    /// 统一分词：空白与标点/符号为分隔符，去重后排序（与旧 `search` 行为一致）。
+    static func terms(in query: String) -> [String] {
+        let separators = CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters).union(.symbols)
+        return Array(Set(normalized(query).components(separatedBy: separators).filter { !$0.isEmpty })).sorted()
+    }
+
     static func hitFields(_ query: String, entry: ClassicEvidenceEntry) -> [String] {
-        let terms = expandedTerms(normalized(query)
-            .components(separatedBy: CharacterSet.whitespacesAndNewlines
-                .union(.punctuationCharacters).union(.symbols))
-            .filter { !$0.isEmpty })
-        let names = ["原文", "篇名", "书名", "白话", "校勘"]
-        return zip(names, normalizedFields(entry)).compactMap { name, value in
-            terms.contains { value.contains($0) } ? name : nil
+        let expanded = expandedTerms(terms(in: query))
+        return zip(fieldWeights.map { $0.name }, normalizedFields(entry)).compactMap { name, value in
+            expanded.contains { value.contains($0) } ? name : nil
         }
     }
+
+    /// 658 命中解释：逐字段说明是原词命中还是扩展词命中（扩展词标注来源词），
+    /// 例：「原文（原词：月令）；白话（扩展词：提纲←月令）」。无命中返回空串。
+    static func hitExplanation(_ query: String, entry: ClassicEvidenceEntry) -> String {
+        let queryTerms = terms(in: query)
+        let fields = normalizedFields(entry)
+        var parts: [String] = []
+        for (index, weight) in fieldWeights.enumerated() {
+            let value = fields[index]
+            if let exact = queryTerms.first(where: { value.contains($0) }) {
+                parts.append("\(weight.name)（原词：\(exact)）")
+            } else {
+                for term in queryTerms {
+                    if let variant = (synonyms[term] ?? []).first(where: { value.contains($0) }) {
+                        parts.append("\(weight.name)（扩展词：\(variant)←\(term)）")
+                        break
+                    }
+                }
+            }
+        }
+        return parts.joined(separator: "；")
+    }
+
+    /// 658 空结果改词建议（纯函数，只依据扩展表，不查语料、不生成新词）：
+    /// 多词时先建议逐词单独搜（解除 AND 过严），再给各词的扩展词；
+    /// 未知词若包含已知入口词或被其包含，建议改用该入口词。去重保序，上限 6 个。
+    static func suggestions(for query: String) -> [String] {
+        let queryTerms = terms(in: query)
+        var candidates: [String] = []
+        if queryTerms.count > 1 { candidates += queryTerms }
+        for term in queryTerms { candidates += synonyms[term] ?? [] }
+        for term in queryTerms where synonyms[term] == nil {
+            for key in synonyms.keys.sorted() where term.contains(key) || key.contains(term) {
+                candidates.append(key)
+            }
+        }
+        var seen: Set<String> = []
+        return candidates.filter { candidate in
+            !(queryTerms.count == 1 && candidate == queryTerms[0]) && seen.insert(candidate).inserted
+        }.prefix(6).map { $0 }
+    }
+
     private static func normalized(_ value: String) -> String {
         value.precomposedStringWithCanonicalMapping
             .folding(options: [.caseInsensitive, .widthInsensitive], locale: Locale(identifier: "zh_CN"))
     }
 
     static func search(_ query: String, entries: [ClassicEvidenceEntry], limit: Int = 12) -> [ClassicEvidenceEntry] {
+        searchDetailed(query, entries: entries, limit: limit).entries
+    }
+
+    static func searchDetailed(_ query: String, entries: [ClassicEvidenceEntry], limit: Int = 12) -> ClassicSearchOutcome {
         guard limit > 0, query.utf8.count <= 512,
-              Set(entries.map(\.id)).count == entries.count else { return [] }
-        let separators = CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters).union(.symbols)
-        let terms = Array(Set(normalized(query).components(separatedBy: separators).filter { !$0.isEmpty })).sorted()
-        guard !terms.isEmpty, terms.count <= 8 else { return [] }
-        let phrase = terms.count == 1 ? terms[0] : normalized(query).trimmingCharacters(in: .whitespacesAndNewlines)
+              Set(entries.map(\.id)).count == entries.count else {
+            return ClassicSearchOutcome(entries: [], totalCount: 0)
+        }
+        let queryTerms = terms(in: query)
+        guard !queryTerms.isEmpty, queryTerms.count <= 8 else {
+            return ClassicSearchOutcome(entries: [], totalCount: 0)
+        }
+        let phrase = queryTerms.count == 1 ? queryTerms[0] : normalized(query).trimmingCharacters(in: .whitespacesAndNewlines)
         var ranked: [(entry: ClassicEvidenceEntry, score: Int)] = []
         for entry in entries {
-            let f = normalizedFields(entry)
-            let original = f[0], chapter = f[1], book = f[2], paraphrase = f[3], note = f[4]
-            var score = original.contains(phrase) ? 30 : 0
+            let fields = normalizedFields(entry)
+            var score = fields[0].contains(phrase) ? phraseBonus : 0
             var allMatched = true
-            for term in terms {
-                let variants = [term] + (synonyms[term] ?? [])
-                let term = variants.first { v in
-                    original.contains(v) || chapter.contains(v) || book.contains(v)
-                        || paraphrase.contains(v) || note.contains(v)
-                } ?? term
-                let points = (original.contains(term) ? 16 : 0)
-                    + (chapter.contains(term) ? 8 : 0)
-                    + (book.contains(term) ? 4 : 0)
-                    + (paraphrase.contains(term) ? 3 : 0)
-                    + (note.contains(term) ? 1 : 0)
-                guard points > 0 else { allMatched = false; break }
-                score += points
+            for term in queryTerms {
+                // 658：取原词与各扩展词中得分最高者（旧版取第一个命中的变体，
+                // 原词只命中校勘时会被扩展词的原文命中反超却仍按低分计）。
+                var best = 0
+                for variant in [term] + (synonyms[term] ?? []) {
+                    var points = 0
+                    for (index, weight) in fieldWeights.enumerated() where fields[index].contains(variant) {
+                        points += weight.points
+                    }
+                    if variant != term, points > 0 { points = max(1, points / 2) }
+                    best = max(best, points)
+                }
+                guard best > 0 else { allMatched = false; break }
+                score += best
             }
             if allMatched { ranked.append((entry, score)) }
         }
@@ -87,6 +189,8 @@ enum ClassicRetrievalIndex {
             if lhs.score != rhs.score { return lhs.score > rhs.score }
             return lhs.entry.id < rhs.entry.id
         }
-        return Array(ranked.prefix(min(limit, 24)).map(\.entry))
+        return ClassicSearchOutcome(
+            entries: Array(ranked.prefix(min(limit, 24)).map(\.entry)),
+            totalCount: ranked.count)
     }
 }

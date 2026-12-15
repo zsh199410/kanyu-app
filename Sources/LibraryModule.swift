@@ -148,7 +148,8 @@ struct LibraryView: View {
                         }
                         Text(e.body).font(.caption).foregroundStyle(Ky.sub).lineLimit(2)
                     }
-                }
+                }.accessibilityLabel("\(e.cat)：\(e.title)")
+                    .accessibilityHint("打开条文全文")
             }
             if filtered.isEmpty {
                 KyEmptyState(icon: "magnifyingglass", title: "没有匹配的条文", message: "没有匹配的条文，换个关键词试试。")
@@ -166,6 +167,7 @@ struct LibraryDetailView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 10) {
                 Text(entry.cat.scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.gold)
+                    .accessibilityLabel("分类：\(entry.cat)")
                 Text(entry.body).font(.callout).foregroundStyle(Ky.ink)
                 Text("来源：工作室研习知识库（五典纲要与流派应用分层标注处以原文为准）。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)

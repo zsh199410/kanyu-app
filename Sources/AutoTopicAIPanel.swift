@@ -41,9 +41,10 @@ struct AutoTopicAIPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("端侧 AI · 自动提取盘面要点", systemImage: "cpu")
                 .font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.qingdai)
+                .accessibilityAddTraits(.isHeader)
             Toggle("启用端侧 AI", isOn: $controller.enabled)
             if controller.enabled {
-                Toggle("进入专题时自动筛选", isOn: $automatic)
+                Toggle("进入专题时自动筛选", isOn: $automatic).accessibilityHint("进入专题时在本机自动筛选盘面要点")
             }
             Text("已安装的 Qwen 优先，Apple Intelligence 可用时作为端侧备选。不会自动下载模型、联网推理、修改排盘或保存自动问答历史。")
                 .font(.footnote).foregroundStyle(Ky.sub)
@@ -65,7 +66,7 @@ struct AutoTopicAIPanel: View {
                         }
                     }
                 } else if running {
-                    ProgressView("正在本机筛选")
+                    ProgressView("正在本机筛选").accessibilityLabel("正在本机筛选")
                 }
             }
             if topic == .wellbeing {

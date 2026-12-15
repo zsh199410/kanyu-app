@@ -78,19 +78,20 @@ struct ThreeScopeWorkbench: View {
             LazyVStack(alignment: .leading, spacing: 14) {
                 Text("本命与事项 · 三术分层取证")
                     .font(KanyuV6.Typography.pageTitle).foregroundStyle(Ky.ink)
+                    .accessibilityAddTraits(.isHeader)
                 Text("八字、紫微读取当前命主；奇门按下方明确选择的北京时间起局，拆补法、恒寄坤二、布暗干，不自动采用出生时间或经度。传统命理不能验证未来事件。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if let person = peopleStore.currentPerson {
                     VStack(alignment: .leading, spacing: 10) {
                         Label(person.name.isEmpty ? "未命名命主" : person.name, systemImage: "person.crop.circle")
                             .font(.headline)
-                        DatePicker("事项时间（北京时间）", selection: $eventTime)
+                        DatePicker("事项时间（北京时间）", selection: $eventTime).accessibilityHint("奇门按此北京时间起局")
                             .environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!)
-                        Button("此刻") { eventTime = Date() }.buttonStyle(.bordered)
+                        Button("此刻") { eventTime = Date() }.buttonStyle(.bordered).accessibilityLabel("事项时间设为此刻")
                         Button("生成三术原生资料") {
                             snapshot = ThreeScopeEvidence.build(person: person, event: eventTime)
                             error = snapshot == nil ? "出生或起局参数超出支持范围，未生成不完整合参。" : ""
-                        }.buttonStyle(KyPrimaryButton())
+                        }.buttonStyle(KyPrimaryButton()).accessibilityIdentifier("threeScope.generate")
                     }.kyCard()
                 } else {
                     NavigationLink("先选择人物档案") { PeopleView() }.buttonStyle(KyPrimaryButton())
@@ -110,7 +111,7 @@ struct ThreeScopeWorkbench: View {
                     }.buttonStyle(KyPrimaryButton())
                     ForEach(current.groups) { group in
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(group.title).font(.headline).foregroundStyle(Ky.ink)
+                            Text(group.title).font(.headline).foregroundStyle(Ky.ink).accessibilityAddTraits(.isHeader)
                             Text(group.receipt).font(.caption).foregroundStyle(Ky.sub)
                             DisclosureGroup("查看完整原生事实（\(group.facts.count)条）") {
                                 ForEach(group.facts) { fact in

@@ -2,10 +2,19 @@ import SwiftUI
 
 @MainActor
 struct EvidenceReportArchiveView: View {
+    /// 非 nil 时锁定该命主（调用方传入）：只扫该 UUID，不出现人物筛选，隔离不放宽。
     var ownerID: UUID? = nil
+    @ObservedObject private var peopleStore = PeopleStore.shared
     @State private var items: [EvidenceReportArchive.Item] = []
     @State private var error = ""
-    @State private var publicOnly = false
+    @State private var query = ""
+    @State private var filter: OwnerFilter = .all
+
+    enum OwnerFilter: Equatable {
+        case all
+        case publicOnly
+        case owner(UUID)
+    }
 
     static func store() throws -> EvidenceReportArchive {
         let root = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask,
@@ -13,9 +22,76 @@ struct EvidenceReportArchiveView: View {
         return EvidenceReportArchive(root: root.appendingPathComponent("KanyuEvidenceReports", isDirectory: true))
     }
 
+    /// 搜索匹配（纯函数可测）：标题或命主姓名命中即显示；空查询全显示。
+    nonisolated static func matches(title: String, ownerName: String, query: String) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return true }
+        return title.localizedCaseInsensitiveContains(q)
+            || ownerName.localizedCaseInsensitiveContains(q)
+    }
+
+    private func ownerName(for id: UUID?) -> String {
+        guard let id else { return "公共资料" }
+        if let person = peopleStore.people.first(where: { $0.id == id }) {
+            return person.name.isEmpty ? "未命名命主" : person.name
+        }
+        // 人物档案已删但报告还在：不隐藏、不冒充他人，短 UUID 仅作区分。
+        return "已删除人物 · \(id.uuidString.prefix(8))"
+    }
+
+    private var visibleItems: [EvidenceReportArchive.Item] {
+        items.filter { item in
+            let inScope: Bool
+            switch filter {
+            case .all: inScope = true
+            case .publicOnly: inScope = item.record.ownerID == nil
+            case .owner(let id): inScope = item.record.ownerID == id
+            }
+            return inScope && Self.matches(title: item.record.title,
+                                           ownerName: ownerName(for: item.record.ownerID),
+                                           query: query)
+        }
+    }
+
+    private struct Chip: Identifiable {
+        let filter: OwnerFilter
+        let title: String
+        let count: Int
+        var id: String {
+            switch filter {
+            case .all: return "all"
+            case .publicOnly: return "public"
+            case .owner(let id): return id.uuidString
+            }
+        }
+    }
+
+    /// 筛选胶囊：全部 / 公共 / 各命主（按 UUID 精确匹配）/ 已删除人物孤儿归档。
+    private var chips: [Chip] {
+        var result = [
+            Chip(filter: .all, title: "全部", count: items.count),
+            Chip(filter: .publicOnly, title: "公共资料",
+                 count: items.filter { $0.record.ownerID == nil }.count),
+        ]
+        for person in peopleStore.people {
+            result.append(Chip(filter: .owner(person.id),
+                               title: person.name.isEmpty ? "未命名命主" : person.name,
+                               count: items.filter { $0.record.ownerID == person.id }.count))
+        }
+        let known = Set(peopleStore.people.map(\.id))
+        let orphans = Set(items.compactMap(\.record.ownerID)).subtracting(known)
+            .sorted { $0.uuidString < $1.uuidString }
+        for id in orphans {
+            result.append(Chip(filter: .owner(id), title: ownerName(for: id),
+                               count: items.filter { $0.record.ownerID == id }.count))
+        }
+        return result
+    }
+
     private func refresh() {
         do {
-            let scope: EvidenceReportArchive.Scope = ownerID.map { .owner($0) } ?? (publicOnly ? .unassigned : .all)
+            // 锁定命主时仍按 UUID 扫；未锁定时扫全部后在内存按 UUID 筛，计数与筛选同源。
+            let scope: EvidenceReportArchive.Scope = ownerID.map { .owner($0) } ?? .all
             items = try Self.store().scan(scope: scope)
             error = ""
         } catch {
@@ -27,26 +103,69 @@ struct EvidenceReportArchiveView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                Text("资料报告归档").font(KanyuV6.Typography.pageTitle)
+                Text("资料报告归档").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("仅列出主动保存的资料 PDF；按命主 UUID 隔离，不并入旧版姓名归档。")
                     .font(.footnote).foregroundStyle(Ky.sub)
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(Ky.sub).accessibilityHidden(true)
+                    TextField("搜索标题或命主姓名", text: $query)
+                        .textFieldStyle(.plain)
+                        .autocorrectionDisabled()
+                        .accessibilityLabel("搜索归档报告")
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
+                            .buttonStyle(.plain).foregroundStyle(Ky.sub)
+                            .accessibilityLabel("清除搜索")
+                    }
+                }
+                .padding(.horizontal, 12).padding(.vertical, 9)
+                .background(Ky.card)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
                 if ownerID == nil {
-                    Toggle("仅公共古籍资料", isOn: $publicOnly)
-                        .onChange(of: publicOnly) { _, _ in refresh() }
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(chips) { chip in
+                                let active = filter == chip.filter
+                                Button { filter = chip.filter } label: {
+                                    Text("\(chip.title) \(chip.count)")
+                                        .font(.caption)
+                                        .fontWeight(active ? .bold : .medium)
+                                        .padding(.horizontal, 10).padding(.vertical, 6)
+                                        .background(active ? Ky.qingdai : Ky.elevated)
+                                        .foregroundStyle(active ? Color.white : Ky.ink)
+                                        .clipShape(Capsule())
+                                        .overlay(Capsule().stroke(active ? Ky.qingdai : Ky.line, lineWidth: 0.7))
+                                }.buttonStyle(.plain)
+                                    .accessibilityLabel("筛选 \(chip.title)，\(chip.count) 份")
+                                    .accessibilityAddTraits(active ? [.isSelected] : [])
+                            }
+                        }
+                    }
                 }
                 if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
-                if items.isEmpty && error.isEmpty {
-                    Text("暂无资料报告").foregroundStyle(Ky.sub).kyCard()
+                if error.isEmpty {
+                    Text("显示 \(visibleItems.count) / 共 \(items.count) 份")
+                        .font(.caption).foregroundStyle(Ky.sub)
                 }
-                ForEach(items) { item in
+                if visibleItems.isEmpty && error.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(item.record.title).font(.headline)
+                        Text(items.isEmpty ? "暂无资料报告" : "没有符合当前搜索 / 筛选的报告")
+                            .foregroundStyle(Ky.sub)
+                        if !items.isEmpty {
+                            Button("清除搜索与筛选") { query = ""; filter = .all }
+                                .buttonStyle(.bordered)
+                        }
+                    }.kyCard()
+                }
+                ForEach(visibleItems) { item in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(item.record.title).font(.headline).accessibilityAddTraits(.isHeader)
                         Text(item.record.createdAt.formatted(date: .abbreviated, time: .shortened))
                             .font(.caption).foregroundStyle(Ky.sub)
-                        Text(item.record.ownerID == nil ? "公共资料" : "命主专属资料")
+                        Text(ownerName(for: item.record.ownerID))
                             .font(.caption2).foregroundStyle(Ky.sub)
                         ShareLink(item: item.pdfURL) { Label("分享 PDF", systemImage: "square.and.arrow.up") }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(.bordered).accessibilityLabel("分享 PDF：\(item.record.title)")
                     }.kyCard()
                 }
             }.padding(16)

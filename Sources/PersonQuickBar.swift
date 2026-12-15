@@ -10,7 +10,7 @@ struct PersonQuickBar: View {
     var body: some View {
         if store.people.isEmpty {
             HStack(spacing: 6) {
-                Image(systemName: "person.crop.circle.badge.plus").foregroundStyle(Ky.gold)
+                Image(systemName: "person.crop.circle.badge.plus").foregroundStyle(Ky.gold).accessibilityHidden(true)
                 Text("还没有人物档案——先到「人物档案」建一人，全院都能一键调取。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
             }
@@ -37,6 +37,9 @@ struct PersonQuickBar: View {
                             .clipShape(Capsule())
                             .overlay(Capsule().stroke(active ? Ky.qingdai : Ky.line, lineWidth: 0.7))
                         }.buttonStyle(.plain)
+                        .accessibilityLabel("调取人物：\(p.name.isEmpty ? "未命名" : p.name)，\(p.gender == "M" ? "男" : "女")")
+                        .accessibilityValue(active ? "当前选中" : "未选中")
+                        .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
                     }
                 }
             }

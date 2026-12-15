@@ -36,8 +36,8 @@ struct ProfessionalNarrativeView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                Text("本地生成式研读 · 试点").font(KanyuV6.Typography.pageTitle)
-                Text("由已安装的 Qwen 在设备端生成短篇草稿。程序只核查 JSON 结构、长度与引用是否存在，不证明草稿符合原文。请逐条核对；原生盘面不变。")
+                Text("本地生成式研读 · 试点").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
+                Text("由已安装的 Qwen 在设备端生成短篇草稿。程序核查 JSON 结构、引用是否存在，并把草稿提到的干支、数字、十神、宫位、格局名与所给资料逐项对账；对不上会指出哪句哪个词。这仍不证明草稿符合原文，请逐条核对；原生盘面不变。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if !controller.enabled {
                     Toggle("启用端侧 AI", isOn: $controller.enabled)
@@ -48,17 +48,19 @@ struct ProfessionalNarrativeView: View {
                 }
                 Button("生成一次研读草稿") { confirm = true }
                     .buttonStyle(KyPrimaryButton()).disabled(!canStart)
+                    .accessibilityHint(canStart ? "用本机 Qwen 生成未核验草稿，生成前会再次确认" : "需启用端侧 AI 且本地模型可用")
+                    .accessibilityIdentifier("narrative.generate")
                 if task != nil {
-                    ProgressView("本机生成中")
+                    ProgressView("本机生成中").accessibilityLabel("本机生成中").accessibilityIdentifier("narrative.progress")
                     Button("取消本次生成") { invalidate() }.buttonStyle(.bordered)
                 }
                 if !message.isEmpty { Text(message).font(.caption).foregroundStyle(Ky.sub) }
                 if valid, let draft, !draft.text.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("AI 草稿 · 未核验").font(.headline)
+                        Text("AI 草稿 · 未核验").font(.headline).accessibilityAddTraits(.isHeader)
                         Text(draft.text).textSelection(.enabled)
                     }.kyCard()
-                    Text("逐条核对引用依据").font(.headline)
+                    Text("逐条核对引用依据").font(.headline).accessibilityAddTraits(.isHeader)
                     ForEach(used) { fact in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(fact.id + " · " + fact.title).font(.subheadline.weight(.semibold))
@@ -95,10 +97,26 @@ struct ProfessionalNarrativeView: View {
                 try await AutomaticLocalAIQueue.shared.acquire()
                 defer { AutomaticLocalAIQueue.shared.release() }
                 guard generation == id, valid, !controller.busy, qwen.available, !Task.isCancelled else { return }
-                let raw = try await QwenEngine.shared.explain(prompt: input.prompt)
+                let prompt = input.prompt
+                let raw = try await qwen.runInference { try await QwenEngine.shared.explain(prompt: prompt) }
                 guard generation == id, valid, !controller.busy, !Task.isCancelled else { return }
-                guard let value = ProfessionalNarrativeContract.validate(raw, facts: input.facts) else {
-                    message = "模型输出未通过格式或引用检查，已丢弃。原始资料仍可正常阅读。"; return
+                let value: ProfessionalNarrativeContract.Draft
+                switch ProfessionalNarrativeContract.validateDetailed(raw, facts: input.facts) {
+                case .valid(let draft):
+                    value = draft
+                case .rejected(let issues):
+                    // Show which sentence mismatches which fact, not a blanket refusal.
+                    // Draft is still discarded whole: deleting sentences would break
+                    // the evidence correspondence the user is asked to verify.
+                    let lines = issues.prefix(3).map { issue in
+                        issue.term.isEmpty
+                            ? "格式或引用不合规"
+                            : "「\(issue.sentence)」提到的\(issue.category)「\(issue.term)」在所给资料中没有"
+                    }
+                    message = "本次草稿已拦截：" + lines.joined(separator: "；")
+                        + (issues.count > 3 ? "；另有 \(issues.count - 3) 处" : "")
+                        + "。可重新生成，原始资料仍可正常阅读。"
+                    return
                 }
                 guard !value.text.isEmpty else { message = "本次没有生成可展示草稿。"; return }
                 used = value.evidenceIDs.compactMap { id in input.facts.first { $0.id == id } }

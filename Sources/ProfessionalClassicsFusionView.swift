@@ -17,6 +17,8 @@ struct ProfessionalClassicsFusionView: View {
     }
 
     private func search() {
+        let span = KyPerf.begin(.classicsFusion)
+        defer { span.end(count: bundle?.citations.count) }
         bundle = nil; error = ""
         guard valid else { error = "命主或计算口径已改变，请返回重建资料。"; return }
         bundle = ProfessionalClassicsFusion.prepare(query: query, facts: facts,
@@ -27,7 +29,7 @@ struct ProfessionalClassicsFusionView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                Text("三术 × 古籍依据研读").font(KanyuV6.Typography.pageTitle)
+                Text("三术 × 古籍依据研读").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text(title).font(.headline)
                 Text("仅检索已有原文；盘面事实与古籍分开陈列。AI 只能筛选依据，不建立自动吉凶裁决。")
                     .font(.footnote).foregroundStyle(Ky.sub)
@@ -37,22 +39,26 @@ struct ProfessionalClassicsFusionView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         TextField("检索词，例如月令、用神、四化", text: $query)
                             .textFieldStyle(.roundedBorder).submitLabel(.search).onSubmit { search() }
+                            .accessibilityLabel("古籍检索词").accessibilityHint("输入月令、用神、四化等词，在本机古籍库检索")
+                            .accessibilityIdentifier("classicsFusion.query")
                         Button("检索本地古籍并关联本次资料") { search() }
                             .buttonStyle(KyPrimaryButton())
+                            .accessibilityHint("只检索本机已收录原文，不生成古籍")
+                            .accessibilityIdentifier("classicsFusion.search")
                         Text("本机库 " + ClassicsData.version + " · 最多8条盘面要点与8条古籍候选。")
                             .font(.caption).foregroundStyle(Ky.sub)
                     }.kyCard()
                     if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
                     if let bundle {
                         let report = bundle.report(title: title, receipt: receipt, corpusVersion: ClassicsData.version)
-                        Text("原生盘面 · \(bundle.chartFacts.count)条").font(.headline)
+                        Text("原生盘面 · \(bundle.chartFacts.count)条").font(.headline).accessibilityAddTraits(.isHeader)
                         ForEach(bundle.chartFacts) { fact in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(fact.title).font(.subheadline.weight(.semibold))
                                 Text(fact.value).font(.footnote).textSelection(.enabled)
-                            }.kyCard()
+                            }.kyCard().accessibilityElement(children: .combine)
                         }
-                        Text("古籍 · \(bundle.citations.count)条").font(.headline)
+                        Text("古籍 · \(bundle.citations.count)条").font(.headline).accessibilityAddTraits(.isHeader)
                         if bundle.citations.isEmpty {
                             Text("本地库未命中。不会用 AI 补写古籍。").font(.footnote).foregroundStyle(Ky.sub)
                         } else {

@@ -12,19 +12,27 @@ struct LocalAIControlCenter: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("端侧智能管理").font(KanyuV6.Typography.pageTitle)
-                    Toggle("启用端侧 AI", isOn: $controller.enabled)
+                    Text("端侧智能管理").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
+                    Toggle("启用端侧 AI", isOn: $controller.enabled).accessibilityHint("关闭后原生排盘与解读仍可使用")
                     Toggle("各模块自动提取要点", isOn: $automatic)
                         .disabled(!controller.enabled)
+                        .accessibilityHint(controller.enabled ? "各模块自动在本机提取要点" : "先启用端侧 AI")
                     Text("自动模式使用 Qwen 优先、Apple Intelligence 备选；关闭后原生排盘与解读仍可使用。")
                         .font(.footnote).foregroundStyle(Ky.sub)
+                    LabeledContent("Qwen 本地模型", value: qwen.summaryText)
                     LabeledContent("Apple Intelligence", value: AppleLocalAIProvider().isAvailable ? "可用" : "不可用")
-                    LabeledContent("Qwen", value: qwen.available ? "可用" : "未就绪")
+                    LabeledContent("自动提取要点", value: !controller.enabled ? "随端侧 AI 关闭"
+                        : automatic ? "开（Qwen 优先、Apple 备选）" : "关")
+                    LabeledContent("手动本地问答", value: !controller.enabled ? "随端侧 AI 关闭"
+                        : qwen.available || AppleLocalAIProvider().isAvailable ? "可用" : "无可用模型")
+                    LabeledContent("当前推理", value: qwen.inferring || controller.busy ? "推理中" : "空闲")
+                    LabeledContent("模型已占空间", value: qwen.occupiedBytes.map(QwenModelState.byteText) ?? "统计中")
+                    LabeledContent("温度状态", value: QwenModelState.thermalShortText)
                     Text("自动模式整理原生依据；生成式研读需在对应三术或古籍页面主动确认。")
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("工作入口").font(.headline)
+                    Text("工作入口").font(.headline).accessibilityAddTraits(.isHeader)
                     NavigationLink { AskView() } label: {
                         ProfessionalNavigationCard(title: "手动本地问答", subtitle: "选择本次问题与原生事实", symbol: "bubble.left.and.bubble.right")
                     }.buttonStyle(.plain)
@@ -40,13 +48,13 @@ struct LocalAIControlCenter: View {
                 }.kyCard()
                 QwenModelPanel(model: qwen, inferenceBusy: controller.busy).kyCard()
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("性能与隐私").font(.headline)
+                    Text("性能与隐私").font(.headline).accessibilityAddTraits(.isHeader)
                     Text("自动推理串行；32条事实 / 8000字节输入预算；最多16项结果在内存复用120秒；模型空闲45秒释放。实际性能以真机为准。")
                         .font(.footnote).foregroundStyle(Ky.sub)
                     Button("清除自动 AI 内存结果缓存") {
                         AutomaticLocalAIQueue.shared.clearCache()
                         notice = "已清除内存结果缓存；不删除模型文件或手动历史。"
-                    }.buttonStyle(.bordered)
+                    }.buttonStyle(.bordered).accessibilityHint("只清内存缓存，不删除模型文件或手动历史")
                     if !notice.isEmpty { Text(notice).font(.caption).foregroundStyle(Ky.sub) }
                     Text("不会自动下载权重、上传命盘或写入自动问答历史。")
                         .font(.caption).foregroundStyle(Ky.sub)

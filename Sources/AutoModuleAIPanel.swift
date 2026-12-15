@@ -41,10 +41,11 @@ struct AutoModuleAIPanel: View {
         VStack(alignment: .leading, spacing: 8) {
             Label(title + " · 本地 AI 要点", systemImage: "cpu")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)
+                .accessibilityAddTraits(.isHeader)
             if !controller.enabled {
                 Toggle("启用端侧 AI", isOn: $controller.enabled)
             } else if !automatic {
-                Toggle("启用自动筛选", isOn: $automatic)
+                Toggle("启用自动筛选", isOn: $automatic).accessibilityHint("在本机自动筛选原始资料要点")
             } else if current.busy {
                 Text("手动问答或模型管理进行中。").font(.caption).foregroundStyle(Ky.sub)
             } else if let output, output.request == current {
@@ -53,7 +54,7 @@ struct AutoModuleAIPanel: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(fact.title).font(.subheadline.weight(.semibold))
                         Text(fact.value).font(.footnote).textSelection(.enabled)
-                    }
+                    }.accessibilityElement(children: .combine)
                 }
                 Text(rule).font(.caption2).foregroundStyle(Ky.sub)
                 if let reportEvidence, !output.selected.isEmpty {
@@ -67,7 +68,7 @@ struct AutoModuleAIPanel: View {
                     }.buttonStyle(.bordered)
                 }
             } else if running {
-                ProgressView("本机筛选中")
+                ProgressView("本机筛选中").accessibilityLabel("本机筛选中")
             }
         }
         .kyCard()

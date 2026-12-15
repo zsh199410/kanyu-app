@@ -25,7 +25,7 @@ struct ProfessionalFloorMeasureView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("户型比例测量").font(KanyuV6.Typography.pageTitle)
+                Text("户型比例测量").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("仅适用于比例一致、正投影的平面图。用图纸标注或实测已知长度校准；透视照片、拉伸图纸不能据此精确测量。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if let normalized {
@@ -33,17 +33,21 @@ struct ProfessionalFloorMeasureView: View {
                         Text("基准两点").tag(0)
                         Text("待测两点").tag(1)
                     }.pickerStyle(.segmented)
+                        .accessibilityLabel("选点方式").accessibilityValue(mode == 0 ? "基准两点" : "待测两点")
                     diagram(normalized)
                     Text("基准：\(reference.count)/2 · 待测：\(target.count)/2")
                         .font(.caption)
+                        .accessibilityLabel("选点进度，基准已选 \(reference.count) 个共 2 个，待测已选 \(target.count) 个共 2 个")
                     HStack {
                         Button("重选基准") { reference = []; target = []; mode = 0 }.buttonStyle(.bordered)
                         Button("重选待测") { target = []; mode = 1 }.buttonStyle(.bordered)
                     }
                     TextField("基准实际长度（米）", text: $known)
+                        .accessibilityLabel("基准实际长度，米")
                         .keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
                     if let result {
                         Text("图纸比例估算：约 " + String(format: "%.2f", result) + " 米").font(.headline)
+                            .accessibilityLabel("图纸比例估算约 \(String(format: "%.2f", result)) 米，仅为图纸比例换算")
                         Text("仅为图纸比例换算，不是实地测距或建筑测绘结果。").font(.caption).foregroundStyle(Ky.sub)
                     } else {
                         Text("请选择两组有效端点并输入已知长度。").font(.caption).foregroundStyle(Ky.sub)
@@ -132,6 +136,8 @@ struct ProfessionalFloorMeasureView: View {
                 }
             }
             .accessibilityLabel("图纸测量选点区域")
+            .accessibilityHint("在图纸上点选\(mode == 0 ? "基准" : "待测")两点")
+            .accessibilityValue("基准已选 \(reference.count) 个，待测已选 \(target.count) 个")
     }
 
     private func detect(_ bitmap: UIImage) {

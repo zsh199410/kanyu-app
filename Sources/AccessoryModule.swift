@@ -123,6 +123,8 @@ struct AccessoryListView: View {
                             accessoryRow(item)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("\(item.name)，对应五行\(item.wuxing)，可信度\(item.trust)")
+                        .accessibilityHint("打开配饰详情，民间象征层，不代表功效主张")
                     }
                 }
                 Text("口径说明：每条均有来源与可信度字段；真迹原文只作引用，不得升格为库口径；全部条目只进民间象征层。".scriptConverted)
@@ -140,7 +142,7 @@ struct AccessoryListView: View {
     private func accessoryRow(_ item: AccessoryItem) -> some View {
         HStack(spacing: 12) {
             Text(item.wuxing.scriptConverted)
-                .font(.system(size: 16, weight: .bold, design: .serif))
+                .font(.system(size: 16, weight: .bold, design: .serif)) // 663保留：五行徽标36pt固定框
                 .foregroundStyle(Ky.qingdai)
                 .frame(width: 36, height: 36)
                 .background(Ky.qingdai.opacity(0.13))
@@ -159,6 +161,7 @@ struct AccessoryListView: View {
             Image(systemName: "chevron.right")
                 .font(.caption)
                 .foregroundStyle(Ky.sub)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
@@ -209,6 +212,6 @@ struct AccessoryDetailView: View {
                 .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.gold)
             Text(text)
                 .font(.callout).foregroundStyle(Ky.ink)
-        }
+        }.accessibilityElement(children: .combine)
     }
 }

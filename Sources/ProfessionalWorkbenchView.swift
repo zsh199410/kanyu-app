@@ -142,6 +142,8 @@ private struct ProfessionalNatalView: View {
     private var current: Bool { peopleStore.currentPerson == person && rules == LocalFactRules.current }
 
     private func load() {
+        let span = KyPerf.begin(mode == .bazi ? .paipanBazi : .paipanZiwei)
+        defer { span.end(count: facts.count) }
         facts = []; error = ""; rules = nil
         guard peopleStore.currentPerson == person else { error = "命主已改变，请重新进入。"; return }
         let currentRules = LocalFactRules.current
@@ -230,6 +232,8 @@ private struct ProfessionalQimenView: View {
     @State private var error = ""
 
     private func calculate() {
+        let span = KyPerf.begin(.paipanQimen)
+        defer { span.end(count: facts.count) }
         facts = []; error = ""
         guard first != second,
               let a = QimenEngine.chart(for: first, longitude: nil, jigong: .kun2, angan: true),

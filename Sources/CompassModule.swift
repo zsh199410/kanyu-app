@@ -487,14 +487,18 @@ struct CompassStandaloneView: View {
                 Text("倾斜时罗盘会漂，锁定只采放平时的读数并取平均。".scriptConverted)
                     .font(.caption).foregroundStyle(.secondary)
             }
-        }
+        }.accessibilityElement(children: .combine)
+            .accessibilityLabel("水平仪，倾斜 \(String(format: "%.1f", motion.flatTilt)) 度，\(motion.isLevelForCompass ? "已放平，可以锁定" : "未放平，把手机平放")")
     }
 
     private var readoutCard: some View {
         VStack(spacing: 4) {
             let d = smoothedDisplayHeading
             Text(northMode == 0 ? "真北 \(CompassMath.format(d))".scriptConverted : "磁北 \(CompassMath.format(d))".scriptConverted)
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .accessibilityLabel(northMode == 0 ? "真北读数" : "磁北读数")
+                .accessibilityValue(d >= 0 ? "\(CompassMath.format(d))，\(CompassMath.mountain(for: d))山，\(CompassMath.palace(for: d))宫" : "等待罗盘")
+                .accessibilityIdentifier("compass.reading")
             Text((d >= 0 ? "\(CompassMath.mountain(for: d))山 · \(CompassMath.palace(for: d))宫" : "等待罗盘…").scriptConverted)
                 .font(.headline).foregroundStyle(.secondary)
             Text("磁北 \(CompassMath.format(location.displayMagneticHeading)) · \(declinationText)".scriptConverted)
@@ -536,6 +540,8 @@ struct CompassStandaloneView: View {
             HStack(spacing: 8) {
                 Text("手动磁偏角（度，东偏为正）".scriptConverted).font(.caption).foregroundStyle(.secondary)
                 TextField("留空＝自动", text: $manualDeclination)
+                    .accessibilityLabel("手动磁偏角，度，东偏为正")
+                    .accessibilityHint("留空使用自动校正")
                     .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 110)
@@ -594,6 +600,8 @@ struct CompassStandaloneView: View {
         VStack(spacing: 8) {
             if !collectHint.isEmpty {
                 Text(collectHint.scriptConverted).font(.caption).foregroundStyle(.secondary)
+                    .accessibilityLabel("锁定采样状态").accessibilityValue(collectHint)
+                    .accessibilityIdentifier("compass.collectHint")
             }
             Text("测法：手机端平、远离汽车钢筋电器；原地慢转半圈等读数稳定后再锁定。坐向以真北读数为准入盘，磁北读数留作互校。".scriptConverted)
                 .font(.caption).foregroundStyle(.secondary)
@@ -603,11 +611,12 @@ struct CompassStandaloneView: View {
     private func lockCard(_ lock: CompassLock) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("已锁定".scriptConverted).font(.headline)
+                Text("已锁定".scriptConverted).font(.headline).accessibilityAddTraits(.isHeader)
+                    .accessibilityLabel("已锁定，\(lock.sitFaceText)，真北 \(CompassMath.format(lock.trueNorth))，\(lock.mountain)山")
                 Spacer()
                 Text(lock.sitFaceText).font(.subheadline).foregroundStyle(.secondary)
             }
-            let fmt = lockDateFormatter
+            let fmt = Self.lockDateFormatter
             VStack(alignment: .leading, spacing: 3) {
                 Text("真北 \(CompassMath.format(lock.trueNorth)) \(lock.mountain)山 · 磁北 \(CompassMath.format(lock.magnetic))".scriptConverted)
                     .font(.subheadline)
@@ -615,6 +624,7 @@ struct CompassStandaloneView: View {
                     .font(.caption).foregroundStyle(.secondary)
                 Text("精度 ±\(Int(lock.accuracy))° · 倾斜 \(String(format: "%.1f°", lock.tilt)) · \(lock.samples) 次采样平均 · 集中度 \(String(format: "%.2f", lock.spread))".scriptConverted)
                     .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityLabel("锁定精度正负 \(Int(lock.accuracy)) 度，倾斜 \(String(format: "%.1f", lock.tilt)) 度，\(lock.samples) 次采样平均，集中度 \(String(format: "%.2f", lock.spread))")
                 Text("锁定时间 \(fmt.string(from: lock.timestamp))")
                     .font(.caption).foregroundStyle(.secondary)
                 // 稳定性分析：只展示已有 samples＋spread，不新增存储。
@@ -654,12 +664,13 @@ struct CompassStandaloneView: View {
         .kyGlass(corner: 16)
     }
 
-    private var lockDateFormatter: DateFormatter {
+    // Build 660：静态复用，避免罗盘页高频重绘时每次新建 DateFormatter（格式/时区口径不变）
+    private static let lockDateFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return f
-    }
+    }()
 
     private var basisText: some View {
         Text("依据与金标准：磁偏角按 WMM2025（NOAA NCEI＋英国地质调查局，Chulliat et al. 2025，doi:10.25923/prbcs316）现算，优先取设备真北（系统内建校正），无真北时按定位经纬度现算；梁平默认 30.654°N、107.770°E。二十四山与 FengshuiEngine 同口径（子起顺时针，每山 15°，＋7.5° 偏置，0°＝子山正北）；坐山度数＝罗盘「大门外朝内」真北读数，向山＝坐山＋12 山。金标准见 Web test_compass.py（NOAA §1.5 数值例逐项对拍，284 断言全过）与 test_compass_swift_table.py（Swift 系数表逐项对拍）。传感器精度约 ±5°（校准良好时）；远离磁铁／金属，出现校准提示时按系统提示画 8 字。".scriptConverted)
@@ -846,7 +857,7 @@ struct CompassStandaloneView: View {
                     let bearing = Double(i) * 15
                     let ang = (bearing - heading) * Double.pi / 180
                     Text(CompassMath.mountains[i].scriptConverted)
-                        .font(.system(size: 11, weight: .semibold))
+                        .font(.system(size: 11, weight: .semibold)) // 663保留：表盘刻度字，与半径几何绑定
                         .foregroundStyle(i == 0 ? Ky.instCinnabar : Ky.instGold)
                         .position(x: half + mountainR * sin(ang), y: half - mountainR * cos(ang))
                 }
@@ -862,7 +873,7 @@ struct CompassStandaloneView: View {
                 }
             }
             Image(systemName: "arrowtriangle.up.fill")
-                .font(.system(size: 17)).foregroundStyle(Ky.instGold)
+                .font(.system(size: 17)).foregroundStyle(Ky.instGold) // 663保留：定盘针几何，与offset绑定
                 .offset(y: -size * 26 / 260)
             Circle().fill(Ky.instCinnabar).frame(width: 7, height: 7).offset(y: size * 24 / 260)
             Circle().fill(Ky.instGold).frame(width: 9, height: 9)
@@ -955,6 +966,9 @@ struct CompassStandaloneView: View {
         VStack(spacing: 6) {
             if collecting {
                 ProgressView(value: Double(trueSamples.count), total: 8)
+                    .accessibilityLabel("锁定采样进度")
+                    .accessibilityValue("已采 \(trueSamples.count) 次，共 8 次，集中度 \(samplingSpreadText)")
+                    .accessibilityIdentifier("compass.samplingProgress")
                 Text("采样 \(trueSamples.count)/8 · 集中度 \(samplingSpreadText)".scriptConverted)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -970,6 +984,9 @@ struct CompassStandaloneView: View {
             }
             .buttonStyle(KyPrimaryButton())
             .disabled(collecting)
+            .accessibilityLabel(justLocked ? "已锁定" : (collecting ? "采样中，已采 \(trueSamples.count) 次，共 8 次" : "锁定当前度数和山向"))
+            .accessibilityHint(collecting ? "保持放平，采样完成自动锁定" : "放平后自动采样 8 次取平均，只输出真北坐山度数")
+            .accessibilityIdentifier("compass.lock")
             if let pending = pendingLock, !collecting {
                 Button {
                     lockStore.setLock(pending)
@@ -984,6 +1001,8 @@ struct CompassStandaloneView: View {
                         .padding(.vertical, 4)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityHint("采样集中度偏低，质量不达标已标注，确认后仍锁定")
+                .accessibilityIdentifier("compass.forceLock")
             }
         }
         .padding(.horizontal, 16)

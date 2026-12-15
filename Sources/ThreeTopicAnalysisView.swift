@@ -61,7 +61,7 @@ struct ThreeTopicAnalysisView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
-                Text("三术主题分析").font(KanyuV6.Typography.pageTitle)
+                Text("三术主题分析").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("按主题整理原生事实；奇门宫位由用户明确选择，不自动假定用神。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if !valid {
@@ -73,11 +73,15 @@ struct ThreeTopicAnalysisView: View {
                             ForEach(ThreeTopicAnalysis.Topic.allCases) { t in
                                 Text(t.rawValue).tag(t)
                             }
-                        }
+                        }.accessibilityLabel("分析主题").accessibilityValue(topic.rawValue)
+                            .accessibilityIdentifier("threeTopic.topic")
                         Picker("奇门指定宫位", selection: $palace) {
                             Text("不指定").tag(0)
                             ForEach(1...9, id: \.self) { p in Text("\(p)宫").tag(p) }
-                        }
+                        }.accessibilityLabel("奇门指定宫位")
+                            .accessibilityValue(palace == 0 ? "不指定" : "\(palace)宫")
+                            .accessibilityHint("宫位由你明确选择，不自动假定用神")
+                            .accessibilityIdentifier("threeTopic.palace")
                         Text("事项时间：" + DisplayTimeReceipt.beijing(snapshot.event))
                             .font(.caption).foregroundStyle(Ky.sub)
                     }.kyCard()
@@ -88,7 +92,7 @@ struct ThreeTopicAnalysisView: View {
                         ThreeScopeAuditPanel(rows: ThreeScopeAudit.inspect(topic: topic,
                             palace: palace == 0 ? nil : palace, sections: sections))
                         VStack(alignment: .leading, spacing: 8) {
-                Text("一致与分歧").font(.headline)
+                Text("一致与分歧").font(.headline).accessibilityAddTraits(.isHeader)
                 Text("各术证据分开呈现：同向只说明证据并列，分歧不投票、不加权、不出综合分，裁决留人。缺哪术证据明示缺失，不补位编造。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 ForEach(sections) { section in

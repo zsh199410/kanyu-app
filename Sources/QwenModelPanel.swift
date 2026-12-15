@@ -9,11 +9,83 @@ final class QwenModelState: ObservableObject {
     @Published private(set) var done: Int64 = 0
     @Published private(set) var total: Int64 = 0
     @Published private(set) var status = ""
+    /// 模型目录实际已占字节；nil 表示尚未统计完成（不冒充 0）。
+    @Published private(set) var occupiedBytes: Int64?
+    /// 当前推理开始时刻；nil 表示没有经本状态跟踪的推理在跑。
+    @Published private(set) var inferenceStartedAt: Date?
+    @Published private(set) var lastInferenceSeconds: Double?
+    @Published private(set) var cancelRequested = false
     private var task: Task<Void, Never>?
+    private var inferenceTask: Task<String, Error>?
     private var generation: UUID?
     var available: Bool { installed && !working && QwenEngine.eligibleDevice }
+    var inferring: Bool { inferenceStartedAt != nil }
 
-    func refresh() async { installed = await QwenEngine.shared.isInstalled() }
+    static func byteText(_ bytes: Int64) -> String {
+        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    }
+    /// 热状态大白话；serious/critical 与引擎 thermallySafe 拦截口径一致。
+    static func thermalText(_ state: ProcessInfo.ThermalState) -> String {
+        switch state {
+        case .nominal: return "温度正常，可以下载和推理。"
+        case .fair: return "机身有点热，还能用；长时间推理会更热。"
+        case .serious: return "机身过热，已暂停下载和推理，凉下来再试。"
+        case .critical: return "机身严重过热，已暂停下载和推理，请先降温。"
+        @unknown default: return "温度状态未知。"
+        }
+    }
+    static var thermalShortText: String {
+        switch QwenEngine.thermalState {
+        case .nominal: return "正常"
+        case .fair: return "偏热"
+        case .serious: return "过热（已暂停）"
+        case .critical: return "严重过热（已暂停）"
+        @unknown default: return "未知"
+        }
+    }
+    /// 一句话汇总，供控制中心与面板共用；available 口径不变，此处只做展示归因。
+    var summaryText: String {
+        if working {
+            return total > 0 ? "下载中 \(Int(Double(done) * 100 / Double(total)))%" : "下载准备中"
+        }
+        if inferring { return "推理中" }
+        if !QwenEngine.eligibleDevice { return "设备不满足试点条件" }
+        if QwenEngine.thermalState == .serious || QwenEngine.thermalState == .critical {
+            return "过热暂停，凉下来再试"
+        }
+        if !installed { return (occupiedBytes ?? 0) > 0 ? "未装完（有未完成文件可续）" : "未安装" }
+        return "可用"
+    }
+
+    func refresh() async {
+        installed = await QwenEngine.shared.isInstalled()
+        occupiedBytes = await QwenEngine.shared.storageUsageBytes()
+    }
+
+    /// 统一跟踪一次推理：记录开始时刻与耗时，并保存可取消句柄。
+    /// 调用方任务被取消时转发取消到推理任务，不改变原有取消语义。
+    func runInference(_ operation: @escaping @Sendable () async throws -> String) async throws -> String {
+        guard inferenceTask == nil else { return try await operation() }
+        let started = Date()
+        inferenceStartedAt = started
+        cancelRequested = false
+        let running = Task { try await operation() }
+        inferenceTask = running
+        defer {
+            inferenceTask = nil
+            inferenceStartedAt = nil
+            lastInferenceSeconds = Date().timeIntervalSince(started)
+        }
+        return try await withTaskCancellationHandler {
+            try await running.value
+        } onCancel: {
+            running.cancel()
+        }
+    }
+    func cancelInference() {
+        cancelRequested = true
+        inferenceTask?.cancel()
+    }
 
     func install() {
         guard !working else { return }
@@ -43,7 +115,7 @@ final class QwenModelState: ObservableObject {
         working = true
         Task { @MainActor in
             defer { working = false }
-            do { try await QwenEngine.shared.remove(); status = "已删除本地模型文件" }
+            do { try await QwenEngine.shared.remove(); status = "已删除模型目录，空间已释放；档案与历史未动" }
             catch { status = "删除失败：" + error.localizedDescription }
             await refresh()
         }
@@ -55,7 +127,10 @@ struct QwenLocalProvider: LocalAIProvider {
     var displayName: String { QwenEngine.title }
     var isAvailable: Bool { QwenModelState.shared.available }
     func select(question: String, facts: [LocalAIFact]) async throws -> String {
-        try await QwenEngine.shared.select(prompt: LocalAISelection.prompt(question: question, facts: facts))
+        let prompt = try LocalAISelection.prompt(question: question, facts: facts)
+        return try await QwenModelState.shared.runInference {
+            try await QwenEngine.shared.select(prompt: prompt)
+        }
     }
 }
 
@@ -68,41 +143,92 @@ struct QwenModelPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Qwen 本地模型").font(.headline).foregroundStyle(Ky.ink)
-            Text("约 1.72 GB 权重 · 仅非蜂窝、非计费网络主动下载 · 默认不下载。")
+            Text("Qwen 本地模型").font(.headline).foregroundStyle(Ky.ink).accessibilityAddTraits(.isHeader)
+            Text("权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另有少量配置文件 · 仅非蜂窝、非计费网络主动下载 · 默认不下载。")
                 .font(.caption).foregroundStyle(Ky.sub)
             Text("试点要求真机及至少约 6 GB 物理内存；不保证所有设备可运行。当前仅按完整文件续传，暂停或退出会取消当前文件。")
                 .font(.caption).foregroundStyle(Ky.sub)
             Text(model.installed ? "文件已安装（推理前完整校验）" : "未安装完整模型")
                 .font(.callout).foregroundStyle(Ky.sub)
+                .accessibilityLabel("模型状态").accessibilityValue(model.installed ? "文件已安装，推理前完整校验" : "未安装完整模型")
             if !QwenEngine.eligibleDevice { Text("当前设备不满足试点运行条件。").font(.caption).foregroundStyle(Ky.sub) }
+            LabeledContent("已占空间", value: model.occupiedBytes.map {
+                QwenModelState.byteText($0) + (model.installed ? "（完整模型）" : $0 > 0 ? "（未完成下载）" : "")
+            } ?? "统计中")
+                .font(.callout).foregroundStyle(Ky.sub)
+                .accessibilityLabel("模型已占空间")
+                .accessibilityValue(model.occupiedBytes.map { QwenModelState.byteText($0) } ?? "统计中")
+            if !model.installed, (model.occupiedBytes ?? 0) > 0 {
+                Text("有未完成文件：点「下载 / 继续」会先校验已完整的，只补缺的，不用从头下。")
+                    .font(.caption).foregroundStyle(Ky.sub)
+            }
+            // 热状态/低电量每 5 秒刷新一次快照，不靠其他状态变化带动重绘。
+            TimelineView(.periodic(from: .now, by: 5)) { _ in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(QwenModelState.thermalText(QwenEngine.thermalState))
+                        .font(.caption).foregroundStyle(Ky.sub)
+                    if QwenEngine.lowPowerMode {
+                        Text("低电量模式开着：推理后不保留热模型，下次会重新加载、慢一些；关掉低电量模式会快一点。")
+                            .font(.caption).foregroundStyle(Ky.sub)
+                    }
+                }
+            }
             if model.total > 0 {
                 ProgressView(value: Double(model.done), total: Double(model.total))
+                    .accessibilityLabel("模型下载进度")
+                    .accessibilityValue(String(format: "已下载 %.0f%%", Double(model.done) * 100 / Double(model.total)))
+                    .accessibilityIdentifier("qwen.downloadProgress")
                 Text(String(format: "已下载 %.0f%% · %.0f / %.0f MB",
                             Double(model.done) * 100 / Double(model.total),
                             Double(model.done) / 1_000_000, Double(model.total) / 1_000_000))
                     .font(.caption).foregroundStyle(Ky.sub)
             }
+            if let started = model.inferenceStartedAt {
+                TimelineView(.periodic(from: started, by: 1)) { context in
+                    Text("推理中 · 已用 \(max(0, Int(context.date.timeIntervalSince(started)))) 秒")
+                        .font(.callout).foregroundStyle(Ky.sub)
+                }
+                HStack {
+                    Button(model.cancelRequested ? "已请求取消" : "取消推理") { model.cancelInference() }
+                        .buttonStyle(.bordered).disabled(model.cancelRequested)
+                    Text("取消后当前这一步结束即停，不删模型、不影响档案。")
+                        .font(.caption).foregroundStyle(Ky.sub)
+                }
+            } else if inferenceBusy {
+                Text("推理中（由其他页面发起，在发起页面可取消）。")
+                    .font(.callout).foregroundStyle(Ky.sub)
+            } else if let seconds = model.lastInferenceSeconds {
+                Text(String(format: "上次运行用时 %.1f 秒（含取消或未完成）。", seconds))
+                    .font(.caption).foregroundStyle(Ky.sub)
+            }
             if !model.status.isEmpty { Text(model.status).font(.caption).foregroundStyle(Ky.sub) }
             HStack {
                 if model.working {
-                    Button("取消下载") { model.cancel() }.buttonStyle(.bordered)
+                    Button("取消下载") { model.cancel() }.buttonStyle(.bordered).accessibilityHint("已校验的完整文件保留，下次继续")
                 } else {
                     Button("下载 / 继续") { confirm = true }
                         .buttonStyle(.borderedProminent)
-                        .disabled(model.installed || !QwenEngine.eligibleDevice || inferenceBusy)
+                        .accessibilityHint("约 1.72 GB，仅非蜂窝、非计费网络，下载前会再次确认")
+                        .accessibilityIdentifier("qwen.download")
+                        .disabled(model.installed || !QwenEngine.eligibleDevice || inferenceBusy || model.inferring)
                     Button("删除文件", role: .destructive) { confirmDelete = true }
-                        .buttonStyle(.bordered).disabled(inferenceBusy)
+                        .buttonStyle(.bordered)
+                        .disabled(inferenceBusy || model.inferring || (!model.installed && (model.occupiedBytes ?? 0) == 0))
+                        .accessibilityHint("删除完整与未完成模型文件，删除前会再次确认")
                 }
             }
         }
-        .confirmationDialog("仅下载公开模型文件，约需 1.8 GB 网络流量及额外存储，不上传档案。", isPresented: $confirm) {
+        .confirmationDialog("仅下载公开模型文件，权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另需预留校验空间，不上传档案。", isPresented: $confirm) {
             Button("开始下载") { model.install() }
             Button("取消", role: .cancel) {}
         }
-        .confirmationDialog("删除完整与未完成模型文件？", isPresented: $confirmDelete) {
-            Button("删除", role: .destructive) { model.remove() }
+        .confirmationDialog("删除模型文件，释放 \(model.occupiedBytes.map(QwenModelState.byteText) ?? "已占") 空间？",
+                            isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("只删模型目录", role: .destructive) { model.remove() }
             Button("取消", role: .cancel) {}
+        } message: {
+            Text("只删除完整与未完成的模型文件，不删档案、历史与报告。删除后要用需重新下载。")
         }
+        .task { await model.refresh() }
     }
 }

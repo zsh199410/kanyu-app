@@ -7,6 +7,14 @@ final class AutomaticLocalAIQueue {
     static let shared = AutomaticLocalAIQueue()
     private var occupied = false
 
+    /// Hard caps so a failing local model cannot spin or queue forever.
+    static let maxAttempts = 2            // total tries per select, incl. first
+    static let acquireTimeout: TimeInterval = 120
+    enum QueueError: Error { case busyTimeout }
+    /// Last failure, category only — never facts, questions or draft text.
+    private(set) var lastFailureReason: String?
+    private(set) var lastAttemptCount = 0
+
     private struct CacheInput: Encodable {
         let provider: String
         let question: String
@@ -38,20 +46,40 @@ final class AutomaticLocalAIQueue {
         let key = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
         if provider.isAvailable, let hit = cache[key],
            LocalAISelection.validate(hit.raw, facts: facts) != nil { return hit.raw }
-        let raw = try await provider.select(question: question, facts: facts)
-        try Task.checkCancellation()
-        if epoch == cacheEpoch, LocalAISelection.validate(raw, facts: facts) != nil {
-            if cache.count >= cacheLimit, let oldest = cache.min(by: { $0.value.inserted < $1.value.inserted }) {
-                cache.removeValue(forKey: oldest.key)
+        var attempt = 0
+        while true {
+            attempt += 1
+            do {
+                let raw = try await provider.select(question: question, facts: facts)
+                try Task.checkCancellation()
+                lastAttemptCount = attempt
+                lastFailureReason = nil
+                if epoch == cacheEpoch, LocalAISelection.validate(raw, facts: facts) != nil {
+                    if cache.count >= cacheLimit, let oldest = cache.min(by: { $0.value.inserted < $1.value.inserted }) {
+                        cache.removeValue(forKey: oldest.key)
+                    }
+                    cache[key] = CacheEntry(raw: raw, inserted: ProcessInfo.processInfo.systemUptime)
+                }
+                return raw
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                lastAttemptCount = attempt
+                lastFailureReason = String(String(describing: error).prefix(80))
+                if attempt >= Self.maxAttempts { throw error }
+                try await Task.sleep(nanoseconds: 300_000_000)
             }
-            cache[key] = CacheEntry(raw: raw, inserted: ProcessInfo.processInfo.systemUptime)
         }
-        return raw
     }
 
     func acquire() async throws {
+        let deadline = ProcessInfo.processInfo.systemUptime + Self.acquireTimeout
         while occupied {
             try Task.checkCancellation()
+            if ProcessInfo.processInfo.systemUptime > deadline {
+                lastFailureReason = "等待本地 AI 队列超时"
+                throw QueueError.busyTimeout
+            }
             try await Task.sleep(nanoseconds: 150_000_000)
         }
         try Task.checkCancellation()

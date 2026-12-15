@@ -76,6 +76,7 @@ struct QuizView: View {
                 Text("共 \(total) 题 · 覆盖 10 个口径点，每点至少 2 题。每题答案由本机引擎现算复核；答错即显示解析与口径出处。得分与错题回顾只存本机，不落库。".scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                 if submitted {
                     Text("得分：\(score) / \(total)".scriptConverted).font(.headline).foregroundStyle(Ky.ink)
+                        .accessibilityLabel("得分 \(score) 分，共 \(total) 题")
                 }
             }
             ForEach(QuizData.questions) { q in
@@ -90,15 +91,22 @@ struct QuizView: View {
                                 }
                             }.buttonStyle(.plain)
                             .disabled(submitted)
+                            .accessibilityLabel("第\(q.id)题选项：\(o)")
+                            .accessibilityValue(choiceAnswers[q.id] == j ? "已选" : "未选")
+                            .accessibilityAddTraits(choiceAnswers[q.id] == j ? [.isButton, .isSelected] : .isButton)
                         }
                     } else {
                         HStack(spacing: 24) {
                             Button { judgeAnswers[q.id] = true } label: {
                                 Label("对".scriptConverted, systemImage: judgeAnswers[q.id] == true ? "checkmark.circle.fill" : "circle").foregroundStyle(Ky.gold)
                             }.buttonStyle(.plain)
+                            .accessibilityLabel("第\(q.id)题判断：对")
+                            .accessibilityValue(judgeAnswers[q.id] == true ? "已选" : "未选")
                             Button { judgeAnswers[q.id] = false } label: {
                                 Label("错".scriptConverted, systemImage: judgeAnswers[q.id] == false ? "checkmark.circle.fill" : "circle").foregroundStyle(Ky.gold)
                             }.buttonStyle(.plain)
+                            .accessibilityLabel("第\(q.id)题判断：错")
+                            .accessibilityValue(judgeAnswers[q.id] == false ? "已选" : "未选")
                         }
                         .disabled(submitted)
                     }
@@ -125,6 +133,8 @@ struct QuizView: View {
                     }
                 }.buttonStyle(.plain)
                 .font(.headline).foregroundStyle(Ky.gold)
+                .accessibilityHint(submitted ? "清空答案重新作答" : "在本机判分，答错显示解析与出处")
+                .accessibilityIdentifier("quiz.submit")
             }
         }
         .navigationTitle("排盘口径自测".scriptConverted)

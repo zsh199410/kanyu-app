@@ -15,11 +15,11 @@ struct LocalEvidenceReportView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(title).font(KanyuV6.Typography.pageTitle)
+                Text(title).font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("原生事实与 AI 筛选分开标注；分享由用户主动发起。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 ShareLink(item: report) { Label("分享报告文本", systemImage: "square.and.arrow.up") }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.bordered).accessibilityHint("分享由你主动发起")
                 Button("生成 PDF") {
                     do {
                         pdf = try Self.makePDF(title: title, report: report)
@@ -29,7 +29,7 @@ struct LocalEvidenceReportView: View {
                         pdf = nil
                         self.error = "PDF 生成失败，仍可分享完整文本。"
                     }
-                }.buttonStyle(KyPrimaryButton())
+                }.buttonStyle(KyPrimaryButton()).accessibilityIdentifier("report.makePDF")
                 if let pdf {
                     ShareLink(item: pdf) { Label("分享 PDF", systemImage: "doc.richtext") }
                         .buttonStyle(.bordered)
@@ -48,6 +48,7 @@ struct LocalEvidenceReportView: View {
                             self.error = "归档失败，原 PDF 仍可分享。"
                         }
                     }.buttonStyle(.bordered).disabled(archived)
+                        .accessibilityHint(archived ? "已保存" : "主动保存到资料报告归档，按命主隔离")
                     NavigationLink("查看资料报告归档") { EvidenceReportArchiveView(ownerID: ownerID) }
                         .buttonStyle(.bordered)
                 }
@@ -65,12 +66,14 @@ struct LocalEvidenceReportView: View {
     private enum ExportError: Error { case incomplete }
 
     private static func makePDF(title: String, report: String) throws -> URL {
+        let span = KyPerf.begin(.reportPDF)
         let page = CGRect(x: 0, y: 0, width: 595, height: 842)
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = 5
         let text = NSAttributedString(string: title + "\n\n" + report,
             attributes: [.font: UIFont.systemFont(ofSize: 13),
                          .foregroundColor: UIColor.black, .paragraphStyle: paragraph])
+        defer { span.end(count: text.length) }
         let framesetter = CTFramesetterCreateWithAttributedString(text as CFAttributedString)
         let path = CGPath(rect: CGRect(x: 40, y: 44, width: 515, height: 754), transform: nil)
         var offset = 0

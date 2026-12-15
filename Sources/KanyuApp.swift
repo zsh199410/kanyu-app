@@ -422,6 +422,7 @@ final class SurveyStore: ObservableObject {
     private var indexURL: URL { baseDir.appendingPathComponent("index.json") }
 
     init(baseDirectory: URL? = nil) {
+        KyPerf.anchorLaunch() // Build 660 启动耗时锚点（store-init→首帧口径，见 KyPerf）
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         baseDir = baseDirectory ?? docs.appendingPathComponent("AppData", isDirectory: true)
         try? FileManager.default.createDirectory(at: baseDir, withIntermediateDirectories: true)
@@ -1238,6 +1239,10 @@ struct KanyuSurveyApp: App {
                 .environmentObject(motion)
                 .environmentObject(lockStore)
                 .environmentObject(peopleStore)
+                .onAppear {
+                    KyPerf.markFirstFrame()
+                    KyPerf.prewarmClassics()
+                }
         }
     }
 }
@@ -1273,7 +1278,7 @@ struct AppLogoView: View {
                     .fill(LinearGradient(colors: [Color(rgb: 0x1B3B48), Color(rgb: 0x0F171E)], startPoint: .top, endPoint: .bottom))
                 Circle().stroke(Ky.instGold.opacity(0.75), lineWidth: 1.5).padding(size * 0.16)
                 Image(systemName: "safari.fill")
-                    .font(.system(size: size * 0.48))
+                    .font(.system(size: size * 0.48)) // 663保留：Logo比例字，与size参数绑定
                     .foregroundStyle(Ky.instGold)
             }
             .frame(width: size, height: size)
@@ -1357,7 +1362,7 @@ struct KyProgressRing: View {
                         style: StrokeStyle(lineWidth: 4.5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text("\(done)/\(total)")
-                .font(KyV2.tabular(11, weight: .bold))
+                .font(KyV2.tabular(11, weight: .bold)) // 663保留：进度环徽标字，与环径绑定
                 .foregroundStyle(Ky.ink)
         }.frame(width: size, height: size)
     }
@@ -1399,7 +1404,7 @@ struct OnboardingView: View {
                     KySectionTitle(title: "五个分页", trailing: "底部切换")
                     ForEach(onboardingTabs, id: \.0) { tab in
                         HStack(spacing: 10) {
-                            Image(systemName: tab.1).font(.system(size: 14, weight: .semibold)).foregroundStyle(Ky.qingdai)
+                            Image(systemName: tab.1).font(.system(size: 14, weight: .semibold)).foregroundStyle(Ky.qingdai) // 663保留：图标牌30pt固定框
                                 .frame(width: 30, height: 30).background(Ky.qingdai.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                             Text((tab.0 + "：" + tab.2).scriptConverted).font(.callout).foregroundStyle(Ky.ink)
                         }
@@ -1546,7 +1551,7 @@ struct HomePageView: View {
                     Spacer()
                     Button { signBannerDismissed = true } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.system(.caption2, weight: .bold))
                             .foregroundStyle(Ky.sub)
                     }
                     .buttonStyle(.plain)
@@ -1574,7 +1579,7 @@ struct HomePageView: View {
                 Text("\(info.yearInGanZhi)年 · \(info.monthInGanZhi)月 ·")
                     .font(.caption).foregroundStyle(Ky.sub)
                 Text("\(info.dayInGanZhi)日")
-                    .font(.system(size: 17, weight: .bold, design: .serif)).foregroundStyle(Ky.ink)
+                    .font(.system(.body, design: .serif, weight: .bold)).foregroundStyle(Ky.ink)
                 Spacer()
                 Text("农历\(info.monthInChinese)月\(info.dayInChinese) · \(info.zhiXing)日".scriptConverted)
                     .font(.caption2).fontWeight(.medium).foregroundStyle(Ky.gold)
@@ -1582,14 +1587,14 @@ struct HomePageView: View {
 
             HStack(spacing: 12) {
                 HStack(spacing: 5) {
-                    Text("宜").font(.system(size: 10, weight: .bold)).foregroundStyle(.white)
+                    Text("宜").font(.system(size: 10, weight: .bold)).foregroundStyle(.white) // 663保留：宜忌徽标18pt圆
                         .frame(width: 18, height: 18).background(Ky.jade).clipShape(Circle())
                     Text(info.dayYi.prefix(5).joined(separator: " · "))
                         .font(.caption).foregroundStyle(Ky.ink).lineLimit(1)
                 }
                 Spacer(minLength: 4)
                 HStack(spacing: 5) {
-                    Text("忌").font(.system(size: 10, weight: .bold)).foregroundStyle(.white)
+                    Text("忌").font(.system(size: 10, weight: .bold)).foregroundStyle(.white) // 663保留：宜忌徽标18pt圆
                         .frame(width: 18, height: 18).background(Ky.cinnabar).clipShape(Circle())
                     Text(info.dayJi.prefix(3).joined(separator: " · "))
                         .font(.caption).foregroundStyle(Ky.sub).lineLimit(1)
@@ -1605,7 +1610,7 @@ struct HomePageView: View {
                         Image(systemName: "calendar.day.timeline.left")
                         Text("完整黄历与吉时".scriptConverted)
                         Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 10))
+                        Image(systemName: "chevron.right").font(.caption2)
                     }
                     .font(.caption).fontWeight(.semibold)
                     .padding(.horizontal, 11).padding(.vertical, 7.5)
@@ -1619,7 +1624,7 @@ struct HomePageView: View {
                         Image(systemName: "sparkles")
                         Text("近30天择吉通参".scriptConverted)
                         Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 10))
+                        Image(systemName: "chevron.right").font(.caption2)
                     }
                     .font(.caption).fontWeight(.semibold)
                     .padding(.horizontal, 11).padding(.vertical, 7.5)
@@ -1741,7 +1746,7 @@ struct HomePageView: View {
                         .fill(accent.opacity(0.14))
                         .frame(width: 40, height: 40)
                     Image(systemName: icon)
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(.system(size: 18, weight: .semibold)) // 663保留：图标牌40pt固定框
                         .foregroundStyle(accent)
                 }
                 Spacer()
@@ -1750,11 +1755,11 @@ struct HomePageView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
                     Text(title.scriptConverted)
-                        .font(.system(size: 17, weight: .bold, design: .serif))
+                        .font(.system(.body, design: .serif, weight: .bold))
                         .foregroundStyle(Ky.ink)
                     Spacer()
                     Image(systemName: "arrow.up.right")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(.caption2, weight: .bold))
                         .foregroundStyle(Ky.sub.opacity(0.6))
                 }
                 Text(subtitle.scriptConverted)
@@ -1846,7 +1851,7 @@ struct HomePageView: View {
                 } label: {
                     HStack(spacing: 10) {
                         Text(avatarText(for: p))
-                            .font(.system(size: 15, weight: .bold, design: .serif))
+                            .font(.system(size: 15, weight: .bold, design: .serif)) // 663保留：头像徽标36pt圆
                             .foregroundStyle(Ky.qingdai)
                             .frame(width: 36, height: 36)
                             .background(Ky.qingdai.opacity(0.14))
@@ -1925,7 +1930,7 @@ struct HomePageView: View {
             NavigationLink { PersonDetailView(person: p, store: peopleStore) } label: {
                 HStack(spacing: 6) {
                     Text(avatarText(for: p))
-                        .font(.system(size: 13, weight: .bold, design: .serif))
+                        .font(.system(.footnote, design: .serif, weight: .bold))
                         .foregroundStyle(Ky.qingdai)
                     Text(displayName(for: p)).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                 }
@@ -1952,7 +1957,7 @@ struct HomePageView: View {
 
     private func homeChipLabel(_ item: ToolItem) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: item.icon).font(.system(size: 13, weight: .semibold)).foregroundStyle(item.color)
+            Image(systemName: item.icon).font(.system(.footnote, weight: .semibold)).foregroundStyle(item.color)
             Text(item.title.scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
@@ -1964,7 +1969,7 @@ struct HomePageView: View {
     private func compactBentoTile(_ icon: String, _ title: String, _ desc: String, _ color: Color) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(size: 17, weight: .semibold)) // 663保留：图标牌36pt固定框
                 .foregroundStyle(color)
                 .frame(width: 36, height: 36)
                 .background(color.opacity(0.13))
@@ -1987,7 +1992,7 @@ struct HomePageView: View {
         NavigationLink { AllToolsView(selectedTab: $selectedTab) } label: {
             HStack(spacing: 12) {
                 Image(systemName: "square.grid.2x2.fill")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 16, weight: .semibold)) // 663保留：图标牌36pt固定框
                     .foregroundStyle(Ky.qingdai)
                     .frame(width: 36, height: 36)
                     .background(Ky.qingdai.opacity(0.13))
@@ -2104,7 +2109,7 @@ struct KanyuWorkbenchTabView: View {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .fill(Ky.qingdai.opacity(0.15))
                     Image(systemName: "safari.fill")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.system(size: 22, weight: .bold)) // 663保留：图标牌48pt固定框
                         .foregroundStyle(Ky.qingdai)
                 }
                 .frame(width: 48, height: 48)
@@ -2145,7 +2150,7 @@ struct KanyuWorkbenchTabView: View {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .fill(Ky.gold.opacity(0.15))
                     Image(systemName: "square.split.diagonal.2x2")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.system(size: 22, weight: .bold)) // 663保留：图标牌48pt固定框
                         .foregroundStyle(Ky.gold)
                 }
                 .frame(width: 48, height: 48)
@@ -2213,7 +2218,7 @@ struct KanyuWorkbenchTabView: View {
 
     private func statItem(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(KyV2.tabular(20, weight: .bold)).foregroundStyle(Ky.instGold)
+            Text(value).font(.system(.title3, weight: .bold).monospacedDigit()).foregroundStyle(Ky.instGold)
             Text(label).font(.caption2).foregroundStyle(Ky.instInk.opacity(0.75))
         }
     }
@@ -2287,7 +2292,7 @@ struct KanyuWorkbenchTabView: View {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(Ky.qingdai.opacity(0.14))
                 Image(systemName: typeIcon(cd.surveyCase.type))
-                    .font(.system(size: 18, weight: .semibold)).foregroundStyle(Ky.qingdai)
+                    .font(.system(size: 18, weight: .semibold)).foregroundStyle(Ky.qingdai) // 663保留：图标牌44pt固定框
             }
             .frame(width: 44, height: 44)
             VStack(alignment: .leading, spacing: 5) {
@@ -2344,7 +2349,7 @@ struct KanyuWorkbenchTabView: View {
             dest()
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(color)
+                Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(color) // 663保留：图标牌36pt固定框
                     .frame(width: 36, height: 36).background(color.opacity(0.13)).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title.scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -2646,7 +2651,7 @@ struct CompassView: View {
                 }
                 VStack(spacing: 4) {
                     Text("真北 \(CompassMath.format(location.displayTrueHeading))")
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     let d = location.displayTrueHeading
                     Text((d >= 0 ? "\(CompassMath.mountain(for: d))山 · \(CompassMath.palace(for: d))宫" : "等待罗盘…").scriptConverted)
                         .font(.headline).foregroundStyle(Ky.sub)
@@ -2829,7 +2834,7 @@ struct CompassView: View {
                 let bearing = Double(i) * 15
                 let ang = (bearing - location.displayTrueHeading) * .pi / 180
                 Text(CompassMath.mountains[i])
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 11, weight: .semibold)) // 663保留：表盘刻度字，与半径几何绑定
                     .foregroundStyle(i == 0 ? Ky.instCinnabar : Ky.instGold)
                     .position(x: 130 + 97 * sin(ang), y: 130 - 97 * cos(ang))
             }
@@ -2843,7 +2848,7 @@ struct CompassView: View {
             }
             // 定盘针：金针指前（机头方向）＋朱砂尾点＋金芯
             Image(systemName: "arrowtriangle.up.fill")
-                .font(.system(size: 17)).foregroundStyle(Ky.instGold)
+                .font(.system(size: 17)).foregroundStyle(Ky.instGold) // 663保留：定盘针几何，与offset绑定
                 .offset(y: -26)
             Circle().fill(Ky.instCinnabar).frame(width: 7, height: 7).offset(y: 24)
             Circle().fill(Ky.instGold).frame(width: 9, height: 9)
@@ -3604,7 +3609,7 @@ struct CaptureView: View {
                     let aligned = cur >= 0 && abs(rel) <= 5
                     HStack(spacing: 10) {
                         Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 34))
+                            .font(.system(size: 34)) // 663保留：相机浮层箭头，几何指示
                             .foregroundStyle(aligned ? .green : .white)
                             .rotationEffect(.degrees(rel))
                         VStack(alignment: .leading, spacing: 2) {
@@ -3633,7 +3638,7 @@ struct CaptureView: View {
                                 .frame(width: 56, height: 56)
                                 .rotationEffect(.degrees(-90))
                             Image(systemName: "arrow.up")
-                                .font(.system(size: 20, weight: .bold))
+                                .font(.system(size: 20, weight: .bold)) // 663保留：环拍箭头，与56pt环绑定
                                 .foregroundStyle(.white)
                                 .rotationEffect(.degrees(relStart))
                         }

@@ -50,16 +50,16 @@ struct ProfessionalDeepAnalysisView: View {
         let current = request
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                Text("本地 AI 深度解读").font(KanyuV6.Typography.pageTitle)
+                Text("本地 AI 深度解读").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("三轮独立取证：结构要点、规则及关联、限制与分歧。模型只选原始依据，应用按主题组织；不自由生成断语。").font(.footnote).foregroundStyle(Ky.sub)
                 if !controller.enabled { Toggle("启用端侧 AI", isOn: $controller.enabled) }
                 else if !automatic { Toggle("启用自动筛选", isOn: $automatic) }
                 if current.busy { Text("本机模型或手动问答忙碌。").font(.caption) }
-                if running { ProgressView("分主题取证中") }
+                if running { ProgressView("分主题取证中").accessibilityLabel("分主题取证中").accessibilityIdentifier("deepAnalysis.progress") }
                 if completed == current {
                     ForEach(output) { section in
                         VStack(alignment: .leading, spacing: 7) {
-                            Text(section.id).font(.headline)
+                            Text(section.id).font(.headline).accessibilityAddTraits(.isHeader)
                             Label(section.source, systemImage: "doc.text.magnifyingglass")
                                 .font(.caption).foregroundStyle(Ky.sub)
                             Text("本轮引用 \(section.facts.count) 条原始依据")
@@ -77,6 +77,8 @@ struct ProfessionalDeepAnalysisView: View {
                 }
                 Button("重新进行三轮取证") { attempt = UUID() }
                     .buttonStyle(.bordered).disabled(running || !current.allowed || current.busy)
+                    .accessibilityHint("模型只选原始依据，不自由生成断语")
+                    .accessibilityIdentifier("deepAnalysis.rerun")
             }.padding(16)
         }.background(Ky.bg).navigationTitle("AI 深度解读")
             .task(id: current) { await run(current) }
