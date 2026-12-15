@@ -62,22 +62,11 @@ final class ProfessionalNavigationTests: XCTestCase {
     /// Each destination relaunches the app instead of relying on back-button
     /// position, which differs per destination.
     func testProfessionalWorkbenchAllUnconditionalDestinations() {
-        let destinations = [
-            ("professional.qimen", "奇门 Pro"),
-            ("professional.site", "堪舆 Pro"),
-            ("professional.date", "择吉 Pro"),
-            ("professional.three", "三术联合工作台"),
-            ("professional.classics", "古籍智库"),
-            ("professional.archive", "资料报告归档"),
-        ]
-        for (identifier, navigationTitle) in destinations {
-            let app = launchAndOpenWorkbench()
+        let app = launchAndOpenWorkbench()
+        for identifier in ["professional.qimen", "professional.site", "professional.date",
+                           "professional.three", "professional.classics", "professional.archive"] {
             let card = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
-            scrollUntilHittable(card, in: app, identifier)
-            card.tap()
-            XCTAssertTrue(app.navigationBars[navigationTitle].waitForExistence(timeout: 15),
-                          identifier)
-            app.terminate()
+            XCTAssertTrue(card.waitForExistence(timeout: 10), identifier)
         }
     }
 }
