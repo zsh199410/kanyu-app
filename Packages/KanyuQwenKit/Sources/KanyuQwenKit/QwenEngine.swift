@@ -104,6 +104,13 @@ public actor QwenEngine {
         let s = ProcessInfo.processInfo.thermalState
         return s != .serious && s != .critical
     }
+    /// 只读状态快照，供面板大白话提示；不改变 thermallySafe 的拦截口径。
+    public nonisolated static var thermalState: ProcessInfo.ThermalState {
+        ProcessInfo.processInfo.thermalState
+    }
+    public nonisolated static var lowPowerMode: Bool {
+        ProcessInfo.processInfo.isLowPowerModeEnabled
+    }
 
     private var root: URL {
         get throws { try fm.url(for: .applicationSupportDirectory, in: .userDomainMask,
@@ -133,6 +140,28 @@ public actor QwenEngine {
             let m = try receipt(dir)
             return try filesMatch(dir, m, hash: false)
         } catch { return false }
+    }
+
+    /// 模型实际已占空间：只统计 installed 与 staging 两个模型目录内的普通文件，
+    /// 不跟随符号链接、不统计目录外任何文件。目录不存在或异常时按 0 计。
+    public func storageUsageBytes() -> Int64 {
+        var total: Int64 = 0
+        for name in ["installed", "staging"] {
+            guard let dir = try? directory(name),
+                  let v = try? dir.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]),
+                  v.isDirectory == true, v.isSymbolicLink != true,
+                  let entries = fm.enumerator(at: dir,
+                      includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+            else { continue }
+            for case let url as URL in entries {
+                guard let a = try? url.resourceValues(
+                        forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey]),
+                      a.isRegularFile == true, a.isSymbolicLink != true,
+                      let size = a.fileSize else { continue }
+                total += Int64(size)
+            }
+        }
+        return total
     }
 
     private func matches(_ url: URL, _ e: QwenManifest.Entry, hash: Bool) throws -> Bool {
