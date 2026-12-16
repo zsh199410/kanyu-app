@@ -88,6 +88,7 @@ enum ProfessionalNarrativeContract {
             }
         }
         issues += termIssues(text: text, facts: facts)
+        issues += yearAndAgeIssues(text: text, facts: facts)
         return issues.isEmpty ? .valid(Draft(text: text, evidenceIDs: draft.evidenceIDs)) : .rejected(issues)
     }
 
@@ -202,6 +203,63 @@ enum ProfessionalNarrativeContract {
         for term in nayin { check(term, accepted: [term], category: "纳音") }
         for (term, accepted) in shensha { check(term, accepted: accepted, category: "神煞") }
         issues += hiddenStemIssues(text: text, all: all)
+        return issues
+    }
+
+    /// 659 流年/年龄对账（宁漏拦不误杀）：
+    /// - 「YYYY年干支」或「干支年（YYYY）」式断言：年份已在事实源出现、
+    ///   但年份与干支的组合未出现时拦截（防把别的年份干支安到该年）。
+    ///   年份不在事实源时由既有数字检查处理，此处不重复报。
+    /// - 「虚岁N / 周岁N」：事实源只有另一口径同数、没有本口径时拦截
+    ///   （防虚实岁混报）；两口径都无时由数字检查处理。
+    /// 否定句放行。
+    private static func yearAndAgeIssues(text: String, facts: [LocalAIFact]) -> [Issue] {
+        let all = facts.map { $0.title + $0.value }.joined(separator: "\n")
+        let stems = Set("甲乙丙丁戊己庚辛壬癸"), branches = Set("子丑寅卯辰巳午未申酉戌亥")
+        let chars = Array(text)
+        var issues: [Issue] = []
+        func add(_ category: String, _ term: String, at index: Int) {
+            let prefix = String(chars[..<index])
+            if isNegated(text: text, before: text.index(text.startIndex, offsetBy: prefix.count)) { return }
+            if !issues.contains(where: { $0.term == term }) {
+                issues.append(Issue(category: category, term: term,
+                                    sentence: sentence(containing: term, in: text)))
+            }
+        }
+        // YYYY年 + 干支（中间至多隔「年」与一个标点）
+        var i = 0
+        while i + 6 < chars.count {
+            defer { i += 1 }
+            guard chars[i].isNumber, chars[i + 1].isNumber,
+                  chars[i + 2].isNumber, chars[i + 3].isNumber,
+                  chars[i + 4] == "年" else { continue }
+            let year = String(chars[i..<(i + 4)])
+            var j = i + 5
+            if j < chars.count, "，。、：: ".contains(chars[j]) { j += 1 }
+            guard j + 1 < chars.count, stems.contains(chars[j]),
+                  branches.contains(chars[j + 1]) else { continue }
+            let pair = String(chars[j..<(j + 2)])
+            let claim = year + "年" + pair
+            if all.contains(year), !all.contains(claim),
+               !all.contains(year + pair), !all.contains(pair + year) {
+                add("流年", claim, at: i)
+            }
+        }
+        // 虚岁N / 周岁N（N 为 1-3 位数字）
+        for kind in ["虚岁", "周岁"] {
+            var searchFrom = text.startIndex
+            while let range = text.range(of: kind, range: searchFrom..<text.endIndex) {
+                searchFrom = range.upperBound
+                let digits = text[range.upperBound...].prefix(while: { $0.isNumber })
+                guard !digits.isEmpty, digits.count <= 3 else { continue }
+                let claim = kind + digits
+                let other = (kind == "虚岁" ? "周岁" : "虚岁") + digits
+                if !all.contains(claim), all.contains(other) {
+                    add("年龄", claim,
+                        at: text.distance(from: text.startIndex, to: range.lowerBound))
+                }
+            }
+        }
         return issues
     }
 

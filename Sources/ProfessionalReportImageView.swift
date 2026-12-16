@@ -179,6 +179,7 @@ struct ProfessionalReportImageView: View {
     }
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("专业报告高清长图").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
@@ -202,15 +203,36 @@ struct ProfessionalReportImageView: View {
                     .accessibilityIdentifier("reportImage.generate")
                 if busy { ProgressView("正在渲染").accessibilityLabel("正在渲染长图") }
                 if !message.isEmpty { Text(message).font(.caption).foregroundStyle(Ky.sub) }
+                if parts.count > 1 {
+                    // 659 目录锚点：点段号滚动到该段预览。
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(parts) { part in
+                                Button("第 \(part.id + 1) 段") {
+                                    withAnimation { proxy.scrollTo(part.id, anchor: .top) }
+                                }.buttonStyle(.bordered).font(.caption)
+                                    .accessibilityLabel("跳到长图第 \(part.id + 1) 段")
+                            }
+                        }
+                    }
+                }
                 ForEach(parts) { part in
                     VStack(alignment: .leading, spacing: 6) {
                         Text("长图 \(part.id + 1) / 共 \(parts.count) 段 · 第 \(part.pageRange.lowerBound + 1)–\(part.pageRange.upperBound) 页（全篇共 \(preflight?.pageCount ?? part.pageRange.upperBound) 页）")
                             .font(.headline)
                         Text("1190 × \(part.height) px").font(.caption).foregroundStyle(Ky.sub)
+                        // 659 分段预览缩略（只读临时 PNG，点分享保存原图）。
+                        if let image = UIImage(contentsOfFile: part.url.path) {
+                            Image(uiImage: image).resizable().scaledToFit()
+                                .frame(maxHeight: 220).clipped()
+                                .overlay(RoundedRectangle(cornerRadius: 8)
+                                    .stroke(Ky.line, lineWidth: 0.7))
+                                .accessibilityLabel("长图第 \(part.id + 1) 段预览缩略图")
+                        }
                         ShareLink(item: part.url) { Label("分享 / 保存此长图", systemImage: "square.and.arrow.up") }
                             .buttonStyle(.bordered)
                             .accessibilityLabel("分享或保存长图 \(part.id + 1)，第 \(part.pageRange.lowerBound + 1) 至 \(part.pageRange.upperBound) 页")
-                    }.kyCard()
+                    }.kyCard().id(part.id)
                 }
                 if !history.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
@@ -234,6 +256,7 @@ struct ProfessionalReportImageView: View {
             }.padding(16)
         }.background(Ky.bg).navigationTitle("高清长图")
             .onAppear { runPreflight() }
+        }
     }
 
     private func runPreflight() {

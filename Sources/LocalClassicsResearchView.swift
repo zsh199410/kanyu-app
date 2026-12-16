@@ -12,12 +12,24 @@ struct LocalClassicsResearchView: View {
     /// 658 来源筛选（nil=全部书目）与最近搜索（只存检索词，封顶 8）。
     @State private var bookFilter: String?
     @AppStorage("kanyu.classics.recentSearches") private var recentRaw = ""
+    /// 659 收藏条目 id（只存 id，封顶 50）与只看收藏开关。
+    @AppStorage("kanyu.classics.favorites") private var favoritesRaw = ""
+    @State private var favoritesOnly = false
+    private var favoriteIDs: [String] {
+        favoritesRaw.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
+    }
     private var recentSearches: [String] {
         recentRaw.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
     }
     private var visibleResults: [ClassicEvidenceEntry] {
-        guard let bookFilter else { return results }
-        return results.filter { $0.book == bookFilter }
+        var rows = results
+        if let bookFilter { rows = rows.filter { $0.book == bookFilter } }
+        if favoritesOnly { rows = rows.filter { favoriteIDs.contains($0.id) } }
+        return rows
+    }
+    private func toggleFavorite(_ entry: ClassicEvidenceEntry) {
+        favoritesRaw = ClassicRetrievalIndex
+            .toggledFavorites(favoriteIDs, id: entry.id).joined(separator: "\n")
     }
 
     /// 658 语料缓存：`static let` 只在首次访问时构建一次，之后全程复用，
@@ -154,6 +166,17 @@ struct LocalClassicsResearchView: View {
                             },
                             rule: "仅原文检索结果 · 既有白话与校勘见下方",
                             reportEvidence: report)
+                        HStack(spacing: 12) {
+                            Toggle("只看收藏", isOn: $favoritesOnly)
+                                .font(.caption).fixedSize()
+                                .accessibilityIdentifier("classics.favoritesOnly")
+                            ShareLink(item: ClassicRetrievalIndex.exportText(
+                                query: submitted, entries: visibleResults,
+                                totalCount: totalCount)) {
+                                Label("导出检索结果文本", systemImage: "square.and.arrow.up")
+                                    .font(.caption)
+                            }.accessibilityIdentifier("classics.exportText")
+                        }
                         if ClassicRetrievalIndex.books(in: results).count > 1 {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
@@ -181,7 +204,19 @@ struct LocalClassicsResearchView: View {
                         }
                         ForEach(visibleResults) { entry in
                             VStack(alignment: .leading, spacing: 8) {
-                                Text(entry.book + " · " + entry.chapter).font(.headline)
+                                HStack {
+                                    Text(entry.book + " · " + entry.chapter).font(.headline)
+                                    Spacer()
+                                    Button { toggleFavorite(entry) } label: {
+                                        Image(systemName: favoriteIDs.contains(entry.id)
+                                              ? "star.fill" : "star")
+                                            .foregroundStyle(favoriteIDs.contains(entry.id)
+                                                             ? Ky.cinnabar : Ky.sub)
+                                    }.buttonStyle(.plain)
+                                        .accessibilityLabel(favoriteIDs.contains(entry.id)
+                                            ? "取消收藏此条" : "收藏此条")
+                                        .accessibilityIdentifier("classics.favorite")
+                                }
                                 Text(entry.source + " · 第\(entry.lineNumber)句").font(.caption).foregroundStyle(Ky.sub)
                                 highlightedOriginal(entry).font(.body).textSelection(.enabled)
                                 .accessibilityLabel(entry.original)
@@ -196,6 +231,10 @@ struct LocalClassicsResearchView: View {
                                     }.foregroundStyle(Ky.sub)
                                 }
                             }.kyCard()
+                            .accessibilityAction(named: favoriteIDs.contains(entry.id)
+                                                 ? "取消收藏" : "收藏") {
+                                toggleFavorite(entry)
+                            }
                         }
                         NavigationLink {
                             LocalEvidenceReportView(title: "古籍检索报告", report: report)

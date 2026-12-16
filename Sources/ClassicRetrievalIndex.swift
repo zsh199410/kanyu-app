@@ -83,6 +83,17 @@ enum ClassicRetrievalIndex {
         "雜格": ["杂格"],
         "行运": ["行運"],
         "行運": ["行运"],
+        // 659 简繁对应补：繁体见《子平真诠》篇名/原文用字（論七殺、論正財等）。
+        "七杀": ["七殺"],
+        "七殺": ["七杀"],
+        "官杀": ["官殺"],
+        "官殺": ["官杀"],
+        "正财": ["正財"],
+        "正財": ["正财"],
+        "偏财": ["偏財"],
+        "偏財": ["偏财"],
+        "财星": ["財星"],
+        "財星": ["财星"],
     ]
     static func expandedTerms(_ terms: [String]) -> [String] {
         var all = terms
@@ -191,6 +202,30 @@ enum ClassicRetrievalIndex {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return recent }
         return Array(([q] + recent.filter { $0 != q }).prefix(limit))
+    }
+
+    // MARK: 659 收藏 / 导出文本（纯函数）
+
+    /// 收藏切换：已收藏则移除，未收藏则置顶；封顶 50，只存条目 id。
+    static func toggledFavorites(_ favorites: [String], id: String,
+                                 limit: Int = 50) -> [String] {
+        if favorites.contains(id) { return favorites.filter { $0 != id } }
+        return Array(([id] + favorites).prefix(limit))
+    }
+
+    /// 检索结果纯文本导出：出处/原文/白话/校勘分列，不加解读。
+    static func exportText(query: String, entries: [ClassicEvidenceEntry],
+                           totalCount: Int) -> String {
+        var lines = ["离线古籍检索导出", "检索词：" + query,
+                     "命中共 \(totalCount) 条，导出 \(entries.count) 条",
+                     "原文、既有白话与校勘分开列示；文本相关性不代表规则适用。"]
+        for entry in entries {
+            lines += ["", "\(entry.book) · \(entry.chapter) · 第\(entry.lineNumber)句",
+                      "出处：" + entry.source, "原文：" + entry.original,
+                      "既有白话：" + entry.paraphrase,
+                      "校勘：" + (entry.note.isEmpty ? "本库未记录异文" : entry.note)]
+        }
+        return lines.joined(separator: "\n")
     }
 
     /// 结果中出现的书目（保首次出现序），供来源筛选胶囊。

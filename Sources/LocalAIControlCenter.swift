@@ -13,7 +13,9 @@ struct LocalAIControlCenter: View {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("端侧智能管理").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
-                    Toggle("启用端侧 AI", isOn: $controller.enabled).accessibilityHint("关闭后原生排盘与解读仍可使用")
+                    Toggle("启用端侧 AI", isOn: $controller.enabled)
+                        .accessibilityHint("关闭后原生排盘与解读仍可使用")
+                        .accessibilityIdentifier("localai.enabled")
                     Toggle("各模块自动提取要点", isOn: $automatic)
                         .disabled(!controller.enabled)
                         .accessibilityHint(controller.enabled ? "各模块自动在本机提取要点" : "先启用端侧 AI")
@@ -35,16 +37,16 @@ struct LocalAIControlCenter: View {
                     Text("工作入口").font(.headline).accessibilityAddTraits(.isHeader)
                     NavigationLink { AskView() } label: {
                         ProfessionalNavigationCard(title: "手动本地问答", subtitle: "选择本次问题与原生事实", symbol: "bubble.left.and.bubble.right")
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).accessibilityIdentifier("localai.ask")
                     NavigationLink { LocalClassicsResearchView() } label: {
                         ProfessionalNavigationCard(title: "离线古籍智库", subtitle: "原文与出处检索", symbol: "books.vertical")
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).accessibilityIdentifier("localai.classics")
                     NavigationLink { EvidenceReportArchiveView() } label: {
                         ProfessionalNavigationCard(title: "资料报告归档", subtitle: "浏览主动保存的资料", symbol: "doc.text")
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).accessibilityIdentifier("localai.archive")
                     NavigationLink { ProfessionalWorkbenchView() } label: {
                         ProfessionalNavigationCard(title: "五大专业工作台", subtitle: "原生专业工具与 AI 取证", symbol: "square.grid.2x2")
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).accessibilityIdentifier("localai.workbench")
                 }.kyCard()
                 QwenModelPanel(model: qwen, inferenceBusy: controller.busy).kyCard()
                 VStack(alignment: .leading, spacing: 8) {

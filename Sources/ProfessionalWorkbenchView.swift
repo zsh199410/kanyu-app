@@ -55,10 +55,12 @@ private struct ProfessionalFactsView: View {
                 ProfessionalDeepAnalysisView(title: title, receipt: receipt, facts: facts, ownerID: ownerID)
             } label: { Label("本地 AI 深度解读", systemImage: "brain") }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("professional.deepAnalysis")
             NavigationLink {
                 LocalEvidenceReportView(title: title, report: report, ownerID: ownerID)
             } label: { Label("查看并导出完整资料", systemImage: "doc.text") }
                 .buttonStyle(KyPrimaryButton())
+                .accessibilityIdentifier("professional.exportReport")
         }
     }
 }

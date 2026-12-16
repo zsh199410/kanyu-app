@@ -11,6 +11,36 @@ struct BackupSelfCheckView: View {
     @State private var busy = false
     @State private var result = ""
     @State private var passed: Bool?
+    /// 659 自检历史（只存时刻/结论/文件数，不存文件名与路径），封顶 5。
+    struct CheckRecord: Codable, Equatable, Identifiable {
+        let date: Date
+        let passed: Bool
+        let fileCount: Int
+        var id: Date { date }
+        static func appending(_ record: CheckRecord, to history: [CheckRecord],
+                              limit: Int = 5) -> [CheckRecord] {
+            Array(([record] + history).prefix(limit))
+        }
+    }
+    @AppStorage("kanyu.backupCheck.history") private var historyRaw = ""
+    private var history: [CheckRecord] {
+        (try? JSONDecoder().decode([CheckRecord].self,
+                                   from: Data(historyRaw.utf8))) ?? []
+    }
+    /// 距上次自检通过的天数（纯函数）；从未通过返回 nil。
+    nonisolated static func daysSinceLastPass(history: [CheckRecord],
+                                              now: Date = Date()) -> Int? {
+        guard let last = history.first(where: { $0.passed }) else { return nil }
+        return max(0, Calendar.current.dateComponents(
+            [.day], from: last.date, to: now).day ?? 0)
+    }
+    private func recordCheck(passed: Bool, fileCount: Int) {
+        let entry = CheckRecord(date: Date(), passed: passed, fileCount: fileCount)
+        if let data = try? JSONEncoder().encode(
+            CheckRecord.appending(entry, to: history)) {
+            historyRaw = String(decoding: data, as: UTF8.self)
+        }
+    }
 
     var body: some View {
         ScrollView {
@@ -37,6 +67,28 @@ struct BackupSelfCheckView: View {
                 }
                 Text("口径：新备份带 manifest.json 清单（schema 2）与逐文件 SHA-256；无清单的旧备份只能确认含可恢复数据文件，无法逐文件验真，会明示。")
                     .font(.caption).foregroundStyle(Ky.sub)
+                if let days = Self.daysSinceLastPass(history: history) {
+                    Text(days == 0 ? "今天已有备份通过自检。"
+                         : "距上次备份自检通过已 \(days) 天。档案有大改动后建议重新导出并自检。")
+                        .font(.caption)
+                        .foregroundStyle(days >= 30 ? Ky.cinnabar : Ky.sub)
+                } else {
+                    Text("还没有备份通过过自检。导出一份备份后回来校验，确认将来能恢复。")
+                        .font(.caption).foregroundStyle(Ky.cinnabar)
+                }
+                if !history.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("最近自检记录").font(.caption).foregroundStyle(Ky.sub)
+                        ForEach(history) { record in
+                            Text("\(record.date.formatted(date: .abbreviated, time: .shortened)) · "
+                                 + (record.passed ? "通过" : "未通过")
+                                 + (record.fileCount > 0 ? " · \(record.fileCount) 个文件" : ""))
+                                .font(.caption).foregroundStyle(Ky.sub)
+                        }
+                        Button("清除自检记录") { historyRaw = "" }
+                            .buttonStyle(.borderless).font(.caption)
+                    }
+                }
             }.padding(16).padding(.bottom, 60)
         }
         .background(Ky.bg)
@@ -68,6 +120,7 @@ struct BackupSelfCheckView: View {
                 if let manifest = try BackupIntegrity.validate(in: payload) {
                     let total = manifest.files.reduce(0) { $0 + $1.byteCount }
                     passed = true
+                    recordCheck(passed: true, fileCount: manifest.files.count)
                     result = "自检通过：清单 schema \(manifest.schemaVersion)，"
                         + "\(manifest.files.count) 个文件逐个 SHA-256 一致，"
                         + "共 \(ByteCountFormatter.string(fromByteCount: Int64(total), countStyle: .file))，"
@@ -80,6 +133,7 @@ struct BackupSelfCheckView: View {
                 }
             } catch {
                 passed = false
+                recordCheck(passed: false, fileCount: 0)
                 result = "自检未通过：\(error.localizedDescription)。"
                     + "这份备份不要用于恢复；现有数据未改动。"
             }

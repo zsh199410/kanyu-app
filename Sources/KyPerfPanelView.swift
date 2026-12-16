@@ -83,16 +83,25 @@ struct KyPerfPanelView: View {
                             HStack {
                                 Text(record.point.displayName).font(.callout)
                                 Spacer()
-                                Text(String(format: "%.1f ms", record.milliseconds))
-                                    .font(.callout).foregroundStyle(Ky.sub)
+                                Text(String(format: "%.1f ms", record.milliseconds)
+                                     + (KyPerf.isSlow(record) ? " · 偏慢" : ""))
+                                    .font(.callout)
+                                    .foregroundStyle(KyPerf.isSlow(record)
+                                                     ? Ky.cinnabar : Ky.sub)
                                 Text(record.date.formatted(date: .omitted, time: .standard))
                                     .font(.caption).foregroundStyle(Ky.sub)
                             }
                             .accessibilityElement(children: .combine)
                         }
-                        Button("清除性能记录", role: .destructive) {
-                            KyPerf.clearRecords(); records = []
-                        }.buttonStyle(.bordered)
+                        HStack(spacing: 12) {
+                            ShareLink(item: KyPerf.exportText(records: records)) {
+                                Label("导出性能记录文本", systemImage: "square.and.arrow.up")
+                            }.buttonStyle(.bordered)
+                                .accessibilityIdentifier("perf.exportText")
+                            Button("清除性能记录", role: .destructive) {
+                                KyPerf.clearRecords(); records = []
+                            }.buttonStyle(.bordered)
+                        }
                     }.kyCard()
                 }
                 VStack(alignment: .leading, spacing: 8) {

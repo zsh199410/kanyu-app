@@ -17,6 +17,20 @@ final class QwenModelState: ObservableObject {
     @Published private(set) var inferenceStartedAt: Date?
     @Published private(set) var lastInferenceSeconds: Double?
     @Published private(set) var cancelRequested = false
+    /// 659 推理历史（只存时刻/耗时/输出字数，不存问题与内容），封顶 5。
+    struct InferenceRecord: Equatable, Identifiable {
+        let date: Date
+        let seconds: Double
+        let outputChars: Int
+        var id: Date { date }
+    }
+    @Published private(set) var inferenceHistory: [InferenceRecord] = []
+    nonisolated static func appendingInference(_ record: InferenceRecord,
+                                               to history: [InferenceRecord],
+                                               limit: Int = 5) -> [InferenceRecord] {
+        Array(([record] + history).prefix(limit))
+    }
+    @Published private(set) var quickCheckText = ""
     private var task: Task<Void, Never>?
     private var inferenceTask: Task<String, Error>?
     private var generation: UUID?
@@ -105,11 +119,17 @@ final class QwenModelState: ObservableObject {
             inferenceStartedAt = nil
             lastInferenceSeconds = Date().timeIntervalSince(started)
         }
-        return try await withTaskCancellationHandler {
+        let output = try await withTaskCancellationHandler {
             try await running.value
         } onCancel: {
             running.cancel()
         }
+        inferenceHistory = Self.appendingInference(
+            InferenceRecord(date: Date(),
+                            seconds: Date().timeIntervalSince(started),
+                            outputChars: output.count),
+            to: inferenceHistory)
+        return output
     }
     func cancelInference() {
         cancelRequested = true
@@ -139,6 +159,16 @@ final class QwenModelState: ObservableObject {
         }
     }
     func cancel() { task?.cancel() }
+    /// 659 快速自检：只核文件齐全与大小，不算哈希、不联网。
+    func runQuickCheck() {
+        quickCheckText = "正在快速自检…"
+        Task { @MainActor in
+            let ok = await QwenEngine.shared.quickIntegrityCheck()
+            quickCheckText = ok
+                ? "快速自检通过：模型文件齐全、大小一致（完整哈希校验在推理前执行）。"
+                : "快速自检未通过：模型文件不齐或大小不符。点「下载 / 继续」只补缺的或坏的。"
+        }
+    }
     func remove() {
         guard !working else { return }
         working = true
@@ -241,6 +271,21 @@ struct QwenModelPanel: View {
                 Text(String(format: "上次运行用时 %.1f 秒（含取消或未完成）。", seconds))
                     .font(.caption).foregroundStyle(Ky.sub)
             }
+            if !model.inferenceHistory.isEmpty {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("最近推理（只记耗时与字数，不存内容）")
+                        .font(.caption).foregroundStyle(Ky.sub)
+                    ForEach(model.inferenceHistory) { record in
+                        Text("\(record.date.formatted(date: .omitted, time: .shortened)) · "
+                             + String(format: "%.1f 秒", record.seconds)
+                             + " · 输出 \(record.outputChars) 字")
+                            .font(.caption).foregroundStyle(Ky.sub)
+                    }
+                }
+            }
+            if !model.quickCheckText.isEmpty {
+                Text(model.quickCheckText).font(.caption).foregroundStyle(Ky.sub)
+            }
             if !model.status.isEmpty { Text(model.status).font(.caption).foregroundStyle(Ky.sub) }
             HStack {
                 if model.working {
@@ -251,6 +296,11 @@ struct QwenModelPanel: View {
                         .accessibilityHint("约 1.72 GB，仅非蜂窝、非计费网络，下载前会再次确认")
                         .accessibilityIdentifier("qwen.download")
                         .disabled(model.installed || !QwenEngine.eligibleDevice || inferenceBusy || model.inferring)
+                    Button("快速自检") { model.runQuickCheck() }
+                        .buttonStyle(.bordered)
+                        .disabled(model.working || inferenceBusy || model.inferring)
+                        .accessibilityHint("只核模型文件齐全与大小，不算哈希、不联网")
+                        .accessibilityIdentifier("qwen.quickCheck")
                     Button("删除文件", role: .destructive) { confirmDelete = true }
                         .buttonStyle(.bordered)
                         .disabled(inferenceBusy || model.inferring || (!model.installed && (model.occupiedBytes ?? 0) == 0))

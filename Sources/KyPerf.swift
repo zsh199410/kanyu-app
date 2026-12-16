@@ -95,6 +95,38 @@ enum KyPerf {
         stateLock.lock(); defer { stateLock.unlock() }
         records.removeAll()
     }
+    /// 659 慢打点阈值（毫秒，仅标注提醒，不作优化结论）：
+    /// 启动/长图/PDF 天然慢给宽阈值，检索/排盘给严阈值。
+    static func slowThresholdMs(for point: Point) -> Double {
+        switch point {
+        case .launch: return 1000
+        case .paipanBazi, .paipanZiwei, .paipanQimen: return 500
+        case .classicsSearch: return 300
+        case .classicsFusion: return 500
+        case .classicsPrewarm: return 2000
+        case .reportPDF: return 5000
+        case .reportImage: return 5000
+        }
+    }
+    static func isSlow(_ record: Record) -> Bool {
+        record.milliseconds > slowThresholdMs(for: record.point)
+    }
+
+    /// 659 性能记录导出文本（纯函数）：只含打点名/耗时/计数/时刻。
+    static func exportText(records: [Record]) -> String {
+        var lines = ["三术合参性能记录（本机内存记录）",
+                     "只含打点名、耗时、计数与时刻，不含姓名、生辰、检索词。",
+                     "慢标注阈值仅作提醒，不作优化结论。"]
+        for record in records {
+            let slow = isSlow(record) ? "（偏慢）" : ""
+            let count = record.count.map { " count=\($0)" } ?? ""
+            lines.append("\(record.date.formatted(date: .abbreviated, time: .standard)) "
+                + "\(record.point.displayName) "
+                + String(format: "%.1f ms", record.milliseconds) + slow + count)
+        }
+        return lines.joined(separator: "\n")
+    }
+
     /// 纯函数：把一条记录并入缓冲并封顶（旧的先出），供测试锁定语义。
     static func appending(_ record: Record, to buffer: [Record], limit: Int = maxRecords) -> [Record] {
         var next = buffer + [record]

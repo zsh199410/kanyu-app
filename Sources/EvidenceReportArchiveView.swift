@@ -30,6 +30,24 @@ struct EvidenceReportArchiveView: View {
             || ownerName.localizedCaseInsensitiveContains(q)
     }
 
+    /// 659 按类型统计（纯函数）：按标题关键词粗分，只作归档浏览计数，
+    /// 不改报告内容与归类存储；未命中关键词计「其他」。
+    nonisolated static func categoryCounts(titles: [String]) -> [(String, Int)] {
+        let rules: [(String, [String])] = [
+            ("八字", ["八字"]), ("紫微", ["紫微"]), ("奇门", ["奇门"]),
+            ("堪舆/择吉", ["堪舆", "择吉", "罗盘", "户型"]),
+            ("古籍", ["古籍"]), ("三术合参", ["三术", "合参"]),
+        ]
+        var counts: [String: Int] = [:]
+        for title in titles {
+            let hit = rules.first { rule in rule.1.contains { title.contains($0) } }?.0 ?? "其他"
+            counts[hit, default: 0] += 1
+        }
+        return (rules.map(\.0) + ["其他"]).compactMap { name in
+            counts[name].map { (name, $0) }
+        }
+    }
+
     private func ownerName(for id: UUID?) -> String {
         guard let id else { return "公共资料" }
         if let person = peopleStore.people.first(where: { $0.id == id }) {
@@ -112,6 +130,7 @@ struct EvidenceReportArchiveView: View {
                         .textFieldStyle(.plain)
                         .autocorrectionDisabled()
                         .accessibilityLabel("搜索归档报告")
+                        .accessibilityIdentifier("archive.search")
                     if !query.isEmpty {
                         Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
                             .buttonStyle(.plain).foregroundStyle(Ky.sub)
@@ -146,6 +165,12 @@ struct EvidenceReportArchiveView: View {
                 if error.isEmpty {
                     Text("显示 \(visibleItems.count) / 共 \(items.count) 份")
                         .font(.caption).foregroundStyle(Ky.sub)
+                    if !items.isEmpty {
+                        Text("按类型：" + Self.categoryCounts(titles: items.map(\.record.title))
+                            .map { "\($0.0) \($0.1) 份" }.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(Ky.sub)
+                            .accessibilityLabel("归档按类型统计")
+                    }
                 }
                 if visibleItems.count > 1 {
                     ShareLink(items: visibleItems.map(\.pdfURL)) {
