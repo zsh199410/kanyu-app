@@ -31,6 +31,18 @@ final class QwenModelState: ObservableObject {
         Array(([record] + history).prefix(limit))
     }
     @Published private(set) var quickCheckText = ""
+    /// 660 推理队列：正在排队等串行执行的请求数（不含正在跑的）。
+    @Published private(set) var waitingCount = 0
+    /// 队列状态大白话（纯函数）：空闲/推理中/排队数明示。
+    nonisolated static func queueText(inferring: Bool, waiting: Int) -> String {
+        if waiting > 0 {
+            return "推理串行排队中：前面还有 \(waiting) 个请求，轮到自动开始，不用重复点。"
+        }
+        return inferring ? "推理中（串行执行，新的请求会排队）" : "空闲"
+    }
+    var queueStatusText: String {
+        Self.queueText(inferring: inferring, waiting: waitingCount)
+    }
     private var task: Task<Void, Never>?
     private var inferenceTask: Task<String, Error>?
     private var generation: UUID?
@@ -108,7 +120,16 @@ final class QwenModelState: ObservableObject {
     /// 统一跟踪一次推理：记录开始时刻与耗时，并保存可取消句柄。
     /// 调用方任务被取消时转发取消到推理任务，不改变原有取消语义。
     func runInference(_ operation: @escaping @Sendable () async throws -> String) async throws -> String {
-        guard inferenceTask == nil else { return try await operation() }
+        // 660 串行队列：已有推理在跑时排队等待（明示排队数），
+        // 不再并发跑第二个（防内存叠加）；等待中可取消。
+        if inferenceTask != nil {
+            waitingCount += 1
+            defer { waitingCount -= 1 }
+            while inferenceTask != nil {
+                try Task.checkCancellation()
+                try await Task.sleep(nanoseconds: 200_000_000)
+            }
+        }
         let started = Date()
         inferenceStartedAt = started
         cancelRequested = false
@@ -253,6 +274,9 @@ struct QwenModelPanel: View {
                             Double(model.done) / 1_000_000, Double(model.total) / 1_000_000))
                     .font(.caption).foregroundStyle(Ky.sub)
             }
+            LabeledContent("推理队列", value: model.queueStatusText)
+                .font(.callout).foregroundStyle(Ky.sub)
+                .accessibilityIdentifier("qwen.queue")
             if let started = model.inferenceStartedAt {
                 TimelineView(.periodic(from: started, by: 1)) { context in
                     Text("推理中 · 已用 \(max(0, Int(context.date.timeIntervalSince(started)))) 秒")

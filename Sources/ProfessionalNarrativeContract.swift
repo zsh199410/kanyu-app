@@ -89,6 +89,7 @@ enum ProfessionalNarrativeContract {
         }
         issues += termIssues(text: text, facts: facts)
         issues += yearAndAgeIssues(text: text, facts: facts)
+        issues += combinationIssues(text: text, facts: facts)
         return issues.isEmpty ? .valid(Draft(text: text, evidenceIDs: draft.evidenceIDs)) : .rejected(issues)
     }
 
@@ -279,6 +280,77 @@ enum ProfessionalNarrativeContract {
                 if !all.contains(claim), all.contains(other) {
                     add("年龄", claim,
                         at: text.distance(from: text.startIndex, to: range.lowerBound))
+                }
+            }
+        }
+        return issues
+    }
+
+    // 660 组合对账（宁漏拦不误杀，否定句放行）：
+    // - 大运干支：「大运X」/「X大运」显式断言，事实源须有同一行同时含
+    //   「大运」与该干支（防把流年/原局干支安成大运）。事实源无「大运」
+    //   二字时不查（该主题未提供大运资料，干支本身另有检查）。
+    // - 宫位星曜：「X宫星曜」/「X宫坐星曜」/「星曜在X宫」显式断言，
+    //   事实源须有同一行同时含该宫与该星（防星曜安错宫）。
+    //   只查十四主星与十二宫专名组合，未写成此式的不查。
+    private static let mainStars: [String] = [
+        "紫微", "天机", "太阳", "武曲", "天同", "廉贞", "天府",
+        "太阴", "贪狼", "巨门", "天相", "天梁", "七杀", "破军",
+    ]
+    private static let palaceNames: [String] = [
+        "命宫", "身宫", "兄弟宫", "夫妻宫", "子女宫", "财帛宫", "疾厄宫",
+        "迁移宫", "交友宫", "仆役宫", "官禄宫", "事业宫", "田宅宫",
+        "福德宫", "父母宫",
+    ]
+
+    private static func combinationIssues(text: String,
+                                          facts: [LocalAIFact]) -> [Issue] {
+        let lines = facts.flatMap { [$0.title, $0.value] }
+            .flatMap { $0.split(separator: "\n").map(String.init) }
+        let all = lines.joined(separator: "\n")
+        var issues: [Issue] = []
+        func add(_ category: String, _ term: String, at range: Range<String.Index>) {
+            if isNegated(text: text, before: range.lowerBound) { return }
+            if !issues.contains(where: { $0.term == term }) {
+                issues.append(Issue(category: category, term: term,
+                                    sentence: sentence(containing: term, in: text)))
+            }
+        }
+        // 大运干支
+        if all.contains("大运") {
+            let stems = Set("甲乙丙丁戊己庚辛壬癸")
+            let branches = Set("子丑寅卯辰巳午未申酉戌亥")
+            let chars = Array(text)
+            for i in chars.indices.dropLast()
+            where stems.contains(chars[i]) && branches.contains(chars[i + 1]) {
+                let pair = String([chars[i], chars[i + 1]])
+                let before = String(chars[..<i].suffix(3))
+                let after = String(chars[(i + 2)...].prefix(3))
+                guard before.contains("大运") || after.hasPrefix("大运")
+                else { continue }
+                let ok = lines.contains { $0.contains("大运") && $0.contains(pair) }
+                if !ok {
+                    add("大运", "大运" + pair,
+                        at: text.index(text.startIndex, offsetBy: i)
+                            ..< text.index(text.startIndex, offsetBy: i + 2))
+                }
+            }
+        }
+        // 宫位星曜
+        for palace in palaceNames {
+            for star in mainStars {
+                for claim in [palace + star, palace + "坐" + star,
+                              palace + "有" + star, star + "在" + palace,
+                              star + "坐" + palace] {
+                    var searchFrom = text.startIndex
+                    while let range = text.range(of: claim,
+                                                 range: searchFrom..<text.endIndex) {
+                        searchFrom = range.upperBound
+                        let ok = lines.contains {
+                            $0.contains(palace) && $0.contains(star)
+                        }
+                        if !ok { add("宫位星曜", claim, at: range) }
+                    }
                 }
             }
         }

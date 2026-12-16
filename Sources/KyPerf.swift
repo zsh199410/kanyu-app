@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-/// Build 660 性能观测：只记固定打点名的耗时（ms）与计数，绝不记录姓名、生辰、
+/// 性能观测（660 口径）：只记固定打点名的耗时（ms）与计数，绝不记录姓名、生辰、
 /// 检索词、报告标题、文件路径等任何用户内容。打点名是封闭枚举，调用方无法传入自由文本。
 /// 查看：Console 按 subsystem=com.kanyu.survey category=perf 过滤；Instruments 用
 /// os_signpost 模板看同名区间。无真机数据前不据此做结构拆分（计划 660 口径）。
@@ -125,6 +125,23 @@ enum KyPerf {
                 + String(format: "%.1f ms", record.milliseconds) + slow + count)
         }
         return lines.joined(separator: "\n")
+    }
+
+    // MARK: 660 趋势小图数据（纯函数）
+
+    /// 某打点最近 limit 次耗时，旧到新（records 入参为新到旧）。
+    static func trendValues(records: [Record], point: Point,
+                            limit: Int = 12) -> [Double] {
+        Array(records.filter { $0.point == point }
+            .prefix(limit).map(\.milliseconds).reversed())
+    }
+
+    /// 趋势归一化到 0...1（以最大值计）；空/全零返回等长 0，不造假峰值。
+    static func normalizedTrend(_ values: [Double]) -> [Double] {
+        guard let peak = values.max(), peak > 0 else {
+            return values.map { _ in 0 }
+        }
+        return values.map { max(0, $0) / peak }
     }
 
     /// 纯函数：把一条记录并入缓冲并封顶（旧的先出），供测试锁定语义。

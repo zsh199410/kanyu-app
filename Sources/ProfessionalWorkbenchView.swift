@@ -68,6 +68,77 @@ private struct ProfessionalFactsView: View {
 @MainActor
 struct ProfessionalWorkbenchView: View {
     @EnvironmentObject private var peopleStore: PeopleStore
+    /// 660 最近使用入口 id（只存入口 id，封顶 4）；主分组顺序不变，
+    /// 最近使用只在顶部多一节快捷入口，不重排原有卡片。
+    @AppStorage("kanyu.workbench.recentEntries") private var recentRaw = ""
+    private var recentEntries: [String] {
+        recentRaw.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
+    }
+    /// 最近使用更新（纯函数）：新用置顶、去重、封顶 4，未知 id 不记。
+    nonisolated static func updatedRecentEntries(_ recent: [String],
+                                                 adding id: String,
+                                                 limit: Int = 4) -> [String] {
+        let known = ["bazi", "ziwei", "qimen", "site", "date", "three",
+                     "classics", "archive", "backupCheck", "perf"]
+        guard known.contains(id) else { return recent }
+        return Array(([id] + recent.filter { $0 != id }).prefix(limit))
+    }
+    private func recordUse(_ id: String) {
+        recentRaw = Self.updatedRecentEntries(recentEntries, adding: id)
+            .joined(separator: "\n")
+    }
+    private static let entryTitles: [String: (String, String, String)] = [
+        "bazi": ("八字 Pro", "十神显藏、格局与五行依据", "list.bullet.rectangle"),
+        "ziwei": ("紫微 Pro", "三方四正、四化与多层限运", "moon.stars"),
+        "qimen": ("奇门 Pro", "七类事项、双时局对照", "square.grid.3x3"),
+        "site": ("堪舆 Pro", "罗盘、案件测点、户型与飞星", "location.north.line"),
+        "date": ("择吉 Pro", "原生筛选、多条件日期对照", "calendar"),
+        "three": ("三术联合工作台", "本命与事项分层、五主题联合证据", "circle.hexagongrid"),
+        "classics": ("离线古籍智库", "原文、出处与校勘检索", "books.vertical"),
+        "archive": ("资料报告归档", "查看已主动保存的 PDF 资料", "doc.text"),
+        "backupCheck": ("备份完整性自检", "只读校验备份 ZIP 清单与 SHA-256，不恢复不覆盖", "checkmark.shield"),
+        "perf": ("性能记录", "启动、排盘、检索、长图最近耗时（只读）", "gauge.with.dots.needle.33percent"),
+    ]
+    @ViewBuilder
+    private func recentLink(_ id: String) -> some View {
+        if let meta = Self.entryTitles[id] {
+            let card = ProfessionalNavigationCard(
+                title: meta.0, subtitle: meta.1, symbol: meta.2)
+            Group {
+                switch id {
+                case "bazi":
+                    if let person = peopleStore.currentPerson {
+                        NavigationLink { ProfessionalNatalView(person: person, mode: .bazi) } label: { card }
+                    }
+                case "ziwei":
+                    if let person = peopleStore.currentPerson {
+                        NavigationLink { ProfessionalNatalView(person: person, mode: .ziwei) } label: { card }
+                    }
+                case "qimen":
+                    NavigationLink { ProfessionalQimenView() } label: { card }
+                case "site":
+                    NavigationLink { ProfessionalSiteView() } label: { card }
+                case "date":
+                    NavigationLink { ZejiView() } label: { card }
+                case "three":
+                    NavigationLink { ThreeScopeWorkbench() } label: { card }
+                case "classics":
+                    NavigationLink { LocalClassicsResearchView() } label: { card }
+                case "archive":
+                    NavigationLink { EvidenceReportArchiveView() } label: { card }
+                case "backupCheck":
+                    NavigationLink { BackupSelfCheckView() } label: { card }
+                case "perf":
+                    NavigationLink { KyPerfPanelView() } label: { card }
+                default:
+                    EmptyView()
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("professional.recent.\(id)")
+            .simultaneousGesture(TapGesture().onEnded { recordUse(id) })
+        }
+    }
 
     var body: some View {
         ScrollView {
@@ -89,14 +160,23 @@ struct ProfessionalWorkbenchView: View {
                     Text("八字和紫微使用当前人物；奇门按事项时间，堪舆按坐向。")
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
+                if !recentEntries.isEmpty {
+                    Text("最近使用").font(.headline).foregroundStyle(Ky.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    ForEach(recentEntries, id: \.self) { id in
+                        recentLink(id)
+                    }
+                }
                 Text("本命专业分析").font(.headline).foregroundStyle(Ky.ink)
                 if let person = peopleStore.currentPerson {
                     NavigationLink { ProfessionalNatalView(person: person, mode: .bazi) } label: {
                         ProfessionalNavigationCard(title: "八字 Pro", subtitle: "十神显藏、格局与五行依据", symbol: "list.bullet.rectangle")
                     }.buttonStyle(.plain).accessibilityIdentifier("professional.bazi")
+                        .simultaneousGesture(TapGesture().onEnded { recordUse("bazi") })
                     NavigationLink { ProfessionalNatalView(person: person, mode: .ziwei) } label: {
                         ProfessionalNavigationCard(title: "紫微 Pro", subtitle: "三方四正、四化与多层限运", symbol: "moon.stars")
                     }.buttonStyle(.plain).accessibilityIdentifier("professional.ziwei")
+                        .simultaneousGesture(TapGesture().onEnded { recordUse("ziwei") })
                 } else {
                     Text("选择人物后可进入八字、紫微专业分析。")
                         .font(.footnote).foregroundStyle(Ky.sub).kyCard()
@@ -105,28 +185,36 @@ struct ProfessionalWorkbenchView: View {
                 NavigationLink { ProfessionalQimenView() } label: {
                     ProfessionalNavigationCard(title: "奇门 Pro", subtitle: "七类事项、双时局对照", symbol: "square.grid.3x3")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.qimen")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("qimen") })
                 NavigationLink { ProfessionalSiteView() } label: {
                     ProfessionalNavigationCard(title: "堪舆 Pro", subtitle: "罗盘、案件测点、户型与飞星", symbol: "location.north.line")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.site")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("site") })
                 NavigationLink { ZejiView() } label: {
                     ProfessionalNavigationCard(title: "择吉 Pro", subtitle: "原生筛选、多条件日期对照", symbol: "calendar")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.date")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("date") })
                 Text("联合研读与资料").font(.headline).foregroundStyle(Ky.ink)
                 NavigationLink { ThreeScopeWorkbench() } label: {
                     ProfessionalNavigationCard(title: "三术联合工作台", subtitle: "本命与事项分层、五主题联合证据", symbol: "circle.hexagongrid")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.three")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("three") })
                 NavigationLink { LocalClassicsResearchView() } label: {
                     ProfessionalNavigationCard(title: "离线古籍智库", subtitle: "原文、出处与校勘检索", symbol: "books.vertical")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.classics")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("classics") })
                 NavigationLink { EvidenceReportArchiveView() } label: {
                     ProfessionalNavigationCard(title: "资料报告归档", subtitle: "查看已主动保存的 PDF 资料", symbol: "doc.text")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.archive")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("archive") })
                 NavigationLink { BackupSelfCheckView() } label: {
                     ProfessionalNavigationCard(title: "备份完整性自检", subtitle: "只读校验备份 ZIP 清单与 SHA-256，不恢复不覆盖", symbol: "checkmark.shield")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.backupCheck")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("backupCheck") })
                 NavigationLink { KyPerfPanelView() } label: {
                     ProfessionalNavigationCard(title: "性能记录", subtitle: "启动、排盘、检索、长图最近耗时（只读）", symbol: "gauge.with.dots.needle.33percent")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.perf")
+                    .simultaneousGesture(TapGesture().onEnded { recordUse("perf") })
             }.padding(16)
         }.background(Ky.bg)
         .navigationTitle("专业工作台").navigationBarTitleDisplayMode(.inline)

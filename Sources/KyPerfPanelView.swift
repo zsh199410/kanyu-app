@@ -22,7 +22,13 @@ struct KyPerfPanelView: View {
         return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
     }
 
-    private func rgb(_ color: Color) -> (Double, Double, Double)? {
+    /// 660 对比度判定（纯函数）：正文 ≥4.5 通过，≥3 仅大字，其余偏低。
+    nonisolated static func contrastVerdict(_ ratio: Double) -> String {
+        ratio >= 4.5 ? "✓" : ratio >= 3 ? "（仅大字）" : "（偏低）"
+    }
+
+    private func rgb(_ color: Color,
+                     scheme: ColorScheme) -> (Double, Double, Double)? {
         let ui = UIColor(color).resolvedColor(
             with: UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light))
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
@@ -30,7 +36,7 @@ struct KyPerfPanelView: View {
         return (Double(r), Double(g), Double(b))
     }
 
-    private var contrastRows: [(String, Double?)] {
+    private func contrastRows(scheme: ColorScheme) -> [(String, Double?)] {
         let pairs: [(String, Color, Color)] = [
             ("正文墨色 / 纸面", Ky.ink, Ky.bg),
             ("次要文字 / 纸面", Ky.sub, Ky.bg),
@@ -40,8 +46,32 @@ struct KyPerfPanelView: View {
             ("次要文字 / 卡面", Ky.sub, Ky.card),
         ]
         return pairs.map { name, fg, bg in
-            guard let f = rgb(fg), let b = rgb(bg) else { return (name, nil) }
+            guard let f = rgb(fg, scheme: scheme),
+                  let b = rgb(bg, scheme: scheme) else { return (name, nil) }
             return (name, Self.contrastRatio(fg: f, bg: b))
+        }
+    }
+
+    /// 660 趋势小图：最近 12 次耗时柱，朱砂为超过慢阈值的单次。
+    @ViewBuilder
+    private func trendBars(point: KyPerf.Point) -> some View {
+        let values = KyPerf.trendValues(records: records, point: point)
+        if values.count > 1 {
+            HStack(alignment: .bottom, spacing: 2) {
+                ForEach(Array(KyPerf.normalizedTrend(values).enumerated()),
+                        id: \.offset) { index, height in
+                    RoundedRectangle(cornerRadius: 1)
+                        .fill(values[index]
+                              > KyPerf.slowThresholdMs(for: point)
+                              ? Ky.cinnabar : Ky.qingdai)
+                        .frame(width: 6, height: 4 + 20 * height)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(point.displayName)最近 \(values.count) 次耗时趋势，"
+                + "最慢 \(String(format: "%.1f", values.max() ?? 0)) 毫秒，"
+                + "最近 \(String(format: "%.1f", values.last ?? 0)) 毫秒")
+            .accessibilityIdentifier("perf.trend")
         }
     }
 
@@ -74,6 +104,7 @@ struct KyPerfPanelView: View {
                                                          latest.milliseconds, count))
                                 .font(.callout)
                                 .accessibilityLabel("\(point.displayName)，最近 \(String(format: "%.1f", latest.milliseconds)) 毫秒，共 \(count) 次")
+                            trendBars(point: point)
                         }
                     }.kyCard()
                     VStack(alignment: .leading, spacing: 8) {
@@ -105,16 +136,26 @@ struct KyPerfPanelView: View {
                     }.kyCard()
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("对比度审计（当前外观）").font(.headline)
+                    Text("对比度审计（明暗双外观）").font(.headline)
                         .accessibilityAddTraits(.isHeader)
-                    Text("WCAG 对比度：正文建议 ≥ 4.5，大字/图标 ≥ 3。只标注实测值，不自动改色。")
+                    Text("WCAG 对比度：正文建议 ≥ 4.5，大字/图标 ≥ 3。当前外观与另一外观都实测标注，不自动改色。")
                         .font(.caption).foregroundStyle(Ky.sub)
-                    ForEach(Array(contrastRows.enumerated()), id: \.offset) { _, row in
-                        let (name, ratio) = row
-                        LabeledContent(name, value: ratio.map {
-                            String(format: "%.2f : 1%@", $0, $0 >= 4.5 ? " ✓" : $0 >= 3 ? "（仅大字）" : "（偏低）")
-                        } ?? "无法解析")
-                        .font(.callout)
+                    ForEach([scheme, scheme == .dark ? .light : .dark],
+                            id: \.self) { appearance in
+                        Text(appearance == scheme
+                             ? (appearance == .dark ? "深色（当前）" : "浅色（当前）")
+                             : (appearance == .dark ? "深色（复核）" : "浅色（复核）"))
+                            .font(.subheadline.weight(.semibold))
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(Array(contrastRows(scheme: appearance)
+                            .enumerated()), id: \.offset) { _, row in
+                            let (name, ratio) = row
+                            LabeledContent(name, value: ratio.map {
+                                String(format: "%.2f : 1%@",
+                                       $0, Self.contrastVerdict($0))
+                            } ?? "无法解析")
+                            .font(.callout)
+                        }
                     }
                 }.kyCard()
             }.padding(16).padding(.bottom, 60)

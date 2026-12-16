@@ -9,6 +9,9 @@ struct EvidenceReportArchiveView: View {
     @State private var error = ""
     @State private var query = ""
     @State private var filter: OwnerFilter = .all
+    /// 660 批量删除确认（只删当前筛选可见项，删前二次确认）。
+    @State private var confirmBatchDelete = false
+    @State private var deleteNotice = 
 
     enum OwnerFilter: Equatable {
         case all
@@ -46,6 +49,50 @@ struct EvidenceReportArchiveView: View {
         return (rules.map(\.0) + ["其他"]).compactMap { name in
             counts[name].map { (name, $0) }
         }
+    }
+
+    /// 660 批量删除安全判定（纯函数）：只许删归档根目录下以记录 UUID
+    /// 命名的文件夹，路径或命名对不上的一律跳过不删。
+    nonisolated static func isSafeArchiveFolder(folderName: String,
+                                                recordID: UUID) -> Bool {
+        folderName == recordID.uuidString
+    }
+
+    /// 660 搜索高亮分段（复用古籍高亮纯函数）：拼接恒等于原文。
+    nonisolated static func highlightSegments(
+        _ text: String, query: String) -> [ClassicRetrievalIndex.HighlightSegment] {
+        ClassicRetrievalIndex.highlightSegments(text, query: query)
+    }
+
+    private func highlighted(_ text: String) -> Text {
+        Self.highlightSegments(text, query: query)
+            .reduce(Text("")) { acc, segment in
+                acc + (segment.highlighted
+                    ? Text(segment.text).foregroundStyle(Ky.cinnabar).bold()
+                    : Text(segment.text))
+            }
+    }
+
+    /// 660 批量删除当前筛选可见报告：逐项核文件夹命名与父目录，
+    /// 对不上跳过；删后刷新并明示成功/跳过数。不碰筛选外报告。
+    private func deleteVisible() {
+        var deleted = 0, skipped = 0
+        let rootPath = (try? Self.store().root.path) ?? ""
+        for item in visibleItems {
+            let folder = item.pdfURL.deletingLastPathComponent()
+            guard Self.isSafeArchiveFolder(folderName: folder.lastPathComponent,
+                                          recordID: item.record.id),
+                  folder.deletingLastPathComponent().path == rootPath
+            else { skipped += 1; continue }
+            do {
+                try FileManager.default.removeItem(at: folder)
+                deleted += 1
+            } catch { skipped += 1 }
+        }
+        deleteNotice = "已删除 \(deleted) 份"
+            + (skipped > 0 ? "，跳过 \(skipped) 份（路径核对未通过或删除失败）" : "")
+            + "。只删当前筛选可见项。"
+        refresh()
     }
 
     private func ownerName(for id: UUID?) -> String {
@@ -180,6 +227,19 @@ struct EvidenceReportArchiveView: View {
                         .accessibilityLabel("批量分享当前筛选的 \(visibleItems.count) 份 PDF")
                         .accessibilityHint("只分享当前搜索与筛选下显示的报告")
                 }
+                if !visibleItems.isEmpty {
+                    Button(role: .destructive) {
+                        confirmBatchDelete = true
+                    } label: {
+                        Label("批量删除当前筛选的 \(visibleItems.count) 份 PDF",
+                              systemImage: "trash")
+                    }.buttonStyle(.bordered)
+                        .accessibilityIdentifier("archive.batchDelete")
+                        .accessibilityHint("删除前会再次确认，只删当前搜索与筛选下显示的报告")
+                }
+                if !deleteNotice.isEmpty {
+                    Text(deleteNotice).font(.caption).foregroundStyle(Ky.sub)
+                }
                 if visibleItems.isEmpty && error.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(items.isEmpty ? "暂无资料报告" : "没有符合当前搜索 / 筛选的报告")
@@ -192,7 +252,9 @@ struct EvidenceReportArchiveView: View {
                 }
                 ForEach(visibleItems) { item in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(item.record.title).font(.headline).accessibilityAddTraits(.isHeader)
+                        highlighted(item.record.title).font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityLabel(item.record.title)
                         Text(item.record.createdAt.formatted(date: .abbreviated, time: .shortened))
                             .font(.caption).foregroundStyle(Ky.sub)
                         Text(ownerName(for: item.record.ownerID))
@@ -205,6 +267,16 @@ struct EvidenceReportArchiveView: View {
         }
         .background(Ky.bg)
         .navigationTitle("资料报告归档").navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog(
+            "删除当前筛选的 \(visibleItems.count) 份报告 PDF？",
+            isPresented: $confirmBatchDelete, titleVisibility: .visible) {
+            Button("删除这 \(visibleItems.count) 份", role: .destructive) {
+                deleteVisible()
+            }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("只删除当前搜索与筛选下显示的报告，筛选外的不受影响。删除后不可恢复；命主档案与原始排盘不动。")
+        }
         .onAppear { refresh() }
         .refreshable { refresh() }
     }

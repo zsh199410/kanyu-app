@@ -34,6 +34,25 @@ struct BackupSelfCheckView: View {
         return max(0, Calendar.current.dateComponents(
             [.day], from: last.date, to: now).day ?? 0)
     }
+    /// 660 备份文件命名规范检查（纯函数，只提示不判通过与否）：
+    /// 本 App 导出命名为 Kanyu-Backup-<日期>-<UUID>.zip；改过名不影响
+    /// 内容校验，但提醒将来辨认。返回提示文案，合规返回空串。
+    nonisolated static func namingNote(fileName: String) -> String {
+        let name = fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard name.lowercased().hasSuffix(".zip") else {
+            return "命名提示：文件名不是 .zip 结尾，与本 App 导出命名（Kanyu-Backup-日期-UUID.zip）不一致；内容校验不受影响。"
+        }
+        guard name.hasPrefix("Kanyu-Backup-") else {
+            return "命名提示：文件名不是本 App 的 Kanyu-Backup- 开头，可能改过名或来自其他来源；内容校验不受影响。"
+        }
+        let stem = String(name.dropFirst("Kanyu-Backup-".count).dropLast(4))
+        let hasDate = stem.contains { $0.isNumber }
+        let tail = stem.split(separator: "-").suffix(5).joined(separator: "-")
+        let hasUUID = UUID(uuidString: tail) != nil
+        if hasDate && hasUUID { return "" }
+        return "命名提示：文件名缺少日期或完整 UUID 尾段，与本 App 导出命名不完全一致；内容校验不受影响。"
+    }
+
     private func recordCheck(passed: Bool, fileCount: Int) {
         let entry = CheckRecord(date: Date(), passed: passed, fileCount: fileCount)
         if let data = try? JSONEncoder().encode(
@@ -112,6 +131,7 @@ struct BackupSelfCheckView: View {
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             var extracted: URL?
             defer { if let extracted { try? FileManager.default.removeItem(at: extracted) } }
+            let naming = Self.namingNote(fileName: url.lastPathComponent)
             do {
                 let dir = try BackupExportArchive.extract(
                     from: url, in: FileManager.default.temporaryDirectory)
@@ -125,11 +145,11 @@ struct BackupSelfCheckView: View {
                         + "\(manifest.files.count) 个文件逐个 SHA-256 一致，"
                         + "共 \(ByteCountFormatter.string(fromByteCount: Int64(total), countStyle: .file))，"
                         + "备份生成于 \(manifest.createdAt.formatted(date: .abbreviated, time: .shortened))。"
-                        + "未恢复、未改动现有数据。"
+                        + "未恢复、未改动现有数据。" + naming
                 } else {
                     passed = nil
                     result = "旧版备份（无清单）：含可恢复数据文件，但无法逐文件验真。"
-                        + "建议用当前版本重新导出一份带清单的备份。未恢复、未改动现有数据。"
+                        + "建议用当前版本重新导出一份带清单的备份。未恢复、未改动现有数据。" + naming
                 }
             } catch {
                 passed = false

@@ -28,6 +28,7 @@ struct LocalAIControlCenter: View {
                     LabeledContent("手动本地问答", value: !controller.enabled ? "随端侧 AI 关闭"
                         : qwen.available || AppleLocalAIProvider().isAvailable ? "可用" : "无可用模型")
                     LabeledContent("当前推理", value: qwen.inferring || controller.busy ? "推理中" : "空闲")
+                    LabeledContent("推理队列", value: qwen.queueStatusText)
                     LabeledContent("模型已占空间", value: qwen.occupiedBytes.map(QwenModelState.byteText) ?? "统计中")
                     LabeledContent("温度状态", value: QwenModelState.thermalShortText)
                     Text("自动模式整理原生依据；生成式研读需在对应三术或古籍页面主动确认。")

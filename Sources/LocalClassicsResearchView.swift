@@ -15,6 +15,11 @@ struct LocalClassicsResearchView: View {
     /// 659 收藏条目 id（只存 id，封顶 50）与只看收藏开关。
     @AppStorage("kanyu.classics.favorites") private var favoritesRaw = ""
     @State private var favoritesOnly = false
+    /// 660 阅读历史条目 id（只存 id，封顶 20）。
+    @AppStorage("kanyu.classics.readingHistory") private var readingRaw = ""
+    private var readingIDs: [String] {
+        readingRaw.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
+    }
     private var favoriteIDs: [String] {
         favoritesRaw.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
     }
@@ -26,6 +31,10 @@ struct LocalClassicsResearchView: View {
         if let bookFilter { rows = rows.filter { $0.book == bookFilter } }
         if favoritesOnly { rows = rows.filter { favoriteIDs.contains($0.id) } }
         return rows
+    }
+    private func markRead(_ entry: ClassicEvidenceEntry) {
+        readingRaw = ClassicRetrievalIndex
+            .updatedReadingHistory(readingIDs, adding: entry.id).joined(separator: "\n")
     }
     private func toggleFavorite(_ entry: ClassicEvidenceEntry) {
         favoritesRaw = ClassicRetrievalIndex
@@ -142,6 +151,26 @@ struct LocalClassicsResearchView: View {
                         }
                     }
                 }.kyCard()
+                if !favoriteIDs.isEmpty || !readingIDs.isEmpty {
+                    HStack(spacing: 12) {
+                        if !favoriteIDs.isEmpty {
+                            ShareLink(item: ClassicRetrievalIndex.favoritesExportText(
+                                favoriteIDs: favoriteIDs, entries: Self.corpus)) {
+                                Label("导出收藏 \(favoriteIDs.count) 条",
+                                      systemImage: "star.square.on.square")
+                                    .font(.caption)
+                            }.accessibilityIdentifier("classics.exportFavorites")
+                        }
+                        if !readingIDs.isEmpty {
+                            Text("最近阅读 \(readingIDs.count) 条")
+                                .font(.caption).foregroundStyle(Ky.sub)
+                                .accessibilityIdentifier("classics.readHistory")
+                            Button("清除阅读记录") { readingRaw = "" }
+                                .buttonStyle(.borderless).font(.caption)
+                                .accessibilityLabel("清除阅读记录")
+                        }
+                    }
+                }
                 if !submitted.isEmpty {
                     Text("检索词：\(submitted) · 共 \(totalCount) 条命中，展示 \(results.count) 条 · 语料 \(Self.corpus.count) 条" + elapsedText)
                         .font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
@@ -216,6 +245,11 @@ struct LocalClassicsResearchView: View {
                                         .accessibilityLabel(favoriteIDs.contains(entry.id)
                                             ? "取消收藏此条" : "收藏此条")
                                         .accessibilityIdentifier("classics.favorite")
+                                    Button(readingIDs.first == entry.id ? "已读" : "记为已读") {
+                                        markRead(entry)
+                                    }.buttonStyle(.borderless).font(.caption)
+                                        .accessibilityLabel("记为已读：\(entry.book) \(entry.chapter)")
+                                        .accessibilityIdentifier("classics.markRead")
                                 }
                                 Text(entry.source + " · 第\(entry.lineNumber)句").font(.caption).foregroundStyle(Ky.sub)
                                 highlightedOriginal(entry).font(.body).textSelection(.enabled)
