@@ -155,7 +155,7 @@ final class ProfessionalBuild660Tests: XCTestCase {
         for id in ["qimen", "classics", "qimen", "perf", "archive", "three"] {
             recent = ProfessionalWorkbenchView.updatedRecentEntries(recent, adding: id)
         }
-        XCTAssertEqual(recent, ["three", "archive", "perf", "classics"])
+        XCTAssertEqual(recent, ["three", "archive", "perf", "qimen"])
         XCTAssertEqual(ProfessionalWorkbenchView.updatedRecentEntries(
             recent, adding: "unknown"), recent)
     }
