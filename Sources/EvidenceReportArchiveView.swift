@@ -11,7 +11,7 @@ struct EvidenceReportArchiveView: View {
     @State private var filter: OwnerFilter = .all
     /// 660 批量删除确认（只删当前筛选可见项，删前二次确认）。
     @State private var confirmBatchDelete = false
-    @State private var deleteNotice = 
+    @State private var deleteNotice = ""
 
     enum OwnerFilter: Equatable {
         case all
