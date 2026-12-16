@@ -164,6 +164,15 @@ public actor QwenEngine {
         return total
     }
 
+    /// 658 可用空间预检（只读）：重要用途可用容量；取不到返回 nil，不冒充 0。
+    public func freeSpaceBytes() -> Int64? {
+        guard let folder = try? root else { return nil }
+        try? ensureDirectory(folder)
+        return try? folder.resourceValues(
+            forKeys: [.volumeAvailableCapacityForImportantUsageKey]
+        ).volumeAvailableCapacityForImportantUsage
+    }
+
     private func matches(_ url: URL, _ e: QwenManifest.Entry, hash: Bool) throws -> Bool {
         try Task.checkCancellation()
         let a = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
