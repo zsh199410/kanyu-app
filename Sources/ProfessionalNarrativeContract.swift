@@ -240,8 +240,30 @@ enum ProfessionalNarrativeContract {
                   branches.contains(chars[j + 1]) else { continue }
             let pair = String(chars[j..<(j + 2)])
             let claim = year + "年" + pair
-            if all.contains(year), !all.contains(claim),
-               !all.contains(year + pair), !all.contains(pair + year) {
+            // 事实源写法多样（2027年丁未 / 2027年流年丁未 / 流年丁未（2027））：
+            // 同一行内年份与干支之间只隔「年/流年/标点」即视为组合已出现；
+            // 中间隔着别的干支（如 2027年流年丁未，戊申为大运）不放行。
+            let comboInFacts = all.split(separator: "\n").contains { line in
+                func ranges(of needle: String) -> [Range<String.Index>] {
+                    var found: [Range<String.Index>] = []
+                    var from = line.startIndex
+                    while let r = line.range(of: needle, range: from..<line.endIndex) {
+                        found.append(r); from = r.upperBound
+                    }
+                    return found
+                }
+                return ranges(of: year).contains { y in
+                    ranges(of: pair).contains { p in
+                        let between = y.upperBound <= p.lowerBound
+                            ? line[y.upperBound..<p.lowerBound]
+                            : line[p.upperBound..<y.lowerBound]
+                        return between.count <= 6 && between.allSatisfy {
+                            "年流年月（）()：:、，。 ".contains($0)
+                        }
+                    }
+                }
+            }
+            if all.contains(year), !comboInFacts {
                 add("流年", claim, at: i)
             }
         }
