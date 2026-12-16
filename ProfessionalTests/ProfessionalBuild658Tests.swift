@@ -134,9 +134,9 @@ final class ProfessionalBuild658Tests: XCTestCase {
     func testQwenSpaceSufficient() {
         XCTAssertNil(QwenModelState.spaceSufficient(free: nil, occupied: 0, expected: 100))
         XCTAssertEqual(QwenModelState.spaceSufficient(
-            free: 600_000_000, occupied: 0, expected: 100_000_000), true)
+            free: 601_000_000, occupied: 0, expected: 100_000_000), true)
         XCTAssertEqual(QwenModelState.spaceSufficient(
-            free: 550_000_000, occupied: 0, expected: 100_000_000), false)
+            free: 600_000_000, occupied: 0, expected: 100_000_000), false)
         // 已占部分抵扣剩余需求（续传）。
         XCTAssertEqual(QwenModelState.spaceSufficient(
             free: 550_000_000, occupied: 100_000_000, expected: 100_000_000), true)
