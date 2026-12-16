@@ -142,6 +142,10 @@ public actor QwenEngine {
         } catch { return false }
     }
 
+    /// 659 文件齐全快速自检（只读）：核目录/清单/逐文件大小，不算哈希，
+    /// 秒级返回；完整哈希校验仍在推理前与安装时执行，不以此替代。
+    public func quickIntegrityCheck() -> Bool { isInstalled() }
+
     /// 模型实际已占空间：只统计 installed 与 staging 两个模型目录内的普通文件，
     /// 不跟随符号链接、不统计目录外任何文件。目录不存在或异常时按 0 计。
     public func storageUsageBytes() -> Int64 {
