@@ -30,6 +30,20 @@ final class QwenModelState: ObservableObject {
                                                limit: Int = 5) -> [InferenceRecord] {
         Array(([record] + history).prefix(limit))
     }
+    /// 661 推理历史汇总（纯函数）：平均耗时与平均输出速度；
+    /// 无历史或总耗时为 0 返回 nil，不造数。只算既有三字段。
+    nonisolated static func historyStats(
+        _ history: [InferenceRecord]) -> (count: Int, averageSeconds: Double,
+                                          charsPerSecond: Double)? {
+        guard !history.isEmpty else { return nil }
+        let totalSeconds = history.reduce(0) { $0 + $1.seconds }
+        guard totalSeconds > 0 else { return nil }
+        let totalChars = history.reduce(0) { $0 + $1.outputChars }
+        return (history.count,
+                totalSeconds / Double(history.count),
+                Double(totalChars) / totalSeconds)
+    }
+    func clearInferenceHistory() { inferenceHistory = [] }
     @Published private(set) var quickCheckText = ""
     /// 660 推理队列：正在排队等串行执行的请求数（不含正在跑的）。
     @Published private(set) var waitingCount = 0
@@ -299,12 +313,22 @@ struct QwenModelPanel: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("最近推理（只记耗时与字数，不存内容）")
                         .font(.caption).foregroundStyle(Ky.sub)
+                    if let stats = QwenModelState.historyStats(model.inferenceHistory) {
+                        Text(String(format: "近 %d 次平均 %.1f 秒 · 约 %.0f 字/秒（本机实测，不作性能承诺）",
+                                    stats.count, stats.averageSeconds,
+                                    stats.charsPerSecond))
+                            .font(.caption).foregroundStyle(Ky.sub)
+                            .accessibilityIdentifier("qwen.historyStats")
+                    }
                     ForEach(model.inferenceHistory) { record in
                         Text("\(record.date.formatted(date: .omitted, time: .shortened)) · "
                              + String(format: "%.1f 秒", record.seconds)
                              + " · 输出 \(record.outputChars) 字")
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
+                    Button("清除推理记录") { model.clearInferenceHistory() }
+                        .buttonStyle(.borderless).font(.caption)
+                        .accessibilityHint("只清耗时与字数记录，不删模型")
                 }
             }
             if !model.quickCheckText.isEmpty {

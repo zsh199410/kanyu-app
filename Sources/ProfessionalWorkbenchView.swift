@@ -83,6 +83,15 @@ struct ProfessionalWorkbenchView: View {
         guard known.contains(id) else { return recent }
         return Array(([id] + recent.filter { $0 != id }).prefix(limit))
     }
+    /// 661 最近使用可见项（纯函数）：无命主时八字/紫微不显示，
+    /// 未知 id 不显示；全被滤掉时顶部整节不出现。
+    nonisolated static func visibleRecentEntries(
+        _ recent: [String], hasPerson: Bool) -> [String] {
+        recent.filter { id in
+            entryTitles[id] != nil
+                && (hasPerson || (id != "bazi" && id != "ziwei"))
+        }
+    }
     private func recordUse(_ id: String) {
         recentRaw = Self.updatedRecentEntries(recentEntries, adding: id)
             .joined(separator: "\n")
@@ -160,10 +169,19 @@ struct ProfessionalWorkbenchView: View {
                     Text("八字和紫微使用当前人物；奇门按事项时间，堪舆按坐向。")
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
-                if !recentEntries.isEmpty {
-                    Text("最近使用").font(.headline).foregroundStyle(Ky.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    ForEach(recentEntries, id: \.self) { id in
+                let visibleRecent = Self.visibleRecentEntries(
+                    recentEntries, hasPerson: peopleStore.currentPerson != nil)
+                if !visibleRecent.isEmpty {
+                    HStack {
+                        Text("最近使用").font(.headline).foregroundStyle(Ky.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Spacer()
+                        Button("清除") { recentRaw = "" }
+                            .buttonStyle(.borderless).font(.caption)
+                            .accessibilityLabel("清除最近使用记录")
+                            .accessibilityIdentifier("professional.recent.clear")
+                    }
+                    ForEach(visibleRecent, id: \.self) { id in
                         recentLink(id)
                     }
                 }

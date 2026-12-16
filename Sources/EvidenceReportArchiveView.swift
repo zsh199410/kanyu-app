@@ -12,6 +12,26 @@ struct EvidenceReportArchiveView: View {
     /// 660 批量删除确认（只删当前筛选可见项，删前二次确认）。
     @State private var confirmBatchDelete = false
     @State private var deleteNotice = ""
+    /// 661 归档排序（只影响展示顺序，不改存储）。
+    @State private var sortMode: SortMode = .newest
+    enum SortMode: String, CaseIterable {
+        case newest = "最新在前"
+        case oldest = "最早在前"
+        case title = "标题"
+    }
+    /// 排序比较（纯函数）：同刻/同名时以标题/时刻兜底保稳定序。
+    nonisolated static func isOrderedBefore(
+        _ a: (title: String, date: Date), _ b: (title: String, date: Date),
+        mode: SortMode) -> Bool {
+        switch mode {
+        case .newest:
+            return a.date != b.date ? a.date > b.date : a.title < b.title
+        case .oldest:
+            return a.date != b.date ? a.date < b.date : a.title < b.title
+        case .title:
+            return a.title != b.title ? a.title < b.title : a.date > b.date
+        }
+    }
 
     enum OwnerFilter: Equatable {
         case all
@@ -116,6 +136,11 @@ struct EvidenceReportArchiveView: View {
                                            ownerName: ownerName(for: item.record.ownerID),
                                            query: query)
         }
+        .sorted { lhs, rhs in
+            Self.isOrderedBefore(
+                (lhs.record.title, lhs.record.createdAt),
+                (rhs.record.title, rhs.record.createdAt), mode: sortMode)
+        }
     }
 
     private struct Chip: Identifiable {
@@ -218,6 +243,15 @@ struct EvidenceReportArchiveView: View {
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityLabel("归档按类型统计")
                     }
+                }
+                if items.count > 1 {
+                    Picker("排序", selection: $sortMode) {
+                        ForEach(SortMode.allCases, id: \.self) { mode in
+                            Text(mode.rawValue).tag(mode)
+                        }
+                    }.pickerStyle(.segmented)
+                        .accessibilityIdentifier("archive.sort")
+                        .accessibilityHint("只改变列表展示顺序，不改报告文件")
                 }
                 if visibleItems.count > 1 {
                     ShareLink(items: visibleItems.map(\.pdfURL)) {

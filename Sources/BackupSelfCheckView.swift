@@ -53,6 +53,27 @@ struct BackupSelfCheckView: View {
         return "命名提示：文件名缺少日期或完整 UUID 尾段，与本 App 导出命名不完全一致；内容校验不受影响。"
     }
 
+    /// 661 自检历史汇总（纯函数）：通过次数/总次数文案；无记录返回空串。
+    nonisolated static func historySummaryText(history: [CheckRecord]) -> String {
+        guard !history.isEmpty else { return "" }
+        let passed = history.filter(\.passed).count
+        return "最近 \(history.count) 次自检通过 \(passed) 次"
+            + (passed < history.count
+               ? "；未通过的备份不要用于恢复，重新导出后再自检。" : "。")
+    }
+    /// 661 自检记录导出文本（纯函数）：只含时刻/结论/文件数，
+    /// 不含文件名与路径（历史本就不存）。
+    nonisolated static func historyExportText(history: [CheckRecord]) -> String {
+        var lines = ["三术合参备份自检记录",
+                     "只含时刻、结论与文件数，不含文件名与路径。"]
+        for record in history {
+            lines.append("\(record.date.formatted(date: .abbreviated, time: .shortened)) · "
+                         + (record.passed ? "通过" : "未通过")
+                         + (record.fileCount > 0 ? " · \(record.fileCount) 个文件" : ""))
+        }
+        return lines.joined(separator: "\n")
+    }
+
     private func recordCheck(passed: Bool, fileCount: Int) {
         let entry = CheckRecord(date: Date(), passed: passed, fileCount: fileCount)
         if let data = try? JSONEncoder().encode(
@@ -104,8 +125,17 @@ struct BackupSelfCheckView: View {
                                  + (record.fileCount > 0 ? " · \(record.fileCount) 个文件" : ""))
                                 .font(.caption).foregroundStyle(Ky.sub)
                         }
-                        Button("清除自检记录") { historyRaw = "" }
-                            .buttonStyle(.borderless).font(.caption)
+                        Text(Self.historySummaryText(history: history))
+                            .font(.caption).foregroundStyle(Ky.sub)
+                            .accessibilityIdentifier("backupCheck.summary")
+                        HStack(spacing: 12) {
+                            ShareLink(item: Self.historyExportText(history: history)) {
+                                Label("导出自检记录", systemImage: "square.and.arrow.up")
+                                    .font(.caption)
+                            }.accessibilityIdentifier("backupCheck.exportHistory")
+                            Button("清除自检记录") { historyRaw = "" }
+                                .buttonStyle(.borderless).font(.caption)
+                        }
                     }
                 }
             }.padding(16).padding(.bottom, 60)

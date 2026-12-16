@@ -144,6 +144,33 @@ enum KyPerf {
         return values.map { max(0, $0) / peak }
     }
 
+    // MARK: 661 汇总统计（纯函数，只算耗时数字）
+
+    struct Stats: Equatable {
+        let count: Int
+        let averageMs: Double
+        let slowestMs: Double
+        let medianMs: Double
+        let slowCount: Int
+    }
+
+    /// 某打点的次数/平均/最慢/中位/偏慢次数；无记录返回 nil，不造 0。
+    static func stats(records: [Record], point: Point) -> Stats? {
+        let values = records.filter { $0.point == point }.map(\.milliseconds)
+        guard !values.isEmpty else { return nil }
+        let sorted = values.sorted()
+        let mid = sorted.count / 2
+        let median = sorted.count.isMultiple(of: 2)
+            ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid]
+        return Stats(count: values.count,
+                     averageMs: values.reduce(0, +) / Double(values.count),
+                     slowestMs: sorted.last ?? 0,
+                     medianMs: median,
+                     slowCount: values.filter {
+                         $0 > slowThresholdMs(for: point)
+                     }.count)
+    }
+
     /// 纯函数：把一条记录并入缓冲并封顶（旧的先出），供测试锁定语义。
     static func appending(_ record: Record, to buffer: [Record], limit: Int = maxRecords) -> [Record] {
         var next = buffer + [record]

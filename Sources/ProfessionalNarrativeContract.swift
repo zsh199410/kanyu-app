@@ -90,6 +90,7 @@ enum ProfessionalNarrativeContract {
         issues += termIssues(text: text, facts: facts)
         issues += yearAndAgeIssues(text: text, facts: facts)
         issues += combinationIssues(text: text, facts: facts)
+        issues += transformationIssues(text: text, facts: facts)
         return issues.isEmpty ? .valid(Draft(text: text, evidenceIDs: draft.evidenceIDs)) : .rejected(issues)
     }
 
@@ -350,6 +351,47 @@ enum ProfessionalNarrativeContract {
                             $0.contains(palace) && $0.contains(star)
                         }
                         if !ok { add("宫位星曜", claim, at: range) }
+                    }
+                }
+            }
+        }
+        return issues
+    }
+
+    // 661 四化组合对账（宁漏拦不误杀，否定句放行）：
+    // 「星曜化禄/化权/化科/化忌」显式断言，事实源须有同一行同时含
+    // 该星与该化（防把别的星的四化安到此星）。事实源无「化禄」等
+    // 四化资料时不查。只查封闭星表，未写成此式的不查。
+    private static let transformStars: [String] = [
+        "紫微", "天机", "太阳", "武曲", "天同", "廉贞", "天府",
+        "太阴", "贪狼", "巨门", "天相", "天梁", "七杀", "破军",
+        "文昌", "文曲", "左辅", "右弼", "天魁", "天钺",
+        "禄存", "擎羊", "陀罗", "火星", "铃星", "地空", "地劫",
+    ]
+    private static let transformations: [String] = ["化禄", "化权", "化科", "化忌"]
+
+    private static func transformationIssues(text: String,
+                                             facts: [LocalAIFact]) -> [Issue] {
+        let lines = facts.flatMap { [$0.title, $0.value] }
+            .flatMap { $0.split(separator: "\n").map(String.init) }
+        guard lines.contains(where: { line in
+            transformations.contains { line.contains($0) }
+        }) else { return [] }
+        var issues: [Issue] = []
+        for star in transformStars {
+            for change in transformations {
+                let claim = star + change
+                var searchFrom = text.startIndex
+                while let range = text.range(of: claim,
+                                             range: searchFrom..<text.endIndex) {
+                    searchFrom = range.upperBound
+                    if isNegated(text: text, before: range.lowerBound) { continue }
+                    let ok = lines.contains {
+                        $0.contains(star) && $0.contains(change)
+                    }
+                    if !ok, !issues.contains(where: { $0.term == claim }) {
+                        issues.append(Issue(category: "四化", term: claim,
+                                            sentence: sentence(containing: claim, in: text)))
                     }
                 }
             }

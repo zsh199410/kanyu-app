@@ -258,6 +258,36 @@ enum ClassicRetrievalIndex {
         return Array(([id] + history.filter { $0 != id }).prefix(limit))
     }
 
+    // MARK: 661 未读收藏 / 阅读导出（纯函数）
+
+    /// 收藏中尚未记为已读的 id（保收藏序）。只比对 id，不查语料。
+    static func unreadFavoriteIDs(favoriteIDs: [String],
+                                  readingIDs: [String]) -> [String] {
+        let read = Set(readingIDs)
+        return favoriteIDs.filter { !read.contains($0) }
+    }
+
+    /// 阅读历史导出文本：按最近阅读序（新读在前）列条目；
+    /// 不在当前库的跳过并计数明示，不补造。只含既有字段。
+    static func readingExportText(readingIDs: [String],
+                                  entries: [ClassicEvidenceEntry]) -> String {
+        let byID = Dictionary(entries.map { ($0.id, $0) },
+                              uniquingKeysWith: { first, _ in first })
+        let found = readingIDs.compactMap { byID[$0] }
+        var lines = ["离线古籍阅读记录导出",
+                     "最近阅读共 \(readingIDs.count) 条，导出 \(found.count) 条"
+                     + (found.count < readingIDs.count
+                        ? "（\(readingIDs.count - found.count) 条不在当前本地库，未导出）" : ""),
+                     "原文、既有白话与校勘分开列示；已读只表示标记，不代表规则适用。"]
+        for entry in found {
+            lines += ["", "\(entry.book) · \(entry.chapter) · 第\(entry.lineNumber)句",
+                      "出处：" + entry.source, "原文：" + entry.original,
+                      "既有白话：" + entry.paraphrase,
+                      "校勘：" + (entry.note.isEmpty ? "本库未记录异文" : entry.note)]
+        }
+        return lines.joined(separator: "\n")
+    }
+
     /// 结果中出现的书目（保首次出现序），供来源筛选胶囊。
     static func books(in entries: [ClassicEvidenceEntry]) -> [String] {
         var seen: Set<String> = []

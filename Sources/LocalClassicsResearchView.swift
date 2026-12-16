@@ -161,7 +161,17 @@ struct LocalClassicsResearchView: View {
                                     .font(.caption)
                             }.accessibilityIdentifier("classics.exportFavorites")
                         }
+                        if !favoriteIDs.isEmpty {
+                            Text("未读收藏 \(ClassicRetrievalIndex.unreadFavoriteIDs(favoriteIDs: favoriteIDs, readingIDs: readingIDs).count) 条")
+                                .font(.caption).foregroundStyle(Ky.sub)
+                                .accessibilityIdentifier("classics.unreadFavorites")
+                        }
                         if !readingIDs.isEmpty {
+                            ShareLink(item: ClassicRetrievalIndex.readingExportText(
+                                readingIDs: readingIDs, entries: Self.corpus)) {
+                                Label("导出阅读记录", systemImage: "book.pages")
+                                    .font(.caption)
+                            }.accessibilityIdentifier("classics.exportReading")
                             Text("最近阅读 \(readingIDs.count) 条")
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("classics.readHistory")

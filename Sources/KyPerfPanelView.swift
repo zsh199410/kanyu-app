@@ -27,6 +27,23 @@ struct KyPerfPanelView: View {
         ratio >= 4.5 ? "✓" : ratio >= 3 ? "（仅大字）" : "（偏低）"
     }
 
+    /// 661 对比度审计导出文本（纯函数）：只含配对名与比值判定。
+    nonisolated static func contrastExportText(
+        sections: [(String, [(String, Double?)])]) -> String {
+        var lines = ["三术合参对比度审计（WCAG）",
+                     "正文建议 ≥ 4.5，大字/图标 ≥ 3。只标注，不自动改色。"]
+        for (title, rows) in sections {
+            lines.append("")
+            lines.append(title)
+            for (name, ratio) in rows {
+                lines.append(name + "：" + (ratio.map {
+                    String(format: "%.2f : 1%@", $0, contrastVerdict($0))
+                } ?? "无法解析"))
+            }
+        }
+        return lines.joined(separator: "\n")
+    }
+
     private func rgb(_ color: Color,
                      scheme: ColorScheme) -> (Double, Double, Double)? {
         let ui = UIColor(color).resolvedColor(
@@ -104,6 +121,14 @@ struct KyPerfPanelView: View {
                                                          latest.milliseconds, count))
                                 .font(.callout)
                                 .accessibilityLabel("\(point.displayName)，最近 \(String(format: "%.1f", latest.milliseconds)) 毫秒，共 \(count) 次")
+                            if let stats = KyPerf.stats(records: records, point: point) {
+                                Text(String(format: "平均 %.1f ms · 中位 %.1f ms · 最慢 %.1f ms",
+                                            stats.averageMs, stats.medianMs, stats.slowestMs)
+                                     + (stats.slowCount > 0
+                                        ? " · 偏慢 \(stats.slowCount) 次" : ""))
+                                    .font(.caption).foregroundStyle(Ky.sub)
+                                    .accessibilityIdentifier("perf.stats")
+                            }
                             trendBars(point: point)
                         }
                     }.kyCard()
@@ -157,6 +182,15 @@ struct KyPerfPanelView: View {
                             .font(.callout)
                         }
                     }
+                    ShareLink(item: Self.contrastExportText(sections: [
+                        (scheme == .dark ? "深色（当前）" : "浅色（当前）",
+                         contrastRows(scheme: scheme)),
+                        (scheme == .dark ? "浅色（复核）" : "深色（复核）",
+                         contrastRows(scheme: scheme == .dark ? .light : .dark)),
+                    ])) {
+                        Label("导出对比度审计文本", systemImage: "square.and.arrow.up")
+                    }.buttonStyle(.bordered)
+                        .accessibilityIdentifier("perf.contrastExport")
                 }.kyCard()
             }.padding(16).padding(.bottom, 60)
         }
