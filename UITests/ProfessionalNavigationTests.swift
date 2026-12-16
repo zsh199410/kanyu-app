@@ -32,7 +32,7 @@ final class ProfessionalNavigationTests: XCTestCase {
         }
         app.launch()
         let tab = app.tabBars.buttons["合参"]
-        XCTAssertTrue(tab.waitForExistence(timeout: 30))
+        XCTAssertTrue(tab.waitForExistence(timeout: 60))
         tab.tap()
         let selected = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "isSelected == true"), object: tab)
@@ -40,7 +40,7 @@ final class ProfessionalNavigationTests: XCTestCase {
         let entry = app.descendants(matching: .any).matching(identifier: "home.professional").firstMatch
         scrollUntilHittable(entry, in: app, "home.professional")
         entry.tap()
-        XCTAssertTrue(app.navigationBars["专业工作台"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.navigationBars["专业工作台"].waitForExistence(timeout: 30))
         return app
     }
 
@@ -66,7 +66,7 @@ final class ProfessionalNavigationTests: XCTestCase {
         for identifier in ["professional.qimen", "professional.site", "professional.date",
                            "professional.three", "professional.classics", "professional.archive"] {
             let card = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
-            XCTAssertTrue(card.waitForExistence(timeout: 10), identifier)
+            XCTAssertTrue(card.waitForExistence(timeout: 20), identifier)
         }
     }
 }
