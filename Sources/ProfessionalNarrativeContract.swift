@@ -13,7 +13,7 @@ enum ProfessionalNarrativeContract {
     enum Failure: Error { case invalidInput }
     /// One concrete mismatch, shown to the user instead of a blanket rejection.
     struct Issue: Equatable {
-        let category: String   // 十神 / 宫位 / 格局名 / 干支 / 数字 / 格式或引用
+        let category: String   // 十神 / 宫位 / 格局名 / 纳音 / 神煞 / 藏干 / 干支 / 数字 / 格式或引用
         let term: String       // offending term; empty for structural failures
         let sentence: String   // draft sentence containing the term
     }
@@ -123,6 +123,54 @@ enum ProfessionalNarrativeContract {
         "君臣庆会", "紫府同宫", "府相朝垣", "阳梁昌禄", "火贪格", "铃贪格",
     ]
 
+    // 658 纳音三十名（封闭词表）：草稿提到而事实源没有即拦截。
+    private static let nayin: [String] = [
+        "海中金", "炉中火", "大林木", "路旁土", "剑锋金", "山头火",
+        "涧下水", "城头土", "白蜡金", "杨柳木", "泉中水", "屋上土",
+        "霹雳火", "松柏木", "长流水", "沙中金", "山下火", "平地木",
+        "壁上土", "金箔金", "覆灯火", "天河水", "大驿土", "钗钏金",
+        "桑柘木", "大溪水", "沙中土", "天上火", "石榴木", "大海水",
+    ]
+    // 658 常见神煞（封闭词表，宁漏拦不误杀：只收三字以上专名，
+    // 不收「桃花」类日常词义易混的短词之外的歧义项时以事实源为准）。
+    private static let shensha: [(String, [String])] = [
+        ("天乙贵人", ["天乙贵人", "天乙"]), ("文昌贵人", ["文昌贵人", "文昌"]),
+        ("太极贵人", ["太极贵人", "太极"]), ("天德贵人", ["天德贵人", "天德"]),
+        ("月德贵人", ["月德贵人", "月德"]), ("驿马", ["驿马"]),
+        ("华盖", ["华盖"]), ("空亡", ["空亡", "旬空"]), ("旬空", ["旬空", "空亡"]),
+        ("将星", ["将星"]), ("劫煞", ["劫煞"]), ("灾煞", ["灾煞"]),
+        ("孤辰", ["孤辰"]), ("寡宿", ["寡宿"]), ("红鸾", ["红鸾"]),
+        ("天喜", ["天喜"]), ("禄神", ["禄神"]), ("金舆", ["金舆"]),
+        ("天医", ["天医"]), ("学堂", ["学堂"]), ("词馆", ["词馆"]),
+    ]
+
+    /// 658 地支藏干对账：只查「X藏Y…」显式断言（X地支、Y一至三天干）。
+    /// 事实源含原断言、或含「藏干Y」式记录（工作台格式）即放行；
+    /// 否定句放行。未写成此式的藏干提及不查（宁漏拦不误杀）。
+    private static func hiddenStemIssues(text: String, all: String) -> [Issue] {
+        let stems = Set("甲乙丙丁戊己庚辛壬癸"), branches = Set("子丑寅卯辰巳午未申酉戌亥")
+        let chars = Array(text)
+        var issues: [Issue] = []
+        var i = 0
+        while i + 2 < chars.count {
+            defer { i += 1 }
+            guard branches.contains(chars[i]), chars[i + 1] == "藏", stems.contains(chars[i + 2])
+            else { continue }
+            var j = i + 2
+            while j < chars.count, j < i + 5, stems.contains(chars[j]) { j += 1 }
+            let claim = String(chars[i..<j])
+            let firstStem = String(chars[i + 2])
+            if all.contains(claim) || all.contains("藏干" + firstStem) { continue }
+            let prefix = String(chars[..<i])
+            if isNegated(text: text, before: text.index(text.startIndex, offsetBy: prefix.count)) { continue }
+            if !issues.contains(where: { $0.term == claim }) {
+                issues.append(Issue(category: "藏干", term: claim,
+                                    sentence: sentence(containing: claim, in: text)))
+            }
+        }
+        return issues
+    }
+
     private static func termIssues(text: String, facts: [LocalAIFact]) -> [Issue] {
         // Reconcile against ALL supplied facts, not only cited ones: a term the
         // engine provided but the draft forgot to cite is not a fabrication.
@@ -151,6 +199,9 @@ enum ProfessionalNarrativeContract {
         for (term, accepted) in tenGods { check(term, accepted: accepted, category: "十神") }
         for (term, accepted) in palaces { check(term, accepted: accepted, category: "宫位") }
         for term in patterns { check(term, accepted: [term], category: "格局名") }
+        for term in nayin { check(term, accepted: [term], category: "纳音") }
+        for (term, accepted) in shensha { check(term, accepted: accepted, category: "神煞") }
+        issues += hiddenStemIssues(text: text, all: all)
         return issues
     }
 

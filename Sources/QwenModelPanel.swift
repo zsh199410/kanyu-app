@@ -11,6 +11,8 @@ final class QwenModelState: ObservableObject {
     @Published private(set) var status = ""
     /// 模型目录实际已占字节；nil 表示尚未统计完成（不冒充 0）。
     @Published private(set) var occupiedBytes: Int64?
+    /// 658 可用空间（预检）；nil 表示尚未统计或取不到。
+    @Published private(set) var freeBytes: Int64?
     /// 当前推理开始时刻；nil 表示没有经本状态跟踪的推理在跑。
     @Published private(set) var inferenceStartedAt: Date?
     @Published private(set) var lastInferenceSeconds: Double?
@@ -60,6 +62,33 @@ final class QwenModelState: ObservableObject {
     func refresh() async {
         installed = await QwenEngine.shared.isInstalled()
         occupiedBytes = await QwenEngine.shared.storageUsageBytes()
+        freeBytes = await QwenEngine.shared.freeSpaceBytes()
+    }
+
+    /// 658 校验/下载失败大白话：只翻译已知类别，未知保留原文不猜。
+    nonisolated static func plainError(_ message: String) -> String {
+        let m = message.lowercased()
+        if m.contains("integrity") || message.contains("校验") {
+            return "文件校验没通过（下载不完整或已损坏）。已校验的完整文件保留，点「下载 / 继续」只补坏的，不用从头下。"
+        }
+        if m.contains("space") || message.contains("空间") {
+            return "手机空间不够。先清出约 2.2 GB（模型加校验预留）再继续，已下载部分保留。"
+        }
+        if m.contains("network") || m.contains("offline") || message.contains("网络") {
+            return "网络中断。连上非蜂窝 Wi-Fi 后点「下载 / 继续」，已校验文件不用重下。"
+        }
+        if m.contains("unsupported") || message.contains("过热") {
+            return "当前状态不允许下载（过热或设备不满足试点条件），凉下来或换设备再试。"
+        }
+        return message
+    }
+
+    /// 空间是否够装完整模型（含 500MB 校验预留，与引擎下载门槛一致）。
+    nonisolated static func spaceSufficient(free: Int64?, occupied: Int64?,
+                                            expected: Int64) -> Bool? {
+        guard let free else { return nil }
+        let remaining = max(0, expected - (occupied ?? 0))
+        return free > remaining + 500_000_000
     }
 
     /// 统一跟踪一次推理：记录开始时刻与耗时，并保存可取消句柄。
@@ -104,7 +133,7 @@ final class QwenModelState: ObservableObject {
             } catch is CancellationError {
                 status = "已取消；已校验的完整文件保留，下次继续"
             } catch {
-                status = "安装未完成：" + error.localizedDescription
+                status = "安装未完成：" + Self.plainError(error.localizedDescription)
             }
             await refresh()
         }
@@ -159,8 +188,19 @@ struct QwenModelPanel: View {
                 .accessibilityLabel("模型已占空间")
                 .accessibilityValue(model.occupiedBytes.map { QwenModelState.byteText($0) } ?? "统计中")
             if !model.installed, (model.occupiedBytes ?? 0) > 0 {
-                Text("有未完成文件：点「下载 / 继续」会先校验已完整的，只补缺的，不用从头下。")
+                Text("断点续传状态：已有 \(QwenModelState.byteText(model.occupiedBytes ?? 0)) 未完成文件。点「下载 / 继续」会先逐个校验，已完整的跳过、只补缺的或坏的；当前文件下到一半被取消时，该文件需重下。")
                     .font(.caption).foregroundStyle(Ky.sub)
+            }
+            if !model.installed {
+                LabeledContent("可用空间", value: model.freeBytes.map(QwenModelState.byteText) ?? "统计中")
+                    .font(.callout).foregroundStyle(Ky.sub)
+                if QwenModelState.spaceSufficient(free: model.freeBytes,
+                                                   occupied: model.occupiedBytes,
+                                                   expected: QwenEngine.expectedWeightBytes) == false {
+                    Text("空间预检：可用空间不够装完整模型（另需约 500 MB 校验预留）。先清理空间再下载，免得下到一半失败。")
+                        .font(.caption).foregroundStyle(Ky.cinnabar)
+                        .accessibilityLabel("空间预检不足，先清理空间再下载")
+                }
             }
             // 热状态/低电量每 5 秒刷新一次快照，不靠其他状态变化带动重绘。
             TimelineView(.periodic(from: .now, by: 5)) { _ in

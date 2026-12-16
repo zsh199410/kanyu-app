@@ -55,6 +55,9 @@ struct LocalAIControlCenter: View {
                         AutomaticLocalAIQueue.shared.clearCache()
                         notice = "已清除内存结果缓存；不删除模型文件或手动历史。"
                     }.buttonStyle(.bordered).accessibilityHint("只清内存缓存，不删除模型文件或手动历史")
+                    NavigationLink { KyPerfPanelView() } label: {
+                        ProfessionalNavigationCard(title: "性能记录", subtitle: "启动、排盘、检索、长图最近耗时（只读）", symbol: "gauge.with.dots.needle.33percent")
+                    }.buttonStyle(.plain).accessibilityIdentifier("localai.perf")
                     if !notice.isEmpty { Text(notice).font(.caption).foregroundStyle(Ky.sub) }
                     Text("不会自动下载权重、上传命盘或写入自动问答历史。")
                         .font(.caption).foregroundStyle(Ky.sub)

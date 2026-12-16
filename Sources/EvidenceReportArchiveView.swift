@@ -147,6 +147,14 @@ struct EvidenceReportArchiveView: View {
                     Text("显示 \(visibleItems.count) / 共 \(items.count) 份")
                         .font(.caption).foregroundStyle(Ky.sub)
                 }
+                if visibleItems.count > 1 {
+                    ShareLink(items: visibleItems.map(\.pdfURL)) {
+                        Label("批量分享当前筛选的 \(visibleItems.count) 份 PDF",
+                              systemImage: "square.and.arrow.up.on.square")
+                    }.buttonStyle(.bordered)
+                        .accessibilityLabel("批量分享当前筛选的 \(visibleItems.count) 份 PDF")
+                        .accessibilityHint("只分享当前搜索与筛选下显示的报告")
+                }
                 if visibleItems.isEmpty && error.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(items.isEmpty ? "暂无资料报告" : "没有符合当前搜索 / 筛选的报告")

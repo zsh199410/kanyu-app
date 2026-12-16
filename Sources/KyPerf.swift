@@ -6,7 +6,7 @@ import os
 /// 查看：Console 按 subsystem=com.kanyu.survey category=perf 过滤；Instruments 用
 /// os_signpost 模板看同名区间。无真机数据前不据此做结构拆分（计划 660 口径）。
 enum KyPerf {
-    enum Point: String {
+    enum Point: String, CaseIterable {
         case launch = "launch"                       // SurveyStore.init → 根视图首帧
         case paipanBazi = "paipan.bazi"              // 专业工作台八字证据生成
         case paipanZiwei = "paipan.ziwei"            // 专业工作台紫微证据生成
@@ -17,6 +17,19 @@ enum KyPerf {
         case reportPDF = "report.pdf"                // 资料报告 PDF 生成
         case reportImage = "report.image"            // 高清长图 PNG 渲染
 
+        var displayName: String {
+            switch self {
+            case .launch: return "启动（首帧）"
+            case .paipanBazi: return "八字证据生成"
+            case .paipanZiwei: return "紫微证据生成"
+            case .paipanQimen: return "奇门双局对照"
+            case .classicsSearch: return "古籍检索"
+            case .classicsFusion: return "三术×古籍研读"
+            case .classicsPrewarm: return "古籍预热"
+            case .reportPDF: return "报告 PDF 生成"
+            case .reportImage: return "高清长图渲染"
+            }
+        }
         var signpostName: StaticString {
             switch self {
             case .launch: return "launch"
@@ -61,11 +74,43 @@ enum KyPerf {
         }
     }
 
+    // MARK: 658 最近记录（内存环形缓冲，只存打点名/耗时/计数/时刻，无用户内容）
+
+    struct Record: Identifiable, Equatable {
+        let id: UUID
+        let point: Point
+        let milliseconds: Double
+        let count: Int?
+        let date: Date
+    }
+    static let maxRecords = 60
+    private static var records: [Record] = []
+
+    /// 最近记录，最新在前。供只读性能面板展示，不落盘、不上传。
+    static func recentRecords() -> [Record] {
+        stateLock.lock(); defer { stateLock.unlock() }
+        return records.reversed()
+    }
+    static func clearRecords() {
+        stateLock.lock(); defer { stateLock.unlock() }
+        records.removeAll()
+    }
+    /// 纯函数：把一条记录并入缓冲并封顶（旧的先出），供测试锁定语义。
+    static func appending(_ record: Record, to buffer: [Record], limit: Int = maxRecords) -> [Record] {
+        var next = buffer + [record]
+        if next.count > limit { next.removeFirst(next.count - limit) }
+        return next
+    }
+
     private static func finish(_ span: Span, count: Int?) {
         signposter.endInterval(span.point.signpostName, span.state)
         let d = span.start.duration(to: clock.now)
         let ms = Double(d.components.seconds) * 1000
             + Double(d.components.attoseconds) / 1e15
+        stateLock.lock()
+        records = appending(Record(id: UUID(), point: span.point, milliseconds: ms,
+                                   count: count, date: Date()), to: records)
+        stateLock.unlock()
         if let count {
             logger.info("\(span.point.rawValue, privacy: .public) \(ms, format: .fixed(precision: 1), privacy: .public)ms count=\(count, privacy: .public)")
         } else {

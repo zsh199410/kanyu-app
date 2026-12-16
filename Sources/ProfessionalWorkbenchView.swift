@@ -119,6 +119,12 @@ struct ProfessionalWorkbenchView: View {
                 NavigationLink { EvidenceReportArchiveView() } label: {
                     ProfessionalNavigationCard(title: "资料报告归档", subtitle: "查看已主动保存的 PDF 资料", symbol: "doc.text")
                 }.buttonStyle(.plain).accessibilityIdentifier("professional.archive")
+                NavigationLink { BackupSelfCheckView() } label: {
+                    ProfessionalNavigationCard(title: "备份完整性自检", subtitle: "只读校验备份 ZIP 清单与 SHA-256，不恢复不覆盖", symbol: "checkmark.shield")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.backupCheck")
+                NavigationLink { KyPerfPanelView() } label: {
+                    ProfessionalNavigationCard(title: "性能记录", subtitle: "启动、排盘、检索、长图最近耗时（只读）", symbol: "gauge.with.dots.needle.33percent")
+                }.buttonStyle(.plain).accessibilityIdentifier("professional.perf")
             }.padding(16)
         }.background(Ky.bg)
         .navigationTitle("专业工作台").navigationBarTitleDisplayMode(.inline)

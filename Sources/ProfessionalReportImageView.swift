@@ -152,6 +152,19 @@ enum ProfessionalReportImageExport {
     }
 }
 
+/// 658 长图生成历史（只记时刻/页数/段数，不存图片、不存标题）。
+struct ReportImageHistoryEntry: Codable, Equatable, Identifiable {
+    let date: Date
+    let pageCount: Int
+    let partCount: Int
+    var id: Date { date }
+    static func appending(_ entry: ReportImageHistoryEntry,
+                          to history: [ReportImageHistoryEntry],
+                          limit: Int = 5) -> [ReportImageHistoryEntry] {
+        Array(([entry] + history).prefix(limit))
+    }
+}
+
 @MainActor
 struct ProfessionalReportImageView: View {
     let pdf: URL
@@ -159,6 +172,11 @@ struct ProfessionalReportImageView: View {
     @State private var preflight: ProfessionalReportImageExport.Preflight?
     @State private var message = ""
     @State private var busy = false
+    @AppStorage("kanyu.reportImage.history") private var historyRaw = ""
+    private var history: [ReportImageHistoryEntry] {
+        (try? JSONDecoder().decode([ReportImageHistoryEntry].self,
+                                   from: Data(historyRaw.utf8))) ?? []
+    }
 
     var body: some View {
         ScrollView {
@@ -194,6 +212,18 @@ struct ProfessionalReportImageView: View {
                             .accessibilityLabel("分享或保存长图 \(part.id + 1)，第 \(part.pageRange.lowerBound + 1) 至 \(part.pageRange.upperBound) 页")
                     }.kyCard()
                 }
+                if !history.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("最近生成记录（只记页数段数，图片为临时文件）")
+                            .font(.caption).foregroundStyle(Ky.sub)
+                        ForEach(history) { entry in
+                            Text("\(entry.date.formatted(date: .abbreviated, time: .shortened)) · \(entry.pageCount) 页 → \(entry.partCount) 段")
+                                .font(.caption).foregroundStyle(Ky.sub)
+                        }
+                        Button("清除生成记录") { historyRaw = "" }
+                            .buttonStyle(.borderless).font(.caption)
+                    }
+                }
                 if !parts.isEmpty {
                     Button("清除本次临时长图", role: .destructive) {
                         guard let dir = parts.first?.url.deletingLastPathComponent() else { return }
@@ -225,6 +255,13 @@ struct ProfessionalReportImageView: View {
         do {
             parts = try ProfessionalReportImageExport.render(pdf: pdf, root: FileManager.default.temporaryDirectory)
             message = "已生成 \(parts.count) 段（共 \(parts.count) 段），覆盖全部 \(preflight?.pageCount ?? 0) 页，无缺页。"
+            let entry = ReportImageHistoryEntry(date: Date(),
+                                                pageCount: preflight?.pageCount ?? 0,
+                                                partCount: parts.count)
+            if let data = try? JSONEncoder().encode(
+                ReportImageHistoryEntry.appending(entry, to: history)) {
+                historyRaw = String(decoding: data, as: UTF8.self)
+            }
         } catch let failure as ProfessionalReportImageExport.Failure {
             parts = []
             message = failure.userMessage + "原 PDF 不受影响。"

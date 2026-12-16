@@ -144,6 +144,61 @@ enum ClassicRetrievalIndex {
         }.prefix(6).map { $0 }
     }
 
+    // MARK: 658 高亮 / 最近搜索 / 来源筛选（纯函数）
+
+    struct HighlightSegment: Equatable {
+        let text: String
+        let highlighted: Bool
+    }
+
+    /// 把原文按命中词（原词＋扩展词，长词优先）切段供高亮渲染；
+    /// 拼接各段恒等于原文，不增删字。无命中返回单段未高亮。
+    static func highlightSegments(_ text: String, query: String) -> [HighlightSegment] {
+        let needles = expandedTerms(terms(in: query))
+            .filter { !$0.isEmpty }
+            .sorted { $0.count > $1.count }
+        guard !needles.isEmpty, !text.isEmpty else {
+            return text.isEmpty ? [] : [HighlightSegment(text: text, highlighted: false)]
+        }
+        var segments: [HighlightSegment] = []
+        var rest = Substring(text)
+        while !rest.isEmpty {
+            var best: (range: Range<Substring.Index>, needle: String)?
+            for needle in needles {
+                if let r = rest.range(of: needle),
+                   best == nil || r.lowerBound < best!.range.lowerBound
+                    || (r.lowerBound == best!.range.lowerBound && needle.count > best!.needle.count) {
+                    best = (r, needle)
+                }
+            }
+            guard let hit = best else {
+                segments.append(HighlightSegment(text: String(rest), highlighted: false))
+                break
+            }
+            if hit.range.lowerBound > rest.startIndex {
+                segments.append(HighlightSegment(
+                    text: String(rest[..<hit.range.lowerBound]), highlighted: false))
+            }
+            segments.append(HighlightSegment(text: String(rest[hit.range]), highlighted: true))
+            rest = rest[hit.range.upperBound...]
+        }
+        return segments
+    }
+
+    /// 最近搜索更新：新词置顶、去重、封顶 8；空词不记。只存检索词本身。
+    static func updatedRecentSearches(_ recent: [String], adding query: String,
+                                      limit: Int = 8) -> [String] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return recent }
+        return Array(([q] + recent.filter { $0 != q }).prefix(limit))
+    }
+
+    /// 结果中出现的书目（保首次出现序），供来源筛选胶囊。
+    static func books(in entries: [ClassicEvidenceEntry]) -> [String] {
+        var seen: Set<String> = []
+        return entries.map(\.book).filter { seen.insert($0).inserted }
+    }
+
     private static func normalized(_ value: String) -> String {
         value.precomposedStringWithCanonicalMapping
             .folding(options: [.caseInsensitive, .widthInsensitive], locale: Locale(identifier: "zh_CN"))
