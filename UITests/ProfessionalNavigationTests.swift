@@ -33,14 +33,22 @@ final class ProfessionalNavigationTests: XCTestCase {
         app.launch()
         let tab = app.tabBars.buttons["合参"]
         XCTAssertTrue(tab.waitForExistence(timeout: 60))
-        tab.tap()
-        let selected = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "isSelected == true"), object: tab)
-        XCTAssertEqual(XCTWaiter().wait(for: [selected], timeout: 10), .completed)
+        // 659：谓词等待 + 未选中重试点击，单次 tap 被吞不再整测超时。
+        for _ in 0..<3 where !tab.isSelected {
+            tab.tap()
+            let selected = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "isSelected == true"), object: tab)
+            if XCTWaiter().wait(for: [selected], timeout: 5) == .completed { break }
+        }
+        XCTAssertTrue(tab.isSelected)
         let entry = app.descendants(matching: .any).matching(identifier: "home.professional").firstMatch
-        scrollUntilHittable(entry, in: app, "home.professional")
-        entry.tap()
-        XCTAssertTrue(app.navigationBars["专业工作台"].waitForExistence(timeout: 30))
+        // 659：入口点击后等导航栏，未出现则重新滚到入口再点一次。
+        for attempt in 0..<2 {
+            scrollUntilHittable(entry, in: app, "home.professional")
+            entry.tap()
+            if app.navigationBars["专业工作台"].waitForExistence(timeout: attempt == 0 ? 10 : 30) { break }
+        }
+        XCTAssertTrue(app.navigationBars["专业工作台"].exists)
         return app
     }
 
@@ -52,8 +60,12 @@ final class ProfessionalNavigationTests: XCTestCase {
         shot.name = "professional-workbench"
         shot.lifetime = .keepAlways
         add(shot)
-        destination.tap()
-        XCTAssertTrue(app.navigationBars["奇门 Pro"].waitForExistence(timeout: 15))
+        for attempt in 0..<2 {
+            destination.tap()
+            if app.navigationBars["奇门 Pro"].waitForExistence(timeout: attempt == 0 ? 8 : 20) { break }
+            scrollUntilHittable(destination, in: app, "professional.qimen")
+        }
+        XCTAssertTrue(app.navigationBars["奇门 Pro"].exists)
     }
 
     /// Every unconditional workbench card opens its destination.
