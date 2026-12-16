@@ -84,8 +84,8 @@ final class ProfessionalBuild661Tests: XCTestCase {
     // MARK: Archive sorting
 
     func testArchiveSortModes() {
-        let old = (title: "乙报告", date: Date(timeIntervalSince1970: 100))
-        let new = (title: "甲报告", date: Date(timeIntervalSince1970: 200))
+        let old = (title: "B报告", date: Date(timeIntervalSince1970: 100))
+        let new = (title: "A报告", date: Date(timeIntervalSince1970: 200))
         XCTAssertTrue(EvidenceReportArchiveView.isOrderedBefore(
             new, old, mode: .newest))
         XCTAssertFalse(EvidenceReportArchiveView.isOrderedBefore(
@@ -95,8 +95,8 @@ final class ProfessionalBuild661Tests: XCTestCase {
         XCTAssertTrue(EvidenceReportArchiveView.isOrderedBefore(
             new, old, mode: .title))
         // 同刻以标题兜底，序稳定。
-        let sameA = (title: "甲", date: Date(timeIntervalSince1970: 100))
-        let sameB = (title: "乙", date: Date(timeIntervalSince1970: 100))
+        let sameA = (title: "A", date: Date(timeIntervalSince1970: 100))
+        let sameB = (title: "B", date: Date(timeIntervalSince1970: 100))
         XCTAssertTrue(EvidenceReportArchiveView.isOrderedBefore(
             sameA, sameB, mode: .newest))
     }
