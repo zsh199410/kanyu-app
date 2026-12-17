@@ -2038,5 +2038,53 @@
   "before": "clipShape(RoundedRectangle(cornerRadius: 14))",
   "after": "clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))",
   "count": 4
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "}.padding(16).padding(.bottom, 100)",
+  "after": "}.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
+  "count": 3
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "LazyVStack(spacing: 16)",
+  "after": "LazyVStack(spacing: KanyuV6.Metric.spaceM)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "            .padding(20)",
+  "after": "            .padding(KanyuV6.Metric.pageInset)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "}.padding(16).padding(.bottom, 100)",
+  "after": "}.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "RoundedRectangle(cornerRadius: 12, style: .continuous)",
+  "after": "RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)",
+  "count": 4
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "                .padding(20)",
+  "after": "                .padding(KanyuV6.Metric.pageInset)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "RoundedRectangle(cornerRadius: 12)",
+  "after": "RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius)",
+  "count": 2
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "RoundedRectangle(cornerRadius: 12)",
+  "after": "RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius)",
+  "count": 1
  }
 ]
