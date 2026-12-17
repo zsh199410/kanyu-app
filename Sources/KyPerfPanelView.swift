@@ -44,6 +44,24 @@ struct KyPerfPanelView: View {
         return lines.joined(separator: "\n")
     }
 
+    /// 662 对比度汇总（纯函数）：通过/仅大字/偏低/无法解析计数；
+    /// 只数既有判定，不改阈值、不改色。
+    nonisolated static func contrastSummaryText(
+        rows: [(String, Double?)]) -> String {
+        var pass = 0, largeOnly = 0, low = 0, unresolved = 0
+        for (_, ratio) in rows {
+            guard let ratio else { unresolved += 1; continue }
+            if ratio >= 4.5 { pass += 1 }
+            else if ratio >= 3 { largeOnly += 1 }
+            else { low += 1 }
+        }
+        var parts = ["通过 \(pass) 组"]
+        if largeOnly > 0 { parts.append("仅大字 \(largeOnly) 组") }
+        if low > 0 { parts.append("偏低 \(low) 组") }
+        if unresolved > 0 { parts.append("无法解析 \(unresolved) 组") }
+        return "汇总：" + parts.joined(separator: " · ")
+    }
+
     private func rgb(_ color: Color,
                      scheme: ColorScheme) -> (Double, Double, Double)? {
         let ui = UIColor(color).resolvedColor(
@@ -102,18 +120,30 @@ struct KyPerfPanelView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("性能记录").font(KanyuV6.Typography.pageTitle)
                     .accessibilityAddTraits(.isHeader)
                 Text("本机最近耗时（内存记录，退出 App 清除；不含姓名、生辰、检索词）。耗时只说明这台手机这次跑了多久，不作优化结论。")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if records.isEmpty {
-                    Text("暂无记录。排一次盘、搜一次古籍或生成一次长图后回来查看。")
-                        .foregroundStyle(Ky.sub).kyCard()
+                    KanyuV6EmptyState(
+                        symbol: "gauge.with.dots.needle.33percent",
+                        title: "暂无性能记录",
+                        message: "排一次盘、搜一次古籍或生成一次长图后回来查看。记录只在本机内存，退出 App 清除。")
+                        .kyCard()
                 } else {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("各打点最近一次").font(.headline)
                             .accessibilityAddTraits(.isHeader)
+                        if let overall = KyPerf.overallStats(records: records) {
+                            Text(String(format: "全部打点共 %d 次 · 平均 %.1f ms · 中位 %.1f ms · 最慢 %.1f ms",
+                                        overall.count, overall.averageMs,
+                                        overall.medianMs, overall.slowestMs)
+                                 + (overall.slowCount > 0
+                                    ? " · 偏慢 \(overall.slowCount) 次" : ""))
+                                .font(.caption).foregroundStyle(Ky.sub)
+                                .accessibilityIdentifier("perf.overallStats")
+                        }
                         ForEach(Array(summary.enumerated()), id: \.offset) { _, row in
                             let (point, latest, count) = row
                             LabeledContent(point.displayName,
@@ -181,6 +211,10 @@ struct KyPerfPanelView: View {
                             } ?? "无法解析")
                             .font(.callout)
                         }
+                        Text(Self.contrastSummaryText(
+                            rows: contrastRows(scheme: appearance)))
+                            .font(.caption).foregroundStyle(Ky.sub)
+                            .accessibilityIdentifier("perf.contrastSummary")
                     }
                     ShareLink(item: Self.contrastExportText(sections: [
                         (scheme == .dark ? "深色（当前）" : "浅色（当前）",
@@ -192,7 +226,7 @@ struct KyPerfPanelView: View {
                     }.buttonStyle(.bordered)
                         .accessibilityIdentifier("perf.contrastExport")
                 }.kyCard()
-            }.padding(16).padding(.bottom, 60)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
         .navigationTitle("性能记录").navigationBarTitleDisplayMode(.inline)

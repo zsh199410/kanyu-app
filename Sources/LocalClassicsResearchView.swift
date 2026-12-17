@@ -119,7 +119,7 @@ struct LocalClassicsResearchView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("离线古籍智库").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("现有本地库 \(ClassicsData.version) · \(Self.corpus.count) 条已收录原文。检索优先匹配原文，随后考虑篇名、白话和校勘；只查已收录篇目。")
                     .font(.footnote).foregroundStyle(Ky.sub)
@@ -184,10 +184,18 @@ struct LocalClassicsResearchView: View {
                 if !submitted.isEmpty {
                     Text("检索词：\(submitted) · 共 \(totalCount) 条命中，展示 \(results.count) 条 · 语料 \(Self.corpus.count) 条" + elapsedText)
                         .font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                    if !results.isEmpty {
+                        Text("按书目（展示条目）：" + ClassicRetrievalIndex.bookCounts(in: results)
+                            .map { "\($0.0) \($0.1) 条" }.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(Ky.sub)
+                            .accessibilityIdentifier("classics.bookCounts")
+                    }
                     if results.isEmpty {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("本地库未命中或输入超限（多词为 AND，任一词未命中即无结果）。可试改词建议；不会让 AI 补造缺失古籍。")
-                                .font(.footnote).foregroundStyle(Ky.sub)
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                            KanyuV6EmptyState(
+                                symbol: "books.vertical",
+                                title: "本地库没有命中",
+                                message: "多词检索是 AND：任一词未命中就没有结果。可以试试下面的改词建议；不会让 AI 补造缺失古籍。")
                             if !suggestions.isEmpty {
                                 HStack {
                                     ForEach(suggestions, id: \.self) { suggestion in
@@ -252,6 +260,8 @@ struct LocalClassicsResearchView: View {
                                             .foregroundStyle(favoriteIDs.contains(entry.id)
                                                              ? Ky.cinnabar : Ky.sub)
                                     }.buttonStyle(.plain)
+                                        .frame(minWidth: 44, minHeight: 44)
+                                        .contentShape(Rectangle())
                                         .accessibilityLabel(favoriteIDs.contains(entry.id)
                                             ? "取消收藏此条" : "收藏此条")
                                         .accessibilityIdentifier("classics.favorite")
@@ -286,8 +296,8 @@ struct LocalClassicsResearchView: View {
                             .buttonStyle(KyPrimaryButton())
                     }
                 }
-                NavigationLink("浏览原古籍目录") { ClassicsView() }.buttonStyle(.bordered).accessibilityHint("打开原古籍目录浏览")
-            }.padding(16).padding(.bottom, 60)
+                NavigationLink("浏览原古籍目录") { ClassicsView() }.buttonStyle(KanyuV6SecondaryButton()).accessibilityHint("打开原古籍目录浏览")
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
         .navigationTitle("古籍智库").navigationBarTitleDisplayMode(.inline)

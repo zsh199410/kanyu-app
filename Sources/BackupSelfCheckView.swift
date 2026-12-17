@@ -74,6 +74,18 @@ struct BackupSelfCheckView: View {
         return lines.joined(separator: "\n")
     }
 
+    /// 662 最近连续通过次数（纯函数）：从最新一条往回数，
+    /// 遇未通过即停；无记录或最新未通过为 0。
+    nonisolated static func consecutivePasses(
+        history: [CheckRecord]) -> Int {
+        var streak = 0
+        for record in history {
+            guard record.passed else { break }
+            streak += 1
+        }
+        return streak
+    }
+
     private func recordCheck(passed: Bool, fileCount: Int) {
         let entry = CheckRecord(date: Date(), passed: passed, fileCount: fileCount)
         if let data = try? JSONEncoder().encode(
@@ -84,7 +96,7 @@ struct BackupSelfCheckView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("备份完整性自检").font(KanyuV6.Typography.pageTitle)
                     .accessibilityAddTraits(.isHeader)
                 Text("选一个以前导出的备份 ZIP，只校验清单与每个文件的 SHA-256，确认它将来能恢复。自检不恢复、不覆盖、不改动现有档案。")
@@ -96,7 +108,14 @@ struct BackupSelfCheckView: View {
                 }.buttonStyle(KyPrimaryButton())
                     .disabled(busy)
                     .accessibilityIdentifier("backupCheck.pick")
-                if busy { ProgressView("正在校验").accessibilityLabel("正在校验备份") }
+                if busy {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
+                        ProgressView()
+                        Text("正在逐个校验文件…").font(KanyuV6.Typography.rowDetail)
+                            .foregroundStyle(Ky.sub)
+                    }.accessibilityElement(children: .combine)
+                        .accessibilityLabel("正在校验备份")
+                }
                 if !result.isEmpty {
                     Text(result)
                         .font(.callout)
@@ -128,6 +147,11 @@ struct BackupSelfCheckView: View {
                         Text(Self.historySummaryText(history: history))
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityIdentifier("backupCheck.summary")
+                        if Self.consecutivePasses(history: history) > 1 {
+                            Text("最近连续通过 \(Self.consecutivePasses(history: history)) 次。")
+                                .font(.caption).foregroundStyle(Ky.sub)
+                                .accessibilityIdentifier("backupCheck.streak")
+                        }
                         HStack(spacing: 12) {
                             ShareLink(item: Self.historyExportText(history: history)) {
                                 Label("导出自检记录", systemImage: "square.and.arrow.up")
@@ -138,7 +162,7 @@ struct BackupSelfCheckView: View {
                         }
                     }
                 }
-            }.padding(16).padding(.bottom, 60)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
         .navigationTitle("备份自检").navigationBarTitleDisplayMode(.inline)

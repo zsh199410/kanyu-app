@@ -298,6 +298,11 @@ enum ProfessionalNarrativeContract {
         "紫微", "天机", "太阳", "武曲", "天同", "廉贞", "天府",
         "太阴", "贪狼", "巨门", "天相", "天梁", "七杀", "破军",
     ]
+    // 662 辅星（宫位星曜组合对账扩围，句式与主星相同）。
+    private static let auxStars: [String] = [
+        "文昌", "文曲", "左辅", "右弼", "天魁", "天钺",
+        "禄存", "擎羊", "陀罗", "火星", "铃星", "地空", "地劫",
+    ]
     private static let palaceNames: [String] = [
         "命宫", "身宫", "兄弟宫", "夫妻宫", "子女宫", "财帛宫", "疾厄宫",
         "迁移宫", "交友宫", "仆役宫", "官禄宫", "事业宫", "田宅宫",
@@ -337,9 +342,9 @@ enum ProfessionalNarrativeContract {
                 }
             }
         }
-        // 宫位星曜
+        // 宫位星曜（662 起含辅星）
         for palace in palaceNames {
-            for star in mainStars {
+            for star in mainStars + auxStars {
                 for claim in [palace + star, palace + "坐" + star,
                               palace + "有" + star, star + "在" + palace,
                               star + "坐" + palace] {

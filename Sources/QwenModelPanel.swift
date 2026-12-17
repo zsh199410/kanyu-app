@@ -44,6 +44,19 @@ final class QwenModelState: ObservableObject {
                 Double(totalChars) / totalSeconds)
     }
     func clearInferenceHistory() { inferenceHistory = [] }
+    /// 662 推理历史导出文本（纯函数）：只含时刻/耗时/输出字数，
+    /// 不含问题与生成内容（历史本就不存）。
+    nonisolated static func historyExportText(
+        _ history: [InferenceRecord]) -> String {
+        var lines = ["三术合参本地推理记录",
+                     "只含时刻、耗时与输出字数，不含问题与生成内容。"]
+        for record in history {
+            lines.append("\(record.date.formatted(date: .abbreviated, time: .shortened)) · "
+                         + String(format: "%.1f 秒", record.seconds)
+                         + " · 输出 \(record.outputChars) 字")
+        }
+        return lines.joined(separator: "\n")
+    }
     @Published private(set) var quickCheckText = ""
     /// 660 推理队列：正在排队等串行执行的请求数（不含正在跑的）。
     @Published private(set) var waitingCount = 0
@@ -326,9 +339,16 @@ struct QwenModelPanel: View {
                              + " · 输出 \(record.outputChars) 字")
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
-                    Button("清除推理记录") { model.clearInferenceHistory() }
-                        .buttonStyle(.borderless).font(.caption)
-                        .accessibilityHint("只清耗时与字数记录，不删模型")
+                    HStack(spacing: 12) {
+                        ShareLink(item: QwenModelState.historyExportText(
+                            model.inferenceHistory)) {
+                            Label("导出推理记录", systemImage: "square.and.arrow.up")
+                                .font(.caption)
+                        }.accessibilityIdentifier("qwen.exportHistory")
+                        Button("清除推理记录") { model.clearInferenceHistory() }
+                            .buttonStyle(.borderless).font(.caption)
+                            .accessibilityHint("只清耗时与字数记录，不删模型")
+                    }
                 }
             }
             if !model.quickCheckText.isEmpty {

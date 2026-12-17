@@ -10,7 +10,7 @@ struct LocalAIControlCenter: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("端侧智能管理").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                     Toggle("启用端侧 AI", isOn: $controller.enabled)
@@ -35,7 +35,7 @@ struct LocalAIControlCenter: View {
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("工作入口").font(.headline).accessibilityAddTraits(.isHeader)
+                    KanyuV6SectionHeader(title: "工作入口")
                     NavigationLink { AskView() } label: {
                         ProfessionalNavigationCard(title: "手动本地问答", subtitle: "选择本次问题与原生事实", symbol: "bubble.left.and.bubble.right")
                     }.buttonStyle(.plain).accessibilityIdentifier("localai.ask")
@@ -51,13 +51,13 @@ struct LocalAIControlCenter: View {
                 }.kyCard()
                 QwenModelPanel(model: qwen, inferenceBusy: controller.busy).kyCard()
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("性能与隐私").font(.headline).accessibilityAddTraits(.isHeader)
+                    KanyuV6SectionHeader(title: "性能与隐私")
                     Text("自动推理串行；32条事实 / 8000字节输入预算；最多16项结果在内存复用120秒；模型空闲45秒释放。实际性能以真机为准。")
                         .font(.footnote).foregroundStyle(Ky.sub)
                     Button("清除自动 AI 内存结果缓存") {
                         AutomaticLocalAIQueue.shared.clearCache()
                         notice = "已清除内存结果缓存；不删除模型文件或手动历史。"
-                    }.buttonStyle(.bordered).accessibilityHint("只清内存缓存，不删除模型文件或手动历史")
+                    }.buttonStyle(KanyuV6SecondaryButton()).accessibilityHint("只清内存缓存，不删除模型文件或手动历史")
                     NavigationLink { KyPerfPanelView() } label: {
                         ProfessionalNavigationCard(title: "性能记录", subtitle: "启动、排盘、检索、长图最近耗时（只读）", symbol: "gauge.with.dots.needle.33percent")
                     }.buttonStyle(.plain).accessibilityIdentifier("localai.perf")
@@ -67,7 +67,7 @@ struct LocalAIControlCenter: View {
                     Text("大白话：排盘、古籍检索、AI 解读都在本机完成，不出网；只有你手动点下载模型时才联网。Qwen 模型为开源权重（Apache-2.0 许可证），下载后存本机，可随时删除释放空间；Apple Intelligence 为系统端侧能力，不可用时明示不可用，不假装可用、不静默转云端。")
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
-            }.padding(16).padding(.bottom, 60)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
         .navigationTitle("本地 AI 控制中心").navigationBarTitleDisplayMode(.inline)

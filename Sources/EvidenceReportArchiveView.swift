@@ -71,6 +71,14 @@ struct EvidenceReportArchiveView: View {
         }
     }
 
+    /// 662 归档时间跨度（纯函数）：最早与最新相差整天数；
+    /// 无日期返回 nil，单份为 0。不改报告内容。
+    nonisolated static func dateSpanDays(dates: [Date]) -> Int? {
+        guard let first = dates.min(), let last = dates.max() else { return nil }
+        return max(0, Calendar.current.dateComponents(
+            [.day], from: first, to: last).day ?? 0)
+    }
+
     /// 660 批量删除安全判定（纯函数）：只许删归档根目录下以记录 UUID
     /// 命名的文件夹，路径或命名对不上的一律跳过不删。
     nonisolated static func isSafeArchiveFolder(folderName: String,
@@ -192,7 +200,7 @@ struct EvidenceReportArchiveView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("资料报告归档").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("仅列出主动保存的资料 PDF；按命主 UUID 隔离，不并入旧版姓名归档。")
                     .font(.footnote).foregroundStyle(Ky.sub)
@@ -211,7 +219,7 @@ struct EvidenceReportArchiveView: View {
                 }
                 .padding(.horizontal, 12).padding(.vertical, 9)
                 .background(Ky.card)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 if ownerID == nil {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
@@ -242,6 +250,14 @@ struct EvidenceReportArchiveView: View {
                             .map { "\($0.0) \($0.1) 份" }.joined(separator: " · "))
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityLabel("归档按类型统计")
+                        if let span = Self.dateSpanDays(
+                            dates: items.map(\.record.createdAt)) {
+                            Text(span == 0
+                                 ? "归档时间跨度：同一天内"
+                                 : "归档时间跨度：\(span) 天（最早到最新）")
+                                .font(.caption).foregroundStyle(Ky.sub)
+                                .accessibilityIdentifier("archive.dateSpan")
+                        }
                     }
                 }
                 if items.count > 1 {
@@ -275,12 +291,17 @@ struct EvidenceReportArchiveView: View {
                     Text(deleteNotice).font(.caption).foregroundStyle(Ky.sub)
                 }
                 if visibleItems.isEmpty && error.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(items.isEmpty ? "暂无资料报告" : "没有符合当前搜索 / 筛选的报告")
-                            .foregroundStyle(Ky.sub)
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                        KanyuV6EmptyState(
+                            symbol: "doc.text.magnifyingglass",
+                            title: items.isEmpty ? "暂无资料报告"
+                                                 : "没有符合条件的报告",
+                            message: items.isEmpty
+                                ? "在各模块主动保存的资料 PDF 会出现在这里，按命主分开存放。"
+                                : "换个搜索词，或清除搜索与筛选查看全部报告。")
                         if !items.isEmpty {
                             Button("清除搜索与筛选") { query = ""; filter = .all }
-                                .buttonStyle(.bordered)
+                                .buttonStyle(KanyuV6SecondaryButton())
                         }
                     }.kyCard()
                 }
@@ -297,7 +318,7 @@ struct EvidenceReportArchiveView: View {
                             .buttonStyle(.bordered).accessibilityLabel("分享 PDF：\(item.record.title)")
                     }.kyCard()
                 }
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
         .navigationTitle("资料报告归档").navigationBarTitleDisplayMode(.inline)

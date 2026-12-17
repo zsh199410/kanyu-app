@@ -288,6 +288,19 @@ enum ClassicRetrievalIndex {
         return lines.joined(separator: "\n")
     }
 
+    // MARK: 662 按书目计数（纯函数）
+
+    /// 条目按书目计数（保首次出现序）；只数既有条目，不查语料外书目。
+    static func bookCounts(in entries: [ClassicEvidenceEntry]) -> [(String, Int)] {
+        var order: [String] = []
+        var counts: [String: Int] = [:]
+        for entry in entries {
+            if counts[entry.book] == nil { order.append(entry.book) }
+            counts[entry.book, default: 0] += 1
+        }
+        return order.map { ($0, counts[$0] ?? 0) }
+    }
+
     /// 结果中出现的书目（保首次出现序），供来源筛选胶囊。
     static func books(in entries: [ClassicEvidenceEntry]) -> [String] {
         var seen: Set<String> = []

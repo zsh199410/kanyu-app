@@ -171,6 +171,22 @@ enum KyPerf {
                      }.count)
     }
 
+    /// 662 全部打点汇总（纯函数）：次数/平均/最慢/中位/偏慢次数，
+    /// 偏慢按各打点自己的阈值判；无记录返回 nil，不造 0。
+    static func overallStats(records: [Record]) -> Stats? {
+        guard !records.isEmpty else { return nil }
+        let values = records.map(\.milliseconds)
+        let sorted = values.sorted()
+        let mid = sorted.count / 2
+        let median = sorted.count.isMultiple(of: 2)
+            ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid]
+        return Stats(count: values.count,
+                     averageMs: values.reduce(0, +) / Double(values.count),
+                     slowestMs: sorted.last ?? 0,
+                     medianMs: median,
+                     slowCount: records.filter { isSlow($0) }.count)
+    }
+
     /// 纯函数：把一条记录并入缓冲并封顶（旧的先出），供测试锁定语义。
     static func appending(_ record: Record, to buffer: [Record], limit: Int = maxRecords) -> [Record] {
         var next = buffer + [record]

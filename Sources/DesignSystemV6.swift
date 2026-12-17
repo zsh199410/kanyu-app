@@ -84,6 +84,20 @@ enum KanyuV6 {
         static let posterWidth: CGFloat = 540
         static let posterScale: CGFloat = 2
         static let posterTextInset: CGFloat = 32
+        // 662 UI: 8pt spacing grid (4pt half-step for tight rows).
+        static let spaceXS: CGFloat = 4
+        static let spaceS: CGFloat = 8
+        static let spaceM: CGFloat = 16
+        static let spaceL: CGFloat = 24
+        static let spaceXL: CGFloat = 32
+        static let sectionGap: CGFloat = 24
+        static let rowGap: CGFloat = 12
+        static let cardShadowRadius: CGFloat = 10
+        static let cardShadowY: CGFloat = 3
+        static let chipHeight: CGFloat = 32
+        /// Spacing scale on the 8pt grid (pure, for tests/audit).
+        static let spacingScale: [CGFloat] = [spaceXS, spaceS, rowGap,
+                                              spaceM, sectionGap, spaceXL]
     }
     enum Typography {
         // Semantic styles scale with Dynamic Type; 28/17/15/13 pt at the standard size.
@@ -93,6 +107,14 @@ enum KanyuV6 {
         static let detail = Font.subheadline
         static let evidence = Font.footnote
         static let numeric = Font.body.monospacedDigit()
+        // 662 UI: full type ladder; every rung is a semantic style,
+        // so Dynamic Type scales the whole ladder together.
+        static let sectionTitle = Font.system(.headline, design: .serif).weight(.semibold)
+        static let rowTitle = Font.body.weight(.semibold)
+        static let rowDetail = Font.subheadline
+        static let caption = Font.footnote
+        static let footnote = Font.caption
+        static let badge = Font.caption.weight(.semibold)
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)
@@ -101,6 +123,15 @@ enum KanyuV6 {
         static let pop = Animation.spring(response: 0.276, dampingFraction: 0.351)
         static let fade = Animation.spring(response: 0.307, dampingFraction: 0.781)
         static let flyline = Animation.easeOut(duration: 0.45)
+        // 662 UI: ui-motion presets named once, reused everywhere.
+        static let soft = Animation.spring(response: 0.39, dampingFraction: 0.744)
+        static let settle = Animation.spring(response: 0.375, dampingFraction: 0.657)
+        /// Card entrance delay (pure): 40ms steps, capped at 240ms;
+        /// Reduce Motion removes the stagger entirely.
+        static func staggerDelay(index: Int, reduceMotion: Bool) -> Double {
+            guard !reduceMotion, index > 0 else { return 0 }
+            return min(Double(index) * 0.04, 0.24)
+        }
     }
     struct Theme {
         let background: Color
@@ -112,14 +143,17 @@ enum KanyuV6 {
         let actionHighlight: Color
         let ornament: Color
         let rule: Color
+        let elevated: Color
         static let light = Theme(background: Palette.paper, card: Palette.ivory,
             foreground: Palette.ink, secondary: Color(rgb: Hex.secondaryLight), action: Palette.indigo,
             actionForeground: .white, actionHighlight: Color(rgb: Hex.highlightLight),
-            ornament: Palette.bronze, rule: Color(rgb: Hex.ruleLight))
+            ornament: Palette.bronze, rule: Color(rgb: Hex.ruleLight),
+            elevated: Color(rgb: Hex.elevatedLight))
         static let dark = Theme(background: Palette.obsidian, card: Palette.jadeCard,
             foreground: Color(rgb: Hex.foregroundDark), secondary: Color(rgb: Hex.secondaryDark), action: Palette.champagne,
             actionForeground: Palette.obsidian, actionHighlight: Color(rgb: Hex.highlightDark),
-            ornament: Palette.champagne, rule: Color(rgb: Hex.ruleDark))
+            ornament: Palette.champagne, rule: Color(rgb: Hex.ruleDark),
+            elevated: Color(rgb: Hex.elevatedDark))
         static func resolved(_ scheme: ColorScheme) -> Theme { scheme == .dark ? .dark : .light }
     }
 }
@@ -142,6 +176,9 @@ struct KanyuV6Card<Content: View>: View {
                                   lineWidth: contrast == .increased ? 1.4 : KanyuV6.Metric.hairline)
                     .allowsHitTesting(false)
             }
+            .shadow(color: .black.opacity(scheme == .dark ? 0.28 : 0.06),
+                    radius: KanyuV6.Metric.cardShadowRadius,
+                    y: KanyuV6.Metric.cardShadowY)
     }
 }
 
@@ -183,5 +220,177 @@ struct KanyuV6FloatingSurface: ViewModifier {
         } else {
             content.background(.regularMaterial, in: shape)
         }
+    }
+}
+
+// MARK: - 662 UI component system (Song-paper, single theme)
+
+/// Secondary button: elevated surface, hairline rule, ink text.
+/// Same press feedback as primary (0.97 + settle spring).
+struct KanyuV6SecondaryButton: ButtonStyle {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func makeBody(configuration: Configuration) -> some View {
+        let theme = KanyuV6.Theme.resolved(scheme)
+        configuration.label
+            .font(.body.weight(.medium))
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, KanyuV6.Metric.spaceM)
+            .padding(.vertical, KanyuV6.Metric.spaceS)
+            .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+            .foregroundStyle(enabled ? theme.foreground : theme.secondary)
+            .background {
+                RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius,
+                                 style: .continuous)
+                    .fill(theme.elevated)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius,
+                                         style: .continuous)
+                            .strokeBorder(theme.rule,
+                                          lineWidth: KanyuV6.Metric.hairline)
+                    }
+            }
+            .scaleEffect(configuration.isPressed && !reduceMotion
+                         ? KanyuV6.Metric.pressScale : 1)
+            .opacity(configuration.isPressed ? 0.92 : 1)
+            .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
+                       value: configuration.isPressed)
+    }
+}
+
+/// Ghost button: text-only tertiary action, still a 44pt target.
+struct KanyuV6GhostButton: ButtonStyle {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func makeBody(configuration: Configuration) -> some View {
+        let theme = KanyuV6.Theme.resolved(scheme)
+        configuration.label
+            .font(.subheadline.weight(.medium))
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, KanyuV6.Metric.rowGap)
+            .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+            .foregroundStyle(enabled ? theme.action : theme.secondary)
+            .scaleEffect(configuration.isPressed && !reduceMotion
+                         ? KanyuV6.Metric.pressScale : 1)
+            .opacity(configuration.isPressed ? 0.7 : 1)
+            .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
+                       value: configuration.isPressed)
+    }
+}
+
+/// Small capsule badge (counts, states). Text is never truncated.
+struct KanyuV6Badge: View {
+    let text: String
+    var emphasized = false
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        let theme = KanyuV6.Theme.resolved(scheme)
+        Text(text)
+            .font(KanyuV6.Typography.badge)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 10).padding(.vertical, 5)
+            .foregroundStyle(emphasized ? theme.actionForeground
+                                        : theme.foreground)
+            .background(emphasized ? theme.action : theme.elevated,
+                        in: Capsule())
+            .overlay(Capsule().strokeBorder(
+                emphasized ? theme.action : theme.rule,
+                lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
+    }
+}
+
+/// Section header: serif title + optional trailing note, one rhythm.
+struct KanyuV6SectionHeader: View {
+    let title: String
+    var trailing: String? = nil
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        let theme = KanyuV6.Theme.resolved(scheme)
+        HStack(alignment: .firstTextBaseline, spacing: KanyuV6.Metric.spaceS) {
+            Text(title).font(KanyuV6.Typography.sectionTitle)
+                .foregroundStyle(theme.foreground)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: KanyuV6.Metric.spaceS)
+            if let trailing {
+                Text(trailing).font(KanyuV6.Typography.caption)
+                    .foregroundStyle(theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.top, KanyuV6.Metric.spaceS)
+    }
+}
+
+/// Unified empty / error state: icon, title, plain-language note.
+/// Callers place their action button right below it.
+struct KanyuV6EmptyState: View {
+    let symbol: String
+    let title: String
+    let message: String
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        let theme = KanyuV6.Theme.resolved(scheme)
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            Image(systemName: symbol)
+                .font(.title2.weight(.medium))
+                .foregroundStyle(theme.action)
+                .frame(width: 44, height: 44)
+                .background(theme.elevated,
+                            in: RoundedRectangle(
+                                cornerRadius: KanyuV6.Metric.innerRadius,
+                                style: .continuous))
+                .accessibilityHidden(true)
+            Text(title).font(KanyuV6.Typography.rowTitle)
+                .foregroundStyle(theme.foreground)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(message).font(KanyuV6.Typography.rowDetail)
+                .foregroundStyle(theme.secondary)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Hairline divider on the theme rule color.
+struct KanyuV6Divider: View {
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        Rectangle()
+            .fill(KanyuV6.Theme.resolved(scheme).rule)
+            .frame(height: KanyuV6.Metric.hairline)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Card entrance: fade + 8pt rise, staggered by index.
+/// Reduce Motion shows content immediately, no offset.
+struct KanyuV6Stagger: ViewModifier {
+    let index: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+    func body(content: Content) -> some View {
+        content
+            .opacity(appeared || reduceMotion ? 1 : 0)
+            .offset(y: appeared || reduceMotion ? 0 : 8)
+            .onAppear {
+                guard !appeared else { return }
+                if reduceMotion { appeared = true; return }
+                withAnimation(KanyuV6.Motion.settle.delay(
+                    KanyuV6.Motion.staggerDelay(index: index,
+                                                reduceMotion: false))) {
+                    appeared = true
+                }
+            }
+    }
+}
+
+extension View {
+    func kyStagger(_ index: Int) -> some View {
+        modifier(KanyuV6Stagger(index: index))
     }
 }
