@@ -112,7 +112,7 @@ struct LuckyGuideView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 banner
                 if favoriteSections.isEmpty == false {
                     favoritesCard

@@ -175,7 +175,7 @@ struct LearningCenterView: View {
     }
 
     private func topicCard(_ topic: LearningTopic) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
             Text(topic.title.scriptConverted).font(KanyuV6.Typography.cardTitle)
             Text(topic.summary.scriptConverted).font(.body).lineSpacing(5)
                 .foregroundStyle(Ky.sub).textSelection(.enabled)

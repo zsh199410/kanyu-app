@@ -186,7 +186,7 @@ struct BlindTestView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("盲测模式".scriptConverted)
                     .font(.title2)
                     .fontWeight(.bold)
@@ -210,7 +210,7 @@ struct BlindTestView: View {
                     resultSection
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
             .padding(.top, 6)
             .padding(.bottom, 100)
         }

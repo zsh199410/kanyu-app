@@ -188,7 +188,7 @@ struct BacktestView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 if isLoading && data == nil {
                     ProgressView("正在汇总回测…".scriptConverted)
                         .frame(maxWidth: .infinity, alignment: .center)

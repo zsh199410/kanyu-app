@@ -121,7 +121,7 @@ struct ForecastView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                HStack(spacing: 14) {
+                HStack(spacing: KanyuV6.Metric.spaceM) {
                     if let u = exportCache {
                         ShareLink(item: u) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("导出前瞻登记")
                     } else {

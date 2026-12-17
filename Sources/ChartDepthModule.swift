@@ -262,7 +262,7 @@ struct ChartDepthView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 headerCard
                 AutoModuleAIPanel(title: "深度图表", facts: ModuleAIFacts.bazi(chart), rule: "当前图表所用四柱及岁运")
                 pillarStripCard

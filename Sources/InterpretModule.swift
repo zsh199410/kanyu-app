@@ -809,7 +809,7 @@ struct InterpretView: View {
         }
 
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 NavigationLink { LearningCenterView() } label: {
                     VStack(alignment: .leading, spacing: 8) {
                         Label("先看结论，再展开依据", systemImage: "book.closed")
@@ -996,7 +996,7 @@ struct InterpretView: View {
 
                 Text("解盘纪律说明：以上 30 条（5 条总纲＋25 维）全部由本机确定性排盘数据推导，每条结论附「盘面事实＋典籍根据」可复核；健康只给部位与代谢倾向不落病名；守年只列强引动关口级年份。回测校准级的私人详批以工作室正式报告为准。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .onDisappear { speaker.stop() }
