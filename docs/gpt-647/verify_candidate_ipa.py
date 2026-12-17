@@ -14,7 +14,7 @@ def verify(path: Path) -> str:
         assert z.testzip() is None, 'CRC failure'
         prefix = 'Payload/Kanyu.app/'
         info = plistlib.loads(z.read(prefix + 'Info.plist'))
-        expected = {'CFBundleIdentifier': 'com.kanyu.survey', 'CFBundleShortVersionString': '1.0', 'CFBundleVersion': '669', 'MinimumOSVersion': '17.0'}
+        expected = {'CFBundleIdentifier': 'com.kanyu.survey', 'CFBundleShortVersionString': '1.0', 'CFBundleVersion': '670', 'MinimumOSVersion': '17.0'}
         for key, value in expected.items():
             assert info.get(key) == value, (key, info.get(key), value)
         exe = info.get('CFBundleExecutable')
@@ -31,7 +31,7 @@ def smoke() -> None:
         root = Path(tmp)
         app = root / 'Payload/Kanyu.app'
         app.mkdir(parents=True)
-        info = {'CFBundleIdentifier':'com.kanyu.survey', 'CFBundleShortVersionString':'1.0', 'CFBundleVersion':'669', 'MinimumOSVersion':'17.0', 'CFBundleExecutable':'Kanyu'}
+        info = {'CFBundleIdentifier':'com.kanyu.survey', 'CFBundleShortVersionString':'1.0', 'CFBundleVersion':'670', 'MinimumOSVersion':'17.0', 'CFBundleExecutable':'Kanyu'}
         (app / 'Info.plist').write_bytes(plistlib.dumps(info))
         (app / 'Kanyu').write_bytes(b'synthetic executable, not a device binary')
         good = root / 'good.ipa'
