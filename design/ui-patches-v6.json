@@ -2272,5 +2272,17 @@
   "before": ".toolbarBackground(.visible, for: .tabBar)\n        .tint(Ky.qingdai)",
   "after": ".toolbarBackground(.visible, for: .tabBar)\n        .tint(KanyuV6.Xuan.pine)",
   "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                    KyWorkspaceHeading(title: \"四柱与岁运\", detail: \"选用人物档案或录入生辰，再查看四柱、十神和大运。\", icon: \"tablecells\")\n                        .accessibilityIdentifier(\"workspace.bazi\")",
+  "after": "                    BaziXuanHeader()\n                        .accessibilityIdentifier(\"workspace.bazi\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "    var body: some View {\n        VStack(alignment: .leading, spacing: 14) {\n            plateCard.id(\"bazi.plateCard\")\n            yucedanSummaryCard\n            CrossCheckCard(bazi: chart, ziwei: ZiweiEngine.cachedChart(clock: chart.birthDate, gender: chart.gender, longitude: chart.longitude))\n            deepDiveGrid\n            wuxingCard\n            timeCard\n            shichenCard()\n            infoCard\n        }",
+  "after": "    var body: some View {\n        ScrollViewReader { proxy in\n        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n            BaziXuanOverview(chart: chart, proMode: $proMode, onJump: { id in\n                withAnimation(KyMotion.toggle) { proxy.scrollTo(id, anchor: .top) }\n            })\n            plateCard.id(\"bazi.plateCard\")\n            BaziXuanWuxing(chart: chart).id(\"bazi.wuxing\")\n            BaziXuanStrength(chart: chart)\n            BaziXuanDayunStrip(chart: chart, selectedDayun: $selectedDayun).id(\"bazi.dayun\")\n            yucedanSummaryCard.id(\"bazi.summary\")\n            CrossCheckCard(bazi: chart, ziwei: ZiweiEngine.cachedChart(clock: chart.birthDate, gender: chart.gender, longitude: chart.longitude))\n            deepDiveGrid\n            timeCard\n            shichenCard()\n            infoCard\n            BaziXuanBottomButtons(chart: chart, name: name, verificationOwnerID: verificationOwnerID)\n        }\n        }",
+  "count": 1
  }
 ]
