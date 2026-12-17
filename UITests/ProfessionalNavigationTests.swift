@@ -4,16 +4,47 @@ final class ProfessionalNavigationTests: XCTestCase {
     /// Scrolls until `element` is hittable, waiting with a predicate after
     /// each swipe (same pattern NavigationSmokeTests adopted in Build 656)
     /// instead of asserting immediately after a blind swipe loop.
+    /// 669 v55: professional.qimen timed out on isHittable while the other
+    /// two UI tests passed. Harden without relaxing the final assertion:
+    /// more attempts, direction from the element frame when it exists
+    /// (above viewport -> swipeDown, below -> swipeUp), coordinate drags
+    /// alternating with app.swipeUp/swipeDown, and an exists/hittable
+    /// predicate wait after every gesture.
     private func scrollUntilHittable(_ element: XCUIElement, in app: XCUIApplication,
                                      _ message: String) {
-        for _ in 0..<12 where !(element.exists && element.isHittable) {
-            let startY: CGFloat = (element.exists && element.frame.minY < app.frame.minY + 120) ? 0.35 : 0.65
-            let endY: CGFloat = startY == 0.35 ? 0.65 : 0.35
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY))
-                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: endY)))
+        for attempt in 0..<24 where !(element.exists && element.isHittable) {
+            // Direction: only trust frame once the element exists.
+            // Default (not yet in hierarchy) scrolls down the page.
+            var scrollUp = true
+            if element.exists {
+                let frame = element.frame
+                if frame.maxY < app.frame.minY + 100 {
+                    scrollUp = false          // above viewport: pull content down
+                } else if frame.minY > app.frame.maxY - 120 {
+                    scrollUp = true           // below viewport / under tab bar
+                } else {
+                    // On screen but not hittable (overlay/animation/edge):
+                    // wait briefly, then nudge toward screen centre.
+                    let hittable = XCTNSPredicateExpectation(
+                        predicate: NSPredicate(format: "isHittable == true"), object: element)
+                    if XCTWaiter().wait(for: [hittable], timeout: 2) == .completed { break }
+                    scrollUp = frame.midY > app.frame.midY
+                }
+            }
+            if attempt % 3 == 2 {
+                if scrollUp { app.swipeUp() } else { app.swipeDown() }
+            } else {
+                let startY: CGFloat = scrollUp ? 0.65 : 0.35
+                let endY: CGFloat = scrollUp ? 0.35 : 0.65
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: endY)))
+            }
+            let exists = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == true"), object: element)
+            _ = XCTWaiter().wait(for: [exists], timeout: 1)
             let hittable = XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "isHittable == true"), object: element)
-            _ = XCTWaiter().wait(for: [hittable], timeout: 2)
+            _ = XCTWaiter().wait(for: [hittable], timeout: 1)
         }
         let hittable = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "isHittable == true"), object: element)
