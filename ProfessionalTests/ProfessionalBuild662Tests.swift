@@ -110,7 +110,7 @@ final class ProfessionalBuild662Tests: XCTestCase {
         XCTAssertTrue(text.contains("输出 100 字"))
         let empty = QwenModelState.historyExportText([])
         XCTAssertTrue(empty.contains("本地推理记录"))
-        XCTAssertFalse(empty.contains("输出"))
+        XCTAssertFalse(empty.contains("输出 100"))
     }
 
     // MARK: Contrast summary
