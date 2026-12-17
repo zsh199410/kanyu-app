@@ -51,6 +51,34 @@ final class ProfessionalNavigationTests: XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [hittable], timeout: 10), .completed, message)
     }
 
+
+    /// 671 v59: home.professional reported isHittable yet tap() failed with
+    /// "Failed to determine hittability ... Activation point invalid".
+    /// Only use element.tap() when the frame is non-degenerate and its
+    /// centre sits safely inside the app frame (clear of the tab bar);
+    /// otherwise tap the clamped centre coordinate, which does not need
+    /// XCTest to derive an activation point from the element frame.
+    private func isSafelyTappable(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists, element.isHittable else { return false }
+        let f = element.frame, a = app.frame
+        guard f.width > 4, f.height > 4, !f.isEmpty, !f.isInfinite else { return false }
+        return f.midX > a.minX + 8 && f.midX < a.maxX - 8
+            && f.midY > a.minY + 60 && f.midY < a.maxY - 100
+    }
+
+    private func tapRobustly(_ element: XCUIElement, in app: XCUIApplication) {
+        if isSafelyTappable(element, in: app) {
+            element.tap()
+            return
+        }
+        // Coordinate tap at the element centre, clamped on-screen.
+        let f = element.exists ? element.frame : app.frame
+        let a = app.frame
+        let x = min(max(f.midX, a.minX + 20), a.maxX - 20)
+        let y = min(max(f.midY, a.minY + 80), a.maxY - 120)
+        app.coordinate(withNormalizedOffset: CGVector(dx: x / a.width, dy: y / a.height)).tap()
+    }
+
     private func launchAndOpenWorkbench() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -73,11 +101,15 @@ final class ProfessionalNavigationTests: XCTestCase {
         }
         XCTAssertTrue(tab.isSelected)
         let entry = app.descendants(matching: .any).matching(identifier: "home.professional").firstMatch
-        // 659：入口点击后等导航栏，未出现则重新滚到入口再点一次。
-        for attempt in 0..<2 {
+        // 659/671：入口点击后等导航栏，未出现则换方向重滚再点；
+        // tap 走 tapRobustly，避免 frame 贴边时 hittability 判定失败。
+        for attempt in 0..<3 {
             scrollUntilHittable(entry, in: app, "home.professional")
-            entry.tap()
-            if app.navigationBars["专业工作台"].waitForExistence(timeout: attempt == 0 ? 10 : 30) { break }
+            tapRobustly(entry, in: app)
+            if app.navigationBars["专业工作台"].waitForExistence(timeout: attempt == 2 ? 30 : 10) { break }
+            // Retry from the opposite scroll direction before re-tapping.
+            if attempt == 0 { app.swipeDown() } else { app.swipeUp() }
+            _ = entry.waitForExistence(timeout: 5)
         }
         XCTAssertTrue(app.navigationBars["专业工作台"].exists)
         return app
@@ -92,7 +124,7 @@ final class ProfessionalNavigationTests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
         for attempt in 0..<2 {
-            destination.tap()
+            tapRobustly(destination, in: app)
             if app.navigationBars["奇门 Pro"].waitForExistence(timeout: attempt == 0 ? 8 : 20) { break }
             scrollUntilHittable(destination, in: app, "professional.qimen")
         }
