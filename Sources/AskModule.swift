@@ -474,7 +474,7 @@ struct AskView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("本地智能问答").font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
                     Text("本地试点 · 九类原生事实筛选").font(.subheadline).foregroundStyle(Ky.sub)
@@ -490,7 +490,7 @@ struct AskView: View {
                     QwenModelPanel(model: qwen, inferenceBusy: controller.busy)
                     Text("仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。")
                         .font(.caption).foregroundStyle(Ky.sub)
-                }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 14))
+                }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
                 Picker("命主", selection: selection) {
                     Text("请选择人物").tag(nil as UUID?)
                     ForEach(peopleStore.people) { p in Text(p.name).tag(Optional(p.id)) }
@@ -523,7 +523,7 @@ struct AskView: View {
                     }
                 }
                 .textFieldStyle(.roundedBorder)
-                .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 14))
+                .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
                 .disabled(controller.busy)
                 Text("模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。")
                     .font(.caption).foregroundStyle(Ky.sub)
@@ -571,7 +571,7 @@ struct AskView: View {
                     ForEach(controller.history) { record in
                         DisclosureGroup(record.question) { recordCard(record) }
                     }
-                }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 14))
+                }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
             }.padding()
         }
         .background(Ky.bg)
@@ -601,6 +601,6 @@ struct AskView: View {
                 }
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 14))
+            .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
     }
 }

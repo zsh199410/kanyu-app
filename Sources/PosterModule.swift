@@ -1378,7 +1378,7 @@ struct PosterSheetView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 16) {
+            LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 // 尊享预测单独立入口（不占款式位）：宋纸青黛与预测单长图二选一
                 Picker("海报款式", selection: $style) {
                     ForEach(PosterStyle.allCases, id: \.self) { option in
@@ -1409,8 +1409,8 @@ struct PosterSheetView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: 0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                 } else {
                     ProgressView(style == .yuceDan ? "正在渲染 1080宽长图海报…" : "正在渲染海报…")
                         .frame(maxWidth: .infinity)
@@ -1440,7 +1440,7 @@ struct PosterSheetView: View {
                         .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
                 }
             }
-            .padding(20)
+            .padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle("命盘海报")
@@ -1863,8 +1863,8 @@ struct ZiweiPosterSheetView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: 0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                 } else {
                     Group {
                         if let renderError {
@@ -2195,8 +2195,8 @@ struct HeCanPosterSheetView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: 0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                 } else {
                     Group {
                         if let renderError {

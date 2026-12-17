@@ -42,7 +42,7 @@ struct BackupView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("本地备份".scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                     Text("人物 \(peopleStore.people.count) 位 · 前瞻 \(forecastStore.entries.count) 条 · 手相面相 \(palmStore.records.count) 条记录".scriptConverted)
@@ -92,7 +92,7 @@ struct BackupView: View {
                 Text("口径：新备份带文件清单与 SHA-256 校验，包含本机 JSON 数据及人物隔离回验标记；旧版全局标记只保留为待归属。不含照片原件与账号证书；恢复时同 ID 记录自动跳过。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
-            .padding(16).padding(.bottom, 100)
+            .padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("数据备份与恢复".scriptConverted).navigationBarTitleDisplayMode(.inline)
