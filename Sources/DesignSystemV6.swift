@@ -417,5 +417,10 @@ extension KanyuV6 {
         static let quadCount = 4
         static let trioCount = 3
         static let toolCount = 7
+        // 八字页几何（670 第二批，参考图 02-bazi）
+        static let baziHeroHeight: CGFloat = 132
+        static let dayunCardWidth: CGFloat = 92
+        /// 页签数：排盘/命局/大运/十神/五行/综合
+        static let baziTabCount = 6
     }
 }
