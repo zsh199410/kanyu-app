@@ -394,3 +394,28 @@ extension View {
         modifier(KanyuV6Stagger(index: index))
     }
 }
+
+// MARK: - 669 玄理阁五图 UI 第一批令牌（素材+令牌+首页）
+// 机主 2026-12-17 点选三术合参换玄理阁五图 UI。App 名保留
+// 「三术合参」，只换视觉语言：宋纸底、墨绿、朱砂印章、金线。
+extension KanyuV6 {
+    enum Xuan {
+        // 色板（浅/深双值，深色降饱和保可读）
+        static let pine = Color.kyDyn(0x1E4D3B, 0x7FB69A)      // 墨绿
+        static let pineDeep = Color.kyDyn(0x14382A, 0x1E4D3B)  // 深墨绿面
+        static let sealRed = Color.kyDyn(0x9A2A22, 0xC0453A)   // 印章朱砂
+        static let goldLine = Color.kyDyn(0xB08D4A, 0xD1AC53)  // 金线
+        static let creamCard = Color.kyDyn(0xFBF6E9, 0x23262E) // 米白卡面
+        static let riceGold = Color.kyDyn(0xF3E7C8, 0x2E2A20)  // 米金卡面
+        // 首页几何（纯常量，供测试手算）
+        static let heroHeight: CGFloat = 168
+        static let gridCardRadius: CGFloat = 20
+        static let medallionSize: CGFloat = 84
+        static let toolTileSize: CGFloat = 64
+        static let homeSectionGap: CGFloat = 18
+        /// 四宫格/三色卡/工具行数量（参考图 01-home 固定版式）
+        static let quadCount = 4
+        static let trioCount = 3
+        static let toolCount = 7
+    }
+}
