@@ -2230,5 +2230,47 @@
   "before": "}.padding(16).padding(.bottom, 100)",
   "after": "}.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
   "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "NavigationStack { HomePageView(selectedTab: $tab) }",
+  "after": "NavigationStack { HomeXuanligeView(selectedTab: $tab) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": ".tabItem { Label(\"合参\".scriptConverted, systemImage: \"sparkles.rectangle.stack.fill\") }.tag(0)",
+  "after": ".tabItem { Label(\"首页\".scriptConverted, systemImage: \"house.fill\") }.tag(0)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": ".tabItem { Label(\"八字\".scriptConverted, systemImage: \"tablecells.fill\") }.tag(1)",
+  "after": ".tabItem { Label(\"八字\".scriptConverted, systemImage: \"list.bullet\") }.tag(1)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": ".tabItem { Label(\"紫微\".scriptConverted, systemImage: \"moon.stars.fill\") }.tag(2)",
+  "after": ".tabItem { Label(\"紫微\".scriptConverted, systemImage: \"sparkles\") }.tag(2)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": ".tabItem { Label(\"奇门\".scriptConverted, systemImage: \"circle.grid.3x3.fill\") }.tag(3)",
+  "after": ".tabItem { Label(\"奇门\".scriptConverted, systemImage: \"yinyang\") }.tag(3)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": ".tabItem { Label(\"堪舆\".scriptConverted, systemImage: \"safari.fill\") }.tag(4)",
+  "after": ".tabItem { Label(\"堪舆\".scriptConverted, systemImage: \"mountain.2.fill\") }.tag(4)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": ".toolbarBackground(.visible, for: .tabBar)\n        .tint(Ky.qingdai)",
+  "after": ".toolbarBackground(.visible, for: .tabBar)\n        .tint(KanyuV6.Xuan.pine)",
+  "count": 1
  }
 ]
