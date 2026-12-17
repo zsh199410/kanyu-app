@@ -1016,7 +1016,7 @@ enum QimenCases {
 struct QimenCasesView: View {
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("只收公开记载、可核验的奇门案例。典籍／教程算例仅核定局与值符值使，无实战应验记录，应验栏如实写“无”。值使落宫口径差异见各条标注（待裁决）。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
                 ForEach(QimenCases.all) { c in
@@ -1024,7 +1024,7 @@ struct QimenCasesView: View {
                 }
                 Text("回验登记走“前瞻登记”（ForecastModule），每条案例登记一条前瞻，来源标记 qimen_case。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("奇门案例库".scriptConverted).navigationBarTitleDisplayMode(.inline)
@@ -1145,7 +1145,7 @@ struct QimenHomeView: View {
     private var weekdayText: String { Self.weekdayFmt.string(from: date) }
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 KyWorkspaceHeading(title: "时间与九宫", detail: "确认起局时间和定局法，再点选宫位查看详情。", icon: "circle.grid.3x3")
                     .accessibilityIdentifier("workspace.qimen")
                 PersonQuickBar(store: PeopleStore.shared) { p in
@@ -1251,7 +1251,7 @@ struct QimenHomeView: View {
                 }
                 Text("仅供娱乐与决策参考，不作最终决定；大事仍须结合实际情况与专业意见定。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("奇门遁甲".scriptConverted).navigationBarTitleDisplayMode(.inline)

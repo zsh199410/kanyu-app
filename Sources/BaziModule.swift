@@ -480,7 +480,7 @@ struct BaziHomeView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 14) {
+                LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                     KyWorkspaceHeading(title: "四柱与岁运", detail: "选用人物档案或录入生辰，再查看四柱、十神和大运。", icon: "tablecells")
                         .accessibilityIdentifier("workspace.bazi")
                     if chart != nil && inputCollapsed && !isStale {
@@ -537,7 +537,7 @@ struct BaziHomeView: View {
                     }.buttonStyle(.plain)
                 }.padding(.horizontal, 4)
                 }
-                .padding(16)
+                .padding(KanyuV6.Metric.pageInset)
                 .padding(.bottom, 100)
             }
             .background(Ky.bg)
@@ -1224,8 +1224,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 .background(color.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title.scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1)
-                Text(subtitle.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
+                Text(title.scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink).fixedSize(horizontal: false, vertical: true)
+                Text(subtitle.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
@@ -1245,7 +1245,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let branch = gz.last!
         return NavigationStack {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 14) {
+                LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                     HStack(spacing: 14) {
                         HStack(spacing: 4) {
                             Text(String(stem)).foregroundStyle(KyV2.color(forChar: stem))
@@ -1332,7 +1332,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         Text("注：藏干以本气为立格与通根之主；神煞属《三命通会》辅助层，随格局增减分量，不单凭神煞定吉凶。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub).padding(.top, 4)
                     }.kyCard()
-                }.padding(16).padding(.bottom, 100)
+                }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
             }
             .background(Ky.bg)
             .navigationTitle("\(["年柱", "月柱", "日柱", "时柱"][idx])详情".scriptConverted)
@@ -1754,7 +1754,7 @@ struct GanZhiLookupView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 VStack(alignment: .leading, spacing: 12) {
                     KySectionTitle(title: "四柱设定", trailing: "五虎遁/五鼠遁自动联动")
 
@@ -1858,7 +1858,7 @@ struct GanZhiLookupView: View {
                                         chart: BaziEngine.cachedPaipan(clock: item.date, gender: gender, longitude: nil),
                                         name: item.pillars.joined(separator: " ")
                                     )
-                                    .padding(16).padding(.bottom, 100)
+                                    .padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
                                 }
                                 .background(Ky.bg)
                                 .navigationTitle(item.pillars.joined(separator: " "))

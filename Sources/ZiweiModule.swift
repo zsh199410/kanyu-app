@@ -235,7 +235,7 @@ struct ZiweiHomeView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 KyWorkspaceHeading(title: "十二宫与四化", detail: "核对生辰与排盘口径，从命宫读起，再看大限和流年。", icon: "moon.stars")
                     .accessibilityIdentifier("workspace.ziwei")
                 if chart != nil && inputCollapsed && !isStale {
@@ -278,7 +278,7 @@ struct ZiweiHomeView: View {
                     }.foregroundStyle(Ky.sub).padding(.horizontal, 4)
                 }.buttonStyle(.plain)
             }
-            .padding(16)
+            .padding(KanyuV6.Metric.pageInset)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
