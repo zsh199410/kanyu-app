@@ -1558,5 +1558,389 @@
     "before": "                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
     "after": "                KyHomeSection(title: \"AI 辅助资料报告\", trailing: \"\") {\n                    NavigationLink {\n                        EvidenceReportArchiveView(ownerID: scope == 1 ? nil : person?.id)\n                    } label: {\n                        annualEntryRow(icon: \"doc.text.fill\", title: \"资料报告归档\",\n                                       subtitle: \"三术原生与 AI 辅助报告 · UUID 隔离 · 主动保存\")\n                    }.buttonStyle(.plain)\n                }\n                KyHomeSection(title: \"年度报告\", trailing: \"\") {",
     "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "    /// iOS 27 120Hz 零掉帧卡片：采用 continuous 连续曲率圆角（18pt）＋精细发丝描边，\n    /// 剔除昂贵的动态离屏高斯阴影（.shadow），确保 ProMotion 滚动满帧丝滑。\n    func kyCard() -> some View {\n        self.padding(16)\n            .background(Ky.card)\n            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))\n            .overlay(\n                RoundedRectangle(cornerRadius: 18, style: .continuous)\n                    .strokeBorder(Ky.line, lineWidth: 1)\n                    .allowsHitTesting(false)\n            )\n    }",
+    "after": "    /// V6 opaque content surface. Frame pacing still requires measurement on target hardware.\n    func kyCard() -> some View {\n        KanyuV6Card { self }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "    @State private var cachedMatches: [ZejiItem] = []\n    private static let events",
+    "after": "    @State private var cachedMatches: [ZejiItem] = []\n    @State private var professionalContext: ProfessionalDateContext?\n    private static let events",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        filteredCount = filtered\n",
+    "after": "        filteredCount = filtered\n        professionalContext = ProfessionalDateContext(\n            snapshot: ProfessionalEvidenceAdapter.dates(out, event: ev, owner: person?.id,\n                receipt: \"原择吉筛选 · 北京时间 · 保留原生标记\", start: start, horizon: horizon),\n            person: person, rules: LocalFactRules.current)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                }\n\n                if cachedMatches.isEmpty {",
+    "after": "                }\n\n                if let context = professionalContext,\n                   context.matches(person: zejiPerson, event: event, horizon: horizon),\n                   cachedMatches.count >= 2 {\n                    NavigationLink {\n                        ProfessionalDateComparisonView(context: context)\n                    } label: {\n                        Label(\"专业择吉 · 对照 2–4 个候选日期\", systemImage: \"calendar.badge.checkmark\")\n                    }.buttonStyle(.bordered)\n                }\n\n                if cachedMatches.isEmpty {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "    /// 十神简称（用于紧凑盘面标签）",
+    "after": "    /// 663 UI: press feedback scale (pure). Reduce Motion = no shrink.\n    static func pressScale(reduceMotion: Bool) -> CGFloat {\n        reduceMotion ? 1 : KanyuV6.Metric.pressScale\n    }\n    /// 663 UI: badge horizontal padding, shared with KanyuV6Badge.\n    static let badgeHorizontalPadding: CGFloat = 10\n\n    /// 十神简称（用于紧凑盘面标签）",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "        Text(text.scriptConverted)\n            .font(.caption2).fontWeight(.semibold)\n            .padding(.horizontal, 8).padding(.vertical, 3.5)\n            .background(filled ? color : color.opacity(0.13))\n            .foregroundStyle(filled ? KanyuV6.readableForeground(on: color, scheme: badgeScheme) : color)\n            .clipShape(Capsule())",
+    "after": "        Text(text.scriptConverted)\n            .font(KanyuV6.Typography.badge)\n            .fixedSize(horizontal: false, vertical: true)\n            .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, 5)\n            .background(filled ? color : color.opacity(0.13))\n            .foregroundStyle(filled ? KanyuV6.readableForeground(on: color, scheme: badgeScheme) : color)\n            .clipShape(Capsule())\n            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.35),\n                                            lineWidth: KanyuV6.Metric.hairline)\n                        .allowsHitTesting(false))",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "// MARK: - iOS 27 宋式章节眉题（强制单行不折行，左青黛圆角柱＋衬线标题＋发丝线＋右胶囊注）\nstruct KySectionTitle: View {\n    let title: String\n    var trailing: String = \"\"\n    var body: some View {\n        HStack(spacing: 8) {\n            Capsule()\n                .fill(Ky.qingdai)\n                .frame(width: 4, height: 15)\n            Text(title.scriptConverted)\n                .font(.system(size: 16, weight: .bold, design: .serif))\n                .foregroundStyle(Ky.ink)\n                .lineLimit(1)\n                .fixedSize(horizontal: true, vertical: false)\n            Rectangle()\n                .fill(Ky.line.opacity(0.85))\n                .frame(height: 0.8)\n            if !trailing.isEmpty {\n                Text(trailing.scriptConverted)\n                    .font(.caption2)\n                    .fontWeight(.medium)\n                    .foregroundStyle(Ky.sub)\n                    .lineLimit(1)\n                    .fixedSize(horizontal: true, vertical: false)\n            }\n        }\n    }\n}",
+    "after": "// MARK: - 宋式章节眉题（左青黛圆角柱＋衬线标题＋发丝线＋右注；663 起大字号换行不截断）\nstruct KySectionTitle: View {\n    let title: String\n    var trailing: String = \"\"\n    var body: some View {\n        HStack(spacing: KanyuV6.Metric.spaceS) {\n            Capsule()\n                .fill(Ky.qingdai)\n                .frame(width: 4, height: 16)\n            Text(title.scriptConverted)\n                .font(KanyuV6.Typography.sectionTitle)\n                .foregroundStyle(Ky.ink)\n                .fixedSize(horizontal: false, vertical: true)\n                .accessibilityAddTraits(.isHeader)\n            Rectangle()\n                .fill(Ky.line.opacity(0.85))\n                .frame(height: KanyuV6.Metric.hairline)\n            if !trailing.isEmpty {\n                Text(trailing.scriptConverted)\n                    .font(KanyuV6.Typography.caption)\n                    .foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n        }\n    }\n}",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "        VStack(alignment: .leading, spacing: 8) {\n            Label(title.scriptConverted, systemImage: icon)\n                .font(.system(.title2, design: .serif).weight(.bold))\n                .foregroundStyle(Ky.ink)\n            Text(detail.scriptConverted)\n                .font(.subheadline)\n                .foregroundStyle(Ky.sub)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(.vertical, 8)",
+    "after": "        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            Label(title.scriptConverted, systemImage: icon)\n                .font(.system(.title2, design: .serif).weight(.semibold))\n                .foregroundStyle(Ky.ink)\n                .fixedSize(horizontal: false, vertical: true)\n            Text(detail.scriptConverted)\n                .font(KanyuV6.Typography.rowDetail)\n                .foregroundStyle(Ky.sub)\n                .lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(.vertical, KanyuV6.Metric.spaceS)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "    /// 浅染内嵌卡（用于卡片内部二级同心圆角区块，12pt continuous）\n    func kySubCard() -> some View {\n        self.padding(11)\n            .background(Ky.elevated)\n            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))\n            .overlay(\n                RoundedRectangle(cornerRadius: 12, style: .continuous)\n                    .stroke(Ky.line.opacity(0.65), lineWidth: 0.6)\n            )\n    }",
+    "after": "    /// 浅染内嵌卡（卡片内部二级区块：elevated 三级面＋内圆角令牌＋发丝描边）\n    func kySubCard() -> some View {\n        self.padding(KanyuV6.Metric.rowGap)\n            .background(Ky.elevated)\n            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n            .overlay(\n                RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                    .strokeBorder(Ky.line.opacity(0.65), lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false)\n            )\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "// MARK: - 排盘口径设置（对标文墨天机的安星参数页：口径成套可调，默认值＝现行金标准口径）",
+    "after": "// MARK: - 663 UI 按钮桥接（662 三级按钮进主界面；与 KyPrimaryButton 同层）\n\n/// 次要动作：elevated 面＋发丝描边（662 KanyuV6SecondaryButton）。\ntypealias KySecondaryButton = KanyuV6SecondaryButton\n/// 三级动作：纯文字，仍 44pt 触控区（662 KanyuV6GhostButton）。\ntypealias KyGhostButton = KanyuV6GhostButton\n\n/// 整行/整卡点按反馈：0.97 缩放＋settle 弹簧，Reduce Motion 无缩放。\n/// 替代 .plain 的无反馈点按（导航行、工具行、筛选胶囊）。\nstruct KyPressButtonStyle: ButtonStyle {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .scaleEffect(configuration.isPressed\n                         ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)\n            .opacity(configuration.isPressed ? 0.92 : 1)\n            .animation(reduceMotion ? nil : KanyuV6.Motion.settle,\n                       value: configuration.isPressed)\n    }\n}\n\n// MARK: - 排盘口径设置（对标文墨天机的安星参数页：口径成套可调，默认值＝现行金标准口径）",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "enum KyV6 {\n    static let pageHorizontalMargin: CGFloat = 20\n    static let cardCornerSmall: CGFloat = 12\n    static let sectionSpacing: CGFloat = 15\n    static let minTapTarget: CGFloat = 44",
+    "after": "enum KyV6 {\n    // 663 UI: alias the 662 KanyuV6 tokens so home components and\n    // professional pages share one spacing/radius/target scale.\n    static let pageHorizontalMargin: CGFloat = KanyuV6.Metric.pageInset\n    static let cardCornerSmall: CGFloat = KanyuV6.Metric.innerRadius\n    static let sectionSpacing: CGFloat = KanyuV6.Metric.spaceM\n    static let minTapTarget: CGFloat = KanyuV6.Metric.minimumHitTarget",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        HStack(spacing: 12) {\n            AppLogoView(size: 40)\n\n            VStack(alignment: .leading, spacing: 2) {\n                HStack(spacing: 6) {\n                    Text(\"浑天定盘 · 三术合参\".scriptConverted)\n                        .font(.system(size: 17, weight: .bold, design: .serif))\n                        .foregroundStyle(Ky.ink)\n                }\n                Text(subtitle)\n                    .font(.system(size: 11.5))\n                    .foregroundStyle(Ky.sub)\n                    .lineLimit(1)\n            }",
+    "after": "        HStack(spacing: KanyuV6.Metric.rowGap) {\n            AppLogoView(size: 40)\n\n            VStack(alignment: .leading, spacing: 2) {\n                Text(\"浑天定盘 · 三术合参\".scriptConverted)\n                    .font(KanyuV6.Typography.sectionTitle)\n                    .foregroundStyle(Ky.ink)\n                    .fixedSize(horizontal: false, vertical: true)\n                Text(subtitle)\n                    .font(KanyuV6.Typography.caption)\n                    .foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)\n            }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                    Circle()\n                        .fill(Ky.card)\n                        .frame(width: 40, height: 40)\n                        .overlay(Circle().stroke(Ky.gold.opacity(0.45), lineWidth: 1))\n                    if activePersonName.isEmpty {\n                        Image(systemName: \"person.crop.circle\")\n                            .font(.system(size: 18, weight: .semibold))\n                            .foregroundStyle(Ky.qingdai)\n                    } else {\n                        Text(String(activePersonName.prefix(1)))\n                            .font(.system(size: 15, weight: .bold, design: .serif))\n                            .foregroundStyle(Ky.qingdai)\n                    }",
+    "after": "                    Circle()\n                        .fill(Ky.elevated)\n                        .frame(width: 40, height: 40)\n                        .overlay(Circle().strokeBorder(Ky.gold.opacity(0.45),\n                                                       lineWidth: KanyuV6.Metric.hairline))\n                    if activePersonName.isEmpty {\n                        Image(systemName: \"person.crop.circle\")\n                            .font(.body.weight(.semibold))\n                            .foregroundStyle(Ky.qingdai)\n                    } else {\n                        Text(String(activePersonName.prefix(1)))\n                            .font(.system(.headline, design: .serif).weight(.semibold))\n                            .foregroundStyle(Ky.qingdai)\n                    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)\n                .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .accessibilityLabel(\"个人中心与全局设置\")",
+    "after": "                .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)\n                .contentShape(Rectangle())\n            }\n            .buttonStyle(KyPressButtonStyle())\n            .accessibilityLabel(\"个人中心与全局设置\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        VStack(alignment: .leading, spacing: 12) {\n            if let p = person {\n                HStack(alignment: .center, spacing: 12) {",
+    "after": "        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            if let p = person {\n                HStack(alignment: .center, spacing: KanyuV6.Metric.rowGap) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        ZStack {\n                            RoundedRectangle(cornerRadius: 14, style: .continuous)\n                                .fill(elementTint.opacity(0.14))\n                                .frame(width: 50, height: 50)\n                                .overlay(\n                                    RoundedRectangle(cornerRadius: 14, style: .continuous)\n                                        .stroke(elementTint.opacity(0.45), lineWidth: 1)\n                                )\n                            Text(String(p.name.prefix(1)))\n                                .font(.system(size: 21, weight: .bold, design: .serif))\n                                .foregroundStyle(elementTint)\n                        }\n                    }\n                    .buttonStyle(.plain)",
+    "after": "                        ZStack {\n                            RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)\n                                .fill(elementTint.opacity(0.14))\n                                .frame(width: 52, height: 52)\n                                .overlay(\n                                    RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)\n                                        .strokeBorder(elementTint.opacity(0.45),\n                                                      lineWidth: KanyuV6.Metric.hairline)\n                                )\n                            Text(String(p.name.prefix(1)))\n                                .font(.system(.title3, design: .serif).weight(.semibold))\n                                .foregroundStyle(elementTint)\n                        }\n                    }\n                    .buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        Text(p.name.isEmpty ? \"未命名\" : p.name)\n                            .font(.headline.weight(.bold))\n                            .foregroundStyle(Ky.ink)\n                            .lineLimit(1)\n                            .truncationMode(.tail)\n                            .accessibilityAddTraits(.isHeader)",
+    "after": "                        Text(p.name.isEmpty ? \"未命名\" : p.name)\n                            .font(.system(.headline, design: .serif).weight(.semibold))\n                            .foregroundStyle(Ky.ink)\n                            .fixedSize(horizontal: false, vertical: true)\n                            .accessibilityAddTraits(.isHeader)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        Text(baziSummary.scriptConverted)\n                            .font(KyV2.tabular(12.5, weight: .medium))\n                            .foregroundStyle(Ky.sub)\n                            .fixedSize(horizontal: false, vertical: true)",
+    "after": "                        Text(baziSummary.scriptConverted)\n                            .font(KanyuV6.Typography.caption)\n                            .foregroundStyle(Ky.sub)\n                            .lineSpacing(2)\n                            .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                        }\n                        .buttonStyle(.plain)\n                        .accessibilityLabel(\"切换命主\")",
+    "after": "                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                                .overlay(Circle().strokeBorder(Ky.line,\n                                                               lineWidth: KanyuV6.Metric.hairline)\n                                            .allowsHitTesting(false))\n                        }\n                        .buttonStyle(KyPressButtonStyle())\n                        .accessibilityLabel(\"切换命主\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                        }\n                        .buttonStyle(.plain)\n                        .accessibilityLabel(\"快速新建档案\")",
+    "after": "                                .background(Ky.elevated)\n                                .clipShape(Circle())\n                                .overlay(Circle().strokeBorder(Ky.line,\n                                                               lineWidth: KanyuV6.Metric.hairline)\n                                            .allowsHitTesting(false))\n                        }\n                        .buttonStyle(KyPressButtonStyle())\n                        .accessibilityLabel(\"快速新建档案\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                HStack(spacing: 12) {\n                    Image(systemName: \"person.badge.plus\")\n                        .font(.system(size: 24))\n                        .foregroundStyle(Ky.qingdai)\n                        .frame(width: 48, height: 48)\n                        .background(Ky.elevated)\n                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))\n                    VStack(alignment: .leading, spacing: 3) {\n                        Text(\"尚未建立命主档案\")\n                            .font(.system(size: 16, weight: .bold, design: .serif))\n                            .foregroundStyle(Ky.ink)\n                        Text(\"建档后，八字、紫微、合参及个人择吉将自动联动\".scriptConverted)\n                            .font(.system(size: 12))\n                            .foregroundStyle(Ky.sub)\n                    }\n                    Spacer()\n                    Button(action: onNewPerson) { Text(\"立即建档\".scriptConverted) }\n                        .font(.system(size: 12.5, weight: .bold))\n                        .foregroundStyle(.white)\n                        .padding(.horizontal, 12)\n                        .padding(.vertical, 8)\n                        .background(Ky.qingdai)\n                        .clipShape(Capsule())\n                        .buttonStyle(.plain)\n                }",
+    "after": "                HStack(spacing: KanyuV6.Metric.rowGap) {\n                    Image(systemName: \"person.badge.plus\")\n                        .font(.title3.weight(.medium))\n                        .foregroundStyle(Ky.qingdai)\n                        .frame(width: 48, height: 48)\n                        .background(Ky.elevated)\n                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        Text(\"尚未建立命主档案\")\n                            .font(KanyuV6.Typography.sectionTitle)\n                            .foregroundStyle(Ky.ink)\n                            .fixedSize(horizontal: false, vertical: true)\n                        Text(\"建档后，八字、紫微、合参及个人择吉将自动联动\".scriptConverted)\n                            .font(KanyuV6.Typography.caption)\n                            .foregroundStyle(Ky.sub)\n                            .lineSpacing(2)\n                            .fixedSize(horizontal: false, vertical: true)\n                    }\n                    Spacer()\n                    Button(action: onNewPerson) { Text(\"立即建档\".scriptConverted) }\n                        .buttonStyle(KySecondaryButton())\n                }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                    Button(action: action) {\n                        HStack(spacing: 3) {\n                            Text(trailing)\n                            Image(systemName: \"chevron.right\")\n                        }\n                        .font(.system(size: 12, weight: .medium))\n                        .foregroundStyle(Ky.qingdai)\n                    }\n                    .buttonStyle(.plain)",
+    "after": "                    Button(action: action) {\n                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            Text(trailing)\n                            Image(systemName: \"chevron.right\")\n                        }\n                        .font(KanyuV6.Typography.caption.weight(.medium))\n                        .foregroundStyle(Ky.qingdai)\n                        .frame(minHeight: KyV6.minTapTarget)\n                        .contentShape(Rectangle())\n                    }\n                    .buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        VStack(alignment: .leading, spacing: 6) {\n            HStack {\n                Text(label)\n                    .font(.system(size: 12, weight: .medium))\n                    .foregroundStyle(Ky.sub)\n                Spacer()\n                if !badgeText.isEmpty {\n                    KyBadge(text: badgeText, color: tint)\n                }\n            }\n            Text(value)\n                .font(.system(size: 15, weight: .bold, design: .serif))\n                .foregroundStyle(Ky.ink)\n                .lineLimit(1)\n        }",
+    "after": "        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            HStack(spacing: KanyuV6.Metric.spaceS) {\n                Text(label)\n                    .font(KanyuV6.Typography.caption.weight(.medium))\n                    .foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)\n                Spacer()\n                if !badgeText.isEmpty {\n                    KyBadge(text: badgeText, color: tint)\n                }\n            }\n            Text(value)\n                .font(.system(.headline, design: .serif).weight(.semibold))\n                .foregroundStyle(Ky.ink)\n                .lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                            HStack(spacing: 3) {\n                                Text(item.topText)\n                                    .font(KyV2.tabular(11, weight: .medium))\n                                    .foregroundStyle(isSel ? .white.opacity(0.9) : Ky.sub)",
+    "after": "                            HStack(spacing: 3) {\n                                Text(item.topText)\n                                    .font(KyV2.tabular(11, weight: .medium))\n                                    .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                                        .background(isSel ? Color.white.opacity(0.25) : Ky.cinnabar.opacity(0.15))\n                                        .foregroundStyle(isSel ? .white : Ky.cinnabar)",
+    "after": "                                        .background(isSel ? Ky.bg.opacity(0.25) : Ky.cinnabar.opacity(0.15))\n                                        .foregroundStyle(isSel ? Ky.bg : Ky.cinnabar)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                            Text(item.mainText)\n                                .font(.system(size: 17, weight: .bold, design: .serif))\n                                .foregroundStyle(isSel ? .white : Ky.ink)",
+    "after": "                            Text(item.mainText)\n                                .font(.system(.headline, design: .serif).weight(.semibold))\n                                .foregroundStyle(isSel ? Ky.bg : Ky.ink)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                                Text(item.subText)\n                                    .font(.system(size: 11))\n                                    .foregroundStyle(isSel ? .white.opacity(0.9) : Ky.sub)\n                                if let fav = item.isFavorable {\n                                    Text(fav ? \"✓\" : \"×\")\n                                        .font(.system(size: 10, weight: .bold))\n                                        .foregroundStyle(isSel ? .white : (fav ? Ky.cinnabar : Ky.sub))",
+    "after": "                                Text(item.subText)\n                                    .font(KanyuV6.Typography.footnote)\n                                    .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)\n                                if let fav = item.isFavorable {\n                                    Text(fav ? \"✓\" : \"×\")\n                                        .font(KanyuV6.Typography.footnote.weight(.bold))\n                                        .foregroundStyle(isSel ? Ky.bg : (fav ? Ky.cinnabar : Ky.sub))",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        .frame(width: 72, height: 68)",
+    "after": "                        .frame(minWidth: 72, minHeight: 68)\n                        .padding(.horizontal, KanyuV6.Metric.spaceS)\n                        .padding(.vertical, KanyuV6.Metric.spaceS)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                            .stroke(item.isCurrent && !isSel ? Ky.cinnabar.opacity(0.6) : Ky.line, lineWidth: item.isCurrent ? 1.2 : 0.7)\n                        )\n                    }\n                    .buttonStyle(.plain)",
+    "after": "                            .strokeBorder(item.isCurrent && !isSel ? Ky.cinnabar.opacity(0.6) : Ky.line,\n                                          lineWidth: item.isCurrent ? 1.2 : KanyuV6.Metric.hairline)\n                        )\n                    }\n                    .buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            HStack(spacing: 10) {\n                ForEach(items.indices, id: \\.self) { idx in\n                    let it = items[idx]\n                    HStack(spacing: 4) {",
+    "after": "            HStack(spacing: KanyuV6.Metric.rowGap) {\n                ForEach(items.indices, id: \\.self) { idx in\n                    let it = items[idx]\n                    HStack(spacing: KanyuV6.Metric.spaceXS) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        Text(\"\\(it.symbol)\\(it.name)\")\n                            .font(.system(size: 11.5, weight: .medium))\n                            .foregroundStyle(Ky.ink)",
+    "after": "                        Text(\"\\(it.symbol)\\(it.name)\")\n                            .font(KanyuV6.Typography.caption.weight(.medium))\n                            .foregroundStyle(Ky.ink)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        HStack(spacing: 8) {\n            Image(systemName: \"magnifyingglass\")\n                .font(.system(size: 14, weight: .medium))\n                .foregroundStyle(Ky.sub)\n            TextField(placeholder, text: $text)\n                .font(.system(size: 14))\n                .foregroundStyle(Ky.ink)\n                .textInputAutocapitalization(.never)\n                .disableAutocorrection(true)\n                .onSubmit { onSubmit?() }\n            if !text.isEmpty {\n                Button {\n                    text = \"\"\n                } label: {\n                    Image(systemName: \"xmark.circle.fill\")\n                        .font(.system(size: 14))\n                        .foregroundStyle(Ky.sub)\n                }\n                .buttonStyle(.plain)\n                .accessibilityLabel(\"清除搜索\")\n            }\n        }\n        .padding(.horizontal, 12)\n        .padding(.vertical, 14)\n        .background(Ky.elevated)\n        .clipShape(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous))",
+    "after": "        HStack(spacing: KanyuV6.Metric.spaceS) {\n            Image(systemName: \"magnifyingglass\")\n                .font(.body.weight(.medium))\n                .foregroundStyle(Ky.sub)\n                .accessibilityHidden(true)\n            TextField(placeholder, text: $text)\n                .font(KanyuV6.Typography.rowDetail)\n                .foregroundStyle(Ky.ink)\n                .textInputAutocapitalization(.never)\n                .disableAutocorrection(true)\n                .onSubmit { onSubmit?() }\n            if !text.isEmpty {\n                Button {\n                    text = \"\"\n                } label: {\n                    Image(systemName: \"xmark.circle.fill\")\n                        .font(.body)\n                        .foregroundStyle(Ky.sub)\n                        .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)\n                        .contentShape(Rectangle())\n                }\n                .buttonStyle(KyPressButtonStyle())\n                .accessibilityLabel(\"清除搜索\")\n            }\n        }\n        .padding(.leading, KanyuV6.Metric.spaceM)\n        .padding(.trailing, KanyuV6.Metric.spaceXS)\n        .frame(minHeight: KanyuV6.Metric.buttonHeight)\n        .background(Ky.elevated)\n        .clipShape(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)\n                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            HStack(spacing: 8) {\n                ForEach(options.indices, id: \\.self) { idx in",
+    "after": "            HStack(spacing: KanyuV6.Metric.spaceS) {\n                ForEach(options.indices, id: \\.self) { idx in",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        HStack(spacing: 4) {\n                            Text(item.title)\n                            if let c = item.count {\n                                Text(\"\\(c)\")\n                                    .font(KyV2.tabular(11, weight: .bold))\n                                    .opacity(0.85)\n                            }\n                        }\n                        .font(.system(size: 12.5, weight: active ? .bold : .medium))\n                        .padding(.horizontal, 12)\n                        .padding(.vertical, 7)\n                        .frame(minHeight: KyV6.minTapTarget)\n                        .background(active ? Ky.qingdai : Ky.elevated)\n                        .foregroundStyle(active ? Color.white : Ky.ink)\n                        .clipShape(Capsule())\n                    }\n                    .buttonStyle(.plain)",
+    "after": "                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            Text(item.title)\n                            if let c = item.count {\n                                Text(\"\\(c)\")\n                                    .font(.footnote.monospacedDigit().weight(.bold))\n                                    .opacity(0.85)\n                            }\n                        }\n                        .font(.subheadline.weight(active ? .semibold : .medium))\n                        .padding(.horizontal, KanyuV6.Metric.spaceM)\n                        .frame(minHeight: KyV6.minTapTarget)\n                        .background(active ? Ky.qingdai : Ky.elevated)\n                        .foregroundStyle(active ? Ky.bg : Ky.ink)\n                        .clipShape(Capsule())\n                        .overlay(Capsule().strokeBorder(active ? Ky.qingdai : Ky.line,\n                                                        lineWidth: KanyuV6.Metric.hairline)\n                                    .allowsHitTesting(false))\n                    }\n                    .buttonStyle(KyPressButtonStyle())\n                    .accessibilityAddTraits(active ? .isSelected : [])",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        VStack(spacing: 10) {\n            Image(systemName: icon)\n                .font(.system(size: 28, weight: .medium))\n                .foregroundStyle(Ky.gold)\n                .padding(.bottom, 2)\n            Text(title.scriptConverted)\n                .font(.system(size: 15, weight: .bold, design: .serif))\n                .foregroundStyle(Ky.ink)\n            Text(message.scriptConverted)\n                .font(.system(size: 12.5))\n                .foregroundStyle(Ky.sub)\n                .multilineTextAlignment(.center)\n                .padding(.horizontal, 16)\n            if let btn = actionTitle, let act = action {\n                Button(action: act) { Text(btn.scriptConverted) }\n                    .font(.system(size: 13, weight: .semibold))\n                    .foregroundStyle(.white)\n                    .padding(.horizontal, 16)\n                    .padding(.vertical, 8)\n                    .background(Ky.qingdai)\n                    .clipShape(Capsule())\n                    .buttonStyle(.plain)\n                    .padding(.top, 4)\n            }\n        }\n        .frame(maxWidth: .infinity)\n        .padding(.vertical, 24)\n        .kyCard()",
+    "after": "        VStack(spacing: KanyuV6.Metric.rowGap) {\n            Image(systemName: icon)\n                .font(.title2.weight(.medium))\n                .foregroundStyle(Ky.gold)\n                .frame(width: 44, height: 44)\n                .background(Ky.elevated,\n                            in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,\n                                                 style: .continuous))\n                .accessibilityHidden(true)\n            Text(title.scriptConverted)\n                .font(KanyuV6.Typography.rowTitle)\n                .foregroundStyle(Ky.ink)\n                .multilineTextAlignment(.center)\n                .fixedSize(horizontal: false, vertical: true)\n            Text(message.scriptConverted)\n                .font(KanyuV6.Typography.rowDetail)\n                .foregroundStyle(Ky.sub)\n                .multilineTextAlignment(.center)\n                .lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n            if let btn = actionTitle, let act = action {\n                Button(action: act) { Text(btn.scriptConverted) }\n                    .buttonStyle(KySecondaryButton())\n                    .padding(.top, KanyuV6.Metric.spaceXS)\n            }\n        }\n        .frame(maxWidth: .infinity)\n        .padding(.vertical, KanyuV6.Metric.sectionGap)\n        .kyCard()",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        HStack(spacing: 10) {\n            ProgressView()\n                .tint(Ky.qingdai)\n            Text(title.scriptConverted)\n                .font(.system(size: 13, weight: .medium))\n                .foregroundStyle(Ky.sub)\n        }\n        .frame(maxWidth: .infinity)\n        .padding(.vertical, 18)",
+    "after": "        HStack(spacing: KanyuV6.Metric.rowGap) {\n            ProgressView()\n                .tint(Ky.qingdai)\n            Text(title.scriptConverted)\n                .font(KanyuV6.Typography.rowDetail.weight(.medium))\n                .foregroundStyle(Ky.sub)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity)\n        .padding(.vertical, KanyuV6.Metric.spaceM)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            Button(action: tap) {\n                rowBody\n            }\n            .buttonStyle(.plain)",
+    "after": "            Button(action: tap) {\n                rowBody\n            }\n            .buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        HStack(spacing: 12) {\n            Image(systemName: icon)\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(tint)\n                .frame(width: 36, height: 36)\n                .background(tint.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))\n\n            VStack(alignment: .leading, spacing: 2) {\n                Text(title.scriptConverted)\n                    .font(.system(size: 14.5, weight: .semibold))\n                    .foregroundStyle(Ky.ink)\n                if !subtitle.isEmpty {\n                    Text(subtitle.scriptConverted)\n                        .font(.system(size: 11.5))\n                        .foregroundStyle(Ky.sub)\n                        .lineLimit(1)\n                }\n            }\n\n            Spacer()\n\n            if !trailingText.isEmpty {\n                Text(trailingText)\n                    .font(.system(size: 12, weight: .medium))\n                    .foregroundStyle(Ky.sub)\n            }\n            if onTap != nil {\n                Image(systemName: \"chevron.right\")\n                    .font(.system(size: 11, weight: .semibold))\n                    .foregroundStyle(Ky.sub)\n            }\n        }\n        .frame(minHeight: KyV6.minTapTarget)",
+    "after": "        HStack(spacing: KanyuV6.Metric.rowGap) {\n            Image(systemName: icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(tint)\n                .frame(width: 44, height: 44)\n                .background(tint.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n\n            VStack(alignment: .leading, spacing: 2) {\n                Text(title.scriptConverted)\n                    .font(KanyuV6.Typography.rowTitle)\n                    .foregroundStyle(Ky.ink)\n                    .fixedSize(horizontal: false, vertical: true)\n                if !subtitle.isEmpty {\n                    Text(subtitle.scriptConverted)\n                        .font(KanyuV6.Typography.caption)\n                        .foregroundStyle(Ky.sub)\n                        .lineSpacing(2)\n                        .fixedSize(horizontal: false, vertical: true)\n                }\n            }\n\n            Spacer()\n\n            if !trailingText.isEmpty {\n                Text(trailingText)\n                    .font(KanyuV6.Typography.caption.weight(.medium))\n                    .foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            if onTap != nil {\n                Image(systemName: \"chevron.right\")\n                    .font(.footnote.weight(.semibold))\n                    .foregroundStyle(Ky.sub)\n            }\n        }\n        .padding(.vertical, KanyuV6.Metric.spaceXS)\n        .frame(minHeight: KyV6.minTapTarget)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                content()\n                    .padding(.horizontal, 16)\n                    .padding(.vertical, 12)",
+    "after": "                content()\n                    .padding(.horizontal, KanyuV6.Metric.pageInset)\n                    .padding(.vertical, KanyuV6.Metric.spaceM)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                    Button(\"完成\") { dismiss() }.foregroundStyle(Ky.qingdai)",
+    "after": "                    Button(\"完成\") { dismiss() }\n                        .font(.body.weight(.semibold))\n                        .foregroundStyle(Ky.qingdai)\n                        .frame(minHeight: KyV6.minTapTarget)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                    .padding(.horizontal, 16).padding(.top, 8)",
+    "after": "                    .padding(.horizontal, KanyuV6.Metric.pageInset).padding(.top, KanyuV6.Metric.spaceS)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "LazyVStack(spacing: 14) {",
+    "after": "LazyVStack(spacing: KanyuV6.Metric.spaceM) {",
+    "count": 2
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "LazyVStack(alignment: .leading, spacing: 14) {",
+    "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+    "count": 5
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "            .padding(16)\n            .padding(.bottom, 100)",
+    "after": "            .padding(.horizontal, KanyuV6.Metric.pageInset)\n            .padding(.top, KanyuV6.Metric.spaceM)\n            .padding(.bottom, 100)",
+    "count": 7
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        Text(info.dayYi.prefix(6).joined(separator: \" \")).font(.caption).foregroundStyle(Ky.ink).lineLimit(1)",
+    "after": "                        Text(info.dayYi.prefix(6).joined(separator: \" \")).font(.caption).foregroundStyle(Ky.ink)\n                            .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        Text(info.dayJi.prefix(6).joined(separator: \" \")).font(.caption).foregroundStyle(Ky.sub).lineLimit(1)",
+    "after": "                        Text(info.dayJi.prefix(6).joined(separator: \" \")).font(.caption).foregroundStyle(Ky.sub)\n                            .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                            Spacer()\n                            Image(systemName: \"chevron.right\").font(.caption).foregroundStyle(Ky.qingdai)\n                        }\n                    }.buttonStyle(.plain)",
+    "after": "                            Spacer()\n                            Image(systemName: \"chevron.right\").font(.caption).foregroundStyle(Ky.qingdai)\n                        }\n                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())\n                    }.buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                                Text(e)\n                                    .font(.subheadline).fontWeight(isSel ? .bold : .regular)\n                                    .frame(maxWidth: .infinity).padding(.vertical, 8)\n                                    .background(isSel ? Ky.qingdai : Ky.elevated)\n                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))\n                                    .foregroundStyle(isSel ? Color.white : Ky.ink)\n                            }.buttonStyle(.plain)",
+    "after": "                                Text(e)\n                                    .font(.subheadline).fontWeight(isSel ? .semibold : .regular)\n                                    .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)\n                                    .background(isSel ? Ky.qingdai : Ky.elevated)\n                                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                                                .strokeBorder(isSel ? Ky.qingdai : Ky.line,\n                                                              lineWidth: KanyuV6.Metric.hairline)\n                                                .allowsHitTesting(false))\n                                    .foregroundStyle(isSel ? Ky.bg : Ky.ink)\n                            }.buttonStyle(KyPressButtonStyle())\n                            .accessibilityAddTraits(isSel ? .isSelected : [])",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        Label(\"专业择吉 · 对照 2–4 个候选日期\", systemImage: \"calendar.badge.checkmark\")\n                    }.buttonStyle(.bordered)",
+    "after": "                        Label(\"专业择吉 · 对照 2–4 个候选日期\", systemImage: \"calendar.badge.checkmark\")\n                    }.buttonStyle(KySecondaryButton())",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                    VStack(spacing: 8) {\n                        Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)",
+    "after": "                    VStack(spacing: KanyuV6.Metric.spaceS) {\n                        Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)\n                            .frame(width: 44, height: 44)\n                            .background(Ky.elevated,\n                                        in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,\n                                                             style: .continuous))\n                            .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                                    Text(item.yiLine).font(.caption).foregroundStyle(Ky.jade).lineLimit(1)\n                                    Text(item.jiLine).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)",
+    "after": "                                    Text(item.yiLine).font(.caption).foregroundStyle(Ky.jade)\n                                        .fixedSize(horizontal: false, vertical: true)\n                                    Text(item.jiLine).font(.caption2).foregroundStyle(Ky.sub)\n                                        .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                                .frame(width: 48, height: 56)\n                                .background(Ky.elevated)\n                                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))",
+    "after": "                                .frame(width: 48, height: 56)\n                                .background(Ky.elevated)\n                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                HStack(spacing: 14) {\n                    AppLogoView(size: 56)\n                    VStack(alignment: .leading, spacing: 3) {\n                        Text(\"三术合参\".scriptConverted).font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)\n                        Text(\"子平五典 · 天纪斗数 · 统宗奇门 · 堪舆勘察\".scriptConverted)",
+    "after": "                HStack(spacing: KanyuV6.Metric.spaceM) {\n                    AppLogoView(size: 56)\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        Text(\"三术合参\".scriptConverted).font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.ink)\n                            .fixedSize(horizontal: false, vertical: true)\n                        Text(\"子平五典 · 天纪斗数 · 统宗奇门 · 堪舆勘察\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                HStack(spacing: 14) {\n                    AppLogoView(size: 56)\n                    VStack(alignment: .leading, spacing: 3) {\n                        Text(\"三术合参\".scriptConverted).font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)\n                        Text((\"版本 \" + appVersion + \"（构建 \" + buildNumber + \"）\").scriptConverted)",
+    "after": "                HStack(spacing: KanyuV6.Metric.spaceM) {\n                    AppLogoView(size: 56)\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        Text(\"三术合参\".scriptConverted).font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.ink)\n                            .fixedSize(horizontal: false, vertical: true)\n                        Text((\"版本 \" + appVersion + \"（构建 \" + buildNumber + \"）\").scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "            HStack(spacing: 12) {\n                Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(color)\n                    .frame(width: 36, height: 36).background(color.opacity(0.13)).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))\n                VStack(alignment: .leading, spacing: 2) {\n                    Text(title).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                    Text(sub).font(.caption2).foregroundStyle(Ky.sub)\n                }\n                Spacer()\n                Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)\n            }\n            .kyCard()\n        }.buttonStyle(.plain)",
+    "after": "            HStack(spacing: KanyuV6.Metric.rowGap) {\n                Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)\n                    .frame(width: 44, height: 44).background(color.opacity(0.13))\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                VStack(alignment: .leading, spacing: 2) {\n                    Text(title).font(KanyuV6.Typography.rowTitle).foregroundStyle(Ky.ink)\n                        .fixedSize(horizontal: false, vertical: true)\n                    Text(sub).font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub)\n                        .lineSpacing(2)\n                        .fixedSize(horizontal: false, vertical: true)\n                }\n                Spacer()\n                Image(systemName: \"chevron.right\").font(.footnote.weight(.semibold)).foregroundStyle(Ky.sub)\n            }\n            .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n            .kyCard()\n        }.buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                VStack(spacing: 10) {\n                    myLink(",
+    "after": "                VStack(spacing: KanyuV6.Metric.rowGap) {\n                    myLink(",
+    "count": 5
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "            LazyVStack(alignment: .leading, spacing: 14) {",
+    "after": "            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "                    VStack(spacing: 10) {\n                        ForEach(g.1) { item in toolRow(item) }\n                    }",
+    "after": "                    VStack(spacing: KanyuV6.Metric.rowGap) {\n                        ForEach(Array(g.1.enumerated()), id: \\.element.id) { pair in\n                            toolRow(pair.element).kyStagger(pair.offset)\n                        }\n                    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "                HStack(spacing: 10) {\n                    ForEach(recents) { entry in recentChip(entry) }\n                }",
+    "after": "                HStack(spacing: KanyuV6.Metric.rowGap) {\n                    ForEach(recents) { entry in recentChip(entry) }\n                }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "                HStack(spacing: 6) {\n                    Text(p.name.isEmpty ? \"命\" : String(p.name.prefix(1)))\n                        .font(.system(size: 13, weight: .bold, design: .serif))\n                        .foregroundStyle(Ky.qingdai)\n                    Text(p.name).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                }\n                .padding(.horizontal, 12)\n                .padding(.vertical, 10)\n                .background(Ky.card)\n                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line, lineWidth: 0.8))\n            }\n            .buttonStyle(.plain)",
+    "after": "                HStack(spacing: KanyuV6.Metric.spaceS) {\n                    Text(p.name.isEmpty ? \"命\" : String(p.name.prefix(1)))\n                        .font(.system(.subheadline, design: .serif).weight(.semibold))\n                        .foregroundStyle(Ky.qingdai)\n                    Text(p.name).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                        .fixedSize(horizontal: false, vertical: true)\n                }\n                .padding(.horizontal, KanyuV6.Metric.rowGap)\n                .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                .background(Ky.card)\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                            .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                            .allowsHitTesting(false))\n            }\n            .buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "            if item.id == \"workbench\" {\n                Button { selectedTab = 4 } label: {\n                    chipLabel(item)\n                }\n                .buttonStyle(.plain)\n            } else {\n                NavigationLink { destination(for: item) } label: {\n                    chipLabel(item)\n                }\n                .buttonStyle(.plain)\n            }",
+    "after": "            if item.id == \"workbench\" {\n                Button { selectedTab = 4 } label: {\n                    chipLabel(item)\n                }\n                .buttonStyle(KyPressButtonStyle())\n            } else {\n                NavigationLink { destination(for: item) } label: {\n                    chipLabel(item)\n                }\n                .buttonStyle(KyPressButtonStyle())\n            }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "        HStack(spacing: 6) {\n            Image(systemName: item.icon)\n                .font(.system(size: 13, weight: .semibold))\n                .foregroundStyle(item.color)\n            Text(item.title.scriptConverted)\n                .font(.subheadline)\n                .fontWeight(.semibold)\n                .foregroundStyle(Ky.ink)\n        }\n        .padding(.horizontal, 12)\n        .padding(.vertical, 10)\n        .background(Ky.card)\n        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line, lineWidth: 0.8))",
+    "after": "        HStack(spacing: KanyuV6.Metric.spaceS) {\n            Image(systemName: item.icon)\n                .font(.subheadline.weight(.semibold))\n                .foregroundStyle(item.color)\n            Text(item.title.scriptConverted)\n                .font(.subheadline)\n                .fontWeight(.semibold)\n                .foregroundStyle(Ky.ink)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .padding(.horizontal, KanyuV6.Metric.rowGap)\n        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n        .background(Ky.card)\n        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "            } label: {\n                rowLabel(item)\n            }\n            .buttonStyle(.plain)\n        } else {\n            NavigationLink {\n                destination(for: item)\n            } label: {\n                rowLabel(item)\n            }\n            .buttonStyle(.plain)",
+    "after": "            } label: {\n                rowLabel(item)\n            }\n            .buttonStyle(KyPressButtonStyle())\n        } else {\n            NavigationLink {\n                destination(for: item)\n            } label: {\n                rowLabel(item)\n            }\n            .buttonStyle(KyPressButtonStyle())",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "        HStack(spacing: 12) {\n            Image(systemName: item.icon)\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(item.color)\n                .frame(width: 36, height: 36)\n                .background(item.color.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))\n            VStack(alignment: .leading, spacing: 2) {\n                Text(item.title.scriptConverted)\n                    .font(.subheadline)\n                    .fontWeight(.bold)\n                    .foregroundStyle(Ky.ink)\n                Text(item.desc.scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            Spacer()\n            Image(systemName: \"chevron.right\")\n                .font(.caption)\n                .foregroundStyle(Ky.sub)\n        }\n        .padding(.horizontal, 14)\n        .padding(.vertical, 12)\n        .background(Ky.card)\n        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line.opacity(0.9), lineWidth: 0.8))",
+    "after": "        HStack(spacing: KanyuV6.Metric.rowGap) {\n            Image(systemName: item.icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(item.color)\n                .frame(width: 44, height: 44)\n                .background(item.color.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n            VStack(alignment: .leading, spacing: 2) {\n                Text(item.title.scriptConverted)\n                    .font(KanyuV6.Typography.rowTitle)\n                    .foregroundStyle(Ky.ink)\n                    .fixedSize(horizontal: false, vertical: true)\n                Text(item.desc.scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(2)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            Spacer()\n            Image(systemName: \"chevron.right\")\n                .font(.footnote.weight(.semibold))\n                .foregroundStyle(Ky.sub)\n        }\n        .padding(.horizontal, KanyuV6.Metric.spaceM)\n        .padding(.vertical, KanyuV6.Metric.rowGap)\n        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n        .background(Ky.card)\n        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)\n                    .strokeBorder(Ky.line.opacity(0.9), lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))\n        .shadow(color: .black.opacity(0.05),\n                radius: KanyuV6.Metric.cardShadowRadius,\n                y: KanyuV6.Metric.cardShadowY)",
+    "count": 1
   }
 ]
