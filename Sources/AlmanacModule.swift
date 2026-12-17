@@ -138,7 +138,7 @@ struct AlmanacView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 12).padding(.vertical, 9)
                     .background(Ky.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                 }
                 AlmanacCalendarCard(date: $date)
                 AutoModuleAIPanel(title: "黄历", facts: ModuleAIFacts.almanac(date), rule: "当前选定日期 · 历书原始宜忌")

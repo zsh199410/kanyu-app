@@ -316,8 +316,8 @@ struct ReportCenterView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(Ky.elevated)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
     }
 
     private func historyRow(_ e: ReportHistoryEntry) -> some View {
@@ -359,7 +359,7 @@ struct ReportCenterView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(Ky.elevated)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
     }
 }

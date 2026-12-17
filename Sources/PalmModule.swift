@@ -455,7 +455,7 @@ struct HandMeasureView: View {
                 }
                 Text("测量口径：视觉识别 21 点关节点几何（学术同款管线在本工作室已实测）；三线先按手自动落位、再沿掌纹边缘贴合，贴合不上的请拖动圆点对准真实掌纹，描准了判读才有意义。娱乐参考。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("手相 · 测量与描线".scriptConverted)
@@ -686,7 +686,7 @@ struct FaceMeasureView: View {
                 }
                 Text("校准口径：眉/鼻底/下颌由识别自动标线，发际线为模型估计或手动拖准（儿童发际未定型更要人工校正）；三停比例为几何事实，判读按相书通说、娱乐参考，不套成人断语于儿童。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("面相 · 三停校准".scriptConverted)
@@ -1013,7 +1013,7 @@ struct PalmRecordDetailView: View {
                 }.buttonStyle(.plain)
                 Text("记录时间：\(Date(timeIntervalSince1970: record.createdEpoch).formatted(date: .abbreviated, time: .shortened)) · 描线为当时人工修正的点位，已冻结存档。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("\(record.personName) · \(record.kind)")
@@ -1171,7 +1171,7 @@ struct PalmPosterSheetView: View {
     @State private var isRendering = false
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 16) {
+            LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 if let renderError {
                     VStack(spacing: 12) {
                         Label(renderError, systemImage: "exclamationmark.triangle")
@@ -1212,7 +1212,7 @@ struct PalmPosterSheetView: View {
                         .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
                 }
             }
-            .padding(20)
+            .padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle("手相面相鉴定海报".scriptConverted).navigationBarTitleDisplayMode(.inline)

@@ -432,7 +432,7 @@ struct PersonDetailView: View {
                 default:
                     inlineYearlySection(chart: ch)
                 }
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle(p.name.isEmpty ? "命主详情".scriptConverted : p.name)

@@ -113,8 +113,8 @@ struct PosterEditorView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(maxWidth: .infinity)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: 0.8))
+                            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
+                            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                     } else {
                         ProgressView("正在渲染海报…")
                             .frame(maxWidth: .infinity)
@@ -148,7 +148,7 @@ struct PosterEditorView: View {
                             .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
                     }
                 }
-                .padding(20)
+                .padding(KanyuV6.Metric.pageInset)
             }
             .background(Ky.bg)
             .navigationTitle("海报编辑器")
