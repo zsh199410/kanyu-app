@@ -31,6 +31,7 @@ struct HomeXuanligeView: View {
                 trioRow.kyStagger(3)
                 toolsSection.kyStagger(4)
                 allToolsLink.kyStagger(5)
+                quickLinks.kyStagger(6)
             }
             .padding(.horizontal, KanyuV6.Metric.pageInset)
             .padding(.bottom, 100)
@@ -86,6 +87,7 @@ struct HomeXuanligeView: View {
                                     style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("三术合参，八字紫微奇门堪舆")
+        .accessibilityIdentifier("workspace.workbench")
     }
 
     @ViewBuilder private var heroImage: some View {
@@ -420,6 +422,50 @@ struct HomeXuanligeView: View {
                                         style: .continuous))
             .contentShape(Rectangle())
         }.buttonStyle(KyPressButtonStyle())
+    }
+
+    // MARK: 专业工作台 / 使用指南快捷入口（669 UI 回归入口保留）
+    private var quickLinks: some View {
+        HStack(spacing: 12) {
+            NavigationLink { ProfessionalWorkbenchView() } label: {
+                quickLinkLabel(icon: "wrench.and.screwdriver.fill",
+                               title: "专业工作台",
+                               sub: "Pro 工具与证据")
+            }
+            .buttonStyle(KyPressButtonStyle())
+            .accessibilityIdentifier("home.professional")
+            NavigationLink { LearningCenterView() } label: {
+                quickLinkLabel(icon: "book.closed.fill",
+                               title: "白话使用指南",
+                               sub: "入门步骤与术语")
+            }
+            .buttonStyle(KyPressButtonStyle())
+            .accessibilityIdentifier("home.learning")
+        }
+    }
+
+    private func quickLinkLabel(icon: String, title: String,
+                                sub: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .foregroundStyle(KanyuV6.Xuan.pine)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title.scriptConverted)
+                    .font(.headline).foregroundStyle(Ky.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(sub.scriptConverted)
+                    .font(.caption).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").foregroundStyle(Ky.sub)
+        }
+        .padding(KanyuV6.Metric.cardInset)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(KanyuV6.Xuan.creamCard)
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Xuan.gridCardRadius,
+                                    style: .continuous))
+        .contentShape(Rectangle())
     }
 
     // MARK: 小件
