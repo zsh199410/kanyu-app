@@ -1942,5 +1942,59 @@
     "before": "        HStack(spacing: 12) {\n            Image(systemName: item.icon)\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(item.color)\n                .frame(width: 36, height: 36)\n                .background(item.color.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))\n            VStack(alignment: .leading, spacing: 2) {\n                Text(item.title.scriptConverted)\n                    .font(.subheadline)\n                    .fontWeight(.bold)\n                    .foregroundStyle(Ky.ink)\n                Text(item.desc.scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            Spacer()\n            Image(systemName: \"chevron.right\")\n                .font(.caption)\n                .foregroundStyle(Ky.sub)\n        }\n        .padding(.horizontal, 14)\n        .padding(.vertical, 12)\n        .background(Ky.card)\n        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line.opacity(0.9), lineWidth: 0.8))",
     "after": "        HStack(spacing: KanyuV6.Metric.rowGap) {\n            Image(systemName: item.icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(item.color)\n                .frame(width: 44, height: 44)\n                .background(item.color.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n            VStack(alignment: .leading, spacing: 2) {\n                Text(item.title.scriptConverted)\n                    .font(KanyuV6.Typography.rowTitle)\n                    .foregroundStyle(Ky.ink)\n                    .fixedSize(horizontal: false, vertical: true)\n                Text(item.desc.scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(2)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            Spacer()\n            Image(systemName: \"chevron.right\")\n                .font(.footnote.weight(.semibold))\n                .foregroundStyle(Ky.sub)\n        }\n        .padding(.horizontal, KanyuV6.Metric.spaceM)\n        .padding(.vertical, KanyuV6.Metric.rowGap)\n        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n        .background(Ky.card)\n        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)\n                    .strokeBorder(Ky.line.opacity(0.9), lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))\n        .shadow(color: .black.opacity(0.05),\n                radius: KanyuV6.Metric.cardShadowRadius,\n                y: KanyuV6.Metric.cardShadowY)",
     "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "LazyVStack(alignment: .leading, spacing: 14)",
+    "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM)",
+    "count": 3
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".padding(16).padding(.bottom, 100)",
+    "after": ".padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
+    "count": 2
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".padding(16)\n                .padding(.bottom, 100)",
+    "after": ".padding(KanyuV6.Metric.pageInset)\n                .padding(.bottom, 100)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Text(title.scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1)",
+    "after": "Text(title.scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink).fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Text(subtitle.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)",
+    "after": "Text(subtitle.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "LazyVStack(alignment: .leading, spacing: 14)",
+    "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": ".padding(16)\n            .padding(.bottom, 100)",
+    "after": ".padding(KanyuV6.Metric.pageInset)\n            .padding(.bottom, 100)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "LazyVStack(alignment: .leading, spacing: 14)",
+    "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM)",
+    "count": 2
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": ".padding(16).padding(.bottom, 100)",
+    "after": ".padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
+    "count": 2
   }
 ]
