@@ -2284,5 +2284,17 @@
   "before": "    var body: some View {\n        VStack(alignment: .leading, spacing: 14) {\n            plateCard.id(\"bazi.plateCard\")\n            yucedanSummaryCard\n            CrossCheckCard(bazi: chart, ziwei: ZiweiEngine.cachedChart(clock: chart.birthDate, gender: chart.gender, longitude: chart.longitude))\n            deepDiveGrid\n            wuxingCard\n            timeCard\n            shichenCard()\n            infoCard\n        }",
   "after": "    var body: some View {\n        ScrollViewReader { proxy in\n        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n            BaziXuanOverview(chart: chart, proMode: $proMode, onJump: { id in\n                withAnimation(KyMotion.toggle) { proxy.scrollTo(id, anchor: .top) }\n            })\n            plateCard.id(\"bazi.plateCard\")\n            BaziXuanWuxing(chart: chart).id(\"bazi.wuxing\")\n            BaziXuanStrength(chart: chart)\n            BaziXuanDayunStrip(chart: chart, selectedDayun: $selectedDayun).id(\"bazi.dayun\")\n            yucedanSummaryCard.id(\"bazi.summary\")\n            CrossCheckCard(bazi: chart, ziwei: ZiweiEngine.cachedChart(clock: chart.birthDate, gender: chart.gender, longitude: chart.longitude))\n            deepDiveGrid\n            timeCard\n            shichenCard()\n            infoCard\n            BaziXuanBottomButtons(chart: chart, name: name, verificationOwnerID: verificationOwnerID)\n        }\n        }",
   "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "                KyWorkspaceHeading(title: \"十二宫与四化\", detail: \"核对生辰与排盘口径，从命宫读起，再看大限和流年。\", icon: \"moon.stars\")\n                    .accessibilityIdentifier(\"workspace.ziwei\")",
+  "after": "                ZiweiXuanHeader(chart: (chart != nil && !isStale) ? chart : nil, name: name)\n                    .accessibilityIdentifier(\"workspace.ziwei\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "                if let ch = chart, !isStale {\n                    ZiweiBoardView(chart: ch, name: name)\n                    ZiweiYearView(chart: ch)\n                    ZiweiReadingView(chart: ch)\n                    AutoModuleAIPanel(title: \"紫微\", facts: ModuleAIFacts.ziwei(ch), rule: \"当前十二宫 · 原始星曜与四化\")",
+  "after": "                if let ch = chart, !isStale {\n                    ScrollViewReader { proxy in\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n                    ZiweiXuanOverview(chart: ch, name: name, onJump: { id in\n                        withAnimation(KyMotion.toggle) { proxy.scrollTo(id, anchor: .top) }\n                    }).id(\"ziwei.wheel\")\n                    ZiweiBoardView(chart: ch, name: name).id(\"ziwei.board\")\n                    ZiweiYearView(chart: ch).id(\"ziwei.year\")\n                    ZiweiReadingView(chart: ch).id(\"ziwei.reading\")\n                    AutoModuleAIPanel(title: \"紫微\", facts: ModuleAIFacts.ziwei(ch), rule: \"当前十二宫 · 原始星曜与四化\").id(\"ziwei.ai\")\n                    }\n                    }",
+  "count": 1
  }
 ]
