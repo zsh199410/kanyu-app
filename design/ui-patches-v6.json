@@ -2176,5 +2176,59 @@
   "before": "LazyVStack(alignment: .leading, spacing: 14)",
   "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM)",
   "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "LazyVStack(alignment: .leading, spacing: 12) {",
+  "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BlindTestModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 14) {\n                Text(\"盲测模式\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n                Text(\"盲测模式\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/BlindTestModule.swift",
+  "before": ".padding(.horizontal, 16)\n            .padding(.top, 6)",
+  "after": ".padding(.horizontal, KanyuV6.Metric.pageInset)\n            .padding(.top, 6)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "LazyVStack(alignment: .leading, spacing: 14) {\n                headerCard",
+  "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n                headerCard",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "HStack(spacing: 14) {\n                    if let u = exportCache",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceM) {\n                    if let u = exportCache",
+  "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 14) {\n            Text(topic.title.scriptConverted)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n            Text(topic.title.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/LuckyGuideModule.swift",
+  "before": "LazyVStack(alignment: .leading, spacing: 14) {\n                banner",
+  "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {\n                banner",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "LazyVStack(alignment: .leading, spacing: 14) {",
+  "after": "LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "}.padding(16).padding(.bottom, 100)",
+  "after": "}.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
+  "count": 1
  }
 ]
