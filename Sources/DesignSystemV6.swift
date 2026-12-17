@@ -422,5 +422,17 @@ extension KanyuV6 {
         static let dayunCardWidth: CGFloat = 92
         /// 页签数：排盘/命局/大运/十神/五行/综合
         static let baziTabCount = 6
+        // 紫微页（671 第三批，参考图 03-ziwei，恒紫）
+        static let ziweiDeep = Color.kyDyn(0x2A1450, 0x1B0E38)   // 深紫面
+        static let ziweiViolet = Color.kyDyn(0x5B3A9E, 0x8B6FD8) // 紫罗兰
+        static let ziweiGold = Color.kyDyn(0xC9A227, 0xE3C566)   // 鎏金
+        static let ziweiCream = Color.kyDyn(0xF5EDD8, 0xF5EDD8)  // 紫底米白字（双外观同值）
+        static let ziweiHeroHeight: CGFloat = 150
+        /// 十二宫圆盘直径（屏宽约 390 - 页边距 40 = 350，留呼吸位）
+        static let ziweiWheelSize: CGFloat = 336
+        /// 页签数：命盘/盘面解析/流年运势/三术合参
+        static let ziweiTabCount = 4
+        /// 盘式数：本命盘/大限/流年/流月
+        static let ziweiModeCount = 4
     }
 }
