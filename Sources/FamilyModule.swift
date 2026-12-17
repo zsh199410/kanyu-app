@@ -106,7 +106,7 @@ struct FamilyChartView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("口径：每人盘面事实来源 BaziEngine 现算＋InterpretEngine 定论＋YearEngine 当年要点；两两合盘复用合婚四看；四维裁决复用八字×紫微 hecan 原文，不另造新裁决。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
                 PersonQuickBar(store: store) { p in
@@ -127,7 +127,7 @@ struct FamilyChartView: View {
                 }
                 Text("全家盘海报与 Web 端同款（1080 宽、左右 28px 零墨）；App 端海报由本页内容直接渲染导出。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("全家盘".scriptConverted)
@@ -379,7 +379,7 @@ struct SynastryShareCardView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("双盘速览＋总评一句＋二维码回链。总评一句只报互补计数事实，不编新断语。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
                 VStack(alignment: .leading, spacing: 10) {
@@ -421,7 +421,7 @@ struct SynastryShareCardView: View {
                 } else {
                     KyEmptyState(icon: "person.2.fill", title: "从人物档案里选两个人", message: "档案里不足两人时，先去「人物档案」建档。")
                 }
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("合盘分享卡".scriptConverted)

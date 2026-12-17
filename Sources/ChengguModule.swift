@@ -221,7 +221,7 @@ struct ChengguView: View {
     var body: some View {
         let result = ChengguEngine.from(chart: chart)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text(ChengguEngine.disclaimer.scriptConverted)
                     .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.cinnabar)
                     .padding(12).frame(maxWidth: .infinity, alignment: .leading)
@@ -272,7 +272,7 @@ struct ChengguView: View {
                 }
                 Text("依据与金标准：四重称重表与 52 格歌诀经三源逐字核对，异文裁决见 Web app/chenggu.py 注释；金标准见 Web tools/tests/test_chenggu.py（合成四柱 10 例＋实盘 4 例逐项复算）。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle(person.name.isEmpty ? "称骨" : "称骨 · \(person.name)")

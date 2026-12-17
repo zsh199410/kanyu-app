@@ -120,7 +120,7 @@ struct AnnualReportView: View {
                 }
                 Text("口径：逐年直断原文一字不动，只聚合不改写；年度 verdict 只按 12 个流年定级计数＋大运交接＋冲提纲两标志推导；趋势与注意点仅供参考。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle(name.isEmpty ? "年度报告".scriptConverted : "年度报告 · ".scriptConverted + name)
@@ -233,7 +233,7 @@ struct AnnualArchiveView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 if let p = person {
                     Picker("范围".scriptConverted, selection: $scope) {
                         Text("仅看 ".scriptConverted + (p.name.isEmpty ? "此人" : p.name)).tag(0)

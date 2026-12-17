@@ -251,7 +251,7 @@ TrueSolarTime.correctionMinutes(clock: person.birthDate, longitude: corrLongitud
 
 var body: some View {
 ScrollView {
-VStack(alignment:.leading, spacing: 14) {
+VStack(alignment:.leading, spacing: KanyuV6.Metric.spaceM) {
 PersonQuickBar(store: PeopleStore.shared) { p in
 person = p
 chart = BaziEngine.cachedPaipan(clock: p.birthDate, gender: p.gender, longitude: p.useLongitude ? p.longitude : nil)
@@ -321,7 +321,7 @@ Text("• 星盘依据：\(item.astroFact)".scriptConverted).font(.system(size: 
 }
 }
 } else {
-VStack(spacing: 14) {
+VStack(spacing: KanyuV6.Metric.spaceM) {
 KySectionTitle(title: "黄道十二宫本命天宫图", trailing: "等宫制 (Equal House)")
 AstroWheelCanvasView(chart: astro).frame(maxWidth:.infinity, alignment:.center).padding(.vertical, 8).kyCard()
 VStack(alignment:.leading, spacing: 8) {
@@ -342,7 +342,7 @@ Divider()
 }
 }
 }
-.padding(.horizontal, 16)
+.padding(.horizontal, KanyuV6.Metric.pageInset)
 .padding(.top, 10)
 .padding(.bottom, 100)
 }

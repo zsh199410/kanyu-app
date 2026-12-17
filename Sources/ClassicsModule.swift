@@ -886,7 +886,7 @@ struct ClassicChapterView: View {
                     Divider()
                 }
                 Text("白话为本系统自己的字面疏解，与原文严格区分，不得冒充原文。".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle(book.title + " · " + chapter.no + " " + chapter.title)

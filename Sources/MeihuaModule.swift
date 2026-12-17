@@ -1079,7 +1079,7 @@ struct MeihuaView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("梅花六爻 · 时间起卦".scriptConverted)
                     .font(.title2)
                     .fontWeight(.bold)

@@ -25,7 +25,7 @@ struct SynastryView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 PersonQuickBar(store: store) { p in
                     if aId == nil { aId = p.id }
                     else if bId == nil { bId = p.id }
@@ -39,7 +39,7 @@ struct SynastryView: View {
                 }
                 Text("流程按合婚四看：双盘先各自立 → 喜用互补 → 日柱 → 配偶星；生肖合冲只作民间末位参，不入主断。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle("合盘".scriptConverted)

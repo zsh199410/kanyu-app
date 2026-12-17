@@ -218,7 +218,7 @@ struct YearByYearView: View {
                 }
                 Text("口径：逐年四查规则生成（引动分级＋岁运叠加＋干支定性），重断须 ≥2 项强引动同现；健康只给倾向、六亲生死类断语不在应用层出现。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle(name.isEmpty ? "逐年直断".scriptConverted : "逐年 · ".scriptConverted + name)
@@ -286,7 +286,7 @@ struct LifePlanView: View {
         }
 
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 // 顶部阶段与关键年筛选栏（解决 88 年超长滚动迷失痛点）
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
@@ -395,7 +395,7 @@ struct LifePlanView: View {
                 }
                 Text("口径：逐年解说为四查规则生成（引动分级 冲＞刑＞穿＞合＞破·伏吟＋岁运叠加＋干支定性），年龄按周岁计。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle(name.isEmpty ? "1–88岁全程规划".scriptConverted : "全程 · ".scriptConverted + name)
