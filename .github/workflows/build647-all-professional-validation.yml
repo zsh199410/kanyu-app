@@ -1,4 +1,4 @@
-# synthesized tree validation 2026-12-15 v50 build 667
+# synthesized tree validation 2026-12-15 v51 build 668
 name: Build 647 all professional candidate (Muse handoff, no release)
 on:
   push:
@@ -146,7 +146,7 @@ jobs:
           path = Path("build/DD/Build/Products/Release-iphoneos/Kanyu.app/Info.plist")
           with path.open("rb") as f:
               p = plistlib.load(f)
-          expected = {"CFBundleIdentifier":"com.kanyu.survey","CFBundleShortVersionString":"1.0","CFBundleVersion":"667","MinimumOSVersion":"17.0"}
+          expected = {"CFBundleIdentifier":"com.kanyu.survey","CFBundleShortVersionString":"1.0","CFBundleVersion":"668","MinimumOSVersion":"17.0"}
           for key, value in expected.items():
               print(f"{key}: {p.get(key)}")
               assert p.get(key) == value, (key, p.get(key), value)
@@ -159,15 +159,15 @@ jobs:
           rm -rf build/ipa
           mkdir -p build/ipa/Payload
           cp -R "build/DD/Build/Products/Release-iphoneos/Kanyu.app" build/ipa/Payload/
-          (cd build/ipa && zip -qry Kanyu-1.0-667-unsigned.ipa Payload)
-          python3 docs/gpt-647/verify_candidate_ipa.py build/ipa/Kanyu-1.0-667-unsigned.ipa
+          (cd build/ipa && zip -qry Kanyu-1.0-668-unsigned.ipa Payload)
+          python3 docs/gpt-647/verify_candidate_ipa.py build/ipa/Kanyu-1.0-668-unsigned.ipa
 
       - name: Upload unsigned candidate IPA (no release or tag)
         uses: actions/upload-artifact@v4
         with:
-          name: Kanyu-1.0-667-unsigned-${{ github.sha }}
+          name: Kanyu-1.0-668-unsigned-${{ github.sha }}
           path: |
-            build/ipa/Kanyu-1.0-667-unsigned.ipa
+            build/ipa/Kanyu-1.0-668-unsigned.ipa
             build/ipa/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
