@@ -25,8 +25,8 @@ final class NavigationSmokeTests: XCTestCase {
             return false
         }
         app.launch()
-        let workspaces = [("合参", "workbench"), ("八字", "bazi"), ("紫微", "ziwei"),
-                          ("奇门", "qimen"), ("堪舆", "survey"), ("合参", "workbench")]
+        let workspaces = [("首页", "workbench"), ("八字", "bazi"), ("紫微", "ziwei"),
+                          ("奇门", "qimen"), ("堪舆", "survey"), ("首页", "workbench")]
         for (title, workspace) in workspaces {
             let tab = app.tabBars.buttons[title]
             tapTabUntilSelected(tab, title)
