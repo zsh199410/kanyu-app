@@ -419,14 +419,16 @@ struct AllToolsView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 KySearchBar(text: $query, placeholder: "搜索功能或用途，如：PDF、指南针、入门")
                 KyFilterBar(options: filterOptions, selectedIndex: $selectedGroup)
                 recentSection
                 ForEach(grouped, id: \.0) { g in
                     KySectionTitle(title: g.0.rawValue, trailing: "共 \(g.1.count) 项")
-                    VStack(spacing: 10) {
-                        ForEach(g.1) { item in toolRow(item) }
+                    VStack(spacing: KanyuV6.Metric.rowGap) {
+                        ForEach(Array(g.1.enumerated()), id: \.element.id) { pair in
+                            toolRow(pair.element).kyStagger(pair.offset)
+                        }
                     }
                 }
                 if filtered.isEmpty {
@@ -448,7 +450,7 @@ struct AllToolsView: View {
         if !recents.isEmpty {
             KySectionTitle(title: "最近使用", trailing: "最近打开的人物与工具")
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
+                HStack(spacing: KanyuV6.Metric.rowGap) {
                     ForEach(recents) { entry in recentChip(entry) }
                 }
             }
@@ -460,49 +462,55 @@ struct AllToolsView: View {
         switch entry {
         case .person(let p):
             NavigationLink { PersonDetailView(person: p, store: peopleStore) } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(p.name.isEmpty ? "命" : String(p.name.prefix(1)))
-                        .font(.system(size: 13, weight: .bold, design: .serif))
+                        .font(.system(.subheadline, design: .serif).weight(.semibold))
                         .foregroundStyle(Ky.qingdai)
                     Text(p.name).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
+                .padding(.horizontal, KanyuV6.Metric.rowGap)
+                .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                 .background(Ky.card)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                            .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                            .allowsHitTesting(false))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KyPressButtonStyle())
         case .tool(let item):
             if item.id == "workbench" {
                 Button { selectedTab = 4 } label: {
                     chipLabel(item)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(KyPressButtonStyle())
             } else {
                 NavigationLink { destination(for: item) } label: {
                     chipLabel(item)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(KyPressButtonStyle())
             }
         }
     }
 
     private func chipLabel(_ item: ToolItem) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: KanyuV6.Metric.spaceS) {
             Image(systemName: item.icon)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(item.color)
             Text(item.title.scriptConverted)
                 .font(.subheadline)
                 .fontWeight(.semibold)
                 .foregroundStyle(Ky.ink)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, KanyuV6.Metric.rowGap)
+        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
         .background(Ky.card)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false))
     }
 
     @ViewBuilder
@@ -514,45 +522,52 @@ struct AllToolsView: View {
             } label: {
                 rowLabel(item)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KyPressButtonStyle())
         } else {
             NavigationLink {
                 destination(for: item)
             } label: {
                 rowLabel(item)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KyPressButtonStyle())
             .simultaneousGesture(TapGesture().onEnded { _ in AllToolsData.recordRecent(tool: item.id, ownerID: peopleStore.currentPerson?.id) })
         }
     }
 
     private func rowLabel(_ item: ToolItem) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: item.icon)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(item.color)
-                .frame(width: 36, height: 36)
+                .frame(width: 44, height: 44)
                 .background(item.color.opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title.scriptConverted)
-                    .font(.subheadline)
-                    .fontWeight(.bold)
+                    .font(KanyuV6.Typography.rowTitle)
                     .foregroundStyle(Ky.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(item.desc.scriptConverted)
-                    .font(.subheadline)
+                    .font(KanyuV6.Typography.rowDetail)
                     .foregroundStyle(Ky.sub)
+                    .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.caption)
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(Ky.sub)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, KanyuV6.Metric.spaceM)
+        .padding(.vertical, KanyuV6.Metric.rowGap)
+        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
         .background(Ky.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line.opacity(0.9), lineWidth: 0.8))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
+                    .strokeBorder(Ky.line.opacity(0.9), lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false))
+        .shadow(color: .black.opacity(0.05),
+                radius: KanyuV6.Metric.cardShadowRadius,
+                y: KanyuV6.Metric.cardShadowY)
     }
 }

@@ -45,7 +45,7 @@ struct RootTabView: View {
         .overlay(alignment: .top) {
             if let message = errorCenter.message {
                 AppErrorBanner(message: message) { errorCenter.dismiss() }
-                    .padding(.horizontal, 16).padding(.top, 8)
+                    .padding(.horizontal, KanyuV6.Metric.pageInset).padding(.top, KanyuV6.Metric.spaceS)
             }
         }
     }
@@ -57,7 +57,7 @@ struct MonthCalendarTabView: View {
     var body: some View {
         let info = AlmanacLunarCache.dayInfo(for: date)
         ScrollView {
-            LazyVStack(spacing: 14) {
+            LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 AlmanacCalendarCard(date: $date)
                 AutoModuleAIPanel(title: "干支日历", facts: ModuleAIFacts.almanac(date), rule: "所选日期 · 原生历书")
                 VStack(alignment: .leading, spacing: 10) {
@@ -71,11 +71,13 @@ struct MonthCalendarTabView: View {
                     }
                     HStack(spacing: 10) {
                         KyBadge(text: "宜", color: Ky.jade, filled: true)
-                        Text(info.dayYi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.ink).lineLimit(1)
+                        Text(info.dayYi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     HStack(spacing: 10) {
                         KyBadge(text: "忌", color: Ky.cinnabar, filled: true)
-                        Text(info.dayJi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.sub).lineLimit(1)
+                        Text(info.dayJi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.sub)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     Divider()
                     NavigationLink { AlmanacView(initialDate: date) } label: {
@@ -86,10 +88,13 @@ struct MonthCalendarTabView: View {
                             Spacer()
                             Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ky.qingdai)
                         }
-                    }.buttonStyle(.plain)
+                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
+                    }.buttonStyle(KyPressButtonStyle())
                 }.kyCard()
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -193,7 +198,7 @@ struct ZejiView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 PersonQuickBar(store: peopleStore, selectedID: zejiPerson?.id) { p in
                     zejiPersonID = p.id
                     computeMatches(for: event)
@@ -222,12 +227,17 @@ struct ZejiView: View {
                                 computeMatches(for: e)
                             } label: {
                                 Text(e)
-                                    .font(.subheadline).fontWeight(isSel ? .bold : .regular)
-                                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+                                    .font(.subheadline).fontWeight(isSel ? .semibold : .regular)
+                                    .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                                     .background(isSel ? Ky.qingdai : Ky.elevated)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .foregroundStyle(isSel ? Color.white : Ky.ink)
-                            }.buttonStyle(.plain)
+                                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                                                .strokeBorder(isSel ? Ky.qingdai : Ky.line,
+                                                              lineWidth: KanyuV6.Metric.hairline)
+                                                .allowsHitTesting(false))
+                                    .foregroundStyle(isSel ? Ky.bg : Ky.ink)
+                            }.buttonStyle(KyPressButtonStyle())
+                            .accessibilityAddTraits(isSel ? .isSelected : [])
                         }
                     }
                 }.kyCard()
@@ -244,12 +254,17 @@ struct ZejiView: View {
                         ProfessionalDateComparisonView(context: context)
                     } label: {
                         Label("专业择吉 · 对照 2–4 个候选日期", systemImage: "calendar.badge.checkmark")
-                    }.buttonStyle(.bordered)
+                    }.buttonStyle(KySecondaryButton())
                 }
 
                 if cachedMatches.isEmpty {
-                    VStack(spacing: 8) {
+                    VStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
+                            .frame(width: 44, height: 44)
+                            .background(Ky.elevated,
+                                        in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
+                                                             style: .continuous))
+                            .accessibilityHidden(true)
                         Text("近 \(horizon) 天内历书无宜「\(event)」之日".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text("可切换上方其他事项，或在黄历页翻看下月日期。".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
@@ -267,7 +282,7 @@ struct ZejiView: View {
                                 }
                                 .frame(width: 48, height: 56)
                                 .background(Ky.elevated)
-                                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
 
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack(spacing: 6) {
@@ -275,8 +290,10 @@ struct ZejiView: View {
                                         KyBadge(text: item.ganZhiZhiXing, color: Ky.gold)
                                         if item.isSpecial { KyBadge(text: "命主专属大吉日", color: Ky.cinnabar, filled: true) }
                                     }
-                                    Text(item.yiLine).font(.caption).foregroundStyle(Ky.jade).lineLimit(1)
-                                    Text(item.jiLine).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
+                                    Text(item.yiLine).font(.caption).foregroundStyle(Ky.jade)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Text(item.jiLine).font(.caption2).foregroundStyle(Ky.sub)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ky.sub)
@@ -288,7 +305,8 @@ struct ZejiView: View {
                 Text("口径说明：已按所选命主过滤冲克其日支／年支的日子；专属大吉日＝日干支生扶命主喜用神或与日支三合六合；婚嫁、入宅、开市等大事仍须结合全盘综合裁定。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -314,7 +332,7 @@ struct WealthView: View {
     private static let kuOf: [String: String] = ["木": "未", "火": "戌", "土": "辰", "金": "丑", "水": "辰"]
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 if peopleStore.people.isEmpty {
                     KyEmptyState(icon: "person.crop.circle.badge.exclamationmark", title: "尚无人物档案", message: "请先在「人物档案」或「八字排盘」中保存至少一位命主，即可在此查看专盘论财。")
                 } else {
@@ -327,7 +345,8 @@ struct WealthView: View {
                 Text("论财纪律：财星多不等于发财，原局无财亦不等于穷（须查食伤生财、禄当财看及大运补财）；须结合日主承载力与岁运引动综合看。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -408,7 +427,7 @@ struct CompareView: View {
     }
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 PersonQuickBar(store: peopleStore) { p in
                     if selected.contains(p.id) { selected.remove(p.id) }
                     else if selected.count < 4 { selected.insert(p.id) }
@@ -501,7 +520,8 @@ struct CompareView: View {
                     }
                 }
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -514,7 +534,7 @@ struct YunQiPageView: View {
     @State private var year: Int = Calendar.current.component(.year, from: Date())
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 14) {
+            LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 HStack {
                     Text("推算年份").font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
                     Spacer()
@@ -533,7 +553,8 @@ struct YunQiPageView: View {
                 Text("依据：中运出《素问·天元纪大论》，主气六步与司天在泉出《素问·六元正纪大论》《六微旨大论》体系，与 Web /api/wuyunliuqi 同口径；季度提示只讲节律，不落病名。金标准见 Web tools/tests/test_wuyunliuqi.py（12 年份＋5 人小运逐项复算）。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -646,11 +667,12 @@ struct MyView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
+                HStack(spacing: KanyuV6.Metric.spaceM) {
                     AppLogoView(size: 56)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("三术合参".scriptConverted).font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                        Text("三术合参".scriptConverted).font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text("子平五典 · 天纪斗数 · 统宗奇门 · 堪舆勘察".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.qingdai)
                         Text("全本机离线演算 · 零云端追踪".scriptConverted)
@@ -665,7 +687,7 @@ struct MyView: View {
 
                 // (2) 人物档案
                 KySectionTitle(title: "人物档案", trailing: "本机持久化存储")
-                VStack(spacing: 10) {
+                VStack(spacing: KanyuV6.Metric.rowGap) {
                     myLink("person.2.fill", "人物档案管理", "家人与命例建档 · 支持数据导入导出备份", Ky.qingdai) { PeopleView() }
                 }
 
@@ -686,14 +708,14 @@ struct MyView: View {
 
                 // (3) 我的记录：前瞻登记簿＋手相面相记录（原散落在「档案账本」组内，现立分组标题）
                 KySectionTitle(title: "我的记录", trailing: "封存与回验")
-                VStack(spacing: 10) {
+                VStack(spacing: KanyuV6.Metric.rowGap) {
                     myLink("checkmark.seal.fill", "前瞻断语登记簿", "事前封存断语 · 到期核验命中率", Ky.jade) { ForecastView() }
                     myLink("hand.raised.fill", "手相面相与测量记录", "21点几何掌型 · 三线手描 · 三停校准归档", Ky.gold) { PalmHomeView() }
                 }
 
                 // (5) 智库设置
                 KySectionTitle(title: "智库设置", trailing: "口径与条文")
-                VStack(spacing: 10) {
+                VStack(spacing: KanyuV6.Metric.rowGap) {
                     myLink("slider.horizontal.3", "排盘口径与签名证书设置", "晚子时归日 · 紫微闰月 · 侧载证书到期提醒", Ky.qingdai) { CaliberSettingsView() }
                     myLink("text.book.closed.fill", "五典与实务断语库（100条）", "类象 · 长生 · 格局 · 健康 · 合婚 · 破局调理", Ky.gold) { LibraryView() }
                     myLink("books.vertical.fill", "风水知识与解煞手册", "玄空八宅测法 · 17类形煞L1-L3分层化解", Ky.cinnabar) { ShaHandbookView() }
@@ -744,18 +766,19 @@ struct MyView: View {
 
                 // (8) 数据管理：备份恢复入口原只挂堪舆工作台，现并入个人中心
                 KySectionTitle(title: "数据管理", trailing: "备份与恢复")
-                VStack(spacing: 10) {
+                VStack(spacing: KanyuV6.Metric.rowGap) {
                     myLink("archivebox.fill", "数据备份与恢复", "人物 · 前瞻 · 手相记录 · 堪舆案件打包 ZIP · 支持 iCloud", Ky.qingdai) { BackupView() }
                 }
 
                 // (9) 关于
                 KySectionTitle(title: "关于", trailing: "版本与隐私")
-                VStack(spacing: 10) {
+                VStack(spacing: KanyuV6.Metric.rowGap) {
                     myLink("info.circle.fill", "关于三术合参", "版本号 · 构建号 · 致谢 · 隐私说明", Ky.qingdai) { AboutView() }
                 }
 
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -766,18 +789,23 @@ struct MyView: View {
         NavigationLink {
             dest()
         } label: {
-            HStack(spacing: 12) {
-                Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(color)
-                    .frame(width: 36, height: 36).background(color.opacity(0.13)).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            HStack(spacing: KanyuV6.Metric.rowGap) {
+                Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)
+                    .frame(width: 44, height: 44).background(color.opacity(0.13))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
-                    Text(sub).font(.caption2).foregroundStyle(Ky.sub)
+                    Text(title).font(KanyuV6.Typography.rowTitle).foregroundStyle(Ky.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(sub).font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub)
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Ky.sub)
             }
+            .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
             .kyCard()
-        }.buttonStyle(.plain)
+        }.buttonStyle(KyPressButtonStyle())
     }
 }
 
@@ -795,11 +823,12 @@ struct AboutView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
+                HStack(spacing: KanyuV6.Metric.spaceM) {
                     AppLogoView(size: 56)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("三术合参".scriptConverted).font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                        Text("三术合参".scriptConverted).font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(("版本 " + appVersion + "（构建 " + buildNumber + "）").scriptConverted)
                             .font(.caption).foregroundStyle(Ky.qingdai)
                         Text("子平八字 · 天纪斗数 · 统宗奇门 · 实景堪舆".scriptConverted)
@@ -820,7 +849,8 @@ struct AboutView: View {
                         .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                 }.kyCard()
             }
-            .padding(16)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)

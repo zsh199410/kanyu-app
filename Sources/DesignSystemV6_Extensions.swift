@@ -14,10 +14,12 @@ import UIKit
 // MARK: - 1. DesignSystemV6 尺寸与排版令牌 (Layout & Typography Tokens)
 
 enum KyV6 {
-    static let pageHorizontalMargin: CGFloat = 20
-    static let cardCornerSmall: CGFloat = 12
-    static let sectionSpacing: CGFloat = 15
-    static let minTapTarget: CGFloat = 44
+    // 663 UI: alias the 662 KanyuV6 tokens so home components and
+    // professional pages share one spacing/radius/target scale.
+    static let pageHorizontalMargin: CGFloat = KanyuV6.Metric.pageInset
+    static let cardCornerSmall: CGFloat = KanyuV6.Metric.innerRadius
+    static let sectionSpacing: CGFloat = KanyuV6.Metric.spaceM
+    static let minTapTarget: CGFloat = KanyuV6.Metric.minimumHitTarget
 
     /// 触感引擎（模拟机械罗盘微阻尼刻度感；与仓内内联写法同款，在调用线程执行，首击无 prepare 可能偏弱）
     static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
@@ -34,19 +36,18 @@ struct KyProfileHeader: View {
     let onTapProfile: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             AppLogoView(size: 40)
 
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text("浑天定盘 · 三术合参".scriptConverted)
-                        .font(.system(size: 17, weight: .bold, design: .serif))
-                        .foregroundStyle(Ky.ink)
-                }
+                Text("浑天定盘 · 三术合参".scriptConverted)
+                    .font(KanyuV6.Typography.sectionTitle)
+                    .foregroundStyle(Ky.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(subtitle)
-                    .font(.system(size: 11.5))
+                    .font(KanyuV6.Typography.caption)
                     .foregroundStyle(Ky.sub)
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer(minLength: 4)
@@ -58,23 +59,24 @@ struct KyProfileHeader: View {
             } label: {
                 ZStack {
                     Circle()
-                        .fill(Ky.card)
+                        .fill(Ky.elevated)
                         .frame(width: 40, height: 40)
-                        .overlay(Circle().stroke(Ky.gold.opacity(0.45), lineWidth: 1))
+                        .overlay(Circle().strokeBorder(Ky.gold.opacity(0.45),
+                                                       lineWidth: KanyuV6.Metric.hairline))
                     if activePersonName.isEmpty {
                         Image(systemName: "person.crop.circle")
-                            .font(.system(size: 18, weight: .semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Ky.qingdai)
                     } else {
                         Text(String(activePersonName.prefix(1)))
-                            .font(.system(size: 15, weight: .bold, design: .serif))
+                            .font(.system(.headline, design: .serif).weight(.semibold))
                             .foregroundStyle(Ky.qingdai)
                     }
                 }
                 .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KyPressButtonStyle())
             .accessibilityLabel("个人中心与全局设置")
         }
     }
@@ -96,40 +98,41 @@ struct KyPersonSwitcher: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             if let p = person {
-                HStack(alignment: .center, spacing: 12) {
+                HStack(alignment: .center, spacing: KanyuV6.Metric.rowGap) {
                     // 命主五行徽章头像
                     Button(action: onOpenDetail) {
                         ZStack {
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)
                                 .fill(elementTint.opacity(0.14))
-                                .frame(width: 50, height: 50)
+                                .frame(width: 52, height: 52)
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                        .stroke(elementTint.opacity(0.45), lineWidth: 1)
+                                    RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)
+                                        .strokeBorder(elementTint.opacity(0.45),
+                                                      lineWidth: KanyuV6.Metric.hairline)
                                 )
                             Text(String(p.name.prefix(1)))
-                                .font(.system(size: 21, weight: .bold, design: .serif))
+                                .font(.system(.title3, design: .serif).weight(.semibold))
                                 .foregroundStyle(elementTint)
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(KyPressButtonStyle())
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(p.name.isEmpty ? "未命名" : p.name)
-                            .font(.headline.weight(.bold))
+                            .font(.system(.headline, design: .serif).weight(.semibold))
                             .foregroundStyle(Ky.ink)
-                            .lineLimit(1)
-                            .truncationMode(.tail)
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.isHeader)
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 5) { personBadges(p) }
                             VStack(alignment: .leading, spacing: 4) { personBadges(p) }
                         }
                         Text(baziSummary.scriptConverted)
-                            .font(KyV2.tabular(12.5, weight: .medium))
+                            .font(KanyuV6.Typography.caption)
                             .foregroundStyle(Ky.sub)
+                            .lineSpacing(2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -147,8 +150,11 @@ struct KyPersonSwitcher: View {
                                 .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
                                 .background(Ky.elevated)
                                 .clipShape(Circle())
+                                .overlay(Circle().strokeBorder(Ky.line,
+                                                               lineWidth: KanyuV6.Metric.hairline)
+                                            .allowsHitTesting(false))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(KyPressButtonStyle())
                         .accessibilityLabel("切换命主")
                         Button {
                             KyV6.impact(.light)
@@ -160,37 +166,37 @@ struct KyPersonSwitcher: View {
                                 .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
                                 .background(Ky.elevated)
                                 .clipShape(Circle())
+                                .overlay(Circle().strokeBorder(Ky.line,
+                                                               lineWidth: KanyuV6.Metric.hairline)
+                                            .allowsHitTesting(false))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(KyPressButtonStyle())
                         .accessibilityLabel("快速新建档案")
                     }
                 }
             } else {
                 // 空档案引导态
-                HStack(spacing: 12) {
+                HStack(spacing: KanyuV6.Metric.rowGap) {
                     Image(systemName: "person.badge.plus")
-                        .font(.system(size: 24))
+                        .font(.title3.weight(.medium))
                         .foregroundStyle(Ky.qingdai)
                         .frame(width: 48, height: 48)
                         .background(Ky.elevated)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    VStack(alignment: .leading, spacing: 3) {
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text("尚未建立命主档案")
-                            .font(.system(size: 16, weight: .bold, design: .serif))
+                            .font(KanyuV6.Typography.sectionTitle)
                             .foregroundStyle(Ky.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text("建档后，八字、紫微、合参及个人择吉将自动联动".scriptConverted)
-                            .font(.system(size: 12))
+                            .font(KanyuV6.Typography.caption)
                             .foregroundStyle(Ky.sub)
+                            .lineSpacing(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
                     Button(action: onNewPerson) { Text("立即建档".scriptConverted) }
-                        .font(.system(size: 12.5, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Ky.qingdai)
-                        .clipShape(Capsule())
-                        .buttonStyle(.plain)
+                        .buttonStyle(KySecondaryButton())
                 }
             }
         }
@@ -227,14 +233,16 @@ struct KyHomeSection<Content: View>: View {
                 KySectionTitle(title: title, trailing: onTrailingTap == nil ? trailing : "")
                 if let action = onTrailingTap, !trailing.isEmpty {
                     Button(action: action) {
-                        HStack(spacing: 3) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Text(trailing)
                             Image(systemName: "chevron.right")
                         }
-                        .font(.system(size: 12, weight: .medium))
+                        .font(KanyuV6.Typography.caption.weight(.medium))
                         .foregroundStyle(Ky.qingdai)
+                        .frame(minHeight: KyV6.minTapTarget)
+                        .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(KyPressButtonStyle())
                 }
             }
             content()
@@ -249,20 +257,22 @@ struct KyMetricCard: View {
     var tint: Color = Ky.qingdai
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 Text(label)
-                    .font(.system(size: 12, weight: .medium))
+                    .font(KanyuV6.Typography.caption.weight(.medium))
                     .foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 if !badgeText.isEmpty {
                     KyBadge(text: badgeText, color: tint)
                 }
             }
             Text(value)
-                .font(.system(size: 15, weight: .bold, design: .serif))
+                .font(.system(.headline, design: .serif).weight(.semibold))
                 .foregroundStyle(Ky.ink)
-                .lineLimit(1)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .kySubCard()
     }
@@ -298,40 +308,43 @@ struct KyTimeline: View {
                             HStack(spacing: 3) {
                                 Text(item.topText)
                                     .font(KyV2.tabular(11, weight: .medium))
-                                    .foregroundStyle(isSel ? .white.opacity(0.9) : Ky.sub)
+                                    .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)
                                 if item.isCurrent {
                                     Text("当运".scriptConverted)
                                         .font(.system(size: 9, weight: .bold))
                                         .padding(.horizontal, 4)
                                         .padding(.vertical, 1)
-                                        .background(isSel ? Color.white.opacity(0.25) : Ky.cinnabar.opacity(0.15))
-                                        .foregroundStyle(isSel ? .white : Ky.cinnabar)
+                                        .background(isSel ? Ky.bg.opacity(0.25) : Ky.cinnabar.opacity(0.15))
+                                        .foregroundStyle(isSel ? Ky.bg : Ky.cinnabar)
                                         .clipShape(RoundedRectangle(cornerRadius: 4))
                                 }
                             }
                             Text(item.mainText)
-                                .font(.system(size: 17, weight: .bold, design: .serif))
-                                .foregroundStyle(isSel ? .white : Ky.ink)
+                                .font(.system(.headline, design: .serif).weight(.semibold))
+                                .foregroundStyle(isSel ? Ky.bg : Ky.ink)
                             HStack(spacing: 3) {
                                 Text(item.subText)
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(isSel ? .white.opacity(0.9) : Ky.sub)
+                                    .font(KanyuV6.Typography.footnote)
+                                    .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)
                                 if let fav = item.isFavorable {
                                     Text(fav ? "✓" : "×")
-                                        .font(.system(size: 10, weight: .bold))
-                                        .foregroundStyle(isSel ? .white : (fav ? Ky.cinnabar : Ky.sub))
+                                        .font(KanyuV6.Typography.footnote.weight(.bold))
+                                        .foregroundStyle(isSel ? Ky.bg : (fav ? Ky.cinnabar : Ky.sub))
                                 }
                             }
                         }
-                        .frame(width: 72, height: 68)
+                        .frame(minWidth: 72, minHeight: 68)
+                        .padding(.horizontal, KanyuV6.Metric.spaceS)
+                        .padding(.vertical, KanyuV6.Metric.spaceS)
                         .background(isSel ? Ky.qingdai : Ky.card)
                         .clipShape(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)
-                                .stroke(item.isCurrent && !isSel ? Ky.cinnabar.opacity(0.6) : Ky.line, lineWidth: item.isCurrent ? 1.2 : 0.7)
+                                .strokeBorder(item.isCurrent && !isSel ? Ky.cinnabar.opacity(0.6) : Ky.line,
+                                          lineWidth: item.isCurrent ? 1.2 : KanyuV6.Metric.hairline)
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(KyPressButtonStyle())
                 }
             }
             .padding(.vertical, 2)
@@ -344,15 +357,15 @@ struct KyChartLegend: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 ForEach(items.indices, id: \.self) { idx in
                     let it = items[idx]
-                    HStack(spacing: 4) {
+                    HStack(spacing: KanyuV6.Metric.spaceXS) {
                         Circle()
                             .fill(it.color)
                             .frame(width: 7, height: 7)
                         Text("\(it.symbol)\(it.name)")
-                            .font(.system(size: 11.5, weight: .medium))
+                            .font(KanyuV6.Typography.caption.weight(.medium))
                             .foregroundStyle(Ky.ink)
                         if !it.valueText.isEmpty {
                             Text(it.valueText)
@@ -374,12 +387,13 @@ struct KySearchBar: View {
     var onSubmit: (() -> Void)? = nil
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: KanyuV6.Metric.spaceS) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 14, weight: .medium))
+                .font(.body.weight(.medium))
                 .foregroundStyle(Ky.sub)
+                .accessibilityHidden(true)
             TextField(placeholder, text: $text)
-                .font(.system(size: 14))
+                .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.ink)
                 .textInputAutocapitalization(.never)
                 .disableAutocorrection(true)
@@ -389,17 +403,23 @@ struct KySearchBar: View {
                     text = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 14))
+                        .font(.body)
                         .foregroundStyle(Ky.sub)
+                        .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
+                        .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(KyPressButtonStyle())
                 .accessibilityLabel("清除搜索")
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 14)
+        .padding(.leading, KanyuV6.Metric.spaceM)
+        .padding(.trailing, KanyuV6.Metric.spaceXS)
+        .frame(minHeight: KanyuV6.Metric.buttonHeight)
         .background(Ky.elevated)
         .clipShape(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)
+                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false))
     }
 }
 
@@ -409,7 +429,7 @@ struct KyFilterBar: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(options.indices, id: \.self) { idx in
                     let active = selectedIndex == idx
                     let item = options[idx]
@@ -419,23 +439,26 @@ struct KyFilterBar: View {
                             selectedIndex = idx
                         }
                     } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Text(item.title)
                             if let c = item.count {
                                 Text("\(c)")
-                                    .font(KyV2.tabular(11, weight: .bold))
+                                    .font(.footnote.monospacedDigit().weight(.bold))
                                     .opacity(0.85)
                             }
                         }
-                        .font(.system(size: 12.5, weight: active ? .bold : .medium))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
+                        .font(.subheadline.weight(active ? .semibold : .medium))
+                        .padding(.horizontal, KanyuV6.Metric.spaceM)
                         .frame(minHeight: KyV6.minTapTarget)
                         .background(active ? Ky.qingdai : Ky.elevated)
-                        .foregroundStyle(active ? Color.white : Ky.ink)
+                        .foregroundStyle(active ? Ky.bg : Ky.ink)
                         .clipShape(Capsule())
+                        .overlay(Capsule().strokeBorder(active ? Ky.qingdai : Ky.line,
+                                                        lineWidth: KanyuV6.Metric.hairline)
+                                    .allowsHitTesting(false))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(KyPressButtonStyle())
+                    .accessibilityAddTraits(active ? .isSelected : [])
                 }
             }
         }
@@ -450,33 +473,34 @@ struct KyEmptyState: View {
     var action: (() -> Void)? = nil
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: icon)
-                .font(.system(size: 28, weight: .medium))
+                .font(.title2.weight(.medium))
                 .foregroundStyle(Ky.gold)
-                .padding(.bottom, 2)
+                .frame(width: 44, height: 44)
+                .background(Ky.elevated,
+                            in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
+                                                 style: .continuous))
+                .accessibilityHidden(true)
             Text(title.scriptConverted)
-                .font(.system(size: 15, weight: .bold, design: .serif))
+                .font(KanyuV6.Typography.rowTitle)
                 .foregroundStyle(Ky.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Text(message.scriptConverted)
-                .font(.system(size: 12.5))
+                .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.sub)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 16)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
             if let btn = actionTitle, let act = action {
                 Button(action: act) { Text(btn.scriptConverted) }
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(Ky.qingdai)
-                    .clipShape(Capsule())
-                    .buttonStyle(.plain)
-                    .padding(.top, 4)
+                    .buttonStyle(KySecondaryButton())
+                    .padding(.top, KanyuV6.Metric.spaceXS)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .padding(.vertical, KanyuV6.Metric.sectionGap)
         .kyCard()
     }
 }
@@ -485,15 +509,16 @@ struct KyLoadingState: View {
     var title: String = "正在推演盘面与核对典籍…"
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             ProgressView()
                 .tint(Ky.qingdai)
             Text(title.scriptConverted)
-                .font(.system(size: 13, weight: .medium))
+                .font(KanyuV6.Typography.rowDetail.weight(.medium))
                 .foregroundStyle(Ky.sub)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 18)
+        .padding(.vertical, KanyuV6.Metric.spaceM)
         .kyCard()
     }
 }
@@ -516,30 +541,32 @@ struct KySettingsRow: View {
             Button(action: tap) {
                 rowBody
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KyPressButtonStyle())
         } else {
             rowBody
         }
     }
 
     private var rowBody: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(tint)
-                .frame(width: 36, height: 36)
+                .frame(width: 44, height: 44)
                 .background(tint.opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title.scriptConverted)
-                    .font(.system(size: 14.5, weight: .semibold))
+                    .font(KanyuV6.Typography.rowTitle)
                     .foregroundStyle(Ky.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 if !subtitle.isEmpty {
                     Text(subtitle.scriptConverted)
-                        .font(.system(size: 11.5))
+                        .font(KanyuV6.Typography.caption)
                         .foregroundStyle(Ky.sub)
-                        .lineLimit(1)
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
@@ -547,15 +574,17 @@ struct KySettingsRow: View {
 
             if !trailingText.isEmpty {
                 Text(trailingText)
-                    .font(.system(size: 12, weight: .medium))
+                    .font(KanyuV6.Typography.caption.weight(.medium))
                     .foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if onTap != nil {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(Ky.sub)
             }
         }
+        .padding(.vertical, KanyuV6.Metric.spaceXS)
         .frame(minHeight: KyV6.minTapTarget)
         .contentShape(Rectangle())
     }
@@ -576,15 +605,18 @@ struct KyBottomSheet<Content: View>: View {
         NavigationStack {
             ScrollView {
                 content()
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .padding(.horizontal, KanyuV6.Metric.pageInset)
+                    .padding(.vertical, KanyuV6.Metric.spaceM)
             }
             .background(Ky.bg)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }.foregroundStyle(Ky.qingdai)
+                    Button("完成") { dismiss() }
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Ky.qingdai)
+                        .frame(minHeight: KyV6.minTapTarget)
                 }
             }
         }

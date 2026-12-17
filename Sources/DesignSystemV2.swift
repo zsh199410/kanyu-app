@@ -46,6 +46,13 @@ enum KyV2 {
         color(forChar: ch).opacity(0.11)
     }
 
+    /// 663 UI: press feedback scale (pure). Reduce Motion = no shrink.
+    static func pressScale(reduceMotion: Bool) -> CGFloat {
+        reduceMotion ? 1 : KanyuV6.Metric.pressScale
+    }
+    /// 663 UI: badge horizontal padding, shared with KanyuV6Badge.
+    static let badgeHorizontalPadding: CGFloat = 10
+
     /// 十神简称（用于紧凑盘面标签）
     static func shiShenShort(_ ss: String) -> String {
         switch ss {
@@ -73,11 +80,15 @@ struct KyBadge: View {
     var filled: Bool = false
     var body: some View {
         Text(text.scriptConverted)
-            .font(.caption2).fontWeight(.semibold)
-            .padding(.horizontal, 8).padding(.vertical, 3.5)
+            .font(KanyuV6.Typography.badge)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, 5)
             .background(filled ? color : color.opacity(0.13))
             .foregroundStyle(filled ? KanyuV6.readableForeground(on: color, scheme: badgeScheme) : color)
             .clipShape(Capsule())
+            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.35),
+                                            lineWidth: KanyuV6.Metric.hairline)
+                        .allowsHitTesting(false))
     }
 }
 
@@ -260,30 +271,28 @@ struct EvidenceChainView: View {
     }
 }
 
-// MARK: - iOS 27 宋式章节眉题（强制单行不折行，左青黛圆角柱＋衬线标题＋发丝线＋右胶囊注）
+// MARK: - 宋式章节眉题（左青黛圆角柱＋衬线标题＋发丝线＋右注；663 起大字号换行不截断）
 struct KySectionTitle: View {
     let title: String
     var trailing: String = ""
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: KanyuV6.Metric.spaceS) {
             Capsule()
                 .fill(Ky.qingdai)
-                .frame(width: 4, height: 15)
+                .frame(width: 4, height: 16)
             Text(title.scriptConverted)
-                .font(.system(size: 16, weight: .bold, design: .serif))
+                .font(KanyuV6.Typography.sectionTitle)
                 .foregroundStyle(Ky.ink)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
             Rectangle()
                 .fill(Ky.line.opacity(0.85))
-                .frame(height: 0.8)
+                .frame(height: KanyuV6.Metric.hairline)
             if !trailing.isEmpty {
                 Text(trailing.scriptConverted)
-                    .font(.caption2)
-                    .fontWeight(.medium)
+                    .font(KanyuV6.Typography.caption)
                     .foregroundStyle(Ky.sub)
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -309,17 +318,19 @@ struct KyWorkspaceHeading: View {
     let icon: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Label(title.scriptConverted, systemImage: icon)
-                .font(.system(.title2, design: .serif).weight(.bold))
+                .font(.system(.title2, design: .serif).weight(.semibold))
                 .foregroundStyle(Ky.ink)
+                .fixedSize(horizontal: false, vertical: true)
             Text(detail.scriptConverted)
-                .font(.subheadline)
+                .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.sub)
+                .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 8)
+        .padding(.vertical, KanyuV6.Metric.spaceS)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
     }
@@ -331,15 +342,37 @@ extension View {
         KanyuV6Card { self }
     }
 
-    /// 浅染内嵌卡（用于卡片内部二级同心圆角区块，12pt continuous）
+    /// 浅染内嵌卡（卡片内部二级区块：elevated 三级面＋内圆角令牌＋发丝描边）
     func kySubCard() -> some View {
-        self.padding(11)
+        self.padding(KanyuV6.Metric.rowGap)
             .background(Ky.elevated)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(Ky.line.opacity(0.65), lineWidth: 0.6)
+                RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                    .strokeBorder(Ky.line.opacity(0.65), lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false)
             )
+    }
+}
+
+// MARK: - 663 UI 按钮桥接（662 三级按钮进主界面；与 KyPrimaryButton 同层）
+
+/// 次要动作：elevated 面＋发丝描边（662 KanyuV6SecondaryButton）。
+typealias KySecondaryButton = KanyuV6SecondaryButton
+/// 三级动作：纯文字，仍 44pt 触控区（662 KanyuV6GhostButton）。
+typealias KyGhostButton = KanyuV6GhostButton
+
+/// 整行/整卡点按反馈：0.97 缩放＋settle 弹簧，Reduce Motion 无缩放。
+/// 替代 .plain 的无反馈点按（导航行、工具行、筛选胶囊）。
+struct KyPressButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed
+                         ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)
+            .opacity(configuration.isPressed ? 0.92 : 1)
+            .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
+                       value: configuration.isPressed)
     }
 }
 
