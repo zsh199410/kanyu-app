@@ -1146,7 +1146,7 @@ struct QimenHomeView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                KyWorkspaceHeading(title: "时间与九宫", detail: "确认起局时间和定局法，再点选宫位查看详情。", icon: "circle.grid.3x3")
+                QimenXuanHeader(chart: cachedChart, name: qmPersonName)
                     .accessibilityIdentifier("workspace.qimen")
                 PersonQuickBar(store: PeopleStore.shared) { p in
                     date = p.birthDate
@@ -1230,20 +1230,30 @@ struct QimenHomeView: View {
                     }
                 }.kyCard()
                 if let ch = cachedChart {
+                    ScrollViewReader { proxy in
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
+                    QimenXuanOverview(chart: ch, onJump: { id in
+                        withAnimation(KyMotion.toggle) { proxy.scrollTo(id, anchor: .top) }
+                    }, onSelectPalace: { p in
+                        selectedPalaceStored = p
+                        showPalaceSheet = true
+                    })
                     infoCard(ch)
-                    boardCard(ch)
+                    boardCard(ch).id("qimen.board")
                         .kyBottomSheet(isPresented: $showPalaceSheet, title: palaceSheetTitle) {
                             palaceSheetContent(ch)
                         }
                     layersCard(ch)
                     changshengCard(ch)
                     if let rj = rijiaChart { rijiaCard(rj) }
-                    patternCard(ch)
-                    AutoModuleAIPanel(title: "奇门", facts: ModuleAIFacts.qimen(ch), rule: "当前时家盘 · " + dingju + " · " + jigong.name + " · " + (angan ? "布暗干" : "不布暗干") + " · " + (solar ? "真太阳时" : "北京时间"))
-                    yongShenCard()
+                    patternCard(ch).id("qimen.pattern")
+                    AutoModuleAIPanel(title: "奇门", facts: ModuleAIFacts.qimen(ch), rule: "当前时家盘 · " + dingju + " · " + jigong.name + " · " + (angan ? "布暗干" : "不布暗干") + " · " + (solar ? "真太阳时" : "北京时间")).id("qimen.ai")
+                    yongShenCard().id("qimen.yongshen")
                     glossaryCard()
                     NavigationLink("奇门案例库（8 条已验）") { QimenCasesView() }
                         .font(.callout).foregroundStyle(Ky.qingdai)
+                    }
+                    }
                 } else {
                     Text("未能起局：节气或干支不在口径表内，请换个时间再试。".scriptConverted)
                         .font(.callout).foregroundStyle(Ky.cinnabar)

@@ -434,5 +434,17 @@ extension KanyuV6 {
         static let ziweiTabCount = 4
         /// 盘式数：本命盘/大限/流年/流月
         static let ziweiModeCount = 4
+        // 奇门页（672 第四批，参考图 04-qimen，恒棕）
+        static let qimenDeep = Color.kyDyn(0x3A2415, 0x241608)   // 深棕面
+        static let qimenBrown = Color.kyDyn(0x6B4226, 0xC08A5A)  // 棕金
+        static let qimenGold = Color.kyDyn(0xC9A227, 0xE3C566)   // 鎏金
+        static let qimenCream = Color.kyDyn(0xF5EDD8, 0xF5EDD8)  // 棕底米白字（双外观同值）
+        static let qimenHeroHeight: CGFloat = 150
+        /// 页签数：排盘/格局分析/用神分析/实战应用
+        static let qimenTabCount = 4
+        /// 多维解读行数：事业/财运/感情/健康/出行
+        static let qimenMultiCount = 5
+        /// 实战工作台卡数：择吉应期/方位布局/谋事策略
+        static let qimenWorkCount = 3
     }
 }
