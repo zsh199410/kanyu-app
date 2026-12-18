@@ -236,7 +236,7 @@ struct ZiweiHomeView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                ZiweiXuanHeader(chart: (chart != nil && !isStale) ? chart : nil, name: name)
+                KyWorkspaceHeading(title: "十二宫与四化", detail: "核对生辰与排盘口径，从命宫读起，再看大限和流年。", icon: "moon.stars")
                     .accessibilityIdentifier("workspace.ziwei")
                 if chart != nil && inputCollapsed && !isStale {
                     collapsedInputBar
@@ -244,17 +244,10 @@ struct ZiweiHomeView: View {
                     inputCard
                 }
                 if let ch = chart, !isStale {
-                    ScrollViewReader { proxy in
-                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                    ZiweiXuanOverview(chart: ch, name: name, onJump: { id in
-                        withAnimation(KyMotion.toggle) { proxy.scrollTo(id, anchor: .top) }
-                    }).id("ziwei.wheel")
-                    ZiweiBoardView(chart: ch, name: name).id("ziwei.board")
-                    ZiweiYearView(chart: ch).id("ziwei.year")
-                    ZiweiReadingView(chart: ch).id("ziwei.reading")
-                    AutoModuleAIPanel(title: "紫微", facts: ModuleAIFacts.ziwei(ch), rule: "当前十二宫 · 原始星曜与四化").id("ziwei.ai")
-                    }
-                    }
+                    ZiweiBoardView(chart: ch, name: name)
+                    ZiweiYearView(chart: ch)
+                    ZiweiReadingView(chart: ch)
+                    AutoModuleAIPanel(title: "紫微", facts: ModuleAIFacts.ziwei(ch), rule: "当前十二宫 · 原始星曜与四化")
                     NavigationLink { ZiweiPosterSheetView(chart: ch, name: name) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "photo.artframe")

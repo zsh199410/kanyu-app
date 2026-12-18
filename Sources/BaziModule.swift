@@ -481,7 +481,7 @@ struct BaziHomeView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                    BaziXuanHeader()
+                    KyWorkspaceHeading(title: "四柱与岁运", detail: "选用人物档案或录入生辰，再查看四柱、十神和大运。", icon: "tablecells")
                         .accessibilityIdentifier("workspace.bazi")
                     if chart != nil && inputCollapsed && !isStale {
                     collapsedInputBar
@@ -722,23 +722,15 @@ struct BaziResultView: View {
     @State private var pulse = false  // 呼吸高光相位
 
     var body: some View {
-        ScrollViewReader { proxy in
-        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-            BaziXuanOverview(chart: chart, proMode: $proMode, onJump: { id in
-                withAnimation(KyMotion.toggle) { proxy.scrollTo(id, anchor: .top) }
-            })
+        VStack(alignment: .leading, spacing: 14) {
             plateCard.id("bazi.plateCard")
-            BaziXuanWuxing(chart: chart).id("bazi.wuxing")
-            BaziXuanStrength(chart: chart)
-            BaziXuanDayunStrip(chart: chart, selectedDayun: $selectedDayun).id("bazi.dayun")
-            yucedanSummaryCard.id("bazi.summary")
+            yucedanSummaryCard
             CrossCheckCard(bazi: chart, ziwei: ZiweiEngine.cachedChart(clock: chart.birthDate, gender: chart.gender, longitude: chart.longitude))
             deepDiveGrid
+            wuxingCard
             timeCard
             shichenCard()
             infoCard
-            BaziXuanBottomButtons(chart: chart, name: name, verificationOwnerID: verificationOwnerID)
-        }
         }
         .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar) }
         .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView }
