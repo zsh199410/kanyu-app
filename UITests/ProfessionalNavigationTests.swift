@@ -90,7 +90,7 @@ final class ProfessionalNavigationTests: XCTestCase {
             return false
         }
         app.launch()
-        let tab = app.tabBars.buttons["首页"]
+        let tab = app.tabBars.buttons["合参"]
         XCTAssertTrue(tab.waitForExistence(timeout: 60))
         // 659：谓词等待 + 未选中重试点击，单次 tap 被吞不再整测超时。
         for _ in 0..<3 where !tab.isSelected {
