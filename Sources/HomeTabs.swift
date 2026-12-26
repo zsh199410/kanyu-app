@@ -437,8 +437,7 @@ struct CompareView: View {
                 Text("在档案里勾选 2–4 位命主并排比盘；日主或日柱相同的会高亮标出。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
                 if peopleStore.people.isEmpty {
-                    Text("还没有人物档案——先到「人物档案」建人，再回来对比。".scriptConverted)
-                        .font(.callout).foregroundStyle(Ky.sub).padding(.top, KanyuV6.Metric.rowGap)
+                    KyEmptyState(icon: "person.2", title: "还没有人物档案", message: "先到「人物档案」建人，再回来对比。")
                 } else {
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS), GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS)], spacing: KanyuV6.Metric.spaceS) {
                         ForEach(peopleStore.people) { p in

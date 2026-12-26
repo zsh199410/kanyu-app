@@ -465,6 +465,7 @@ struct AskView: View {
     @State private var input = LocalFactInput()
     @StateObject private var qwen = QwenModelState.shared
     @AppStorage("kanyu.localai.useQwen") private var useQwen = false
+    @FocusState private var fieldFocused: Bool
 
     private var selection: Binding<UUID?> {
         Binding(get: { controller.selectedID }, set: { id in
@@ -503,6 +504,7 @@ struct AskView: View {
                     .pickerStyle(.menu)
                     if input.scope.usesYear {
                         TextField("公历年份（1900–2100）", text: $input.year).keyboardType(.numberPad)
+                            .focused($fieldFocused)
                         Text("年度传统分类，人物仅作为记录归属。").font(.caption).foregroundStyle(Ky.sub)
                     }
                     if input.scope.usesEventTime {
@@ -516,10 +518,12 @@ struct AskView: View {
                     if input.scope == .astro || input.scope == .meihua || (input.scope == .qimen && input.qimenCorrectTime) {
                         TextField("明确输入经度（东正西负）", text: $input.longitude)
                             .keyboardType(.numbersAndPunctuation)
+                            .focused($fieldFocused)
                     }
                     if input.scope == .astro {
                         TextField("明确输入纬度（北正南负）", text: $input.latitude)
                             .keyboardType(.numbersAndPunctuation)
+                            .focused($fieldFocused)
                         Text("沿用原星命近似算法，明确输入经纬度，不使用地点默认值。").font(.caption).foregroundStyle(Ky.sub)
                     }
                 }
@@ -530,6 +534,7 @@ struct AskView: View {
                     .font(.caption).foregroundStyle(Ky.sub)
                 TextField("例如：四柱与日主是什么", text: $controller.question)
                     .textFieldStyle(.roundedBorder)
+                    .focused($fieldFocused)
                     .disabled(controller.busy)
                 HStack {
                     Button {
@@ -548,7 +553,12 @@ struct AskView: View {
                     }
                 }
                 if controller.busy { KyLoadingState(title: "正在处理本机盘面…") }
-                if !controller.notice.isEmpty { Text(controller.notice).font(.callout).foregroundStyle(Ky.sub) }
+                if !controller.notice.isEmpty {
+                    Text(controller.notice)
+                        .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let record = controller.result { recordCard(record) }
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
@@ -579,6 +589,13 @@ struct AskView: View {
         .background(Ky.bg)
         .navigationTitle("本地智能问答")
         .navigationBarTitleDisplayMode(.inline)
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("完成".scriptConverted) { fieldFocused = false }
+            }
+        }
         .onAppear { controller.reconcile(peopleStore.people) }
         .task { await qwen.refresh() }
         .onChange(of: useQwen) { _, _ in controller.inputsChanged() }
@@ -594,7 +611,10 @@ struct AskView: View {
             Text(r.rule).font(.caption).foregroundStyle(Ky.sub)
             Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub)
             if r.facts.isEmpty {
-                Text("盘上无据：当前试点未匹配可展示的字段。").foregroundStyle(Ky.sub)
+                Text("盘上无据：当前试点未匹配可展示的字段。")
+                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             ForEach(r.facts) { f in
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {

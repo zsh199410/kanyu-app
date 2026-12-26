@@ -1091,6 +1091,7 @@ struct QimenHomeView: View {
     @State private var angan = true
     @State private var solar = false
     @State private var longitude = 107.8
+    @FocusState private var fieldFocused: Bool
     @State private var showRijia = false
     @State private var rijiaChart: QimenEngine.RijiaChart? = nil
     // P2：九宫盘宫位点击详情弹层
@@ -1165,7 +1166,7 @@ struct QimenHomeView: View {
                         .accessibilityLabel("起局时间".scriptConverted)
                         .datePickerStyle(.compact)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
-                    ScrollView(.horizontal) {
+                    ScrollView(.horizontal, showsIndicators: false) {
                       HStack(spacing: 8) {
                         Button("上一时辰".scriptConverted) { date = date.addingTimeInterval(-7200) }
                             .font(.subheadline).foregroundStyle(Ky.qingdai)
@@ -1207,6 +1208,7 @@ struct QimenHomeView: View {
                             Text("经度".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                             TextField("经度", value: $longitude, format: .number)
                                 .keyboardType(.decimalPad)
+                                .focused($fieldFocused)
                                 .disabled(!solar)
                                 .textFieldStyle(.roundedBorder)
                             Text("°（默认 107.8 梁平）".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -1247,7 +1249,9 @@ struct QimenHomeView: View {
                         .font(.callout).foregroundStyle(Ky.qingdai)
                 } else {
                     Text("未能起局：节气或干支不在口径表内，请换个时间再试。".scriptConverted)
-                        .font(.callout).foregroundStyle(Ky.cinnabar)
+                        .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.cinnabar)
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
                         .onAppear { AppErrorCenter.shared.report("奇门起局失败：当前时间不在定局口径表内，请换个时间再试。") }
                 }
                 Text("仅供娱乐与决策参考，不作最终决定；大事仍须结合实际情况与专业意见定。".scriptConverted)
@@ -1256,6 +1260,13 @@ struct QimenHomeView: View {
         }
         .background(Ky.bg)
         .navigationTitle("奇门遁甲".scriptConverted).navigationBarTitleDisplayMode(.inline)
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("完成".scriptConverted) { fieldFocused = false }
+            }
+        }
         .toolbarBackground(Ky.bg, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .onAppear { recompute() }

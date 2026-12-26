@@ -215,9 +215,10 @@ struct PeopleView: View {
     var body: some View {
         List {
             if store.people.isEmpty {
-                Text("还没有人物。把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。".scriptConverted)
-                    .font(.callout).foregroundStyle(Ky.sub)
-                    .fixedSize(horizontal: false, vertical: true)
+                KyEmptyState(icon: "person.crop.circle.badge.plus", title: "还没有人物", message: "把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。")
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: KanyuV6.Metric.spaceS, leading: KanyuV6.Metric.pageInset, bottom: KanyuV6.Metric.spaceS, trailing: KanyuV6.Metric.pageInset))
             }
             if !importNote.isEmpty {
                 Text(importNote.scriptConverted).font(.caption).foregroundStyle(Ky.jade)
@@ -345,6 +346,7 @@ struct PersonFormView: View {
                 }
             }
             .navigationTitle(isNew ? "新建人物".scriptConverted : "编辑人物".scriptConverted)
+        .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .scrollContentBackground(.hidden)
             .background(Ky.bg)

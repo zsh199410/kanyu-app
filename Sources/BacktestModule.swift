@@ -271,7 +271,8 @@ struct BacktestView: View {
             }
             if forecasts.total == 0 {
                 Text("本作用域暂无前瞻登记。".scriptConverted)
-                    .font(.callout).foregroundStyle(Ky.sub)
+                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 HStack(spacing: KanyuV6.Metric.spaceM) {
@@ -321,7 +322,8 @@ struct BacktestView: View {
             KySectionTitle(title: "前瞻 · 按年份".scriptConverted, trailing: "共 \(rows.count) 组")
             if rows.isEmpty {
                 Text("暂无按年份分组。".scriptConverted)
-                    .font(.callout).foregroundStyle(Ky.sub)
+                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(rows) { row in
@@ -341,7 +343,8 @@ struct BacktestView: View {
             KySectionTitle(title: "前瞻 · 按人物".scriptConverted, trailing: "共 \(rows.count) 组")
             if rows.isEmpty {
                 Text("暂无按人物分组。".scriptConverted)
-                    .font(.callout).foregroundStyle(Ky.sub)
+                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(rows) { row in

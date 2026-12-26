@@ -544,6 +544,7 @@ struct BaziHomeView: View {
             }
             .background(Ky.bg)
             .navigationTitle("八字排盘".scriptConverted)
+        .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Ky.bg, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -814,7 +815,9 @@ struct BaziResultView: View {
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
             } else if selectedPillar != nil || yunSource != nil {
                 Text("本柱与他柱暂无五合、六合、三合、冲、刑、穿牵动。".scriptConverted)
-                    .font(.caption2).foregroundStyle(Ky.sub)
+                    .font(.caption).foregroundStyle(Ky.sub)
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -1421,7 +1424,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                            enabled: [true, true, true, true, false], selection: $timeLevel)
             if chart.dayunGanZhi.isEmpty {
                 Text("暂无大运资料，请核对人物档案。".scriptConverted)
-                    .font(.body).foregroundStyle(Ky.sub)
+                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 if timeLevel <= 1 { timeNavRow() }
@@ -1856,14 +1860,23 @@ struct GanZhiLookupView: View {
                 if searched {
                     KySectionTitle(title: "反查结果", trailing: "共找到 \(results.count) 个匹配时辰")
                     if results.isEmpty {
-                        VStack(spacing: 8) {
+                        VStack(spacing: KanyuV6.Metric.rowGap) {
                             Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
+                                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
+                                .background(Ky.elevated,
+                                            in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
+                                                                 style: .continuous))
+                                .accessibilityHidden(true)
                             Text("在 \(String(min(startYear, endYear)))–\(String(max(startYear, endYear))) 年间未找到该四柱组合".scriptConverted)
-                                .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
+                                .font(KanyuV6.Typography.rowTitle).foregroundStyle(Ky.ink)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                             Text("原因：该年柱的此节气月内正好未逢「\(dayGZ)」日（一月约 30 天而甲子周期为 60 天，故每个月仅有约一半日柱出现），可换相邻年份或扩大年份范围再查。".scriptConverted)
-                                .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                                .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                                .lineSpacing(3)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                        .frame(maxWidth: .infinity).padding(18).kyCard()
+                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.sectionGap).kyCard()
                     } else {
                         ForEach(results) { item in
                             NavigationLink {

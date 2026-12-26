@@ -72,9 +72,10 @@ struct ForecastView: View {
     var body: some View {
         List {
             if store.entries.isEmpty {
-                Text("还没有登记。规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。".scriptConverted)
-                    .font(.callout).foregroundStyle(Ky.sub)
-                    .fixedSize(horizontal: false, vertical: true)
+                KyEmptyState(icon: "bookmark", title: "还没有登记", message: "规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。")
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: KanyuV6.Metric.spaceS, leading: KanyuV6.Metric.pageInset, bottom: KanyuV6.Metric.spaceS, trailing: KanyuV6.Metric.pageInset))
             }
             if !store.entries.isEmpty {
                 AutoModuleAIPanel(title: "前瞻回验", facts: ["待验", "命中", "部分", "未中"].map { status in LocalAIFact(id: status, title: status, value: "\(store.entries.filter { $0.status == status }.count) 条") }, rule: "本地冻结记录状态计数 · 不读取断语原文、不修改登记")
@@ -152,6 +153,7 @@ struct ForecastFormView: View {
                 TextField("断语原文（写下冻结，不可改）", text: $text, axis: .vertical).lineLimit(3...6)
             }
             .navigationTitle("新登记".scriptConverted)
+        .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .scrollContentBackground(.hidden)
             .background(Ky.bg)

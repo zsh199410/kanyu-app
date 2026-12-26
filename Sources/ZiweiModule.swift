@@ -285,6 +285,7 @@ struct ZiweiHomeView: View {
         }
         .background(Ky.bg)
         .navigationTitle("紫微斗数".scriptConverted)
+        .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Ky.bg, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)

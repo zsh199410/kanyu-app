@@ -907,9 +907,7 @@ struct InterpretView: View {
                 }.kyCard()
 
                 if filteredIndices.isEmpty {
-                    Text("没有匹配的解盘维度，请切换上方分类或清空搜索词。".scriptConverted)
-                        .font(.callout).foregroundStyle(Ky.sub)
-                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.pageInset)
+                    KyEmptyState(icon: "magnifyingglass", title: "没有匹配的解盘维度", message: "请切换上方分类或清空搜索词。")
                 } else {
                     ForEach(filteredIndices, id: \.self) { i in
                         let tag = categoryTag(for: allItems[i].title)
@@ -1011,6 +1009,7 @@ struct InterpretView: View {
         .background(Ky.bg)
         .onDisappear { speaker.stop() }
         .navigationTitle(name.isEmpty ? "30 条五典解盘".scriptConverted : "解盘 · ".scriptConverted + name)
+        .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
     }

@@ -152,6 +152,7 @@ struct PosterEditorView: View {
             }
             .background(Ky.bg)
             .navigationTitle("海报编辑器")
+        .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

@@ -461,6 +461,7 @@ struct HandMeasureView: View {
         }
         .background(Ky.bg)
         .navigationTitle("手相 · 测量与描线".scriptConverted)
+        .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: item) { _, new in Task { @MainActor in await box.load(new); detect() } }
     }
@@ -692,6 +693,7 @@ struct FaceMeasureView: View {
         }
         .background(Ky.bg)
         .navigationTitle("面相 · 三停校准".scriptConverted)
+        .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: item) { _, new in Task { @MainActor in await box.load(new); detectFace() } }
     }

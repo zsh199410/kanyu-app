@@ -1069,6 +1069,7 @@ struct MeihuaView: View {
     @State private var result: MeihuaResult?
     @State private var registered = false
     @State private var errorText = ""
+    @FocusState private var fieldFocused: Bool
 
     private var dateFormatter: DateFormatter {
         let f = DateFormatter()
@@ -1090,11 +1091,13 @@ struct MeihuaView: View {
                     DatePicker("起卦时间".scriptConverted, selection: $date)
                     TextField("问事（可选）", text: $question)
                         .textFieldStyle(.roundedBorder)
+                        .focused($fieldFocused)
                     HStack {
                         Text("经度".scriptConverted)
                         TextField("107.8", text: $lonText)
                             .keyboardType(.decimalPad)
                             .textFieldStyle(.roundedBorder)
+                            .focused($fieldFocused)
                         Text("默认梁平 107.8".scriptConverted)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -1111,7 +1114,9 @@ struct MeihuaView: View {
                     }
                     if !errorText.isEmpty {
                         Text(errorText.scriptConverted)
-                            .foregroundStyle(.red)
+                            .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.cinnabar)
+                            .lineSpacing(3)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 if let r = result {
@@ -1133,6 +1138,13 @@ struct MeihuaView: View {
             .padding()
         }
         .background(Ky.bg)
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("完成".scriptConverted) { fieldFocused = false }
+            }
+        }
     }
 
     private func cast(register: Bool) {
