@@ -123,7 +123,7 @@ struct LearningCenterView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     Label("先读懂，再判断".scriptConverted, systemImage: "book.pages")
                         .font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.qingdai)
                     Text(LearningContent.readingOrder.scriptConverted)
@@ -136,13 +136,13 @@ struct LearningCenterView: View {
 
                 if !matchingTools.isEmpty {
                     Text("全部工具的使用说明".scriptConverted)
-                        .font(KanyuV6.Typography.cardTitle).padding(.top, 8)
+                        .font(KanyuV6.Typography.cardTitle).padding(.top, KanyuV6.Metric.spaceS)
                     ForEach(matchingTools) { item in
                         NavigationLink { ToolHelpView(item: item) } label: {
-                            HStack(spacing: 12) {
+                            HStack(spacing: KanyuV6.Metric.rowGap) {
                                 Image(systemName: item.icon).font(.title3)
                                     .foregroundStyle(Ky.qingdai).frame(width: 28)
-                                VStack(alignment: .leading, spacing: 4) {
+                                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                     Text(item.title.scriptConverted).font(.headline)
                                     Text(item.desc.scriptConverted).font(.subheadline)
                                         .foregroundStyle(Ky.sub).fixedSize(horizontal: false, vertical: true)
@@ -151,7 +151,7 @@ struct LearningCenterView: View {
                                 Image(systemName: "chevron.right").font(.caption.weight(.semibold))
                                     .foregroundStyle(Ky.sub).accessibilityHidden(true)
                             }
-                            .frame(minHeight: 44, alignment: .leading)
+                            .frame(minHeight: KanyuV6.Metric.minimumHitTarget, alignment: .leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .kyCard()
                         }.buttonStyle(.plain)
@@ -181,7 +181,7 @@ struct LearningCenterView: View {
                 .foregroundStyle(Ky.sub).textSelection(.enabled)
             Divider().overlay(Ky.line)
             ForEach(Array(topic.steps.enumerated()), id: \.offset) { index, step in
-                HStack(alignment: .top, spacing: 12) {
+                HStack(alignment: .top, spacing: KanyuV6.Metric.rowGap) {
                     Text(String(index + 1)).font(.body.monospacedDigit().weight(.semibold))
                         .foregroundStyle(Ky.qingdai).frame(minWidth: 28, minHeight: 28)
                         .background(Ky.qingdai.opacity(0.08), in: Circle())
@@ -190,16 +190,16 @@ struct LearningCenterView: View {
                 }
             }
             DisclosureGroup("术语白话解释（\(topic.terms.count) 项）") {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                     ForEach(topic.terms) { term in
-                        VStack(alignment: .leading, spacing: 6) {
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                             Text(term.name.scriptConverted).font(.headline).foregroundStyle(Ky.qingdai)
                             Text(term.meaning.scriptConverted).font(.body).lineSpacing(5)
                                 .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                         }
                     }
-                }.padding(.top, 12)
-            }.frame(minHeight: 44)
+                }.padding(.top, KanyuV6.Metric.rowGap)
+            }.frame(minHeight: KanyuV6.Metric.minimumHitTarget)
         }.kyCard()
     }
 }
@@ -210,14 +210,14 @@ struct ReadingHelpView: View {
         let terms = LearningContent.terms(in: text)
         if !terms.isEmpty {
             DisclosureGroup("读懂术语（\(terms.count) 项）") {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     ForEach(terms) { term in
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(term.name.scriptConverted).font(.headline)
                             Text(term.meaning.scriptConverted).font(.body).lineSpacing(4).textSelection(.enabled)
                         }
                     }
-                }.padding(.top, 8)
+                }.padding(.top, KanyuV6.Metric.spaceS)
             }
         }
     }

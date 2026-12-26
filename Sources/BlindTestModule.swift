@@ -221,7 +221,7 @@ struct BlindTestView: View {
 
     @ViewBuilder
     private var setupSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("每轮题数".scriptConverted)
                 .font(.subheadline)
                 .fontWeight(.semibold)
@@ -248,10 +248,10 @@ struct BlindTestView: View {
             .buttonStyle(.borderedProminent)
             .disabled(busy)
         }
-        .padding(14)
+        .padding(KanyuV6.Metric.cardInset)
         .background(Ky.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
     }
 
     @ViewBuilder
@@ -260,7 +260,7 @@ struct BlindTestView: View {
             KyEmptyState(icon: "questionmark.circle", title: "还没有题目", message: "请返回重新出题。")
         } else {
             let q = questions[currentIndex]
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 Text("第 \(currentIndex + 1) / \(questions.count) 题 · \(String(q.year)) 年")
                     .font(.subheadline)
                     .fontWeight(.semibold)
@@ -280,7 +280,7 @@ struct BlindTestView: View {
                     Button {
                         answers[q.question_id] = opt.letter
                     } label: {
-                        HStack(alignment: .top, spacing: 10) {
+                        HStack(alignment: .top, spacing: KanyuV6.Metric.rowGap) {
                             Text(opt.letter)
                                 .font(.subheadline)
                                 .fontWeight(.bold)
@@ -298,19 +298,19 @@ struct BlindTestView: View {
                                     .foregroundStyle(Ky.qingdai)
                             }
                         }
-                        .padding(12)
+                        .padding(KanyuV6.Metric.rowGap)
                         .background(Ky.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(borderColor(q, opt), lineWidth: 1))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(borderColor(q, opt), lineWidth: 1))
                     }
                     .buttonStyle(.plain)
                 }
             }
-            .padding(14)
+            .padding(KanyuV6.Metric.cardInset)
             .background(Ky.card)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
-            HStack(spacing: 12) {
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 Button("上一题".scriptConverted) {
                     if currentIndex > 0 {
                         currentIndex -= 1
@@ -378,7 +378,7 @@ struct BlindTestView: View {
     @ViewBuilder
     private var resultSection: some View {
         if let r = result {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 Text("得分：\(r.score) / \(r.total)")
                     .font(.title3)
                     .fontWeight(.bold)
@@ -401,12 +401,12 @@ struct BlindTestView: View {
                 }
                 .buttonStyle(.bordered)
             }
-            .padding(14)
+            .padding(KanyuV6.Metric.cardInset)
             .background(Ky.card)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
             ForEach(r.results) { item in
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text(item.correct ? "答对" : "答错")
                         .font(.subheadline)
                         .fontWeight(.semibold)
@@ -426,10 +426,10 @@ struct BlindTestView: View {
                             .foregroundStyle(Ky.sub)
                     }
                 }
-                .padding(14)
+                .padding(KanyuV6.Metric.cardInset)
                 .background(Ky.card)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
             }
         }
     }

@@ -135,7 +135,7 @@ struct FamilyChartView: View {
     }
 
     private var pickerCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             personPicker("其一".scriptConverted, selection: $aId)
             personPicker("其二".scriptConverted, selection: $bId)
             personPicker("其三".scriptConverted, selection: $cId)
@@ -159,7 +159,7 @@ struct FamilyChartView: View {
             let rep = YearEngine.report(chart: ch, year: year)
             let di = YearEngine.dayunIndex(chart: ch, year: year)
             let dayunText = di.map { ch.dayunGanZhi[$0] + "运" } ?? "童限"
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("\(p.name) · 四柱 \(ch.pillars.joined(separator: " "))").font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
                 EvidenceChainView(conclusion: "日主\(ch.rizhu) · \(xj.level) · 喜\(xiText.isEmpty ? "流通" : xiText) · 忌\(jiText.isEmpty ? "待定" : jiText)。",
                                   links: [("盘面", "四柱 \(ch.pillars.joined(separator: " "))")])
@@ -175,7 +175,7 @@ struct FamilyChartView: View {
         let both = pairs.filter { hubuDirections(a: $0.0, b: $0.1) >= 2 }.count
         let one = pairs.filter { hubuDirections(a: $0.0, b: $0.1) == 1 }.count
         let none = pairs.filter { hubuDirections(a: $0.0, b: $0.1) == 0 }.count
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("三对互补计数".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
             Text("三对合盘：双向互补 \(both) 对、单向互补 \(one) 对、互补不显 \(none) 对。".scriptConverted)
                 .font(.callout).foregroundStyle(Ky.ink)
@@ -184,7 +184,7 @@ struct FamilyChartView: View {
         ForEach(0 ..< pairs.count, id: \.self) { i in
             let a = pairs[i].0
             let b = pairs[i].1
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text(a.name + " × " + b.name + " · 喜用互补".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
                 EvidenceChainView(conclusion: hubuText(a: a, b: b), links: [("盘面", "\(a.name)最旺 \(strongestWx(of: chart(of: a)))，\(b.name)最旺 \(strongestWx(of: chart(of: b)))")])
                 Text(dayPillarText(a: a, b: b).scriptConverted).font(.callout).foregroundStyle(Ky.ink)
@@ -196,7 +196,7 @@ struct FamilyChartView: View {
     @ViewBuilder private func crossCards(_ ps: [Person]) -> some View {
         let dims = ["事业", "财富", "婚恋", "健康"]
         ForEach(dims, id: \.self) { dim in
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("\(dim) · 全家交叉裁决".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
                 ForEach(ps) { p in
                     let v = BaziZiweiCrossEngine.verdicts(bazi: chart(of: p), ziwei: ziwei(of: p)).first { $0.title == dim }
@@ -211,7 +211,7 @@ struct FamilyChartView: View {
     }
 
     @ViewBuilder private func posterSection(_ ps: [Person]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Button {
                 let renderer = ImageRenderer(content: FamilyPosterView(people: ps))
                 renderer.scale = 2.0
@@ -223,20 +223,20 @@ struct FamilyChartView: View {
                 }
             } label: {
                 Label("导出全家盘海报 PNG（1080 宽）".scriptConverted, systemImage: "square.and.arrow.down")
-                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
             }
             .buttonStyle(KyPrimaryButton())
             if posterURL != nil, let img = posterImage {
                 ShareLink(item: Image(uiImage: img), preview: SharePreview("全家盘海报", image: Image(uiImage: img))) {
                     Label("保存 / 分享全家盘海报".scriptConverted, systemImage: "square.and.arrow.up")
-                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
                 }
                 .buttonStyle(KyPrimaryButton())
                 Button {
                     PosterPhotoSaver.save(img) { saveMessage = $0 }
                 } label: {
                     Label("保存到相册", systemImage: "photo.badge.plus")
-                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
                 }
                 .buttonStyle(KyPrimaryButton())
                 if let saveMessage {
@@ -382,7 +382,7 @@ struct SynastryShareCardView: View {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("双盘速览＋总评一句＋二维码回链。总评一句只报互补计数事实，不编新断语。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     personPicker("甲方".scriptConverted, selection: $aId)
                     personPicker("乙方".scriptConverted, selection: $bId)
                 }
@@ -391,7 +391,7 @@ struct SynastryShareCardView: View {
                     let ca = chart(of: a)
                     let cb = chart(of: b)
                     let url = shareURL(a: a, b: b)
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         Text("\(a.name) · \(ca.pillars.joined(separator: " "))").font(.headline).foregroundStyle(Ky.ink)
                         Text("日主\(ca.rizhu) · \(xiYong(of: ca).level) · 喜\(xiYong(of: ca).xi.joined(separator: "、")) · 最旺\(strongestWx(of: ca))").font(.callout).foregroundStyle(Ky.ink)
                         Text("\(b.name) · \(cb.pillars.joined(separator: " "))").font(.headline).foregroundStyle(Ky.ink)
@@ -399,7 +399,7 @@ struct SynastryShareCardView: View {
                         Text("总评一句（只报计数事实）：".scriptConverted + summaryLine(a: a, b: b).scriptConverted).font(.callout).foregroundStyle(Ky.ink)
                     }
                     .kyCard()
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                         Text("分享链接".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text(url).font(.caption).foregroundStyle(Ky.sub).textSelection(.enabled)
                         Button(copied ? "已复制" : "复制分享链接") {

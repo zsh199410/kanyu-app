@@ -224,15 +224,15 @@ struct ChengguView: View {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text(ChengguEngine.disclaimer.scriptConverted)
                     .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.cinnabar)
-                    .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(KanyuV6.Metric.rowGap).frame(maxWidth: .infinity, alignment: .leading)
                     .background(Ky.cinnabar.opacity(0.07))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 if let r = result {
                     AutoModuleAIPanel(title: "称骨", facts: r.rows.enumerated().map { i, row in LocalAIFact(id: "weight_\(i)", title: row.part + "重", value: row.key + " · " + ChengguEngine.fmtWeight(row.qian)) }, rule: "四重查表原值 · 不推断寿命或富贵")
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         KySectionTitle(title: "四重称重明细", trailing: "年／月／日／时")
                         ForEach(r.rows.indices, id: \.self) { i in
-                            HStack(spacing: 10) {
+                            HStack(spacing: KanyuV6.Metric.rowGap) {
                                 Text(r.rows[i].part).font(.caption).fontWeight(.semibold)
                                     .foregroundStyle(Ky.gold).frame(width: 20, alignment: .leading)
                                 Text(r.rows[i].key).font(.callout).foregroundStyle(Ky.ink)
@@ -242,7 +242,7 @@ struct ChengguView: View {
                             }
                         }
                         Divider()
-                        HStack(spacing: 10) {
+                        HStack(spacing: KanyuV6.Metric.rowGap) {
                             Text("总骨重".scriptConverted).font(.callout).fontWeight(.bold).foregroundStyle(Ky.ink)
                             Spacer()
                             Text(ChengguEngine.fmtWeight(r.total))
@@ -257,7 +257,7 @@ struct ChengguView: View {
                                 .font(.caption2).foregroundStyle(Ky.sub)
                         }
                     }.kyCard()
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         KySectionTitle(title: "称骨歌诀", trailing: ChengguEngine.fmtWeight(r.total))
                         ForEach(r.lines.indices, id: \.self) { i in
                             Text(r.lines[i] + "，")

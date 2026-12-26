@@ -257,9 +257,9 @@ person = p
 chart = BaziEngine.cachedPaipan(clock: p.birthDate, gender: p.gender, longitude: p.useLongitude ? p.longitude : nil)
 }
 // 顶部命主东西双模概览卡
-VStack(alignment:.leading, spacing: 10) {
+VStack(alignment:.leading, spacing: KanyuV6.Metric.rowGap) {
 HStack {
-VStack(alignment:.leading, spacing: 2) {
+VStack(alignment:.leading, spacing: 3) {
 Text((person.name.isEmpty ? "命主" : person.name) + " · 星命合参".scriptConverted)
 .font(.system(.headline, design:.serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
 Text("日月升三曜 · 东西合参 · 黄道回归历".scriptConverted).font(.caption2).foregroundStyle(Ky.gold)
@@ -268,28 +268,28 @@ Spacer()
 KySeal(text: "东西合参")
 }
 
-HStack(spacing: 8) {
-HStack(spacing: 6) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
 Text("八字日主".scriptConverted).font(.system(size: 9.5)).foregroundStyle(Ky.sub)
 Text("\(chart.rizhu)").font(.system(size: 15, weight:.bold, design:.serif)).foregroundStyle(Ky.cinnabar)
 }
-.padding(.horizontal, 10).padding(.vertical, 7)
-.background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: 10))
+.padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
+.background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
 
 Spacer()
 
-HStack(spacing: 6) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
 Text("☉ \(astro.sunSign.rawValue)".scriptConverted).font(.system(size: 11, weight:.bold)).foregroundStyle(Ky.gold)
 Text("☽ \(astro.moonSign.rawValue)".scriptConverted).font(.system(size: 11, weight:.bold)).foregroundStyle(Ky.qingdai)
 Text("↑ \(astro.ascSign.rawValue)".scriptConverted).font(.system(size: 11, weight:.bold)).foregroundStyle(Ky.jade)
 }
-.padding(.horizontal, 10).padding(.vertical, 7)
-.background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: 10))
+.padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
+.background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
 }
 }
 .kyCard()
 Text("真太阳时校正 \(String(format: "%.1f", corrMinutes)) 分钟 · 经度 \(String(format: "%.1f°", corrLongitude))".scriptConverted)
-.font(.caption2).foregroundStyle(Ky.sub).padding(.horizontal, 4)
+.font(.caption2).foregroundStyle(Ky.sub).padding(.horizontal, KanyuV6.Metric.spaceXS)
 
 // 分段选择器（合婚页暂缓，v1 聚焦于东西合参与本命星盘）
 AutoModuleAIPanel(title: "星命", facts: [LocalAIFact(id: "sun", title: "太阳", value: astro.sunSign.rawValue), LocalAIFact(id: "moon", title: "月亮", value: astro.moonSign.rawValue), LocalAIFact(id: "asc", title: "上升", value: astro.ascSign.rawValue), LocalAIFact(id: "day_master", title: "八字日主", value: chart.rizhu)], rule: "当前星盘原生结果 · 等宫制近似")
@@ -298,24 +298,24 @@ Text("东西合参".scriptConverted).tag(0)
 Text("西洋星盘 (等宫制)".scriptConverted).tag(1)
 }
 .pickerStyle(.segmented)
-.padding(.horizontal, 4)
+.padding(.horizontal, KanyuV6.Metric.spaceXS)
 
 if selectedTab == 0 {
-VStack(alignment:.leading, spacing: 12) {
+VStack(alignment:.leading, spacing: KanyuV6.Metric.rowGap) {
 KySectionTitle(title: "东西星命交叉印证", trailing: "八字定底色 · 星盘定场景")
 ForEach(AstroCrossEngine.crossAnalyze(bazi: chart, astro: astro)) { item in
-VStack(alignment:.leading, spacing: 8) {
+VStack(alignment:.leading, spacing: KanyuV6.Metric.spaceS) {
 HStack {
 Text(item.title.scriptConverted).font(.system(.subheadline, design:.serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
 Spacer()
 KyBadge(text: item.tag, color: Ky.cinnabar)
 }
 Text(item.conclusion.scriptConverted).font(.system(size: 13, weight:.medium)).foregroundStyle(Ky.ink).lineSpacing(3)
-VStack(alignment:.leading, spacing: 4) {
+VStack(alignment:.leading, spacing: KanyuV6.Metric.spaceXS) {
 Text("• 八字依据：\(item.baziFact)".scriptConverted).font(.system(size: 11.5)).foregroundStyle(Ky.sub)
 Text("• 星盘依据：\(item.astroFact)".scriptConverted).font(.system(size: 11.5)).foregroundStyle(Ky.sub)
 }
-.padding(8).background(Ky.elevated.opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: 8))
+.padding(KanyuV6.Metric.spaceS).background(Ky.elevated.opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
 }
 .kyCard()
 }
@@ -323,8 +323,8 @@ Text("• 星盘依据：\(item.astroFact)".scriptConverted).font(.system(size: 
 } else {
 VStack(spacing: KanyuV6.Metric.spaceM) {
 KySectionTitle(title: "黄道十二宫本命天宫图", trailing: "等宫制 (Equal House)")
-AstroWheelCanvasView(chart: astro).frame(maxWidth:.infinity, alignment:.center).padding(.vertical, 8).kyCard()
-VStack(alignment:.leading, spacing: 8) {
+AstroWheelCanvasView(chart: astro).frame(maxWidth:.infinity, alignment:.center).padding(.vertical, KanyuV6.Metric.spaceS).kyCard()
+VStack(alignment:.leading, spacing: KanyuV6.Metric.spaceS) {
 Text("本命三大核心曜位".scriptConverted).font(.system(.subheadline, design:.serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
 ForEach(astro.planets) { p in
 HStack {
@@ -334,7 +334,7 @@ Text("第 \(p.house) 宫".scriptConverted).font(.system(size: 11)).foregroundSty
 Spacer()
 Text(p.role.scriptConverted).font(.system(size: 10.5)).foregroundStyle(Ky.sub)
 }
-.padding(.vertical, 4)
+.padding(.vertical, KanyuV6.Metric.spaceXS)
 Divider()
 }
 }
@@ -343,7 +343,7 @@ Divider()
 }
 }
 .padding(.horizontal, KanyuV6.Metric.pageInset)
-.padding(.top, 10)
+.padding(.top, KanyuV6.Metric.rowGap)
 .padding(.bottom, 100)
 }
 .background(Ky.bg)

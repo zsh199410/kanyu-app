@@ -829,14 +829,14 @@ struct ClassicsView: View {
     var body: some View {
         VStack(spacing: 0) {
             KySearchBar(text: $query, placeholder: "搜原文或白话（如：提纲、用神、月令）")
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 4)
+                .padding(.horizontal, KanyuV6.Metric.spaceM)
+                .padding(.top, KanyuV6.Metric.spaceS)
+                .padding(.bottom, KanyuV6.Metric.spaceXS)
             List {
             if !query.isEmpty {
                 Section("检索命中 \(hits.count) 句".scriptConverted) {
                     ForEach(hits, id: \.2.id) { b, c, ln in
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(ln.orig).font(.callout).foregroundStyle(Ky.ink)
                             Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                             Text("\(b.title) · \(c.no) \(c.title) · \(c.source) 第 \(ln.n) 句".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -874,11 +874,11 @@ struct ClassicChapterView: View {
     let chapter: ClassicChapter
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                 AutoModuleAIPanel(title: "古籍 · " + chapter.title, facts: chapter.lines.prefix(20).map { ln in LocalAIFact(id: ln.id, title: "第\(ln.n)句 · " + chapter.source, value: ln.orig) }, rule: "本章已收录原文前20句 · 不生成引文")
                 ForEach(chapter.lines) { ln in
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text("原文 \(ln.n)：" + ln.orig).font(.callout).foregroundStyle(Ky.ink)
                         Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         if !ln.note.isEmpty { Text("校勘：".scriptConverted + ln.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }

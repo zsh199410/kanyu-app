@@ -144,9 +144,9 @@ struct YearByYearView: View {
             return lv == "关口级" || lv == "主线" || y == nowYear
         }
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
                 HStack {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 3) {
                         Text("当前运与下步运（共 \(years.count) 年）".scriptConverted)
                             .font(.system(.subheadline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("按「冲＞刑＞穿＞合＞破·伏吟」四查定级".scriptConverted)
@@ -157,12 +157,12 @@ struct YearByYearView: View {
                         KyV6.impact(.light)
                         withAnimation(KyMotion.toggle) { onlyKeyYears.toggle() }
                     } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Image(systemName: onlyKeyYears ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                             Text(onlyKeyYears ? "仅看关键年".scriptConverted : "全部年份".scriptConverted)
                         }
                         .font(.caption).fontWeight(.semibold)
-                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                         .background(onlyKeyYears ? Ky.qingdai : Ky.elevated)
                         .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)
                         .clipShape(Capsule())
@@ -177,8 +177,8 @@ struct YearByYearView: View {
                     let isNow = (y == nowYear)
                     let st = levelStyle(r.level)
                     let age = y - chart.birthYear
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             Text("\(y) · \(r.gz)年")
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold)
                                 .foregroundStyle(isNow ? Ky.qingdai : Ky.ink)
@@ -192,7 +192,7 @@ struct YearByYearView: View {
                             KyBadge(text: r.level, color: st.0, filled: st.1)
                         }
                         ForEach(r.lines.indices, id: \.self) { i in
-                            HStack(alignment: .top, spacing: 6) {
+                            HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(st.0).frame(width: 5, height: 5).padding(.top, 7)
                                 Text(r.lines[i].scriptConverted)
                                     .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
@@ -200,20 +200,20 @@ struct YearByYearView: View {
                         }
                         // G8 小运：起运前年份补一行小运行运干支，不展开断语。
                         if let xy = XiaoYun.ganzhi(chart: chart, year: y) {
-                            HStack(alignment: .top, spacing: 6) {
+                            HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(Ky.gold).frame(width: 5, height: 5).padding(.top, 7)
                                 Text("小运（起运前）：\(xy) · \(y - chart.birthYear + 1) 岁（虚岁）· \(chart.qiyunDirection)——起运前以小运代大运，不展开断语。".scriptConverted)
                                     .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                             }
                         }
                     }
-                    .padding(15)
+                    .padding(KanyuV6.Metric.cardInset)
                     .background(isNow ? Ky.qingdai.opacity(0.06) : Ky.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14)
+                        RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                             .stroke(isNow ? Ky.qingdai : (r.level == "关口级" ? Ky.cinnabar.opacity(0.55) : Ky.line),
-                                    lineWidth: isNow || r.level == "关口级" ? 1.3 : 0.8)
+                                    lineWidth: isNow || r.level == "关口级" ? 1.3 : KanyuV6.Metric.hairline)
                     )
                 }
                 Text("口径：逐年四查规则生成（引动分级＋岁运叠加＋干支定性），重断须 ≥2 项强引动同现；健康只给倾向、六亲生死类断语不在应用层出现。".scriptConverted)
@@ -288,7 +288,7 @@ struct LifePlanView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 // 顶部阶段与关键年筛选栏（解决 88 年超长滚动迷失痛点）
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     HStack {
                         Text("人生八阶段 · 1至88岁全程推演".scriptConverted)
                             .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -299,7 +299,7 @@ struct LifePlanView: View {
                         } label: {
                             Text(onlyKeyYears ? "仅关键年".scriptConverted : "全部年份".scriptConverted)
                                 .font(.caption).fontWeight(.semibold)
-                                .padding(.horizontal, 10).padding(.vertical, 5)
+                                .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                 .background(onlyKeyYears ? Ky.cinnabar : Ky.elevated)
                                 .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)
                                 .clipShape(Capsule())
@@ -307,14 +307,14 @@ struct LifePlanView: View {
                     }
 
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 7) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             Button {
                                 KyV6.impact(.light)
                                 withAnimation(KyMotion.toggle) { selectedStage = -1 }
                             } label: {
                                 Text("全部阶段 (1–88岁)".scriptConverted)
                                     .font(.caption).fontWeight(selectedStage == -1 ? .bold : .medium)
-                                    .padding(.horizontal, 11).padding(.vertical, 6)
+                                    .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                     .background(selectedStage == -1 ? Ky.qingdai : Ky.elevated)
                                     .foregroundStyle(selectedStage == -1 ? Color.white : Ky.ink)
                                     .clipShape(Capsule())
@@ -329,7 +329,7 @@ struct LifePlanView: View {
                                 } label: {
                                     Text("\(st.name) (\(st.range.lowerBound)–\(st.range.upperBound))".scriptConverted)
                                         .font(.caption).fontWeight(active ? .bold : .medium)
-                                        .padding(.horizontal, 11).padding(.vertical, 6)
+                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
                                         .clipShape(Capsule())
@@ -347,8 +347,8 @@ struct LifePlanView: View {
                 ForEach(stages.indices.filter { selectedStage < 0 || $0 == selectedStage }, id: \.self) { si in
                     let st = stages[si]
                     let keys = reps.filter { st.range.contains($0.year - chart.birthYear) && ($0.level == "关口级" || $0.level == "主线") }
-                    VStack(alignment: .leading, spacing: 7) {
-                        HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             Text(st.name.scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             KyBadge(text: "\(st.range.lowerBound)–\(st.range.upperBound) 岁", color: Ky.qingdai)
                             Spacer()
@@ -357,8 +357,8 @@ struct LifePlanView: View {
                         if !keys.isEmpty {
                             Text(("本阶段重点年份：" + keys.map { "\($0.year)（\($0.year - chart.birthYear)岁·\($0.level)）" }.joined(separator: "、")).scriptConverted)
                                 .font(.caption).fontWeight(.medium).foregroundStyle(Ky.cinnabar)
-                                .padding(8).frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Ky.cinnabar.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: 7))
+                                .padding(KanyuV6.Metric.spaceS).frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Ky.cinnabar.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                         }
                     }.kyCard()
                 }
@@ -370,8 +370,8 @@ struct LifePlanView: View {
                     let di = YearEngine.dayunIndex(chart: chart, year: r.year)
                     let isGate = r.level == "关口级"
                     let isMain = r.level == "主线"
-                    VStack(alignment: .leading, spacing: 7) {
-                        HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             Text("\(String(r.year)) · \(age) 岁 · \(r.gz)")
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             KyBadge(text: r.level, color: isGate ? Ky.cinnabar : (isMain ? Ky.qingdai : Ky.sub), filled: isGate)
@@ -389,8 +389,8 @@ struct LifePlanView: View {
                         }
                         Text(planText(level: r.level, age: age).scriptConverted)
                             .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)
-                            .padding(9).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: 8))
+                            .padding(KanyuV6.Metric.rowGap).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     }.kyCard()
                 }
                 Text("口径：逐年解说为四查规则生成（引动分级 冲＞刑＞穿＞合＞破·伏吟＋岁运叠加＋干支定性），年龄按周岁计。".scriptConverted)

@@ -409,12 +409,12 @@ struct HandMeasureView: View {
     var body: some View {
         let hasSelectedImage = box.image != nil
         return ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
                 if box.image == nil { palmGuideCard }
                 PhotosPicker(selection: $item, matching: .images) {
                     Label(hasSelectedImage ? "换一张照片" : "选一张手掌照片", systemImage: "photo")
-                        .frame(maxWidth: .infinity).padding(.vertical, 12)
-                        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
+                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
                 if let img = box.image {
                     FittedImage(image: img) { rect in
@@ -426,18 +426,18 @@ struct HandMeasureView: View {
                             }
                             editableLines(rect)
                         }
-                    }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
+                    }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     lineChips
                     if selectedLine >= 0 {
                         Text(lineCards[selectedLine].scriptConverted).font(.caption).foregroundStyle(Ky.ink)
-                            .padding(12).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
+                            .padding(KanyuV6.Metric.rowGap).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     }
                 }
                 if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }
                 if !tiltNote.isEmpty { Text(tiltNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }
                 if let m = measure { measureCard(m) }
                 if box.image != nil && measure != nil {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         TextField("姓名（按人归档）", text: $personName)
                             .textFieldStyle(.roundedBorder)
                         Button(savedTip ? "已保存到测量记录" : "保存记录（照片＋描线＋测量值）") {
@@ -464,26 +464,26 @@ struct HandMeasureView: View {
     }
 
     private var palmGuideCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("拍之前先对一下".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
             Text("掌心正对镜头 · 五指自然张开 · 手放画面中央 · 背景干净".scriptConverted).font(.caption).foregroundStyle(Ky.ink)
             Text("选图后三条线会按识别到的手自动落到掌心上、再贴合真实掌纹，贴不上的拖动圆点对准；手太斜或识别不稳时会提示重拍。".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
         }
-        .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.gold.opacity(0.6), style: StrokeStyle(lineWidth: 1.2, dash: [6, 4])))
+        .frame(maxWidth: .infinity, alignment: .leading).padding(KanyuV6.Metric.rowGap)
+        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.6), style: StrokeStyle(lineWidth: 1.2, dash: [6, 4])))
     }
 
     private var lineChips: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 KyFilterBar(options: [(title: "感情线", count: nil), (title: "智慧线", count: nil), (title: "生命线", count: nil)], selectedIndex: $selectedLine)
                 Button((showEdgeRef ? "参考纹路：开" : "参考纹路：关").scriptConverted) { showEdgeRef.toggle() }
-                    .font(.caption2).padding(.horizontal, 8).padding(.vertical, 5)
+                    .font(.caption2).padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                     .background(Ky.card).clipShape(Capsule())
                 if edgeMap != nil {
                     Button("重新贴合".scriptConverted) { resnap() }
-                        .font(.caption2).padding(.horizontal, 8).padding(.vertical, 5)
+                        .font(.caption2).padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                         .background(Ky.card).clipShape(Capsule())
                 }
             }
@@ -531,7 +531,7 @@ struct HandMeasureView: View {
     }
 
     private func measureCard(_ m: HandMeasure) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("测量结果".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
             Text("掌型：\(m.palmType)（掌宽/掌长 \(String(format: "%.2f", m.palmWidth / m.palmLen))）")
                 .font(.callout).foregroundStyle(Ky.ink)
@@ -638,11 +638,11 @@ struct FaceMeasureView: View {
     var body: some View {
         let hasSelectedImage = box.image != nil
         return ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
                 PhotosPicker(selection: $item, matching: .images) {
                     Label(hasSelectedImage ? "换一张照片" : "选一张正面照片", systemImage: "photo")
-                        .frame(maxWidth: .infinity).padding(.vertical, 12)
-                        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
+                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
                 if let img = box.image {
                     FittedImage(image: img) { rect in
@@ -662,12 +662,12 @@ struct FaceMeasureView: View {
                                     })
                             }
                         }
-                    }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
+                    }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     resultCard
                     if let fe = fiveEyes { fiveEyesCard(fe) }
                     if !poseNote.isEmpty { Text(poseNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
                     if !faceNote.isEmpty { Text(faceNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         TextField("姓名（按人归档）", text: $personName)
                             .textFieldStyle(.roundedBorder)
                         Button(savedTip ? "已保存到测量记录" : "保存记录（照片＋三停比例）") {
@@ -819,7 +819,7 @@ struct FaceMeasureView: View {
     }
 
     private func fiveEyesCard(_ fe: FiveEyesResult) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("五眼比例".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
             Text(String(format: "眼间距 %.1f 眼宽 · 面宽 %.1f 眼宽", fe.gapRatio, fe.faceRatio))
                 .font(KyV2.tabular(15)).foregroundStyle(Ky.ink)
@@ -833,7 +833,7 @@ struct FaceMeasureView: View {
         let up = marks[1] - marks[0]; let mid = marks[2] - marks[1]; let low = marks[3] - marks[2]
         let total = up + mid + low
         let p = [up, mid, low].map { total > 0 ? $0 / total * 100 : 0 }
-        return VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("三停比例".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
             Text(String(format: "上停 %.0f%% · 中停 %.0f%% · 下停 %.0f%%", p[0], p[1], p[2]))
                 .font(KyV2.tabular(15)).foregroundStyle(Ky.ink)
@@ -923,12 +923,12 @@ struct PalmRecordListView: View {
             }
             ForEach(store.records) { r in
                 NavigationLink { PalmRecordDetailView(store: store, record: r) } label: {
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         if let img = store.image(of: r) {
                             Image(uiImage: img).resizable().scaledToFill()
-                                .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8))
+                                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                         }
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: 3) {
                             Text("\(r.personName.isEmpty ? "未命名" : r.personName) · \(r.kind)")
                                 .font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
                             Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1)
@@ -977,7 +977,7 @@ struct PalmRecordDetailView: View {
     let record: PalmRecord
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 if let img = store.image(of: record) {
                     FittedImage(image: img) { rect in
                         Canvas { ctx, _ in
@@ -997,19 +997,19 @@ struct PalmRecordDetailView: View {
                                 ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)
                             }
                         }
-                    }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 12))
+                    }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
                 Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)
                 AutoModuleAIPanel(title: "相法测量记录", facts: [LocalAIFact(id: "kind", title: "记录类别", value: record.kind), LocalAIFact(id: "points", title: "已存标注点数量", value: "\(record.linesFlat.count / 2)")], rule: "仅整理本机测量记录元数据 · 不读取照片或推断健康、性格及命运")
                 NavigationLink { PalmPosterSheetView(record: record, store: store) } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         KySettingsRow(icon: "photo.artframe", title: "生成鉴定海报", subtitle: "三线测量图 · 掌型指比／三停比例 · 相法综合断语", tint: Ky.gold)
                         Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ky.sub)
                     }
-                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .padding(.horizontal, KanyuV6.Metric.cardInset).padding(.vertical, KanyuV6.Metric.rowGap)
                     .background(Ky.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Ky.line.opacity(0.9), lineWidth: 0.8))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous).stroke(Ky.line.opacity(0.9), lineWidth: KanyuV6.Metric.hairline))
                 }.buttonStyle(.plain)
                 Text("记录时间：\(Date(timeIntervalSince1970: record.createdEpoch).formatted(date: .abbreviated, time: .shortened)) · 描线为当时人工修正的点位，已冻结存档。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)

@@ -43,9 +43,9 @@ struct AnnualReportView: View {
         let age = selectedYear - chart.birthYear
         let ageText = age >= 0 ? " · \(age) 岁" : ""
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
                 HStack {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 3) {
                         Text("\(selectedYear) · \(first.gz)年\(ageText)".scriptConverted)
                             .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("连续 12 个流年（本年起一轮）".scriptConverted)
@@ -56,8 +56,8 @@ struct AnnualReportView: View {
                         .labelsHidden()
                 }.kyCard()
 
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Text("年度 verdict".scriptConverted)
                             .font(.system(.subheadline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Spacer()
@@ -68,7 +68,7 @@ struct AnnualReportView: View {
                     Text("大运交接：\(summary.dayunChanged ? "本轮内有" : "本轮内无")；冲提纲：\(summary.chongTigang ? "有" : "无")".scriptConverted)
                         .font(.callout).foregroundStyle(Ky.ink)
                     ForEach(summary.verdict.notes.indices, id: \.self) { i in
-                        HStack(alignment: .top, spacing: 6) {
+                        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                             Circle().fill(Ky.qingdai).frame(width: 5, height: 5).padding(.top, 7)
                             Text(summary.verdict.notes[i].scriptConverted)
                                 .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
@@ -82,8 +82,8 @@ struct AnnualReportView: View {
                     let r = summary.reports[i]
                     let st = levelStyle(r.level)
                     let rAge = r.year - chart.birthYear
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             Text("\(String(r.year)) · \(r.gz)年").monospacedDigit()
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             if rAge >= 0 {
@@ -96,26 +96,26 @@ struct AnnualReportView: View {
                             KyBadge(text: r.level, color: st.0, filled: st.1)
                         }
                         ForEach(r.lines.indices, id: \.self) { j in
-                            HStack(alignment: .top, spacing: 6) {
+                            HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(st.0).frame(width: 5, height: 5).padding(.top, 7)
                                 Text(r.lines[j].scriptConverted)
                                     .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                             }
                         }
                         if let xy = XiaoYun.ganzhi(chart: chart, year: r.year) {
-                            HStack(alignment: .top, spacing: 6) {
+                            HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(Ky.gold).frame(width: 5, height: 5).padding(.top, 7)
                                 Text("小运（起运前）：\(xy) · \(r.year - chart.birthYear + 1) 岁（虚岁）· \(chart.qiyunDirection)——起运前以小运代大运，不展开断语。".scriptConverted)
                                     .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                             }
                         }
                     }
-                    .padding(15)
+                    .padding(KanyuV6.Metric.cardInset)
                     .background(Ky.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14)
-                            .stroke(r.level == "关口级" ? Ky.cinnabar.opacity(0.55) : Ky.line, lineWidth: r.level == "关口级" ? 1.3 : 0.8)
+                        RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                            .stroke(r.level == "关口级" ? Ky.cinnabar.opacity(0.55) : Ky.line, lineWidth: r.level == "关口级" ? 1.3 : KanyuV6.Metric.hairline)
                     )
                 }
                 Text("口径：逐年直断原文一字不动，只聚合不改写；年度 verdict 只按 12 个流年定级计数＋大运交接＋冲提纲两标志推导；趋势与注意点仅供参考。".scriptConverted)
@@ -248,7 +248,7 @@ struct AnnualArchiveView: View {
                 } else {
                     ForEach(grouped, id: \.0) { g in
                         KyHomeSection(title: g.0, trailing: "共 \(g.1.count) 份") {
-                            VStack(spacing: 8) {
+                            VStack(spacing: KanyuV6.Metric.spaceS) {
                                 ForEach(g.1) { e in archiveRow(e) }
                             }
                         }
@@ -258,8 +258,8 @@ struct AnnualArchiveView: View {
                     .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
                     .padding(.horizontal, 2)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceS)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -270,23 +270,23 @@ struct AnnualArchiveView: View {
     }
 
     private func archiveRow(_ e: AnnualArchiveEntry) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: "calendar.badge.clock")
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Ky.qingdai)
-                .frame(width: 36, height: 36)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(e.kind.scriptConverted)
                         .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                     if let y = e.year {
                         Text("\(y) 年".scriptConverted)
                             .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
-                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
                             .background(Ky.qingdai.opacity(0.13))
-                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .clipShape(Capsule())
                     }
                 }
                 Text("\(AnnualArchive.dateFmt.string(from: e.generatedAt)) · \(e.sizeKB) KB")
@@ -300,10 +300,10 @@ struct AnnualArchiveView: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, KanyuV6.Metric.rowGap)
+        .padding(.vertical, KanyuV6.Metric.rowGap)
         .background(Ky.elevated)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: KanyuV6.Metric.hairline))
     }
 }

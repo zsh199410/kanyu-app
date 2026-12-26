@@ -142,7 +142,7 @@ struct BacktestBarRow: View {
     let accuracy: Double?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
             HStack {
                 Text(title.scriptConverted).font(.subheadline).foregroundStyle(Ky.ink)
                 Spacer()
@@ -192,10 +192,10 @@ struct BacktestView: View {
                 if isLoading && data == nil {
                     ProgressView("正在汇总回测…".scriptConverted)
                         .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.top, 24)
+                        .padding(.top, KanyuV6.Metric.sectionGap)
                 }
                 if let errorText = errorText, data == nil {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         Text("回测暂未取到".scriptConverted)
                             .font(.headline).foregroundStyle(Ky.ink)
                         Text(errorText.scriptConverted)
@@ -241,7 +241,7 @@ struct BacktestView: View {
     }
 
     private func baziqaCard(_ baziqa: BacktestBaziqa) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             HStack {
                 Text("BaziQA 离线总账".scriptConverted)
                     .font(.headline).foregroundStyle(Ky.ink)
@@ -249,7 +249,7 @@ struct BacktestView: View {
                 Text("\(baziqa.correct) / \(baziqa.total)".scriptConverted)
                     .font(.headline).foregroundStyle(Ky.gold)
             }
-            HStack(spacing: 16) {
+            HStack(spacing: KanyuV6.Metric.spaceM) {
                 statItem(title: "准确率", value: percentText(baziqa.accuracy))
                 statItem(title: "年均准确率", value: percentText(baziqa.macroAccuracy))
                 statItem(title: "届次", value: "\(baziqa.perYear.count) 届")
@@ -261,7 +261,7 @@ struct BacktestView: View {
     }
 
     private func forecastCard(_ forecasts: BacktestForecasts) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             HStack {
                 Text("前瞻验真汇总".scriptConverted)
                     .font(.headline).foregroundStyle(Ky.ink)
@@ -273,7 +273,7 @@ struct BacktestView: View {
                 Text("本作用域暂无前瞻登记。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
             } else {
-                HStack(spacing: 16) {
+                HStack(spacing: KanyuV6.Metric.spaceM) {
                     statItem(title: "命中", value: "\(forecasts.hit)")
                     statItem(title: "未中", value: "\(forecasts.miss)")
                     statItem(title: "部分", value: "\(forecasts.partial)")
@@ -296,7 +296,7 @@ struct BacktestView: View {
     }
 
     private func marksCard(_ marks: BacktestMarks) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             HStack {
                 Text("验真打标汇总".scriptConverted)
                     .font(.headline).foregroundStyle(Ky.ink)
@@ -316,7 +316,7 @@ struct BacktestView: View {
     }
 
     private func yearCard(_ rows: [BacktestGroupRow]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             KySectionTitle(title: "前瞻 · 按年份".scriptConverted, trailing: "共 \(rows.count) 组")
             if rows.isEmpty {
                 Text("暂无按年份分组。".scriptConverted)
@@ -335,7 +335,7 @@ struct BacktestView: View {
     }
 
     private func personCard(_ rows: [BacktestPersonRow]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             KySectionTitle(title: "前瞻 · 按人物".scriptConverted, trailing: "共 \(rows.count) 组")
             if rows.isEmpty {
                 Text("暂无按人物分组。".scriptConverted)
@@ -354,7 +354,7 @@ struct BacktestView: View {
     }
 
     private func baziqaYearCard(_ rows: [BacktestYearRow], note: String) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             KySectionTitle(title: "BaziQA · 按年份".scriptConverted, trailing: "共 \(rows.count) 届")
             ForEach(rows) { row in
                 BacktestBarRow(
@@ -370,7 +370,7 @@ struct BacktestView: View {
     }
 
     private func statItem(title: String, value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 3) {
             Text(value.scriptConverted)
                 .font(.headline).foregroundStyle(Ky.ink)
             Text(title.scriptConverted)

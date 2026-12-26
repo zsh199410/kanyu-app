@@ -145,18 +145,18 @@ struct LuckyGuideView: View {
     private var banner: some View {
         Text("传统应用参考／民间象征层——本页内容图提醒与心安，不代表功效主张，别为它花高价买开运物。".scriptConverted)
             .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.cinnabar)
-            .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+            .padding(KanyuV6.Metric.rowGap).frame(maxWidth: .infinity, alignment: .leading)
             .background(Ky.cinnabar.opacity(0.07))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
     }
 
     // MARK: - 收藏
 
     private var favoritesCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             KySectionTitle(title: "我的收藏", trailing: "存在本机，不写数据文件")
             ForEach(favoriteSections, id: \.id) { section in
-                HStack(spacing: 8) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "star.fill")
                         .font(.caption).foregroundStyle(Ky.gold)
                     Text(section.title.scriptConverted)
@@ -197,7 +197,7 @@ struct LuckyGuideView: View {
     // MARK: - 喜用总览（引擎现算）
 
     private var overviewCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             KySectionTitle(title: "喜用总览", trailing: "30 维引擎现算")
             if xj.level == "中和" {
                 Text("本盘身中和，无固定喜忌（posterXiJi 定论：扶抑中和）。色卡按下表五行通说全列，仅作传统应用参考。".scriptConverted)
@@ -215,7 +215,7 @@ struct LuckyGuideView: View {
     // MARK: - 幸运色卡
 
     private var colorCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "幸运色卡", trailing: "五行配色通说应用层色值对照")
                 Spacer()
@@ -248,12 +248,12 @@ struct LuckyGuideView: View {
     }
 
     private func swatchRow(_ swatch: LuckyColorSwatch) -> some View {
-        HStack(spacing: 12) {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
+        HStack(spacing: KanyuV6.Metric.rowGap) {
+            RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                 .fill(Color(rgb: swatch.rgb))
-                .frame(width: 44, height: 44)
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Ky.line, lineWidth: 0.8))
-            VStack(alignment: .leading, spacing: 2) {
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
+            VStack(alignment: .leading, spacing: 3) {
                 Text("\(swatch.name) · \(swatch.wuxing)行".scriptConverted)
                     .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)
                 Text("HEX \(swatch.hex) · RGB \(swatch.rgbText)".scriptConverted)
@@ -266,7 +266,7 @@ struct LuckyGuideView: View {
     // MARK: - 幸运数字与方位（引擎结论原文）
 
     private var numberDirectionCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "幸运数字与方位", trailing: "30 维引擎现算")
                 Spacer()
@@ -323,14 +323,14 @@ struct LuckyGuideView: View {
     }
 
     private func sceneCard(id: String, title: String, rows: [(label: String, text: String)]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: title, trailing: "场景分级 · 应用层建议")
                 Spacer()
                 favoriteButton(id)
             }
             ForEach(rows.indices, id: \.self) { i in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     Text(rows[i].label.scriptConverted)
                         .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.gold)
                     Text(rows[i].text)
@@ -344,7 +344,7 @@ struct LuckyGuideView: View {
                 NavigationLink {
                     AccessoryListView()
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Text("打开配饰库".scriptConverted)
                             .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         Image(systemName: "chevron.right")
@@ -360,7 +360,7 @@ struct LuckyGuideView: View {
     // MARK: - 化解五路（引擎结论原文）
 
     private var resolveCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "化解五路", trailing: "破局五层法 · 引擎现算")
                 Spacer()
