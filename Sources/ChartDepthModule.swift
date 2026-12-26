@@ -275,7 +275,7 @@ struct ChartDepthView: View {
                 footnoteCard
             }
             .padding(.horizontal, KyV6.pageHorizontalMargin)
-            .padding(.top, 6)
+            .padding(.top, KanyuV6.Metric.spaceS)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -284,7 +284,7 @@ struct ChartDepthView: View {
     }
 
     private var headerCard: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text((person.name.isEmpty ? "本盘" : person.name) + " · 深度图表".scriptConverted)
@@ -308,10 +308,10 @@ struct ChartDepthView: View {
     }
 
     private var pillarStripCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("四柱".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
-            HStack(spacing: 8) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(0..<4, id: \.self) { i in
                     pillarCell(i)
                 }
@@ -335,7 +335,7 @@ struct ChartDepthView: View {
         return Button {
             selectPillar(i)
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: KanyuV6.Metric.spaceXS) {
                 Text(Self.pillarNames[i].scriptConverted)
                     .font(.caption2).fontWeight(.bold).foregroundStyle(Ky.sub)
                 Text(gz)
@@ -347,12 +347,12 @@ struct ChartDepthView: View {
                     .lineLimit(2)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
+            .padding(.vertical, KanyuV6.Metric.rowGap)
             .background(isPrimary ? Ky.cinnabar.opacity(0.12) : (isHit ? Ky.qingdai.opacity(0.12) : Ky.elevated))
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(isPrimary ? Ky.cinnabar : (isHit ? Ky.qingdai : Ky.line), lineWidth: isHit ? 1.6 : 0.8)
+                RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                    .stroke(isPrimary ? Ky.cinnabar : (isHit ? Ky.qingdai : Ky.line), lineWidth: isHit ? 1.6 : KanyuV6.Metric.hairline)
             )
         }
         .buttonStyle(.plain)
@@ -360,7 +360,7 @@ struct ChartDepthView: View {
     }
 
     private var radarCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("五行雷达 · 点顶点定位".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
             HStack {
@@ -375,10 +375,10 @@ struct ChartDepthView: View {
     }
 
     private var wuxingBarsCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("五行占比条 · 点行定位".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
-            VStack(spacing: 9) {
+            VStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(0..<5, id: \.self) { i in
                     wuxingBarRow(i)
                 }
@@ -412,13 +412,13 @@ struct ChartDepthView: View {
         return Button {
             selectWuxing(i)
         } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 Text(Self.wxNames[i])
                     .font(.system(size: 13, weight: .bold, design: .serif))
                     .foregroundStyle(KyV2.wuxingColors[i])
                     .frame(width: 24, height: 24)
                     .background(KyV2.wuxingColors[i].opacity(isSel ? 0.3 : 0.14))
-                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))
                     RoundedRectangle(cornerRadius: 5)
@@ -432,7 +432,7 @@ struct ChartDepthView: View {
                 Text(st.0.scriptConverted)
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(st.1)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
                     .background(st.1.opacity(0.12))
                     .clipShape(Capsule())
                     .frame(width: 36, alignment: .leading)
@@ -440,17 +440,17 @@ struct ChartDepthView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 2)
             .background(isSel ? Ky.qingdai.opacity(0.08) : Color.clear)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(Self.wxNames[i])占比 \(Int(p.rounded()))%，点按定位到含\(Self.wxNames[i])的柱")
     }
 
     private var shishenBarsCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("十神分布条 · 点行定位".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
-            VStack(spacing: 9) {
+            VStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(shiShenCounts, id: \.name) { row in
                     shishenBarRow(row)
                 }
@@ -467,7 +467,7 @@ struct ChartDepthView: View {
         return Button {
             selectShishen(row.name)
         } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 Text(row.name.scriptConverted)
                     .font(.system(size: 13, weight: .bold, design: .serif))
                     .foregroundStyle(Ky.ink)
@@ -489,14 +489,14 @@ struct ChartDepthView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 2)
             .background(isSel ? Ky.qingdai.opacity(0.08) : Color.clear)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(row.name)共 \(row.count) 处，位于 \(pillarText)，点按定位")
     }
 
     private var shishenRadarCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("十神雷达 · 点顶点定位".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
             HStack {
@@ -511,7 +511,7 @@ struct ChartDepthView: View {
     }
 
     private var linkageCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("联动定位".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
             if currentSelectionName.isEmpty {
@@ -521,10 +521,10 @@ struct ChartDepthView: View {
                 Text("当前选中：\(currentSelectionName)".scriptConverted)
                     .font(.callout).fontWeight(.bold).foregroundStyle(Ky.qingdai)
                 ForEach(currentMatches, id: \.pillar) { m in
-                    HStack(alignment: .top, spacing: 6) {
+                    HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         Text(Self.pillarNames[m.pillar].scriptConverted)
                             .font(.caption).fontWeight(.bold).foregroundStyle(.white)
-                            .padding(.horizontal, 8).padding(.vertical, 3)
+                            .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
                             .background(Ky.qingdai)
                             .clipShape(Capsule())
                         VStack(alignment: .leading, spacing: 2) {
@@ -543,12 +543,12 @@ struct ChartDepthView: View {
     }
 
     private var conclusionCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("结论反向定位（G4 复用）".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
             Text("点一行，定位到该条结论的目标柱与十神（InterpretEngine.locateTarget，30 条全量）。".scriptConverted)
                 .font(.caption2).foregroundStyle(Ky.sub)
-            VStack(spacing: 8) {
+            VStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(items.indices, id: \.self) { idx in
                     conclusionRow(items[idx])
                 }
@@ -565,7 +565,7 @@ struct ChartDepthView: View {
         return Button {
             locateConclusion(item)
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai)
                 Text(item.title.scriptConverted)
                     .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)
@@ -576,16 +576,16 @@ struct ChartDepthView: View {
                     .lineLimit(1)
                 Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
             }
-            .padding(.horizontal, 10).padding(.vertical, 7)
+            .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
             .background(isSel ? Ky.cinnabar.opacity(0.08) : Ky.elevated)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("定位到\(label)")
     }
 
     private var footnoteCard: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("口径与来源".scriptConverted)
                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
             Text("本页只展示盘面事实（五行占比、十神计数、所在柱）与引擎已有定论（喜忌、30 维结论原文），不新编断语；五行归属与十神关系与 BaziModule 同口径。".scriptConverted)

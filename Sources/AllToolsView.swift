@@ -19,11 +19,11 @@ struct ContextualToolDestination: View {
 
     @ViewBuilder private var content: some View {
         if Self.chartRequiredIDs.contains(item.id), peopleStore.currentPerson == nil {
-            VStack(spacing: 16) {
+            VStack(spacing: KanyuV6.Metric.cardGap) {
                 ContentUnavailableView("请先选择人物档案", systemImage: "person.crop.circle.badge.questionmark",
                     description: Text("此工具需要出生资料。请先创建或选择人物。"))
                 Button("新建人物档案") { showingNewPerson = true }
-                    .buttonStyle(.borderedProminent).padding(.bottom, 24)
+                    .buttonStyle(.borderedProminent).padding(.bottom, KanyuV6.Metric.sectionGap)
             }
         } else if let person = peopleStore.currentPerson {
             toolDestination(
@@ -545,7 +545,7 @@ struct AllToolsView: View {
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                             .strokeBorder(item.color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false))
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(item.title.scriptConverted)
                     .font(KanyuV6.Typography.rowTitle)
                     .foregroundStyle(Ky.ink)

@@ -79,8 +79,8 @@ struct ForecastView: View {
                 AutoModuleAIPanel(title: "前瞻回验", facts: ["待验", "命中", "部分", "未中"].map { status in LocalAIFact(id: status, title: status, value: "\(store.entries.filter { $0.status == status }.count) 条") }, rule: "本地冻结记录状态计数 · 不读取断语原文、不修改登记")
             }
             ForEach(store.entries) { e in
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Text(e.personName).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text("\(String(e.targetYear)) 年").font(.caption).foregroundStyle(Ky.gold)
                         Spacer()
@@ -90,7 +90,7 @@ struct ForecastView: View {
                             }
                         } label: {
                             Text(e.status.scriptConverted).font(.caption2).fontWeight(.semibold)
-                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
                                 .background(e.status == "命中" ? Ky.jade.opacity(0.18)
                                             : e.status == "未中" ? Ky.cinnabar.opacity(0.14) : Ky.bg)
                                 .clipShape(Capsule()).foregroundStyle(Ky.ink)

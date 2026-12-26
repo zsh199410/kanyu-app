@@ -49,7 +49,7 @@ struct SynastryView: View {
     private func selected(_ id: UUID?) -> Person? { store.people.first { $0.id == id } }
 
     private var pickerCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             personPicker("甲方".scriptConverted, selection: $aId)
             personPicker("乙方".scriptConverted, selection: $bId)
         }
@@ -123,7 +123,7 @@ struct SynastryView: View {
     }
 
     private func card(_ title: String, conclusion: String, facts: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(title.scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
             EvidenceChainView(conclusion: conclusion, links: [("盘面", facts)])
         }

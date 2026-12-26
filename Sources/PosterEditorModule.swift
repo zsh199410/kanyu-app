@@ -59,7 +59,7 @@ struct PosterEditorView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
                     Picker("海报款式", selection: $style) {
                         ForEach(PosterStyle.allCases, id: \.self) { option in
                             Text(option.rawValue).tag(option)
@@ -114,7 +114,7 @@ struct PosterEditorView: View {
                             .scaledToFit()
                             .frame(maxWidth: .infinity)
                             .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
-                            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
+                            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                     } else {
                         ProgressView("正在渲染海报…")
                             .frame(maxWidth: .infinity)
@@ -125,7 +125,7 @@ struct PosterEditorView: View {
                             Label("保存 / 分享编辑后海报（1080宽 PNG）", systemImage: "square.and.arrow.down")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
+                                .padding(.vertical, KanyuV6.Metric.rowGap)
                         }
                         .buttonStyle(KyPrimaryButton())
                         Button {
@@ -137,7 +137,7 @@ struct PosterEditorView: View {
                             Label("保存到相册", systemImage: "photo.badge.plus")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
+                                .padding(.vertical, KanyuV6.Metric.rowGap)
                         }
                         .buttonStyle(KyPrimaryButton())
                         if let saveMessage {

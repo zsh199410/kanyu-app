@@ -722,7 +722,7 @@ struct TermButton: View {
         Button(display) { show = true }
             .buttonStyle(.plain)
             .kyBottomSheet(isPresented: $show, title: term) {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text(term).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                     Text(TermGlossary.text(for: term).scriptConverted).font(.callout).foregroundStyle(Ky.ink)
                     Text("释义取自本系统知识库表达层（十神五关系／长生查法／刑冲合会表），不作断语。".scriptConverted)
@@ -811,19 +811,19 @@ struct InterpretView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 NavigationLink { LearningCenterView() } label: {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         Label("先看结论，再展开依据", systemImage: "book.closed")
                             .font(.headline)
                         Text(LearningContent.readingOrder.scriptConverted)
                             .font(.body).lineSpacing(4)
-                    }.frame(maxWidth: .infinity, alignment: .leading).padding(16)
-                        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 16))
+                    }.frame(maxWidth: .infinity, alignment: .leading).padding(KanyuV6.Metric.cardInset)
+                        .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius))
                 }.buttonStyle(.plain)
                 AutoModuleAIPanel(title: "完整八字解读", facts: ModuleAIFacts.bazi(chart), rule: "当前命盘结构 · 解读原文不改")
                 // 顶部总控栏：分类胶囊＋全文听书＋搜索
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     HStack {
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: 3) {
                             Text((name.isEmpty ? "本盘" : name) + " · \(allItems.count) 项解读 · ".scriptConverted + accuracyLine(titles: allItems.map { $0.title }).scriptConverted)
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             Text("日主 \(chart.rizhu) · 四柱 \(chart.pillars.joined(separator: " ")) · 每条附盘面与典籍依据".scriptConverted)
@@ -831,12 +831,12 @@ struct InterpretView: View {
                         }
                         Spacer()
                         Button { showGlossary = true } label: {
-                            HStack(spacing: 5) {
+                            HStack(spacing: KanyuV6.Metric.spaceXS) {
                                 Image(systemName: "book.fill")
                                 Text("术语".scriptConverted)
                             }
                             .font(.caption).fontWeight(.semibold)
-                            .padding(.horizontal, 11).padding(.vertical, 6)
+                            .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                             .background(Ky.elevated)
                             .foregroundStyle(Ky.qingdai)
                             .clipShape(Capsule())
@@ -845,12 +845,12 @@ struct InterpretView: View {
                             let textToRead = filteredIndices.map { "\(allItems[$0].title)。\(allItems[$0].conclusion)" }.joined(separator: "。")
                             speaker.read(textToRead)
                         } label: {
-                            HStack(spacing: 5) {
+                            HStack(spacing: KanyuV6.Metric.spaceXS) {
                                 Image(systemName: speaker.speaking ? "stop.circle.fill" : "speaker.wave.2.circle.fill")
                                 Text(speaker.speaking ? "停止".scriptConverted : "听本组".scriptConverted)
                             }
                             .font(.caption).fontWeight(.semibold)
-                            .padding(.horizontal, 11).padding(.vertical, 6)
+                            .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                             .background(speaker.speaking ? Ky.cinnabar : Ky.qingdai)
                             .foregroundStyle(.white)
                             .clipShape(Capsule())
@@ -864,7 +864,7 @@ struct InterpretView: View {
 
                     // 分类速选胶囊条（解决 28 张卡片一字长蛇阵盲滑痛点）
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 7) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             ForEach(Self.categories.indices, id: \.self) { cIdx in
                                 let active = selectedCategory == cIdx
                                 let count = cIdx == 0 ? allItems.count : Self.categories[cIdx].1.count
@@ -874,7 +874,7 @@ struct InterpretView: View {
                                 } label: {
                                     Text("\(Self.categories[cIdx].0) \(count)".scriptConverted)
                                         .font(.caption).fontWeight(active ? .bold : .medium)
-                                        .padding(.horizontal, 11).padding(.vertical, 6)
+                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
                                         .clipShape(Capsule())
@@ -884,7 +884,7 @@ struct InterpretView: View {
                     }
 
                     // 页内快速检索
-                    HStack(spacing: 8) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(Ky.sub)
                         TextField("搜解读主题或关键词，如：事业、婚姻、调候", text: $searchQuery)
                             .font(.caption)
@@ -895,15 +895,15 @@ struct InterpretView: View {
                             .accessibilityLabel("清除搜索")
                         }
                     }
-                    .padding(.horizontal, 10).padding(.vertical, 7)
+                    .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                     .background(Ky.elevated)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                 }.kyCard()
 
                 if filteredIndices.isEmpty {
                     Text("没有匹配的解盘维度，请切换上方分类或清空搜索词。".scriptConverted)
                         .font(.callout).foregroundStyle(Ky.sub)
-                        .frame(maxWidth: .infinity).padding(.vertical, 20)
+                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.pageInset)
                 } else {
                     ForEach(filteredIndices, id: \.self) { i in
                         let tag = categoryTag(for: allItems[i].title)
@@ -917,7 +917,7 @@ struct InterpretView: View {
                                 expandedItemsStored = encodeExpandedItems(s)
                             }
                         )) {
-                            VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                                 if !isCore {
                                     Text("【原局底牌】".scriptConverted).font(.caption2).fontWeight(.bold).foregroundStyle(Ky.qingdai)
                                 }
@@ -926,16 +926,16 @@ struct InterpretView: View {
                                 Button {
                                     locate(target)
                                 } label: {
-                                    HStack(spacing: 6) {
+                                    HStack(spacing: KanyuV6.Metric.spaceS) {
                                         Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai)
                                         Text("定位到".scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                                         Text(locateLabel(for: target)).font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink)
                                         Spacer()
                                         Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
                                     }
-                                    .padding(.horizontal, 10).padding(.vertical, 7)
+                                    .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                                     .background(Ky.elevated)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("定位到\(locateLabel(for: target))，返回八字页查看四柱")
@@ -944,16 +944,16 @@ struct InterpretView: View {
                                 }
                                 verificationFooter(item: allItems[i])
                             }
-                            .padding(.top, 6)
+                            .padding(.top, KanyuV6.Metric.spaceS)
                         } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack(spacing: 8) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                                HStack(spacing: KanyuV6.Metric.spaceS) {
                                     Text(String(format: "%02d", i + 1))
                                         .font(KyV2.tabular(11, weight: .bold))
                                         .foregroundStyle(.white)
                                         .frame(width: 24, height: 22)
                                         .background(tag.1)
-                                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))
                                     Text(allItems[i].title.scriptConverted)
                                         .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                                     KyBadge(text: tag.0, color: tag.1)
@@ -964,7 +964,7 @@ struct InterpretView: View {
                                         Image(systemName: "speaker.wave.2")
                                             .font(.caption)
                                             .foregroundStyle(Ky.qingdai)
-                                            .padding(6)
+                                            .padding(KanyuV6.Metric.spaceS)
                                             .background(Ky.elevated)
                                             .clipShape(Circle())
                                     }
@@ -976,7 +976,7 @@ struct InterpretView: View {
                                         Image(systemName: "scope")
                                             .font(.caption)
                                             .foregroundStyle(Ky.qingdai)
-                                            .padding(6)
+                                            .padding(KanyuV6.Metric.spaceS)
                                             .background(Ky.elevated)
                                             .clipShape(Circle())
                                     }
@@ -1026,19 +1026,19 @@ struct InterpretView: View {
 
     private func verificationFooter(item: InterpretItem) -> some View {
         let _ = verifyTick
-        return VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Divider()
-            HStack(spacing: 6) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 Text("验真溯源".scriptConverted).font(.caption2).fontWeight(.bold).foregroundStyle(Ky.gold)
                 Text("紫金山天文台节气 · 真太阳时校正 · 五典卷目见上方「法则」".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
             }
             Text("验真依据链：\(verifyChain)".scriptConverted)
                 .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 8) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 Button("已应验".scriptConverted) { VerifyStore.set(item.title, ownerID: verificationOwnerID, true); verifyTick += 1 }
                     .font(.caption2).fontWeight(.bold)
-                    .padding(.horizontal, 9).padding(.vertical, 5)
+                    .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                     .background(VerifyStore.mark(for: item.title, ownerID: verificationOwnerID) == true ? Ky.jade : Ky.elevated)
                     .foregroundStyle(VerifyStore.mark(for: item.title, ownerID: verificationOwnerID) == true ? Color.white : Ky.ink)
                     .clipShape(Capsule())
@@ -1046,7 +1046,7 @@ struct InterpretView: View {
                     .disabled(verificationOwnerID == nil)
                 Button("待回验".scriptConverted) { VerifyStore.set(item.title, ownerID: verificationOwnerID, false); verifyTick += 1 }
                     .font(.caption2).fontWeight(.bold)
-                    .padding(.horizontal, 9).padding(.vertical, 5)
+                    .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                     .background(VerifyStore.mark(for: item.title, ownerID: verificationOwnerID) == false ? Ky.cinnabar : Ky.elevated)
                     .foregroundStyle(VerifyStore.mark(for: item.title, ownerID: verificationOwnerID) == false ? Color.white : Ky.ink)
                     .clipShape(Capsule())
@@ -1064,14 +1064,14 @@ struct InterpretView: View {
     }
 
     private func threePartRows(chart: BaziChart, item: InterpretItem, allItems: [InterpretItem]) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             threePartRow("【岁运引动】", InterpretEngine.yunHint(chart: chart, title: item.title))
             threePartRow("【现实避坑指南】", InterpretEngine.guideHint(items: allItems, title: item.title))
         }
         .padding(.top, 2)
     }
     private func threePartRow(_ label: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 6) {
+        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             Text(label.scriptConverted).font(.caption2).fontWeight(.bold).foregroundStyle(Ky.gold).frame(width: 96, alignment: .leading)
             Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink)
         }
@@ -1080,7 +1080,7 @@ struct InterpretView: View {
         NavigationStack {
             List {
                 ForEach(TermGlossary.texts.keys.sorted(), id: \.self) { term in
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text(term).font(.callout).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text((TermGlossary.texts[term] ?? "").scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                     }

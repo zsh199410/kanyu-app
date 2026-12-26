@@ -1086,7 +1086,7 @@ struct MeihuaView: View {
                 Text("只做时间起卦：一事一断的占卜辅助线，不编断语。起卦后自动进前瞻登记，到期回验。".scriptConverted)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     DatePicker("起卦时间".scriptConverted, selection: $date)
                     TextField("问事（可选）", text: $question)
                         .textFieldStyle(.roundedBorder)
@@ -1099,7 +1099,7 @@ struct MeihuaView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
-                    HStack(spacing: 12) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         Button("起卦并登记前瞻".scriptConverted) {
                             cast(register: true)
                         }
@@ -1153,7 +1153,7 @@ struct MeihuaView: View {
     }
 
     private func guaCard(title: String, g: MeihuaHexagram) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("\(title) · \(g.name)".scriptConverted)
                 .font(.headline)
             Text("\(g.upper)上\(g.lower)下")
@@ -1165,14 +1165,14 @@ struct MeihuaView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
+        .padding(KanyuV6.Metric.cardInset)
         .background(Ky.elevated)
-        .cornerRadius(12)
+        .cornerRadius(KanyuV6.Metric.innerRadius)
     }
 
     private func resultView(_ r: MeihuaResult) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text("起卦收据".scriptConverted)
                     .font(.headline)
                 Text("钟表时间 \(dateFormatter.string(from: r.clock)) · 真太阳时 \(dateFormatter.string(from: r.corrected))（校正 \(String(format: "%.1f", r.correctionMinutes)) 分钟，经度 \(String(format: "%.1f", r.lon))）".scriptConverted)
@@ -1182,13 +1182,13 @@ struct MeihuaView: View {
                 Text(lunarLine)
                     .font(.subheadline)
             }
-            .padding()
+            .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(12)
+            .cornerRadius(KanyuV6.Metric.innerRadius)
             guaCard(title: "本卦", g: r.ben)
             guaCard(title: "互卦", g: r.hu)
             guaCard(title: "变卦", g: r.bian)
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("动爻 · 第\(r.moving)爻（\(r.movingYao.title)）".scriptConverted)
                     .font(.headline)
                 Text(r.movingYao.text)
@@ -1199,10 +1199,10 @@ struct MeihuaView: View {
                     .font(.subheadline)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(12)
-            VStack(alignment: .leading, spacing: 6) {
+            .cornerRadius(KanyuV6.Metric.innerRadius)
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("体用生克".scriptConverted)
                     .font(.headline)
                 Text("\(r.tiyongLabel)：\(r.tiyongText)".scriptConverted)
@@ -1211,10 +1211,10 @@ struct MeihuaView: View {
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(12)
-            VStack(alignment: .leading, spacing: 6) {
+            .cornerRadius(KanyuV6.Metric.innerRadius)
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("六爻 · \(r.palace)\(r.generation)（世\(r.shi)应\(r.ying)）".scriptConverted)
                     .font(.headline)
                 ForEach(r.lines, id: \.pos) { l in
@@ -1238,9 +1238,9 @@ struct MeihuaView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(12)
+            .cornerRadius(KanyuV6.Metric.innerRadius)
             if registered {
                 Text("已自动进前瞻登记，原文冻结，到期在前瞻登记簿回验。".scriptConverted)
                     .font(.caption)

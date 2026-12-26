@@ -60,8 +60,8 @@ struct MonthCalendarTabView: View {
             LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 AlmanacCalendarCard(date: $date)
                 AutoModuleAIPanel(title: "干支日历", facts: ModuleAIFacts.almanac(date), rule: "所选日期 · 原生历书")
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
+                    HStack(alignment: .firstTextBaseline, spacing: KanyuV6.Metric.spaceS) {
                         Text(info.dayInGanZhi + "日")
                             .font(.system(.title2, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("\(info.yearInGanZhi)年 · \(info.monthInGanZhi)月 · 农历\(info.monthInChinese)月\(info.dayInChinese)".scriptConverted)
@@ -69,12 +69,12 @@ struct MonthCalendarTabView: View {
                         Spacer()
                         KyBadge(text: "\(info.zhiXing)日", color: Ky.qingdai)
                     }
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         KyBadge(text: "宜", color: Ky.jade, filled: true)
                         Text(info.dayYi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         KyBadge(text: "忌", color: Ky.cinnabar, filled: true)
                         Text(info.dayJi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.sub)
                             .fixedSize(horizontal: false, vertical: true)
@@ -210,7 +210,7 @@ struct ZejiView: View {
                     Text("从上方选一位命主，自动过滤冲克其日支／年支的日子并标出专属大吉日。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "择吉事项", trailing: "近 \(horizon) 天历书初筛")
                     Picker("筛选范围", selection: $horizon) {
                         ForEach([7, 30, 90], id: \.self) { days in
@@ -219,7 +219,7 @@ struct ZejiView: View {
                     }
                     .pickerStyle(.segmented)
                     .onChange(of: horizon) { _ in computeMatches(for: event) }
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS), count: 4), spacing: KanyuV6.Metric.spaceS) {
                         ForEach(Self.events, id: \.self) { e in
                             let isSel = event == e
                             Button {
@@ -269,13 +269,13 @@ struct ZejiView: View {
                         Text("可切换上方其他事项，或在黄历页翻看下月日期。".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 20)
+                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.pageInset)
                     .kyCard()
                 } else {
                     ForEach(cachedMatches) { item in
                         NavigationLink { AlmanacView(initialDate: item.date) } label: {
-                            HStack(spacing: 12) {
-                                VStack(spacing: 2) {
+                            HStack(spacing: KanyuV6.Metric.rowGap) {
+                                VStack(spacing: 3) {
                                     Text("\(item.monthNum)月").font(.caption2).foregroundStyle(Ky.sub)
                                     Text("\(item.dayNum)").font(KyV2.tabular(20, weight: .bold)).foregroundStyle(Ky.qingdai)
                                     Text("周\(item.weekInChinese)").font(.caption2).foregroundStyle(Ky.sub)
@@ -284,8 +284,8 @@ struct ZejiView: View {
                                 .background(Ky.elevated)
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
 
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack(spacing: 6) {
+                                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                                    HStack(spacing: KanyuV6.Metric.spaceS) {
                                         Text(item.lunarTitle).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                         KyBadge(text: item.ganZhiZhiXing, color: Ky.gold)
                                         if item.isSpecial { KyBadge(text: "命主专属大吉日", color: Ky.cinnabar, filled: true) }
@@ -362,7 +362,7 @@ struct WealthView: View {
         let ku = Self.kuOf[dayWx] ?? ""
         let kuPillars = ["年", "月", "日", "时"].enumerated().filter { ch.pillars[$0.offset].last.map { String($0) } == ku }.map { $0.element }
         return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 HStack {
                     Text("\(p.name.isEmpty ? "未命名" : p.name)")
                         .font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -372,7 +372,7 @@ struct WealthView: View {
                         .font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
                 Divider()
-                HStack(spacing: 10) {
+                HStack(spacing: KanyuV6.Metric.rowGap) {
                     metricBox("正财（透＋藏）", "\(zhengCai) 处", zhengCai > 0 ? Ky.jade : Ky.sub)
                     metricBox("偏财（透＋藏）", "\(pianCai) 处", pianCai > 0 ? Ky.gold : Ky.sub)
                     metricBox("财库（\(dayWx)库\(ku)）", kuPillars.isEmpty ? "原局无库" : "\(kuPillars.joined(separator: "、"))柱见库", kuPillars.isEmpty ? Ky.sub : Ky.cinnabar)
@@ -400,7 +400,7 @@ struct WealthView: View {
                         Spacer()
                         KyBadge(text: "运干 · \(ss)", color: isCai ? Ky.gold : Ky.sub, filled: isCai)
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, KanyuV6.Metric.spaceXS)
                     if i < ch.dayunGanZhi.count - 1 { Divider().opacity(0.4) }
                 }
             }.kyCard()
@@ -408,7 +408,7 @@ struct WealthView: View {
     }
 
     private func metricBox(_ label: String, _ value: String, _ color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
             Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
             Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1)
         }
@@ -436,16 +436,16 @@ struct CompareView: View {
                     .font(.caption).foregroundStyle(Ky.sub)
                 if peopleStore.people.isEmpty {
                     Text("还没有人物档案——先到「人物档案」建人，再回来对比。".scriptConverted)
-                        .font(.callout).foregroundStyle(Ky.sub).padding(.top, 12)
+                        .font(.callout).foregroundStyle(Ky.sub).padding(.top, KanyuV6.Metric.rowGap)
                 } else {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS), GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS)], spacing: KanyuV6.Metric.spaceS) {
                         ForEach(peopleStore.people) { p in
                             let isSel = selected.contains(p.id)
                             Button {
                                 if isSel { selected.remove(p.id) }
                                 else if selected.count < 4 { selected.insert(p.id) }
                             } label: {
-                                HStack(spacing: 8) {
+                                HStack(spacing: KanyuV6.Metric.spaceS) {
                                     Image(systemName: isSel ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(isSel ? Ky.qingdai : Ky.sub)
                                     Text(p.name.isEmpty ? "未命名" : p.name)
@@ -454,10 +454,10 @@ struct CompareView: View {
                                     Spacer()
                                     Text(p.gender == "M" ? "男" : "女").font(.caption2).foregroundStyle(Ky.sub)
                                 }
-                                .padding(10)
+                                .padding(KanyuV6.Metric.rowGap)
                                 .background(isSel ? Ky.qingdai.opacity(0.11) : Ky.card)
-                                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(isSel ? Ky.qingdai : Ky.line, lineWidth: isSel ? 1.2 : 0.7))
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(isSel ? Ky.qingdai : Ky.line, lineWidth: isSel ? 1.2 : KanyuV6.Metric.hairline))
+                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                             }.buttonStyle(.plain)
                         }
                     }
@@ -468,7 +468,7 @@ struct CompareView: View {
                         let sameRizhu = Set(charts.map { $0.rizhu }).count == 1
                         let sameDay = Set(charts.map { $0.dayPillar }).count == 1
                         if sameRizhu || sameDay {
-                            HStack(spacing: 6) {
+                            HStack(spacing: KanyuV6.Metric.spaceS) {
                                 Image(systemName: "sparkle").foregroundStyle(Ky.gold)
                                 Text("共性发现：\(sameRizhu ? "日主皆为 \(charts[0].rizhu)" : "")\(sameRizhu && sameDay ? "；" : "")\(sameDay ? "日柱皆为 \(charts[0].dayPillar)" : "")")
                                     .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
@@ -476,7 +476,7 @@ struct CompareView: View {
                         }
                         ForEach(picked.indices, id: \.self) { i in
                             let p = picked[i]; let ch = charts[i]
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                                 HStack {
                                     Text(p.name.isEmpty ? "未命名" : p.name)
                                         .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -485,10 +485,10 @@ struct CompareView: View {
                                     Text("日主 \(ch.rizhu) · 旬空 \(ch.xunKong)")
                                         .font(.caption).foregroundStyle(Ky.sub)
                                 }
-                                HStack(spacing: 8) {
+                                HStack(spacing: KanyuV6.Metric.spaceS) {
                                     ForEach(0..<4, id: \.self) { col in
                                         let gz = ch.pillars[col]
-                                        VStack(spacing: 2) {
+                                        VStack(spacing: 3) {
                                             Text(["年柱", "月柱", "日柱", "时柱"][col]).font(.caption2).foregroundStyle(Ky.sub)
                                             HStack(spacing: 2) {
                                                 Text(String(gz.first!)).foregroundStyle(KyV2.color(forChar: gz.first!))
@@ -497,8 +497,8 @@ struct CompareView: View {
                                             .font(.system(.title3, design: .serif)).fontWeight(.bold)
                                             Text(ch.stemShiShen[col]).font(.system(size: 10)).foregroundStyle(Ky.gold)
                                         }
-                                        .frame(maxWidth: .infinity).padding(.vertical, 6)
-                                        .background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.spaceS)
+                                        .background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS, style: .continuous))
                                     }
                                 }
                                 Text("命宫 \(ch.mingGong) · 身宫 \(ch.shenGong) · 胎元 \(ch.taiYuan)".scriptConverted)
@@ -602,7 +602,7 @@ struct MyView: View {
     private var personalProfileSection: some View {
         if let p = PeopleStore.shared.currentPerson {
             NavigationLink { PersonDetailView(person: p, store: PeopleStore.shared) } label: {
-                HStack(spacing: 12) {
+                HStack(spacing: KanyuV6.Metric.rowGap) {
                     Text(currentPersonAvatarText)
                         .font(.system(size: 16, weight: .bold, design: .serif))
                         .foregroundStyle(Ky.qingdai)
@@ -625,7 +625,7 @@ struct MyView: View {
             }.buttonStyle(.plain)
         } else {
             NavigationLink { PeopleView() } label: {
-                HStack(spacing: 12) {
+                HStack(spacing: KanyuV6.Metric.rowGap) {
                     Text("命")
                         .font(.system(size: 16, weight: .bold, design: .serif))
                         .foregroundStyle(Ky.qingdai)
@@ -729,7 +729,7 @@ struct MyView: View {
 
                 // (6) 显示设置：深色手动切换（跟随系统／浅色／深色三档）＋语言（简／繁）
                 KySectionTitle(title: "显示设置", trailing: "深色 · 语言")
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("深色模式")
                         .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                     Picker("深色模式", selection: $appearanceRaw) {
@@ -745,7 +745,7 @@ struct MyView: View {
 
                 // (7) 通知设置（原「每日运势」组，内容不动）
                 KySectionTitle(title: "通知设置", trailing: "本机本地通知")
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Toggle("每日推送今日运势", isOn: $notifyEnabled)
                         .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         .tint(Ky.qingdai)
@@ -847,13 +847,13 @@ struct AboutView: View {
                 }.kyCard()
 
                 KySectionTitle(title: "隐私说明", trailing: "本机优先")
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("核心排盘可在本机运行，人物档案、前瞻与测量记录默认保存在本机；每日通知为本地通知。AI 问答会发送问题原文及所选人物的姓名、出生日期时间、性别、经度和时间校正选项到 bazi.vip668.xin。盲测、回测与远程服务也需要联网；勘察包上传由你主动操作。客户端不能核实服务端的留存、日志和模型转发策略。重要数据请独立备份。".scriptConverted)
                         .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                 }.kyCard()
 
                 KySectionTitle(title: "致谢", trailing: "五典正法")
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("断语口径以《滴天髓》《子平真诠》《穷通宝鉴》《三命通会》《渊海子平》五典为准；紫微亮度表采中州派口径；奇门拆补法定局依《奇门遁甲统宗》。金标准对拍与依据链见学堂页「依据与金标准」。".scriptConverted)
                         .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                 }.kyCard()
