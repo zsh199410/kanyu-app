@@ -5158,5 +5158,233 @@
   "before": "                    Button(\"今年\") { year = Calendar.current.component(.year, from: Date()) }\n                        .font(.caption).foregroundStyle(Ky.qingdai)",
   "after": "                    Button(\"今年\") { year = Calendar.current.component(.year, from: Date()) }\n                        .font(.caption).foregroundStyle(Ky.qingdai)\n                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
   "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                    Text(\"还没有人物档案——先到「人物档案」建人，再回来对比。\".scriptConverted)\n                        .font(.callout).foregroundStyle(Ky.sub).padding(.top, KanyuV6.Metric.rowGap)",
+  "after": "                    KyEmptyState(icon: \"person.2\", title: \"还没有人物档案\", message: \"先到「人物档案」建人，再回来对比。\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                    Text(\"没有匹配的解盘维度，请切换上方分类或清空搜索词。\".scriptConverted)\n                        .font(.callout).foregroundStyle(Ky.sub)\n                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.pageInset)",
+  "after": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有匹配的解盘维度\", message: \"请切换上方分类或清空搜索词。\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "                Text(\"还没有人物。把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "after": "                KyEmptyState(icon: \"person.crop.circle.badge.plus\", title: \"还没有人物\", message: \"把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。\")\n                    .listRowBackground(Color.clear)\n                    .listRowSeparator(.hidden)\n                    .listRowInsets(EdgeInsets(top: KanyuV6.Metric.spaceS, leading: KanyuV6.Metric.pageInset, bottom: KanyuV6.Metric.spaceS, trailing: KanyuV6.Metric.pageInset))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "                Text(\"还没有登记。规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "after": "                KyEmptyState(icon: \"bookmark\", title: \"还没有登记\", message: \"规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。\")\n                    .listRowBackground(Color.clear)\n                    .listRowSeparator(.hidden)\n                    .listRowInsets(EdgeInsets(top: KanyuV6.Metric.spaceS, leading: KanyuV6.Metric.pageInset, bottom: KanyuV6.Metric.spaceS, trailing: KanyuV6.Metric.pageInset))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                Text(\"本作用域暂无前瞻登记。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "after": "                Text(\"本作用域暂无前瞻登记。\".scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                    .lineSpacing(3)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                Text(\"暂无按年份分组。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "after": "                Text(\"暂无按年份分组。\".scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                    .lineSpacing(3)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                Text(\"暂无按人物分组。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "after": "                Text(\"暂无按人物分组。\".scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                    .lineSpacing(3)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                Text(\"暂无大运资料，请核对人物档案。\".scriptConverted)\n                    .font(.body).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "after": "                Text(\"暂无大运资料，请核对人物档案。\".scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                    .lineSpacing(3)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                Text(\"本柱与他柱暂无五合、六合、三合、冲、刑、穿牵动。\".scriptConverted)\n                    .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "                Text(\"本柱与他柱暂无五合、六合、三合、冲、刑、穿牵动。\".scriptConverted)\n                    .font(.caption).foregroundStyle(Ky.sub)\n                    .lineSpacing(2)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                        VStack(spacing: 8) {\n                            Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)",
+  "after": "                        VStack(spacing: KanyuV6.Metric.rowGap) {\n                            Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)\n                                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)\n                                .background(Ky.elevated,\n                                            in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,\n                                                                 style: .continuous))\n                                .accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                                .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)",
+  "after": "                                .font(KanyuV6.Typography.rowTitle).foregroundStyle(Ky.ink)\n                                .multilineTextAlignment(.center)\n                                .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                                .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                        }\n                        .frame(maxWidth: .infinity).padding(18).kyCard()",
+  "after": "                                .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                                .lineSpacing(3)\n                                .fixedSize(horizontal: false, vertical: true)\n                        }\n                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.sectionGap).kyCard()",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "                        Text(errorText.scriptConverted)\n                            .foregroundStyle(.red)",
+  "after": "                        Text(errorText.scriptConverted)\n                            .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.cinnabar)\n                            .lineSpacing(3)\n                            .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                if !controller.notice.isEmpty { Text(controller.notice).font(.callout).foregroundStyle(Ky.sub) }",
+  "after": "                if !controller.notice.isEmpty {\n                    Text(controller.notice)\n                        .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                        .lineSpacing(3)\n                        .fixedSize(horizontal: false, vertical: true)\n                }",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                Text(\"盘上无据：当前试点未匹配可展示的字段。\").foregroundStyle(Ky.sub)",
+  "after": "                Text(\"盘上无据：当前试点未匹配可展示的字段。\")\n                    .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                    .lineSpacing(3)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                    Text(\"未能起局：节气或干支不在口径表内，请换个时间再试。\".scriptConverted)\n                        .font(.callout).foregroundStyle(Ky.cinnabar)",
+  "after": "                    Text(\"未能起局：节气或干支不在口径表内，请换个时间再试。\".scriptConverted)\n                        .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.cinnabar)\n                        .lineSpacing(3)\n                        .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "ScrollView(.horizontal) {",
+  "after": "ScrollView(.horizontal, showsIndicators: false) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "            .navigationTitle(\"八字排盘\".scriptConverted)",
+  "after": "            .navigationTitle(\"八字排盘\".scriptConverted)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "        .navigationTitle(\"紫微斗数\".scriptConverted)",
+  "after": "        .navigationTitle(\"紫微斗数\".scriptConverted)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "        .navigationTitle(\"手相 · 测量与描线\".scriptConverted)",
+  "after": "        .navigationTitle(\"手相 · 测量与描线\".scriptConverted)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "        .navigationTitle(\"面相 · 三停校准\".scriptConverted)",
+  "after": "        .navigationTitle(\"面相 · 三停校准\".scriptConverted)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "            .navigationTitle(isNew ? \"新建人物\".scriptConverted : \"编辑人物\".scriptConverted)",
+  "after": "            .navigationTitle(isNew ? \"新建人物\".scriptConverted : \"编辑人物\".scriptConverted)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "            .navigationTitle(\"新登记\".scriptConverted)",
+  "after": "            .navigationTitle(\"新登记\".scriptConverted)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "            .navigationTitle(\"海报编辑器\")",
+  "after": "            .navigationTitle(\"海报编辑器\")\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "        .navigationTitle(name.isEmpty ? \"30 条五典解盘\".scriptConverted : \"解盘 · \".scriptConverted + name)",
+  "after": "        .navigationTitle(name.isEmpty ? \"30 条五典解盘\".scriptConverted : \"解盘 · \".scriptConverted + name)\n        .scrollDismissesKeyboard(.interactively)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "    @AppStorage(\"kanyu.localai.useQwen\") private var useQwen = false",
+  "after": "    @AppStorage(\"kanyu.localai.useQwen\") private var useQwen = false\n    @FocusState private var fieldFocused: Bool",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                        TextField(\"公历年份（1900–2100）\", text: $input.year).keyboardType(.numberPad)",
+  "after": "                        TextField(\"公历年份（1900–2100）\", text: $input.year).keyboardType(.numberPad)\n                            .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                        TextField(\"明确输入经度（东正西负）\", text: $input.longitude)\n                            .keyboardType(.numbersAndPunctuation)",
+  "after": "                        TextField(\"明确输入经度（东正西负）\", text: $input.longitude)\n                            .keyboardType(.numbersAndPunctuation)\n                            .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                        TextField(\"明确输入纬度（北正南负）\", text: $input.latitude)\n                            .keyboardType(.numbersAndPunctuation)",
+  "after": "                        TextField(\"明确输入纬度（北正南负）\", text: $input.latitude)\n                            .keyboardType(.numbersAndPunctuation)\n                            .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                TextField(\"例如：四柱与日主是什么\", text: $controller.question)\n                    .textFieldStyle(.roundedBorder)",
+  "after": "                TextField(\"例如：四柱与日主是什么\", text: $controller.question)\n                    .textFieldStyle(.roundedBorder)\n                    .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "        .navigationTitle(\"本地智能问答\")\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"本地智能问答\")\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollDismissesKeyboard(.interactively)\n        .toolbar {\n            ToolbarItemGroup(placement: .keyboard) {\n                Spacer()\n                Button(\"完成\".scriptConverted) { fieldFocused = false }\n            }\n        }",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "    @State private var errorText = \"\"",
+  "after": "    @State private var errorText = \"\"\n    @FocusState private var fieldFocused: Bool",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "                    TextField(\"问事（可选）\", text: $question)\n                        .textFieldStyle(.roundedBorder)",
+  "after": "                    TextField(\"问事（可选）\", text: $question)\n                        .textFieldStyle(.roundedBorder)\n                        .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "                        TextField(\"107.8\", text: $lonText)\n                            .keyboardType(.decimalPad)\n                            .textFieldStyle(.roundedBorder)",
+  "after": "                        TextField(\"107.8\", text: $lonText)\n                            .keyboardType(.decimalPad)\n                            .textFieldStyle(.roundedBorder)\n                            .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "        .background(Ky.bg)\n    }\n\n    private func cast(register: Bool) {",
+  "after": "        .background(Ky.bg)\n        .scrollDismissesKeyboard(.interactively)\n        .toolbar {\n            ToolbarItemGroup(placement: .keyboard) {\n                Spacer()\n                Button(\"完成\".scriptConverted) { fieldFocused = false }\n            }\n        }\n    }\n\n    private func cast(register: Bool) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "    @State private var longitude = 107.8",
+  "after": "    @State private var longitude = 107.8\n    @FocusState private var fieldFocused: Bool",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                            TextField(\"经度\", value: $longitude, format: .number)\n                                .keyboardType(.decimalPad)",
+  "after": "                            TextField(\"经度\", value: $longitude, format: .number)\n                                .keyboardType(.decimalPad)\n                                .focused($fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "        .navigationTitle(\"奇门遁甲\".scriptConverted).navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"奇门遁甲\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n        .scrollDismissesKeyboard(.interactively)\n        .toolbar {\n            ToolbarItemGroup(placement: .keyboard) {\n                Spacer()\n                Button(\"完成\".scriptConverted) { fieldFocused = false }\n            }\n        }",
+  "count": 1
  }
 ]
