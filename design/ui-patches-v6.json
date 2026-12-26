@@ -2230,5 +2230,215 @@
   "before": "}.padding(16).padding(.bottom, 100)",
   "after": "}.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, 5)",
+  "after": "            .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, KanyuV6.Metric.badgePaddingV)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.35),",
+  "after": "            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.42),",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            Capsule()\n                .fill(Ky.qingdai)\n                .frame(width: 4, height: 16)",
+  "after": "            Capsule()\n                .fill(Ky.qingdai)\n                .frame(width: KanyuV6.Metric.sectionTickWidth,\n                       height: KanyuV6.Metric.sectionTickHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                .fill(Ky.line.opacity(0.85))",
+  "after": "                .fill(Ky.line.opacity(0.9))",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                    .strokeBorder(Ky.line.opacity(0.65), lineWidth: KanyuV6.Metric.hairline)",
+  "after": "                    .strokeBorder(Ky.line.opacity(0.8), lineWidth: KanyuV6.Metric.hairline)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            .opacity(configuration.isPressed ? 0.92 : 1)",
+  "after": "            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            LazyVStack(alignment: .leading, spacing: 16) {",
+  "after": "            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                VStack(alignment: .leading, spacing: 10) {",
+  "after": "                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {",
+  "count": 4
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            }.padding(16).padding(.bottom, 100)",
+  "after": "            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "            VStack(alignment: .leading, spacing: 2) {\n                Text(\"浑天定盘 · 三术合参\".scriptConverted)",
+  "after": "            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                Text(\"浑天定盘 · 三术合参\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                    .overlay(Circle().strokeBorder(Ky.gold.opacity(0.45),",
+  "after": "                    .overlay(Circle().strokeBorder(Ky.gold.opacity(0.6),",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                            HStack(spacing: 5) { personBadges(p) }",
+  "after": "                            HStack(spacing: KanyuV6.Metric.spaceS) { personBadges(p) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                    VStack(spacing: 6) {",
+  "after": "                    VStack(spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                                    .strokeBorder(elementTint.opacity(0.45),",
+  "after": "                                    .strokeBorder(elementTint.opacity(0.6),",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "        VStack(alignment: .leading, spacing: KyV6.sectionSpacing) {",
+  "after": "        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "            HStack(spacing: 8) {\n                ForEach(items) { item in",
+  "after": "            HStack(spacing: KanyuV6.Metric.spaceS) {\n                ForEach(items) { item in",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "            .padding(.vertical, 2)\n        }\n    }\n}\n\nstruct KyChartLegend",
+  "after": "            .padding(.vertical, KanyuV6.Metric.spaceXS)\n        }\n    }\n}\n\nstruct KyChartLegend",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "        .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)\n                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))\n    }\n}\n\nstruct KyFilterBar",
+  "after": "        .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)\n                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))\n        .shadow(color: .black.opacity(0.04), radius: 6, y: 2)\n    }\n}\n\nstruct KyFilterBar",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                .frame(width: 44, height: 44)\n                .background(tint.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))",
+  "after": "                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)\n                .background(tint.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                            .strokeBorder(tint.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)\n                            .allowsHitTesting(false))",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "            VStack(alignment: .leading, spacing: 2) {\n                Text(title.scriptConverted)",
+  "after": "            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                Text(title.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "        return VStack(alignment: .leading, spacing: 14) {",
+  "after": "        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "            VStack(alignment: .leading, spacing: 10) {\n                KySectionTitle(title: \"五行力量\", trailing: \"天干＋藏干加权\")",
+  "after": "            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n                KySectionTitle(title: \"五行力量\", trailing: \"天干＋藏干加权\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "            VStack(alignment: .leading, spacing: 10) {\n                KySectionTitle(title: \"财运大运\", trailing: \"标亮正偏财透干之运\")",
+  "after": "            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n                KySectionTitle(title: \"财运大运\", trailing: \"标亮正偏财透干之运\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                        Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)\n                            .frame(width: 44, height: 44)",
+  "after": "                        Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)\n                            .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)\n                    .frame(width: 44, height: 44).background(color.opacity(0.13))\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))",
+  "after": "                Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)\n                    .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).background(color.opacity(0.13))\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                                .strokeBorder(color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)\n                                .allowsHitTesting(false))",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                        .frame(width: 44, height: 44)\n                        .background(Ky.qingdai.opacity(0.14))\n                        .clipShape(Circle())",
+  "after": "                        .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)\n                        .background(Ky.qingdai.opacity(0.14))\n                        .clipShape(Circle())\n                        .overlay(Circle().strokeBorder(Ky.qingdai.opacity(0.35),\n                                                       lineWidth: KanyuV6.Metric.hairline)\n                                    .allowsHitTesting(false))",
+  "count": 2
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                VStack(alignment: .leading, spacing: 8) {\n                    myLink(\"doc.text.fill\"",
+  "after": "                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n                    myLink(\"doc.text.fill\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "            .padding(.top, 6)",
+  "after": "            .padding(.top, KanyuV6.Metric.spaceS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "            Image(systemName: item.icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(item.color)\n                .frame(width: 44, height: 44)\n                .background(item.color.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))",
+  "after": "            Image(systemName: item.icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(item.color)\n                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)\n                .background(item.color.opacity(0.13))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                            .strokeBorder(item.color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)\n                            .allowsHitTesting(false))",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "        .shadow(color: .black.opacity(0.05),\n                radius: KanyuV6.Metric.cardShadowRadius,\n                y: KanyuV6.Metric.cardShadowY)",
+  "after": "        .shadow(color: .black.opacity(0.04),\n                radius: KanyuV6.Metric.contactShadowRadius,\n                y: KanyuV6.Metric.contactShadowY)\n        .shadow(color: .black.opacity(0.06),\n                radius: KanyuV6.Metric.cardShadowRadius,\n                y: KanyuV6.Metric.cardShadowY)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "\n        VStack(alignment: .leading, spacing: 14) {",
+  "after": "\n        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "\n                VStack(alignment: .leading, spacing: 14) {",
+  "after": "\n                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "\n        return VStack(alignment: .leading, spacing: 10) {",
+  "after": "\n        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {",
+  "count": 2
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "\n                VStack(alignment: .leading, spacing: 10) {",
+  "after": "\n                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "\n        VStack(alignment: .leading, spacing: 10) {",
+  "after": "\n        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {",
+  "count": 6
  }
 ]
