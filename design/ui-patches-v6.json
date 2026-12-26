@@ -4834,5 +4834,329 @@
   "before": "Text(item.title.scriptConverted)\n                    .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                    .lineLimit(1)",
   "after": "Text(item.title.scriptConverted)\n                    .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                    .lineLimit(1).minimumScaleFactor(0.85)",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "    @Binding var selection: Int\n    var body: some View {",
+  "after": "    @Binding var selection: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    var body: some View {",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "withAnimation(KyMotion.toggle) { selection = i }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { selection = i }",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                    .frame(maxWidth: .infinity).padding(.vertical, 8)\n                    .background(isSelected ? Ky.qingdai : Color.clear)\n                    .foregroundStyle(isSelected ? Color.white : (isEnabled ? Ky.ink : Ky.sub.opacity(0.6)))\n                    .clipShape(Capsule())",
+  "after": "                    .frame(maxWidth: .infinity).padding(.vertical, 8)\n                    .background(isSelected ? Ky.qingdai : Color.clear)\n                    .foregroundStyle(isSelected ? Color.white : (isEnabled ? Ky.ink : Ky.sub.opacity(0.6)))\n                    .clipShape(Capsule())\n                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                    .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                .buttonStyle(.plain)\n                .disabled(!isEnabled)",
+  "after": "                .buttonStyle(.plain)\n                .disabled(!isEnabled)\n                .accessibilityAddTraits(isSelected ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "struct KyFilterBar: View {\n    let options: [(title: String, count: Int?)]\n    @Binding var selectedIndex: Int\n",
+  "after": "struct KyFilterBar: View {\n    let options: [(title: String, count: Int?)]\n    @Binding var selectedIndex: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                        withAnimation(KyMotion.toggle) {\n                            selectedIndex = idx\n                        }",
+  "after": "                        withAnimation(reduceMotion ? nil : KyMotion.toggle) {\n                            selectedIndex = idx\n                        }",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "            Text(value)\n                .font(.system(.headline, design: .serif).weight(.semibold))\n                .foregroundStyle(Ky.ink)\n                .lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .kySubCard()",
+  "after": "            Text(value)\n                .font(.system(.headline, design: .serif).weight(.semibold))\n                .foregroundStyle(Ky.ink)\n                .lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .kySubCard()\n        .accessibilityElement(children: .combine)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                    .buttonStyle(KyPressButtonStyle())\n                }\n            }\n            .padding(.vertical, KanyuV6.Metric.spaceXS)",
+  "after": "                    .buttonStyle(KyPressButtonStyle())\n                    .accessibilityLabel(\"\\(item.topText)，\\(item.mainText)，\\(item.subText)\\(item.isCurrent ? \"，当运\" : \"\")\\(item.isFavorable == true ? \"，喜\" : (item.isFavorable == false ? \"，忌\" : \"\"))\")\n                    .accessibilityAddTraits(isSel ? .isSelected : [])\n                }\n            }\n            .padding(.vertical, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                        Circle()\n                            .fill(it.color)\n                            .frame(width: 7, height: 7)",
+  "after": "                        Circle()\n                            .fill(it.color)\n                            .frame(width: 7, height: 7)\n                            .accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                        if !it.valueText.isEmpty {\n                            Text(it.valueText)\n                                .font(KyV2.tabular(11, weight: .semibold))\n                                .foregroundStyle(Ky.sub)\n                        }\n                    }",
+  "after": "                        if !it.valueText.isEmpty {\n                            Text(it.valueText)\n                                .font(KyV2.tabular(11, weight: .semibold))\n                                .foregroundStyle(Ky.sub)\n                        }\n                    }\n                    .accessibilityElement(children: .combine)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "struct BaziHomeView: View {\n    @State private var name = \"\"",
+  "after": "struct BaziHomeView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @State private var name = \"\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { proxy.scrollTo(\"bazi.plateCard\", anchor: .top) }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(\"bazi.plateCard\", anchor: .top) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { inputCollapsed = false }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = false }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { inputCollapsed = true }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = true }",
+  "count": 2
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "struct BaziResultView: View {\n    let chart: BaziChart",
+  "after": "struct BaziResultView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    let chart: BaziChart",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { showShichen.toggle() }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { showShichen.toggle() }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                    Image(systemName: showShichen ? \"chevron.up\" : \"chevron.down\")\n                        .font(.caption).foregroundStyle(Ky.qingdai)\n                }\n            }.buttonStyle(.plain)",
+  "after": "                    Image(systemName: showShichen ? \"chevron.up\" : \"chevron.down\")\n                        .font(.caption).foregroundStyle(Ky.qingdai)\n                }\n                .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                .contentShape(Rectangle())\n            }.buttonStyle(.plain)\n            .accessibilityValue(showShichen ? \"已展开\" : \"已收起\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                    Image(systemName: \"person.badge.plus\")\n                        .font(.subheadline)\n                        .padding(KanyuV6.Metric.spaceS)\n                        .background(Ky.elevated)\n                        .foregroundStyle(Ky.qingdai)\n                        .clipShape(Circle())",
+  "after": "                    Image(systemName: \"person.badge.plus\")\n                        .font(.subheadline)\n                        .padding(KanyuV6.Metric.spaceS)\n                        .background(Ky.elevated)\n                        .foregroundStyle(Ky.qingdai)\n                        .clipShape(Circle())\n                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                    Image(systemName: \"arrow.up.left.and.arrow.down.right\")\n                        .font(.caption).fontWeight(.semibold)\n                        .foregroundStyle(Ky.qingdai)\n                        .padding(KanyuV6.Metric.spaceS)\n                        .background(Ky.elevated)\n                        .clipShape(Circle())",
+  "after": "                    Image(systemName: \"arrow.up.left.and.arrow.down.right\")\n                        .font(.caption).fontWeight(.semibold)\n                        .foregroundStyle(Ky.qingdai)\n                        .padding(KanyuV6.Metric.spaceS)\n                        .background(Ky.elevated)\n                        .clipShape(Circle())\n                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "struct ZiweiHomeView: View {\n    @State private var name = \"\"",
+  "after": "struct ZiweiHomeView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @State private var name = \"\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { inputCollapsed = false }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = false }",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { inputCollapsed = true }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = true }",
+  "count": 2
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }",
+  "after": "withAnimation(reduceFlyMotion ? nil : KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "            withAnimation(KyMotion.toggle) {\n                selectedStored = p.branch\n            }",
+  "after": "            withAnimation(reduceFlyMotion ? nil : KyMotion.toggle) {\n                selectedStored = p.branch\n            }",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "                .onTapGesture {\n                    KyV6.impact(.light)\n                    selectedStored = p.branch\n                    showPalaceSheet = true\n                }",
+  "after": "                .onTapGesture {\n                    KyV6.impact(.light)\n                    selectedStored = p.branch\n                    showPalaceSheet = true\n                }\n                .accessibilityAddTraits(.isButton)\n                .accessibilityHint(\"打开宫位详情\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "Image(systemName: \"chevron.left\").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())",
+  "after": "Image(systemName: \"chevron.left\").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())\n                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "Image(systemName: \"chevron.right\").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())",
+  "after": "Image(systemName: \"chevron.right\").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())\n                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "struct InterpretView: View {\n    let chart: BaziChart",
+  "after": "struct InterpretView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    let chart: BaziChart",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { selectedCategory = cIdx }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedCategory = cIdx }",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                                    Text(\"\\(Self.categories[cIdx].0) \\(count)\".scriptConverted)\n                                        .font(.caption).fontWeight(active ? .bold : .medium)\n                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)\n                                        .background(active ? Ky.qingdai : Ky.elevated)\n                                        .foregroundStyle(active ? Color.white : Ky.ink)\n                                        .clipShape(Capsule())\n                                }.buttonStyle(.plain)",
+  "after": "                                    Text(\"\\(Self.categories[cIdx].0) \\(count)\".scriptConverted)\n                                        .font(.caption).fontWeight(active ? .bold : .medium)\n                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)\n                                        .background(active ? Ky.qingdai : Ky.elevated)\n                                        .foregroundStyle(active ? Color.white : Ky.ink)\n                                        .clipShape(Capsule())\n                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                                        .contentShape(Rectangle())\n                                }.buttonStyle(.plain)\n                                .accessibilityAddTraits(active ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Image(systemName: \"magnifyingglass\").font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"magnifyingglass\").font(.caption).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                            Button { searchQuery = \"\" } label: {\n                                Image(systemName: \"xmark.circle.fill\").font(.caption).foregroundStyle(Ky.sub)\n                            }",
+  "after": "                            Button { searchQuery = \"\" } label: {\n                                Image(systemName: \"xmark.circle.fill\").font(.caption).foregroundStyle(Ky.sub)\n                                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                                    .contentShape(Rectangle())\n                            }",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                                        Image(systemName: \"speaker.wave.2\")\n                                            .font(.caption)\n                                            .foregroundStyle(Ky.qingdai)\n                                            .padding(KanyuV6.Metric.spaceS)\n                                            .background(Ky.elevated)\n                                            .clipShape(Circle())",
+  "after": "                                        Image(systemName: \"speaker.wave.2\")\n                                            .font(.caption)\n                                            .foregroundStyle(Ky.qingdai)\n                                            .padding(KanyuV6.Metric.spaceS)\n                                            .background(Ky.elevated)\n                                            .clipShape(Circle())\n                                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                                            .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                                        Image(systemName: \"scope\")\n                                            .font(.caption)\n                                            .foregroundStyle(Ky.qingdai)\n                                            .padding(KanyuV6.Metric.spaceS)\n                                            .background(Ky.elevated)\n                                            .clipShape(Circle())",
+  "after": "                                        Image(systemName: \"scope\")\n                                            .font(.caption)\n                                            .foregroundStyle(Ky.qingdai)\n                                            .padding(KanyuV6.Metric.spaceS)\n                                            .background(Ky.elevated)\n                                            .clipShape(Circle())\n                                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                                            .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "struct QimenHomeView: View {\n    @State private var date = Date()",
+  "after": "struct QimenHomeView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @State private var date = Date()",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "struct YearByYearView: View {\n    let chart: BaziChart",
+  "after": "struct YearByYearView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    let chart: BaziChart",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "struct LifePlanView: View {\n    let chart: BaziChart",
+  "after": "struct LifePlanView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    let chart: BaziChart",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { onlyKeyYears.toggle() }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { onlyKeyYears.toggle() }",
+  "count": 2
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { selectedStage = -1 }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedStage = -1 }",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "withAnimation(KyMotion.toggle) { selectedStage = si }",
+  "after": "withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedStage = si }",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "                        .background(onlyKeyYears ? Ky.qingdai : Ky.elevated)\n                        .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)\n                        .clipShape(Capsule())\n                    }.buttonStyle(.plain)",
+  "after": "                        .background(onlyKeyYears ? Ky.qingdai : Ky.elevated)\n                        .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)\n                        .clipShape(Capsule())\n                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())\n                    }.buttonStyle(.plain)\n                    .accessibilityAddTraits(onlyKeyYears ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "                                .background(onlyKeyYears ? Ky.cinnabar : Ky.elevated)\n                                .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)\n                                .clipShape(Capsule())\n                        }.buttonStyle(.plain)",
+  "after": "                                .background(onlyKeyYears ? Ky.cinnabar : Ky.elevated)\n                                .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)\n                                .clipShape(Capsule())\n                                .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                                .contentShape(Rectangle())\n                        }.buttonStyle(.plain)\n                        .accessibilityAddTraits(onlyKeyYears ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "                                    .background(selectedStage == -1 ? Ky.qingdai : Ky.elevated)\n                                    .foregroundStyle(selectedStage == -1 ? Color.white : Ky.ink)\n                                    .clipShape(Capsule())\n                            }.buttonStyle(.plain)",
+  "after": "                                    .background(selectedStage == -1 ? Ky.qingdai : Ky.elevated)\n                                    .foregroundStyle(selectedStage == -1 ? Color.white : Ky.ink)\n                                    .clipShape(Capsule())\n                                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                                    .contentShape(Rectangle())\n                            }.buttonStyle(.plain)\n                            .accessibilityAddTraits(selectedStage == -1 ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "                                        .background(active ? Ky.qingdai : Ky.elevated)\n                                        .foregroundStyle(active ? Color.white : Ky.ink)\n                                        .clipShape(Capsule())\n                                }.buttonStyle(.plain)",
+  "after": "                                        .background(active ? Ky.qingdai : Ky.elevated)\n                                        .foregroundStyle(active ? Color.white : Ky.ink)\n                                        .clipShape(Capsule())\n                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                                        .contentShape(Rectangle())\n                                }.buttonStyle(.plain)\n                                .accessibilityAddTraits(active ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/LuckyGuideModule.swift",
+  "before": "            Image(systemName: favorites.contains(id) ? \"star.fill\" : \"star\")\n                .font(.callout).foregroundStyle(Ky.gold)\n        }\n        .buttonStyle(.plain)",
+  "after": "            Image(systemName: favorites.contains(id) ? \"star.fill\" : \"star\")\n                .font(.callout).foregroundStyle(Ky.gold)\n                .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                .contentShape(Rectangle())\n        }\n        .buttonStyle(.plain)\n        .accessibilityLabel(favorites.contains(id) ? \"取消收藏\\(id)\" : \"收藏\\(id)\")\n        .accessibilityAddTraits(favorites.contains(id) ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "Image(systemName: \"chevron.left\").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())",
+  "after": "Image(systemName: \"chevron.left\").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())\n                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())",
+  "after": "Image(systemName: \"chevron.right\").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())\n                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "                        .frame(maxWidth: .infinity).frame(height: 38)\n                        .background(isSel ? Ky.qingdai : Color.clear)\n                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(isToday && !isSel ? Ky.gold : Color.clear, lineWidth: 1.2))\n                        .clipShape(RoundedRectangle(cornerRadius: 8))\n                        .foregroundStyle(isSel ? Color.white : Ky.ink)\n                    }.buttonStyle(.plain)",
+  "after": "                        .frame(maxWidth: .infinity).frame(height: 38)\n                        .background(isSel ? Ky.qingdai : Color.clear)\n                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(isToday && !isSel ? Ky.gold : Color.clear, lineWidth: 1.2))\n                        .clipShape(RoundedRectangle(cornerRadius: 8))\n                        .foregroundStyle(isSel ? Color.white : Ky.ink)\n                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())\n                    }.buttonStyle(.plain)\n                    .accessibilityLabel(\"\\(safeYear)年\\(safeMonth)月\\(d)日\\(lTxt.isEmpty ? \"\" : \"，农历\\(lTxt)\")\\(isToday ? \"，今天\" : \"\")\")\n                    .accessibilityAddTraits(isSel ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "Button(\"‹ 前一天\".scriptConverted) { stepDay(-1) }.font(.caption).foregroundStyle(Ky.qingdai)",
+  "after": "Button(\"‹ 前一天\".scriptConverted) { stepDay(-1) }.font(.caption).foregroundStyle(Ky.qingdai)\n                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "Button(\"后一天 ›\".scriptConverted) { stepDay(1) }.font(.caption).foregroundStyle(Ky.qingdai)",
+  "after": "Button(\"后一天 ›\".scriptConverted) { stepDay(1) }.font(.caption).foregroundStyle(Ky.qingdai)\n                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Image(systemName: \"chevron.left\").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())",
+  "after": "Image(systemName: \"chevron.left\").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())\n                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                            .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Image(systemName: \"chevron.right\").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())",
+  "after": "Image(systemName: \"chevron.right\").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())\n                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                            .contentShape(Rectangle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                    Button(\"今年\") { year = Calendar.current.component(.year, from: Date()) }\n                        .font(.caption).foregroundStyle(Ky.qingdai)",
+  "after": "                    Button(\"今年\") { year = Calendar.current.component(.year, from: Date()) }\n                        .font(.caption).foregroundStyle(Ky.qingdai)\n                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .contentShape(Rectangle())",
+  "count": 1
  }
 ]
