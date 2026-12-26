@@ -72,11 +72,11 @@ enum KanyuV6 {
     }
     enum Metric {
         static let pageInset: CGFloat = 20
-        static let cardGap: CGFloat = 15
+        static let cardGap: CGFloat = 16
         static let cardInset: CGFloat = 16
-        static let cardRadius: CGFloat = 18
-        static let innerRadius: CGFloat = 12
-        static let buttonRadius: CGFloat = 14
+        static let cardRadius: CGFloat = 20
+        static let innerRadius: CGFloat = 14
+        static let buttonRadius: CGFloat = 16
         static let buttonHeight: CGFloat = 52
         static let minimumHitTarget: CGFloat = 44
         static let hairline: CGFloat = 0.7
@@ -92,9 +92,21 @@ enum KanyuV6 {
         static let spaceXL: CGFloat = 32
         static let sectionGap: CGFloat = 24
         static let rowGap: CGFloat = 12
-        static let cardShadowRadius: CGFloat = 10
-        static let cardShadowY: CGFloat = 3
+        static let cardShadowRadius: CGFloat = 14
+        static let cardShadowY: CGFloat = 4
         static let chipHeight: CGFloat = 32
+        // 676 UI refinement: one icon tile, badge inset, section tick,
+        // pressed opacity and two-layer card shadow, named once.
+        static let iconTile: CGFloat = 44
+        static let badgePaddingH: CGFloat = 10
+        static let badgePaddingV: CGFloat = 5
+        static let sectionTickWidth: CGFloat = 4
+        static let sectionTickHeight: CGFloat = 18
+        static let pressedOpacity: Double = 0.92
+        static let cardShadowOpacityLight: Double = 0.07
+        static let cardShadowOpacityDark: Double = 0.32
+        static let contactShadowRadius: CGFloat = 2
+        static let contactShadowY: CGFloat = 1
         /// Spacing scale on the 8pt grid (pure, for tests/audit).
         static let spacingScale: [CGFloat] = [spaceXS, spaceS, rowGap,
                                               spaceM, sectionGap, spaceXL]
@@ -126,6 +138,7 @@ enum KanyuV6 {
         // 662 UI: ui-motion presets named once, reused everywhere.
         static let soft = Animation.spring(response: 0.39, dampingFraction: 0.744)
         static let settle = Animation.spring(response: 0.375, dampingFraction: 0.657)
+        static let follow = Animation.spring(response: 0.209, dampingFraction: 0.833)
         /// Card entrance delay (pure): 40ms steps, capped at 240ms;
         /// Reduce Motion removes the stagger entirely.
         static func staggerDelay(index: Int, reduceMotion: Bool) -> Double {
@@ -171,12 +184,27 @@ struct KanyuV6Card<Content: View>: View {
             .background(theme.card)
             .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
             .overlay {
+                // 676: faint top paper sheen, clipped to the card shape;
+                // decorative only, never over text contrast budget.
+                RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
+                    .fill(LinearGradient(
+                        colors: [.white.opacity(scheme == .dark ? 0.05 : 0.35),
+                                 .white.opacity(0)],
+                        startPoint: .top, endPoint: .center))
+                    .allowsHitTesting(false)
+            }
+            .overlay {
                 RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
                     .strokeBorder(contrast == .increased ? theme.foreground : theme.rule,
                                   lineWidth: contrast == .increased ? 1.4 : KanyuV6.Metric.hairline)
                     .allowsHitTesting(false)
             }
-            .shadow(color: .black.opacity(scheme == .dark ? 0.28 : 0.06),
+            .shadow(color: .black.opacity(scheme == .dark ? 0.18 : 0.04),
+                    radius: KanyuV6.Metric.contactShadowRadius,
+                    y: KanyuV6.Metric.contactShadowY)
+            .shadow(color: .black.opacity(scheme == .dark
+                        ? KanyuV6.Metric.cardShadowOpacityDark
+                        : KanyuV6.Metric.cardShadowOpacityLight),
                     radius: KanyuV6.Metric.cardShadowRadius,
                     y: KanyuV6.Metric.cardShadowY)
     }
@@ -191,16 +219,24 @@ struct KanyuV6PrimaryButton: ButtonStyle {
         configuration.label
             .font(.body.weight(.semibold))
             .multilineTextAlignment(.center)
-            .padding(.horizontal, 16).padding(.vertical, 14)
+            .padding(.horizontal, KanyuV6.Metric.spaceM).padding(.vertical, 14)
             .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.buttonHeight)
             .foregroundStyle(enabled ? theme.actionForeground : theme.secondary)
             .background {
                 RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)
                     .fill(LinearGradient(colors: enabled ? [theme.actionHighlight, theme.action] : [theme.rule, theme.rule],
                                          startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)
+                            .strokeBorder(.white.opacity(enabled ? 0.18 : 0),
+                                          lineWidth: KanyuV6.Metric.hairline)
+                            .allowsHitTesting(false)
+                    }
             }
+            .shadow(color: theme.action.opacity(enabled ? 0.22 : 0),
+                    radius: 10, y: 4)
             .scaleEffect(configuration.isPressed && !reduceMotion ? KanyuV6.Metric.pressScale : 1)
-            .opacity(configuration.isPressed ? 0.92 : 1)
+            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
             .animation(reduceMotion ? nil : KanyuV6.Motion.press, value: configuration.isPressed)
     }
 }
@@ -211,7 +247,7 @@ struct KanyuV6FloatingSurface: ViewModifier {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
     @ViewBuilder func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
         if reduceTransparency || contrast == .increased {
             content.background(KanyuV6.Theme.resolved(scheme).card, in: shape)
                 .overlay(shape.strokeBorder(KanyuV6.Theme.resolved(scheme).foreground, lineWidth: 1).allowsHitTesting(false))
@@ -247,13 +283,22 @@ struct KanyuV6SecondaryButton: ButtonStyle {
                     .overlay {
                         RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius,
                                          style: .continuous)
+                            .fill(theme.action.opacity(
+                                configuration.isPressed ? 0.08 : 0))
+                            .allowsHitTesting(false)
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius,
+                                         style: .continuous)
                             .strokeBorder(theme.rule,
                                           lineWidth: KanyuV6.Metric.hairline)
                     }
             }
             .scaleEffect(configuration.isPressed && !reduceMotion
                          ? KanyuV6.Metric.pressScale : 1)
-            .opacity(configuration.isPressed ? 0.92 : 1)
+            .shadow(color: .black.opacity(scheme == .dark ? 0.20 : 0.05),
+                    radius: 6, y: 2)
+            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
             .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
                        value: configuration.isPressed)
     }
@@ -272,6 +317,8 @@ struct KanyuV6GhostButton: ButtonStyle {
             .padding(.horizontal, KanyuV6.Metric.rowGap)
             .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
             .foregroundStyle(enabled ? theme.action : theme.secondary)
+            .background(theme.action.opacity(configuration.isPressed ? 0.10 : 0),
+                        in: Capsule())
             .scaleEffect(configuration.isPressed && !reduceMotion
                          ? KanyuV6.Metric.pressScale : 1)
             .opacity(configuration.isPressed ? 0.7 : 1)
@@ -289,8 +336,10 @@ struct KanyuV6Badge: View {
         let theme = KanyuV6.Theme.resolved(scheme)
         Text(text)
             .font(KanyuV6.Typography.badge)
+            .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 10).padding(.vertical, 5)
+            .padding(.horizontal, KanyuV6.Metric.badgePaddingH)
+            .padding(.vertical, KanyuV6.Metric.badgePaddingV)
             .foregroundStyle(emphasized ? theme.actionForeground
                                         : theme.foreground)
             .background(emphasized ? theme.action : theme.elevated,
@@ -308,12 +357,20 @@ struct KanyuV6SectionHeader: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let theme = KanyuV6.Theme.resolved(scheme)
-        HStack(alignment: .firstTextBaseline, spacing: KanyuV6.Metric.spaceS) {
+        HStack(alignment: .center, spacing: KanyuV6.Metric.spaceS) {
+            Capsule()
+                .fill(theme.ornament)
+                .frame(width: KanyuV6.Metric.sectionTickWidth,
+                       height: KanyuV6.Metric.sectionTickHeight)
+                .accessibilityHidden(true)
             Text(title).font(KanyuV6.Typography.sectionTitle)
                 .foregroundStyle(theme.foreground)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: KanyuV6.Metric.spaceS)
+            Rectangle()
+                .fill(theme.rule)
+                .frame(height: KanyuV6.Metric.hairline)
+                .accessibilityHidden(true)
             if let trailing {
                 Text(trailing).font(KanyuV6.Typography.caption)
                     .foregroundStyle(theme.secondary)
@@ -333,22 +390,30 @@ struct KanyuV6EmptyState: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let theme = KanyuV6.Theme.resolved(scheme)
-        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: symbol)
                 .font(.title2.weight(.medium))
                 .foregroundStyle(theme.action)
-                .frame(width: 44, height: 44)
+                .frame(width: KanyuV6.Metric.iconTile,
+                       height: KanyuV6.Metric.iconTile)
                 .background(theme.elevated,
                             in: RoundedRectangle(
                                 cornerRadius: KanyuV6.Metric.innerRadius,
                                 style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
+                                     style: .continuous)
+                        .strokeBorder(theme.rule,
+                                      lineWidth: KanyuV6.Metric.hairline)
+                        .allowsHitTesting(false)
+                }
                 .accessibilityHidden(true)
             Text(title).font(KanyuV6.Typography.rowTitle)
                 .foregroundStyle(theme.foreground)
                 .fixedSize(horizontal: false, vertical: true)
             Text(message).font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(theme.secondary)
-                .lineSpacing(2)
+                .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -358,11 +423,13 @@ struct KanyuV6EmptyState: View {
 
 /// Hairline divider on the theme rule color.
 struct KanyuV6Divider: View {
+    var leadingInset: CGFloat = 0
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         Rectangle()
             .fill(KanyuV6.Theme.resolved(scheme).rule)
             .frame(height: KanyuV6.Metric.hairline)
+            .padding(.leading, leadingInset)
             .accessibilityHidden(true)
     }
 }
@@ -376,11 +443,11 @@ struct KanyuV6Stagger: ViewModifier {
     func body(content: Content) -> some View {
         content
             .opacity(appeared || reduceMotion ? 1 : 0)
-            .offset(y: appeared || reduceMotion ? 0 : 8)
+            .offset(y: appeared || reduceMotion ? 0 : 10)
             .onAppear {
                 guard !appeared else { return }
                 if reduceMotion { appeared = true; return }
-                withAnimation(KanyuV6.Motion.settle.delay(
+                withAnimation(KanyuV6.Motion.soft.delay(
                     KanyuV6.Motion.staggerDelay(index: index,
                                                 reduceMotion: false))) {
                     appeared = true

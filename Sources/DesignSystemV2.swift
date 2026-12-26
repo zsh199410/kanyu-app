@@ -82,11 +82,11 @@ struct KyBadge: View {
         Text(text.scriptConverted)
             .font(KanyuV6.Typography.badge)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, 5)
+            .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, KanyuV6.Metric.badgePaddingV)
             .background(filled ? color : color.opacity(0.13))
             .foregroundStyle(filled ? KanyuV6.readableForeground(on: color, scheme: badgeScheme) : color)
             .clipShape(Capsule())
-            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.35),
+            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.42),
                                             lineWidth: KanyuV6.Metric.hairline)
                         .allowsHitTesting(false))
     }
@@ -279,14 +279,15 @@ struct KySectionTitle: View {
         HStack(spacing: KanyuV6.Metric.spaceS) {
             Capsule()
                 .fill(Ky.qingdai)
-                .frame(width: 4, height: 16)
+                .frame(width: KanyuV6.Metric.sectionTickWidth,
+                       height: KanyuV6.Metric.sectionTickHeight)
             Text(title.scriptConverted)
                 .font(KanyuV6.Typography.sectionTitle)
                 .foregroundStyle(Ky.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Rectangle()
-                .fill(Ky.line.opacity(0.85))
+                .fill(Ky.line.opacity(0.9))
                 .frame(height: KanyuV6.Metric.hairline)
             if !trailing.isEmpty {
                 Text(trailing.scriptConverted)
@@ -349,7 +350,7 @@ extension View {
             .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
-                    .strokeBorder(Ky.line.opacity(0.65), lineWidth: KanyuV6.Metric.hairline)
+                    .strokeBorder(Ky.line.opacity(0.8), lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false)
             )
     }
@@ -370,7 +371,7 @@ struct KyPressButtonStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed
                          ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)
-            .opacity(configuration.isPressed ? 0.92 : 1)
+            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
             .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
                        value: configuration.isPressed)
     }
@@ -409,8 +410,8 @@ struct CaliberSettingsView: View {
     @AppStorage("ziweiLateZiNext") private var ziweiLateZiNext = false
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 10) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "八字口径", trailing: "子平正统")
                     Picker("晚子时归日", selection: $baziSect) {
                         Text("23 点后算次日".scriptConverted).tag(1)
@@ -420,7 +421,7 @@ struct CaliberSettingsView: View {
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
 
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "紫微口径", trailing: "天纪三合派")
                     Toggle("闰月整月归下月", isOn: $ziweiLeapNext)
                         .tint(Ky.qingdai)
@@ -430,7 +431,7 @@ struct CaliberSettingsView: View {
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
 
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "签名信息", trailing: "侧载证书提醒")
                     Text("签名日期").font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
                     KyChineseDatePicker(date: Binding(
@@ -451,12 +452,12 @@ struct CaliberSettingsView: View {
                     }
                 }.kyCard()
 
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "紫微亮度表", trailing: "58星×12宫")
                     Text("现行：《斗数全书》派亮度（58 星×12 宫全量）。中州派亮度表数据源未核实，不编造，缺位标注在此——宁缺毋假。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
-            }.padding(16).padding(.bottom, 100)
+            }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
         .navigationTitle(Text("排盘口径设置".scriptConverted))

@@ -722,7 +722,7 @@ struct BaziResultView: View {
     @State private var pulse = false  // 呼吸高光相位
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
             plateCard.id("bazi.plateCard")
             yucedanSummaryCard
             CrossCheckCard(bazi: chart, ziwei: ZiweiEngine.cachedChart(clock: chart.birthDate, gender: chart.gender, longitude: chart.longitude))
@@ -1010,7 +1010,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     private var enlargedPlateView: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                     Text("四柱命盘 · 放大".scriptConverted)
                         .font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                     plateGrid(chart, enlarged: true)

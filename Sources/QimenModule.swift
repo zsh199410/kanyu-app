@@ -1153,7 +1153,7 @@ struct QimenHomeView: View {
                     qmPersonName = p.name
                 }
                 // 时间选择
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     Text("起局时间：".scriptConverted + dateText + " " + weekdayText).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                     if !qmPersonName.isEmpty {
                         Text("起局命主：".scriptConverted + qmPersonName + "（已按其生辰起局）".scriptConverted).font(.caption).foregroundStyle(Ky.qingdai)
@@ -1288,7 +1288,7 @@ struct QimenHomeView: View {
     }
 
     private func boardCard(_ ch: QimenEngine.Chart) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 Text("九宫盘面（后天八卦方位）".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
                 Spacer(minLength: 0)
@@ -1509,7 +1509,7 @@ struct QimenHomeView: View {
 
     // MARK: - G3 后段层卡片
     private func layersCard(_ ch: QimenEngine.Chart) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("四害与克应".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             if ch.shiGanRumu {
                 Text("时干入墓：本局时柱入墓，问事多阻滞，宜缓。".scriptConverted).font(.callout).foregroundStyle(Ky.cinnabar)
@@ -1540,7 +1540,7 @@ struct QimenHomeView: View {
     }
 
     private func changshengCard(_ ch: QimenEngine.Chart) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("十二长生（阳顺阴逆）".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             if let ri = ch.riGan {
                 changshengRow(label: "日干 \(ri)", table: ch.changshengTable(stem: ri))
@@ -1561,7 +1561,7 @@ struct QimenHomeView: View {
     }
 
     private func rijiaCard(_ rj: QimenEngine.RijiaChart) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("日家奇门 · \(rj.yang ? "阳遁" : "阴遁") \(rj.ju) 局 · \(rj.jieqi)".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             Text(rj.receiptText().scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             let rows = [[4, 9, 2], [3, 5, 7], [8, 1, 6]]
@@ -1593,7 +1593,7 @@ struct QimenHomeView: View {
     }
 
     private func patternCard(_ ch: QimenEngine.Chart) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("格局（本局命中）".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             if ch.hitPatterns.isEmpty {
                 Text("本局无 v1 格局命中——无格局也是一种信息：盘面平顺，无特殊吉凶标记。".scriptConverted)
@@ -1630,7 +1630,7 @@ struct QimenHomeView: View {
     }
 
     private func glossaryCard() -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("释义库".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             DisclosureGroup("八门".scriptConverted) {
                 ForEach(QimenGlossary.doors.indices, id: \.self) { i in

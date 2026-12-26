@@ -39,7 +39,7 @@ struct KyProfileHeader: View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             AppLogoView(size: 40)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text("浑天定盘 · 三术合参".scriptConverted)
                     .font(KanyuV6.Typography.sectionTitle)
                     .foregroundStyle(Ky.ink)
@@ -61,7 +61,7 @@ struct KyProfileHeader: View {
                     Circle()
                         .fill(Ky.elevated)
                         .frame(width: 40, height: 40)
-                        .overlay(Circle().strokeBorder(Ky.gold.opacity(0.45),
+                        .overlay(Circle().strokeBorder(Ky.gold.opacity(0.6),
                                                        lineWidth: KanyuV6.Metric.hairline))
                     if activePersonName.isEmpty {
                         Image(systemName: "person.crop.circle")
@@ -109,7 +109,7 @@ struct KyPersonSwitcher: View {
                                 .frame(width: 52, height: 52)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)
-                                        .strokeBorder(elementTint.opacity(0.45),
+                                        .strokeBorder(elementTint.opacity(0.6),
                                                       lineWidth: KanyuV6.Metric.hairline)
                                 )
                             Text(String(p.name.prefix(1)))
@@ -126,7 +126,7 @@ struct KyPersonSwitcher: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.isHeader)
                         ViewThatFits(in: .horizontal) {
-                            HStack(spacing: 5) { personBadges(p) }
+                            HStack(spacing: KanyuV6.Metric.spaceS) { personBadges(p) }
                             VStack(alignment: .leading, spacing: 4) { personBadges(p) }
                         }
                         Text(baziSummary.scriptConverted)
@@ -139,7 +139,7 @@ struct KyPersonSwitcher: View {
                     .layoutPriority(1)
 
                     // 切换命主与新建按钮
-                    VStack(spacing: 6) {
+                    VStack(spacing: KanyuV6.Metric.spaceS) {
                         Button {
                             KyV6.impact(.light)
                             onSwitchPerson()
@@ -228,7 +228,7 @@ struct KyHomeSection<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: KyV6.sectionSpacing) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack(alignment: .firstTextBaseline) {
                 KySectionTitle(title: title, trailing: onTrailingTap == nil ? trailing : "")
                 if let action = onTrailingTap, !trailing.isEmpty {
@@ -296,7 +296,7 @@ struct KyTimeline: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(items) { item in
                     let isSel = item.id == selectedID
                     Button {
@@ -347,7 +347,7 @@ struct KyTimeline: View {
                     .buttonStyle(KyPressButtonStyle())
                 }
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, KanyuV6.Metric.spaceXS)
         }
     }
 }
@@ -420,6 +420,7 @@ struct KySearchBar: View {
         .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)
                     .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
+        .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
     }
 }
 
@@ -552,11 +553,14 @@ struct KySettingsRow: View {
             Image(systemName: icon)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(tint)
-                .frame(width: 44, height: 44)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(tint.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                            .strokeBorder(tint.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                            .allowsHitTesting(false))
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text(title.scriptConverted)
                     .font(KanyuV6.Typography.rowTitle)
                     .foregroundStyle(Ky.ink)

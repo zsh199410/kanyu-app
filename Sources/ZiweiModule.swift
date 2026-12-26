@@ -545,7 +545,7 @@ struct ZiweiBoardView: View {
     private var gridBoard: some View {
         let cellH: CGFloat = 114
         let gap: CGFloat = 5
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "紫微十二宫方盘", trailing: "点任意宫位切换三方四正")
                 if selected != nil {
@@ -706,7 +706,7 @@ struct ZiweiBoardView: View {
             : p.majors.map { $0.star + ZiweiBrightness.of($0.star, branch: p.branch) + ($0.mutagen.map { "化\($0)" } ?? "") }.joined(separator: "、")
         let minorText: String = p.minors.map { $0.star + ($0.mutagen.map { "(化\($0))" } ?? "") }.joined(separator: " ")
         let flyText: String = fly.map { "\($0.star)化\($0.kind)入\($0.target)" }.joined(separator: " · ")
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text(palaceDigest(p).scriptConverted)
                 .font(.callout).foregroundStyle(Ky.ink)
             HStack(spacing: 6) {

@@ -436,7 +436,7 @@ struct AllToolsView: View {
                 }
             }
             .padding(.horizontal, KyV6.pageHorizontalMargin)
-            .padding(.top, 6)
+            .padding(.top, KanyuV6.Metric.spaceS)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -539,9 +539,12 @@ struct AllToolsView: View {
             Image(systemName: item.icon)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(item.color)
-                .frame(width: 44, height: 44)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(item.color.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                            .strokeBorder(item.color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                            .allowsHitTesting(false))
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title.scriptConverted)
                     .font(KanyuV6.Typography.rowTitle)
@@ -566,7 +569,10 @@ struct AllToolsView: View {
         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
                     .strokeBorder(Ky.line.opacity(0.9), lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
-        .shadow(color: .black.opacity(0.05),
+        .shadow(color: .black.opacity(0.04),
+                radius: KanyuV6.Metric.contactShadowRadius,
+                y: KanyuV6.Metric.contactShadowY)
+        .shadow(color: .black.opacity(0.06),
                 radius: KanyuV6.Metric.cardShadowRadius,
                 y: KanyuV6.Metric.cardShadowY)
     }

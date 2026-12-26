@@ -260,7 +260,7 @@ struct ZejiView: View {
                 if cachedMatches.isEmpty {
                     VStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
-                            .frame(width: 44, height: 44)
+                            .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                             .background(Ky.elevated,
                                         in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
                                                              style: .continuous))
@@ -361,7 +361,7 @@ struct WealthView: View {
         let pianCai = allShiShen.filter { $0 == "偏财" }.count
         let ku = Self.kuOf[dayWx] ?? ""
         let kuPillars = ["年", "月", "日", "时"].enumerated().filter { ch.pillars[$0.offset].last.map { String($0) } == ku }.map { $0.element }
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text("\(p.name.isEmpty ? "未命名" : p.name)")
@@ -379,12 +379,12 @@ struct WealthView: View {
                 }
             }.kyCard()
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 KySectionTitle(title: "五行力量", trailing: "天干＋藏干加权")
                 WuxingBarsView(percents: ch.wuxingPercents)
             }.kyCard()
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 KySectionTitle(title: "财运大运", trailing: "标亮正偏财透干之运")
                 ForEach(ch.dayunGanZhi.indices, id: \.self) { i in
                     let gz = ch.dayunGanZhi[i]
@@ -606,9 +606,12 @@ struct MyView: View {
                     Text(currentPersonAvatarText)
                         .font(.system(size: 16, weight: .bold, design: .serif))
                         .foregroundStyle(Ky.qingdai)
-                        .frame(width: 44, height: 44)
+                        .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                         .background(Ky.qingdai.opacity(0.14))
                         .clipShape(Circle())
+                        .overlay(Circle().strokeBorder(Ky.qingdai.opacity(0.35),
+                                                       lineWidth: KanyuV6.Metric.hairline)
+                                    .allowsHitTesting(false))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(currentPersonDisplayName)
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -626,9 +629,12 @@ struct MyView: View {
                     Text("命")
                         .font(.system(size: 16, weight: .bold, design: .serif))
                         .foregroundStyle(Ky.qingdai)
-                        .frame(width: 44, height: 44)
+                        .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                         .background(Ky.qingdai.opacity(0.14))
                         .clipShape(Circle())
+                        .overlay(Circle().strokeBorder(Ky.qingdai.opacity(0.35),
+                                                       lineWidth: KanyuV6.Metric.hairline)
+                                    .allowsHitTesting(false))
                     VStack(alignment: .leading, spacing: 2) {
                         Text("尚未建档")
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -693,7 +699,7 @@ struct MyView: View {
 
                 // (4) 我的命书／报告中心（P3）：报告中心已上线——按人物归档已生成的命书 PDF 与海报
                 KySectionTitle(title: "我的命书／报告中心", trailing: "已生成命书与海报")
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     myLink("doc.text.fill", "生成我的命书（PDF）", "当前命主的命书文件 · 在详情页生成后分享", Ky.qingdai) {
                         if let p = PeopleStore.shared.currentPerson {
                             PersonDetailView(person: p, store: PeopleStore.shared)
@@ -791,8 +797,11 @@ struct MyView: View {
         } label: {
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)
-                    .frame(width: 44, height: 44).background(color.opacity(0.13))
+                    .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).background(color.opacity(0.13))
                     .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                                .strokeBorder(color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                                .allowsHitTesting(false))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(KanyuV6.Typography.rowTitle).foregroundStyle(Ky.ink)
                         .fixedSize(horizontal: false, vertical: true)
