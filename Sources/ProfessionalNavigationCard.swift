@@ -15,18 +15,24 @@ struct ProfessionalNavigationCard: View {
             Image(systemName: symbol)
                 .font(.title3.weight(.medium))
                 .foregroundStyle(Ky.qingdai)
-                .frame(width: 44, height: 44)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.elevated,
                             in: RoundedRectangle(
                                 cornerRadius: KanyuV6.Metric.innerRadius,
                                 style: .continuous))
+                .overlay(RoundedRectangle(
+                                cornerRadius: KanyuV6.Metric.innerRadius,
+                                style: .continuous)
+                            .strokeBorder(Ky.qingdai.opacity(0.28),
+                                          lineWidth: KanyuV6.Metric.hairline)
+                            .allowsHitTesting(false))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text(title).font(KanyuV6.Typography.cardTitle)
                     .foregroundStyle(Ky.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(subtitle).font(KanyuV6.Typography.rowDetail)
-                    .foregroundStyle(Ky.sub).lineSpacing(2)
+                    .foregroundStyle(Ky.sub).lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -44,7 +50,12 @@ struct ProfessionalNavigationCard: View {
                                   style: .continuous)
             .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
             .allowsHitTesting(false))
-        .shadow(color: .black.opacity(scheme == .dark ? 0.28 : 0.06),
+        .shadow(color: .black.opacity(scheme == .dark ? 0.18 : 0.04),
+                radius: KanyuV6.Metric.contactShadowRadius,
+                y: KanyuV6.Metric.contactShadowY)
+        .shadow(color: .black.opacity(scheme == .dark
+                    ? KanyuV6.Metric.cardShadowOpacityDark
+                    : KanyuV6.Metric.cardShadowOpacityLight),
                 radius: KanyuV6.Metric.cardShadowRadius,
                 y: KanyuV6.Metric.cardShadowY)
         .contentShape(RoundedRectangle(

@@ -25,11 +25,11 @@ private struct ProfessionalFactsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             DisclosureGroup("计算口径与来源", isExpanded: $showReceipt) {
                 Text(receipt).font(.footnote).foregroundStyle(Ky.sub).textSelection(.enabled)
             }.tint(Ky.qingdai).kyCard()
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 HStack {
                     Text("原生资料").font(.headline)
                     Spacer()
@@ -45,7 +45,7 @@ private struct ProfessionalFactsView: View {
                     message: "换个关键词试试，或清空检索词查看全部原生资料。")
             }
             ForEach(visibleFacts) { fact in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     Text(fact.title).font(.subheadline.weight(.semibold))
                     Text(fact.value).font(.footnote).textSelection(.enabled)
                 }.frame(maxWidth: .infinity, alignment: .leading).kyCard()
@@ -150,7 +150,7 @@ struct ProfessionalWorkbenchView: View {
                     EmptyView()
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(KyPressButtonStyle())
             .accessibilityIdentifier("professional.recent.\(id)")
             .simultaneousGesture(TapGesture().onEnded { recordUse(id) })
         }
@@ -161,7 +161,7 @@ struct ProfessionalWorkbenchView: View {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("五大专业工作台").font(KanyuV6.Typography.pageTitle)
                 Text("独立证据模块与原生排盘联动，保留原算法、计算口径及资料来源。")
-                    .font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub).lineSpacing(2)
+                    .font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub).lineSpacing(3)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("当前命主").font(.caption).foregroundStyle(Ky.sub)
                     if let person = peopleStore.currentPerson {
@@ -202,11 +202,11 @@ struct ProfessionalWorkbenchView: View {
                 if let person = peopleStore.currentPerson {
                     NavigationLink { ProfessionalNatalView(person: person, mode: .bazi) } label: {
                         ProfessionalNavigationCard(title: "八字 Pro", subtitle: "十神显藏、格局与五行依据", symbol: "list.bullet.rectangle", staggerIndex: 1)
-                    }.buttonStyle(.plain).accessibilityIdentifier("professional.bazi")
+                    }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.bazi")
                         .simultaneousGesture(TapGesture().onEnded { recordUse("bazi") })
                     NavigationLink { ProfessionalNatalView(person: person, mode: .ziwei) } label: {
                         ProfessionalNavigationCard(title: "紫微 Pro", subtitle: "三方四正、四化与多层限运", symbol: "moon.stars", staggerIndex: 2)
-                    }.buttonStyle(.plain).accessibilityIdentifier("professional.ziwei")
+                    }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.ziwei")
                         .simultaneousGesture(TapGesture().onEnded { recordUse("ziwei") })
                 } else {
                     KanyuV6EmptyState(
@@ -218,36 +218,36 @@ struct ProfessionalWorkbenchView: View {
                 KanyuV6SectionHeader(title: "事项与空间")
                 NavigationLink { ProfessionalQimenView() } label: {
                     ProfessionalNavigationCard(title: "奇门 Pro", subtitle: "七类事项、双时局对照", symbol: "square.grid.3x3", staggerIndex: 3)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.qimen")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.qimen")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("qimen") })
                 NavigationLink { ProfessionalSiteView() } label: {
                     ProfessionalNavigationCard(title: "堪舆 Pro", subtitle: "罗盘、案件测点、户型与飞星", symbol: "location.north.line", staggerIndex: 4)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.site")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.site")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("site") })
                 NavigationLink { ZejiView() } label: {
                     ProfessionalNavigationCard(title: "择吉 Pro", subtitle: "原生筛选、多条件日期对照", symbol: "calendar", staggerIndex: 5)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.date")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.date")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("date") })
                 KanyuV6SectionHeader(title: "联合研读与资料")
                 NavigationLink { ThreeScopeWorkbench() } label: {
                     ProfessionalNavigationCard(title: "三术联合工作台", subtitle: "本命与事项分层、五主题联合证据", symbol: "circle.hexagongrid", staggerIndex: 6)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.three")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.three")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("three") })
                 NavigationLink { LocalClassicsResearchView() } label: {
                     ProfessionalNavigationCard(title: "离线古籍智库", subtitle: "原文、出处与校勘检索", symbol: "books.vertical", staggerIndex: 7)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.classics")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.classics")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("classics") })
                 NavigationLink { EvidenceReportArchiveView() } label: {
                     ProfessionalNavigationCard(title: "资料报告归档", subtitle: "查看已主动保存的 PDF 资料", symbol: "doc.text", staggerIndex: 8)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.archive")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.archive")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("archive") })
                 NavigationLink { BackupSelfCheckView() } label: {
                     ProfessionalNavigationCard(title: "备份完整性自检", subtitle: "只读校验备份 ZIP 清单与 SHA-256，不恢复不覆盖", symbol: "checkmark.shield", staggerIndex: 9)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.backupCheck")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.backupCheck")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("backupCheck") })
                 NavigationLink { KyPerfPanelView() } label: {
                     ProfessionalNavigationCard(title: "性能记录", subtitle: "启动、排盘、检索、长图最近耗时（只读）", symbol: "gauge.with.dots.needle.33percent", staggerIndex: 10)
-                }.buttonStyle(.plain).accessibilityIdentifier("professional.perf")
+                }.buttonStyle(KyPressButtonStyle()).accessibilityIdentifier("professional.perf")
                     .simultaneousGesture(TapGesture().onEnded { recordUse("perf") })
             }.padding(KanyuV6.Metric.pageInset)
         }.background(Ky.bg)
@@ -325,7 +325,7 @@ private struct ProfessionalNatalView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text(mode == .bazi ? "八字专业证据" : "紫微专业证据").font(KanyuV6.Typography.pageTitle)
                 Text(person.name).font(.headline)
                 if mode == .ziwei {
@@ -347,7 +347,7 @@ private struct ProfessionalNatalView: View {
                 } else if !facts.isEmpty {
                     Text("命主或排盘口径改变，请重新生成。").foregroundStyle(Ky.cinnabar)
                 }
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }.background(Ky.bg).navigationTitle("专业证据").navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -398,7 +398,7 @@ private struct ProfessionalQimenView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("双时局对照").font(KanyuV6.Typography.pageTitle)
                 VStack {
                     Picker("事项取证", selection: $subject) {
@@ -411,7 +411,7 @@ private struct ProfessionalQimenView: View {
                 Text("固定同一传统起局口径，仅比较原生字段，不自动选出吉时。").font(.footnote).foregroundStyle(Ky.sub)
                 if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
                 if !facts.isEmpty { ProfessionalFactsView(title: "奇门双时局资料", receipt: receipt, facts: facts) }
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }.background(Ky.bg).navigationTitle("奇门 Pro")
             .onChange(of: first) { _, _ in facts = []; error = "" }
             .onChange(of: second) { _, _ in facts = []; error = "" }
@@ -480,7 +480,7 @@ private struct ProfessionalSiteView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("实测与户型联动").font(KanyuV6.Typography.pageTitle)
                 VStack(alignment: .leading) {
                     Picker("坐向来源", selection: $source) {
@@ -517,7 +517,7 @@ private struct ProfessionalSiteView: View {
                 } else if generated != nil {
                     Text("坐向、元运或来源已改变，请重新生成。").foregroundStyle(Ky.cinnabar)
                 }
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }.background(Ky.bg).navigationTitle("堪舆 Pro")
     }
 }
@@ -568,14 +568,14 @@ struct ProfessionalDateComparisonView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("择吉候选对照").font(KanyuV6.Typography.pageTitle)
                 Text("事项：" + context.snapshot.event + " · 选 2–4 项 · 保留原筛选结果")
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if !valid {
                     Text("命主、日期或口径改变，请返回择吉重新筛选。").foregroundStyle(Ky.cinnabar)
                 } else {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         Toggle("仅周末", isOn: $weekend)
                         Toggle("仅原生专属标记", isOn: $special).disabled(context.person == nil)
                         Toggle("排除同时列入忌的主事项", isOn: $avoidJi)
@@ -596,7 +596,7 @@ struct ProfessionalDateComparisonView: View {
                                 Spacer()
                                 if candidate.nativeSpecial { Text("原生专属标记").font(.caption) }
                             }.frame(minHeight: 44)
-                        }.buttonStyle(.plain).disabled(ids.count == 4 && !ids.contains(candidate.id)).kyCard()
+                        }.buttonStyle(KyPressButtonStyle()).disabled(ids.count == 4 && !ids.contains(candidate.id)).kyCard()
                     }
                     if Set(ids).isSubset(of: Set(filtered.map(\.id))),
                        let selected = try? DateEvidence.compare(context.snapshot, ids: ids,
@@ -617,7 +617,7 @@ struct ProfessionalDateComparisonView: View {
                             ownerID: context.snapshot.owner)
                     }
                 }
-            }.padding(16)
+            }.padding(KanyuV6.Metric.pageInset)
         }.background(Ky.bg).navigationTitle("择吉 Pro")
             .onChange(of: weekend) { _, _ in ids = [] }
             .onChange(of: special) { _, _ in ids = [] }

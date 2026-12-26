@@ -43,8 +43,8 @@ struct BackupView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("本地备份".scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                    KanyuV6SectionHeader(title: "本地备份".scriptConverted)
                     Text("人物 \(peopleStore.people.count) 位 · 前瞻 \(forecastStore.entries.count) 条 · 手相面相 \(palmStore.records.count) 条记录".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     Text("导出为 Kanyu-Backup-日期-唯一标识.zip，可存入系统「文件」或发微信；换机后从文件导入一键恢复。照片原件不在包内。".scriptConverted)
@@ -52,7 +52,7 @@ struct BackupView: View {
                     Toggle("将新版本地 AI 问答加入本地 ZIP".scriptConverted, isOn: $includeLocalAIHistory)
                     Text("默认不包含。ZIP 未加密，可能含私人问题及盘面；不加入 App 的 iCloud 同步。旧版未归属问答不导入新历史。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         Button {
                             exportURL = nil
                             note = ""
@@ -74,11 +74,11 @@ struct BackupView: View {
                     if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.jade) }
                 }.kyCard()
 
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("iCloud 同步".scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                    KanyuV6SectionHeader(title: "iCloud 同步".scriptConverted)
                     Text(icloudAvailable ? lastICloudBackup : "当前设备未登录 iCloud，云端备份不可用（先在系统设置里登录 iCloud）。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         Button("备份到 iCloud".scriptConverted) { icloudNote = backupToICloud() }
                             .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                             .disabled(!icloudAvailable)

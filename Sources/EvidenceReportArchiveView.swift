@@ -204,7 +204,7 @@ struct EvidenceReportArchiveView: View {
                 Text("资料报告归档").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
                 Text("仅列出主动保存的资料 PDF；按命主 UUID 隔离，不并入旧版姓名归档。")
                     .font(.footnote).foregroundStyle(Ky.sub)
-                HStack(spacing: 8) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Ky.sub).accessibilityHidden(true)
                     TextField("搜索标题或命主姓名", text: $query)
                         .textFieldStyle(.plain)
@@ -217,23 +217,26 @@ struct EvidenceReportArchiveView: View {
                             .accessibilityLabel("清除搜索")
                     }
                 }
-                .padding(.horizontal, 12).padding(.vertical, 9)
+                .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                 .background(Ky.card)
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false))
                 if ownerID == nil {
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             ForEach(chips) { chip in
                                 let active = filter == chip.filter
                                 Button { filter = chip.filter } label: {
                                     Text("\(chip.title) \(chip.count)")
                                         .font(.caption)
                                         .fontWeight(active ? .bold : .medium)
-                                        .padding(.horizontal, 10).padding(.vertical, 6)
+                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
                                         .clipShape(Capsule())
-                                        .overlay(Capsule().stroke(active ? Ky.qingdai : Ky.line, lineWidth: 0.7))
+                                        .overlay(Capsule().strokeBorder(active ? Ky.qingdai : Ky.line, lineWidth: KanyuV6.Metric.hairline))
                                 }.buttonStyle(.plain)
                                     .accessibilityLabel("筛选 \(chip.title)，\(chip.count) 份")
                                     .accessibilityAddTraits(active ? [.isSelected] : [])
@@ -306,7 +309,7 @@ struct EvidenceReportArchiveView: View {
                     }.kyCard()
                 }
                 ForEach(visibleItems) { item in
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         highlighted(item.record.title).font(.headline)
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityLabel(item.record.title)

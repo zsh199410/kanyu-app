@@ -122,7 +122,7 @@ struct AlmanacView: View {
     var body: some View {
         let info = AlmanacLunarCache.dayInfo(for: date)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 PersonQuickBar(store: PeopleStore.shared) { p in zejiPerson = p }
                 if let zp = zejiPerson {
                     let zch = BaziEngine.cachedPaipan(clock: zp.birthDate, gender: zp.gender, longitude: zp.useLongitude ? zp.longitude : nil)
@@ -131,21 +131,24 @@ struct AlmanacView: View {
                     let clash: [String: String] = ["子": "午", "午": "子", "丑": "未", "未": "丑", "寅": "申", "申": "寅", "卯": "酉", "酉": "卯", "辰": "戌", "戌": "辰", "巳": "亥", "亥": "巳"]
                     let liuHe: [String: String] = ["子": "丑", "丑": "子", "寅": "亥", "亥": "寅", "卯": "戌", "戌": "卯", "辰": "酉", "酉": "辰", "巳": "申", "申": "巳", "午": "未", "未": "午"]
                     let verdict = clash[zdb] == yb ? "相冲 · 当日避大事" : (liuHe[zdb] == yb ? "六合 · 吉" : "无刑冲")
-                    HStack(spacing: 6) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "person.fill").foregroundStyle(Ky.qingdai)
                         Text("命主 \(zp.name.isEmpty ? "未命名" : zp.name)日支 \(zdb)：今日日支 \(yb)——\(verdict.scriptConverted)").font(.caption).foregroundStyle(Ky.ink)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12).padding(.vertical, 9)
+                    .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                     .background(Ky.card)
-                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                        .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                        .allowsHitTesting(false))
                 }
                 AlmanacCalendarCard(date: $date)
                 AutoModuleAIPanel(title: "黄历", facts: ModuleAIFacts.almanac(date), rule: "当前选定日期 · 历书原始宜忌")
 
                 // 头卡：干支日＋农历＋宿
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+                    HStack(alignment: .firstTextBaseline, spacing: KanyuV6.Metric.rowGap) {
                         Text(info.dayInGanZhi + "日")
                             .font(.system(.largeTitle, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("\(info.yearShengXiao)年 · 农历\(info.monthInChinese)月\(info.dayInChinese)")
@@ -167,7 +170,7 @@ struct AlmanacView: View {
                 .kyCard()
 
                 // 宜忌
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     HStack {
                         KySectionTitle(title: "当日宜忌", trailing: "历书通参")
                         NavigationLink { ZejiView() } label: {
@@ -177,13 +180,13 @@ struct AlmanacView: View {
                             }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         }
                     }
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         KyBadge(text: "宜", color: Ky.jade, filled: true)
                         Text((info.dayYi.isEmpty ? "诸事不宜" : info.dayYi.joined(separator: " · ")).scriptConverted)
                             .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
                     }
-                    Divider().opacity(0.5)
-                    HStack(alignment: .top, spacing: 8) {
+                    KanyuV6Divider(leadingInset: KanyuV6.Metric.iconTile)
+                    HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         KyBadge(text: "忌", color: Ky.cinnabar, filled: true)
                         Text((info.dayJi.isEmpty ? "无特定忌事" : info.dayJi.joined(separator: " · ")).scriptConverted)
                             .font(.callout).foregroundStyle(Ky.sub).lineSpacing(3)
@@ -192,7 +195,7 @@ struct AlmanacView: View {
                 .kyCard()
 
                 // 吉神凶煞＋方位＋彭祖
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     KySectionTitle(title: "吉神方位", trailing: "彭祖百忌")
                     row("吉神宜趋", info.jiShen)
                     row("凶煞宜忌", info.xiongSha)
@@ -205,29 +208,29 @@ struct AlmanacView: View {
                 .kyCard()
 
                 // 十二时辰
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     KySectionTitle(title: "十二时辰", trailing: "时辰吉凶宜忌")
                     ForEach(info.times.indices, id: \.self) { i in
                         let t = info.times[i]
-                        HStack(alignment: .top, spacing: 8) {
+                        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                             Text(t.ganZhi)
                                 .font(.system(.callout, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 .frame(width: 44, alignment: .leading)
                             KyBadge(text: t.luck, color: t.luck == "吉" ? Ky.jade : Ky.cinnabar)
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1)
                                 Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
                             }
                             Spacer(minLength: 0)
                         }
-                        if i < info.times.count - 1 { Divider().opacity(0.4) }
+                        if i < info.times.count - 1 { KanyuV6Divider(leadingInset: KanyuV6.Metric.iconTile + KanyuV6.Metric.spaceS) }
                     }
                 }
                 .kyCard()
 
                 YunQiView(year: info.year)
             }
-            .padding(16)
+            .padding(KanyuV6.Metric.pageInset)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -236,7 +239,7 @@ struct AlmanacView: View {
     }
 
     private func row(_ label: String, _ value: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: KanyuV6.Metric.rowGap) {
             Text(label.scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.gold).frame(width: 68, alignment: .leading)
             Text(value.scriptConverted).font(.callout).foregroundStyle(Ky.ink)
         }

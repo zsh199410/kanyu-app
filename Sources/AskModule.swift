@@ -475,7 +475,7 @@ struct AskView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("本地智能问答").font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
                     Text("本地试点 · 九类原生事实筛选").font(.subheadline).foregroundStyle(Ky.sub)
                     Toggle("启用端侧 AI", isOn: $controller.enabled)
@@ -490,12 +490,13 @@ struct AskView: View {
                     QwenModelPanel(model: qwen, inferenceBusy: controller.busy)
                     Text("仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。")
                         .font(.caption).foregroundStyle(Ky.sub)
-                }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
+                }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
                 Picker("命主", selection: selection) {
                     Text("请选择人物").tag(nil as UUID?)
                     ForEach(peopleStore.people) { p in Text(p.name).tag(Optional(p.id)) }
                 }.pickerStyle(.menu)
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Picker("事实来源", selection: $input.scope) {
                         ForEach(LocalFactScope.allCases) { scope in Text(scope.rawValue).tag(scope) }
                     }
@@ -550,7 +551,7 @@ struct AskView: View {
                 if !controller.notice.isEmpty { Text(controller.notice).font(.callout).foregroundStyle(Ky.sub) }
                 if let record = controller.result { recordCard(record) }
 
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Toggle("保存当前人物问答记录", isOn: $controller.keepHistory)
                     Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。")
                         .font(.caption).foregroundStyle(Ky.sub)
@@ -571,8 +572,9 @@ struct AskView: View {
                     ForEach(controller.history) { record in
                         DisclosureGroup(record.question) { recordCard(record) }
                     }
-                }.padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
-            }.padding()
+                }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
+            }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
         .navigationTitle("本地智能问答")
@@ -587,7 +589,7 @@ struct AskView: View {
     }
 
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(r.source).font(.headline).foregroundStyle(Ky.qingdai)
             Text(r.rule).font(.caption).foregroundStyle(Ky.sub)
             Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub)
@@ -595,12 +597,13 @@ struct AskView: View {
                 Text("盘上无据：当前试点未匹配可展示的字段。").foregroundStyle(Ky.sub)
             }
             ForEach(r.facts) { f in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     Text(f.title).font(.caption).foregroundStyle(Ky.sub)
                     Text(f.value).font(.body).foregroundStyle(Ky.ink)
                 }
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
+            .padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
     }
 }

@@ -277,8 +277,19 @@ struct PeopleView: View {
     }
     private func personRow(_ p: Person) -> some View {
         NavigationLink { PersonDetailView(person: p, store: store) } label: {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 8) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
+                Text(String(p.name.prefix(1)))
+                    .font(.system(size: 16, weight: .bold, design: .serif))
+                    .foregroundStyle(Ky.qingdai)
+                    .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
+                    .background(Ky.qingdai.opacity(0.14))
+                    .clipShape(Circle())
+                    .overlay(Circle().strokeBorder(Ky.qingdai.opacity(0.35),
+                                                   lineWidth: KanyuV6.Metric.hairline)
+                                .allowsHitTesting(false))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(p.name).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
                     Text(p.gender == "M" ? "男" : "女").font(.caption2).foregroundStyle(Ky.sub)
                     if !p.tags.isEmpty {
@@ -287,6 +298,7 @@ struct PeopleView: View {
                 }
                 Text(Self.fmt.string(from: p.birthDate) + (p.useLongitude ? " · 经度 \(String(format: "%.1f", p.longitude))" : " · 钟表时间".scriptConverted))
                     .font(.caption).foregroundStyle(Ky.sub)
+                }
             }
         }
         .swipeActions(edge: .trailing) {
@@ -365,7 +377,7 @@ struct PersonDetailView: View {
         let zw = ZiweiEngine.cachedChart(clock: p.birthDate, gender: p.gender,
                                    longitude: p.useLongitude ? p.longitude : nil)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 overviewCard(person: p, chart: ch, ziwei: zw)
                 NavigationLink {
                     AstroHomeView(person: p, chart: ch)
@@ -381,10 +393,10 @@ struct PersonDetailView: View {
                             .font(.caption2)
                             .foregroundStyle(Ky.sub)
                     }
-                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .padding(.horizontal, KanyuV6.Metric.cardInset).padding(.vertical, KanyuV6.Metric.rowGap)
                     .background(Ky.card)
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.gold.opacity(0.4), lineWidth: 0.8))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.gold.opacity(0.4), lineWidth: KanyuV6.Metric.hairline))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 actionToolbar(person: p, chart: ch, ziwei: zw)
@@ -403,10 +415,10 @@ struct PersonDetailView: View {
                             .font(.caption2)
                             .foregroundStyle(Ky.sub)
                     }
-                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .padding(.horizontal, KanyuV6.Metric.cardInset).padding(.vertical, KanyuV6.Metric.rowGap)
                     .background(Ky.card)
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: 0.8))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 CrossCheckCard(bazi: ch, ziwei: zw)
@@ -466,16 +478,16 @@ struct PersonDetailView: View {
     }
 
     private func actionToolbar(person p: Person, chart ch: BaziChart, ziwei zw: ZiweiChart) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             if let url = pdfURL {
                 ShareLink(item: url) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "doc.richtext.fill").foregroundStyle(Ky.cinnabar)
                         Text("分享命书文件".scriptConverted).font(.caption).fontWeight(.semibold)
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 10)
-                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line, lineWidth: 0.8))
+                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                 }.buttonStyle(.plain).foregroundStyle(Ky.ink)
             } else {
                 Button {
@@ -489,7 +501,7 @@ struct PersonDetailView: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         if generatingPDF {
                             ProgressView().controlSize(.small)
                         } else {
@@ -497,20 +509,20 @@ struct PersonDetailView: View {
                         }
                         Text(generatingPDF ? "生成文件中…".scriptConverted : "生成命书文件".scriptConverted).font(.caption).fontWeight(.semibold)
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 10)
-                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line, lineWidth: 0.8))
+                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                 }.buttonStyle(.plain).foregroundStyle(Ky.ink)
             }
 
             ShareLink(item: aiPrompt(person: p, chart: ch, ziwei: zw)) {
-                HStack(spacing: 6) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "sparkles").foregroundStyle(Ky.gold)
                     Text("导出 AI 解读提示词".scriptConverted).font(.caption).fontWeight(.semibold)
                 }
-                .frame(maxWidth: .infinity).padding(.vertical, 10)
-                .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line, lineWidth: 0.8))
+                .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
             }.buttonStyle(.plain).foregroundStyle(Ky.ink)
         }
     }
@@ -526,7 +538,7 @@ struct PersonDetailView: View {
         let curPalace = zw.palaces.first { ($0.decadal.first ?? 0) <= age && age <= ($0.decadal.last ?? 0) }
         let palms = palmStore.records(for: p.name)
         let fcs = forecastStore.entries.filter { $0.personName == p.name }
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "三术合参总览", trailing: "\(p.gender == "M" ? "乾造" : "坤造") · 日主\(ch.rizhu)")
                 if !p.relation.isEmpty {
@@ -546,7 +558,7 @@ struct PersonDetailView: View {
     }
 
     private func ovRow(_ label: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             KyBadge(text: label, color: Ky.qingdai)
                 .frame(width: 68, alignment: .leading)
             Text(text).font(.caption).foregroundStyle(Ky.ink).lineSpacing(2.5)
@@ -555,9 +567,9 @@ struct PersonDetailView: View {
 
     private func inlineInterpretSection(chart ch: BaziChart) -> some View {
         let items = InterpretEngine.interpret(chart: ch)
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             ForEach(items.indices, id: \.self) { i in
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     HStack {
                         Text("\(i + 1). \(items[i].title)".scriptConverted)
                             .font(.system(.subheadline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -573,10 +585,10 @@ struct PersonDetailView: View {
         let now = Calendar.current.component(.year, from: Date())
         let di = YearEngine.dayunIndex(chart: ch, year: now) ?? 0
         let start = ch.dayunStartYear(di)
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             ForEach(start...(start + 9), id: \.self) { y in
                 let r = YearEngine.report(chart: ch, year: y)
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     HStack {
                         Text("\(y) · \(r.gz)年")
                             .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)

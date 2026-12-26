@@ -478,10 +478,15 @@ struct KyEmptyState: View {
             Image(systemName: icon)
                 .font(.title2.weight(.medium))
                 .foregroundStyle(Ky.gold)
-                .frame(width: 44, height: 44)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.elevated,
                             in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
                                                  style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
+                                          style: .continuous)
+                            .strokeBorder(Ky.line,
+                                          lineWidth: KanyuV6.Metric.hairline)
+                            .allowsHitTesting(false))
                 .accessibilityHidden(true)
             Text(title.scriptConverted)
                 .font(KanyuV6.Typography.rowTitle)
@@ -492,7 +497,7 @@ struct KyEmptyState: View {
                 .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.sub)
                 .multilineTextAlignment(.center)
-                .lineSpacing(2)
+                .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
             if let btn = actionTitle, let act = action {
                 Button(action: act) { Text(btn.scriptConverted) }

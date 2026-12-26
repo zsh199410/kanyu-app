@@ -214,7 +214,7 @@ struct ReportCenterView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+            LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 if let p = person {
                     Picker("范围".scriptConverted, selection: $scope) {
                         Text("仅看 ".scriptConverted + (p.name.isEmpty ? "此人" : p.name)).tag(0)
@@ -232,10 +232,10 @@ struct ReportCenterView: View {
                     } label: {
                         annualEntryRow(icon: "doc.text.fill", title: "资料报告归档",
                                        subtitle: "三术原生与 AI 辅助报告 · UUID 隔离 · 主动保存")
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(KyPressButtonStyle())
                 }
                 KyHomeSection(title: "年度报告", trailing: "") {
-                    VStack(spacing: 8) {
+                    VStack(spacing: KanyuV6.Metric.spaceS) {
                         if let p = person {
                             NavigationLink {
                                 AnnualReportView(
@@ -245,19 +245,19 @@ struct ReportCenterView: View {
                                 )
                             } label: {
                                 annualEntryRow(icon: "calendar.badge.clock", title: "年度报告 · ".scriptConverted + (p.name.isEmpty ? "此人" : p.name), subtitle: "连续 12 个流年聚合＋年度 verdict".scriptConverted)
-                            }.buttonStyle(.plain)
+                            }.buttonStyle(KyPressButtonStyle())
                         }
                         NavigationLink {
                             AnnualArchiveView(person: person)
                         } label: {
                             annualEntryRow(icon: "archivebox", title: "年度档案".scriptConverted, subtitle: "按人物＋年份列出已生成的年度报告".scriptConverted)
-                        }.buttonStyle(.plain)
+                        }.buttonStyle(KyPressButtonStyle())
                     }
                 }
                 if entries.isEmpty {
                     KyEmptyState(icon: "tray", title: "还没有已生成的报告", message: "在命主详情页点「生成命书文件」，或在各结果页导出海报，生成后会自动出现在这里。")
                 } else {
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         KyMetricCard(label: "命书 PDF", value: "\(entries.filter { $0.kind == "命书 PDF" }.count) 份")
                         KyMetricCard(label: "海报", value: "\(entries.filter { $0.kind != "命书 PDF" }.count) 张")
                     }
@@ -271,7 +271,7 @@ struct ReportCenterView: View {
                     } else {
                         ForEach(grouped, id: \.0) { g in
                             KyHomeSection(title: g.0, trailing: "共 \(g.1.count) 份") {
-                                VStack(spacing: 8) {
+                                VStack(spacing: KanyuV6.Metric.spaceS) {
                                     ForEach(g.1) { e in historyRow(e) }
                                 }
                             }
@@ -282,8 +282,8 @@ struct ReportCenterView: View {
                     .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
                     .padding(.horizontal, 2)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceS)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -295,14 +295,17 @@ struct ReportCenterView: View {
 
     /// G8：年度报告区段入口行（与 historyRow 同款式，无分享按钮；标题与副标题由调用方一次转换）
     private func annualEntryRow(icon: String, title: String, subtitle: String) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: icon)
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Ky.qingdai)
-                .frame(width: 36, height: 36)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                    .strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false))
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text(title)
                     .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                 Text(subtitle)
@@ -313,31 +316,35 @@ struct ReportCenterView: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Ky.sub)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, KanyuV6.Metric.rowGap)
+        .padding(.vertical, KanyuV6.Metric.rowGap)
         .background(Ky.elevated)
         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
     }
 
     private func historyRow(_ e: ReportHistoryEntry) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: e.icon)
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Ky.qingdai)
-                .frame(width: 36, height: 36)
+                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                    .strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                    .allowsHitTesting(false))
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(e.kind.scriptConverted)
                         .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                     if let tier = e.tierName {
                         Text(tier.scriptConverted)
                             .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
-                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                             .background(Ky.qingdai.opacity(0.13))
-                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .clipShape(Capsule())
+                            .overlay(Capsule().strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
                     }
                 }
                 if let hash = e.hashShort {
@@ -356,10 +363,10 @@ struct ReportCenterView: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, KanyuV6.Metric.rowGap)
+        .padding(.vertical, KanyuV6.Metric.rowGap)
         .background(Ky.elevated)
         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.65), lineWidth: 0.6))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
     }
 }
