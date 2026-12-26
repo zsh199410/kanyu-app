@@ -2794,5 +2794,455 @@
   "before": "HStack(spacing: 10) {",
   "after": "HStack(spacing: KanyuV6.Metric.rowGap) {",
   "count": 2
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 10) {\n                            Image(systemName: \"photo.artframe\")",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                            Image(systemName: \"photo.artframe\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".frame(width: 34, height: 34)\n                                .background(Ky.gold.opacity(0.13))\n                                .clipShape(RoundedRectangle(cornerRadius: 8))",
+  "after": ".frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)\n                                .background(Ky.gold.opacity(0.13))\n                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                                Text(\"合参海报导出\"",
+  "after": "VStack(alignment: .leading, spacing: 3) {\n                                Text(\"合参海报导出\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(12)\n                        .background(Ky.card)\n                        .clipShape(RoundedRectangle(cornerRadius: 12))\n                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line.opacity(0.85), lineWidth: 0.8))",
+  "after": ".padding(KanyuV6.Metric.rowGap)\n                        .background(Ky.card)\n                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.85), lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 12) {\n                    NavigationLink { GanZhiLookupView() }",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                    NavigationLink { GanZhiLookupView() }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 5) {\n                            Image(systemName: \"magnifyingglass.circle.fill\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            Image(systemName: \"magnifyingglass.circle.fill\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 4) {\n                            Image(systemName: \"slider.horizontal.3\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            Image(systemName: \"slider.horizontal.3\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "}.padding(.horizontal, 4)\n                }\n                .padding(KanyuV6.Metric.pageInset)",
+  "after": "}.padding(.horizontal, KanyuV6.Metric.spaceXS)\n                }\n                .padding(KanyuV6.Metric.pageInset)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "return HStack(spacing: 10) {\n            VStack(alignment: .leading, spacing: 3) {\n                HStack(spacing: 6) {",
+  "after": "return HStack(spacing: KanyuV6.Metric.rowGap) {\n            VStack(alignment: .leading, spacing: 3) {\n                HStack(spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".font(.subheadline)\n                        .padding(8)\n                        .background(Ky.elevated)",
+  "after": ".font(.subheadline)\n                        .padding(KanyuV6.Metric.spaceS)\n                        .background(Ky.elevated)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 4) {\n                    Image(systemName: \"slider.horizontal.below.rectangle\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                    Image(systemName: \"slider.horizontal.below.rectangle\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.horizontal, 10).padding(.vertical, 7)\n                .background(Ky.qingdai.opacity(0.13))",
+  "after": ".padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)\n                .background(Ky.qingdai.opacity(0.13))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 12) {\n            HStack {\n                KySectionTitle(title: \"生辰录入\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            HStack {\n                KySectionTitle(title: \"生辰录入\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 10) {\n                HStack(spacing: 6) {\n                    Image(systemName: \"person.text.rectangle\")",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                HStack(spacing: KanyuV6.Metric.spaceS) {\n                    Image(systemName: \"person.text.rectangle\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.horizontal, 10).padding(.vertical, 8)\n                .background(Ky.elevated)\n                .clipShape(RoundedRectangle(cornerRadius: 9))",
+  "after": ".padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)\n                .background(Ky.elevated)\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 5) {\n                    Image(systemName: \"arrow.clockwise.circle.fill\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                    Image(systemName: \"arrow.clockwise.circle.fill\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 4) {\n                    HStack(spacing: 6) {\n                        Image(systemName: \"link\")",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                    HStack(spacing: KanyuV6.Metric.spaceS) {\n                        Image(systemName: \"link\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(alignment: .top, spacing: 6) {\n                            Text(r.kind.scriptConverted)",
+  "after": "HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {\n                            Text(r.kind.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.horizontal, 6).padding(.vertical, 2)\n                                .background(Ky.qingdai).clipShape(Capsule())",
+  "after": ".padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)\n                                .background(Ky.qingdai).clipShape(Capsule())",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(10)\n                .background(Ky.qingdai.opacity(0.07))\n                .clipShape(RoundedRectangle(cornerRadius: 10))",
+  "after": ".padding(KanyuV6.Metric.rowGap)\n                .background(Ky.qingdai.opacity(0.07))\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "return VStack(alignment: .leading, spacing: 12) {\n            HStack(alignment: .center) {",
+  "after": "return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            HStack(alignment: .center) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n                                Text(\"日主\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n                                Text(\"日主\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n                                Text(\"旬空\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n                                Text(\"旬空\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".foregroundStyle(Ky.qingdai)\n                        .padding(7)\n                        .background(Ky.elevated)",
+  "after": ".foregroundStyle(Ky.qingdai)\n                        .padding(KanyuV6.Metric.spaceS)\n                        .background(Ky.elevated)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "HStack(spacing: 4) {\n                        Image(systemName: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                        Image(systemName: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.vertical, 10)\n                        .background(Ky.elevated)\n                        .clipShape(RoundedRectangle(cornerRadius: 10))",
+  "after": ".padding(.vertical, KanyuV6.Metric.rowGap)\n                        .background(Ky.elevated)\n                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                .padding(16)\n            }\n            .background(Ky.bg)\n            .navigationBarTitleDisplayMode(.inline)",
+  "after": "                .padding(KanyuV6.Metric.cardInset)\n            }\n            .background(Ky.bg)\n            .navigationBarTitleDisplayMode(.inline)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 10) {\n                            Image(systemName: \"photo.artframe\")",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                            Image(systemName: \"photo.artframe\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".frame(width: 34, height: 34)\n                                .background(Ky.gold.opacity(0.13))\n                                .clipShape(RoundedRectangle(cornerRadius: 8))",
+  "after": ".frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)\n                                .background(Ky.gold.opacity(0.13))\n                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                                Text(\"紫微命盘海报导出\"",
+  "after": "VStack(alignment: .leading, spacing: 3) {\n                                Text(\"紫微命盘海报导出\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(12)\n                        .background(Ky.card)\n                        .clipShape(RoundedRectangle(cornerRadius: 12))\n                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line.opacity(0.85), lineWidth: 0.8))",
+  "after": ".padding(KanyuV6.Metric.rowGap)\n                        .background(Ky.card)\n                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.85), lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 6) {\n                        Image(systemName: \"slider.horizontal.3\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceS) {\n                        Image(systemName: \"slider.horizontal.3\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "}.foregroundStyle(Ky.sub).padding(.horizontal, 4)",
+  "after": "}.foregroundStyle(Ky.sub).padding(.horizontal, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "return HStack(spacing: 10) {\n            VStack(alignment: .leading, spacing: 3) {\n                HStack(spacing: 6) {",
+  "after": "return HStack(spacing: KanyuV6.Metric.rowGap) {\n            VStack(alignment: .leading, spacing: 3) {\n                HStack(spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 4) {\n                    Image(systemName: \"slider.horizontal.below.rectangle\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                    Image(systemName: \"slider.horizontal.below.rectangle\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(.horizontal, 10).padding(.vertical, 7)\n                .background(Ky.qingdai.opacity(0.13))",
+  "after": ".padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)\n                .background(Ky.qingdai.opacity(0.13))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 12) {\n            HStack {\n                KySectionTitle(title: \"紫微安星录入\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            HStack {\n                KySectionTitle(title: \"紫微安星录入\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 8) {\n                        Label(\"速选：\"",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceS) {\n                        Label(\"速选：\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 4) {\n                                    Text(p.name.isEmpty ? \"未命名\" : p.name)",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                                    Text(p.name.isEmpty ? \"未命名\" : p.name)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(.horizontal, 10).padding(.vertical, 5)\n                                .background(Ky.elevated)\n                                .foregroundStyle(Ky.ink)\n                                .clipShape(Capsule())\n                                .overlay(Capsule().stroke(Ky.line, lineWidth: 0.7))",
+  "after": ".padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)\n                                .background(Ky.elevated)\n                                .foregroundStyle(Ky.ink)\n                                .clipShape(Capsule())\n                                .overlay(Capsule().stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 10) {\n                HStack(spacing: 6) {\n                    Image(systemName: \"person.text.rectangle\")",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                HStack(spacing: KanyuV6.Metric.spaceS) {\n                    Image(systemName: \"person.text.rectangle\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(.horizontal, 10).padding(.vertical, 8)\n                .background(Ky.elevated)\n                .clipShape(RoundedRectangle(cornerRadius: 9))",
+  "after": ".padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)\n                .background(Ky.elevated)\n                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 5) {\n                    Image(systemName: \"arrow.clockwise.circle.fill\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                    Image(systemName: \"arrow.clockwise.circle.fill\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n            Text(\"\\(chart.juName) · 命宫",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            Text(\"\\(chart.juName) · 命宫",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 4) {\n                    HStack(spacing: 6) {\n                        Text(p.name.scriptConverted)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                    HStack(spacing: KanyuV6.Metric.spaceS) {\n                        Text(p.name.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "RoundedRectangle(cornerRadius: 18, style: .continuous)",
+  "after": "RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)",
+  "count": 2
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "return VStack(alignment: .leading, spacing: 6) {\n            HStack(spacing: 6) {\n                Text(p.name.scriptConverted)",
+  "after": "return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            HStack(spacing: KanyuV6.Metric.spaceS) {\n                Text(p.name.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(10)\n        .frame(minWidth: 168, maxWidth: .infinity)",
+  "after": ".padding(KanyuV6.Metric.rowGap)\n        .frame(minWidth: 168, maxWidth: .infinity)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".clipShape(RoundedRectangle(cornerRadius: 10))\n        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line, lineWidth: 0.8))",
+  "after": ".clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "return VStack(alignment: .leading, spacing: 5) {\n            HStack(spacing: 6) {",
+  "after": "return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            HStack(spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 6) {\n                KyBadge(text: \"大限",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceS) {\n                KyBadge(text: \"大限",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 12) {\n            KySectionTitle(title: \"天纪三合解读\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            KySectionTitle(title: \"天纪三合解读\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(.top, 6)\n                } label: {\n                    VStack(alignment: .leading, spacing: 6) {",
+  "after": ".padding(.top, KanyuV6.Metric.spaceS)\n                } label: {\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 12) {\n            HStack {\n                KySectionTitle(title: \"流年与小限推演\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            HStack {\n                KySectionTitle(title: \"流年与小限推演\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 10) {\n                VStack(alignment: .leading, spacing: 2) {\n                    Text(\"流年命宫\"",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                VStack(alignment: .leading, spacing: 3) {\n                    Text(\"流年命宫\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                    Text(\"小限（虚岁",
+  "after": "VStack(alignment: .leading, spacing: 3) {\n                    Text(\"小限（虚岁",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                    Text(\"流年四化\"",
+  "after": "VStack(alignment: .leading, spacing: 3) {\n                    Text(\"流年四化\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {",
+  "after": "LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "HStack(spacing: 4) {\n                        Text((names[b] ?? \"\").scriptConverted)",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                        Text((names[b] ?? \"\").scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".padding(.horizontal, 7).padding(.vertical, 5)",
+  "after": ".padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.badgePaddingV)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": ".clipShape(RoundedRectangle(cornerRadius: 8))\n                }\n            }\n            Divider()",
+  "after": ".clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                }\n            }\n            Divider()",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                    Text(\"斗君流月命宫",
+  "after": "VStack(alignment: .leading, spacing: 3) {\n                    Text(\"斗君流月命宫",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .trailing, spacing: 2) {\n                    Text(\"流月四化\"",
+  "after": "VStack(alignment: .trailing, spacing: 3) {\n                    Text(\"流月四化\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n            Text(c.title.scriptConverted)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            Text(c.title.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n            Text(\"\\(ch.yang ? \"阳遁\" : \"阴遁\")",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            Text(\"\\(ch.yang ? \"阳遁\" : \"阴遁\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "HStack(spacing: 10) {\n                layerChip(\"天盘\", $showTianPan)",
+  "after": "HStack(spacing: KanyuV6.Metric.rowGap) {\n                layerChip(\"天盘\", $showTianPan)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "HStack(spacing: 3) {\n                Image(systemName: isOn.wrappedValue ? \"checkmark.circle.fill\" : \"circle\")",
+  "after": "HStack(spacing: KanyuV6.Metric.spaceXS) {\n                Image(systemName: isOn.wrappedValue ? \"checkmark.circle.fill\" : \"circle\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n                    let name = QimenEngine.palaceName[p] ?? \"\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n                    let name = QimenEngine.palaceName[p] ?? \"\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                                Text(pat.name.scriptConverted).font(.callout).fontWeight(.semibold)\n                                    .foregroundStyle(pat.good ? Ky.jade : Ky.cinnabar)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                                Text(pat.name.scriptConverted).font(.callout).fontWeight(.semibold)\n                                    .foregroundStyle(pat.good ? Ky.jade : Ky.cinnabar)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                        HStack(spacing: 6) {\n                            Text(\"\\(QimenEngine.palaceName[p] ?? \"\")宫\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        HStack(spacing: KanyuV6.Metric.spaceS) {\n                            Text(\"\\(QimenEngine.palaceName[p] ?? \"\")宫\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n            Text(label.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n            Text(label.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "HStack(alignment: .top, spacing: 8) {\n                        Text(\"\\(QimenEngine.palaceName[p] ?? \"\")宫\"",
+  "after": "HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {\n                        Text(\"\\(QimenEngine.palaceName[p] ?? \"\")宫\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                            Text(pat.name.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                            Text(pat.name.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 8) {\n            Text(\"用神速查（通参）\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n            Text(\"用神速查（通参）\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "}.padding(.vertical, 2)",
+  "after": "}.padding(.vertical, KanyuV6.Metric.spaceXS)",
+  "count": 4
  }
 ]
