@@ -1002,7 +1002,7 @@ struct InterpretView: View {
         .onDisappear { speaker.stop() }
         .navigationTitle(name.isEmpty ? "30 条五典解盘".scriptConverted : "解盘 · ".scriptConverted + name)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible) }
+        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
     }
 
     /// 当前人物的主观回验标记统计；不表示算法准确率。
@@ -1027,7 +1027,7 @@ struct InterpretView: View {
     private func verificationFooter(item: InterpretItem) -> some View {
         let _ = verifyTick
         return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-            Divider()
+            Divider().overlay(Ky.line)
             HStack(spacing: KanyuV6.Metric.spaceS) {
                 Text("验真溯源".scriptConverted).font(.caption2).fontWeight(.bold).foregroundStyle(Ky.gold)
                 Text("紫金山天文台节气 · 真太阳时校正 · 五典卷目见上方「法则」".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -1087,6 +1087,8 @@ struct InterpretView: View {
                 }
             }
             .navigationTitle("术语释义".scriptConverted).navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Ky.bg)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成".scriptConverted) { showGlossary = false } } }
         }
     }

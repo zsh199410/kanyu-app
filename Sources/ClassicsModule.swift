@@ -866,6 +866,8 @@ struct ClassicsView: View {
         }
         .navigationTitle("古籍检索".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Ky.bg)
     }
 }
 
@@ -883,7 +885,7 @@ struct ClassicChapterView: View {
                         Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         if !ln.note.isEmpty { Text("校勘：".scriptConverted + ln.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
                     }
-                    Divider()
+                    Divider().overlay(Ky.line)
                 }
                 Text("白话为本系统自己的字面疏解，与原文严格区分，不得冒充原文。".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
@@ -912,5 +914,7 @@ struct AcademyView: View {
         }
         .navigationTitle("学堂".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Ky.bg)
     }
 }

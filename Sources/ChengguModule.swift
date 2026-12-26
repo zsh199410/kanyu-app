@@ -241,7 +241,7 @@ struct ChengguView: View {
                                     .font(KyV2.tabular(14, weight: .bold)).foregroundStyle(Ky.ink)
                             }
                         }
-                        Divider()
+                        Divider().overlay(Ky.line)
                         HStack(spacing: KanyuV6.Metric.rowGap) {
                             Text("总骨重".scriptConverted).font(.callout).fontWeight(.bold).foregroundStyle(Ky.ink)
                             Spacer()

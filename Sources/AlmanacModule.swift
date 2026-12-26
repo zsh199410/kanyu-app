@@ -158,7 +158,7 @@ struct AlmanacView: View {
                     }
                     Text("年柱 \(info.yearInGanZhi) · 月柱 \(info.monthInGanZhi) · 日纳音 \(info.dayNaYin) · 星期\(info.weekInChinese)".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
-                    Divider()
+                    Divider().overlay(Ky.line)
                     row("二十八宿", info.xiuText)
                     row("值神建除", "\(info.zhiXing)日 · \(info.tianShenText)")
                     row("日九星", info.nineStarText)
@@ -199,10 +199,10 @@ struct AlmanacView: View {
                     KySectionTitle(title: "吉神方位", trailing: "彭祖百忌")
                     row("吉神宜趋", info.jiShen)
                     row("凶煞宜忌", info.xiongSha)
-                    Divider()
+                    Divider().overlay(Ky.line)
                     row("喜神 / 财神", "喜神\(info.xiPos) · 财神\(info.caiPos)")
                     row("福神 / 贵神", "福神\(info.fuPos) · 阳贵\(info.yangGuiPos) · 阴贵\(info.yinGuiPos)")
-                    Divider()
+                    Divider().overlay(Ky.line)
                     row("彭祖百忌", info.pengZu)
                 }
                 .kyCard()
@@ -218,8 +218,8 @@ struct AlmanacView: View {
                                 .frame(width: 44, alignment: .leading)
                             KyBadge(text: t.luck, color: t.luck == "吉" ? Ky.jade : Ky.cinnabar)
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                                Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1)
-                                Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
+                                Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)
+                                Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
                             }
                             Spacer(minLength: 0)
                         }
@@ -705,7 +705,7 @@ struct TodayFortuneCard: View {
                             .padding(.leading, 92)
                     }
                     if ln.id != lines.last?.id {
-                        Divider().opacity(0.5)
+                        Divider().overlay(Ky.line)
                     }
                 }
             } else {

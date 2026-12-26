@@ -335,7 +335,7 @@ Spacer()
 Text(p.role.scriptConverted).font(.system(size: 10.5)).foregroundStyle(Ky.sub)
 }
 .padding(.vertical, KanyuV6.Metric.spaceXS)
-Divider()
+Divider().overlay(Ky.line)
 }
 }
 .kyCard()

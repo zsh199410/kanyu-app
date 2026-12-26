@@ -734,8 +734,8 @@ struct BaziResultView: View {
             shichenCard()
             infoCard
         }
-        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar) }
-        .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView }
+        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
+        .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView.presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
         .onAppear { pulse = true }
     }
 
@@ -900,7 +900,7 @@ Text(xj.xi.isEmpty ? "流通为要，不拘固定数".scriptConverted : "日常�
 .font(.caption).foregroundStyle(Ky.ink)
 }
 
-Divider().opacity(0.5)
+Divider().overlay(Ky.line)
 
 Text("八项实务提炼".scriptConverted).font(.caption).fontWeight(.bold).foregroundStyle(Ky.qingdai)
 VStack(alignment:.leading, spacing: 4) {
@@ -1043,7 +1043,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     // 星运（长生十二宫）＋纳音：从 plateGrid 柱卡抽出，避免单表达式过大导致类型检查超时（#148 实证）
     @ViewBuilder
     private func proModeSection(ch: BaziChart, i: Int, shaList: [[String]]) -> some View {
-        Divider().opacity(0.4)
+        Divider().overlay(Ky.line)
         VStack(spacing: 2) {
             HStack(spacing: 0) {
                 Text("长生 · ".scriptConverted)
@@ -1137,7 +1137,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                                 .stroke(selectedPillar == i ? Ky.cinnabar : Color.clear, lineWidth: 1.2)
                         )
 
-                        Divider().opacity(0.5)
+                        Divider().overlay(Ky.line)
 
                         // 藏干与藏干十神（本气置顶加粗）
                         VStack(spacing: 2) {
@@ -1413,6 +1413,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             if chart.dayunGanZhi.isEmpty {
                 Text("暂无大运资料，请核对人物档案。".scriptConverted)
                     .font(.body).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 if timeLevel <= 1 { timeNavRow() }
                 switch timeLevel {
@@ -1770,7 +1771,7 @@ struct GanZhiLookupView: View {
                         pillarPreviewBox("时柱（自动推干）", derivedTimeGZ)
                     }
 
-                    Divider()
+                    Divider().overlay(Ky.line)
 
                     HStack {
                         Text("1. 选定年柱（六十甲子）".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)

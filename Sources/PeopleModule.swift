@@ -217,6 +217,7 @@ struct PeopleView: View {
             if store.people.isEmpty {
                 Text("还没有人物。把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if !importNote.isEmpty {
                 Text(importNote.scriptConverted).font(.caption).foregroundStyle(Ky.jade)
@@ -230,6 +231,8 @@ struct PeopleView: View {
         .searchable(text: $query, prompt: "搜姓名、关系或标签")
         .navigationTitle("人物档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: 14) {
@@ -256,8 +259,10 @@ struct PeopleView: View {
         }
         .sheet(isPresented: $showingNew) {
             PersonFormView(store: store, person: Person(name: "", birthEpoch: Date().timeIntervalSince1970), onSaved: { showingNew = false })
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(KanyuV6.Metric.cardRadius)
         }
-        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }) }
+        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
         .confirmationDialog("删除人物？".scriptConverted, isPresented: $showDeleteConfirm) {
             Button("删除".scriptConverted, role: .destructive) {
                 if let p = pendingDeletePerson { store.remove(p) }
@@ -293,7 +298,7 @@ struct PeopleView: View {
                     Text(p.name).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
                     Text(p.gender == "M" ? "男" : "女").font(.caption2).foregroundStyle(Ky.sub)
                     if !p.tags.isEmpty {
-                        Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1)
+                        Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1).minimumScaleFactor(0.85)
                     }
                 }
                 Text(Self.fmt.string(from: p.birthDate) + (p.useLongitude ? " · 经度 \(String(format: "%.1f", p.longitude))" : " · 钟表时间".scriptConverted))
@@ -341,6 +346,8 @@ struct PersonFormView: View {
             }
             .navigationTitle(isNew ? "新建人物".scriptConverted : "编辑人物".scriptConverted)
             .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Ky.bg)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -503,7 +510,7 @@ struct PersonDetailView: View {
                 } label: {
                     HStack(spacing: KanyuV6.Metric.spaceS) {
                         if generatingPDF {
-                            ProgressView().controlSize(.small)
+                            ProgressView().controlSize(.small).tint(Ky.qingdai)
                         } else {
                             Image(systemName: "doc.badge.gearshape").foregroundStyle(Ky.qingdai)
                         }

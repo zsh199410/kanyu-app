@@ -14,6 +14,8 @@ struct ContextualToolDestination: View {
         content.sheet(isPresented: $showingNewPerson) {
             PersonFormView(store: peopleStore, person: Person(name: "", birthEpoch: Date().timeIntervalSince1970),
                            onSaved: { showingNewPerson = false })
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(KanyuV6.Metric.cardRadius)
         }
     }
 

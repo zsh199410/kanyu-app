@@ -1196,10 +1196,10 @@ struct QimenHomeView: View {
                         }
                         Text("寄宫：中宫寄宫口径，默认恒寄坤二；也可改恒寄艮八或阴阳分寄。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
-                        Toggle("布暗干（值使门起）".scriptConverted, isOn: $angan)
+                        Toggle("布暗干（值使门起）".scriptConverted, isOn: $angan).tint(Ky.qingdai)
                         Text("暗干：值使门起暗干，开则布暗干，关则不布。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
-                        Toggle("真太阳时校正".scriptConverted, isOn: $solar)
+                        Toggle("真太阳时校正".scriptConverted, isOn: $solar).tint(Ky.qingdai)
                         Text("真太阳时：开则按经度校正起局时间，关则直接用北京时间。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         HStack {
@@ -1212,7 +1212,7 @@ struct QimenHomeView: View {
                         }
                         Text("时间换算三档：北京时间是东八区标准时；地方平太阳时按经度换算（经度每差 1°，时间差 4 分钟）；真太阳时＝地方平太阳时＋均时差。本页只提供两档：开关关时用北京时间，开时按经度校正为真太阳时。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
-                        Toggle("显示日家盘".scriptConverted, isOn: $showRijia)
+                        Toggle("显示日家盘".scriptConverted, isOn: $showRijia).tint(Ky.qingdai)
                         Text("日家盘：另起当日的日家奇门盘，与时家盘并列参考。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         Text("定局法、寄宫、暗干、真太阳时切换即重起局；口径见局象卡收据行。".scriptConverted)

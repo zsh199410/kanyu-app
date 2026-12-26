@@ -1170,7 +1170,7 @@ struct ZiweiYearView: View {
                     .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
             }
-            Divider()
+            Divider().overlay(Ky.line)
             let mp = ZiweiCore.monthPalace(chart, year: year, lunarMonth: lmonth)
             let mStemIdx = (solar.lunar.yearGanIndex % 5) * 2 + 2 + (lmonth - 1)
             let mMuts = ZiweiCore.mutagens(ofStem: String(ZiweiCore.TG[mStemIdx % 10]))

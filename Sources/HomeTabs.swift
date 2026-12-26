@@ -37,6 +37,8 @@ struct RootTabView: View {
         .preferredColorScheme(appearanceScheme)
         .sheet(isPresented: $showingOnboarding) {
             OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(KanyuV6.Metric.cardRadius)
         }
         .onAppear {
             DataProtection.protectExistingFiles()
@@ -79,7 +81,7 @@ struct MonthCalendarTabView: View {
                         Text(info.dayJi.prefix(6).joined(separator: " ")).font(.caption).foregroundStyle(Ky.sub)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Divider()
+                    Divider().overlay(Ky.line)
                     NavigationLink { AlmanacView(initialDate: date) } label: {
                         HStack {
                             Image(systemName: "book.pages.fill").foregroundStyle(Ky.qingdai)
@@ -371,7 +373,7 @@ struct WealthView: View {
                     Text(ch.pillars.joined(separator: "  "))
                         .font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
-                Divider()
+                Divider().overlay(Ky.line)
                 HStack(spacing: KanyuV6.Metric.rowGap) {
                     metricBox("正财（透＋藏）", "\(zhengCai) 处", zhengCai > 0 ? Ky.jade : Ky.sub)
                     metricBox("偏财（透＋藏）", "\(pianCai) 处", pianCai > 0 ? Ky.gold : Ky.sub)
@@ -401,7 +403,7 @@ struct WealthView: View {
                         KyBadge(text: "运干 · \(ss)", color: isCai ? Ky.gold : Ky.sub, filled: isCai)
                     }
                     .padding(.vertical, KanyuV6.Metric.spaceXS)
-                    if i < ch.dayunGanZhi.count - 1 { Divider().opacity(0.4) }
+                    if i < ch.dayunGanZhi.count - 1 { Divider().overlay(Ky.line) }
                 }
             }.kyCard()
         }
@@ -409,8 +411,8 @@ struct WealthView: View {
 
     private func metricBox(_ label: String, _ value: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-            Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
-            Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1)
+            Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
+            Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.85)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .kySubCard()
@@ -616,7 +618,7 @@ struct MyView: View {
                         Text(currentPersonDisplayName)
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text(currentPersonSubtitle)
-                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
+                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
                     }
                     Spacer()
                     Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)

@@ -74,6 +74,7 @@ struct ForecastView: View {
             if store.entries.isEmpty {
                 Text("还没有登记。规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if !store.entries.isEmpty {
                 AutoModuleAIPanel(title: "前瞻回验", facts: ["待验", "命中", "部分", "未中"].map { status in LocalAIFact(id: status, title: status, value: "\(store.entries.filter { $0.status == status }.count) 条") }, rule: "本地冻结记录状态计数 · 不读取断语原文、不修改登记")
@@ -119,6 +120,8 @@ struct ForecastView: View {
         }
         .navigationTitle("前瞻登记".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: KanyuV6.Metric.spaceM) {
@@ -131,7 +134,7 @@ struct ForecastView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingNew) { ForecastFormView(store: store) }
+        .sheet(isPresented: $showingNew) { ForecastFormView(store: store).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
     }
 }
 
@@ -150,6 +153,8 @@ struct ForecastFormView: View {
             }
             .navigationTitle("新登记".scriptConverted)
             .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Ky.bg)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

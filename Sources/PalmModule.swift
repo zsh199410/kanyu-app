@@ -36,6 +36,8 @@ struct PalmHomeView: View {
         }
         .navigationTitle("手相面相".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Ky.bg)
     }
 }
 
@@ -931,7 +933,7 @@ struct PalmRecordListView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("\(r.personName.isEmpty ? "未命名" : r.personName) · \(r.kind)")
                                 .font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
-                            Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1)
+                            Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
                         }
                     }
                 }
@@ -956,6 +958,8 @@ struct PalmRecordListView: View {
         }
         .navigationTitle("测量记录".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if let u = exportCache {

@@ -397,6 +397,7 @@ struct KySearchBar: View {
                 .foregroundStyle(Ky.ink)
                 .textInputAutocapitalization(.never)
                 .disableAutocorrection(true)
+                .submitLabel(.search)
                 .onSubmit { onSubmit?() }
             if !text.isEmpty {
                 Button {
@@ -500,7 +501,7 @@ struct KyEmptyState: View {
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
             if let btn = actionTitle, let act = action {
-                Button(action: act) { Text(btn.scriptConverted) }
+                Button { KyV6.impact(.light); act() } label: { Text(btn.scriptConverted) }
                     .buttonStyle(KySecondaryButton())
                     .padding(.top, KanyuV6.Metric.spaceXS)
             }
@@ -631,6 +632,7 @@ struct KyBottomSheet<Content: View>: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .presentationCornerRadius(KanyuV6.Metric.cardRadius)
     }
 }
 

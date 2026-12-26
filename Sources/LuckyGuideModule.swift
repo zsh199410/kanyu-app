@@ -276,7 +276,7 @@ struct LuckyGuideView: View {
                 Text(luckyColorText)
                     .font(.callout).foregroundStyle(Ky.ink)
             }
-            Divider()
+            Divider().overlay(Ky.line)
             if directionText.isEmpty == false {
                 Text(directionText)
                     .font(.callout).foregroundStyle(Ky.ink)
@@ -337,7 +337,7 @@ struct LuckyGuideView: View {
                         .font(.callout).foregroundStyle(Ky.ink)
                 }
                 if i < rows.count - 1 {
-                    Divider()
+                    Divider().overlay(Ky.line)
                 }
             }
             if id == "服装" {

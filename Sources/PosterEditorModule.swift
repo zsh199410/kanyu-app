@@ -116,7 +116,7 @@ struct PosterEditorView: View {
                             .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                             .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                     } else {
-                        ProgressView("正在渲染海报…")
+                        ProgressView("正在渲染海报…").tint(Ky.qingdai)
                             .frame(maxWidth: .infinity)
                     }
 

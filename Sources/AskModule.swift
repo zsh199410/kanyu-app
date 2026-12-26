@@ -478,7 +478,7 @@ struct AskView: View {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("本地智能问答").font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
                     Text("本地试点 · 九类原生事实筛选").font(.subheadline).foregroundStyle(Ky.sub)
-                    Toggle("启用端侧 AI", isOn: $controller.enabled)
+                    Toggle("启用端侧 AI", isOn: $controller.enabled).tint(Ky.qingdai)
                     Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用" : "Apple Intelligence 暂不可用", systemImage: "cpu")
                         .font(.callout).foregroundStyle(Ky.sub)
                     Picker("端侧模型", selection: $useQwen) {
@@ -509,7 +509,7 @@ struct AskView: View {
                         DatePicker("起局钟表时间（北京）", selection: $input.eventTime)
                             .environment(\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)
                         if input.scope == .qimen {
-                            Toggle("真太阳时校正", isOn: $input.qimenCorrectTime)
+                            Toggle("真太阳时校正", isOn: $input.qimenCorrectTime).tint(Ky.qingdai)
                             Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。").font(.caption).foregroundStyle(Ky.sub)
                         }
                     }
@@ -552,7 +552,7 @@ struct AskView: View {
                 if let record = controller.result { recordCard(record) }
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Toggle("保存当前人物问答记录", isOn: $controller.keepHistory)
+                    Toggle("保存当前人物问答记录", isOn: $controller.keepHistory).tint(Ky.qingdai)
                     Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。")
                         .font(.caption).foregroundStyle(Ky.sub)
                     if controller.hasLegacyHistory {

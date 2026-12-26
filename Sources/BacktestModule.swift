@@ -190,7 +190,7 @@ struct BacktestView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                 if isLoading && data == nil {
-                    ProgressView("正在汇总回测…".scriptConverted)
+                    ProgressView("正在汇总回测…".scriptConverted).tint(Ky.qingdai)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, KanyuV6.Metric.sectionGap)
                 }
@@ -272,6 +272,7 @@ struct BacktestView: View {
             if forecasts.total == 0 {
                 Text("本作用域暂无前瞻登记。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 HStack(spacing: KanyuV6.Metric.spaceM) {
                     statItem(title: "命中", value: "\(forecasts.hit)")
@@ -321,6 +322,7 @@ struct BacktestView: View {
             if rows.isEmpty {
                 Text("暂无按年份分组。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(rows) { row in
                     BacktestBarRow(
@@ -340,6 +342,7 @@ struct BacktestView: View {
             if rows.isEmpty {
                 Text("暂无按人物分组。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(rows) { row in
                     BacktestBarRow(

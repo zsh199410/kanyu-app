@@ -484,7 +484,7 @@ struct ChartDepthView: View {
                     .frame(width: 24, alignment: .trailing)
                 Text(pillarText.scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-                    .lineLimit(1)
+                    .lineLimit(1).minimumScaleFactor(0.85)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 2)
@@ -569,7 +569,7 @@ struct ChartDepthView: View {
                 Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai)
                 Text(item.title.scriptConverted)
                     .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)
-                    .lineLimit(1)
+                    .lineLimit(1).minimumScaleFactor(0.85)
                 Spacer()
                 Text(label)
                     .font(.caption).fontWeight(.bold).foregroundStyle(isSel ? Ky.cinnabar : Ky.ink)
