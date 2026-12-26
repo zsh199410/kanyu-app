@@ -499,29 +499,30 @@ struct BaziHomeView: View {
                             name: name,
                             palmLines: palmStore.records(for: name).map { "\($0.kind)：\($0.summary)" })
                     } label: {
-                        HStack(spacing: 10) {
+                        HStack(spacing: KanyuV6.Metric.rowGap) {
                             Image(systemName: "photo.artframe")
                                 .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(Ky.gold)
-                                .frame(width: 34, height: 34)
+                                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.gold.opacity(0.13))
-                                .clipShape(RoundedRectangle(cornerRadius: 8))
-                            VStack(alignment: .leading, spacing: 2) {
+                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
+                            VStack(alignment: .leading, spacing: 3) {
                                 Text("合参海报导出".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text("八字总断 · 紫微命宫 · 手相要点 一页合参".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                             }
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
                         }
-                        .padding(12)
+                        .padding(KanyuV6.Metric.rowGap)
                         .background(Ky.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line.opacity(0.85), lineWidth: 0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.85), lineWidth: KanyuV6.Metric.hairline))
                     }.buttonStyle(.plain)
                 }
-                HStack(spacing: 12) {
+                HStack(spacing: KanyuV6.Metric.rowGap) {
                     NavigationLink { GanZhiLookupView() } label: {
-                        HStack(spacing: 5) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Image(systemName: "magnifyingglass.circle.fill")
                             Text("已知四柱？干支反查出生日期 ›".scriptConverted)
                         }
@@ -529,13 +530,13 @@ struct BaziHomeView: View {
                     }.buttonStyle(.plain)
                     Spacer()
                     NavigationLink { CaliberSettingsView() } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Image(systemName: "slider.horizontal.3")
                             Text("口径设置 ›".scriptConverted)
                         }
                         .font(.caption).foregroundStyle(Ky.sub)
                     }.buttonStyle(.plain)
-                }.padding(.horizontal, 4)
+                }.padding(.horizontal, KanyuV6.Metric.spaceXS)
                 }
                 .padding(KanyuV6.Metric.pageInset)
                 .padding(.bottom, 100)
@@ -554,9 +555,9 @@ struct BaziHomeView: View {
     // 排盘后自动折叠为一行精致眉卡，释放首屏空间直接看盘
     private var collapsedInputBar: some View {
         let s = BirthInputView.solarOf(birth)
-        return HStack(spacing: 10) {
+        return HStack(spacing: KanyuV6.Metric.rowGap) {
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(name.isEmpty ? "当前命盘".scriptConverted : name)
                         .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                     KyBadge(text: gender == "M" ? "乾造（男）" : "坤造（女）", color: gender == "M" ? Ky.qingdai : Ky.cinnabar)
@@ -577,7 +578,7 @@ struct BaziHomeView: View {
                 } label: {
                     Image(systemName: "person.badge.plus")
                         .font(.subheadline)
-                        .padding(8)
+                        .padding(KanyuV6.Metric.spaceS)
                         .background(Ky.elevated)
                         .foregroundStyle(Ky.qingdai)
                         .clipShape(Circle())
@@ -588,12 +589,12 @@ struct BaziHomeView: View {
             Button {
                 withAnimation(KyMotion.toggle) { inputCollapsed = false }
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Image(systemName: "slider.horizontal.below.rectangle")
                     Text("改生辰".scriptConverted)
                 }
                 .font(.caption).fontWeight(.semibold)
-                .padding(.horizontal, 10).padding(.vertical, 7)
+                .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                 .background(Ky.qingdai.opacity(0.13))
                 .foregroundStyle(Ky.qingdai)
                 .clipShape(Capsule())
@@ -603,7 +604,7 @@ struct BaziHomeView: View {
     }
 
     private var inputCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "生辰录入", trailing: "支持公农历与真太阳时")
                 if chart != nil {
@@ -625,15 +626,16 @@ struct BaziHomeView: View {
             }
 
             // 姓名与性别同行排布，干净利落
-            HStack(spacing: 10) {
-                HStack(spacing: 6) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "person.text.rectangle").foregroundStyle(Ky.sub)
                     TextField("命主姓名（可留空）", text: $name)
                         .font(.subheadline)
                 }
-                .padding(.horizontal, 10).padding(.vertical, 8)
+                .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                 .background(Ky.elevated)
-                .clipShape(RoundedRectangle(cornerRadius: 9))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
 
                 Picker("性别".scriptConverted, selection: $gender) {
                     Text("乾造（男）".scriptConverted).tag("M")
@@ -653,7 +655,7 @@ struct BaziHomeView: View {
             }.buttonStyle(KyPrimaryButton())
 
             if isStale {
-                HStack(spacing: 5) {
+                HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Image(systemName: "arrow.clockwise.circle.fill")
                     Text("上方生辰已修改，请点「立即排盘」刷新下方命盘。".scriptConverted)
                 }
@@ -785,8 +787,8 @@ struct BaziResultView: View {
     private var relationHintView: some View {
         Group {
             if !currentRelations.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "link").font(.caption2).foregroundStyle(Ky.qingdai)
                         Text(relationTitle.scriptConverted).font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Spacer()
@@ -794,17 +796,18 @@ struct BaziResultView: View {
                             .font(.caption2).foregroundStyle(Ky.sub)
                     }
                     ForEach(currentRelations, id: \.self) { r in
-                        HStack(alignment: .top, spacing: 6) {
+                        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                             Text(r.kind.scriptConverted).font(.caption2).fontWeight(.bold).foregroundStyle(.white)
-                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
                                 .background(Ky.qingdai).clipShape(Capsule())
                             Text(r.text.scriptConverted).font(.caption).foregroundStyle(Ky.ink)
                         }
                     }
                 }
-                .padding(10)
+                .padding(KanyuV6.Metric.rowGap)
                 .background(Ky.qingdai.opacity(0.07))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
             } else if selectedPillar != nil || yunSource != nil {
                 Text("本柱与他柱暂无五合、六合、三合、冲、刑、穿牵动。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
@@ -928,7 +931,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     // MARK: - 核心四柱命盘卡（消除旧版重复四柱按钮行，直接在四柱列点击查看详情，干支按五行分色）
     private var plateCard: some View {
         let dayEl = KyV2.element(ofChar: chart.rizhu.first!)
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
@@ -939,7 +942,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         }
                         .buttonStyle(.plain)
                         .kyBottomSheet(isPresented: $showRizhuTerm, title: "日主") {
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                                 Text("日主".scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text(TermGlossary.text(for: "日主").scriptConverted).font(.callout).foregroundStyle(Ky.ink)
                                 Text("释义取自本系统知识库表达层（十神五关系／长生查法／刑冲合会表），不作断语。".scriptConverted)
@@ -951,7 +954,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         }
                         .buttonStyle(.plain)
                         .kyBottomSheet(isPresented: $showXunKongTerm, title: "旬空") {
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                                 Text("旬空".scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text(TermGlossary.text(for: "旬空").scriptConverted).font(.callout).foregroundStyle(Ky.ink)
                                 Text("释义取自本系统知识库表达层（十神五关系／长生查法／刑冲合会表），不作断语。".scriptConverted)
@@ -967,7 +970,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
                         .font(.caption).fontWeight(.semibold)
                         .foregroundStyle(Ky.qingdai)
-                        .padding(7)
+                        .padding(KanyuV6.Metric.spaceS)
                         .background(Ky.elevated)
                         .clipShape(Circle())
                 }
@@ -994,7 +997,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     UIPasteboard.general.string = "\(name.isEmpty ? "命盘" : name)：\(chart.pillars.joined(separator: " "))｜日主 \(chart.rizhu) 命宫 \(chart.mingGong) 身宫 \(chart.shenGong)｜起运 \(chart.qiyunDate)（\(chart.qiyunDirection)）｜大运：\(dy)"
                     copied = true
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: KanyuV6.Metric.spaceXS) {
                         Image(systemName: copied ? "checkmark.circle.fill" : "doc.on.doc")
                         Text(copied ? "已复制文本".scriptConverted : "复制盘面".scriptConverted)
                     }
@@ -1020,11 +1023,12 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     Button("完成".scriptConverted) { showEnlargedPlate = false }
                         .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, KanyuV6.Metric.rowGap)
                         .background(Ky.elevated)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                 }
-                .padding(16)
+                .padding(KanyuV6.Metric.cardInset)
             }
             .background(Ky.bg)
             .navigationBarTitleDisplayMode(.inline)

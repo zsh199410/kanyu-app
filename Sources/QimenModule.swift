@@ -1045,7 +1045,7 @@ struct QimenCasesView: View {
         return lines.joined(separator: "\n")
     }
     private func caseCard(_ c: QimenCase) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(c.title.scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             infoRow("起局时间", c.datetime)
             infoRow("定局", "\(c.dingju) · \(c.dun) \(c.ju) 局 · \(c.sanyuan) · \(c.jieqi)")
@@ -1268,7 +1268,7 @@ struct QimenHomeView: View {
     }
 
     private func infoCard(_ ch: QimenEngine.Chart) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("\(ch.yang ? "阳遁" : "阴遁") \(ch.ju) 局 · \(ch.sanyuan) · \(ch.jieqi)".scriptConverted)
                 .font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             infoRow("公历", dateText)
@@ -1300,7 +1300,7 @@ struct QimenHomeView: View {
             }
             Text("大字为天盘干，小字为地盘干；金框为值符星宫，红框为值使门宫。".scriptConverted)
                 .font(.caption2).foregroundStyle(Ky.sub)
-            HStack(spacing: 10) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 layerChip("天盘", $showTianPan)
                 layerChip("地盘", $showDiPan)
                 layerChip("九星", $showStar)
@@ -1342,7 +1342,7 @@ struct QimenHomeView: View {
             KyV6.impact(.light)
             isOn.wrappedValue.toggle()
         } label: {
-            HStack(spacing: 3) {
+            HStack(spacing: KanyuV6.Metric.spaceXS) {
                 Image(systemName: isOn.wrappedValue ? "checkmark.circle.fill" : "circle")
                     .font(.caption)
                 Text(title.scriptConverted)
@@ -1375,7 +1375,7 @@ struct QimenHomeView: View {
     private func palaceSheetContent(_ ch: QimenEngine.Chart) -> some View {
         Group {
             if let p = selectedPalace, let pc = ch.palaces[p] {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     let name = QimenEngine.palaceName[p] ?? ""
                     let dir = QimenEngine.palaceDir[p] ?? ""
                     Text("\(name)宫 · \(dir) · \(p) 宫".scriptConverted)
@@ -1432,7 +1432,7 @@ struct QimenHomeView: View {
                     } else {
                         Text("格局".scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         ForEach(pc.patterns) { pat in
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text(pat.name.scriptConverted).font(.callout).fontWeight(.semibold)
                                     .foregroundStyle(pat.good ? Ky.jade : Ky.cinnabar)
                                 Text((glossaryNote(QimenGlossary.patterns, key: pat.name) ?? pat.note).scriptConverted)
@@ -1516,8 +1516,8 @@ struct QimenHomeView: View {
             }
             ForEach(1...9, id: \.self) { p in
                 if let pc = ch.palaces[p] {
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                        HStack(spacing: KanyuV6.Metric.spaceS) {
                             Text("\(QimenEngine.palaceName[p] ?? "")宫".scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 34, alignment: .leading)
                             if pc.siHaiKong { Text("空").font(.system(size: 10)).fontWeight(.semibold).foregroundStyle(Ky.cinnabar) }
                             if pc.siHaiJiXing { Text("击刑".scriptConverted).font(.system(size: 10)).fontWeight(.semibold).foregroundStyle(Ky.cinnabar) }
@@ -1554,7 +1554,7 @@ struct QimenHomeView: View {
         }.kyCard()
     }
     private func changshengRow(label: String, table: [(branch: String, palace: Int, stage: String)]) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
             Text(label.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)
             Text((table.map { "\($0.branch)\($0.stage)" }.joined(separator: " ")).scriptConverted).font(.caption).foregroundStyle(Ky.sub)
         }
@@ -1601,10 +1601,10 @@ struct QimenHomeView: View {
             } else {
                 ForEach(ch.hitPatterns.indices, id: \.self) { i in
                     let (p, pat) = ch.hitPatterns[i]
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         Text("\(QimenEngine.palaceName[p] ?? "")宫".scriptConverted).font(.caption).fontWeight(.semibold)
                             .foregroundStyle(pat.good ? Ky.jade : Ky.cinnabar).frame(width: 34, alignment: .leading)
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(pat.name.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink)
                             Text(pat.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         }
@@ -1615,7 +1615,7 @@ struct QimenHomeView: View {
     }
 
     private func yongShenCard() -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("用神速查（通参）".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
             ForEach(QimenGlossary.yongShen.indices, id: \.self) { i in
                 HStack {
@@ -1638,7 +1638,7 @@ struct QimenHomeView: View {
                         Text(QimenGlossary.doors[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 52, alignment: .leading)
                         Text(QimenGlossary.doors[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
-                    }.padding(.vertical, 2)
+                    }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }
             DisclosureGroup("九星".scriptConverted) {
@@ -1647,7 +1647,7 @@ struct QimenHomeView: View {
                         Text(QimenGlossary.stars[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 52, alignment: .leading)
                         Text(QimenGlossary.stars[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
-                    }.padding(.vertical, 2)
+                    }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }
             DisclosureGroup("八神".scriptConverted) {
@@ -1656,7 +1656,7 @@ struct QimenHomeView: View {
                         Text(QimenGlossary.gods[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 52, alignment: .leading)
                         Text(QimenGlossary.gods[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
-                    }.padding(.vertical, 2)
+                    }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }
             DisclosureGroup("格局 v1".scriptConverted) {
@@ -1665,7 +1665,7 @@ struct QimenHomeView: View {
                         Text(QimenGlossary.patterns[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 72, alignment: .leading)
                         Text(QimenGlossary.patterns[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
-                    }.padding(.vertical, 2)
+                    }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }
         }.kyCard()

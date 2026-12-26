@@ -249,33 +249,34 @@ struct ZiweiHomeView: View {
                     ZiweiReadingView(chart: ch)
                     AutoModuleAIPanel(title: "紫微", facts: ModuleAIFacts.ziwei(ch), rule: "当前十二宫 · 原始星曜与四化")
                     NavigationLink { ZiweiPosterSheetView(chart: ch, name: name) } label: {
-                        HStack(spacing: 10) {
+                        HStack(spacing: KanyuV6.Metric.rowGap) {
                             Image(systemName: "photo.artframe")
                                 .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(Ky.gold)
-                                .frame(width: 34, height: 34)
+                                .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.gold.opacity(0.13))
-                                .clipShape(RoundedRectangle(cornerRadius: 8))
-                            VStack(alignment: .leading, spacing: 2) {
+                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
+                            VStack(alignment: .leading, spacing: 3) {
                                 Text("紫微命盘海报导出".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text("方盘缩印 · 命宫主星 · 生年四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                             }
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
                         }
-                        .padding(12)
+                        .padding(KanyuV6.Metric.rowGap)
                         .background(Ky.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line.opacity(0.85), lineWidth: 0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line.opacity(0.85), lineWidth: KanyuV6.Metric.hairline))
                     }.buttonStyle(.plain)
                 }
                 NavigationLink { CaliberSettingsView() } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Image(systemName: "slider.horizontal.3")
                         Text("排盘口径设置（三合派安星 · 晚子时/闰月口径 · 14例金标准对拍）".scriptConverted).font(.caption)
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption2)
-                    }.foregroundStyle(Ky.sub).padding(.horizontal, 4)
+                    }.foregroundStyle(Ky.sub).padding(.horizontal, KanyuV6.Metric.spaceXS)
                 }.buttonStyle(.plain)
             }
             .padding(KanyuV6.Metric.pageInset)
@@ -290,9 +291,9 @@ struct ZiweiHomeView: View {
 
     private var collapsedInputBar: some View {
         let s = BirthInputView.solarOf(birth)
-        return HStack(spacing: 10) {
+        return HStack(spacing: KanyuV6.Metric.rowGap) {
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(name.isEmpty ? "当前紫微盘".scriptConverted : name)
                         .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                     KyBadge(text: gender == "M" ? "乾造（男）" : "坤造（女）", color: gender == "M" ? Ky.qingdai : Ky.cinnabar)
@@ -307,12 +308,12 @@ struct ZiweiHomeView: View {
             Button {
                 withAnimation(KyMotion.toggle) { inputCollapsed = false }
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Image(systemName: "slider.horizontal.below.rectangle")
                     Text("改生辰".scriptConverted)
                 }
                 .font(.caption).fontWeight(.semibold)
-                .padding(.horizontal, 10).padding(.vertical, 7)
+                .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                 .background(Ky.qingdai.opacity(0.13))
                 .foregroundStyle(Ky.qingdai)
                 .clipShape(Capsule())
@@ -322,7 +323,7 @@ struct ZiweiHomeView: View {
     }
 
     private var inputCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "紫微安星录入", trailing: "天纪三合派")
                 if chart != nil {
@@ -334,7 +335,7 @@ struct ZiweiHomeView: View {
             }
             if !peopleStore.people.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Label("速选：".scriptConverted, systemImage: "person.crop.rectangle.stack")
                             .font(.caption2).foregroundStyle(Ky.sub)
                         ForEach(peopleStore.people.prefix(8)) { p in
@@ -348,30 +349,31 @@ struct ZiweiHomeView: View {
                                 chartSnapshot = "\(p.name)|\(p.gender)|\(p.birthDate.timeIntervalSince1970)|\(p.useLongitude)|\(String(format: "%.1f", p.longitude))"
                                 savedTip = true; inputCollapsed = true
                             } label: {
-                                HStack(spacing: 4) {
+                                HStack(spacing: KanyuV6.Metric.spaceXS) {
                                     Text(p.name.isEmpty ? "未命名" : p.name).fontWeight(.medium)
                                     Text(p.gender == "M" ? "男" : "女").opacity(0.75)
                                 }
                                 .font(.caption)
-                                .padding(.horizontal, 10).padding(.vertical, 5)
+                                .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                 .background(Ky.elevated)
                                 .foregroundStyle(Ky.ink)
                                 .clipShape(Capsule())
-                                .overlay(Capsule().stroke(Ky.line, lineWidth: 0.7))
+                                .overlay(Capsule().stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                             }.buttonStyle(.plain)
                         }
                     }
                 }
             }
-            HStack(spacing: 10) {
-                HStack(spacing: 6) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "person.text.rectangle").foregroundStyle(Ky.sub)
                     TextField("命主姓名（可留空）", text: $name)
                         .font(.subheadline)
                 }
-                .padding(.horizontal, 10).padding(.vertical, 8)
+                .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                 .background(Ky.elevated)
-                .clipShape(RoundedRectangle(cornerRadius: 9))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
 
                 Picker("性别".scriptConverted, selection: $gender) {
                     Text("乾造（男）".scriptConverted).tag("M")
@@ -388,7 +390,7 @@ struct ZiweiHomeView: View {
                 withAnimation(KyMotion.toggle) { inputCollapsed = true }
             }.buttonStyle(KyPrimaryButton())
             if isStale {
-                HStack(spacing: 5) {
+                HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Image(systemName: "arrow.clockwise.circle.fill")
                     Text("生辰输入已改动，请点「立即排紫微盘」刷新盘面。".scriptConverted)
                 }
@@ -502,13 +504,13 @@ struct ZiweiBoardView: View {
 
     // 大字号合规形态：方盘自动切换为高可读列表盘
     private var textBoard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text("\(chart.juName) · 命宫\(ZiweiCore.DZ[chart.mingGong]) · 身宫\(chart.palaces[chart.shenGong].name)".scriptConverted)
                 .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
             ForEach(chart.palaces.sorted { ($0.decadal.first ?? 0) < ($1.decadal.first ?? 0) }, id: \.branch) { p in
                 let majorsText: String = p.majors.map { $0.star + ZiweiBrightness.of($0.star, branch: p.branch) + ($0.mutagen.map { "(化\($0))" } ?? "") }.joined(separator: "、")
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                    HStack(spacing: KanyuV6.Metric.spaceS) {
                         Text(p.name.scriptConverted).font(.callout).fontWeight(.bold).foregroundStyle(p.branch == chart.mingGong ? Ky.cinnabar : Ky.ink)
                         Text("\(String(p.stem))\(String(ZiweiCore.DZ[p.branch]))").font(.caption).foregroundStyle(Ky.sub)
                         if p.isBody { KyBadge(text: "身宫", color: Ky.gold) }
@@ -525,11 +527,11 @@ struct ZiweiBoardView: View {
                 }
                 .kyCard()
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
                         .fill(p.branch == activeBranch ? Ky.cinnabar.opacity(0.05) : Color.clear)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
                         .stroke(p.branch == activeBranch ? Ky.cinnabar : Color.clear, lineWidth: 2.0)
                 )
                 .onTapGesture {
@@ -621,8 +623,8 @@ struct ZiweiBoardView: View {
         let majorText: String = p.majors.isEmpty
             ? "无主星 · 借对宫\(opp.name)\(opp.majors.map { $0.star }.joined(separator: "、"))"
             : p.majors.map { $0.star + ZiweiBrightness.of($0.star, branch: p.branch) + ($0.mutagen.map { "化\($0)" } ?? "") }.joined(separator: "、")
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 Text(p.name.scriptConverted)
                     .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.cinnabar)
                 Text("\(p.stem)\(ZiweiCore.DZ[p.branch]) · 大限 \(p.decadal.first ?? 0)–\(p.decadal.last ?? 0) 岁".scriptConverted)
@@ -639,12 +641,12 @@ struct ZiweiBoardView: View {
             Text("点任意宫位切换 · 三方四正飞线见盘面".scriptConverted)
                 .font(.system(size: 9)).foregroundStyle(Ky.sub.opacity(0.8))
         }
-        .padding(10)
+        .padding(KanyuV6.Metric.rowGap)
         .frame(minWidth: 168, maxWidth: .infinity)
         .frame(height: height)
         .background(Ky.elevated.opacity(0.55))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line, lineWidth: 0.8))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
     }
 
     /// 中央摘要与抽屉共用的一句话定型：优先本宫星曜角色注，否则主星性情；无主星借对宫
@@ -669,8 +671,8 @@ struct ZiweiBoardView: View {
         let p = chart.palaces[activeBranch]
         let fly = ZiweiCore.flyFrom(chart, branch: activeBranch)
         let selfT = ZiweiCore.selfTransforms(chart)[activeBranch]
-        return VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 6) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 KyBadge(text: "\(p.name)（\(p.stem)\(ZiweiCore.DZ[p.branch])）", color: Ky.qingdai, filled: true)
                 Text("大限 \(p.decadal.first ?? 0)–\(p.decadal.last ?? 0) 岁")
                     .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)
@@ -709,7 +711,7 @@ struct ZiweiBoardView: View {
         return VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text(palaceDigest(p).scriptConverted)
                 .font(.callout).foregroundStyle(Ky.ink)
-            HStack(spacing: 6) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 KyBadge(text: "大限 \(p.decadal.first ?? 0)–\(p.decadal.last ?? 0) 岁", color: Ky.qingdai)
                 if p.branch == chart.mingGong { KyBadge(text: "命宫", color: Ky.cinnabar) }
                 if p.isBody { KyBadge(text: "身宫", color: Ky.gold) }
@@ -1077,7 +1079,7 @@ struct ZiweiReadingView: View {
     @SceneStorage("ziwei.expandedCards") private var expandedCardsStored: String = "命宫定型"
     private var expandedCards: Set<String> { decodeExpandedCards(expandedCardsStored) }  // P1：11 卡抽屉化，默认只展开首卡「命宫定型」
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             KySectionTitle(title: "天纪三合解读", trailing: "命身 · 十二宫 · 三方 · 四化 · 大限")
             ForEach(ZiweiReading.cards(chart: chart), id: \.title) { c in
                 DisclosureGroup(isExpanded: Binding(
@@ -1089,9 +1091,9 @@ struct ZiweiReadingView: View {
                     }
                 )) {
                     EvidenceChainView(conclusion: c.conclusion, links: [("盘面", c.facts), ("天纪出处", c.source)])
-                        .padding(.top, 6)
+                        .padding(.top, KanyuV6.Metric.spaceS)
                 } label: {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         HStack {
                             Text(c.title.scriptConverted)
                                 .font(.system(.subheadline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -1124,7 +1126,7 @@ struct ZiweiYearView: View {
         let age = year - chart.birthYear + 1
         let xiao = ZiweiCore.xiaoxian(birthYearBranch: chart.birthYearBranch, age: max(age, 1), isMale: chart.isMale)
         let muts = ZiweiCore.mutagens(ofStem: String(yStem))
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "流年与小限推演", trailing: "\(year) \(yStem)\(ZiweiCore.DZ[yBranch])年")
                 Button { year = max(1950, year - 1) } label: {
@@ -1134,38 +1136,38 @@ struct ZiweiYearView: View {
                     Image(systemName: "chevron.right").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())
                 }.accessibilityLabel("下一年")
             }
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text("流年命宫".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text(chart.palaces[yBranch].name.scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.qingdai)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).kySubCard()
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text("小限（虚岁 \(age)）".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text(chart.palaces[xiao].name.scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.gold)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).kySubCard()
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text("流年四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text((muts.map { "\($0.star)\($0.kind)" }.joined(separator: " ")).scriptConverted)
                         .font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).kySubCard()
             }
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: KanyuV6.Metric.spaceS) {
                 ForEach(0..<12, id: \.self) { b in
-                    HStack(spacing: 4) {
+                    HStack(spacing: KanyuV6.Metric.spaceXS) {
                         Text((names[b] ?? "").scriptConverted).font(.caption2).fontWeight(names[b] == "命宫" ? .bold : .regular)
                             .foregroundStyle(names[b] == "命宫" ? Ky.cinnabar : Ky.ink)
                         Spacer(minLength: 0)
                         Text(chart.palaces[b].name.scriptConverted).font(.system(size: 10)).foregroundStyle(Ky.sub)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 7).padding(.vertical, 5)
+                    .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                     .background(b == yBranch ? Ky.qingdai.opacity(0.14) : Ky.elevated)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
             }
             Divider()
@@ -1173,12 +1175,12 @@ struct ZiweiYearView: View {
             let mStemIdx = (solar.lunar.yearGanIndex % 5) * 2 + 2 + (lmonth - 1)
             let mMuts = ZiweiCore.mutagens(ofStem: String(ZiweiCore.TG[mStemIdx % 10]))
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text("斗君流月命宫（农历 \(lmonth) 月）".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text(chart.palaces[mp].name.scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                 }
                 Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
+                VStack(alignment: .trailing, spacing: 3) {
                     Text("流月四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text((mMuts.map { "\($0.star)\($0.kind)" }.joined(separator: " ")).scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
