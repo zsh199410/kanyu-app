@@ -24,10 +24,10 @@ final class ProfessionalBuild663Tests: XCTestCase {
     // MARK: KyV6 home tokens alias the 662 scale (one ruler)
 
     func testKyV6TokensAliasKanyuV6() {
-        // Page inset 20, inner radius 12, section gap 16 (8pt grid,
-        // was 15), minimum target 44.
+        // Page inset 20, inner radius 14 (676 radius ladder, was 12),
+        // section gap 16 (8pt grid, was 15), minimum target 44.
         XCTAssertEqual(KyV6.pageHorizontalMargin, 20)
-        XCTAssertEqual(KyV6.cardCornerSmall, 12)
+        XCTAssertEqual(KyV6.cardCornerSmall, 14)
         XCTAssertEqual(KyV6.sectionSpacing, 16)
         XCTAssertEqual(KyV6.minTapTarget, 44)
         XCTAssertEqual(KyV6.pageHorizontalMargin, KanyuV6.Metric.pageInset)
