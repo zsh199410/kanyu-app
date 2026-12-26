@@ -4456,5 +4456,383 @@
   "before": "VStack(alignment: .leading, spacing: 2) {",
   "after": "VStack(alignment: .leading, spacing: 3) {",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "        .presentationDetents([.medium, .large])\n        .presentationDragIndicator(.visible)",
+  "after": "        .presentationDetents([.medium, .large])\n        .presentationDragIndicator(.visible)\n        .presentationCornerRadius(KanyuV6.Metric.cardRadius)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                Button(action: act) { Text(btn.scriptConverted) }",
+  "after": "                Button { KyV6.impact(.light); act() } label: { Text(btn.scriptConverted) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                .disableAutocorrection(true)\n                .onSubmit { onSubmit?() }",
+  "after": "                .disableAutocorrection(true)\n                .submitLabel(.search)\n                .onSubmit { onSubmit?() }",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "            PersonFormView(store: peopleStore, person: Person(name: \"\", birthEpoch: Date().timeIntervalSince1970),\n                           onSaved: { showingNewPerson = false })",
+  "after": "            PersonFormView(store: peopleStore, person: Person(name: \"\", birthEpoch: Date().timeIntervalSince1970),\n                           onSaved: { showingNewPerson = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar) }",
+  "after": "        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "        .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView }",
+  "after": "        .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView.presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "        .sheet(isPresented: $showingNew) { ForecastFormView(store: store) }",
+  "after": "        .sheet(isPresented: $showingNew) { ForecastFormView(store: store).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "            OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })",
+  "after": "            OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "            PersonFormView(store: store, person: Person(name: \"\", birthEpoch: Date().timeIntervalSince1970), onSaved: { showingNew = false })",
+  "after": "            PersonFormView(store: store, person: Person(name: \"\", birthEpoch: Date().timeIntervalSince1970), onSaved: { showingNew = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }) }",
+  "after": "        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "                    .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name) }",
+  "after": "                    .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible) }",
+  "after": "        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "        .navigationTitle(\"古籍检索\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"古籍检索\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "        .navigationTitle(\"学堂\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"学堂\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "        .navigationTitle(\"手相面相\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"手相面相\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "        .navigationTitle(\"测量记录\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"测量记录\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "        .navigationTitle(\"人物档案\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"人物档案\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "        .navigationTitle(\"前瞻登记\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+  "after": "        .navigationTitle(\"前瞻登记\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "            .navigationTitle(isNew ? \"新建人物\".scriptConverted : \"编辑人物\".scriptConverted)\n            .navigationBarTitleDisplayMode(.inline)",
+  "after": "            .navigationTitle(isNew ? \"新建人物\".scriptConverted : \"编辑人物\".scriptConverted)\n            .navigationBarTitleDisplayMode(.inline)\n            .scrollContentBackground(.hidden)\n            .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "            .navigationTitle(\"新登记\".scriptConverted)\n            .navigationBarTitleDisplayMode(.inline)",
+  "after": "            .navigationTitle(\"新登记\".scriptConverted)\n            .navigationBarTitleDisplayMode(.inline)\n            .scrollContentBackground(.hidden)\n            .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "            .navigationTitle(\"术语释义\".scriptConverted).navigationBarTitleDisplayMode(.inline)",
+  "after": "            .navigationTitle(\"术语释义\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n            .scrollContentBackground(.hidden)\n            .background(Ky.bg)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "\n                    Divider()\n",
+  "after": "\n                    Divider().overlay(Ky.line)\n",
+  "count": 3
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "                        Divider().opacity(0.5)",
+  "after": "                        Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AstroModule.swift",
+  "before": "Divider()",
+  "after": "Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "Divider().opacity(0.5)",
+  "after": "Divider().overlay(Ky.line)",
+  "count": 2
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "        Divider().opacity(0.4)",
+  "after": "        Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "\n                    Divider()\n",
+  "after": "\n                    Divider().overlay(Ky.line)\n",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChengguModule.swift",
+  "before": "                        Divider()",
+  "after": "                        Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "                    Divider()",
+  "after": "                    Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                    Divider()",
+  "after": "                    Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "\n                Divider()\n",
+  "after": "\n                Divider().overlay(Ky.line)\n",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "{ Divider().opacity(0.4) }",
+  "after": "{ Divider().overlay(Ky.line) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "            Divider()",
+  "after": "            Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/LuckyGuideModule.swift",
+  "before": "\n            Divider()\n",
+  "after": "\n            Divider().overlay(Ky.line)\n",
+  "count": 1
+ },
+ {
+  "path": "Sources/LuckyGuideModule.swift",
+  "before": "                    Divider()",
+  "after": "                    Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "            Divider()",
+  "after": "            Divider().overlay(Ky.line)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Toggle(\"启用端侧 AI\", isOn: $controller.enabled)",
+  "after": "Toggle(\"启用端侧 AI\", isOn: $controller.enabled).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Toggle(\"真太阳时校正\", isOn: $input.qimenCorrectTime)",
+  "after": "Toggle(\"真太阳时校正\", isOn: $input.qimenCorrectTime).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Toggle(\"保存当前人物问答记录\", isOn: $controller.keepHistory)",
+  "after": "Toggle(\"保存当前人物问答记录\", isOn: $controller.keepHistory).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BackupModule.swift",
+  "before": "Toggle(\"将新版本地 AI 问答加入本地 ZIP\".scriptConverted, isOn: $includeLocalAIHistory)",
+  "after": "Toggle(\"将新版本地 AI 问答加入本地 ZIP\".scriptConverted, isOn: $includeLocalAIHistory).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "Toggle(\"布暗干（值使门起）\".scriptConverted, isOn: $angan)",
+  "after": "Toggle(\"布暗干（值使门起）\".scriptConverted, isOn: $angan).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "Toggle(\"真太阳时校正\".scriptConverted, isOn: $solar)",
+  "after": "Toggle(\"真太阳时校正\".scriptConverted, isOn: $solar).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "Toggle(\"显示日家盘\".scriptConverted, isOn: $showRijia)",
+  "after": "Toggle(\"显示日家盘\".scriptConverted, isOn: $showRijia).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "ProgressView(\"正在汇总回测…\".scriptConverted)",
+  "after": "ProgressView(\"正在汇总回测…\".scriptConverted).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "ProgressView().controlSize(.small)",
+  "after": "ProgressView().controlSize(.small).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "ProgressView(\"正在渲染海报…\")",
+  "after": "ProgressView(\"正在渲染海报…\").tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "ProgressView(style == .yuceDan ? \"正在渲染 1080宽长图海报…\" : \"正在渲染海报…\")",
+  "after": "ProgressView(style == .yuceDan ? \"正在渲染 1080宽长图海报…\" : \"正在渲染海报…\").tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "ProgressView(\"正在生成海报…\")",
+  "after": "ProgressView(\"正在生成海报…\").tint(Ky.qingdai)",
+  "count": 2
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "Text(\"本作用域暂无前瞻登记。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)",
+  "after": "Text(\"本作用域暂无前瞻登记。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "Text(\"暂无按年份分组。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)",
+  "after": "Text(\"暂无按年份分组。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "Text(\"暂无按人物分组。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)",
+  "after": "Text(\"暂无按人物分组。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "Text(\"还没有登记。规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)",
+  "after": "Text(\"还没有登记。规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "Text(\"还没有人物。把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)",
+  "after": "Text(\"还没有人物。把家里人先建上：建一次，八字盘面、解盘直接调人，不用每次重输生日。\".scriptConverted)\n                    .font(.callout).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "Text(\"暂无大运资料，请核对人物档案。\".scriptConverted)\n                    .font(.body).foregroundStyle(Ky.sub)",
+  "after": "Text(\"暂无大运资料，请核对人物档案。\".scriptConverted)\n                    .font(.body).foregroundStyle(Ky.sub)\n                    .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1)",
+  "after": "Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)",
+  "after": "Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)",
+  "after": "Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1)",
+  "after": "Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Text(currentPersonSubtitle)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)",
+  "after": "Text(currentPersonSubtitle)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1)",
+  "after": "Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1)",
+  "after": "Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "Text(pillarText.scriptConverted)\n                    .font(.caption2).foregroundStyle(Ky.sub)\n                    .lineLimit(1)",
+  "after": "Text(pillarText.scriptConverted)\n                    .font(.caption2).foregroundStyle(Ky.sub)\n                    .lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "Text(item.title.scriptConverted)\n                    .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                    .lineLimit(1)",
+  "after": "Text(item.title.scriptConverted)\n                    .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                    .lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
  }
 ]
