@@ -1082,6 +1082,7 @@ struct QimenCasesView: View {
 // MARK: - 界面
 
 struct QimenHomeView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var date = Date()
     @State private var qmPersonName = ""
     // G3 控制：定局法／寄宫／暗干／真太阳时／日家显示
@@ -1293,7 +1294,7 @@ struct QimenHomeView: View {
                 Text("九宫盘面（后天八卦方位）".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
                 Spacer(minLength: 0)
                 Button(boardScale > 1.0 ? "复位".scriptConverted : "放大".scriptConverted) {
-                    withAnimation(KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }
+                    withAnimation(reduceMotion ? nil : KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }
                 }
                 .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 .accessibilityLabel(boardScale > 1.0 ? "复位九宫盘" : "放大九宫盘")

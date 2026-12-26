@@ -460,6 +460,7 @@ enum BaziEngine {
 // MARK: - 八字排盘页 v5（宋纸·青黛盘面：自动折叠录入卡＋四柱干支五行分色＋无重复表头＋可折叠十二时辰）
 
 struct BaziHomeView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var name = ""
     @State private var gender = "M"
     @State private var birth = Date()
@@ -547,7 +548,7 @@ struct BaziHomeView: View {
             .toolbarBackground(Ky.bg, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .onChange(of: scrollRequest) { _, _ in
-                withAnimation(KyMotion.toggle) { proxy.scrollTo("bazi.plateCard", anchor: .top) }
+                withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo("bazi.plateCard", anchor: .top) }
             }
         }
     }
@@ -582,12 +583,14 @@ struct BaziHomeView: View {
                         .background(Ky.elevated)
                         .foregroundStyle(Ky.qingdai)
                         .clipShape(Circle())
+                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("存入人物档案")
             }
             Button {
-                withAnimation(KyMotion.toggle) { inputCollapsed = false }
+                withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = false }
             } label: {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Image(systemName: "slider.horizontal.below.rectangle")
@@ -609,7 +612,7 @@ struct BaziHomeView: View {
                 KySectionTitle(title: "生辰录入", trailing: "支持公农历与真太阳时")
                 if chart != nil {
                     Button("收起".scriptConverted) {
-                        withAnimation(KyMotion.toggle) { inputCollapsed = true }
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = true }
                     }
                     .font(.caption).foregroundStyle(Ky.qingdai)
                 }
@@ -651,7 +654,7 @@ struct BaziHomeView: View {
                 chart = BaziEngine.paipan(clock: birth, gender: gender,
                                           longitude: useLongitude ? Double(longitudeText) : nil)
                 chartSnapshot = inputSnapshot; savedTip = false
-                withAnimation(KyMotion.toggle) { inputCollapsed = true }
+                withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = true }
             }.buttonStyle(KyPrimaryButton())
 
             if isStale {
@@ -693,6 +696,7 @@ func dayunFavorable(chart: BaziChart, index i: Int) -> Bool? {
 
 // 盘面结果（录入页与人物详情共用同一块）
 struct BaziResultView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let chart: BaziChart
     let name: String
     var verificationOwnerID: String? = nil
@@ -973,6 +977,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         .padding(KanyuV6.Metric.spaceS)
                         .background(Ky.elevated)
                         .clipShape(Circle())
+                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("放大四柱")
@@ -1357,14 +1363,17 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let ranges = ["23–1", "1–3", "3–5", "5–7", "7–9", "9–11", "11–13", "13–15", "15–17", "17–19", "19–21", "21–23"]
         return VStack(alignment: .leading, spacing: 10) {
             Button {
-                withAnimation(KyMotion.toggle) { showShichen.toggle() }
+                withAnimation(reduceMotion ? nil : KyMotion.toggle) { showShichen.toggle() }
             } label: {
                 HStack {
                     KySectionTitle(title: "同日十二时辰对照", trailing: "本盘时柱 \(chart.timePillar)")
                     Image(systemName: showShichen ? "chevron.up" : "chevron.down")
                         .font(.caption).foregroundStyle(Ky.qingdai)
                 }
+                .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                .contentShape(Rectangle())
             }.buttonStyle(.plain)
+            .accessibilityValue(showShichen ? "已展开" : "已收起")
 
             if showShichen {
                 Text("同一日干下十二时辰的时柱并排：生辰分钟临界或时辰不详时，可在此对照相邻时辰的十神差异。".scriptConverted)

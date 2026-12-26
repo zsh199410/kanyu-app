@@ -744,6 +744,7 @@ func decodeExpandedItems(_ s: String) -> Set<Int> {
 }
 
 struct InterpretView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let chart: BaziChart
     let name: String
     var verificationOwnerID: String? = nil
@@ -870,7 +871,7 @@ struct InterpretView: View {
                                 let count = cIdx == 0 ? allItems.count : Self.categories[cIdx].1.count
                                 Button {
                                     KyV6.impact(.light)
-                                    withAnimation(KyMotion.toggle) { selectedCategory = cIdx }
+                                    withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedCategory = cIdx }
                                 } label: {
                                     Text("\(Self.categories[cIdx].0) \(count)".scriptConverted)
                                         .font(.caption).fontWeight(active ? .bold : .medium)
@@ -878,19 +879,24 @@ struct InterpretView: View {
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
                                         .clipShape(Capsule())
+                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                                        .contentShape(Rectangle())
                                 }.buttonStyle(.plain)
+                                .accessibilityAddTraits(active ? .isSelected : [])
                             }
                         }
                     }
 
                     // 页内快速检索
                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(Ky.sub)
+                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(Ky.sub).accessibilityHidden(true)
                         TextField("搜解读主题或关键词，如：事业、婚姻、调候", text: $searchQuery)
                             .font(.caption)
                         if !searchQuery.isEmpty {
                             Button { searchQuery = "" } label: {
                                 Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(Ky.sub)
+                                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                                    .contentShape(Rectangle())
                             }
                             .accessibilityLabel("清除搜索")
                         }
@@ -967,6 +973,8 @@ struct InterpretView: View {
                                             .padding(KanyuV6.Metric.spaceS)
                                             .background(Ky.elevated)
                                             .clipShape(Circle())
+                                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
                                     .accessibilityLabel("朗读\(allItems[i].title)")
@@ -979,6 +987,8 @@ struct InterpretView: View {
                                             .padding(KanyuV6.Metric.spaceS)
                                             .background(Ky.elevated)
                                             .clipShape(Circle())
+                                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
                                     .accessibilityLabel("定位到\(locateLabel(for: target))")

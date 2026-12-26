@@ -190,8 +190,12 @@ struct LuckyGuideView: View {
         } label: {
             Image(systemName: favorites.contains(id) ? "star.fill" : "star")
                 .font(.callout).foregroundStyle(Ky.gold)
+                .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(favorites.contains(id) ? "取消收藏\(id)" : "收藏\(id)")
+        .accessibilityAddTraits(favorites.contains(id) ? .isSelected : [])
     }
 
     // MARK: - 喜用总览（引擎现算）

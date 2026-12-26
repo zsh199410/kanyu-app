@@ -542,13 +542,19 @@ struct YunQiPageView: View {
                     Spacer()
                     Button { year = max(1901, year - 1) } label: {
                         Image(systemName: "chevron.left").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())
+                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                            .contentShape(Rectangle())
                     }.accessibilityLabel("上一年")
                     Text("\(String(year)) 年").font(KyV2.tabular(16, weight: .bold)).frame(minWidth: 80, alignment: .center)
                     Button { year = min(2099, year + 1) } label: {
                         Image(systemName: "chevron.right").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())
+                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                            .contentShape(Rectangle())
                     }.accessibilityLabel("下一年")
                     Button("今年") { year = Calendar.current.component(.year, from: Date()) }
                         .font(.caption).foregroundStyle(Ky.qingdai)
+                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }.kyCard()
                 YunQiView(year: year)
                 AutoModuleAIPanel(title: "五运六气", facts: ModuleAIFacts.yunqi(year), rule: "传统年度分类 · 非健康诊断")

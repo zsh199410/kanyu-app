@@ -219,6 +219,7 @@ enum ZiweiEngine {
 
 // MARK: - 紫微页 v5（修复 4×4 方盘中央重复渲染 4 个小格 Bug，实现真正中央 2×2 合并天心宫＋三方四正飞线）
 struct ZiweiHomeView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var name = ""
     @State private var gender = "M"
     @State private var birth = Date()
@@ -306,7 +307,7 @@ struct ZiweiHomeView: View {
             }
             Spacer()
             Button {
-                withAnimation(KyMotion.toggle) { inputCollapsed = false }
+                withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = false }
             } label: {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Image(systemName: "slider.horizontal.below.rectangle")
@@ -328,7 +329,7 @@ struct ZiweiHomeView: View {
                 KySectionTitle(title: "紫微安星录入", trailing: "天纪三合派")
                 if chart != nil {
                     Button("收起".scriptConverted) {
-                        withAnimation(KyMotion.toggle) { inputCollapsed = true }
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = true }
                     }
                     .font(.caption).foregroundStyle(Ky.qingdai)
                 }
@@ -387,7 +388,7 @@ struct ZiweiHomeView: View {
                 chart = ZiweiEngine.chart(clock: birth, gender: gender,
                                           longitude: useLongitude ? Double(longitudeText) : nil)
                 chartSnapshot = inputSnapshot; savedTip = false
-                withAnimation(KyMotion.toggle) { inputCollapsed = true }
+                withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = true }
             }.buttonStyle(KyPrimaryButton())
             if isStale {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
@@ -539,6 +540,8 @@ struct ZiweiBoardView: View {
                     selectedStored = p.branch
                     showPalaceSheet = true
                 }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint("打开宫位详情")
             }
         }
     }
@@ -555,7 +558,7 @@ struct ZiweiBoardView: View {
                         .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
                 Button(boardScale > 1.0 ? "复位".scriptConverted : "放大".scriptConverted) {
-                    withAnimation(KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }
+                    withAnimation(reduceFlyMotion ? nil : KyMotion.toggle) { boardScale = boardScale > 1.0 ? 1.0 : 1.6 }
                 }
                 .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 .accessibilityLabel(boardScale > 1.0 ? "复位紫微方盘" : "放大紫微方盘")
@@ -741,7 +744,7 @@ struct ZiweiBoardView: View {
         let isMing = p.branch == chart.mingGong
         return Button {
             KyV6.impact(.light)
-            withAnimation(KyMotion.toggle) {
+            withAnimation(reduceFlyMotion ? nil : KyMotion.toggle) {
                 selectedStored = p.branch
             }
             showPalaceSheet = true
@@ -1131,9 +1134,13 @@ struct ZiweiYearView: View {
                 KySectionTitle(title: "流年与小限推演", trailing: "\(year) \(yStem)\(ZiweiCore.DZ[yBranch])年")
                 Button { year = max(1950, year - 1) } label: {
                     Image(systemName: "chevron.left").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())
+                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }.accessibilityLabel("上一年")
                 Button { year = min(2100, year + 1) } label: {
                     Image(systemName: "chevron.right").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())
+                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }.accessibilityLabel("下一年")
             }
             HStack(spacing: KanyuV6.Metric.rowGap) {

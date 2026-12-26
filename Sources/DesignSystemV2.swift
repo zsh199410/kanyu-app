@@ -155,6 +155,7 @@ struct TimeCapsuleBar: View {
     let levels: [String]
     let enabled: [Bool]
     @Binding var selection: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
         HStack(spacing: 4) {
             ForEach(levels.indices, id: \.self) { i in
@@ -162,7 +163,7 @@ struct TimeCapsuleBar: View {
                 let isSelected = selection == i
                 Button {
                     if isEnabled {
-                        withAnimation(KyMotion.toggle) { selection = i }
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { selection = i }
                     }
                 } label: {
                     HStack(spacing: 3) {
@@ -177,9 +178,12 @@ struct TimeCapsuleBar: View {
                     .background(isSelected ? Ky.qingdai : Color.clear)
                     .foregroundStyle(isSelected ? Color.white : (isEnabled ? Ky.ink : Ky.sub.opacity(0.6)))
                     .clipShape(Capsule())
+                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .disabled(!isEnabled)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
         .padding(4)

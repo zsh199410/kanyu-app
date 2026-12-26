@@ -322,11 +322,15 @@ struct AlmanacCalendarCard: View {
 
                 Button { stepMonth(-1) } label: {
                     Image(systemName: "chevron.left").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())
+                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }.accessibilityLabel("上个月")
                 Text("\(String(safeYear))年\(safeMonth)月")
                     .font(KyV2.tabular(14, weight: .bold)).frame(minWidth: 88, alignment: .center)
                 Button { stepMonth(1) } label: {
                     Image(systemName: "chevron.right").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())
+                        .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                 }.accessibilityLabel("下个月")
             }
             HStack(spacing: 0) {
@@ -351,16 +355,22 @@ struct AlmanacCalendarCard: View {
                         .overlay(RoundedRectangle(cornerRadius: 8).stroke(isToday && !isSel ? Ky.gold : Color.clear, lineWidth: 1.2))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                         .foregroundStyle(isSel ? Color.white : Ky.ink)
+                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                     }.buttonStyle(.plain)
+                    .accessibilityLabel("\(safeYear)年\(safeMonth)月\(d)日\(lTxt.isEmpty ? "" : "，农历\(lTxt)")\(isToday ? "，今天" : "")")
+                    .accessibilityAddTraits(isSel ? .isSelected : [])
                 }
             }
             HStack {
                 Button("‹ 前一天".scriptConverted) { stepDay(-1) }.font(.caption).foregroundStyle(Ky.qingdai)
+                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
                 Spacer()
                 Text("当前：\(sel.0)年\(sel.1)月\(sel.2)日")
                     .font(KyV2.tabular(12)).foregroundStyle(Ky.sub)
                 Spacer()
                 Button("后一天 ›".scriptConverted) { stepDay(1) }.font(.caption).foregroundStyle(Ky.qingdai)
+                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
             }
         }
         .kyCard()

@@ -275,6 +275,7 @@ struct KyMetricCard: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .kySubCard()
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -345,6 +346,8 @@ struct KyTimeline: View {
                         )
                     }
                     .buttonStyle(KyPressButtonStyle())
+                    .accessibilityLabel("\(item.topText)，\(item.mainText)，\(item.subText)\(item.isCurrent ? "，当运" : "")\(item.isFavorable == true ? "，喜" : (item.isFavorable == false ? "，忌" : ""))")
+                    .accessibilityAddTraits(isSel ? .isSelected : [])
                 }
             }
             .padding(.vertical, KanyuV6.Metric.spaceXS)
@@ -364,6 +367,7 @@ struct KyChartLegend: View {
                         Circle()
                             .fill(it.color)
                             .frame(width: 7, height: 7)
+                            .accessibilityHidden(true)
                         Text("\(it.symbol)\(it.name)")
                             .font(KanyuV6.Typography.caption.weight(.medium))
                             .foregroundStyle(Ky.ink)
@@ -373,6 +377,7 @@ struct KyChartLegend: View {
                                 .foregroundStyle(Ky.sub)
                         }
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
@@ -428,6 +433,7 @@ struct KySearchBar: View {
 struct KyFilterBar: View {
     let options: [(title: String, count: Int?)]
     @Binding var selectedIndex: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -437,7 +443,7 @@ struct KyFilterBar: View {
                     let item = options[idx]
                     Button {
                         KyV6.impact(.light)
-                        withAnimation(KyMotion.toggle) {
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) {
                             selectedIndex = idx
                         }
                     } label: {

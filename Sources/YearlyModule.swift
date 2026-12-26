@@ -110,6 +110,7 @@ private struct DayunTimelineSection: View {
 }
 
 struct YearByYearView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let chart: BaziChart
     let name: String
     @State private var onlyKeyYears = false
@@ -155,7 +156,7 @@ struct YearByYearView: View {
                     Spacer()
                     Button {
                         KyV6.impact(.light)
-                        withAnimation(KyMotion.toggle) { onlyKeyYears.toggle() }
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { onlyKeyYears.toggle() }
                     } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Image(systemName: onlyKeyYears ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
@@ -166,7 +167,10 @@ struct YearByYearView: View {
                         .background(onlyKeyYears ? Ky.qingdai : Ky.elevated)
                         .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)
                         .clipShape(Capsule())
+                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                        .contentShape(Rectangle())
                     }.buttonStyle(.plain)
+                    .accessibilityAddTraits(onlyKeyYears ? .isSelected : [])
                 }.kyCard()
 
                 DayunTimelineSection(chart: chart)
@@ -228,6 +232,7 @@ struct YearByYearView: View {
 
 // MARK: - 逐年全程（1 岁到 88 岁）＋人生八阶段过滤导航
 struct LifePlanView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let chart: BaziChart
     let name: String
     private let reps: [YearEngine.YearReport]
@@ -295,7 +300,7 @@ struct LifePlanView: View {
                         Spacer()
                         Button {
                             KyV6.impact(.light)
-                            withAnimation(KyMotion.toggle) { onlyKeyYears.toggle() }
+                            withAnimation(reduceMotion ? nil : KyMotion.toggle) { onlyKeyYears.toggle() }
                         } label: {
                             Text(onlyKeyYears ? "仅关键年".scriptConverted : "全部年份".scriptConverted)
                                 .font(.caption).fontWeight(.semibold)
@@ -303,14 +308,17 @@ struct LifePlanView: View {
                                 .background(onlyKeyYears ? Ky.cinnabar : Ky.elevated)
                                 .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)
                                 .clipShape(Capsule())
+                                .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                                .contentShape(Rectangle())
                         }.buttonStyle(.plain)
+                        .accessibilityAddTraits(onlyKeyYears ? .isSelected : [])
                     }
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: KanyuV6.Metric.spaceS) {
                             Button {
                                 KyV6.impact(.light)
-                                withAnimation(KyMotion.toggle) { selectedStage = -1 }
+                                withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedStage = -1 }
                             } label: {
                                 Text("全部阶段 (1–88岁)".scriptConverted)
                                     .font(.caption).fontWeight(selectedStage == -1 ? .bold : .medium)
@@ -318,14 +326,17 @@ struct LifePlanView: View {
                                     .background(selectedStage == -1 ? Ky.qingdai : Ky.elevated)
                                     .foregroundStyle(selectedStage == -1 ? Color.white : Ky.ink)
                                     .clipShape(Capsule())
+                                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                                    .contentShape(Rectangle())
                             }.buttonStyle(.plain)
+                            .accessibilityAddTraits(selectedStage == -1 ? .isSelected : [])
 
                             ForEach(stages.indices, id: \.self) { si in
                                 let active = selectedStage == si
                                 let st = stages[si]
                                 Button {
                                     KyV6.impact(.light)
-                                    withAnimation(KyMotion.toggle) { selectedStage = si }
+                                    withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedStage = si }
                                 } label: {
                                     Text("\(st.name) (\(st.range.lowerBound)–\(st.range.upperBound))".scriptConverted)
                                         .font(.caption).fontWeight(active ? .bold : .medium)
@@ -333,7 +344,10 @@ struct LifePlanView: View {
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
                                         .clipShape(Capsule())
+                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                                        .contentShape(Rectangle())
                                 }.buttonStyle(.plain)
+                                .accessibilityAddTraits(active ? .isSelected : [])
                             }
                         }
                     }
