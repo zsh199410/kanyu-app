@@ -179,7 +179,7 @@ final class ProfessionalBuild662Tests: XCTestCase {
         XCTAssertEqual(KanyuV6.Metric.spacingScale, [4, 8, 12, 16, 24, 32])
         XCTAssertEqual(KanyuV6.Metric.minimumHitTarget, 44)
         XCTAssertEqual(KanyuV6.Metric.pressScale, 0.97, accuracy: 0.0001)
-        XCTAssertEqual(KanyuV6.Metric.cardRadius, 18)
+        XCTAssertEqual(KanyuV6.Metric.cardRadius, 20) // 676 圆角阶梯
         XCTAssertEqual(KanyuV6.Metric.pageInset, 20)
     }
 

@@ -59,9 +59,9 @@ final class ProfessionalBuild663Tests: XCTestCase {
         // shadow radius 10 / y 3 (662 kyCard soft shadow).
         XCTAssertEqual(KanyuV6.Metric.spaceM, 16)
         XCTAssertEqual(KanyuV6.Metric.rowGap, 12)
-        XCTAssertEqual(KanyuV6.Metric.cardRadius, 18)
-        XCTAssertEqual(KanyuV6.Metric.cardShadowRadius, 10)
-        XCTAssertEqual(KanyuV6.Metric.cardShadowY, 3)
+        XCTAssertEqual(KanyuV6.Metric.cardRadius, 20) // 676 圆角阶梯
+        XCTAssertEqual(KanyuV6.Metric.cardShadowRadius, 14) // 676 双层柔影
+        XCTAssertEqual(KanyuV6.Metric.cardShadowY, 4) // 676 双层柔影
         // Stagger cap still 240ms for tool-row entrance:
         // index 2 -> 0.08, index 9 -> capped 0.24.
         XCTAssertEqual(KanyuV6.Motion.staggerDelay(index: 2,

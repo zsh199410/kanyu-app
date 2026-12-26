@@ -12,7 +12,7 @@ final class ProfessionalBuild666Tests: XCTestCase {
         XCTAssertEqual(KanyuV6.Metric.spaceM, 16)
         // 内圆角 innerRadius=12（报告中心卡/海报编辑预览/黄历卡，
         // 值不变仅令牌化）
-        XCTAssertEqual(KanyuV6.Metric.innerRadius, 12)
+        XCTAssertEqual(KanyuV6.Metric.innerRadius, 14) // 676 圆角阶梯
         // 间距阶梯含 spaceM：[4,8,12,16,24,32]
         XCTAssertEqual(KanyuV6.Metric.spacingScale,
                        [4, 8, 12, 16, 24, 32])
