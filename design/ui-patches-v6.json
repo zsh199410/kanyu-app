@@ -7978,5 +7978,269 @@
     "before": "Image(systemName: \"chevron.right\").frame(width: 26, height: 26)",
     "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize)",
     "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".foregroundStyle(.secondary)",
+    "after": ".foregroundStyle(Ky.sub)",
+    "count": 9
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "            .padding()\n",
+    "after": "            .padding(.horizontal, KanyuV6.Metric.pageInset)\n            .padding(.top, KanyuV6.Metric.spaceM)\n            .padding(.bottom, 100)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".cornerRadius(KanyuV6.Metric.innerRadius)",
+    "after": ".clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))",
+    "count": 5
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "Text(\"只做时间起卦：一事一断的占卜辅助线，不编断语。起卦后自动进前瞻登记，到期回验。\".scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)",
+    "after": "Text(\"只做时间起卦：一事一断的占卜辅助线，不编断语。起卦后自动进前瞻登记，到期回验。\".scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "Text(MeihuaEngine.disclaimer.scriptConverted)\n                    .font(.caption)\n                    .foregroundStyle(Ky.sub)",
+    "after": "Text(MeihuaEngine.disclaimer.scriptConverted)\n                    .font(.caption)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "Text(MeihuaEngine.source.scriptConverted)\n                    .font(.caption)\n                    .foregroundStyle(Ky.sub)",
+    "after": "Text(MeihuaEngine.source.scriptConverted)\n                    .font(.caption)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".font(.caption)\n                    .foregroundStyle(Ky.sub)\n            }\n            .padding(.horizontal",
+    "after": ".font(.caption)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            .padding(.horizontal",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "            Text(\"白话：\\(g.guaciBaihua)\".scriptConverted)\n                .font(.subheadline)\n                .foregroundStyle(Ky.sub)",
+    "after": "            Text(\"白话：\\(g.guaciBaihua)\".scriptConverted)\n                .font(.subheadline)\n                .foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "                Text(\"白话：\\(r.movingYao.baihua)\".scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)",
+    "after": "                Text(\"白话：\\(r.movingYao.baihua)\".scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "                Text(r.huRelationText.scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)",
+    "after": "                Text(r.huRelationText.scriptConverted)\n                    .font(.subheadline)\n                    .foregroundStyle(Ky.sub)\n                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".buttonStyle(.borderedProminent).tint(Ky.qingdai)",
+    "after": ".frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .buttonStyle(.borderedProminent).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".buttonStyle(.bordered).tint(Ky.qingdai)",
+    "after": ".frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                        .buttonStyle(.bordered).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".lineSpacing(2)",
+    "after": ".lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+    "count": 2
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 2
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".lineSpacing(2)",
+    "after": ".lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 2
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": ".lineSpacing(2.5)",
+    "after": ".lineSpacing(KanyuV6.Typography.captionLineSpacing)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 3
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": ".lineSpacing(2)",
+    "after": ".lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+    "count": 2
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChengguModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 2
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 3
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 2
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 2
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ClassicsModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 2
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": ".minimumScaleFactor(0.85)",
+    "after": ".minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 2
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 2
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 3
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 2
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 3
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 2
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": ".opacity(0.13)",
+    "after": ".opacity(KanyuV6.Metric.tintFillOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "frame(width: 52, alignment: .leading)",
+    "after": "frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)",
+    "count": 3
   }
 ]
