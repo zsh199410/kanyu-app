@@ -5518,5 +5518,299 @@
   "before": "Button(\"清除\", role: .destructive) { controller.clearHistory(expectedOwnerID: clearOwner) }",
   "after": "Button(\"清除\", role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }",
   "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 2
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "spacing: 8",
+  "after": "spacing: KanyuV6.Metric.spaceS",
+  "count": 3
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": "spacing: 12",
+  "after": "spacing: KanyuV6.Metric.rowGap",
+  "count": 1
+ },
+ {
+  "path": "Sources/AlmanacModule.swift",
+  "before": ".padding(.vertical, 4)",
+  "after": ".padding(.vertical, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": ".font(.system(size: 15, weight: .semibold))",
+  "after": ".font(.system(size: 16, weight: .semibold))",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": ".navigationTitle(\"本地智能问答\")",
+  "after": ".navigationTitle(\"本地智能问答\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 4
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "spacing: 8",
+  "after": "spacing: KanyuV6.Metric.spaceS",
+  "count": 15
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "spacing: 12",
+  "after": "spacing: KanyuV6.Metric.rowGap",
+  "count": 4
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "spacing: 16",
+  "after": "spacing: KanyuV6.Metric.spaceM",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.horizontal, 4)",
+  "after": ".padding(.horizontal, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.top, 4)",
+  "after": ".padding(.top, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.vertical, 8)",
+  "after": ".padding(.vertical, KanyuV6.Metric.spaceS)",
+  "count": 3
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(12)",
+  "after": ".padding(KanyuV6.Metric.rowGap)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(.horizontal, 12)",
+  "after": ".padding(.horizontal, KanyuV6.Metric.rowGap)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".padding(16)",
+  "after": ".padding(KanyuV6.Metric.spaceM)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "lineWidth: 0.8",
+  "after": "lineWidth: KanyuV6.Metric.hairline",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": ".navigationTitle(item.pillars.joined(separator: \" \"))",
+  "after": ".navigationTitle(item.pillars.joined(separator: \" \"))\n                                .navigationBarTitleDisplayMode(.inline)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "lineWidth: 0.8",
+  "after": "lineWidth: KanyuV6.Metric.hairline",
+  "count": 2
+ },
+ {
+  "path": "Sources/ChengguModule.swift",
+  "before": ".navigationTitle(person.name.isEmpty ? \"称骨\" : \"称骨 · \\(person.name)\")",
+  "after": ".navigationTitle(person.name.isEmpty ? \"称骨\".scriptConverted : \"称骨 · \".scriptConverted + person.name)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "spacing: 8",
+  "after": "spacing: KanyuV6.Metric.spaceS",
+  "count": 2
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": ".padding(.vertical, 4)",
+  "after": ".padding(.vertical, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": ".padding(4)",
+  "after": ".padding(KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": ".padding(.vertical, 8)",
+  "after": ".padding(.vertical, KanyuV6.Metric.spaceS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "lineWidth: 0.7",
+  "after": "lineWidth: KanyuV6.Metric.hairline",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 3
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": ".padding(.horizontal, 4)",
+  "after": ".padding(.horizontal, KanyuV6.Metric.spaceXS)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": ".font(.system(size: 15, weight: .semibold))",
+  "after": ".font(.system(size: 16, weight: .semibold))",
+  "count": 1
+ },
+ {
+  "path": "Sources/FamilyModule.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 2
+ },
+ {
+  "path": "Sources/FamilyModule.swift",
+  "before": ".padding(12)",
+  "after": ".padding(KanyuV6.Metric.rowGap)",
+  "count": 2
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": ".navigationTitle(\"白话使用指南\")",
+  "after": ".navigationTitle(\"白话使用指南\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "spacing: 8",
+  "after": "spacing: KanyuV6.Metric.spaceS",
+  "count": 2
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "spacing: 12",
+  "after": "spacing: KanyuV6.Metric.rowGap",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": ".padding(.vertical, 12)",
+  "after": ".padding(.vertical, KanyuV6.Metric.rowGap)",
+  "count": 2
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": ".padding(.vertical, 16)",
+  "after": ".padding(.vertical, KanyuV6.Metric.spaceM)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": ".padding(.top, 16)",
+  "after": ".padding(.top, KanyuV6.Metric.spaceM)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "lineWidth: 0.8",
+  "after": "lineWidth: KanyuV6.Metric.hairline",
+  "count": 3
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": ".navigationTitle(\"海报编辑器\")",
+  "after": ".navigationTitle(\"海报编辑器\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": ".navigationTitle(\"命盘海报\")",
+  "after": ".navigationTitle(\"命盘海报\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": ".navigationTitle(\"紫微命盘海报\")",
+  "after": ".navigationTitle(\"紫微命盘海报\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": ".navigationTitle(\"合参海报\")",
+  "after": ".navigationTitle(\"合参海报\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "spacing: 4",
+  "after": "spacing: KanyuV6.Metric.spaceXS",
+  "count": 3
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "spacing: 8",
+  "after": "spacing: KanyuV6.Metric.spaceS",
+  "count": 3
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": ".padding(8)",
+  "after": ".padding(KanyuV6.Metric.spaceS)",
+  "count": 2
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "lineWidth: 0.7",
+  "after": "lineWidth: KanyuV6.Metric.hairline",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": ".font(.system(size: 15, weight: .semibold))",
+  "after": ".font(.system(size: 16, weight: .semibold))",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "spacing: 8",
+  "after": "spacing: KanyuV6.Metric.spaceS",
+  "count": 1
  }
 ]
