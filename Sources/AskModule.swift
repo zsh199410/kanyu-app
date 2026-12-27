@@ -556,7 +556,7 @@ struct AskView: View {
                 if !controller.notice.isEmpty {
                     Text(controller.notice)
                         .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
-                        .lineSpacing(3)
+                        .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let record = controller.result { recordCard(record) }
@@ -608,18 +608,18 @@ struct AskView: View {
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(r.source).font(.headline).foregroundStyle(Ky.qingdai)
-            Text(r.rule).font(.caption).foregroundStyle(Ky.sub)
-            Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub)
+            Text(r.rule).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)
+            Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
             if r.facts.isEmpty {
                 Text("盘上无据：当前试点未匹配可展示的字段。")
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
-                    .lineSpacing(3)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             }
             ForEach(r.facts) { f in
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                    Text(f.title).font(.caption).foregroundStyle(Ky.sub)
-                    Text(f.value).font(.body).foregroundStyle(Ky.ink)
+                    Text(f.title).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.sub)
+                    Text(f.value).font(.body).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.bodyLineSpacing).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }
             }
         }.frame(maxWidth: .infinity, alignment: .leading)

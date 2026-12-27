@@ -724,9 +724,9 @@ struct TermButton: View {
             .kyBottomSheet(isPresented: $show, title: term) {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text(term).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
-                    Text(TermGlossary.text(for: term).scriptConverted).font(.callout).foregroundStyle(Ky.ink)
+                    Text(TermGlossary.text(for: term).scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                     Text("释义取自本系统知识库表达层（十神五关系／长生查法／刑冲合会表），不作断语。".scriptConverted)
-                        .font(.caption2).foregroundStyle(Ky.sub)
+                        .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                 }
             }
     }
@@ -816,7 +816,7 @@ struct InterpretView: View {
                         Label("先看结论，再展开依据", systemImage: "book.closed")
                             .font(.headline)
                         Text(LearningContent.readingOrder.scriptConverted)
-                            .font(.body).lineSpacing(4)
+                            .font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(KanyuV6.Metric.cardInset)
                         .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius))
                 }.buttonStyle(.plain)
@@ -828,7 +828,7 @@ struct InterpretView: View {
                             Text((name.isEmpty ? "本盘" : name) + " · \(allItems.count) 项解读 · ".scriptConverted + accuracyLine(titles: allItems.map { $0.title }).scriptConverted)
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             Text("日主 \(chart.rizhu) · 四柱 \(chart.pillars.joined(separator: " ")) · 每条附盘面与典籍依据".scriptConverted)
-                                .font(.caption2).foregroundStyle(Ky.sub)
+                                .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
                         }
                         Spacer()
                         Button { showGlossary = true } label: {
@@ -993,7 +993,7 @@ struct InterpretView: View {
                                 }
                                 if !expandedItems.contains(i) {
                                     Text(allItems[i].conclusion.scriptConverted)
-                                        .font(.callout).foregroundStyle(Ky.ink)
+                                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                                         .lineLimit(2)
                                 }
                             }
@@ -1003,7 +1003,7 @@ struct InterpretView: View {
                 }
 
                 Text("解盘纪律说明：以上 30 条（5 条总纲＋25 维）全部由本机确定性排盘数据推导，每条结论附「盘面事实＋典籍根据」可复核；健康只给部位与代谢倾向不落病名；守年只列强引动关口级年份。回测校准级的私人详批以工作室正式报告为准。".scriptConverted)
-                    .font(.caption2).foregroundStyle(Ky.sub)
+                    .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -1042,7 +1042,7 @@ struct InterpretView: View {
                 Text("紫金山天文台节气 · 真太阳时校正 · 五典卷目见上方「法则」".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
             }
             Text("验真依据链：\(verifyChain)".scriptConverted)
-                .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: KanyuV6.Metric.spaceS) {
                 Button("已应验".scriptConverted) { VerifyStore.set(item.title, ownerID: verificationOwnerID, true); verifyTick += 1 }
@@ -1082,7 +1082,7 @@ struct InterpretView: View {
     private func threePartRow(_ label: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             Text(label.scriptConverted).font(.caption2).fontWeight(.bold).foregroundStyle(Ky.gold).frame(width: 96, alignment: .leading)
-            Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink)
+            Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)
         }
     }
     private var glossarySheet: some View {
@@ -1091,7 +1091,7 @@ struct InterpretView: View {
                 ForEach(TermGlossary.texts.keys.sorted(), id: \.self) { term in
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text(term).font(.callout).fontWeight(.bold).foregroundStyle(Ky.ink)
-                        Text((TermGlossary.texts[term] ?? "").scriptConverted).font(.caption).foregroundStyle(Ky.sub)
+                        Text((TermGlossary.texts[term] ?? "").scriptConverted).font(.subheadline).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }

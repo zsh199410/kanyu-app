@@ -837,9 +837,9 @@ struct ClassicsView: View {
                 Section("检索命中 \(hits.count) 句".scriptConverted) {
                     ForEach(hits, id: \.2.id) { b, c, ln in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                            Text(ln.orig).font(.callout).foregroundStyle(Ky.ink)
-                            Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
-                            Text("\(b.title) · \(c.no) \(c.title) · \(c.source) 第 \(ln.n) 句".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
+                            Text(ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
+                            Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)
+                            Text("\(b.title) · \(c.no) \(c.title) · \(c.source) 第 \(ln.n) 句".scriptConverted).font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
                         }
                     }
                     if hits.isEmpty {
@@ -849,8 +849,8 @@ struct ClassicsView: View {
             }
             ForEach(ClassicsData.books) { b in
                 Section(b.title + "（" + b.author + "）") {
-                    Text(b.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
-                    if !b.scopeNote.isEmpty { Text(b.scopeNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
+                    Text(b.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)
+                    if !b.scopeNote.isEmpty { Text(b.scopeNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing) }
                     ForEach(b.chapters) { c in
                         if c.status == "included" {
                             NavigationLink { ClassicChapterView(book: b, chapter: c) } label: {
@@ -877,17 +877,17 @@ struct ClassicChapterView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
-                Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
+                Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)
                 AutoModuleAIPanel(title: "古籍 · " + chapter.title, facts: chapter.lines.prefix(20).map { ln in LocalAIFact(id: ln.id, title: "第\(ln.n)句 · " + chapter.source, value: ln.orig) }, rule: "本章已收录原文前20句 · 不生成引文")
                 ForEach(chapter.lines) { ln in
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                        Text("原文 \(ln.n)：" + ln.orig).font(.callout).foregroundStyle(Ky.ink)
-                        Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
-                        if !ln.note.isEmpty { Text("校勘：".scriptConverted + ln.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
+                        Text("原文 \(ln.n)：" + ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                        Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.callout).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                        if !ln.note.isEmpty { Text("校勘：".scriptConverted + ln.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true) }
                     }
                     Divider().overlay(Ky.line)
                 }
-                Text("白话为本系统自己的字面疏解，与原文严格区分，不得冒充原文。".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
+                Text("白话为本系统自己的字面疏解，与原文严格区分，不得冒充原文。".scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -906,10 +906,10 @@ struct AcademyView: View {
                 NavigationLink { QuizView() } label: { Text("排盘口径自测 —— 44 题口径自测，答案由引擎现算复核".scriptConverted).font(.subheadline).foregroundStyle(Ky.ink) }
             }
             Section("依据与金标准（D3）".scriptConverted) {
-                Text("每条断语、每个口径都以可复核的金标准为据：三方互校日柱 1900–2100、奇门 183 断言、紫微 14 例、堪舆 114 断言、户型 69 断言。不编造、无依据的断语不上线。".scriptConverted).font(.callout).foregroundStyle(Ky.ink)
+                Text("每条断语、每个口径都以可复核的金标准为据：三方互校日柱 1900–2100、奇门 183 断言、紫微 14 例、堪舆 114 断言、户型 69 断言。不编造、无依据的断语不上线。".scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
             }
             Section("排盘口径收据行说明".scriptConverted) {
-                Text("每张排盘都附收据行，写明本次排盘用的口径：真太阳时校正分钟数与经度、晚子时 sect=2（23:00–24:00 日柱不换、时干按次日日干推）、节气交节时刻、夏令时命中与处理、年份验证范围 1900–2100。收据行与引擎同式现算，口径有变即随盘更新。".scriptConverted).font(.callout).foregroundStyle(Ky.ink)
+                Text("每张排盘都附收据行，写明本次排盘用的口径：真太阳时校正分钟数与经度、晚子时 sect=2（23:00–24:00 日柱不换、时干按次日日干推）、节气交节时刻、夏令时命中与处理、年份验证范围 1900–2100。收据行与引擎同式现算，口径有变即随盘更新。".scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
             }
         }
         .navigationTitle("学堂".scriptConverted)

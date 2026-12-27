@@ -199,7 +199,7 @@ struct YearByYearView: View {
                             HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(st.0).frame(width: 5, height: 5).padding(.top, 7)
                                 Text(r.lines[i].scriptConverted)
-                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                             }
                         }
                         // G8 小运：起运前年份补一行小运行运干支，不展开断语。
@@ -207,7 +207,7 @@ struct YearByYearView: View {
                             HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(Ky.gold).frame(width: 5, height: 5).padding(.top, 7)
                                 Text("小运（起运前）：\(xy) · \(y - chart.birthYear + 1) 岁（虚岁）· \(chart.qiyunDirection)——起运前以小运代大运，不展开断语。".scriptConverted)
-                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                             }
                         }
                     }
@@ -367,7 +367,7 @@ struct LifePlanView: View {
                             KyBadge(text: "\(st.range.lowerBound)–\(st.range.upperBound) 岁", color: Ky.qingdai)
                             Spacer()
                         }
-                        Text(st.theme.scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                        Text(st.theme.scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         if !keys.isEmpty {
                             Text(("本阶段重点年份：" + keys.map { "\($0.year)（\($0.year - chart.birthYear)岁·\($0.level)）" }.joined(separator: "、")).scriptConverted)
                                 .font(.caption).fontWeight(.medium).foregroundStyle(Ky.cinnabar)
@@ -386,23 +386,23 @@ struct LifePlanView: View {
                     let isMain = r.level == "主线"
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         HStack(spacing: KanyuV6.Metric.spaceS) {
-                            Text("\(String(r.year)) · \(age) 岁 · \(r.gz)")
-                                .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
+                            Text("\(String(r.year)) · \(age) 岁 · \(r.gz)").monospacedDigit()
+                                .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)
                             KyBadge(text: r.level, color: isGate ? Ky.cinnabar : (isMain ? Ky.qingdai : Ky.sub), filled: isGate)
                             Spacer()
                             Text(di.map { chart.dayunGanZhi[$0] + "运" } ?? "童限")
                                 .font(.caption).fontWeight(.medium).foregroundStyle(Ky.sub)
                         }
                         ForEach(r.lines.indices, id: \.self) { j in
-                            Text(r.lines[j].scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(2.5)
+                            Text(r.lines[j].scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         }
                         // G8 小运：起运前年份补一行小运行运干支，不展开断语。
                         if let xy = XiaoYun.ganzhi(chart: chart, year: r.year) {
                             Text("小运（起运前）：\(xy) · \(age) 岁（虚岁）· \(chart.qiyunDirection)——起运前以小运代大运，不展开断语。".scriptConverted)
-                                .font(.callout).foregroundStyle(Ky.ink).lineSpacing(2.5)
+                                .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         }
                         Text(planText(level: r.level, age: age).scriptConverted)
-                            .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)
+                            .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)
                             .padding(KanyuV6.Metric.rowGap).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Ky.elevated).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     }.kyCard()

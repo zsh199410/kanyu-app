@@ -127,7 +127,7 @@ struct LearningCenterView: View {
                     Label("先读懂，再判断".scriptConverted, systemImage: "book.pages")
                         .font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.qingdai)
                     Text(LearningContent.readingOrder.scriptConverted)
-                        .font(.body).lineSpacing(5).textSelection(.enabled)
+                        .font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing).textSelection(.enabled)
                 }.kyCard()
 
                 ForEach(LearningContent.search(query)) { topic in
@@ -177,7 +177,7 @@ struct LearningCenterView: View {
     private func topicCard(_ topic: LearningTopic) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
             Text(topic.title.scriptConverted).font(KanyuV6.Typography.cardTitle)
-            Text(topic.summary.scriptConverted).font(.body).lineSpacing(5)
+            Text(topic.summary.scriptConverted).font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)
                 .foregroundStyle(Ky.sub).textSelection(.enabled)
             Divider().overlay(Ky.line)
             ForEach(Array(topic.steps.enumerated()), id: \.offset) { index, step in
@@ -185,7 +185,7 @@ struct LearningCenterView: View {
                     Text(String(index + 1)).font(.body.monospacedDigit().weight(.semibold))
                         .foregroundStyle(Ky.qingdai).frame(minWidth: 28, minHeight: 28)
                         .background(Ky.qingdai.opacity(0.08), in: Circle())
-                    Text(step.scriptConverted).font(.body).lineSpacing(5)
+                    Text(step.scriptConverted).font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)
                         .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }
             }
@@ -194,7 +194,7 @@ struct LearningCenterView: View {
                     ForEach(topic.terms) { term in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                             Text(term.name.scriptConverted).font(.headline).foregroundStyle(Ky.qingdai)
-                            Text(term.meaning.scriptConverted).font(.body).lineSpacing(5)
+                            Text(term.meaning.scriptConverted).font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)
                                 .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                         }
                     }
@@ -214,7 +214,7 @@ struct ReadingHelpView: View {
                     ForEach(terms) { term in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(term.name.scriptConverted).font(.headline)
-                            Text(term.meaning.scriptConverted).font(.body).lineSpacing(4).textSelection(.enabled)
+                            Text(term.meaning.scriptConverted).font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing).textSelection(.enabled)
                         }
                     }
                 }.padding(.top, KanyuV6.Metric.spaceS)

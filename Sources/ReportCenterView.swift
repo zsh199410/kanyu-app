@@ -264,7 +264,7 @@ struct ReportCenterView: View {
                     }
                     if let summary = tierSummary {
                         Text(summary.scriptConverted)
-                            .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                            .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                             .padding(.horizontal, 2)
                     }
                     if shown.isEmpty {
@@ -280,7 +280,7 @@ struct ReportCenterView: View {
                     }
                 }
                 Text("只读历史：中心不存报告本身，只列出本机已生成的文件；删除文件后对应条目自动消失。".scriptConverted)
-                    .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                    .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                     .padding(.horizontal, 2)
             }
             .padding(.horizontal, KanyuV6.Metric.pageInset)
@@ -350,10 +350,10 @@ struct ReportCenterView: View {
                 }
                 if let hash = e.hashShort {
                     Text("\(Self.dateFmt.string(from: e.generatedAt)) · \(e.sizeKB) KB · 哈希 \(hash)")
-                        .font(.caption2).foregroundStyle(Ky.sub)
+                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
                 } else {
                     Text("\(Self.dateFmt.string(from: e.generatedAt)) · \(e.sizeKB) KB")
-                        .font(.caption2).foregroundStyle(Ky.sub)
+                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
                 }
             }
             Spacer()

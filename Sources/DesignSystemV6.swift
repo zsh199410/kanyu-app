@@ -127,6 +127,13 @@ enum KanyuV6 {
         static let caption = Font.footnote
         static let footnote = Font.caption
         static let badge = Font.caption.weight(.semibold)
+        // 686 UI: reading line-spacing ladder named once — body 5,
+        // callout 3, caption 2.5, footnote/note 2. Long-form surfaces
+        // (interpret/classics/learning/ask/annual/report) share it.
+        static let bodyLineSpacing: CGFloat = 5
+        static let calloutLineSpacing: CGFloat = 3
+        static let captionLineSpacing: CGFloat = 2.5
+        static let noteLineSpacing: CGFloat = 2
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)

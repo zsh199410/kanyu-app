@@ -71,7 +71,7 @@ struct AnnualReportView: View {
                         HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                             Circle().fill(Ky.qingdai).frame(width: 5, height: 5).padding(.top, 7)
                             Text(summary.verdict.notes[i].scriptConverted)
-                                .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                                .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         }
                     }
                 }.kyCard()
@@ -99,14 +99,14 @@ struct AnnualReportView: View {
                             HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(st.0).frame(width: 5, height: 5).padding(.top, 7)
                                 Text(r.lines[j].scriptConverted)
-                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                             }
                         }
                         if let xy = XiaoYun.ganzhi(chart: chart, year: r.year) {
                             HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                                 Circle().fill(Ky.gold).frame(width: 5, height: 5).padding(.top, 7)
                                 Text("小运（起运前）：\(xy) · \(r.year - chart.birthYear + 1) 岁（虚岁）· \(chart.qiyunDirection)——起运前以小运代大运，不展开断语。".scriptConverted)
-                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                                    .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                             }
                         }
                     }
@@ -256,7 +256,7 @@ struct AnnualArchiveView: View {
                     }
                 }
                 Text("只读历史：档案不存报告本身，只列出本机已生成的文件；删除文件后对应条目自动消失。".scriptConverted)
-                    .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                    .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                     .padding(.horizontal, 2)
             }
             .padding(.horizontal, KanyuV6.Metric.pageInset)

@@ -218,7 +218,7 @@ struct EvidenceChainView: View {
             Text(conclusion.scriptConverted)
                 .font(.system(size: 15.5, weight: .regular))
                 .foregroundStyle(Ky.ink)
-                .lineSpacing(4.5)
+                .lineSpacing(KanyuV6.Typography.bodyLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
             if !links.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
@@ -233,7 +233,7 @@ struct EvidenceChainView: View {
                             Text(evidenceLinkText(links[i].text))
                                 .font(.caption)
                                 .foregroundStyle(Ky.sub)
-                                .lineSpacing(2.5)
+                                .lineSpacing(KanyuV6.Typography.captionLineSpacing)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -269,7 +269,7 @@ struct EvidenceChainView: View {
             Text(text)
                 .font(.caption)
                 .foregroundStyle(Ky.sub)
-                .lineSpacing(2.5)
+                .lineSpacing(KanyuV6.Typography.captionLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -331,7 +331,7 @@ struct KyWorkspaceHeading: View {
             Text(detail.scriptConverted)
                 .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.sub)
-                .lineSpacing(2)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
