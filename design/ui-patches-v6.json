@@ -6310,5 +6310,323 @@
   "before": ".padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))",
   "after": ".padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))",
   "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "        .navigationTitle(\"古籍检索\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)",
+  "after": "        .navigationTitle(\"古籍检索\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .listRowSeparatorTint(Ky.line)\n        .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "        .navigationTitle(\"学堂\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)",
+  "after": "        .navigationTitle(\"学堂\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .listRowSeparatorTint(Ky.line)\n        .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "        .navigationTitle(\"前瞻登记\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)",
+  "after": "        .navigationTitle(\"前瞻登记\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .listRowSeparatorTint(Ky.line)\n        .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "            .navigationTitle(\"新登记\".scriptConverted)",
+  "after": "            .navigationTitle(\"新登记\".scriptConverted)\n            .listRowSeparatorTint(Ky.line)\n            .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "            .navigationTitle(\"术语释义\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n            .scrollContentBackground(.hidden)",
+  "after": "            .navigationTitle(\"术语释义\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n            .scrollContentBackground(.hidden)\n            .listRowSeparatorTint(Ky.line)\n            .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "        .navigationTitle(\"手相面相\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)",
+  "after": "        .navigationTitle(\"手相面相\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .listRowSeparatorTint(Ky.line)\n        .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "        .navigationTitle(\"测量记录\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)",
+  "after": "        .navigationTitle(\"测量记录\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .listRowSeparatorTint(Ky.line)\n        .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "        .navigationTitle(\"人物档案\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)",
+  "after": "        .navigationTitle(\"人物档案\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .scrollContentBackground(.hidden)\n        .listRowSeparatorTint(Ky.line)\n        .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "            .navigationTitle(isNew ? \"新建人物\".scriptConverted : \"编辑人物\".scriptConverted)",
+  "after": "            .navigationTitle(isNew ? \"新建人物\".scriptConverted : \"编辑人物\".scriptConverted)\n            .listRowSeparatorTint(Ky.line)\n            .environment(\\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Section(\"检索命中 \\(hits.count) 句\".scriptConverted) {",
+  "after": "Section(header: Text(\"检索命中 \\(hits.count) 句\".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Section(b.title + \"（\" + b.author + \"）\") {",
+  "after": "Section(header: Text(b.title + \"（\" + b.author + \"）\").font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Section(\"研习入口\".scriptConverted) {",
+  "after": "Section(header: Text(\"研习入口\".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Section(\"依据与金标准（D3）\".scriptConverted) {",
+  "after": "Section(header: Text(\"依据与金标准（D3）\".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Section(\"排盘口径收据行说明\".scriptConverted) {",
+  "after": "Section(header: Text(\"排盘口径收据行说明\".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "Section(g.0) {",
+  "after": "Section(header: Text(g.0).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "            Image(systemName: \"chevron.right\")\n                .font(.footnote.weight(.semibold))\n                .foregroundStyle(Ky.sub)",
+  "after": "            Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Text(\"如需深入合参两人喜用互补与配偶宫关系，点此进入「合盘合婚」\".scriptConverted)\n                                    .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)\n                                Spacer()\n                                Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"如需深入合参两人喜用互补与配偶宫关系，点此进入「合盘合婚」\".scriptConverted)\n                                    .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)\n                                Spacer()\n                                Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Text(currentPersonSubtitle)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)\n                    }\n                    Spacer()\n                    Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(currentPersonSubtitle)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)\n                    }\n                    Spacer()\n                    Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Text(\"去添加第一位命主档案，建档一次三术通用\".scriptConverted)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)\n                    }\n                    Spacer()\n                    Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"去添加第一位命主档案，建档一次三术通用\".scriptConverted)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)\n                    }\n                    Spacer()\n                    Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.footnote.weight(.semibold)).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption.weight(.semibold))\n                                    .foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "            Image(systemName: \"chevron.right\")\n                .font(.system(size: 13, weight: .semibold))\n                .foregroundStyle(Ky.sub)",
+  "after": "            Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "Text(\"紫微命盘海报导出\".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)\n                                Text(\"方盘缩印 · 命宫主星 · 生年四化\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)\n                            }\n                            Spacer(minLength: 0)\n                            Image(systemName: \"chevron.right\").font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"紫微命盘海报导出\".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)\n                                Text(\"方盘缩印 · 命宫主星 · 生年四化\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)\n                            }\n                            Spacer(minLength: 0)\n                            Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "Image(systemName: \"chevron.right\").font(.caption2)\n                    }.foregroundStyle(Ky.sub)",
+  "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)\n                    }.foregroundStyle(Ky.sub)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                Image(systemName: \"chevron.right\")\n                    .font(.footnote.weight(.semibold))\n                    .foregroundStyle(Ky.sub)",
+  "after": "                Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "VStack(alignment: .leading, spacing: 3) {",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "                    .lineSpacing(2)",
+  "after": "                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 3) {\n                                Text(\"合参海报导出\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                                Text(\"合参海报导出\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 3) {\n                                Text(\"紫微命盘海报导出\"",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                                Text(\"紫微命盘海报导出\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 3) {",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 3) {\n                HStack(spacing: KanyuV6.Metric.spaceS) {\n                    Text(e.kind.scriptConverted)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                HStack(spacing: KanyuV6.Metric.spaceS) {\n                    Text(e.kind.scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "VStack(alignment: .leading, spacing: 3) {",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                    Text(title).font(KanyuV6.Typography.rowTitle)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                    Text(title).font(KanyuV6.Typography.rowTitle)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                    .lineSpacing(2)",
+  "after": "                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                        .font(KanyuV6.Typography.caption)\n                        .foregroundStyle(Ky.sub)\n                        .lineSpacing(2)",
+  "after": "                        .font(KanyuV6.Typography.caption)\n                        .foregroundStyle(Ky.sub)\n                        .lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": "            ShareLink(item: e.url) {\n                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: 16, weight: .semibold))\n                    .foregroundStyle(Ky.qingdai)\n            }\n            .buttonStyle(.plain)",
+  "after": "            ShareLink(item: e.url) {\n                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: 16, weight: .semibold))\n                    .foregroundStyle(Ky.qingdai)\n                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                    .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .accessibilityLabel(\"分享\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "            ShareLink(item: e.url) {\n                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: 16, weight: .semibold))\n                    .foregroundStyle(Ky.qingdai)\n            }\n            .buttonStyle(.plain)",
+  "after": "            ShareLink(item: e.url) {\n                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: 16, weight: .semibold))\n                    .foregroundStyle(Ky.qingdai)\n                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                    .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .accessibilityLabel(\"分享\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": ".background(onlyKeyYears ? Ky.cinnabar : Ky.elevated)",
+  "after": ".background(onlyKeyYears ? Ky.qingdai : Ky.elevated)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "DisclosureGroup(record.question) { recordCard(record) }",
+  "after": "DisclosureGroup(record.question) { recordCard(record) }.tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": "            }.frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n        }.kyCard()",
+  "after": "            }.tint(Ky.qingdai).frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n        }.kyCard()",
+  "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": "                }.padding(.top, KanyuV6.Metric.spaceS)\n            }\n        }\n    }\n}",
+  "after": "                }.padding(.top, KanyuV6.Metric.spaceS)\n            }.tint(Ky.qingdai)\n        }\n    }\n}",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                        .font(.callout).foregroundStyle(Ky.cinnabar)\n                    }\n                }.kyCard()",
+  "after": "                        .font(.callout).foregroundStyle(Ky.cinnabar)\n                    }.tint(Ky.qingdai)\n                }.kyCard()",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }\n            DisclosureGroup(\"九星\".scriptConverted) {",
+  "after": "                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }.tint(Ky.qingdai)\n            DisclosureGroup(\"九星\".scriptConverted) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }\n            DisclosureGroup(\"八神\".scriptConverted) {",
+  "after": "                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }.tint(Ky.qingdai)\n            DisclosureGroup(\"八神\".scriptConverted) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }\n            DisclosureGroup(\"格局 v1\".scriptConverted) {",
+  "after": "                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }.tint(Ky.qingdai)\n            DisclosureGroup(\"格局 v1\".scriptConverted) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "Text(QimenGlossary.patterns[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)\n                        Spacer()\n                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }\n        }.kyCard()",
+  "after": "Text(QimenGlossary.patterns[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)\n                        Spacer()\n                    }.padding(.vertical, KanyuV6.Metric.spaceXS)\n                }\n            }.tint(Ky.qingdai)\n        }.kyCard()",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                        Text(currentPersonDisplayName)",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        Text(currentPersonDisplayName)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "VStack(alignment: .leading, spacing: 2) {\n                        Text(\"尚未建档\")",
+  "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        Text(\"尚未建档\")",
+  "count": 1
  }
 ]
