@@ -5812,5 +5812,245 @@
   "before": "spacing: 8",
   "after": "spacing: KanyuV6.Metric.spaceS",
   "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": ".font(.body).lineSpacing(5)",
+  "after": ".font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)",
+  "count": 4
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": ".font(.body).lineSpacing(4).textSelection(.enabled)",
+  "after": ".font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing).textSelection(.enabled)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Text(TermGlossary.text(for: term).scriptConverted).font(.callout).foregroundStyle(Ky.ink)",
+  "after": "Text(TermGlossary.text(for: term).scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Text(\"释义取自本系统知识库表达层（十神五关系／长生查法／刑冲合会表），不作断语。\".scriptConverted)\n                        .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"释义取自本系统知识库表达层（十神五关系／长生查法／刑冲合会表），不作断语。\".scriptConverted)\n                        .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": ".font(.body).lineSpacing(4)",
+  "after": ".font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Text(\"日主 \\(chart.rizhu) · 四柱 \\(chart.pillars.joined(separator: \" \")) · 每条附盘面与典籍依据\".scriptConverted)\n                                .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"日主 \\(chart.rizhu) · 四柱 \\(chart.pillars.joined(separator: \" \")) · 每条附盘面与典籍依据\".scriptConverted)\n                                .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Text(allItems[i].conclusion.scriptConverted)\n                                        .font(.callout).foregroundStyle(Ky.ink)\n                                        .lineLimit(2)",
+  "after": "Text(allItems[i].conclusion.scriptConverted)\n                                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                                        .lineLimit(2)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": ".font(.caption2).foregroundStyle(Ky.sub)\n            }.padding(KanyuV6.Metric.pageInset)",
+  "after": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)\n            }.padding(KanyuV6.Metric.pageInset)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink)",
+  "after": "Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "Text((TermGlossary.texts[term] ?? \"\").scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text((TermGlossary.texts[term] ?? \"\").scriptConverted).font(.subheadline).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)",
+  "after": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(ln.orig).font(.callout).foregroundStyle(Ky.ink)",
+  "after": "Text(ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(\"白话转述：\".scriptConverted + ln.baihua.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(\"白话转述：\".scriptConverted + ln.baihua.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(\"\\(b.title) · \\(c.no) \\(c.title) · \\(c.source) 第 \\(ln.n) 句\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"\\(b.title) · \\(c.no) \\(c.title) · \\(c.source) 第 \\(ln.n) 句\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(b.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(b.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(b.scopeNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(b.scopeNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(chapter.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(\"原文 \\(ln.n)：\" + ln.orig).font(.callout).foregroundStyle(Ky.ink)",
+  "after": "Text(\"原文 \\(ln.n)：\" + ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(\"白话转述：\".scriptConverted + ln.baihua.scriptConverted).font(.callout).foregroundStyle(Ky.sub)",
+  "after": "Text(\"白话转述：\".scriptConverted + ln.baihua.scriptConverted).font(.callout).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(\"校勘：\".scriptConverted + ln.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(\"校勘：\".scriptConverted + ln.note.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "Text(\"白话为本系统自己的字面疏解，与原文严格区分，不得冒充原文。\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"白话为本系统自己的字面疏解，与原文严格区分，不得冒充原文。\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": ".font(.callout).foregroundStyle(Ky.ink)\n            }\n            Section(\"排盘口径收据行说明\"",
+  "after": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)\n            }\n            Section(\"排盘口径收据行说明\"",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "23:00–24:00 日柱不换、时干按次日日干推）、节气交节时刻、夏令时命中与处理、年份验证范围 1900–2100。收据行与引擎同式现算，口径有变即随盘更新。\".scriptConverted).font(.callout).foregroundStyle(Ky.ink)",
+  "after": "23:00–24:00 日柱不换、时干按次日日干推）、节气交节时刻、夏令时命中与处理、年份验证范围 1900–2100。收据行与引擎同式现算，口径有变即随盘更新。\".scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": ".lineSpacing(3)",
+  "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+  "count": 2
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Text(f.title).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(f.title).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.sub)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Text(f.value).font(.body).foregroundStyle(Ky.ink)",
+  "after": "Text(f.value).font(.body).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.bodyLineSpacing).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Text(r.rule).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(r.rule).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)",
+  "after": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+  "count": 3
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)",
+  "after": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)",
+  "after": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+  "count": 3
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(2.5)",
+  "after": ".font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+  "count": 2
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "Text(\"\\(String(r.year)) · \\(age) 岁 · \\(r.gz)\")\n                                .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)",
+  "after": "Text(\"\\(String(r.year)) · \\(age) 岁 · \\(r.gz)\").monospacedDigit()\n                                .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/YearlyModule.swift",
+  "before": "Text(planText(level: r.level, age: age).scriptConverted)\n                            .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)",
+  "after": "Text(planText(level: r.level, age: age).scriptConverted)\n                            .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)",
+  "after": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+  "count": 2
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "Text(\"\\(Self.dateFmt.string(from: e.generatedAt)) · \\(e.sizeKB) KB · 哈希 \\(hash)\")\n                        .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"\\(Self.dateFmt.string(from: e.generatedAt)) · \\(e.sizeKB) KB · 哈希 \\(hash)\")\n                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "Text(\"\\(Self.dateFmt.string(from: e.generatedAt)) · \\(e.sizeKB) KB\")\n                        .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "Text(\"\\(Self.dateFmt.string(from: e.generatedAt)) · \\(e.sizeKB) KB\")\n                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": ".lineSpacing(4.5)",
+  "after": ".lineSpacing(KanyuV6.Typography.bodyLineSpacing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": ".lineSpacing(2.5)",
+  "after": ".lineSpacing(KanyuV6.Typography.captionLineSpacing)",
+  "count": 2
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": ".lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(.vertical, KanyuV6.Metric.spaceS)",
+  "after": ".lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(.vertical, KanyuV6.Metric.spaceS)",
+  "count": 1
  }
 ]
