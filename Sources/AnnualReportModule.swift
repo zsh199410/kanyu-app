@@ -278,7 +278,7 @@ struct AnnualArchiveView: View {
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
                     Text(e.kind.scriptConverted)
                         .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -298,8 +298,11 @@ struct AnnualArchiveView: View {
                 Image(systemName: "square.and.arrow.up")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Ky.qingdai)
+                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("分享".scriptConverted)
         }
         .padding(.horizontal, KanyuV6.Metric.rowGap)
         .padding(.vertical, KanyuV6.Metric.rowGap)

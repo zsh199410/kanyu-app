@@ -610,7 +610,7 @@ struct KySettingsRow: View {
                     Text(subtitle.scriptConverted)
                         .font(KanyuV6.Typography.caption)
                         .foregroundStyle(Ky.sub)
-                        .lineSpacing(2)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -624,9 +624,7 @@ struct KySettingsRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if onTap != nil {
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Ky.sub)
+                Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
             }
         }
         .padding(.vertical, KanyuV6.Metric.spaceXS)

@@ -147,7 +147,7 @@ struct YearByYearView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
                 HStack {
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text("当前运与下步运（共 \(years.count) 年）".scriptConverted)
                             .font(.system(.subheadline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("按「冲＞刑＞穿＞合＞破·伏吟」四查定级".scriptConverted)
@@ -305,7 +305,7 @@ struct LifePlanView: View {
                             Text(onlyKeyYears ? "仅关键年".scriptConverted : "全部年份".scriptConverted)
                                 .font(.caption).fontWeight(.semibold)
                                 .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
-                                .background(onlyKeyYears ? Ky.cinnabar : Ky.elevated)
+                                .background(onlyKeyYears ? Ky.qingdai : Ky.elevated)
                                 .foregroundStyle(onlyKeyYears ? Color.white : Ky.ink)
                                 .clipShape(Capsule())
                                 .frame(minHeight: KanyuV6.Metric.minimumHitTarget)

@@ -37,6 +37,8 @@ struct PalmHomeView: View {
         .navigationTitle("手相面相".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .listRowSeparatorTint(Ky.line)
+        .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .background(Ky.bg)
     }
 }
@@ -934,7 +936,7 @@ struct PalmRecordListView: View {
                             Image(uiImage: img).resizable().scaledToFill()
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                         }
-                        VStack(alignment: .leading, spacing: 3) {
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text("\(r.personName.isEmpty ? "未命名" : r.personName) · \(r.kind)")
                                 .font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
                             Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
@@ -965,6 +967,8 @@ struct PalmRecordListView: View {
         .navigationTitle("测量记录".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .listRowSeparatorTint(Ky.line)
+        .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -1014,7 +1018,7 @@ struct PalmRecordDetailView: View {
                 NavigationLink { PalmPosterSheetView(record: record, store: store) } label: {
                     HStack(spacing: KanyuV6.Metric.spaceS) {
                         KySettingsRow(icon: "photo.artframe", title: "生成鉴定海报", subtitle: "三线测量图 · 掌型指比／三停比例 · 相法综合断语", tint: Ky.gold)
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ky.sub)
+                        Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                     }
                     .padding(.horizontal, KanyuV6.Metric.cardInset).padding(.vertical, KanyuV6.Metric.rowGap)
                     .background(Ky.card)

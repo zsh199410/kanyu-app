@@ -113,6 +113,9 @@ enum KanyuV6 {
         static let fieldMinHeight: CGFloat = 44
         static let fieldRadius: CGFloat = 14
         static let fieldFocusWidth: CGFloat = 1.4
+        // 688 UI: native list row height named once — 52 matches
+        // buttonHeight, clears the 44 icon tile plus row breathing.
+        static let listRowMinHeight: CGFloat = 52
         /// Spacing scale on the 8pt grid (pure, for tests/audit).
         static let spacingScale: [CGFloat] = [spaceXS, spaceS, rowGap,
                                               spaceM, sectionGap, spaceXL]
@@ -140,6 +143,11 @@ enum KanyuV6 {
         static let calloutLineSpacing: CGFloat = 3
         static let captionLineSpacing: CGFloat = 2.5
         static let noteLineSpacing: CGFloat = 2
+        // 688 UI: row trailing chevron and native list section
+        // header named once — chevron matches the generic row
+        // (footnote semibold), header is the caption eyebrow.
+        static let rowChevron = Font.footnote.weight(.semibold)
+        static let listSectionHeader = Font.caption.weight(.semibold)
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)

@@ -124,6 +124,8 @@ struct ForecastView: View {
         .navigationTitle("前瞻登记".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .listRowSeparatorTint(Ky.line)
+        .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -155,6 +157,8 @@ struct ForecastFormView: View {
                 TextField("断语原文（写下冻结，不可改）", text: $text, axis: .vertical).lineLimit(3...6)
             }
             .navigationTitle("新登记".scriptConverted)
+            .listRowSeparatorTint(Ky.line)
+            .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .scrollContentBackground(.hidden)

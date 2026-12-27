@@ -313,9 +313,7 @@ struct ReportCenterView: View {
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
             Spacer()
-            Image(systemName: "chevron.right")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(Ky.sub)
+            Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
         }
         .padding(.horizontal, KanyuV6.Metric.rowGap)
         .padding(.vertical, KanyuV6.Metric.rowGap)
@@ -361,8 +359,11 @@ struct ReportCenterView: View {
                 Image(systemName: "square.and.arrow.up")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Ky.qingdai)
+                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("分享".scriptConverted)
         }
         .padding(.horizontal, KanyuV6.Metric.rowGap)
         .padding(.vertical, KanyuV6.Metric.rowGap)

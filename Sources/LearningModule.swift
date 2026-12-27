@@ -148,8 +148,7 @@ struct LearningCenterView: View {
                                         .foregroundStyle(Ky.sub).fixedSize(horizontal: false, vertical: true)
                                 }
                                 Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").font(.caption.weight(.semibold))
-                                    .foregroundStyle(Ky.sub).accessibilityHidden(true)
+                                Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                             }
                             .frame(minHeight: KanyuV6.Metric.minimumHitTarget, alignment: .leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -199,7 +198,7 @@ struct LearningCenterView: View {
                         }
                     }
                 }.padding(.top, KanyuV6.Metric.rowGap)
-            }.frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+            }.tint(Ky.qingdai).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
         }.kyCard()
     }
 }
@@ -218,7 +217,7 @@ struct ReadingHelpView: View {
                         }
                     }
                 }.padding(.top, KanyuV6.Metric.spaceS)
-            }
+            }.tint(Ky.qingdai)
         }
     }
 }

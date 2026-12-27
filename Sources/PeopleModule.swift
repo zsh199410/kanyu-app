@@ -224,7 +224,7 @@ struct PeopleView: View {
                 Text(importNote.scriptConverted).font(.caption).foregroundStyle(Ky.jade)
             }
             ForEach(groups, id: \.0) { g in
-                Section(g.0) {
+                Section(header: Text(g.0).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                     ForEach(g.1) { p in personRow(p) }
                 }
             }
@@ -233,6 +233,8 @@ struct PeopleView: View {
         .navigationTitle("人物档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .listRowSeparatorTint(Ky.line)
+        .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -350,6 +352,8 @@ struct PersonFormView: View {
                 }
             }
             .navigationTitle(isNew ? "新建人物".scriptConverted : "编辑人物".scriptConverted)
+            .listRowSeparatorTint(Ky.line)
+            .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .scrollContentBackground(.hidden)

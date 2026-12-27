@@ -508,12 +508,12 @@ struct BaziHomeView: View {
                                 .background(Ky.gold.opacity(0.13))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
-                            VStack(alignment: .leading, spacing: 3) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text("合参海报导出".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text("八字总断 · 紫微命宫 · 手相要点 一页合参".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                            Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                         }
                         .padding(KanyuV6.Metric.rowGap)
                         .background(Ky.card)

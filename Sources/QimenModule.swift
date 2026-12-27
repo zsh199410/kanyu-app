@@ -1231,7 +1231,7 @@ struct QimenHomeView: View {
                             recompute(showHint: true)
                         }
                         .font(.callout).foregroundStyle(Ky.cinnabar)
-                    }
+                    }.tint(Ky.qingdai)
                 }.kyCard()
                 if let ch = cachedChart {
                     infoCard(ch)
@@ -1653,7 +1653,7 @@ struct QimenHomeView: View {
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
-            }
+            }.tint(Ky.qingdai)
             DisclosureGroup("九星".scriptConverted) {
                 ForEach(QimenGlossary.stars.indices, id: \.self) { i in
                     HStack(alignment: .top) {
@@ -1662,7 +1662,7 @@ struct QimenHomeView: View {
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
-            }
+            }.tint(Ky.qingdai)
             DisclosureGroup("八神".scriptConverted) {
                 ForEach(QimenGlossary.gods.indices, id: \.self) { i in
                     HStack(alignment: .top) {
@@ -1671,7 +1671,7 @@ struct QimenHomeView: View {
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
-            }
+            }.tint(Ky.qingdai)
             DisclosureGroup("格局 v1".scriptConverted) {
                 ForEach(QimenGlossary.patterns.indices, id: \.self) { i in
                     HStack(alignment: .top) {
@@ -1680,7 +1680,7 @@ struct QimenHomeView: View {
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
-            }
+            }.tint(Ky.qingdai)
         }.kyCard()
     }
 }

@@ -300,7 +300,7 @@ struct ZejiView: View {
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                                 Spacer()
-                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ky.sub)
+                                Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                             }
                             .kyCard()
                         }.buttonStyle(.plain)
@@ -514,7 +514,7 @@ struct CompareView: View {
                                 Text("如需深入合参两人喜用互补与配偶宫关系，点此进入「合盘合婚」".scriptConverted)
                                     .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)
                                 Spacer()
-                                Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                                Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                             }.kyCard()
                         }.buttonStyle(.plain)
                     } else if !selected.isEmpty {
@@ -621,14 +621,14 @@ struct MyView: View {
                         .overlay(Circle().strokeBorder(Ky.qingdai.opacity(0.35),
                                                        lineWidth: KanyuV6.Metric.hairline)
                                     .allowsHitTesting(false))
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text(currentPersonDisplayName)
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text(currentPersonSubtitle)
                             .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                    Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                 }
                 .kyCard()
             }.buttonStyle(.plain)
@@ -644,14 +644,14 @@ struct MyView: View {
                         .overlay(Circle().strokeBorder(Ky.qingdai.opacity(0.35),
                                                        lineWidth: KanyuV6.Metric.hairline)
                                     .allowsHitTesting(false))
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text("尚未建档")
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("去添加第一位命主档案，建档一次三术通用".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                    Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                 }
                 .kyCard()
             }.buttonStyle(.plain)
@@ -813,15 +813,15 @@ struct MyView: View {
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                                 .strokeBorder(color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
                                 .allowsHitTesting(false))
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     Text(title).font(KanyuV6.Typography.rowTitle).foregroundStyle(Ky.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(sub).font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub)
-                        .lineSpacing(2)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Ky.sub)
+                Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
             }
             .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
             .kyCard()

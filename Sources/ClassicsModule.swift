@@ -834,7 +834,7 @@ struct ClassicsView: View {
                 .padding(.bottom, KanyuV6.Metric.spaceXS)
             List {
             if !query.isEmpty {
-                Section("检索命中 \(hits.count) 句".scriptConverted) {
+                Section(header: Text("检索命中 \(hits.count) 句".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                     ForEach(hits, id: \.2.id) { b, c, ln in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
@@ -848,7 +848,7 @@ struct ClassicsView: View {
                 }
             }
             ForEach(ClassicsData.books) { b in
-                Section(b.title + "（" + b.author + "）") {
+                Section(header: Text(b.title + "（" + b.author + "）").font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                     Text(b.source.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)
                     if !b.scopeNote.isEmpty { Text(b.scopeNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing) }
                     ForEach(b.chapters) { c in
@@ -867,6 +867,8 @@ struct ClassicsView: View {
         .navigationTitle("古籍检索".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .listRowSeparatorTint(Ky.line)
+        .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .background(Ky.bg)
     }
 }
@@ -900,21 +902,23 @@ struct ClassicChapterView: View {
 struct AcademyView: View {
     var body: some View {
         List {
-            Section("研习入口".scriptConverted) {
+            Section(header: Text("研习入口".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                 NavigationLink { LibraryView() } label: { Text("图书馆 —— 100 条研习文本与典籍纲要，检索＋分类＋出处".scriptConverted).font(.subheadline).foregroundStyle(Ky.ink) }
                 NavigationLink { ClassicsView() } label: { Text("古籍检索 —— 《滴天髓》《子平真诠》公有领域原文逐句对照＋检索".scriptConverted).font(.subheadline).foregroundStyle(Ky.ink) }
                 NavigationLink { QuizView() } label: { Text("排盘口径自测 —— 44 题口径自测，答案由引擎现算复核".scriptConverted).font(.subheadline).foregroundStyle(Ky.ink) }
             }
-            Section("依据与金标准（D3）".scriptConverted) {
+            Section(header: Text("依据与金标准（D3）".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                 Text("每条断语、每个口径都以可复核的金标准为据：三方互校日柱 1900–2100、奇门 183 断言、紫微 14 例、堪舆 114 断言、户型 69 断言。不编造、无依据的断语不上线。".scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
             }
-            Section("排盘口径收据行说明".scriptConverted) {
+            Section(header: Text("排盘口径收据行说明".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                 Text("每张排盘都附收据行，写明本次排盘用的口径：真太阳时校正分钟数与经度、晚子时 sect=2（23:00–24:00 日柱不换、时干按次日日干推）、节气交节时刻、夏令时命中与处理、年份验证范围 1900–2100。收据行与引擎同式现算，口径有变即随盘更新。".scriptConverted).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
             }
         }
         .navigationTitle("学堂".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .listRowSeparatorTint(Ky.line)
+        .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .background(Ky.bg)
     }
 }

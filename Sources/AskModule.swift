@@ -584,7 +584,7 @@ struct AskView: View {
                             }
                     }
                     ForEach(controller.history) { record in
-                        DisclosureGroup(record.question) { recordCard(record) }
+                        DisclosureGroup(record.question) { recordCard(record) }.tint(Ky.qingdai)
                     }
                 }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))

@@ -547,7 +547,7 @@ struct AllToolsView: View {
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                             .strokeBorder(item.color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false))
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text(item.title.scriptConverted)
                     .font(KanyuV6.Typography.rowTitle)
                     .foregroundStyle(Ky.ink)
@@ -555,13 +555,11 @@ struct AllToolsView: View {
                 Text(item.desc.scriptConverted)
                     .font(KanyuV6.Typography.rowDetail)
                     .foregroundStyle(Ky.sub)
-                    .lineSpacing(2)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Ky.sub)
+            Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
         }
         .padding(.horizontal, KanyuV6.Metric.spaceM)
         .padding(.vertical, KanyuV6.Metric.rowGap)

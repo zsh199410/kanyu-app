@@ -935,7 +935,7 @@ struct InterpretView: View {
                                         Text("定位到".scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                                         Text(locateLabel(for: target)).font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink)
                                         Spacer()
-                                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                                        Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                                     }
                                     .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                                     .background(Ky.elevated)
@@ -1097,6 +1097,8 @@ struct InterpretView: View {
             }
             .navigationTitle("术语释义".scriptConverted).navigationBarTitleDisplayMode(.inline)
             .scrollContentBackground(.hidden)
+            .listRowSeparatorTint(Ky.line)
+            .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
             .background(Ky.bg)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成".scriptConverted) { showGlossary = false } } }
         }

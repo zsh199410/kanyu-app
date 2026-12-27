@@ -258,12 +258,12 @@ struct ZiweiHomeView: View {
                                 .background(Ky.gold.opacity(0.13))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
-                            VStack(alignment: .leading, spacing: 3) {
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text("紫微命盘海报导出".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text("方盘缩印 · 命宫主星 · 生年四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Ky.sub)
+                            Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                         }
                         .padding(KanyuV6.Metric.rowGap)
                         .background(Ky.card)
@@ -276,7 +276,7 @@ struct ZiweiHomeView: View {
                         Image(systemName: "slider.horizontal.3")
                         Text("排盘口径设置（三合派安星 · 晚子时/闰月口径 · 14例金标准对拍）".scriptConverted).font(.caption)
                         Spacer()
-                        Image(systemName: "chevron.right").font(.caption2)
+                        Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
                     }.foregroundStyle(Ky.sub).padding(.horizontal, KanyuV6.Metric.spaceXS)
                 }.buttonStyle(.plain)
             }
