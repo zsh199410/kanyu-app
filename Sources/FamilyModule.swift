@@ -229,22 +229,25 @@ struct FamilyChartView: View {
             if posterURL != nil, let img = posterImage {
                 ShareLink(item: Image(uiImage: img), preview: SharePreview("全家盘海报", image: Image(uiImage: img))) {
                     Label("保存 / 分享全家盘海报".scriptConverted, systemImage: "square.and.arrow.up")
-                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                 }
                 .buttonStyle(KyPrimaryButton())
                 Button {
                     PosterPhotoSaver.save(img) { saveMessage = $0 }
                 } label: {
-                    Label("保存到相册", systemImage: "photo.badge.plus")
-                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                    Label("保存到相册".scriptConverted, systemImage: "photo.badge.plus")
+                        .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                 }
-                .buttonStyle(KyPrimaryButton())
+                .buttonStyle(.bordered)
+                .tint(Ky.qingdai)
                 if let saveMessage {
-                    Text(saveMessage)
-                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                    Text(saveMessage.scriptConverted)
+                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
                 Text("分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。".scriptConverted)
-                    .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                    .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
             }
         }
         .kyCard()
@@ -402,9 +405,14 @@ struct SynastryShareCardView: View {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                         Text("分享链接".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text(url).font(.caption).foregroundStyle(Ky.sub).textSelection(.enabled)
-                        Button(copied ? "已复制" : "复制分享链接") {
+                        Button {
                             UIPasteboard.general.string = url
                             copied = true
+                            KyV6.selection()
+                        } label: {
+                            Label(copied ? "已复制".scriptConverted : "复制分享链接".scriptConverted,
+                                  systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
+                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                         }
                         .buttonStyle(KyPrimaryButton())
                         if let img = qrImage(for: url) {

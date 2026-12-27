@@ -1008,6 +1008,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     let dy = chart.dayunGanZhi.enumerated().map { "\(chart.dayunStartYear($0.offset)) \($0.element)" }.joined(separator: "、")
                     UIPasteboard.general.string = "\(name.isEmpty ? "命盘" : name)：\(chart.pillars.joined(separator: " "))｜日主 \(chart.rizhu) 命宫 \(chart.mingGong) 身宫 \(chart.shenGong)｜起运 \(chart.qiyunDate)（\(chart.qiyunDirection)）｜大运：\(dy)"
                     copied = true
+                    KyV6.selection()
                 } label: {
                     HStack(spacing: KanyuV6.Metric.spaceXS) {
                         Image(systemName: copied ? "checkmark.circle.fill" : "doc.on.doc")
@@ -1015,6 +1016,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     }
                     .font(.caption2).fontWeight(.semibold)
                     .foregroundStyle(copied ? Ky.jade : Ky.qingdai)
+                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                    .contentShape(Rectangle())
                 }.buttonStyle(.plain)
             }
         }

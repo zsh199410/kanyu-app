@@ -973,13 +973,13 @@ struct PalmRecordListView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if let u = exportCache {
-                    ShareLink(item: u) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("导出测量记录")
+                    ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted)
                 } else {
                     Button {
                         let url = FileManager.default.temporaryDirectory.appendingPathComponent("palm-records-export.json")
                         try? store.exportData().write(to: url, options: .atomic)
                         exportCache = url
-                    } label: { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("导出测量记录")
+                    } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted)
                 }
             }
         }
@@ -1207,23 +1207,26 @@ struct PalmPosterSheetView: View {
                 }
                 if renderError == nil, fileURL != nil, let img = previewImage {
                     ShareLink(item: Image(uiImage: img), preview: SharePreview("手相面相鉴定海报", image: Image(uiImage: img))) {
-                        Label("保存 / 分享鉴定海报（1080宽 · 自适应长图）".scriptConverted, systemImage: "square.and.arrow.down")
-                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                        Label("保存 / 分享鉴定海报（1080宽 · 自适应长图）".scriptConverted, systemImage: "square.and.arrow.up")
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }
                     .buttonStyle(KyPrimaryButton())
                     Button {
                         PosterPhotoSaver.save(img) { saveMessage = $0 }
                     } label: {
-                        Label("保存到相册", systemImage: "photo.badge.plus")
-                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                        Label("保存到相册".scriptConverted, systemImage: "photo.badge.plus")
+                            .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                     }
-                    .buttonStyle(KyPrimaryButton())
+                    .buttonStyle(.bordered)
+                    .tint(Ky.qingdai)
                     if let saveMessage {
-                        Text(saveMessage)
-                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        Text(saveMessage.scriptConverted)
+                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
                     Text("分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。".scriptConverted)
-                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(KanyuV6.Metric.pageInset)

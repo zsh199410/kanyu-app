@@ -131,9 +131,9 @@ struct ForecastView: View {
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: KanyuV6.Metric.spaceM) {
                     if let u = exportCache {
-                        ShareLink(item: u) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("导出前瞻登记")
+                        ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
                     } else {
-                        Button { exportCache = Self.writeExport(store.exportData(), "forecasts-export.json") } label: { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("导出前瞻登记")
+                        Button { exportCache = Self.writeExport(store.exportData(), "forecasts-export.json") } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
                     }
                     Button { showingNew = true } label: { Image(systemName: "plus") }.accessibilityLabel("新增前瞻登记")
                 }

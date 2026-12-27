@@ -510,10 +510,10 @@ struct PersonDetailView: View {
                         Image(systemName: "doc.richtext.fill").foregroundStyle(Ky.cinnabar)
                         Text("分享命书文件".scriptConverted).font(.caption).fontWeight(.semibold)
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
-                }.buttonStyle(.plain).foregroundStyle(Ky.ink)
+                }.buttonStyle(KyPressButtonStyle()).foregroundStyle(Ky.ink)
             } else {
                 Button {
                     generatingPDF = true
@@ -545,10 +545,10 @@ struct PersonDetailView: View {
                     Image(systemName: "sparkles").foregroundStyle(Ky.gold)
                     Text("导出 AI 解读提示词".scriptConverted).font(.caption).fontWeight(.semibold)
                 }
-                .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
+                .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                 .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
-            }.buttonStyle(.plain).foregroundStyle(Ky.ink)
+            }.buttonStyle(KyPressButtonStyle()).foregroundStyle(Ky.ink)
         }
     }
 

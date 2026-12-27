@@ -63,12 +63,12 @@ struct BackupView: View {
                                 .font(.subheadline).fontWeight(.semibold)
                         }.buttonStyle(KyPrimaryButton())
                         if let u = exportURL {
-                            ShareLink(item: u) { Label("分享".scriptConverted, systemImage: "square.and.arrow.up") }
+                            ShareLink(item: u) { Label("分享".scriptConverted, systemImage: "square.and.arrow.up").frame(minHeight: KanyuV6.Metric.minimumHitTarget) }
                                 .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         }
                         Button { importing = true } label: {
                             Label("导入恢复".scriptConverted, systemImage: "square.and.arrow.down")
-                                .font(.subheadline).fontWeight(.semibold)
+                                .font(.subheadline).fontWeight(.semibold).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         }.buttonStyle(.plain).foregroundStyle(Ky.qingdai)
                     }
                     if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.jade) }

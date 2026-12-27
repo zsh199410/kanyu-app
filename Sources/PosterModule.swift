@@ -1418,7 +1418,8 @@ struct PosterSheetView: View {
 
                 if fileURL != nil, let img = previewImage {
                     ShareLink(item: Image(uiImage: img), preview: SharePreview(style == .yuceDan ? "尊享预测单长图海报" : "命盘海报", image: Image(uiImage: img))) {
-                        Label("分享海报", systemImage: "square.and.arrow.up")
+                        Label("分享海报".scriptConverted, systemImage: "square.and.arrow.up")
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }
                     .buttonStyle(KyPrimaryButton())
                     Button {
@@ -1427,17 +1428,19 @@ struct PosterSheetView: View {
                             if style == savingStyle { saveMessage = message }
                         }
                     } label: {
-                        Label("保存到相册", systemImage: "photo.badge.plus")
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                        Label("保存到相册".scriptConverted, systemImage: "photo.badge.plus")
+                            .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                     }
                     .buttonStyle(.bordered)
                     .tint(Ky.qingdai)
                     if let saveMessage {
-                        Text(saveMessage)
-                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        Text(saveMessage.scriptConverted)
+                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
-                    Text("高清长图 · 宽 1080 像素")
-                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                    Text("高清长图 · 宽 1080 像素".scriptConverted)
+                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(KanyuV6.Metric.pageInset)
@@ -1878,7 +1881,8 @@ struct ZiweiPosterSheetView: View {
 
                 if let img = previewImage {
                     ShareLink(item: Image(uiImage: img), preview: SharePreview("紫微命盘海报", image: Image(uiImage: img))) {
-                        Label("分享海报", systemImage: "square.and.arrow.up")
+                        Label("分享海报".scriptConverted, systemImage: "square.and.arrow.up")
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }
                     .buttonStyle(KyPrimaryButton())
                     Button {
@@ -1887,17 +1891,19 @@ struct ZiweiPosterSheetView: View {
                             if style == savingStyle { saveMessage = message }
                         }
                     } label: {
-                        Label("保存到相册", systemImage: "photo.badge.plus")
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                        Label("保存到相册".scriptConverted, systemImage: "photo.badge.plus")
+                            .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                     }
                     .buttonStyle(.bordered)
                     .tint(Ky.qingdai)
                     if let saveMessage {
-                        Text(saveMessage)
-                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        Text(saveMessage.scriptConverted)
+                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
-                    Text("高清长图 · 宽 1080 像素")
-                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                    Text("高清长图 · 宽 1080 像素".scriptConverted)
+                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(20)
@@ -2210,7 +2216,8 @@ struct HeCanPosterSheetView: View {
 
                 if let img = previewImage {
                     ShareLink(item: Image(uiImage: img), preview: SharePreview("合参海报", image: Image(uiImage: img))) {
-                        Label("分享海报", systemImage: "square.and.arrow.up")
+                        Label("分享海报".scriptConverted, systemImage: "square.and.arrow.up")
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }
                     .buttonStyle(KyPrimaryButton())
                     Button {
@@ -2219,17 +2226,19 @@ struct HeCanPosterSheetView: View {
                             if style == savingStyle { saveMessage = message }
                         }
                     } label: {
-                        Label("保存到相册", systemImage: "photo.badge.plus")
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                        Label("保存到相册".scriptConverted, systemImage: "photo.badge.plus")
+                            .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                     }
                     .buttonStyle(.bordered)
                     .tint(Ky.qingdai)
                     if let saveMessage {
-                        Text(saveMessage)
-                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        Text(saveMessage.scriptConverted)
+                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
-                    Text("高清长图 · 宽 1080 像素")
-                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                    Text("高清长图 · 宽 1080 像素".scriptConverted)
+                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(20)

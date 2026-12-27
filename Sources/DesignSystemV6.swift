@@ -138,6 +138,11 @@ enum KanyuV6 {
         static let searchShadowY: CGFloat = 2
         static let searchShadowOpacity: Double = 0.04
         static let filterCountOpacity: Double = 0.85
+        // 691 UI: share/export metrics named once — row and
+        // toolbar share icons were bare 16, poster share labels
+        // pad by rowGap; named so every share surface matches.
+        static let shareIconSize: CGFloat = 16
+        static let shareButtonPaddingV: CGFloat = 12
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3
@@ -181,6 +186,9 @@ enum KanyuV6 {
         // 689 UI: chart footnote (counting method / axis order /
         // normalization note under a chart) named once.
         static let chartFootnote = Font.caption2
+        // 691 UI: share/save feedback and hint line under the
+        // poster buttons named once (was bare .caption).
+        static let shareFeedback = Font.caption
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)

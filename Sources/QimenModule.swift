@@ -1066,8 +1066,9 @@ struct QimenCasesView: View {
             Text("状态：\(c.status)".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             ShareLink(item: caseShareText(c)) {
                 Label("分享案例".scriptConverted, systemImage: "square.and.arrow.up")
+                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget, alignment: .leading)
             }
-            .font(.callout).foregroundStyle(Ky.qingdai)
+            .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)
         }.kyCard()
     }
     private func infoRow(_ label: String, _ value: String) -> some View {

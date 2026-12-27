@@ -124,10 +124,10 @@ struct PosterEditorView: View {
 
                     if fileURL != nil, let img = previewImage {
                         ShareLink(item: Image(uiImage: img), preview: SharePreview("编辑后海报", image: Image(uiImage: img))) {
-                            Label("保存 / 分享编辑后海报（1080宽 PNG）", systemImage: "square.and.arrow.down")
+                            Label("保存 / 分享编辑后海报（1080宽 PNG）".scriptConverted, systemImage: "square.and.arrow.up")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, KanyuV6.Metric.rowGap)
+                                .padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                         }
                         .buttonStyle(KyPrimaryButton())
                         Button {
@@ -136,18 +136,20 @@ struct PosterEditorView: View {
                                 if renderKey == savingKey { saveMessage = message }
                             }
                         } label: {
-                            Label("保存到相册", systemImage: "photo.badge.plus")
+                            Label("保存到相册".scriptConverted, systemImage: "photo.badge.plus")
                                 .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, KanyuV6.Metric.rowGap)
+                                .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)
                         }
-                        .buttonStyle(KyPrimaryButton())
+                        .buttonStyle(.bordered)
+                        .tint(Ky.qingdai)
                         if let saveMessage {
-                            Text(saveMessage)
-                                .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                            Text(saveMessage.scriptConverted)
+                                .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                                .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
-                        Text("分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。")
-                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                        Text("分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。".scriptConverted)
+                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(KanyuV6.Metric.pageInset)
