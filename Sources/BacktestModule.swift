@@ -146,18 +146,20 @@ struct BacktestBarRow: View {
             HStack {
                 Text(title.scriptConverted).font(.subheadline).foregroundStyle(Ky.ink)
                 Spacer()
-                Text(detail.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
+                Text(detail.scriptConverted).font(.caption.monospacedDigit()).foregroundStyle(Ky.sub)
+                    .lineLimit(1).minimumScaleFactor(0.85)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Ky.elevated)
+                    Capsule().fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))
                     if let acc = accuracy {
                         Capsule().fill(Ky.qingdai).frame(width: geo.size.width * CGFloat(acc))
                     }
                 }
             }
-            .frame(height: 8)
+            .frame(height: KanyuV6.Metric.chartBarHeight)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -272,7 +274,7 @@ struct BacktestView: View {
             if forecasts.total == 0 {
                 Text("本作用域暂无前瞻登记。".scriptConverted)
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
-                    .lineSpacing(3)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 HStack(spacing: KanyuV6.Metric.spaceM) {
@@ -286,7 +288,7 @@ struct BacktestView: View {
                         .font(.callout).foregroundStyle(Ky.ink)
                     Spacer()
                     Text(percentText(forecasts.accuracy).scriptConverted)
-                        .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
+                        .font(.callout.monospacedDigit()).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
                 if forecasts.other > 0 {
                     Text("另有 \(forecasts.other) 条已核对未分命中与否，不计入准确率。".scriptConverted)
@@ -311,7 +313,7 @@ struct BacktestView: View {
                     .font(.callout).foregroundStyle(Ky.ink)
                 Spacer()
                 Text(percentText(marks.rate).scriptConverted)
-                    .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
+                    .font(.callout.monospacedDigit()).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
             }
         }
         .kyCard()
@@ -323,7 +325,7 @@ struct BacktestView: View {
             if rows.isEmpty {
                 Text("暂无按年份分组。".scriptConverted)
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
-                    .lineSpacing(3)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(rows) { row in
@@ -344,7 +346,7 @@ struct BacktestView: View {
             if rows.isEmpty {
                 Text("暂无按人物分组。".scriptConverted)
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
-                    .lineSpacing(3)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(rows) { row in

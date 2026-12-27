@@ -116,6 +116,29 @@ enum KanyuV6 {
         // 688 UI: native list row height named once — 52 matches
         // buttonHeight, clears the 44 icon tile plus row breathing.
         static let listRowMinHeight: CGFloat = 52
+        // 689 UI: chart metrics named once — one bar height/radius/
+        // track for wuxing, shishen and accuracy bars (accuracy was
+        // 8pt on an elevated track, the rest 10pt on line 0.45);
+        // value/state columns match the wuxing row layout math.
+        static let chartBarHeight: CGFloat = 10
+        static let chartBarRadius: CGFloat = 5
+        static let chartBarMinFill: CGFloat = 4
+        static let chartTrackWidth: CGFloat = 160
+        static let chartTrackOpacity: Double = 0.45
+        static let chartNameTile: CGFloat = 24
+        static let chartNameRadius: CGFloat = 6
+        static let chartValueWidth: CGFloat = 38
+        static let chartStateWidth: CGFloat = 36
+        static let chartStatePaddingH: CGFloat = 6
+        static let chartStatePaddingV: CGFloat = 2
+        static let chartRowGap: CGFloat = 9
+        static let chartColumnGap: CGFloat = 10
+        static let chartAxisGap: CGFloat = 3
+        static let legendDotSize: CGFloat = 7
+        static let radarGridWidth: CGFloat = 0.5
+        static let radarDataWidth: CGFloat = 1.2
+        static let radarFillOpacity: Double = 0.18
+        static let radarVertexCompact: CGFloat = 40
         /// Spacing scale on the 8pt grid (pure, for tests/audit).
         static let spacingScale: [CGFloat] = [spaceXS, spaceS, rowGap,
                                               spaceM, sectionGap, spaceXL]
@@ -148,6 +171,9 @@ enum KanyuV6 {
         // (footnote semibold), header is the caption eyebrow.
         static let rowChevron = Font.footnote.weight(.semibold)
         static let listSectionHeader = Font.caption.weight(.semibold)
+        // 689 UI: chart footnote (counting method / axis order /
+        // normalization note under a chart) named once.
+        static let chartFootnote = Font.caption2
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)

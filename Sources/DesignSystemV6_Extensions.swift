@@ -281,7 +281,7 @@ struct KyMetricCard: View {
             Text(value)
                 .font(.system(.headline, design: .serif).weight(.semibold))
                 .foregroundStyle(Ky.ink)
-                .lineSpacing(2)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .kySubCard()
@@ -316,7 +316,7 @@ struct KyTimeline: View {
                         onSelect?(item)
                     } label: {
                         VStack(spacing: KanyuV6.Metric.spaceXS) {
-                            HStack(spacing: 3) {
+                            HStack(spacing: KanyuV6.Metric.chartAxisGap) {
                                 Text(item.topText)
                                     .font(KyV2.tabular(11, weight: .medium))
                                     .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)
@@ -333,7 +333,7 @@ struct KyTimeline: View {
                             Text(item.mainText)
                                 .font(.system(.headline, design: .serif).weight(.semibold))
                                 .foregroundStyle(isSel ? Ky.bg : Ky.ink)
-                            HStack(spacing: 3) {
+                            HStack(spacing: KanyuV6.Metric.chartAxisGap) {
                                 Text(item.subText)
                                     .font(KanyuV6.Typography.footnote)
                                     .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)
@@ -376,11 +376,12 @@ struct KyChartLegend: View {
                     HStack(spacing: KanyuV6.Metric.spaceXS) {
                         Circle()
                             .fill(it.color)
-                            .frame(width: 7, height: 7)
+                            .frame(width: KanyuV6.Metric.legendDotSize, height: KanyuV6.Metric.legendDotSize)
                             .accessibilityHidden(true)
                         Text("\(it.symbol)\(it.name)")
                             .font(KanyuV6.Typography.caption.weight(.medium))
                             .foregroundStyle(Ky.ink)
+                            .lineLimit(1).minimumScaleFactor(0.85)
                         if !it.valueText.isEmpty {
                             Text(it.valueText)
                                 .font(KyV2.tabular(11, weight: .semibold))

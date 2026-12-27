@@ -369,7 +369,9 @@ struct ChartDepthView: View {
                 Spacer()
             }
             Text("占比取 chart.wuxingPercents（天干各 1，藏干本气 1／中气 0.5／余气 0.3，归一化）。".scriptConverted)
-                .font(.caption2).foregroundStyle(Ky.sub)
+                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .kyCard()
     }
@@ -384,7 +386,9 @@ struct ChartDepthView: View {
                 }
             }
             Text("强弱标签与 WuxingBarsView 同口径：≥32 偏旺，≥22 得势，≥12 中和，≥3 偏弱，其余缺显。".scriptConverted)
-                .font(.caption2).foregroundStyle(Ky.sub)
+                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .kyCard()
     }
@@ -416,26 +420,26 @@ struct ChartDepthView: View {
                 Text(Self.wxNames[i])
                     .font(.system(size: 13, weight: .bold, design: .serif))
                     .foregroundStyle(KyV2.wuxingColors[i])
-                    .frame(width: 24, height: 24)
+                    .frame(width: KanyuV6.Metric.chartNameTile, height: KanyuV6.Metric.chartNameTile)
                     .background(KyV2.wuxingColors[i].opacity(isSel ? 0.3 : 0.14))
-                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.chartNameRadius))
                 ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))
-                    RoundedRectangle(cornerRadius: 5)
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius).fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius)
                         .fill(KyV2.wuxingColors[i])
-                        .frame(width: max(4, 160 * CGFloat(min(max(p, 0), 100)) / 100))
+                        .frame(width: max(KanyuV6.Metric.chartBarMinFill, KanyuV6.Metric.chartTrackWidth * CGFloat(min(max(p, 0), 100)) / 100))
                 }
-                .frame(width: 160, height: 10)
+                .frame(width: KanyuV6.Metric.chartTrackWidth, height: KanyuV6.Metric.chartBarHeight)
                 Text(String(format: "%.0f%%", p))
                     .font(KyV2.tabular(13, weight: .semibold)).foregroundStyle(Ky.ink)
-                    .frame(width: 38, alignment: .trailing)
+                    .frame(width: KanyuV6.Metric.chartValueWidth, alignment: .trailing)
                 Text(st.0.scriptConverted)
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(st.1)
-                    .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
+                    .padding(.horizontal, KanyuV6.Metric.chartStatePaddingH).padding(.vertical, KanyuV6.Metric.chartStatePaddingV)
                     .background(st.1.opacity(0.12))
                     .clipShape(Capsule())
-                    .frame(width: 36, alignment: .leading)
+                    .frame(width: KanyuV6.Metric.chartStateWidth, alignment: .leading)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 2)
@@ -456,7 +460,9 @@ struct ChartDepthView: View {
                 }
             }
             Text("计数＝天干十神＋全部藏干十神；只列本盘出现过的十神。".scriptConverted)
-                .font(.caption2).foregroundStyle(Ky.sub)
+                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .kyCard()
     }
@@ -473,15 +479,15 @@ struct ChartDepthView: View {
                     .foregroundStyle(Ky.ink)
                     .frame(width: 52, alignment: .leading)
                 ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))
-                    RoundedRectangle(cornerRadius: 5)
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius).fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))
+                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius)
                         .fill(Ky.qingdai)
-                        .frame(width: max(4, 160 * CGFloat(row.count) / CGFloat(maxShishenCount)))
+                        .frame(width: max(KanyuV6.Metric.chartBarMinFill, KanyuV6.Metric.chartTrackWidth * CGFloat(row.count) / CGFloat(maxShishenCount)))
                 }
-                .frame(width: 160, height: 10)
+                .frame(width: KanyuV6.Metric.chartTrackWidth, height: KanyuV6.Metric.chartBarHeight)
                 Text("\(row.count)")
                     .font(KyV2.tabular(13, weight: .semibold)).foregroundStyle(Ky.ink)
-                    .frame(width: 24, alignment: .trailing)
+                    .frame(width: KanyuV6.Metric.chartNameTile, alignment: .trailing)
                 Text(pillarText.scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
                     .lineLimit(1).minimumScaleFactor(0.85)
@@ -505,7 +511,9 @@ struct ChartDepthView: View {
                 Spacer()
             }
             Text("十轴按正官／七杀／正印／偏印／比肩／劫财／食神／伤官／正财／偏财顺序；半径按出现次数归一化，未出现者不占轴。".scriptConverted)
-                .font(.caption2).foregroundStyle(Ky.sub)
+                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .kyCard()
     }
@@ -637,14 +645,14 @@ struct ChartDepthWuxingRadar: View {
                 }
                 p.closeSubpath()
             }
-            .stroke(Ky.line.opacity(0.5), lineWidth: 0.5)
+            .stroke(Ky.line.opacity(0.5), lineWidth: KanyuV6.Metric.radarGridWidth)
             Path { p in
                 for i in 0..<5 {
                     p.move(to: CGPoint(x: size / 2, y: size / 2))
                     p.addLine(to: point(i, scale: 1.0))
                 }
             }
-            .stroke(Ky.line.opacity(0.35), lineWidth: 0.5)
+            .stroke(Ky.line.opacity(0.35), lineWidth: KanyuV6.Metric.radarGridWidth)
             Path { p in
                 for i in 0..<5 {
                     let q = point(i, scale: CGFloat(pcts[i] / maxV))
@@ -656,7 +664,7 @@ struct ChartDepthWuxingRadar: View {
                 }
                 p.closeSubpath()
             }
-            .fill(Ky.qingdai.opacity(0.18))
+            .fill(Ky.qingdai.opacity(KanyuV6.Metric.radarFillOpacity))
             Path { p in
                 for i in 0..<5 {
                     let q = point(i, scale: CGFloat(pcts[i] / maxV))
@@ -668,7 +676,7 @@ struct ChartDepthWuxingRadar: View {
                 }
                 p.closeSubpath()
             }
-            .stroke(Ky.qingdai, lineWidth: 1.2)
+            .stroke(Ky.qingdai, lineWidth: KanyuV6.Metric.radarDataWidth)
             ForEach(0..<5, id: \.self) { i in
                 Button {
                     onSelect(i)
@@ -681,13 +689,14 @@ struct ChartDepthWuxingRadar: View {
                             .font(KyV2.tabular(10, weight: .semibold))
                             .foregroundStyle(selected == i ? Color.white : KyV2.wuxingColors[i])
                     }
-                    .frame(width: 44, height: 44)
+                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                     .background(selected == i ? KyV2.wuxingColors[i] : KyV2.wuxingColors[i].opacity(0.14))
                     .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .position(point(i, scale: 1.22))
                 .accessibilityLabel("\(names[i])占比 \(Int(pcts[i].rounded()))%，点按定位到含\(names[i])的柱")
+                .accessibilityAddTraits(selected == i ? .isSelected : [])
             }
         }
         .frame(width: size, height: size)
@@ -745,14 +754,14 @@ struct ChartDepthShishenRadar: View {
                 }
                 p.closeSubpath()
             }
-            .stroke(Ky.line.opacity(0.5), lineWidth: 0.5)
+            .stroke(Ky.line.opacity(0.5), lineWidth: KanyuV6.Metric.radarGridWidth)
             Path { p in
                 for i in 0..<10 {
                     p.move(to: CGPoint(x: size / 2, y: size / 2))
                     p.addLine(to: point(i, scale: 1.0))
                 }
             }
-            .stroke(Ky.line.opacity(0.35), lineWidth: 0.5)
+            .stroke(Ky.line.opacity(0.35), lineWidth: KanyuV6.Metric.radarGridWidth)
             Path { p in
                 for i in 0..<10 {
                     let q = point(i, scale: scale(i))
@@ -764,7 +773,7 @@ struct ChartDepthShishenRadar: View {
                 }
                 p.closeSubpath()
             }
-            .fill(Ky.qingdai.opacity(0.18))
+            .fill(Ky.qingdai.opacity(KanyuV6.Metric.radarFillOpacity))
             Path { p in
                 for i in 0..<10 {
                     let q = point(i, scale: scale(i))
@@ -776,7 +785,7 @@ struct ChartDepthShishenRadar: View {
                 }
                 p.closeSubpath()
             }
-            .stroke(Ky.qingdai, lineWidth: 1.2)
+            .stroke(Ky.qingdai, lineWidth: KanyuV6.Metric.radarDataWidth)
             ForEach(0..<10, id: \.self) { i in
                 let name = ChartDepthView.shiShenOrder[i]
                 let hit = counts.first(where: { $0.name == name })
@@ -794,7 +803,7 @@ struct ChartDepthShishenRadar: View {
                             .font(KyV2.tabular(10, weight: .semibold))
                             .foregroundStyle(selected == name ? Color.white : (n > 0 ? Ky.ink : Ky.sub))
                     }
-                    .frame(width: 40, height: 40)
+                    .frame(width: KanyuV6.Metric.radarVertexCompact, height: KanyuV6.Metric.radarVertexCompact)
                     .background(selected == name ? Ky.qingdai : Ky.qingdai.opacity(n > 0 ? 0.14 : 0.05))
                     .clipShape(Circle())
                     .opacity(n > 0 ? 1 : 0.55)
@@ -802,6 +811,7 @@ struct ChartDepthShishenRadar: View {
                 .buttonStyle(.plain)
                 .position(point(i, scale: 1.22))
                 .accessibilityLabel("\(name)共 \(n) 处，点按定位")
+                .accessibilityAddTraits(selected == name ? .isSelected : [])
                 .disabled(n == 0)
             }
         }

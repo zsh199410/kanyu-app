@@ -106,47 +106,54 @@ struct WuxingBarsView: View {
         // 一个 GeometryReader 量整组宽度（原先每行一个，共 5 次布局）；行高定死 24，容器高由行数算出；
         // 整组光栅化一次（.drawingGroup）：滑动只是位移，不触发重绘
         let rows = min(KyV2.wuxingNames.count, percents.count)
-        return GeometryReader { geo in
+        if rows == 0 {
+            return AnyView(Text("暂无五行占比。".scriptConverted)
+                .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                .fixedSize(horizontal: false, vertical: true))
+        }
+        return AnyView(GeometryReader { geo in
             let trackW = max(40, geo.size.width - 128)  // 24 名称＋38 百分比＋36 标签＋3×10 间距
-            VStack(spacing: 9) {
+            VStack(spacing: KanyuV6.Metric.chartRowGap) {
                 ForEach(0..<rows, id: \.self) { i in
                     let p = percents[i]
                     let st = stateLabel(p)
-                    HStack(spacing: 10) {
+                    HStack(spacing: KanyuV6.Metric.chartColumnGap) {
                         Text(KyV2.wuxingNames[i])
                             .font(.system(size: 13, weight: .bold, design: .serif))
                             .foregroundStyle(KyV2.wuxingColors[i])
-                            .frame(width: 24, height: 24)
+                            .frame(width: KanyuV6.Metric.chartNameTile, height: KanyuV6.Metric.chartNameTile)
                             .background(KyV2.wuxingColors[i].opacity(0.14))
-                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.chartNameRadius))
                         ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))
-                            RoundedRectangle(cornerRadius: 5)
+                            RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius).fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))
+                            RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius)
                                 .fill(
                                     LinearGradient(
                                         colors: [KyV2.wuxingColors[i].opacity(0.85), KyV2.wuxingColors[i]],
                                         startPoint: .leading, endPoint: .trailing
                                     )
                                 )
-                                .frame(width: max(4, trackW * CGFloat(min(max(p, 0), 100)) / 100))
+                                .frame(width: max(KanyuV6.Metric.chartBarMinFill, trackW * CGFloat(min(max(p, 0), 100)) / 100))
                         }
-                        .frame(width: trackW, height: 10)
+                        .frame(width: trackW, height: KanyuV6.Metric.chartBarHeight)
                         Text(String(format: "%.0f%%", p))
                             .font(KyV2.tabular(13, weight: .semibold)).foregroundStyle(Ky.ink)
-                            .frame(width: 38, alignment: .trailing)
+                            .frame(width: KanyuV6.Metric.chartValueWidth, alignment: .trailing)
                         Text(st.0.scriptConverted)
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(st.1)
-                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .padding(.horizontal, KanyuV6.Metric.chartStatePaddingH).padding(.vertical, KanyuV6.Metric.chartStatePaddingV)
                             .background(st.1.opacity(0.12))
                             .clipShape(Capsule())
-                            .frame(width: 36, alignment: .leading)
+                            .frame(width: KanyuV6.Metric.chartStateWidth, alignment: .leading)
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
-        .frame(height: CGFloat(rows) * 24 + CGFloat(max(0, rows - 1)) * 9)
-        .drawingGroup()
+        .frame(height: CGFloat(rows) * KanyuV6.Metric.chartNameTile + CGFloat(max(0, rows - 1)) * KanyuV6.Metric.chartRowGap)
+        .drawingGroup())
     }
 }
 

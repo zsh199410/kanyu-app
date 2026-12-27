@@ -1410,11 +1410,13 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     }
 
     private var wuxingCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             KySectionTitle(title: "五行力量与气势", trailing: "天干＋藏干加权")
             WuxingBarsView(percents: chart.wuxingPercents)
             Text("计法：天干各 1.0，地支藏干本气 1.0 / 中气 0.5 / 余气 0.3，归一化百分比；强弱取用仍以月令提纲与本气通根为纲。".scriptConverted)
-                .font(.caption2).foregroundStyle(Ky.sub)
+                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .kyCard()
     }
