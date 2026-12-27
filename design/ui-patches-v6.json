@@ -5386,5 +5386,137 @@
   "before": "        .navigationTitle(\"奇门遁甲\".scriptConverted).navigationBarTitleDisplayMode(.inline)",
   "after": "        .navigationTitle(\"奇门遁甲\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n        .scrollDismissesKeyboard(.interactively)\n        .toolbar {\n            ToolbarItemGroup(placement: .keyboard) {\n                Spacer()\n                Button(\"完成\".scriptConverted) { fieldFocused = false }\n            }\n        }",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "    static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {\n        let gen = UIImpactFeedbackGenerator(style: style)\n        gen.impactOccurred()\n    }",
+  "after": "    static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {\n        let gen = UIImpactFeedbackGenerator(style: style)\n        gen.impactOccurred()\n    }\n\n    /// 选择刻度触感（分段/页签切换，与 impact 分级：选择轻、点按实）\n    static func selection() {\n        UISelectionFeedbackGenerator().selectionChanged()\n    }\n\n    /// 破坏性确认触感（删除/清除/覆盖导入落定前一记警告，不滥用于普通点按）\n    static func warning() {\n        UINotificationFeedbackGenerator().notificationOccurred(.warning)\n    }",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "        .toolbarBackground(.visible, for: .tabBar)\n        .tint(Ky.qingdai)",
+  "after": "        .toolbarBackground(.visible, for: .tabBar)\n        .tint(Ky.qingdai)\n        .sensoryFeedback(.selection, trigger: tab)",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                    .pickerStyle(.segmented)\n                    .onChange(of: horizon) { _ in computeMatches(for: event) }",
+  "after": "                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: horizon)\n                    .onChange(of: horizon) { _ in computeMatches(for: event) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "                    Picker(\"深色模式\", selection: $appearanceRaw) {\n                        Text(\"跟随系统\".scriptConverted).tag(\"system\")\n                        Text(\"浅色\".scriptConverted).tag(\"light\")\n                        Text(\"深色\").tag(\"dark\")\n                    }\n                    .pickerStyle(.segmented)",
+  "after": "                    Picker(\"深色模式\", selection: $appearanceRaw) {\n                        Text(\"跟随系统\".scriptConverted).tag(\"system\")\n                        Text(\"浅色\".scriptConverted).tag(\"light\")\n                        Text(\"深色\").tag(\"dark\")\n                    }\n                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: appearanceRaw)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                Picker(\"密度\".scriptConverted, selection: $proMode) {\n                    Text(\"简盘\".scriptConverted).tag(false)\n                    Text(\"细盘\".scriptConverted).tag(true)\n                }\n                .pickerStyle(.segmented)",
+  "after": "                Picker(\"密度\".scriptConverted, selection: $proMode) {\n                    Text(\"简盘\".scriptConverted).tag(false)\n                    Text(\"细盘\".scriptConverted).tag(true)\n                }\n                .pickerStyle(.segmented)\n                .sensoryFeedback(.selection, trigger: proMode)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                    .onLongPressGesture {\n                        guard !enlarged else { return }  // 放大 sheet 内长按不弹第二层 sheet，防嵌套弹层冲突\n                        detailPillar = i",
+  "after": "                    .onLongPressGesture {\n                        guard !enlarged else { return }  // 放大 sheet 内长按不弹第二层 sheet，防嵌套弹层冲突\n                        tapHaptic()\n                        detailPillar = i",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "                Picker(\"性别\".scriptConverted, selection: $gender) {\n                    Text(\"乾造（男）\".scriptConverted).tag(\"M\")\n                    Text(\"坤造（女）\".scriptConverted).tag(\"F\")\n                }\n                .pickerStyle(.segmented)",
+  "after": "                Picker(\"性别\".scriptConverted, selection: $gender) {\n                    Text(\"乾造（男）\".scriptConverted).tag(\"M\")\n                    Text(\"坤造（女）\".scriptConverted).tag(\"F\")\n                }\n                .pickerStyle(.segmented)\n                .sensoryFeedback(.selection, trigger: gender)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "                        Picker(\"定局法\".scriptConverted, selection: $dingju) {\n                            Text(\"拆补法\".scriptConverted).tag(\"拆补法\")\n                            Text(\"置闰法\".scriptConverted).tag(\"置闰法\")\n                        }.pickerStyle(.segmented)",
+  "after": "                        Picker(\"定局法\".scriptConverted, selection: $dingju) {\n                            Text(\"拆补法\".scriptConverted).tag(\"拆补法\")\n                            Text(\"置闰法\".scriptConverted).tag(\"置闰法\")\n                        }.pickerStyle(.segmented)\n                        .sensoryFeedback(.selection, trigger: dingju)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "                Picker(\"合参视图\".scriptConverted, selection: $sectionTab) {\n                    Text(\"八字命盘\".scriptConverted).tag(0)\n                    Text(\"紫微斗数\".scriptConverted).tag(1)\n                    Text(\"30条详批\".scriptConverted).tag(2)\n                    Text(\"逐年四查\".scriptConverted).tag(3)\n                }\n                .pickerStyle(.segmented)",
+  "after": "                Picker(\"合参视图\".scriptConverted, selection: $sectionTab) {\n                    Text(\"八字命盘\".scriptConverted).tag(0)\n                    Text(\"紫微斗数\".scriptConverted).tag(1)\n                    Text(\"30条详批\".scriptConverted).tag(2)\n                    Text(\"逐年四查\".scriptConverted).tag(3)\n                }\n                .pickerStyle(.segmented)\n                .sensoryFeedback(.selection, trigger: sectionTab)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AstroModule.swift",
+  "before": "Picker(\"分类\".scriptConverted, selection: $selectedTab) {\nText(\"东西合参\".scriptConverted).tag(0)\nText(\"西洋星盘 (等宫制)\".scriptConverted).tag(1)\n}\n.pickerStyle(.segmented)",
+  "after": "Picker(\"分类\".scriptConverted, selection: $selectedTab) {\nText(\"东西合参\".scriptConverted).tag(0)\nText(\"西洋星盘 (等宫制)\".scriptConverted).tag(1)\n}\n.pickerStyle(.segmented)\n.sensoryFeedback(.selection, trigger: selectedTab)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": "                    Picker(\"范围\".scriptConverted, selection: $scope) {\n                        Text(\"仅看 \".scriptConverted + (p.name.isEmpty ? \"此人\" : p.name)).tag(0)\n                        Text(\"全部\".scriptConverted).tag(1)\n                    }\n                    .pickerStyle(.segmented)",
+  "after": "                    Picker(\"范围\".scriptConverted, selection: $scope) {\n                        Text(\"仅看 \".scriptConverted + (p.name.isEmpty ? \"此人\" : p.name)).tag(0)\n                        Text(\"全部\".scriptConverted).tag(1)\n                    }\n                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: scope)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "                    Picker(\"范围\".scriptConverted, selection: $scope) {\n                        Text(\"仅看 \".scriptConverted + (p.name.isEmpty ? \"此人\" : p.name)).tag(0)\n                        Text(\"全部\".scriptConverted).tag(1)\n                    }\n                    .pickerStyle(.segmented)",
+  "after": "                    Picker(\"范围\".scriptConverted, selection: $scope) {\n                        Text(\"仅看 \".scriptConverted + (p.name.isEmpty ? \"此人\" : p.name)).tag(0)\n                        Text(\"全部\".scriptConverted).tag(1)\n                    }\n                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: scope)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }",
+  "after": "                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n                    .tint(Ky.cinnabar)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "            } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n            Button { editing = p } label: { Label(\"编辑\".scriptConverted, systemImage: \"pencil\") }",
+  "after": "            } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n            .tint(Ky.cinnabar)\n            Button { editing = p } label: { Label(\"编辑\".scriptConverted, systemImage: \"pencil\") }\n            .tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }",
+  "after": "                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n                    .tint(Ky.cinnabar)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "                if let r = pendingDeleteRecord { store.remove(r) }",
+  "after": "                KyV6.warning()\n                if let r = pendingDeleteRecord { store.remove(r) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "                if let p = pendingDeletePerson { store.remove(p) }",
+  "after": "                KyV6.warning()\n                if let p = pendingDeletePerson { store.remove(p) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "                if let e = pendingDeleteEntry { store.remove(e) }",
+  "after": "                KyV6.warning()\n                if let e = pendingDeleteEntry { store.remove(e) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BackupModule.swift",
+  "before": "ShareLink(item: u) { Label(\"分享\".scriptConverted, systemImage: \"square.and.arrow.up.on.square\") }",
+  "after": "ShareLink(item: u) { Label(\"分享\".scriptConverted, systemImage: \"square.and.arrow.up\") }",
+  "count": 1
+ },
+ {
+  "path": "Sources/BackupModule.swift",
+  "before": "        .confirmationDialog(\"确认导入备份\", isPresented: $confirmingRestore, titleVisibility: .visible) {",
+  "after": "        .confirmationDialog(\"确认导入备份\".scriptConverted, isPresented: $confirmingRestore, titleVisibility: .visible) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BackupModule.swift",
+  "before": "                note = restore(from: url)",
+  "after": "                KyV6.warning()\n                note = restore(from: url)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "Button(\"清除\", role: .destructive) { controller.clearHistory(expectedOwnerID: clearOwner) }",
+  "after": "Button(\"清除\", role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }",
+  "count": 1
  }
 ]
