@@ -277,24 +277,24 @@ struct FamilyPosterView: View {
                 let ch = chart(of: p)
                 let xj = InterpretEngine.posterXiJi(chart: ch)
                 let rep = YearEngine.report(chart: ch, year: year)
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     Text("\(p.name) · \(ch.pillars.joined(separator: " "))").font(.headline).foregroundStyle(Ky.ink)
                     Text("日主\(ch.rizhu) · \(xj.level) · 喜\(xj.xi.map { wxNames[$0] }.joined(separator: "、"))").font(.callout).foregroundStyle(Ky.ink)
                     Text("\(String(year))年 \(rep.gz)年 · \(rep.level)：\((rep.lines.first ?? "").scriptConverted)").font(.callout).foregroundStyle(Ky.ink)
                 }
-                .padding(12)
+                .padding(KanyuV6.Metric.rowGap)
                 .background(Ky.card)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             ForEach(["事业", "财富", "婚恋", "健康"], id: \.self) { dim in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     Text("\(dim)·全家交叉".scriptConverted).font(.headline).foregroundStyle(Ky.ink)
                     ForEach(people) { p in
                         let v = BaziZiweiCrossEngine.verdicts(bazi: chart(of: p), ziwei: ziwei(of: p)).first { $0.title == dim }
                         Text("\(p.name)：\((v?.verdict ?? "").scriptConverted)").font(.callout).foregroundStyle(Ky.ink)
                     }
                 }
-                .padding(12)
+                .padding(KanyuV6.Metric.rowGap)
                 .background(Ky.card)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }

@@ -169,7 +169,7 @@ struct LearningCenterView: View {
         .foregroundStyle(Ky.ink)
         .tint(Ky.qingdai)
         .searchable(text: $query, prompt: "搜功能、术语或问题")
-        .navigationTitle("白话使用指南")
+        .navigationTitle("白话使用指南".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("learning.center")
     }

@@ -129,7 +129,7 @@ struct KyPersonSwitcher: View {
                     }
                     .buttonStyle(KyPressButtonStyle())
 
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text(p.name.isEmpty ? "未命名" : p.name)
                             .font(.system(.headline, design: .serif).weight(.semibold))
                             .foregroundStyle(Ky.ink)
@@ -137,7 +137,7 @@ struct KyPersonSwitcher: View {
                             .accessibilityAddTraits(.isHeader)
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: KanyuV6.Metric.spaceS) { personBadges(p) }
-                            VStack(alignment: .leading, spacing: 4) { personBadges(p) }
+                            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) { personBadges(p) }
                         }
                         Text(baziSummary.scriptConverted)
                             .font(KanyuV6.Typography.caption)
@@ -155,7 +155,7 @@ struct KyPersonSwitcher: View {
                             onSwitchPerson()
                         } label: {
                             Image(systemName: "arrow.left.arrow.right")
-                                .font(.system(size: 15, weight: .semibold))
+                                .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(Ky.qingdai)
                                 .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
                                 .background(Ky.elevated)
@@ -315,7 +315,7 @@ struct KyTimeline: View {
                         selectedID = item.id
                         onSelect?(item)
                     } label: {
-                        VStack(spacing: 4) {
+                        VStack(spacing: KanyuV6.Metric.spaceXS) {
                             HStack(spacing: 3) {
                                 Text(item.topText)
                                     .font(KyV2.tabular(11, weight: .medium))
@@ -323,7 +323,7 @@ struct KyTimeline: View {
                                 if item.isCurrent {
                                     Text("当运".scriptConverted)
                                         .font(.system(size: 9, weight: .bold))
-                                        .padding(.horizontal, 4)
+                                        .padding(.horizontal, KanyuV6.Metric.spaceXS)
                                         .padding(.vertical, 1)
                                         .background(isSel ? Ky.bg.opacity(0.25) : Ky.cinnabar.opacity(0.15))
                                         .foregroundStyle(isSel ? Ky.bg : Ky.cinnabar)

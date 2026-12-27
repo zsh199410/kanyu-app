@@ -317,7 +317,7 @@ struct AlmanacCalendarCard: View {
                     pick(tod.2)
                 }
                 .font(.caption).fontWeight(.semibold)
-                .padding(.horizontal, 9).padding(.vertical, 4)
+                .padding(.horizontal, 9).padding(.vertical, KanyuV6.Metric.spaceXS)
                 .background(Ky.qingdai.opacity(0.12)).foregroundStyle(Ky.qingdai).clipShape(Capsule())
 
                 Button { stepMonth(-1) } label: {
@@ -338,7 +338,7 @@ struct AlmanacCalendarCard: View {
                     Text(w).font(.caption2).fontWeight(.medium).foregroundStyle(Ky.sub).frame(maxWidth: .infinity)
                 }
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.spaceXS), count: 7), spacing: KanyuV6.Metric.spaceXS) {
                 ForEach(0..<firstOffset, id: \.self) { _ in Color.clear.frame(height: 38) }
                 ForEach(1...count, id: \.self) { d in
                     let isSel = sel == (safeYear, safeMonth, d)
@@ -426,9 +426,9 @@ struct YunQiView: View {
         let safeY = data.safeY, yun = data.yun, tai = data.tai
         let sitian = data.sitian, zaiquan = data.zaiquan
         let ke = data.ke, zhu = data.zhu, steps = data.steps
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             KySectionTitle(title: "五运六气", trailing: "\(safeY) \(data.yearGanZhi)年")
-            HStack(spacing: 12) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("大运统岁".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text("\(yun)运\(tai)").font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -467,7 +467,7 @@ struct YunQiView: View {
                     let qKe = q.1.map { ke[$0] }.joined(separator: "、")
                     let tong = q.1.contains { ke[$0] == zhu[$0] }
                     let tongText = tong ? "；主客同气为顺。" : "；客气与主气相异，以客胜主为逆。"
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         Text(q.0 + "季").font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai).frame(width: 28, alignment: .leading)
                         Text("主气 \(qZhu)；客气 \(qKe)。\(q.2)\(tongText)".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.ink).lineSpacing(2)
@@ -688,7 +688,7 @@ struct TodayFortuneCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
+            HStack(spacing: KanyuV6.Metric.spaceS) {
                 KyBadge(text: "今日运势", color: Ky.qingdai, filled: true)
                 if let p = person {
                     Text(p.name.isEmpty ? "命主" : p.name)

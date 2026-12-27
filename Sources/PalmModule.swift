@@ -1068,11 +1068,11 @@ struct PalmPosterView: View {
                     .padding(.top, 14)
                 Text("\(record.kind) · \(dateText)")
                     .font(.system(size: 12)).foregroundStyle(sub).padding(.top, 6)
-                HStack(spacing: 8) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     Rectangle().fill(cin.opacity(0.35)).frame(width: 140, height: 0.8)
                     Rectangle().fill(cin).frame(width: 5, height: 5).rotationEffect(.degrees(45))
                     Rectangle().fill(cin.opacity(0.35)).frame(width: 140, height: 0.8)
-                }.padding(.vertical, 16)
+                }.padding(.vertical, KanyuV6.Metric.spaceM)
                 if let img = image {
                     FittedImage(image: img) { rect in
                         Canvas { ctx, _ in
@@ -1095,7 +1095,7 @@ struct PalmPosterView: View {
                     .frame(width: 444, height: 300)
                     .background(cardBg)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(cin.opacity(0.35), lineWidth: 0.8))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(cin.opacity(0.35), lineWidth: KanyuV6.Metric.hairline))
                 } else {
                     VStack(spacing: 10) {
                         Image(systemName: "photo").font(.system(size: 30)).foregroundStyle(sub)
@@ -1108,9 +1108,9 @@ struct PalmPosterView: View {
                     }
                     .padding(18).frame(width: 444)
                     .background(cardBg, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(cin.opacity(0.35), lineWidth: 0.8))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(cin.opacity(0.35), lineWidth: KanyuV6.Metric.hairline))
                 }
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("测量数据".scriptConverted)
                         .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(cin)
                     Text(record.summary.scriptConverted)
@@ -1138,7 +1138,7 @@ struct PalmPosterView: View {
                         .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(width: 444, alignment: .leading)
-                .padding(.top, 16)
+                .padding(.top, KanyuV6.Metric.spaceM)
                 Spacer()
                 HStack(alignment: .bottom) {
                     Text("三术合参".scriptConverted)
@@ -1181,7 +1181,7 @@ struct PalmPosterSheetView: View {
         ScrollView {
             LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 if let renderError {
-                    VStack(spacing: 12) {
+                    VStack(spacing: KanyuV6.Metric.rowGap) {
                         Label(renderError, systemImage: "exclamationmark.triangle")
                             .foregroundStyle(Ky.cinnabar)
                             .multilineTextAlignment(.center)
@@ -1195,21 +1195,21 @@ struct PalmPosterSheetView: View {
                         .scaledToFit()
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: 0.8))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                 } else if isRendering {
                     KyLoadingState(title: "正在渲染鉴定海报…")
                 }
                 if renderError == nil, fileURL != nil, let img = previewImage {
                     ShareLink(item: Image(uiImage: img), preview: SharePreview("手相面相鉴定海报", image: Image(uiImage: img))) {
                         Label("保存 / 分享鉴定海报（1080宽 · 自适应长图）".scriptConverted, systemImage: "square.and.arrow.down")
-                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
                     }
                     .buttonStyle(KyPrimaryButton())
                     Button {
                         PosterPhotoSaver.save(img) { saveMessage = $0 }
                     } label: {
                         Label("保存到相册", systemImage: "photo.badge.plus")
-                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
                     }
                     .buttonStyle(KyPrimaryButton())
                     if let saveMessage {

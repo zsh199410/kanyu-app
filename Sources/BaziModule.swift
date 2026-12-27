@@ -865,7 +865,7 @@ Text("出预测单海报 ›".scriptConverted)
 }
 
 VStack(alignment:.leading, spacing: 6) {
-HStack(spacing: 8) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
 Text("").font(.caption).fontWeight(.bold).foregroundStyle(Ky.cinnabar)
 Text(xj.level == "中和" ? "同党异党接近，贵在流通，不预设固定喜忌".scriptConverted : "喜 \(xiNames) ✓　忌 \(jiNames) ×\(xj.neutral.isEmpty ? "" : "　\(neutralNames)：中性可用")".scriptConverted)
 .font(.caption).foregroundStyle(Ky.ink)
@@ -873,25 +873,25 @@ Spacer()
 KyBadge(text: "身\(xj.level)", color: xj.level == "偏弱" ? Ky.gold : Ky.qingdai)
 }
 
-HStack(spacing: 8) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
 Text("").font(.caption).fontWeight(.bold).foregroundStyle(Ky.gold)
 Text((BaziTables.caiKuReport(chart: chart) + " " + InterpretEngine.conclusion(items: items, titles: "财富量级蓄水池")).scriptConverted)
 .font(.caption).foregroundStyle(Ky.ink).fixedSize(horizontal: false, vertical: true)
 }
 
-HStack(spacing: 8) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
 Text("").font(.caption).fontWeight(.bold).foregroundStyle(Ky.qingdai)
 Text(InterpretEngine.conclusion(items: items, titles: "行业赛道深断", "事业方向").scriptConverted)
 .font(.caption).foregroundStyle(Ky.ink).fixedSize(horizontal: false, vertical: true)
 }
 
-HStack(alignment:.top, spacing: 8) {
+HStack(alignment:.top, spacing: KanyuV6.Metric.spaceS) {
 Text("").font(.caption).fontWeight(.bold).foregroundStyle(Ky.cinnabar)
 Text(("神煞一览：" + shenShaText).scriptConverted)
 .font(.caption).foregroundStyle(Ky.ink).fixedSize(horizontal: false, vertical: true)
 }
 
-HStack(alignment:.top, spacing: 8) {
+HStack(alignment:.top, spacing: KanyuV6.Metric.spaceS) {
 Text("").font(.caption).fontWeight(.bold).foregroundStyle(Ky.gold)
 VStack(alignment:.leading, spacing: 2) {
 ForEach(InterpretEngine.nextThreeYears(chart: chart), id: \.year) { y in
@@ -901,7 +901,7 @@ Text("\(String(y.year)) \(y.ganzhi)年（\(y.mark)）：\(y.note)".scriptConvert
 }
 }
 
-HStack(spacing: 8) {
+HStack(spacing: KanyuV6.Metric.spaceS) {
 Text("").font(.caption).fontWeight(.bold).foregroundStyle(Ky.jade)
 Text(xj.xi.isEmpty ? "流通为要，不拘固定数".scriptConverted : "日常喜用 \(xiNums)（\(xiNames)）数；穿衣家居宜\(xiColors)".scriptConverted)
 .font(.caption).foregroundStyle(Ky.ink)
@@ -910,7 +910,7 @@ Text(xj.xi.isEmpty ? "流通为要，不拘固定数".scriptConverted : "日常�
 Divider().overlay(Ky.line)
 
 Text("八项实务提炼".scriptConverted).font(.caption).fontWeight(.bold).foregroundStyle(Ky.qingdai)
-VStack(alignment:.leading, spacing: 4) {
+VStack(alignment:.leading, spacing: KanyuV6.Metric.spaceXS) {
 summaryRow("一、性格", InterpretEngine.conclusion(items: items, titles: "性格性情"))
 summaryRow("二、事业", InterpretEngine.conclusion(items: items, titles: "行业赛道深断", "事业方向"))
 summaryRow("三、财运", InterpretEngine.conclusion(items: items, titles: "财运形态"))
@@ -1083,7 +1083,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let cols = ["年柱", "月柱", "日柱", "时柱"]
         let palaces = ["祖上/根基", "父母/月令", "自身/配偶", "子女/晚景"]
         let shaList = BaziTables.shenSha(ch)
-        return HStack(alignment: .top, spacing: 8) {
+        return HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             ForEach(0..<4, id: \.self) { i in
                 let gz = ch.pillars[i]
                 let stem = gz.first!
@@ -1175,7 +1175,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10).padding(.horizontal, 4)
+                    .padding(.vertical, 10).padding(.horizontal, KanyuV6.Metric.spaceXS)
                     .background(isDay ? Ky.cinnabar.opacity(0.04) : Ky.elevated.opacity(0.65))
                     .clipShape(RoundedRectangle(cornerRadius: 11))
                     .overlay(
@@ -1244,10 +1244,10 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
+        .padding(KanyuV6.Metric.rowGap)
         .background(Ky.card)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line.opacity(0.85), lineWidth: 0.8))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line.opacity(0.85), lineWidth: KanyuV6.Metric.hairline))
     }
 
     // 四柱详情弹窗 Sheet
@@ -1262,16 +1262,16 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                     HStack(spacing: 14) {
-                        HStack(spacing: 4) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Text(String(stem)).foregroundStyle(KyV2.color(forChar: stem))
                             Text(String(branch)).foregroundStyle(KyV2.color(forChar: branch))
                         }
                         .font(.system(size: 40, weight: .bold, design: .serif))
-                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .padding(.horizontal, 14).padding(.vertical, KanyuV6.Metric.spaceS)
                         .background(Ky.elevated)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
 
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(names[idx].scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             HStack(spacing: 0) {
                                 Text("天干：\(String(stem))（\(KyV2.element(ofChar: stem)) · ")
@@ -1289,7 +1289,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         Spacer()
                     }.kyCard()
 
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         KySectionTitle(title: "藏干与人元（本气/中气/余气）")
                         ForEach(chart.hideGan[idx].indices, id: \.self) { hi in
                             let role = hi == 0 ? "本气（主根）" : (hi == 1 ? "中气" : "余气")
@@ -1312,7 +1312,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         }
                     }.kyCard()
 
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         KySectionTitle(title: "星运 · 纳音 · 神煞")
                         HStack {
                             Text("长生十二宫".scriptConverted).font(.caption).foregroundStyle(Ky.sub).frame(width: 84, alignment: .leading)
@@ -1345,7 +1345,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                             Spacer()
                         }
                         Text("注：藏干以本气为立格与通根之主；神煞属《三命通会》辅助层，随格局增减分量，不单凭神煞定吉凶。".scriptConverted)
-                            .font(.caption2).foregroundStyle(Ky.sub).padding(.top, 4)
+                            .font(.caption2).foregroundStyle(Ky.sub).padding(.top, KanyuV6.Metric.spaceXS)
                     }.kyCard()
                 }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
             }
@@ -1418,7 +1418,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     }
 
     private var timeCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             HStack {
                 KySectionTitle(title: "岁运推演", trailing: "起运 \(chart.qiyunDirection) · \(chart.qiyunDate)")
             }
@@ -1443,7 +1443,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     }
 
     private func timeNavRow() -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: KanyuV6.Metric.spaceS) {
             Button { stepTime(-1) } label: {
                 Label("上一步".scriptConverted, systemImage: "chevron.left")
                     .font(.caption).fontWeight(.medium)
@@ -1454,7 +1454,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             Button { backToCurrentYear() } label: {
                 Label("定位今年".scriptConverted, systemImage: "scope")
                     .font(.caption).fontWeight(.semibold)
-                    .padding(.horizontal, 12).padding(.vertical, 5)
+                    .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, 5)
                     .background(Ky.cinnabar.opacity(0.12)).clipShape(Capsule())
             }.foregroundStyle(Ky.cinnabar)
             Spacer()
@@ -1507,7 +1507,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
 
     private var dayunLevel: some View {
         let nowYear = Calendar.current.component(.year, from: Date())
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             KyTimeline(
                 items: chart.dayunGanZhi.indices.map { i in
                     let gz = chart.dayunGanZhi[i]
@@ -1543,8 +1543,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     private var liunianLevel: some View {
         let start = chart.dayunStartYear(safeDayun)
         let nowYear = Calendar.current.component(.year, from: Date())
-        return VStack(alignment: .leading, spacing: 8) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 8) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS), count: 5), spacing: KanyuV6.Metric.spaceS) {
                 ForEach(0..<10, id: \.self) { k in
                     let y = start + k
                     let gz = BaziChart.yearGanZhi(y)
@@ -1567,7 +1567,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                                 .font(.system(size: 10))
                                 .foregroundStyle(isSel ? Color.white.opacity(0.9) : Ky.gold)
                         }
-                        .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.spaceS)
                         .background(isSel ? Ky.qingdai : (isNow ? Ky.gold.opacity(0.18) : Ky.elevated))
                         .overlay(
                             RoundedRectangle(cornerRadius: 9)
@@ -1589,7 +1589,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let branches: [(Character, String)] = [("寅", "正月"), ("卯", "二月"), ("辰", "三月"), ("巳", "四月"),
             ("午", "五月"), ("未", "六月"), ("申", "七月"), ("酉", "八月"), ("戌", "九月"), ("亥", "十月"),
             ("子", "冬月"), ("丑", "腊月")]
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             HStack {
                 Text("\(String(year)) 年（\(ygz)）十二节气流月".scriptConverted)
                     .font(.callout).fontWeight(.bold).foregroundStyle(Ky.ink)
@@ -1628,7 +1628,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             Text("选定流日".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
             KyChineseDatePicker(date: $flowDate)
             Stepper("选定流时：\(flowHour):00（\(tp)时）", value: $flowHour, in: 0...23)
-            HStack(spacing: 12) {
+            HStack(spacing: KanyuV6.Metric.rowGap) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("流日干支".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     HStack(spacing: 6) {
@@ -1660,7 +1660,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     private var infoCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             KySectionTitle(title: "命盘附元", trailing: "古法三垣与司令")
-            HStack(spacing: 16) {
+            HStack(spacing: KanyuV6.Metric.spaceM) {
                 Text("胎元：\(chart.taiYuan)").font(.caption).foregroundStyle(Ky.ink)
                 Text("胎息：\(chart.taiXi)").font(.caption).foregroundStyle(Ky.ink)
                 Text("命宫：\(chart.mingGong)".scriptConverted).font(.caption).foregroundStyle(Ky.ink)
@@ -1775,7 +1775,7 @@ struct GanZhiLookupView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "四柱设定", trailing: "五虎遁/五鼠遁自动联动")
 
                     // 当前预览四柱
@@ -1891,9 +1891,10 @@ struct GanZhiLookupView: View {
                                 }
                                 .background(Ky.bg)
                                 .navigationTitle(item.pillars.joined(separator: " "))
+                                .navigationBarTitleDisplayMode(.inline)
                             } label: {
-                                HStack(spacing: 12) {
-                                    VStack(alignment: .leading, spacing: 4) {
+                                HStack(spacing: KanyuV6.Metric.rowGap) {
+                                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                         Text(item.solarText)
                                             .font(KyV2.tabular(14, weight: .bold)).foregroundStyle(Ky.ink)
                                         Text(item.lunarText)
@@ -1908,7 +1909,7 @@ struct GanZhiLookupView: View {
                     }
                 }
             }
-            .padding(16)
+            .padding(KanyuV6.Metric.spaceM)
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
@@ -1928,7 +1929,7 @@ struct GanZhiLookupView: View {
             }
             .font(.system(size: 22, weight: .bold, design: .serif))
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 8)
+        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.spaceS)
         .background(Ky.elevated)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }

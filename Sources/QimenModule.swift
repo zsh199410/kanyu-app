@@ -1167,7 +1167,7 @@ struct QimenHomeView: View {
                         .datePickerStyle(.compact)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
                     ScrollView(.horizontal, showsIndicators: false) {
-                      HStack(spacing: 8) {
+                      HStack(spacing: KanyuV6.Metric.spaceS) {
                         Button("上一时辰".scriptConverted) { date = date.addingTimeInterval(-7200) }
                             .font(.subheadline).foregroundStyle(Ky.qingdai)
                         Button("下一时辰".scriptConverted) { date = date.addingTimeInterval(7200) }
@@ -1324,7 +1324,7 @@ struct QimenHomeView: View {
                 .font(.caption2).foregroundStyle(Ky.sub)
             let rows = [[4, 9, 2], [3, 5, 7], [8, 1, 6]]
             ForEach(rows.indices, id: \.self) { r in
-                HStack(spacing: 8) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     ForEach(rows[r], id: \.self) { p in
                         Button {
                             KyV6.impact(.light)
@@ -1469,13 +1469,13 @@ struct QimenHomeView: View {
         let a11y = "\(name)宫·\(dir)：天盘\(pc.tianStem ?? "无")，地盘\(pc.diStem)，\(pc.star.map { "\($0)星" } ?? "无星")，\(pc.door ?? "无门")，\(pc.god ?? "无神")\(pc.patterns.isEmpty ? "" : "，格局：" + pc.patterns.map { $0.name }.joined(separator: "、"))"
         return AnyView(
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 4) {
+                HStack(spacing: KanyuV6.Metric.spaceXS) {
                     Text("\(name)\(p)".scriptConverted).font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.sub)
                     if isFu { Text("值符".scriptConverted).font(.system(size: 9)).fontWeight(.bold).foregroundStyle(Ky.gold) }
                     if isShi { Text("值使".scriptConverted).font(.system(size: 9)).fontWeight(.bold).foregroundStyle(Ky.cinnabar) }
                 }
                 if showTianPan || showDiPan {
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: KanyuV6.Metric.spaceXS) {
                         if showTianPan {
                             Text(pc.tianStem ?? "—").font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         }
@@ -1493,7 +1493,7 @@ struct QimenHomeView: View {
                 if showGod {
                     Text((pc.god.map { "\($0)神" } ?? "—").scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                 }
-                HStack(spacing: 4) {
+                HStack(spacing: KanyuV6.Metric.spaceXS) {
                     if pc.siHaiKong { Text("空").font(.system(size: 9)).fontWeight(.bold).foregroundStyle(Ky.cinnabar) }
                     if pc.siHaiJiXing { Text("刑").font(.system(size: 9)).fontWeight(.bold).foregroundStyle(Ky.cinnabar) }
                     if pc.siHaiRuMu { Text("墓").font(.system(size: 9)).fontWeight(.bold).foregroundStyle(Ky.cinnabar) }
@@ -1512,7 +1512,7 @@ struct QimenHomeView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8)
+            .padding(KanyuV6.Metric.spaceS)
             .background(isFu ? Ky.gold.opacity(0.14) : (isShi ? Ky.cinnabar.opacity(0.08) : Ky.card))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(isFu ? Ky.gold : (isShi ? Ky.cinnabar : Ky.line.opacity(0.7)), lineWidth: isFu || isShi ? 1.4 : 0.7))
             .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -1579,7 +1579,7 @@ struct QimenHomeView: View {
             Text(rj.receiptText().scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             let rows = [[4, 9, 2], [3, 5, 7], [8, 1, 6]]
             ForEach(rows.indices, id: \.self) { r in
-                HStack(spacing: 8) {
+                HStack(spacing: KanyuV6.Metric.spaceS) {
                     ForEach(rows[r], id: \.self) { p in
                         rijiaCell(rj, palace: p)
                     }
@@ -1598,9 +1598,9 @@ struct QimenHomeView: View {
                 Text((pc.door.map { "\($0)门" } ?? "—").scriptConverted).font(.callout).foregroundStyle(Ky.ink)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8)
+            .padding(KanyuV6.Metric.spaceS)
             .background(Ky.card)
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line.opacity(0.7), lineWidth: 0.7))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line.opacity(0.7), lineWidth: KanyuV6.Metric.hairline))
             .clipShape(RoundedRectangle(cornerRadius: 10))
         )
     }

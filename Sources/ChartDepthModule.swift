@@ -625,7 +625,7 @@ struct ChartDepthWuxingRadar: View {
                 }
                 p.closeSubpath()
             }
-            .stroke(Ky.line, lineWidth: 0.8)
+            .stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline)
             Path { p in
                 for i in 0..<5 {
                     let q = point(i, scale: 0.5)
@@ -733,7 +733,7 @@ struct ChartDepthShishenRadar: View {
                 }
                 p.closeSubpath()
             }
-            .stroke(Ky.line, lineWidth: 0.8)
+            .stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline)
             Path { p in
                 for i in 0..<10 {
                     let q = point(i, scale: 0.5)

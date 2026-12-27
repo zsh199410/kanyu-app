@@ -296,7 +296,7 @@ struct AnnualArchiveView: View {
             Spacer()
             ShareLink(item: e.url) {
                 Image(systemName: "square.and.arrow.up")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Ky.qingdai)
             }
             .buttonStyle(.plain)

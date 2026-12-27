@@ -82,7 +82,7 @@ private struct DayunTimelineSection: View {
     @State private var selectedID: String = ""
     var body: some View {
         let nowYear = Calendar.current.component(.year, from: Date())
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             KySectionTitle(title: "大运时间线", trailing: "喜 ✓ · 忌 × · 平无标")
             KyTimeline(
                 items: chart.dayunGanZhi.indices.map { i in

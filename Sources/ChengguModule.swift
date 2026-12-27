@@ -275,7 +275,7 @@ struct ChengguView: View {
             }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
-        .navigationTitle(person.name.isEmpty ? "称骨" : "称骨 · \(person.name)")
+        .navigationTitle(person.name.isEmpty ? "称骨".scriptConverted : "称骨 · ".scriptConverted + person.name)
         .navigationBarTitleDisplayMode(.inline)
     }
 }

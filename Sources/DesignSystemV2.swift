@@ -157,7 +157,7 @@ struct TimeCapsuleBar: View {
     @Binding var selection: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: KanyuV6.Metric.spaceXS) {
             ForEach(levels.indices, id: \.self) { i in
                 let isEnabled = enabled.indices.contains(i) && enabled[i]
                 let isSelected = selection == i
@@ -174,7 +174,7 @@ struct TimeCapsuleBar: View {
                             Text("待开".scriptConverted).font(.system(size: 8)).foregroundStyle(Ky.sub)
                         }
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.spaceS)
                     .background(isSelected ? Ky.qingdai : Color.clear)
                     .foregroundStyle(isSelected ? Color.white : (isEnabled ? Ky.ink : Ky.sub.opacity(0.6)))
                     .clipShape(Capsule())
@@ -186,10 +186,10 @@ struct TimeCapsuleBar: View {
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
-        .padding(4)
+        .padding(KanyuV6.Metric.spaceXS)
         .background(Ky.elevated)
         .clipShape(Capsule())
-        .overlay(Capsule().stroke(Ky.line.opacity(0.8), lineWidth: 0.7))
+        .overlay(Capsule().stroke(Ky.line.opacity(0.8), lineWidth: KanyuV6.Metric.hairline))
     }
 }
 
@@ -223,7 +223,7 @@ struct EvidenceChainView: View {
             if !links.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(links.indices, id: \.self) { i in
-                        HStack(alignment: .top, spacing: 8) {
+                        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                             Text(links[i].label.scriptConverted)
                                 .font(.system(size: 10.5, weight: .semibold))
                                 .foregroundStyle(links[i].label == "盘面" ? Ky.qingdai : Ky.gold)
@@ -259,7 +259,7 @@ struct EvidenceChainView: View {
         }
     }
     private func fieldRow(_ label: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             Text(label.scriptConverted)
                 .font(.system(size: 10.5, weight: .semibold))
                 .foregroundStyle(Ky.gold)
@@ -310,7 +310,7 @@ struct KySeal: View {
         Text(text.scriptConverted)
             .font(.system(size: 13, design: .serif)).fontWeight(.bold)
             .foregroundStyle(Ky.cinnabar)
-            .padding(.horizontal, 7).padding(.vertical, 4)
+            .padding(.horizontal, 7).padding(.vertical, KanyuV6.Metric.spaceXS)
             .background(Ky.cinnabar.opacity(0.06))
             .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).stroke(Ky.cinnabar, lineWidth: 1.3))
             .rotationEffect(.degrees(-3))

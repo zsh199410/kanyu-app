@@ -478,7 +478,7 @@ struct PersonDetailView: View {
                             }
                         }
                     } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Image(systemName: "arrow.left.arrow.right.circle")
                             Text("换人".scriptConverted)
                         }

@@ -151,7 +151,7 @@ struct PosterEditorView: View {
                 .padding(KanyuV6.Metric.pageInset)
             }
             .background(Ky.bg)
-            .navigationTitle("海报编辑器")
+            .navigationTitle("海报编辑器".scriptConverted)
         .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

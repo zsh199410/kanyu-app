@@ -587,7 +587,7 @@ struct AskView: View {
             }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
-        .navigationTitle("本地智能问答")
+        .navigationTitle("本地智能问答".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {

@@ -1443,7 +1443,7 @@ struct PosterSheetView: View {
             .padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
-        .navigationTitle("命盘海报")
+        .navigationTitle("命盘海报".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: style) { render() }
     }
@@ -1903,7 +1903,7 @@ struct ZiweiPosterSheetView: View {
             .padding(20)
         }
         .background(Ky.bg)
-        .navigationTitle("紫微命盘海报")
+        .navigationTitle("紫微命盘海报".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: style) { render() }
     }
@@ -2235,7 +2235,7 @@ struct HeCanPosterSheetView: View {
             .padding(20)
         }
         .background(Ky.bg)
-        .navigationTitle("合参海报")
+        .navigationTitle("合参海报".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: style) { render() }
     }
