@@ -12,6 +12,7 @@ private struct ProfessionalFactsView: View {
     var ownerID: UUID? = nil
     @State private var query = ""
     @State private var showReceipt = false
+    @FocusState private var searchFocused: Bool
 
     private var visibleFacts: [LocalAIFact] {
         let keyword = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -26,18 +27,21 @@ private struct ProfessionalFactsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
-            DisclosureGroup("计算口径与来源", isExpanded: $showReceipt) {
+            DisclosureGroup("计算口径与来源".scriptConverted, isExpanded: $showReceipt) {
                 Text(receipt).font(.footnote).foregroundStyle(Ky.sub).textSelection(.enabled)
             }.tint(Ky.qingdai).kyCard()
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 HStack {
-                    Text("原生资料").font(.headline)
+                    Text("原生资料".scriptConverted).font(.headline)
                     Spacer()
-                    Text("\(visibleFacts.count)/\(facts.count) 条").font(.caption).foregroundStyle(Ky.sub)
+                    Text("\(visibleFacts.count)/\(facts.count) 条".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                 }
-                TextField("查找资料标题或正文", text: $query)
-                    .textFieldStyle(.roundedBorder).accessibilityIdentifier("professional.fact.search")
-                Text("搜索只影响当前列表，不改变 AI 输入或完整报告。")
+                TextField("查找资料标题或正文".scriptConverted, text: $query)
+                    .focused($searchFocused)
+                    .autocorrectionDisabled()
+                    .kyFormField(focused: searchFocused)
+                    .accessibilityIdentifier("professional.fact.search")
+                Text("搜索只影响当前列表，不改变 AI 输入或完整报告。".scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
             }.kyCard()
             if visibleFacts.isEmpty {
@@ -54,12 +58,12 @@ private struct ProfessionalFactsView: View {
                 reportEvidence: report, reportOwnerID: ownerID)
             NavigationLink {
                 ProfessionalDeepAnalysisView(title: title, receipt: receipt, facts: facts, ownerID: ownerID)
-            } label: { Label("本地 AI 深度解读", systemImage: "brain") }
+            } label: { Label("本地 AI 深度解读".scriptConverted, systemImage: "brain") }
                 .buttonStyle(KanyuV6SecondaryButton())
                 .accessibilityIdentifier("professional.deepAnalysis")
             NavigationLink {
                 LocalEvidenceReportView(title: title, report: report, ownerID: ownerID)
-            } label: { Label("查看并导出完整资料", systemImage: "doc.text") }
+            } label: { Label("查看并导出完整资料".scriptConverted, systemImage: "doc.text") }
                 .buttonStyle(KyPrimaryButton())
                 .accessibilityIdentifier("professional.exportReport")
         }
@@ -159,21 +163,21 @@ struct ProfessionalWorkbenchView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("五大专业工作台").font(KanyuV6.Typography.pageTitle)
-                Text("独立证据模块与原生排盘联动，保留原算法、计算口径及资料来源。")
+                Text("五大专业工作台".scriptConverted).font(KanyuV6.Typography.pageTitle)
+                Text("独立证据模块与原生排盘联动，保留原算法、计算口径及资料来源。".scriptConverted)
                     .font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub).lineSpacing(3)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Text("当前命主").font(.caption).foregroundStyle(Ky.sub)
+                    Text("当前命主".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                     if let person = peopleStore.currentPerson {
-                        Text(person.name.isEmpty ? "未命名命主" : person.name)
+                        Text(person.name.isEmpty ? "未命名命主".scriptConverted : person.name)
                             .font(KanyuV6.Typography.cardTitle)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
-                        Text("尚未选择命主").font(.headline)
+                        Text("尚未选择命主".scriptConverted).font(.headline)
                     }
-                    NavigationLink("选择或管理命主") { PeopleView() }
+                    NavigationLink("选择或管理命主".scriptConverted) { PeopleView() }
                         .buttonStyle(KanyuV6SecondaryButton())
-                    Text("八字和紫微使用当前人物；奇门按事项时间，堪舆按坐向。")
+                    Text("八字和紫微使用当前人物；奇门按事项时间，堪舆按坐向。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
                 let visibleRecent = Self.visibleRecentEntries(
@@ -182,9 +186,9 @@ struct ProfessionalWorkbenchView: View {
                     HStack {
                         KanyuV6SectionHeader(title: "最近使用")
                         Spacer()
-                        Button("清除") { recentRaw = "" }
+                        Button("清除".scriptConverted) { recentRaw = "" }
                             .buttonStyle(KanyuV6GhostButton())
-                            .accessibilityLabel("清除最近使用记录")
+                            .accessibilityLabel("清除最近使用记录".scriptConverted)
                             .accessibilityIdentifier("professional.recent.clear")
                     }
                     ForEach(visibleRecent, id: \.self) { id in
@@ -194,7 +198,7 @@ struct ProfessionalWorkbenchView: View {
                 let hiddenRecent = Self.hiddenRecentCount(
                     recentEntries, hasPerson: peopleStore.currentPerson != nil)
                 if hiddenRecent > 0 {
-                    Text("另有 \(hiddenRecent) 个最近入口当前不显示（未选命主或未知入口），记录未删。")
+                    Text("另有 \(hiddenRecent) 个最近入口当前不显示（未选命主或未知入口），记录未删。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                         .accessibilityIdentifier("professional.recent.hidden")
                 }
@@ -251,7 +255,7 @@ struct ProfessionalWorkbenchView: View {
                     .simultaneousGesture(TapGesture().onEnded { recordUse("perf") })
             }.padding(KanyuV6.Metric.pageInset)
         }.background(Ky.bg)
-        .navigationTitle("专业工作台").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("专业工作台".scriptConverted).navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -326,29 +330,29 @@ private struct ProfessionalNatalView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text(mode == .bazi ? "八字专业证据" : "紫微专业证据").font(KanyuV6.Typography.pageTitle)
+                Text((mode == .bazi ? "八字专业证据" : "紫微专业证据").scriptConverted).font(KanyuV6.Typography.pageTitle)
                 Text(person.name).font(.headline)
                 if mode == .ziwei {
-                    Picker("地支宫位", selection: $focus) {
-                        ForEach(0..<12, id: \.self) { i in Text(String(ZiweiCore.DZ[i]) + "宫").tag(i) }
+                    Picker("地支宫位".scriptConverted, selection: $focus) {
+                        ForEach(0..<12, id: \.self) { i in Text((String(ZiweiCore.DZ[i]) + "宫").scriptConverted).tag(i) }
                     }.onChange(of: focus) { _, _ in facts = []; rules = nil }
-                    Stepper("流年 \(periodYear)", value: $periodYear, in: 1950...2100).accessibilityValue("\(periodYear)年")
+                    Stepper("流年 \(periodYear)".scriptConverted, value: $periodYear, in: 1950...2100).tint(Ky.qingdai).accessibilityValue("\(periodYear)年".scriptConverted)
                         .onChange(of: periodYear) { _, _ in facts = []; rules = nil }
-                    Stepper("农历流月 \(periodMonth)", value: $periodMonth, in: 1...12)
+                    Stepper("农历流月 \(periodMonth)".scriptConverted, value: $periodMonth, in: 1...12).tint(Ky.qingdai)
                         .onChange(of: periodMonth) { _, _ in facts = []; rules = nil }
-                    Text("流年按原引擎年中定干支；流月使用农历月序，不另推闰月。出生前的年份不生成限运资料。")
+                    Text("流年按原引擎年中定干支；流月使用农历月序，不另推闰月。出生前的年份不生成限运资料。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }
-                Button("生成原生证据") { load() }.buttonStyle(KyPrimaryButton())
-                if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
+                Button("生成原生证据".scriptConverted) { load() }.buttonStyle(KyPrimaryButton())
+                if !error.isEmpty { Text(error.scriptConverted).foregroundStyle(Ky.cinnabar) }
                 if current, !facts.isEmpty {
                     ProfessionalFactsView(title: mode == .bazi ? "八字专业证据" : "紫微专业证据",
                         receipt: receipt, facts: facts, ownerID: person.id)
                 } else if !facts.isEmpty {
-                    Text("命主或排盘口径改变，请重新生成。").foregroundStyle(Ky.cinnabar)
+                    Text("命主或排盘口径改变，请重新生成。".scriptConverted).foregroundStyle(Ky.cinnabar)
                 }
             }.padding(KanyuV6.Metric.pageInset)
-        }.background(Ky.bg).navigationTitle("专业证据").navigationBarTitleDisplayMode(.inline)
+        }.background(Ky.bg).scrollDismissesKeyboard(.interactively).navigationTitle("专业证据".scriptConverted).navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -399,20 +403,20 @@ private struct ProfessionalQimenView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("双时局对照").font(KanyuV6.Typography.pageTitle)
+                Text("双时局对照".scriptConverted).font(KanyuV6.Typography.pageTitle)
                 VStack {
-                    Picker("事项取证", selection: $subject) {
-                        ForEach(ProfessionalQimenSubject.allCases) { item in Text(item.rawValue).tag(item) }
+                    Picker("事项取证".scriptConverted, selection: $subject) {
+                        ForEach(ProfessionalQimenSubject.allCases) { item in Text(item.rawValue.scriptConverted).tag(item) }
                     }
-                    DatePicker("事项时间 A", selection: $first)
-                    DatePicker("事项时间 B", selection: $second)
-                    Button("比较两个时局") { calculate() }.buttonStyle(KyPrimaryButton())
+                    DatePicker("事项时间 A".scriptConverted, selection: $first)
+                    DatePicker("事项时间 B".scriptConverted, selection: $second)
+                    Button("比较两个时局".scriptConverted) { calculate() }.buttonStyle(KyPrimaryButton())
                 }.environment(\.timeZone, TimeZone(secondsFromGMT: 28800)!).kyCard()
-                Text("固定同一传统起局口径，仅比较原生字段，不自动选出吉时。").font(.footnote).foregroundStyle(Ky.sub)
-                if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
+                Text("固定同一传统起局口径，仅比较原生字段，不自动选出吉时。".scriptConverted).font(.footnote).foregroundStyle(Ky.sub)
+                if !error.isEmpty { Text(error.scriptConverted).foregroundStyle(Ky.cinnabar) }
                 if !facts.isEmpty { ProfessionalFactsView(title: "奇门双时局资料", receipt: receipt, facts: facts) }
             }.padding(KanyuV6.Metric.pageInset)
-        }.background(Ky.bg).navigationTitle("奇门 Pro")
+        }.background(Ky.bg).scrollDismissesKeyboard(.interactively).navigationTitle("奇门 Pro".scriptConverted)
             .onChange(of: first) { _, _ in facts = []; error = "" }
             .onChange(of: second) { _, _ in facts = []; error = "" }
             .onChange(of: subject) { _, _ in facts = []; error = "" }
@@ -481,44 +485,45 @@ private struct ProfessionalSiteView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("实测与户型联动").font(KanyuV6.Typography.pageTitle)
+                Text("实测与户型联动".scriptConverted).font(KanyuV6.Typography.pageTitle)
                 VStack(alignment: .leading) {
-                    Picker("坐向来源", selection: $source) {
-                        Text("手选").tag(0); Text("罗盘锁定").tag(1); Text("案件测点").tag(2)
-                    }.pickerStyle(.segmented)
+                    Picker("坐向来源".scriptConverted, selection: $source) {
+                        Text("手选".scriptConverted).tag(0); Text("罗盘锁定".scriptConverted).tag(1); Text("案件测点".scriptConverted).tag(2)
+                    }.pickerStyle(.segmented).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: source)
                     if source == 0 {
-                        Picker("手选坐山", selection: $sit) {
+                        Picker("手选坐山".scriptConverted, selection: $sit) {
                             ForEach(0..<24, id: \.self) { i in Text(CompassMath.mountains[i]).tag(i) }
                         }
                     } else if source == 1 {
-                        NavigationLink("打开实测罗盘并锁定") { CompassStandaloneView() }.buttonStyle(.bordered)
+                        NavigationLink("打开实测罗盘并锁定".scriptConverted) { CompassStandaloneView() }.buttonStyle(.bordered)
                     } else {
-                        Picker("案件", selection: $caseID) {
-                            Text("请选择").tag(UUID?.none)
+                        Picker("案件".scriptConverted, selection: $caseID) {
+                            Text("请选择".scriptConverted).tag(UUID?.none)
                             ForEach(store.cases) { c in Text(c.surveyCase.name).tag(Optional(c.id)) }
                         }
-                        Text("只读取所选案件最后一条大门外朝内记录，不修改案件。").font(.caption)
+                        Text("只读取所选案件最后一条大门外朝内记录，不修改案件。".scriptConverted).font(.caption)
                     }
                     if let o = orientation {
                         Text(o.receipt).font(.caption).foregroundStyle(Ky.sub)
-                        Text("坐向：" + o.sit + "山" + o.face + "向")
+                        Text(("坐向：" + o.sit + "山" + o.face + "向").scriptConverted)
                     }
-                    Stepper("元运 \(period)", value: $period, in: 1...9)
-                    Stepper("流年 \(year)", value: $year, in: 2000...2050).accessibilityValue("\(year)年")
-                    Button("生成四层飞星及八宅") { calculate() }.buttonStyle(KyPrimaryButton())
+                    Stepper("元运 \(period)".scriptConverted, value: $period, in: 1...9).tint(Ky.qingdai)
+                    Stepper("流年 \(year)".scriptConverted, value: $year, in: 2000...2050).tint(Ky.qingdai).accessibilityValue("\(year)年".scriptConverted)
+                    Button("生成四层飞星及八宅".scriptConverted) { calculate() }.buttonStyle(KyPrimaryButton())
                 }.kyCard()
-                if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
+                if !error.isEmpty { Text(error.scriptConverted).foregroundStyle(Ky.cinnabar) }
                 if let o = generated, o == orientation, !facts.isEmpty {
                     NavigationLink {
                         FloorPlanOverlayView(professionalOrientation: o)
-                    } label: { Label("导入户型并使用本次坐向", systemImage: "square.grid.3x3") }
+                    } label: { Label("导入户型并使用本次坐向".scriptConverted, systemImage: "square.grid.3x3") }
                         .buttonStyle(.bordered)
                     ProfessionalFactsView(title: "堪舆四层飞星资料", receipt: o.fullReceipt, facts: facts)
                 } else if generated != nil {
-                    Text("坐向、元运或来源已改变，请重新生成。").foregroundStyle(Ky.cinnabar)
+                    Text("坐向、元运或来源已改变，请重新生成。".scriptConverted).foregroundStyle(Ky.cinnabar)
                 }
             }.padding(KanyuV6.Metric.pageInset)
-        }.background(Ky.bg).navigationTitle("堪舆 Pro")
+        }.background(Ky.bg).scrollDismissesKeyboard(.interactively).navigationTitle("堪舆 Pro".scriptConverted)
     }
 }
 
@@ -569,21 +574,21 @@ struct ProfessionalDateComparisonView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("择吉候选对照").font(KanyuV6.Typography.pageTitle)
-                Text("事项：" + context.snapshot.event + " · 选 2–4 项 · 保留原筛选结果")
+                Text("择吉候选对照".scriptConverted).font(KanyuV6.Typography.pageTitle)
+                Text(("事项：" + context.snapshot.event + " · 选 2–4 项 · 保留原筛选结果").scriptConverted)
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if !valid {
-                    Text("命主、日期或口径改变，请返回择吉重新筛选。").foregroundStyle(Ky.cinnabar)
+                    Text("命主、日期或口径改变，请返回择吉重新筛选。".scriptConverted).foregroundStyle(Ky.cinnabar)
                 } else {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                        Toggle("仅周末", isOn: $weekend)
-                        Toggle("仅原生专属标记", isOn: $special).disabled(context.person == nil)
-                        Toggle("排除同时列入忌的主事项", isOn: $avoidJi)
-                        Picker("兼办事项（同日宜且不忌）", selection: $secondary) {
-                            Text("不限").tag("")
-                            ForEach(["嫁娶","纳采","开市","入宅","移徙","安葬","动土","出行","祈福","修造","立券","交易"].filter { $0 != context.snapshot.event }, id: \.self) { Text($0).tag($0) }
+                        Toggle("仅周末".scriptConverted, isOn: $weekend).tint(Ky.qingdai)
+                        Toggle("仅原生专属标记".scriptConverted, isOn: $special).tint(Ky.qingdai).disabled(context.person == nil)
+                        Toggle("排除同时列入忌的主事项".scriptConverted, isOn: $avoidJi).tint(Ky.qingdai)
+                        Picker("兼办事项（同日宜且不忌）".scriptConverted, selection: $secondary) {
+                            Text("不限".scriptConverted).tag("")
+                            ForEach(["嫁娶","纳采","开市","入宅","移徙","安葬","动土","出行","祈福","修造","立券","交易"].filter { $0 != context.snapshot.event }, id: \.self) { Text($0.scriptConverted).tag($0) }
                         }
-                        Text("符合条件 \(filtered.count) / 原候选 \(context.snapshot.candidates.count)").font(.caption)
+                        Text("符合条件 \(filtered.count) / 原候选 \(context.snapshot.candidates.count)".scriptConverted).font(.caption)
                     }.kyCard()
                     ForEach(filtered, id: \.id) { candidate in
                         Button {
@@ -594,7 +599,7 @@ struct ProfessionalDateComparisonView: View {
                                 Image(systemName: ids.contains(candidate.id) ? "checkmark.circle.fill" : "circle")
                                 Text(candidate.id)
                                 Spacer()
-                                if candidate.nativeSpecial { Text("原生专属标记").font(.caption) }
+                                if candidate.nativeSpecial { Text("原生专属标记".scriptConverted).font(.caption) }
                             }.frame(minHeight: 44)
                         }.buttonStyle(KyPressButtonStyle()).disabled(ids.count == 4 && !ids.contains(candidate.id)).kyCard()
                     }
@@ -618,7 +623,7 @@ struct ProfessionalDateComparisonView: View {
                     }
                 }
             }.padding(KanyuV6.Metric.pageInset)
-        }.background(Ky.bg).navigationTitle("择吉 Pro")
+        }.background(Ky.bg).scrollDismissesKeyboard(.interactively).navigationTitle("择吉 Pro".scriptConverted)
             .onChange(of: weekend) { _, _ in ids = [] }
             .onChange(of: special) { _, _ in ids = [] }
             .onChange(of: avoidJi) { _, _ in ids = [] }

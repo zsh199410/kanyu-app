@@ -378,11 +378,14 @@ typealias KyGhostButton = KanyuV6GhostButton
 /// 替代 .plain 的无反馈点按（导航行、工具行、筛选胶囊）。
 struct KyPressButtonStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed
                          ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)
-            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
+            .opacity(enabled
+                     ? (configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
+                     : KanyuV6.Metric.disabledOpacity)
             .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
                        value: configuration.isPressed)
     }

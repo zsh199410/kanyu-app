@@ -1210,6 +1210,11 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("四柱：年柱 \(ch.pillars[0])，月柱 \(ch.pillars[1])，日柱 \(ch.pillars[2])，时柱 \(ch.pillars[3])，日主 \(ch.rizhu)")
+        .accessibilityHint("长按柱位查看详情".scriptConverted)
+        .accessibilityAction(named: "查看年柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 0; showDetail = true }
+        .accessibilityAction(named: "查看月柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 1; showDetail = true }
+        .accessibilityAction(named: "查看日柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 2; showDetail = true }
+        .accessibilityAction(named: "查看时柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 3; showDetail = true }
     }
 
     // MARK: - 四大深度模块 2×2 导航矩阵（解盘30条 / 逐年四查 / 1-88岁规划 / 命盘海报）

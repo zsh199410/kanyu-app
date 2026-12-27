@@ -28,10 +28,10 @@ struct ProfessionalNavigationCard: View {
                             .allowsHitTesting(false))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                Text(title).font(KanyuV6.Typography.cardTitle)
+                Text(title.scriptConverted).font(KanyuV6.Typography.cardTitle)
                     .foregroundStyle(Ky.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(subtitle).font(KanyuV6.Typography.rowDetail)
+                Text(subtitle.scriptConverted).font(KanyuV6.Typography.rowDetail)
                     .foregroundStyle(Ky.sub).lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }

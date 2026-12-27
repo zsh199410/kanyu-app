@@ -806,11 +806,11 @@ struct ChartDepthShishenRadar: View {
                     .frame(width: KanyuV6.Metric.radarVertexCompact, height: KanyuV6.Metric.radarVertexCompact)
                     .background(selected == name ? Ky.qingdai : Ky.qingdai.opacity(n > 0 ? 0.14 : 0.05))
                     .clipShape(Circle())
-                    .opacity(n > 0 ? 1 : 0.55)
+                    .opacity(n > 0 ? 1 : KanyuV6.Metric.disabledOpacity)
                 }
                 .buttonStyle(.plain)
                 .position(point(i, scale: 1.22))
-                .accessibilityLabel("\(name)共 \(n) 处，点按定位")
+                .accessibilityLabel(n > 0 ? "\(name)共 \(n) 处，点按定位" : "\(name)共 0 处，无可定位")
                 .accessibilityAddTraits(selected == name ? .isSelected : [])
                 .disabled(n == 0)
             }

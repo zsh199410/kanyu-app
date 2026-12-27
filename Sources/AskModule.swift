@@ -543,6 +543,8 @@ struct AskView: View {
                     .submitLabel(.done)
                     .kyFormField(focused: fieldFocused)
                     .disabled(controller.busy)
+                Text("问题须为 2–200 字，未选命主时不可提交。".scriptConverted)
+                    .font(.caption).foregroundStyle(Ky.sub)
                 HStack {
                     Button {
                         if useQwen {
@@ -561,7 +563,7 @@ struct AskView: View {
                 }
                 if controller.busy { KyLoadingState(title: "正在处理本机盘面…") }
                 if !controller.notice.isEmpty {
-                    Text(controller.notice)
+                    Text(controller.notice.scriptConverted)
                         .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
                         .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         .fixedSize(horizontal: false, vertical: true)

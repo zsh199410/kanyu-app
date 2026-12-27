@@ -1188,10 +1188,10 @@ struct PalmPosterSheetView: View {
             LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 if let renderError {
                     VStack(spacing: KanyuV6.Metric.rowGap) {
-                        Label(renderError, systemImage: "exclamationmark.triangle")
+                        Label(renderError.scriptConverted, systemImage: "exclamationmark.triangle")
                             .foregroundStyle(Ky.cinnabar)
                             .multilineTextAlignment(.center)
-                        Button("重新生成海报") { render() }
+                        Button("重新生成海报".scriptConverted) { render() }
                             .buttonStyle(KyPrimaryButton())
                     }
                     .accessibilityElement(children: .contain)

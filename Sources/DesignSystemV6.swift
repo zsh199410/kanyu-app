@@ -103,6 +103,10 @@ enum KanyuV6 {
         static let sectionTickWidth: CGFloat = 4
         static let sectionTickHeight: CGFloat = 18
         static let pressedOpacity: Double = 0.92
+        // 699 UI: disabled dimming named once — radar vertex
+        // was bare 0.55 at zero count; press rows had no
+        // disabled state at all (date candidates at cap).
+        static let disabledOpacity: Double = 0.55
         static let cardShadowOpacityLight: Double = 0.07
         static let cardShadowOpacityDark: Double = 0.32
         static let contactShadowRadius: CGFloat = 2
@@ -503,7 +507,7 @@ struct KanyuV6SectionHeader: View {
                 .frame(width: KanyuV6.Metric.sectionTickWidth,
                        height: KanyuV6.Metric.sectionTickHeight)
                 .accessibilityHidden(true)
-            Text(title).font(KanyuV6.Typography.sectionTitle)
+            Text(title.scriptConverted).font(KanyuV6.Typography.sectionTitle)
                 .foregroundStyle(theme.foreground)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -512,7 +516,7 @@ struct KanyuV6SectionHeader: View {
                 .frame(height: KanyuV6.Metric.hairline)
                 .accessibilityHidden(true)
             if let trailing {
-                Text(trailing).font(KanyuV6.Typography.caption)
+                Text(trailing.scriptConverted).font(KanyuV6.Typography.caption)
                     .foregroundStyle(theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -548,10 +552,10 @@ struct KanyuV6EmptyState: View {
                         .allowsHitTesting(false)
                 }
                 .accessibilityHidden(true)
-            Text(title).font(KanyuV6.Typography.rowTitle)
+            Text(title.scriptConverted).font(KanyuV6.Typography.rowTitle)
                 .foregroundStyle(theme.foreground)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(message).font(KanyuV6.Typography.rowDetail)
+            Text(message.scriptConverted).font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(theme.secondary)
                 .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
