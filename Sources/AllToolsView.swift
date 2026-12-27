@@ -502,6 +502,7 @@ struct AllToolsView: View {
             Image(systemName: item.icon)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(item.color)
+                .accessibilityHidden(true)
             Text(item.title.scriptConverted)
                 .font(.subheadline)
                 .fontWeight(.semibold)
@@ -541,8 +542,9 @@ struct AllToolsView: View {
     private func rowLabel(_ item: ToolItem) -> some View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: item.icon)
-                .font(.body.weight(.semibold))
+                .font(KanyuV6.Typography.iconTileGlyph)
                 .foregroundStyle(item.color)
+                .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(item.color.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))

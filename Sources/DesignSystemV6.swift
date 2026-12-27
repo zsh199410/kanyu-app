@@ -168,6 +168,16 @@ enum KanyuV6 {
         static let toolbarGroupGap: CGFloat = 14
         static let badgeFillOpacity: Double = 0.13
         static let badgeStrokeOpacity: Double = 0.42
+        // 694 UI: icon/symbol metrics named once — tile glyph
+        // was bare 16 semibold in seven rows (share keeps its
+        // own name), compact tile bare 34, lead column bare 28,
+        // icon+text gaps bare 6/3, hub row gap bare 10.
+        static let iconGlyphSize: CGFloat = 16
+        static let iconTileCompact: CGFloat = 34
+        static let iconLeadWidth: CGFloat = 28
+        static let iconTextGap: CGFloat = 6
+        static let iconTextGapTight: CGFloat = 3
+        static let iconRowGap: CGFloat = 10
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3
@@ -217,6 +227,13 @@ enum KanyuV6 {
         // 692 UI: date/time footnote (shichen drawer and qimen
         // time notes) named once (was bare .caption2).
         static let dateNote = Font.caption2
+        // 694 UI: icon/symbol type named once — tile glyph
+        // body semibold, empty-state icon title2 medium,
+        // nav-disc chevron caption semibold (discs were
+        // caption regular / body default across three pages).
+        static let iconTileGlyph = Font.body.weight(.semibold)
+        static let emptyStateIcon = Font.title2.weight(.medium)
+        static let navChevron = Font.caption.weight(.semibold)
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)
@@ -482,7 +499,7 @@ struct KanyuV6EmptyState: View {
         let theme = KanyuV6.Theme.resolved(scheme)
         VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: symbol)
-                .font(.title2.weight(.medium))
+                .font(KanyuV6.Typography.emptyStateIcon)
                 .foregroundStyle(theme.action)
                 .frame(width: KanyuV6.Metric.iconTile,
                        height: KanyuV6.Metric.iconTile)

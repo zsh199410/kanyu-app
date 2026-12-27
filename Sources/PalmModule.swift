@@ -16,8 +16,8 @@ struct PalmHomeView: View {
             Section {
                 PersonQuickBar(store: PeopleStore.shared) { p in quickPerson = p }
                 if let q = quickPerson {
-                    HStack(spacing: 6) {
-                        Image(systemName: "person.fill").foregroundStyle(Ky.qingdai)
+                    HStack(spacing: KanyuV6.Metric.iconTextGap) {
+                        Image(systemName: "person.fill").foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                         Text("当前命主：".scriptConverted + (q.name.isEmpty ? "未命名" : q.name) + "（测量记录按此人归档）".scriptConverted).font(.caption).foregroundStyle(Ky.ink)
                     }
                 }

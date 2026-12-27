@@ -298,8 +298,9 @@ struct ReportCenterView: View {
     private func annualEntryRow(icon: String, title: String, subtitle: String) -> some View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                 .foregroundStyle(Ky.qingdai)
+                .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
@@ -325,8 +326,9 @@ struct ReportCenterView: View {
     private func historyRow(_ e: ReportHistoryEntry) -> some View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: e.icon)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                 .foregroundStyle(Ky.qingdai)
+                .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))

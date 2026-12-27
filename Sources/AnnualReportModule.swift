@@ -273,8 +273,9 @@ struct AnnualArchiveView: View {
     private func archiveRow(_ e: AnnualArchiveEntry) -> some View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: "calendar.badge.clock")
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                 .foregroundStyle(Ky.qingdai)
+                .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.qingdai.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))

@@ -141,7 +141,8 @@ struct LearningCenterView: View {
                         NavigationLink { ToolHelpView(item: item) } label: {
                             HStack(spacing: KanyuV6.Metric.rowGap) {
                                 Image(systemName: item.icon).font(.title3)
-                                    .foregroundStyle(Ky.qingdai).frame(width: 28)
+                                    .foregroundStyle(Ky.qingdai).accessibilityHidden(true)
+                                    .frame(width: KanyuV6.Metric.iconLeadWidth)
                                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                     Text(item.title.scriptConverted).font(.headline)
                                     Text(item.desc.scriptConverted).font(.subheadline)

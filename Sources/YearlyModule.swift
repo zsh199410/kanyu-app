@@ -159,7 +159,7 @@ struct YearByYearView: View {
                         withAnimation(reduceMotion ? nil : KyMotion.toggle) { onlyKeyYears.toggle() }
                     } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
-                            Image(systemName: onlyKeyYears ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                            Image(systemName: onlyKeyYears ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle").accessibilityHidden(true)
                             Text(onlyKeyYears ? "仅看关键年".scriptConverted : "全部年份".scriptConverted)
                         }
                         .font(.caption).fontWeight(.semibold)

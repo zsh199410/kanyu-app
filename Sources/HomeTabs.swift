@@ -85,11 +85,11 @@ struct MonthCalendarTabView: View {
                     Divider().overlay(Ky.line)
                     NavigationLink { AlmanacView(initialDate: date) } label: {
                         HStack {
-                            Image(systemName: "book.pages.fill").foregroundStyle(Ky.qingdai)
+                            Image(systemName: "book.pages.fill").foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                             Text("查看当日完整黄历（二十八宿 · 吉神 · 十二时辰）".scriptConverted)
                                 .font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.qingdai)
                             Spacer()
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ky.qingdai)
+                            Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                         }
                         .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
@@ -263,7 +263,7 @@ struct ZejiView: View {
 
                 if cachedMatches.isEmpty {
                     VStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
+                        Image(systemName: "calendar.badge.exclamationmark").font(KanyuV6.Typography.emptyStateIcon).foregroundStyle(Ky.cinnabar).accessibilityHidden(true)
                             .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                             .background(Ky.elevated,
                                         in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,
@@ -451,6 +451,7 @@ struct CompareView: View {
                                 HStack(spacing: KanyuV6.Metric.spaceS) {
                                     Image(systemName: isSel ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(isSel ? Ky.qingdai : Ky.sub)
+                                        .accessibilityHidden(true)
                                     Text(p.name.isEmpty ? "未命名" : p.name)
                                         .font(.subheadline).fontWeight(isSel ? .semibold : .regular).foregroundStyle(Ky.ink)
                                         .lineLimit(1)
@@ -462,6 +463,7 @@ struct CompareView: View {
                                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(isSel ? Ky.qingdai : Ky.line, lineWidth: isSel ? 1.2 : KanyuV6.Metric.hairline))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                             }.buttonStyle(.plain)
+                            .accessibilityAddTraits(isSel ? .isSelected : [])
                         }
                     }
 
@@ -472,7 +474,7 @@ struct CompareView: View {
                         let sameDay = Set(charts.map { $0.dayPillar }).count == 1
                         if sameRizhu || sameDay {
                             HStack(spacing: KanyuV6.Metric.spaceS) {
-                                Image(systemName: "sparkle").foregroundStyle(Ky.gold)
+                                Image(systemName: "sparkle").foregroundStyle(Ky.gold).accessibilityHidden(true)
                                 Text("共性发现：\(sameRizhu ? "日主皆为 \(charts[0].rizhu)" : "")\(sameRizhu && sameDay ? "；" : "")\(sameDay ? "日柱皆为 \(charts[0].dayPillar)" : "")")
                                     .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                             }.kyCard()
@@ -510,7 +512,7 @@ struct CompareView: View {
                         }
                         NavigationLink { SynastryView() } label: {
                             HStack {
-                                Image(systemName: "heart.circle.fill").foregroundStyle(Ky.cinnabar)
+                                Image(systemName: "heart.circle.fill").foregroundStyle(Ky.cinnabar).accessibilityHidden(true)
                                 Text("如需深入合参两人喜用互补与配偶宫关系，点此进入「合盘合婚」".scriptConverted)
                                     .font(.caption).fontWeight(.medium).foregroundStyle(Ky.qingdai)
                                 Spacer()
@@ -542,13 +544,13 @@ struct YunQiPageView: View {
                     Text("推算年份").font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
                     Spacer()
                     Button { year = max(1901, year - 1) } label: {
-                        Image(systemName: "chevron.left").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())
+                        Image(systemName: "chevron.left").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                             .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                             .contentShape(Rectangle())
                     }.accessibilityLabel("上一年")
                     Text("\(String(year)) 年").font(KyV2.tabular(16, weight: .bold)).frame(minWidth: 80, alignment: .center)
                     Button { year = min(2099, year + 1) } label: {
-                        Image(systemName: "chevron.right").frame(width: 30, height: 30).background(Ky.elevated).clipShape(Circle())
+                        Image(systemName: "chevron.right").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                             .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                             .contentShape(Rectangle())
                     }.accessibilityLabel("下一年")
@@ -808,7 +810,7 @@ struct MyView: View {
             dest()
         } label: {
             HStack(spacing: KanyuV6.Metric.rowGap) {
-                Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)
+                Image(systemName: icon).font(KanyuV6.Typography.iconTileGlyph).foregroundStyle(color).accessibilityHidden(true)
                     .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).background(color.opacity(0.13))
                     .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)

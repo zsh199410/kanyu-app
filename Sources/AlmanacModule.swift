@@ -132,7 +132,7 @@ struct AlmanacView: View {
                     let liuHe: [String: String] = ["子": "丑", "丑": "子", "寅": "亥", "亥": "寅", "卯": "戌", "戌": "卯", "辰": "酉", "酉": "辰", "巳": "申", "申": "巳", "午": "未", "未": "午"]
                     let verdict = clash[zdb] == yb ? "相冲 · 当日避大事" : (liuHe[zdb] == yb ? "六合 · 吉" : "无刑冲")
                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "person.fill").foregroundStyle(Ky.qingdai)
+                        Image(systemName: "person.fill").foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                         Text("命主 \(zp.name.isEmpty ? "未命名" : zp.name)日支 \(zdb)：今日日支 \(yb)——\(verdict.scriptConverted)").font(.caption).foregroundStyle(Ky.ink)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -174,8 +174,8 @@ struct AlmanacView: View {
                     HStack {
                         KySectionTitle(title: "当日宜忌", trailing: "历书通参")
                         NavigationLink { ZejiView() } label: {
-                            HStack(spacing: 3) {
-                                Image(systemName: "sparkles")
+                            HStack(spacing: KanyuV6.Metric.iconTextGapTight) {
+                                Image(systemName: "sparkles").accessibilityHidden(true)
                                 Text("近30天择吉 ›".scriptConverted)
                             }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         }
@@ -321,14 +321,14 @@ struct AlmanacCalendarCard: View {
                 .background(Ky.qingdai.opacity(KanyuV6.Metric.dateChipOpacity)).foregroundStyle(Ky.qingdai).clipShape(Capsule())
 
                 Button { stepMonth(-1) } label: {
-                    Image(systemName: "chevron.left").font(.caption).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
+                    Image(systemName: "chevron.left").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                         .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
                 }.accessibilityLabel("上个月".scriptConverted)
                 Text("\(String(safeYear))年\(safeMonth)月")
                     .font(KyV2.tabular(14, weight: .bold)).frame(minWidth: 88, alignment: .center)
                 Button { stepMonth(1) } label: {
-                    Image(systemName: "chevron.right").font(.caption).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
+                    Image(systemName: "chevron.right").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                         .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
                 }.accessibilityLabel("下个月".scriptConverted)

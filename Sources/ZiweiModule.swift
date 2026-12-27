@@ -252,8 +252,9 @@ struct ZiweiHomeView: View {
                     NavigationLink { ZiweiPosterSheetView(chart: ch, name: name) } label: {
                         HStack(spacing: KanyuV6.Metric.rowGap) {
                             Image(systemName: "photo.artframe")
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                                 .foregroundStyle(Ky.gold)
+                                .accessibilityHidden(true)
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.gold.opacity(0.13))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
@@ -273,7 +274,7 @@ struct ZiweiHomeView: View {
                 }
                 NavigationLink { CaliberSettingsView() } label: {
                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "slider.horizontal.3")
+                        Image(systemName: "slider.horizontal.3").accessibilityHidden(true)
                         Text("排盘口径设置（三合派安星 · 晚子时/闰月口径 · 14例金标准对拍）".scriptConverted).font(.caption)
                         Spacer()
                         Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
@@ -311,7 +312,7 @@ struct ZiweiHomeView: View {
                 withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = false }
             } label: {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
-                    Image(systemName: "slider.horizontal.below.rectangle")
+                    Image(systemName: "slider.horizontal.below.rectangle").accessibilityHidden(true)
                     Text("改生辰".scriptConverted)
                 }
                 .font(.caption).fontWeight(.semibold)
@@ -368,7 +369,7 @@ struct ZiweiHomeView: View {
             }
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
-                    Image(systemName: "person.text.rectangle").foregroundStyle(Ky.sub)
+                    Image(systemName: "person.text.rectangle").foregroundStyle(Ky.sub).accessibilityHidden(true)
                     TextField("命主姓名（可留空）", text: $name)
                         .font(.subheadline)
                         .submitLabel(.done)
@@ -396,7 +397,7 @@ struct ZiweiHomeView: View {
             }.buttonStyle(KyPrimaryButton())
             if isStale {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
-                    Image(systemName: "arrow.clockwise.circle.fill")
+                    Image(systemName: "arrow.clockwise.circle.fill").accessibilityHidden(true)
                     Text("生辰输入已改动，请点「立即排紫微盘」刷新盘面。".scriptConverted)
                 }
                 .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.cinnabar)
@@ -1137,12 +1138,12 @@ struct ZiweiYearView: View {
             HStack {
                 KySectionTitle(title: "流年与小限推演", trailing: "\(year) \(yStem)\(ZiweiCore.DZ[yBranch])年")
                 Button { year = max(1950, year - 1) } label: {
-                    Image(systemName: "chevron.left").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())
+                    Image(systemName: "chevron.left").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                         .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
                 }.accessibilityLabel("上一年")
                 Button { year = min(2100, year + 1) } label: {
-                    Image(systemName: "chevron.right").frame(width: 26, height: 26).background(Ky.elevated).clipShape(Circle())
+                    Image(systemName: "chevron.right").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                         .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
                 }.accessibilityLabel("下一年")

@@ -574,7 +574,7 @@ struct ChartDepthView: View {
             locateConclusion(item)
         } label: {
             HStack(spacing: KanyuV6.Metric.spaceS) {
-                Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai)
+                Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                 Text(item.title.scriptConverted)
                     .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)
                     .lineLimit(1).minimumScaleFactor(0.85)

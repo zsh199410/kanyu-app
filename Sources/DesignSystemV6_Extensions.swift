@@ -75,7 +75,7 @@ struct KyProfileHeader: View {
                                                        lineWidth: KanyuV6.Metric.hairline))
                     if activePersonName.isEmpty {
                         Image(systemName: "person.crop.circle")
-                            .font(.body.weight(.semibold))
+                            .font(KanyuV6.Typography.iconTileGlyph)
                             .foregroundStyle(Ky.qingdai)
                     } else {
                         Text(String(activePersonName.prefix(1)))
@@ -155,7 +155,7 @@ struct KyPersonSwitcher: View {
                             onSwitchPerson()
                         } label: {
                             Image(systemName: "arrow.left.arrow.right")
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                                 .foregroundStyle(Ky.qingdai)
                                 .frame(width: KyV6.minTapTarget, height: KyV6.minTapTarget)
                                 .background(Ky.elevated)
@@ -190,6 +190,7 @@ struct KyPersonSwitcher: View {
                     Image(systemName: "person.badge.plus")
                         .font(.title3.weight(.medium))
                         .foregroundStyle(Ky.qingdai)
+                        .accessibilityHidden(true)
                         .frame(width: 48, height: 48)
                         .background(Ky.elevated)
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
@@ -245,7 +246,7 @@ struct KyHomeSection<Content: View>: View {
                     Button(action: action) {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Text(trailing)
-                            Image(systemName: "chevron.right")
+                            Image(systemName: "chevron.right").accessibilityHidden(true)
                         }
                         .font(KanyuV6.Typography.caption.weight(.medium))
                         .foregroundStyle(Ky.qingdai)
@@ -516,7 +517,7 @@ struct KyEmptyState: View {
     var body: some View {
         VStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: icon)
-                .font(.title2.weight(.medium))
+                .font(KanyuV6.Typography.emptyStateIcon)
                 .foregroundStyle(Ky.gold)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(Ky.elevated,
@@ -596,8 +597,9 @@ struct KySettingsRow: View {
     private var rowBody: some View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             Image(systemName: icon)
-                .font(.body.weight(.semibold))
+                .font(KanyuV6.Typography.iconTileGlyph)
                 .foregroundStyle(tint)
+                .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                 .background(tint.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))

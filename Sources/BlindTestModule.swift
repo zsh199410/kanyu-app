@@ -297,6 +297,7 @@ struct BlindTestView: View {
                             if answers[q.question_id] == opt.letter {
                                 Image(systemName: "checkmark.circle.fill")
                                     .foregroundStyle(Ky.qingdai)
+                                    .accessibilityHidden(true)
                             }
                         }
                         .padding(KanyuV6.Metric.rowGap)
@@ -305,6 +306,7 @@ struct BlindTestView: View {
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(borderColor(q, opt), lineWidth: 1))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(answers[q.question_id] == opt.letter ? .isSelected : [])
                 }
             }
             .padding(KanyuV6.Metric.cardInset)

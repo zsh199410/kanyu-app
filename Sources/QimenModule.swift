@@ -1361,6 +1361,7 @@ struct QimenHomeView: View {
             HStack(spacing: KanyuV6.Metric.spaceXS) {
                 Image(systemName: isOn.wrappedValue ? "checkmark.circle.fill" : "circle")
                     .font(.caption)
+                    .accessibilityHidden(true)
                 Text(title.scriptConverted)
                     .font(.caption)
             }

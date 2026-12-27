@@ -159,6 +159,7 @@ struct LuckyGuideView: View {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "star.fill")
                         .font(.caption).foregroundStyle(Ky.gold)
+                        .accessibilityHidden(true)
                     Text(section.title.scriptConverted)
                         .font(.callout).foregroundStyle(Ky.ink)
                     Spacer()
@@ -352,7 +353,8 @@ struct LuckyGuideView: View {
                         Text("打开配饰库".scriptConverted)
                             .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         Image(systemName: "chevron.right")
-                            .font(.caption).foregroundStyle(Ky.qingdai)
+                            .font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.qingdai)
+                            .accessibilityHidden(true)
                     }
                 }
                 .buttonStyle(.plain)

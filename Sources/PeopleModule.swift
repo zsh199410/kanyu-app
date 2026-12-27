@@ -409,6 +409,7 @@ struct PersonDetailView: View {
                     HStack {
                         Image(systemName: "sparkles")
                             .foregroundStyle(Ky.gold)
+                            .accessibilityHidden(true)
                         Text("查看星命合参（东西双模本命盘） ›".scriptConverted)
                             .font(.system(size: 12.5, weight: .semibold))
                             .foregroundStyle(Ky.ink)
@@ -431,6 +432,7 @@ struct PersonDetailView: View {
                     HStack {
                         Image(systemName: "doc.text.fill")
                             .foregroundStyle(Ky.qingdai)
+                            .accessibilityHidden(true)
                         Text("我的命书／报告中心 ›".scriptConverted)
                             .font(.system(size: 12.5, weight: .semibold))
                             .foregroundStyle(Ky.ink)
@@ -485,13 +487,14 @@ struct PersonDetailView: View {
                             } label: {
                                 HStack {
                                     Text("\(candidate.name)（\(candidate.gender == "M" ? "男" : "女")）")
-                                    if candidate.id == p.id { Image(systemName: "checkmark").foregroundStyle(Ky.qingdai) }
+                                        .accessibilityAddTraits(candidate.id == p.id ? .isSelected : [])
+                                    if candidate.id == p.id { Image(systemName: "checkmark").foregroundStyle(Ky.qingdai).accessibilityHidden(true) }
                                 }
                             }
                         }
                     } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
-                            Image(systemName: "arrow.left.arrow.right.circle")
+                            Image(systemName: "arrow.left.arrow.right.circle").accessibilityHidden(true)
                             Text("换人".scriptConverted)
                         }
                         .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
@@ -507,7 +510,7 @@ struct PersonDetailView: View {
             if let url = pdfURL {
                 ShareLink(item: url) {
                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "doc.richtext.fill").foregroundStyle(Ky.cinnabar)
+                        Image(systemName: "doc.richtext.fill").foregroundStyle(Ky.cinnabar).accessibilityHidden(true)
                         Text("分享命书文件".scriptConverted).font(.caption).fontWeight(.semibold)
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
@@ -530,7 +533,7 @@ struct PersonDetailView: View {
                         if generatingPDF {
                             ProgressView().controlSize(.small).tint(Ky.qingdai)
                         } else {
-                            Image(systemName: "doc.badge.gearshape").foregroundStyle(Ky.qingdai)
+                            Image(systemName: "doc.badge.gearshape").foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                         }
                         Text(generatingPDF ? "生成文件中…".scriptConverted : "生成命书文件".scriptConverted).font(.caption).fontWeight(.semibold)
                     }
@@ -542,7 +545,7 @@ struct PersonDetailView: View {
 
             ShareLink(item: aiPrompt(person: p, chart: ch, ziwei: zw)) {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
-                    Image(systemName: "sparkles").foregroundStyle(Ky.gold)
+                    Image(systemName: "sparkles").foregroundStyle(Ky.gold).accessibilityHidden(true)
                     Text("导出 AI 解读提示词".scriptConverted).font(.caption).fontWeight(.semibold)
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)

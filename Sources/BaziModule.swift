@@ -502,8 +502,9 @@ struct BaziHomeView: View {
                     } label: {
                         HStack(spacing: KanyuV6.Metric.rowGap) {
                             Image(systemName: "photo.artframe")
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                                 .foregroundStyle(Ky.gold)
+                                .accessibilityHidden(true)
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.gold.opacity(0.13))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
@@ -524,7 +525,7 @@ struct BaziHomeView: View {
                 HStack(spacing: KanyuV6.Metric.rowGap) {
                     NavigationLink { GanZhiLookupView() } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
-                            Image(systemName: "magnifyingglass.circle.fill")
+                            Image(systemName: "magnifyingglass.circle.fill").accessibilityHidden(true)
                             Text("已知四柱？干支反查出生日期 ›".scriptConverted)
                         }
                         .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
@@ -532,7 +533,7 @@ struct BaziHomeView: View {
                     Spacer()
                     NavigationLink { CaliberSettingsView() } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
-                            Image(systemName: "slider.horizontal.3")
+                            Image(systemName: "slider.horizontal.3").accessibilityHidden(true)
                             Text("口径设置 ›".scriptConverted)
                         }
                         .font(.caption).foregroundStyle(Ky.sub)
@@ -594,7 +595,7 @@ struct BaziHomeView: View {
                 withAnimation(reduceMotion ? nil : KyMotion.toggle) { inputCollapsed = false }
             } label: {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
-                    Image(systemName: "slider.horizontal.below.rectangle")
+                    Image(systemName: "slider.horizontal.below.rectangle").accessibilityHidden(true)
                     Text("改生辰".scriptConverted)
                 }
                 .font(.caption).fontWeight(.semibold)
@@ -632,7 +633,7 @@ struct BaziHomeView: View {
             // 姓名与性别同行排布，干净利落
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
-                    Image(systemName: "person.text.rectangle").foregroundStyle(Ky.sub)
+                    Image(systemName: "person.text.rectangle").foregroundStyle(Ky.sub).accessibilityHidden(true)
                     TextField("命主姓名（可留空）", text: $name)
                         .font(.subheadline)
                         .submitLabel(.done)
@@ -663,7 +664,7 @@ struct BaziHomeView: View {
 
             if isStale {
                 HStack(spacing: KanyuV6.Metric.spaceXS) {
-                    Image(systemName: "arrow.clockwise.circle.fill")
+                    Image(systemName: "arrow.clockwise.circle.fill").accessibilityHidden(true)
                     Text("上方生辰已修改，请点「立即排盘」刷新下方命盘。".scriptConverted)
                 }
                 .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.cinnabar)
@@ -797,7 +798,7 @@ struct BaziResultView: View {
             if !currentRelations.isEmpty {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "link").font(.caption2).foregroundStyle(Ky.qingdai)
+                        Image(systemName: "link").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                         Text(relationTitle.scriptConverted).font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Spacer()
                         Button("清除".scriptConverted) { selectedPillarStored = -1; yunSource = nil }
@@ -859,8 +860,8 @@ HStack {
 KySectionTitle(title: "八字预测单直断速览", trailing: "实务八项要诀")
 Spacer()
 NavigationLink { PosterSheetView(chart: chart, name: name)} label: {
-HStack(spacing: 3) {
-Image(systemName: "photo.artframe")
+HStack(spacing: KanyuV6.Metric.iconTextGapTight) {
+Image(systemName: "photo.artframe").accessibilityHidden(true)
 Text("出预测单海报 ›".scriptConverted)
 }
 .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
@@ -1012,7 +1013,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     KyV6.selection()
                 } label: {
                     HStack(spacing: KanyuV6.Metric.spaceXS) {
-                        Image(systemName: copied ? "checkmark.circle.fill" : "doc.on.doc")
+                        Image(systemName: copied ? "checkmark.circle.fill" : "doc.on.doc").accessibilityHidden(true)
                         Text(copied ? "已复制文本".scriptConverted : "复制盘面".scriptConverted)
                     }
                     .font(.caption2).fontWeight(.semibold)
@@ -1237,11 +1238,12 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
     }
 
     private func hubCard(icon: String, title: String, subtitle: String, color: Color) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: KanyuV6.Metric.iconRowGap) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))
                 .foregroundStyle(color)
-                .frame(width: 34, height: 34)
+                .accessibilityHidden(true)
+                .frame(width: KanyuV6.Metric.iconTileCompact, height: KanyuV6.Metric.iconTileCompact)
                 .background(color.opacity(0.13))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
@@ -1379,7 +1381,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 HStack {
                     KySectionTitle(title: "同日十二时辰对照", trailing: "本盘时柱 \(chart.timePillar)")
                     Image(systemName: showShichen ? "chevron.up" : "chevron.down")
-                        .font(.caption).foregroundStyle(Ky.qingdai)
+                        .font(KanyuV6.Typography.navChevron).foregroundStyle(Ky.qingdai)
+                        .accessibilityHidden(true)
                 }
                 .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                 .contentShape(Rectangle())
@@ -1880,7 +1883,7 @@ struct GanZhiLookupView: View {
                     KySectionTitle(title: "反查结果", trailing: "共找到 \(results.count) 个匹配时辰")
                     if results.isEmpty {
                         VStack(spacing: KanyuV6.Metric.rowGap) {
-                            Image(systemName: "calendar.badge.exclamationmark").font(.title2).foregroundStyle(Ky.cinnabar)
+                            Image(systemName: "calendar.badge.exclamationmark").font(KanyuV6.Typography.emptyStateIcon).foregroundStyle(Ky.cinnabar).accessibilityHidden(true)
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.elevated,
                                             in: RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius,

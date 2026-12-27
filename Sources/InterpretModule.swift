@@ -833,7 +833,7 @@ struct InterpretView: View {
                         Spacer()
                         Button { showGlossary = true } label: {
                             HStack(spacing: KanyuV6.Metric.spaceXS) {
-                                Image(systemName: "book.fill")
+                                Image(systemName: "book.fill").accessibilityHidden(true)
                                 Text("术语".scriptConverted)
                             }
                             .font(.caption).fontWeight(.semibold)
@@ -847,7 +847,7 @@ struct InterpretView: View {
                             speaker.read(textToRead)
                         } label: {
                             HStack(spacing: KanyuV6.Metric.spaceXS) {
-                                Image(systemName: speaker.speaking ? "stop.circle.fill" : "speaker.wave.2.circle.fill")
+                                Image(systemName: speaker.speaking ? "stop.circle.fill" : "speaker.wave.2.circle.fill").accessibilityHidden(true)
                                 Text(speaker.speaking ? "停止".scriptConverted : "听本组".scriptConverted)
                             }
                             .font(.caption).fontWeight(.semibold)
@@ -952,7 +952,7 @@ struct InterpretView: View {
                                     locate(target)
                                 } label: {
                                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                                        Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai)
+                                        Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                                         Text("定位到".scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                                         Text(locateLabel(for: target)).font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink)
                                         Spacer()
