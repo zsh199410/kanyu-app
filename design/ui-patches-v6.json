@@ -7594,5 +7594,389 @@
     "before": "                }\n                .disabled(isLoading)",
     "after": "                }.foregroundStyle(Ky.qingdai)\n                .disabled(isLoading)",
     "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "            Image(systemName: item.icon)\n                .font(.subheadline.weight(.semibold))\n                .foregroundStyle(item.color)",
+    "after": "            Image(systemName: item.icon)\n                .font(.subheadline.weight(.semibold))\n                .foregroundStyle(item.color)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "            Image(systemName: item.icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(item.color)",
+    "after": "            Image(systemName: item.icon)\n                .font(KanyuV6.Typography.iconTileGlyph)\n                .foregroundStyle(item.color)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "Image(systemName: \"person.fill\").foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"person.fill\").foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "                            HStack(spacing: 3) {\n                                Image(systemName: \"sparkles\")",
+    "after": "                            HStack(spacing: KanyuV6.Metric.iconTextGapTight) {\n                                Image(systemName: \"sparkles\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "Image(systemName: \"chevron.left\").font(.caption).frame(width: KanyuV6.Metric.calendarNavSize",
+    "after": "Image(systemName: \"chevron.left\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "Image(systemName: \"chevron.right\").font(.caption).frame(width: KanyuV6.Metric.calendarNavSize",
+    "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "            Image(systemName: \"calendar.badge.clock\")\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(Ky.qingdai)",
+    "after": "            Image(systemName: \"calendar.badge.clock\")\n                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))\n                .foregroundStyle(Ky.qingdai)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                            Image(systemName: \"photo.artframe\")\n                                .font(.system(size: 16, weight: .semibold))\n                                .foregroundStyle(Ky.gold)",
+    "after": "                            Image(systemName: \"photo.artframe\")\n                                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))\n                                .foregroundStyle(Ky.gold)\n                                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"magnifyingglass.circle.fill\")",
+    "after": "Image(systemName: \"magnifyingglass.circle.fill\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"slider.horizontal.3\")",
+    "after": "Image(systemName: \"slider.horizontal.3\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"slider.horizontal.below.rectangle\")",
+    "after": "Image(systemName: \"slider.horizontal.below.rectangle\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"person.text.rectangle\").foregroundStyle(Ky.sub)",
+    "after": "Image(systemName: \"person.text.rectangle\").foregroundStyle(Ky.sub).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"arrow.clockwise.circle.fill\")",
+    "after": "Image(systemName: \"arrow.clockwise.circle.fill\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"link\").font(.caption2).foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"link\").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "HStack(spacing: 3) {\nImage(systemName: \"photo.artframe\")",
+    "after": "HStack(spacing: KanyuV6.Metric.iconTextGapTight) {\nImage(systemName: \"photo.artframe\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")",
+    "after": "Image(systemName: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        HStack(spacing: 10) {\n            Image(systemName: icon)\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(color)\n                .frame(width: 34, height: 34)",
+    "after": "        HStack(spacing: KanyuV6.Metric.iconRowGap) {\n            Image(systemName: icon)\n                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))\n                .foregroundStyle(color)\n                .accessibilityHidden(true)\n                .frame(width: KanyuV6.Metric.iconTileCompact, height: KanyuV6.Metric.iconTileCompact)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    Image(systemName: showShichen ? \"chevron.up\" : \"chevron.down\")\n                        .font(.caption).foregroundStyle(Ky.qingdai)",
+    "after": "                    Image(systemName: showShichen ? \"chevron.up\" : \"chevron.down\")\n                        .font(KanyuV6.Typography.navChevron).foregroundStyle(Ky.qingdai)\n                        .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)",
+    "after": "Image(systemName: \"calendar.badge.exclamationmark\").font(KanyuV6.Typography.emptyStateIcon).foregroundStyle(Ky.cinnabar).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "                                Image(systemName: \"checkmark.circle.fill\")\n                                    .foregroundStyle(Ky.qingdai)",
+    "after": "                                Image(systemName: \"checkmark.circle.fill\")\n                                    .foregroundStyle(Ky.qingdai)\n                                    .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(borderColor(q, opt), lineWidth: 1))\n                    }\n                    .buttonStyle(.plain)",
+    "after": "                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(borderColor(q, opt), lineWidth: 1))\n                    }\n                    .buttonStyle(.plain)\n                    .accessibilityAddTraits(answers[q.question_id] == opt.letter ? .isSelected : [])",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": "Image(systemName: \"scope\").font(.caption2).foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"scope\").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        Image(systemName: \"person.crop.circle\")\n                            .font(.body.weight(.semibold))",
+    "after": "                        Image(systemName: \"person.crop.circle\")\n                            .font(KanyuV6.Typography.iconTileGlyph)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                            Image(systemName: \"arrow.left.arrow.right\")\n                                .font(.system(size: 16, weight: .semibold))",
+    "after": "                            Image(systemName: \"arrow.left.arrow.right\")\n                                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                    Image(systemName: \"person.badge.plus\")\n                        .font(.title3.weight(.medium))\n                        .foregroundStyle(Ky.qingdai)",
+    "after": "                    Image(systemName: \"person.badge.plus\")\n                        .font(.title3.weight(.medium))\n                        .foregroundStyle(Ky.qingdai)\n                        .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                            Text(trailing)\n                            Image(systemName: \"chevron.right\")",
+    "after": "                            Text(trailing)\n                            Image(systemName: \"chevron.right\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            Image(systemName: icon)\n                .font(.title2.weight(.medium))\n                .foregroundStyle(Ky.gold)",
+    "after": "            Image(systemName: icon)\n                .font(KanyuV6.Typography.emptyStateIcon)\n                .foregroundStyle(Ky.gold)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            Image(systemName: icon)\n                .font(.body.weight(.semibold))\n                .foregroundStyle(tint)",
+    "after": "            Image(systemName: icon)\n                .font(KanyuV6.Typography.iconTileGlyph)\n                .foregroundStyle(tint)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"book.pages.fill\").foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"book.pages.fill\").foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"chevron.right\").font(.caption).foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"calendar.badge.exclamationmark\").font(.title2).foregroundStyle(Ky.cinnabar)",
+    "after": "Image(systemName: \"calendar.badge.exclamationmark\").font(KanyuV6.Typography.emptyStateIcon).foregroundStyle(Ky.cinnabar).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                                    Image(systemName: isSel ? \"checkmark.circle.fill\" : \"circle\")\n                                        .foregroundStyle(isSel ? Ky.qingdai : Ky.sub)",
+    "after": "                                    Image(systemName: isSel ? \"checkmark.circle.fill\" : \"circle\")\n                                        .foregroundStyle(isSel ? Ky.qingdai : Ky.sub)\n                                        .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(isSel ? Ky.qingdai : Ky.line, lineWidth: isSel ? 1.2 : KanyuV6.Metric.hairline))\n                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                            }.buttonStyle(.plain)",
+    "after": "                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(isSel ? Ky.qingdai : Ky.line, lineWidth: isSel ? 1.2 : KanyuV6.Metric.hairline))\n                                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                            }.buttonStyle(.plain)\n                            .accessibilityAddTraits(isSel ? .isSelected : [])",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"sparkle\").foregroundStyle(Ky.gold)",
+    "after": "Image(systemName: \"sparkle\").foregroundStyle(Ky.gold).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"heart.circle.fill\").foregroundStyle(Ky.cinnabar)",
+    "after": "Image(systemName: \"heart.circle.fill\").foregroundStyle(Ky.cinnabar).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"chevron.left\").frame(width: 30, height: 30)",
+    "after": "Image(systemName: \"chevron.left\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: \"chevron.right\").frame(width: 30, height: 30)",
+    "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Image(systemName: icon).font(.body.weight(.semibold)).foregroundStyle(color)",
+    "after": "Image(systemName: icon).font(KanyuV6.Typography.iconTileGlyph).foregroundStyle(color).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "Image(systemName: \"book.fill\")",
+    "after": "Image(systemName: \"book.fill\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "Image(systemName: speaker.speaking ? \"stop.circle.fill\" : \"speaker.wave.2.circle.fill\")",
+    "after": "Image(systemName: speaker.speaking ? \"stop.circle.fill\" : \"speaker.wave.2.circle.fill\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "Image(systemName: \"scope\").font(.caption2).foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"scope\").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "                                Image(systemName: item.icon).font(.title3)\n                                    .foregroundStyle(Ky.qingdai).frame(width: 28)",
+    "after": "                                Image(systemName: item.icon).font(.title3)\n                                    .foregroundStyle(Ky.qingdai).accessibilityHidden(true)\n                                    .frame(width: KanyuV6.Metric.iconLeadWidth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/LuckyGuideModule.swift",
+    "before": "                    Image(systemName: \"star.fill\")\n                        .font(.caption).foregroundStyle(Ky.gold)",
+    "after": "                    Image(systemName: \"star.fill\")\n                        .font(.caption).foregroundStyle(Ky.gold)\n                        .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/LuckyGuideModule.swift",
+    "before": "                        Image(systemName: \"chevron.right\")\n                            .font(.caption).foregroundStyle(Ky.qingdai)",
+    "after": "                        Image(systemName: \"chevron.right\")\n                            .font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.qingdai)\n                            .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    HStack(spacing: 6) {\n                        Image(systemName: \"person.fill\").foregroundStyle(Ky.qingdai)",
+    "after": "                    HStack(spacing: KanyuV6.Metric.iconTextGap) {\n                        Image(systemName: \"person.fill\").foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                        Image(systemName: \"sparkles\")\n                            .foregroundStyle(Ky.gold)\n                        Text(\"查看星命合参（东西双模本命盘） ›\".scriptConverted)",
+    "after": "                        Image(systemName: \"sparkles\")\n                            .foregroundStyle(Ky.gold)\n                            .accessibilityHidden(true)\n                        Text(\"查看星命合参（东西双模本命盘） ›\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                        Image(systemName: \"doc.text.fill\")\n                            .foregroundStyle(Ky.qingdai)",
+    "after": "                        Image(systemName: \"doc.text.fill\")\n                            .foregroundStyle(Ky.qingdai)\n                            .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "if candidate.id == p.id { Image(systemName: \"checkmark\").foregroundStyle(Ky.qingdai) }",
+    "after": "if candidate.id == p.id { Image(systemName: \"checkmark\").foregroundStyle(Ky.qingdai).accessibilityHidden(true) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                                HStack {\n                                    Text(\"\\(candidate.name)（\\(candidate.gender == \"M\" ? \"男\" : \"女\")）\")",
+    "after": "                                HStack {\n                                    Text(\"\\(candidate.name)（\\(candidate.gender == \"M\" ? \"男\" : \"女\")）\")\n                                        .accessibilityAddTraits(candidate.id == p.id ? .isSelected : [])",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "Image(systemName: \"arrow.left.arrow.right.circle\")",
+    "after": "Image(systemName: \"arrow.left.arrow.right.circle\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "Image(systemName: \"doc.richtext.fill\").foregroundStyle(Ky.cinnabar)",
+    "after": "Image(systemName: \"doc.richtext.fill\").foregroundStyle(Ky.cinnabar).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "Image(systemName: \"doc.badge.gearshape\").foregroundStyle(Ky.qingdai)",
+    "after": "Image(systemName: \"doc.badge.gearshape\").foregroundStyle(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "Image(systemName: \"sparkles\").foregroundStyle(Ky.gold)",
+    "after": "Image(systemName: \"sparkles\").foregroundStyle(Ky.gold).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                Image(systemName: isOn.wrappedValue ? \"checkmark.circle.fill\" : \"circle\")\n                    .font(.caption)",
+    "after": "                Image(systemName: isOn.wrappedValue ? \"checkmark.circle.fill\" : \"circle\")\n                    .font(.caption)\n                    .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "            Image(systemName: icon)\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(Ky.qingdai)",
+    "after": "            Image(systemName: icon)\n                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))\n                .foregroundStyle(Ky.qingdai)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "            Image(systemName: e.icon)\n                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(Ky.qingdai)",
+    "after": "            Image(systemName: e.icon)\n                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))\n                .foregroundStyle(Ky.qingdai)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "Image(systemName: onlyKeyYears ? \"line.3.horizontal.decrease.circle.fill\" : \"line.3.horizontal.decrease.circle\")",
+    "after": "Image(systemName: onlyKeyYears ? \"line.3.horizontal.decrease.circle.fill\" : \"line.3.horizontal.decrease.circle\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                            Image(systemName: \"photo.artframe\")\n                                .font(.system(size: 16, weight: .semibold))\n                                .foregroundStyle(Ky.gold)",
+    "after": "                            Image(systemName: \"photo.artframe\")\n                                .font(.system(size: KanyuV6.Metric.iconGlyphSize, weight: .semibold))\n                                .foregroundStyle(Ky.gold)\n                                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Image(systemName: \"slider.horizontal.3\")",
+    "after": "Image(systemName: \"slider.horizontal.3\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Image(systemName: \"slider.horizontal.below.rectangle\")",
+    "after": "Image(systemName: \"slider.horizontal.below.rectangle\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Image(systemName: \"person.text.rectangle\").foregroundStyle(Ky.sub)",
+    "after": "Image(systemName: \"person.text.rectangle\").foregroundStyle(Ky.sub).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Image(systemName: \"arrow.clockwise.circle.fill\")",
+    "after": "Image(systemName: \"arrow.clockwise.circle.fill\").accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Image(systemName: \"chevron.left\").frame(width: 26, height: 26)",
+    "after": "Image(systemName: \"chevron.left\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Image(systemName: \"chevron.right\").frame(width: 26, height: 26)",
+    "after": "Image(systemName: \"chevron.right\").font(KanyuV6.Typography.navChevron).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize)",
+    "count": 1
   }
 ]
