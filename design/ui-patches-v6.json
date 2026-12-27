@@ -6052,5 +6052,263 @@
   "before": ".lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(.vertical, KanyuV6.Metric.spaceS)",
   "after": ".lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(.vertical, KanyuV6.Metric.spaceS)",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "struct KyFilterBar: View {",
+  "after": "// 687 UI: unified form field chrome — elevated paper fill,\n// inner radius, hairline border; focus turns the border qingdai\n// at twice the hairline. Replaces system roundedBorder on\n// entry surfaces so fields match the birth-name field chrome.\nextension View {\n    func kyFormField(focused: Bool = false) -> some View {\n        self\n            .padding(.horizontal, KanyuV6.Metric.rowGap)\n            .padding(.vertical, KanyuV6.Metric.spaceS)\n            .frame(minHeight: KanyuV6.Metric.fieldMinHeight)\n            .background(Ky.elevated)\n            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.fieldRadius, style: .continuous))\n            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.fieldRadius, style: .continuous)\n                .stroke(focused ? Ky.qingdai : Ky.line,\n                        lineWidth: focused ? KanyuV6.Metric.fieldFocusWidth : KanyuV6.Metric.hairline)\n                .allowsHitTesting(false))\n    }\n}\n\nstruct KyFilterBar: View {",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)",
+  "after": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)",
+  "after": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "Stepper(\"选定流时：\\(flowHour):00（\\(tp)时）\", value: $flowHour, in: 0...23)",
+  "after": "Stepper(\"选定流时：\\(flowHour):00（\\(tp)时）\", value: $flowHour, in: 0...23).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "Stepper(\"\\(startYear)\", value: $startYear, in: 1900...2099).labelsHidden()",
+  "after": "Stepper(\"\\(startYear)\", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "Stepper(\"\\(endYear)\", value: $endYear, in: 1901...2100).labelsHidden()",
+  "after": "Stepper(\"\\(endYear)\", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ZiweiModule.swift",
+  "before": "Stepper(\"\", value: $lmonth, in: 1...12).labelsHidden()",
+  "after": "Stepper(\"\", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "TextField(\"姓名\", text: $person.name)",
+  "after": "TextField(\"姓名\", text: $person.name).submitLabel(.done)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "TextField(\"关系（本人/丈夫/儿子/客户…，可空）\", text: $person.relation)",
+  "after": "TextField(\"关系（本人/丈夫/儿子/客户…，可空）\", text: $person.relation).submitLabel(.done)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "TextField(\"标签（逗号分隔，可搜）\", text: $person.tags)",
+  "after": "TextField(\"标签（逗号分隔，可搜）\", text: $person.tags).submitLabel(.done).autocorrectionDisabled()",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "Picker(\"性别\".scriptConverted, selection: $person.gender) { Text(\"男\").tag(\"M\"); Text(\"女\").tag(\"F\") }\n                    .pickerStyle(.segmented)",
+  "after": "Picker(\"性别\".scriptConverted, selection: $person.gender) { Text(\"男\").tag(\"M\"); Text(\"女\").tag(\"F\") }\n                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: person.gender)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "TextField(\"人物（姓名）\", text: $personName)",
+  "after": "TextField(\"人物（姓名）\", text: $personName).submitLabel(.next)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "Stepper(\"目标年份：\\(year)\", value: $year, in: 2024...2100)",
+  "after": "Stepper(\"目标年份：\\(year)\", value: $year, in: 2024...2100).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "}.pickerStyle(.menu)\n                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {",
+  "after": "}.pickerStyle(.menu).tint(Ky.qingdai)\n                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                    .pickerStyle(.menu)\n                    if input.scope.usesYear {",
+  "after": "                    .pickerStyle(.menu).tint(Ky.qingdai)\n                    if input.scope.usesYear {",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "TextField(\"公历年份（1900–2100）\", text: $input.year).keyboardType(.numberPad)\n                            .focused($fieldFocused)",
+  "after": "TextField(\"公历年份（1900–2100）\", text: $input.year).keyboardType(.numberPad)\n                            .focused($fieldFocused)\n                            .kyFormField(focused: fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "DatePicker(\"起局钟表时间（北京）\", selection: $input.eventTime)\n                            .environment(\\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)",
+  "after": "DatePicker(\"起局钟表时间（北京）\", selection: $input.eventTime)\n                            .environment(\\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)\n                            .datePickerStyle(.compact).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "TextField(\"明确输入经度（东正西负）\", text: $input.longitude)\n                            .keyboardType(.numbersAndPunctuation)\n                            .focused($fieldFocused)",
+  "after": "TextField(\"明确输入经度（东正西负）\", text: $input.longitude)\n                            .keyboardType(.numbersAndPunctuation)\n                            .focused($fieldFocused)\n                            .kyFormField(focused: fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "TextField(\"明确输入纬度（北正南负）\", text: $input.latitude)\n                            .keyboardType(.numbersAndPunctuation)\n                            .focused($fieldFocused)",
+  "after": "TextField(\"明确输入纬度（北正南负）\", text: $input.latitude)\n                            .keyboardType(.numbersAndPunctuation)\n                            .focused($fieldFocused)\n                            .kyFormField(focused: fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "                .textFieldStyle(.roundedBorder)\n                .padding()",
+  "after": "                .padding()",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": "TextField(\"例如：四柱与日主是什么\", text: $controller.question)\n                    .textFieldStyle(.roundedBorder)\n                    .focused($fieldFocused)",
+  "after": "TextField(\"例如：四柱与日主是什么\", text: $controller.question)\n                    .focused($fieldFocused)\n                    .submitLabel(.done)\n                    .kyFormField(focused: fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "DatePicker(\"起卦时间\".scriptConverted, selection: $date)",
+  "after": "DatePicker(\"起卦时间\".scriptConverted, selection: $date)\n                        .datePickerStyle(.compact).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "TextField(\"问事（可选）\", text: $question)\n                        .textFieldStyle(.roundedBorder)\n                        .focused($fieldFocused)",
+  "after": "TextField(\"问事（可选）\", text: $question)\n                        .focused($fieldFocused)\n                        .submitLabel(.done)\n                        .kyFormField(focused: fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": "Text(\"经度\".scriptConverted)\n                        TextField(\"107.8\", text: $lonText)\n                            .keyboardType(.decimalPad)\n                            .textFieldStyle(.roundedBorder)\n                            .focused($fieldFocused)\n                        Text(\"默认梁平 107.8\".scriptConverted)\n                            .font(.caption)\n                            .foregroundStyle(.secondary)",
+  "after": "Text(\"经度\".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                        TextField(\"107.8\", text: $lonText)\n                            .keyboardType(.decimalPad)\n                            .focused($fieldFocused)\n                            .kyFormField(focused: fieldFocused)\n                        Text(\"默认梁平 107.8\".scriptConverted)\n                            .font(.caption)\n                            .foregroundStyle(Ky.sub)",
+  "count": 1
+ },
+ {
+  "path": "Sources/MeihuaModule.swift",
+  "before": ".lineSpacing(3)\n                            .fixedSize(horizontal: false, vertical: true)",
+  "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                            .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": ".datePickerStyle(.compact)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))",
+  "after": ".datePickerStyle(.compact).tint(Ky.qingdai)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "Text(\"经度\".scriptConverted).font(.caption).foregroundStyle(Ky.sub)\n                            TextField(\"经度\", value: $longitude, format: .number)\n                                .keyboardType(.decimalPad)\n                                .focused($fieldFocused)\n                                .disabled(!solar)\n                                .textFieldStyle(.roundedBorder)",
+  "after": "Text(\"经度\".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                            TextField(\"经度\", value: $longitude, format: .number)\n                                .keyboardType(.decimalPad)\n                                .focused($fieldFocused)\n                                .disabled(!solar)\n                                .kyFormField(focused: fieldFocused)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "TextField(\"姓名（按人归档）\", text: $personName)\n                            .textFieldStyle(.roundedBorder)",
+  "after": "TextField(\"姓名（按人归档）\", text: $personName)\n                            .submitLabel(.done)\n                            .kyFormField()",
+  "count": 2
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }",
+  "after": "if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "if !tiltNote.isEmpty { Text(tiltNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }",
+  "after": "if !tiltNote.isEmpty { Text(tiltNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "if !faceNote.isEmpty { Text(faceNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }",
+  "after": "if !faceNote.isEmpty { Text(faceNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "                    .pickerStyle(.menu)\n                    .onChange(of: style)",
+  "after": "                    .pickerStyle(.menu).tint(Ky.qingdai)\n                    .onChange(of: style)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "Text(\"换色：强调色（品牌色板内）\")\n                        .font(.headline)",
+  "after": "Text(\"换色：强调色（品牌色板内）\")\n                        .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "Text(\"换字：标题与落款副标\")\n                        .font(.headline)",
+  "after": "Text(\"换字：标题与落款副标\")\n                        .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "TextField(\"标题文案（留空则用人物名）\", text: $titleDraft)\n                        .textFieldStyle(.roundedBorder)",
+  "after": "TextField(\"标题文案（留空则用人物名）\", text: $titleDraft)\n                        .submitLabel(.next)\n                        .kyFormField()",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "TextField(\"落款副标（留空则用既有副标）\", text: $subtitleDraft)\n                        .textFieldStyle(.roundedBorder)",
+  "after": "TextField(\"落款副标（留空则用既有副标）\", text: $subtitleDraft)\n                        .submitLabel(.done)\n                        .kyFormField()",
+  "count": 1
+ },
+ {
+  "path": "Sources/HomeTabs.swift",
+  "before": "DatePicker(\"推送时间\", selection: notifyTimeBinding, displayedComponents: .hourAndMinute)\n                            .font(.callout).foregroundStyle(Ky.ink)",
+  "after": "DatePicker(\"推送时间\", selection: notifyTimeBinding, displayedComponents: .hourAndMinute)\n                            .datePickerStyle(.compact).tint(Ky.qingdai)\n                            .font(.callout).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "Text(title).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n            DatePicker(\"\", selection: $date, displayedComponents: .date)\n                .datePickerStyle(.graphical)",
+  "after": "Text(title).font(.subheadline).fontWeight(.semibold).monospacedDigit().foregroundStyle(Ky.ink)\n            DatePicker(\"\", selection: $date, displayedComponents: .date)\n                .datePickerStyle(.graphical).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": "Stepper(\"\", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))\n                        .labelsHidden()",
+  "after": "Stepper(\"\", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))\n                        .labelsHidden().tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/FamilyModule.swift",
+  "before": "}.pickerStyle(.menu).tint(Ky.ink)",
+  "after": "}.pickerStyle(.menu).tint(Ky.qingdai)",
+  "count": 2
+ },
+ {
+  "path": "Sources/SynastryModule.swift",
+  "before": "}.pickerStyle(.menu).tint(Ky.ink)",
+  "after": "}.pickerStyle(.menu).tint(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "                .pickerStyle(.menu)\n                .onChange(of: style)",
+  "after": "                .pickerStyle(.menu).tint(Ky.qingdai)\n                .onChange(of: style)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AskModule.swift",
+  "before": ".padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))",
+  "after": ".padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))",
+  "count": 1
  }
 ]
