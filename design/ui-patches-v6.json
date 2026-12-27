@@ -8362,5 +8362,77 @@
     "before": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))",
     "after": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))\n        .scrollDismissesKeyboard(.interactively)",
     "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                let renderer = ImageRenderer(content: FamilyPosterView(people: ps))\n                renderer.scale = 2.0",
+    "after": "                let renderer = ImageRenderer(content: FamilyPosterView(people: ps)\n                    .environment(\\.colorScheme, .light).environment(\\.dynamicTypeSize, .large))\n                renderer.scale = KanyuV6.Metric.posterScale",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "SharePreview(\"全家盘海报\",",
+    "after": "SharePreview(\"全家盘海报\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "        .frame(width: 540)",
+    "after": "        .frame(width: KanyuV6.Metric.posterWidth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "SharePreview(\"手相面相鉴定海报\",",
+    "after": "SharePreview(\"手相面相鉴定海报\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "SharePreview(\"编辑后海报\",",
+    "after": "SharePreview(\"编辑后海报\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "SharePreview(style == .yuceDan ? \"尊享预测单长图海报\" : \"命盘海报\",",
+    "after": "SharePreview((style == .yuceDan ? \"尊享预测单长图海报\" : \"命盘海报\").scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "SharePreview(\"紫微命盘海报\",",
+    "after": "SharePreview(\"紫微命盘海报\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "SharePreview(\"合参海报\",",
+    "after": "SharePreview(\"合参海报\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "        .frame(width: 540)",
+    "after": "        .frame(width: KanyuV6.Metric.posterWidth)",
+    "count": 3
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "\n.frame(width: 540)\n",
+    "after": "\n.frame(width: KanyuV6.Metric.posterWidth)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "经度 \\(String(format: \"%.1f\", r.lon))",
+    "after": "经度 \\(String(format: \"%.1f°\", r.lon))",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "经度 \\(String(format: \"%.1f\", p.longitude))",
+    "after": "经度 \\(String(format: \"%.1f°\", p.longitude))",
+    "count": 1
   }
 ]
