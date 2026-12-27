@@ -6628,5 +6628,245 @@
   "before": "VStack(alignment: .leading, spacing: 2) {\n                        Text(\"尚未建档\")",
   "after": "VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {\n                        Text(\"尚未建档\")",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "        let rows = min(KyV2.wuxingNames.count, percents.count)\n        return GeometryReader { geo in",
+  "after": "        let rows = min(KyV2.wuxingNames.count, percents.count)\n        if rows == 0 {\n            return AnyView(Text(\"暂无五行占比。\".scriptConverted)\n                .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                .fixedSize(horizontal: false, vertical: true))\n        }\n        return AnyView(GeometryReader { geo in",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "            VStack(spacing: 9) {",
+  "after": "            VStack(spacing: KanyuV6.Metric.chartRowGap) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                    HStack(spacing: 10) {",
+  "after": "                    HStack(spacing: KanyuV6.Metric.chartColumnGap) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                            .frame(width: 24, height: 24)\n                            .background(KyV2.wuxingColors[i].opacity(0.14))\n                            .clipShape(RoundedRectangle(cornerRadius: 6))",
+  "after": "                            .frame(width: KanyuV6.Metric.chartNameTile, height: KanyuV6.Metric.chartNameTile)\n                            .background(KyV2.wuxingColors[i].opacity(0.14))\n                            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.chartNameRadius))",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                            RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))\n                            RoundedRectangle(cornerRadius: 5)",
+  "after": "                            RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius).fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))\n                            RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                                .frame(width: max(4, trackW * CGFloat(min(max(p, 0), 100)) / 100))",
+  "after": "                                .frame(width: max(KanyuV6.Metric.chartBarMinFill, trackW * CGFloat(min(max(p, 0), 100)) / 100))",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                        .frame(width: trackW, height: 10)",
+  "after": "                        .frame(width: trackW, height: KanyuV6.Metric.chartBarHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                            .frame(width: 38, alignment: .trailing)",
+  "after": "                            .frame(width: KanyuV6.Metric.chartValueWidth, alignment: .trailing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                            .padding(.horizontal, 6).padding(.vertical, 2)\n                            .background(st.1.opacity(0.12))\n                            .clipShape(Capsule())\n                            .frame(width: 36, alignment: .leading)",
+  "after": "                            .padding(.horizontal, KanyuV6.Metric.chartStatePaddingH).padding(.vertical, KanyuV6.Metric.chartStatePaddingV)\n                            .background(st.1.opacity(0.12))\n                            .clipShape(Capsule())\n                            .frame(width: KanyuV6.Metric.chartStateWidth, alignment: .leading)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV2.swift",
+  "before": "                    }\n                }\n            }\n        }\n        .frame(height: CGFloat(rows) * 24 + CGFloat(max(0, rows - 1)) * 9)\n        .drawingGroup()",
+  "after": "                    }\n                    .accessibilityElement(children: .combine)\n                }\n            }\n        }\n        .frame(height: CGFloat(rows) * KanyuV6.Metric.chartNameTile + CGFloat(max(0, rows - 1)) * KanyuV6.Metric.chartRowGap)\n        .drawingGroup())",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "            Text(\"占比取 chart.wuxingPercents（天干各 1，藏干本气 1／中气 0.5／余气 0.3，归一化）。\".scriptConverted)\n                .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "            Text(\"占比取 chart.wuxingPercents（天干各 1，藏干本气 1／中气 0.5／余气 0.3，归一化）。\".scriptConverted)\n                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "            Text(\"强弱标签与 WuxingBarsView 同口径：≥32 偏旺，≥22 得势，≥12 中和，≥3 偏弱，其余缺显。\".scriptConverted)\n                .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "            Text(\"强弱标签与 WuxingBarsView 同口径：≥32 偏旺，≥22 得势，≥12 中和，≥3 偏弱，其余缺显。\".scriptConverted)\n                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "            Text(\"计数＝天干十神＋全部藏干十神；只列本盘出现过的十神。\".scriptConverted)\n                .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "            Text(\"计数＝天干十神＋全部藏干十神；只列本盘出现过的十神。\".scriptConverted)\n                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "            Text(\"十轴按正官／七杀／正印／偏印／比肩／劫财／食神／伤官／正财／偏财顺序；半径按出现次数归一化，未出现者不占轴。\".scriptConverted)\n                .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "            Text(\"十轴按正官／七杀／正印／偏印／比肩／劫财／食神／伤官／正财／偏财顺序；半径按出现次数归一化，未出现者不占轴。\".scriptConverted)\n                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    .frame(width: 24, height: 24)\n                    .background(KyV2.wuxingColors[i].opacity(isSel ? 0.3 : 0.14))\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.spaceS))",
+  "after": "                    .frame(width: KanyuV6.Metric.chartNameTile, height: KanyuV6.Metric.chartNameTile)\n                    .background(KyV2.wuxingColors[i].opacity(isSel ? 0.3 : 0.14))\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.chartNameRadius))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))\n                    RoundedRectangle(cornerRadius: 5)\n                        .fill(KyV2.wuxingColors[i])\n                        .frame(width: max(4, 160 * CGFloat(min(max(p, 0), 100)) / 100))\n                }\n                .frame(width: 160, height: 10)",
+  "after": "                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius).fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))\n                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius)\n                        .fill(KyV2.wuxingColors[i])\n                        .frame(width: max(KanyuV6.Metric.chartBarMinFill, KanyuV6.Metric.chartTrackWidth * CGFloat(min(max(p, 0), 100)) / 100))\n                }\n                .frame(width: KanyuV6.Metric.chartTrackWidth, height: KanyuV6.Metric.chartBarHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    .frame(width: 38, alignment: .trailing)",
+  "after": "                    .frame(width: KanyuV6.Metric.chartValueWidth, alignment: .trailing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)\n                    .background(st.1.opacity(0.12))\n                    .clipShape(Capsule())\n                    .frame(width: 36, alignment: .leading)",
+  "after": "                    .padding(.horizontal, KanyuV6.Metric.chartStatePaddingH).padding(.vertical, KanyuV6.Metric.chartStatePaddingV)\n                    .background(st.1.opacity(0.12))\n                    .clipShape(Capsule())\n                    .frame(width: KanyuV6.Metric.chartStateWidth, alignment: .leading)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    RoundedRectangle(cornerRadius: 5).fill(Ky.line.opacity(0.45))\n                    RoundedRectangle(cornerRadius: 5)\n                        .fill(Ky.qingdai)\n                        .frame(width: max(4, 160 * CGFloat(row.count) / CGFloat(maxShishenCount)))\n                }\n                .frame(width: 160, height: 10)",
+  "after": "                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius).fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))\n                    RoundedRectangle(cornerRadius: KanyuV6.Metric.chartBarRadius)\n                        .fill(Ky.qingdai)\n                        .frame(width: max(KanyuV6.Metric.chartBarMinFill, KanyuV6.Metric.chartTrackWidth * CGFloat(row.count) / CGFloat(maxShishenCount)))\n                }\n                .frame(width: KanyuV6.Metric.chartTrackWidth, height: KanyuV6.Metric.chartBarHeight)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    .frame(width: 24, alignment: .trailing)",
+  "after": "                    .frame(width: KanyuV6.Metric.chartNameTile, alignment: .trailing)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": ".stroke(Ky.line.opacity(0.5), lineWidth: 0.5)",
+  "after": ".stroke(Ky.line.opacity(0.5), lineWidth: KanyuV6.Metric.radarGridWidth)",
+  "count": 2
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": ".stroke(Ky.line.opacity(0.35), lineWidth: 0.5)",
+  "after": ".stroke(Ky.line.opacity(0.35), lineWidth: KanyuV6.Metric.radarGridWidth)",
+  "count": 2
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": ".fill(Ky.qingdai.opacity(0.18))",
+  "after": ".fill(Ky.qingdai.opacity(KanyuV6.Metric.radarFillOpacity))",
+  "count": 2
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": ".stroke(Ky.qingdai, lineWidth: 1.2)",
+  "after": ".stroke(Ky.qingdai, lineWidth: KanyuV6.Metric.radarDataWidth)",
+  "count": 2
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    .frame(width: 44, height: 44)",
+  "after": "                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                    .frame(width: 40, height: 40)",
+  "after": "                    .frame(width: KanyuV6.Metric.radarVertexCompact, height: KanyuV6.Metric.radarVertexCompact)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                .accessibilityLabel(\"\\(names[i])占比 \\(Int(pcts[i].rounded()))%，点按定位到含\\(names[i])的柱\")",
+  "after": "                .accessibilityLabel(\"\\(names[i])占比 \\(Int(pcts[i].rounded()))%，点按定位到含\\(names[i])的柱\")\n                .accessibilityAddTraits(selected == i ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/ChartDepthModule.swift",
+  "before": "                .accessibilityLabel(\"\\(name)共 \\(n) 处，点按定位\")",
+  "after": "                .accessibilityLabel(\"\\(name)共 \\(n) 处，点按定位\")\n                .accessibilityAddTraits(selected == name ? .isSelected : [])",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                Text(detail.scriptConverted).font(.caption).foregroundStyle(Ky.sub)",
+  "after": "                Text(detail.scriptConverted).font(.caption.monospacedDigit()).foregroundStyle(Ky.sub)\n                    .lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                    Capsule().fill(Ky.elevated)",
+  "after": "                    Capsule().fill(Ky.line.opacity(KanyuV6.Metric.chartTrackOpacity))",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "            .frame(height: 8)\n        }\n    }\n}",
+  "after": "            .frame(height: KanyuV6.Metric.chartBarHeight)\n        }\n        .accessibilityElement(children: .combine)\n    }\n}",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                    Text(percentText(forecasts.accuracy).scriptConverted)\n                        .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)",
+  "after": "                    Text(percentText(forecasts.accuracy).scriptConverted)\n                        .font(.callout.monospacedDigit()).fontWeight(.semibold).foregroundStyle(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                Text(percentText(marks.rate).scriptConverted)\n                    .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)",
+  "after": "                Text(percentText(marks.rate).scriptConverted)\n                    .font(.callout.monospacedDigit()).fontWeight(.semibold).foregroundStyle(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BacktestModule.swift",
+  "before": "                    .lineSpacing(3)",
+  "after": "                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+  "count": 3
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                .lineSpacing(2)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .kySubCard()",
+  "after": "                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n        }\n        .kySubCard()",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                            HStack(spacing: 3) {",
+  "after": "                            HStack(spacing: KanyuV6.Metric.chartAxisGap) {",
+  "count": 2
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                        Circle()\n                            .fill(it.color)\n                            .frame(width: 7, height: 7)",
+  "after": "                        Circle()\n                            .fill(it.color)\n                            .frame(width: KanyuV6.Metric.legendDotSize, height: KanyuV6.Metric.legendDotSize)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                        Text(\"\\(it.symbol)\\(it.name)\")\n                            .font(KanyuV6.Typography.caption.weight(.medium))\n                            .foregroundStyle(Ky.ink)",
+  "after": "                        Text(\"\\(it.symbol)\\(it.name)\")\n                            .font(KanyuV6.Typography.caption.weight(.medium))\n                            .foregroundStyle(Ky.ink)\n                            .lineLimit(1).minimumScaleFactor(0.85)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "        VStack(alignment: .leading, spacing: 10) {\n            KySectionTitle(title: \"五行力量与气势\", trailing: \"天干＋藏干加权\")",
+  "after": "        VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {\n            KySectionTitle(title: \"五行力量与气势\", trailing: \"天干＋藏干加权\")",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "            Text(\"计法：天干各 1.0，地支藏干本气 1.0 / 中气 0.5 / 余气 0.3，归一化百分比；强弱取用仍以月令提纲与本气通根为纲。\".scriptConverted)\n                .font(.caption2).foregroundStyle(Ky.sub)",
+  "after": "            Text(\"计法：天干各 1.0，地支藏干本气 1.0 / 中气 0.5 / 余气 0.3，归一化百分比；强弱取用仍以月令提纲与本气通根为纲。\".scriptConverted)\n                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+  "count": 1
  }
 ]
