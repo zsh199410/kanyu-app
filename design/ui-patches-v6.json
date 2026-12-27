@@ -8242,5 +8242,41 @@
     "before": "frame(width: 52, alignment: .leading)",
     "after": "frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)",
     "count": 3
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": ".lineLimit(1)\n                Image(systemName: \"chevron.right\")",
+    "after": ".lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)\n                Image(systemName: \"chevron.right\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": ".lineLimit(1)\n                                    Spacer()",
+    "after": ".lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)\n                                    Spacer()",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Text(\"去添加第一位命主档案，建档一次三术通用\".scriptConverted)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)",
+    "after": "Text(\"去添加第一位命主档案，建档一次三术通用\".scriptConverted)\n                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": ".font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1)",
+    "after": ".font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": ".shadow(color: .black.opacity(0.04),",
+    "after": ".shadow(color: .black.opacity(KanyuV6.Metric.contactShadowOpacityLight),",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": ".shadow(color: .black.opacity(0.06),",
+    "after": ".shadow(color: .black.opacity(KanyuV6.Metric.toolRowShadowOpacity),",
+    "count": 1
   }
 ]
