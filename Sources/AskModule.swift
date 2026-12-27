@@ -509,8 +509,9 @@ struct AskView: View {
                         Text("年度传统分类，人物仅作为记录归属。").font(.caption).foregroundStyle(Ky.sub)
                     }
                     if input.scope.usesEventTime {
-                        DatePicker("起局钟表时间（北京）", selection: $input.eventTime)
+                        DatePicker("起局钟表时间（北京）".scriptConverted, selection: $input.eventTime)
                             .environment(\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)
+                            .environment(\.locale, Locale(identifier: "zh_CN"))
                             .datePickerStyle(.compact).tint(Ky.qingdai)
                         if input.scope == .qimen {
                             Toggle("真太阳时校正", isOn: $input.qimenCorrectTime).tint(Ky.qingdai)

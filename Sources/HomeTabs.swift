@@ -773,7 +773,8 @@ struct MyView: View {
                             }
                         }
                     if notifyEnabled {
-                        DatePicker("推送时间", selection: notifyTimeBinding, displayedComponents: .hourAndMinute)
+                        DatePicker("推送时间".scriptConverted, selection: notifyTimeBinding, displayedComponents: .hourAndMinute)
+                            .environment(\.locale, Locale(identifier: "zh_CN"))
                             .datePickerStyle(.compact).tint(Ky.qingdai)
                             .font(.callout).foregroundStyle(Ky.ink)
                     }

@@ -1086,9 +1086,10 @@ struct MeihuaView: View {
                     .fontWeight(.bold)
                 Text("只做时间起卦：一事一断的占卜辅助线，不编断语。起卦后自动进前瞻登记，到期回验。".scriptConverted)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     DatePicker("起卦时间".scriptConverted, selection: $date)
+                        .environment(\.locale, Locale(identifier: "zh_CN"))
                         .datePickerStyle(.compact).tint(Ky.qingdai)
                     TextField("问事（可选）", text: $question)
                         .focused($fieldFocused)

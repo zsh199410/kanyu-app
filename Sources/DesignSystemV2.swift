@@ -403,8 +403,8 @@ struct KyChineseDatePicker: View {
         return f.string(from: date)
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.subheadline).fontWeight(.semibold).monospacedDigit().foregroundStyle(Ky.ink)
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.datePickerTitleGap) {
+            Text(title.scriptConverted).font(.subheadline).fontWeight(.semibold).monospacedDigit().foregroundStyle(Ky.ink)
             DatePicker("", selection: $date, displayedComponents: .date)
                 .datePickerStyle(.graphical).tint(Ky.qingdai)
                 .environment(\.locale, Locale(identifier: "zh_CN"))

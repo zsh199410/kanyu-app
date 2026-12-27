@@ -1157,7 +1157,7 @@ struct QimenHomeView: View {
                 }
                 // 时间选择
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
-                    Text("起局时间：".scriptConverted + dateText + " " + weekdayText).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
+                    Text("起局时间：".scriptConverted + dateText + " " + weekdayText).font(.subheadline).fontWeight(.semibold).monospacedDigit().foregroundStyle(Ky.ink)
                     if !qmPersonName.isEmpty {
                         Text("起局命主：".scriptConverted + qmPersonName + "（已按其生辰起局）".scriptConverted).font(.caption).foregroundStyle(Ky.qingdai)
                     }
@@ -1180,7 +1180,9 @@ struct QimenHomeView: View {
                       .controlSize(.large)
                     }
                     Text("默认此刻；改时间即重起局。时辰按北京时间取，晚子时口径与八字排盘一致。".scriptConverted)
-                        .font(.caption2).foregroundStyle(Ky.sub)
+                        .font(KanyuV6.Typography.dateNote).foregroundStyle(Ky.sub)
+                        .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                        .fixedSize(horizontal: false, vertical: true)
                     if showRecomputeHint {
                         Text("参数已变更，正在重新起局…".scriptConverted)
                             .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)

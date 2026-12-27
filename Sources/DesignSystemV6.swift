@@ -143,6 +143,22 @@ enum KanyuV6 {
         // pad by rowGap; named so every share surface matches.
         static let shareIconSize: CGFloat = 16
         static let shareButtonPaddingV: CGFloat = 12
+        // 692 UI: date/time metrics named once — calendar cell
+        // 38x radius 8, month nav disc 28, today ring 1.2, lunar
+        // label 9, shichen/reverse cells gap+pad 6; bare literals
+        // were repeated across Almanac/Bazi date surfaces.
+        static let calendarStackGap: CGFloat = 10
+        static let calendarCellHeight: CGFloat = 38
+        static let calendarCellRadius: CGFloat = 8
+        static let calendarNavSize: CGFloat = 28
+        static let calendarTodayWidth: CGFloat = 1.2
+        static let calendarLunarSize: CGFloat = 9
+        static let dateChipPaddingH: CGFloat = 9
+        static let dateChipOpacity: Double = 0.12
+        static let datePickerTitleGap: CGFloat = 6
+        static let timeCellGap: CGFloat = 6
+        static let timeCellPaddingV: CGFloat = 6
+        static let timeCurrentOpacity: Double = 0.14
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3
@@ -189,6 +205,9 @@ enum KanyuV6 {
         // 691 UI: share/save feedback and hint line under the
         // poster buttons named once (was bare .caption).
         static let shareFeedback = Font.caption
+        // 692 UI: date/time footnote (shichen drawer and qimen
+        // time notes) named once (was bare .caption2).
+        static let dateNote = Font.caption2
     }
     enum Motion {
         static let press = Animation.spring(response: 0.375, dampingFraction: 0.657)

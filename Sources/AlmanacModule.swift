@@ -215,7 +215,7 @@ struct AlmanacView: View {
                         HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                             Text(t.ganZhi)
                                 .font(.system(.callout, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
-                                .frame(width: 44, alignment: .leading)
+                                .frame(width: KanyuV6.Metric.iconTile, alignment: .leading)
                             KyBadge(text: t.luck, color: t.luck == "吉" ? Ky.jade : Ky.cinnabar)
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)
@@ -308,7 +308,7 @@ struct AlmanacCalendarCard: View {
         let labels = AlmanacLunarCache.monthLunarLabels(year: safeYear, month: safeMonth, count: count)
         let sel = selected
         let tod = today
-        VStack(spacing: 10) {
+        VStack(spacing: KanyuV6.Metric.calendarStackGap) {
             HStack {
                 Text("选定日期".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                 Spacer()
@@ -317,21 +317,21 @@ struct AlmanacCalendarCard: View {
                     pick(tod.2)
                 }
                 .font(.caption).fontWeight(.semibold)
-                .padding(.horizontal, 9).padding(.vertical, KanyuV6.Metric.spaceXS)
-                .background(Ky.qingdai.opacity(0.12)).foregroundStyle(Ky.qingdai).clipShape(Capsule())
+                .padding(.horizontal, KanyuV6.Metric.dateChipPaddingH).padding(.vertical, KanyuV6.Metric.spaceXS)
+                .background(Ky.qingdai.opacity(KanyuV6.Metric.dateChipOpacity)).foregroundStyle(Ky.qingdai).clipShape(Capsule())
 
                 Button { stepMonth(-1) } label: {
-                    Image(systemName: "chevron.left").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())
+                    Image(systemName: "chevron.left").font(.caption).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                         .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
-                }.accessibilityLabel("上个月")
+                }.accessibilityLabel("上个月".scriptConverted)
                 Text("\(String(safeYear))年\(safeMonth)月")
                     .font(KyV2.tabular(14, weight: .bold)).frame(minWidth: 88, alignment: .center)
                 Button { stepMonth(1) } label: {
-                    Image(systemName: "chevron.right").font(.caption).frame(width: 28, height: 28).background(Ky.elevated).clipShape(Circle())
+                    Image(systemName: "chevron.right").font(.caption).frame(width: KanyuV6.Metric.calendarNavSize, height: KanyuV6.Metric.calendarNavSize).background(Ky.elevated).clipShape(Circle())
                         .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
-                }.accessibilityLabel("下个月")
+                }.accessibilityLabel("下个月".scriptConverted)
             }
             HStack(spacing: 0) {
                 ForEach(Self.weekdays, id: \.self) { w in
@@ -339,7 +339,7 @@ struct AlmanacCalendarCard: View {
                 }
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.spaceXS), count: 7), spacing: KanyuV6.Metric.spaceXS) {
-                ForEach(0..<firstOffset, id: \.self) { _ in Color.clear.frame(height: 38) }
+                ForEach(0..<firstOffset, id: \.self) { _ in Color.clear.frame(height: KanyuV6.Metric.calendarCellHeight) }
                 ForEach(1...count, id: \.self) { d in
                     let isSel = sel == (safeYear, safeMonth, d)
                     let isToday = tod == (safeYear, safeMonth, d)
@@ -347,13 +347,13 @@ struct AlmanacCalendarCard: View {
                     Button { pick(d) } label: {
                         VStack(spacing: 0) {
                             Text("\(d)").font(KyV2.tabular(14, weight: isSel ? .bold : .regular))
-                            Text(lTxt).font(.system(size: 9))
+                            Text(lTxt).font(.system(size: KanyuV6.Metric.calendarLunarSize))
                                 .foregroundStyle(isSel ? Color.white.opacity(0.85) : Ky.sub)
                         }
-                        .frame(maxWidth: .infinity).frame(height: 38)
+                        .frame(maxWidth: .infinity).frame(height: KanyuV6.Metric.calendarCellHeight)
                         .background(isSel ? Ky.qingdai : Color.clear)
-                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(isToday && !isSel ? Ky.gold : Color.clear, lineWidth: 1.2))
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.calendarCellRadius).stroke(isToday && !isSel ? Ky.gold : Color.clear, lineWidth: KanyuV6.Metric.calendarTodayWidth))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.calendarCellRadius))
                         .foregroundStyle(isSel ? Color.white : Ky.ink)
                         .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
@@ -363,13 +363,13 @@ struct AlmanacCalendarCard: View {
                 }
             }
             HStack {
-                Button("‹ 前一天".scriptConverted) { stepDay(-1) }.font(.caption).foregroundStyle(Ky.qingdai)
+                Button("‹ 前一天".scriptConverted) { stepDay(-1) }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                     .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
                 Spacer()
                 Text("当前：\(sel.0)年\(sel.1)月\(sel.2)日")
                     .font(KyV2.tabular(12)).foregroundStyle(Ky.sub)
                 Spacer()
-                Button("后一天 ›".scriptConverted) { stepDay(1) }.font(.caption).foregroundStyle(Ky.qingdai)
+                Button("后一天 ›".scriptConverted) { stepDay(1) }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                     .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
             }
         }

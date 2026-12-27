@@ -1371,7 +1371,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let branches = BaziTables.DZ
         let hours = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
         let ranges = ["23–1", "1–3", "3–5", "5–7", "7–9", "9–11", "11–13", "13–15", "15–17", "17–19", "19–21", "21–23"]
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.calendarStackGap) {
             Button {
                 withAnimation(reduceMotion ? nil : KyMotion.toggle) { showShichen.toggle() }
             } label: {
@@ -1387,8 +1387,10 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
 
             if showShichen {
                 Text("同一日干下十二时辰的时柱并排：生辰分钟临界或时辰不详时，可在此对照相邻时辰的十神差异。".scriptConverted)
-                    .font(.caption2).foregroundStyle(Ky.sub)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
+                    .font(KanyuV6.Typography.dateNote).foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.timeCellGap), count: 4), spacing: KanyuV6.Metric.timeCellGap) {
                     ForEach(0..<12, id: \.self) { i in
                         let tp = BaziTables.timeGanZhi(dayStem: chart.rizhu.first!, hour: hours[i])
                         let isCurrent = branches[i] == chart.timePillar.last!
@@ -1399,14 +1401,16 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                             Text(BaziTables.shiShen(day: chart.rizhu.first!, stem: tp.first!).scriptConverted)
                                 .font(.caption2).foregroundStyle(isCurrent ? Ky.cinnabar : Ky.gold)
                         }
-                        .frame(maxWidth: .infinity).padding(.vertical, 6)
-                        .background(isCurrent ? Ky.qingdai.opacity(0.14) : Ky.elevated)
-                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(isCurrent ? Ky.qingdai : Color.clear, lineWidth: 1.2))
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.timeCellPaddingV)
+                        .background(isCurrent ? Ky.qingdai.opacity(KanyuV6.Metric.timeCurrentOpacity) : Ky.elevated)
+                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.calendarCellRadius).stroke(isCurrent ? Ky.qingdai : Color.clear, lineWidth: KanyuV6.Metric.calendarTodayWidth))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.calendarCellRadius))
                     }
                 }
                 Text("口径：时干按五鼠遁自日干推；夜子时（23 点后）时干按次日日干推，以本盘时柱为准。".scriptConverted)
-                    .font(.caption2).foregroundStyle(Ky.sub)
+                    .font(KanyuV6.Typography.dateNote).foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .kyCard()
@@ -1603,7 +1607,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 Spacer()
                 Button("返回流年".scriptConverted) { timeLevel = 1 }.font(.caption).foregroundStyle(Ky.qingdai)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.timeCellGap), count: 4), spacing: KanyuV6.Metric.timeCellGap) {
                 ForEach(branches.indices, id: \.self) { i in
                     let gz = BaziTables.monthGanZhi(yearStem: ygz.first!, monthBranch: branches[i].0)
                     let rel = BaziTables.relation(gz.last!, chart.monthPillar.last!)
@@ -1631,10 +1635,10 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let dayStemForTime: Character = flowHour == 23
             ? BaziEngine.dayPillar(for: flowDate.addingTimeInterval(86400)).first! : dp.first!
         let tp = BaziTables.timeGanZhi(dayStem: dayStemForTime, hour: flowHour)
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: KanyuV6.Metric.calendarStackGap) {
             Text("选定流日".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
             KyChineseDatePicker(date: $flowDate)
-            Stepper("选定流时：\(flowHour):00（\(tp)时）", value: $flowHour, in: 0...23).tint(Ky.qingdai)
+            Stepper("选定流时：\(flowHour):00（\(tp)时）".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit()
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("流日干支".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -1805,18 +1809,20 @@ struct GanZhiLookupView: View {
 
                     VStack(alignment: .leading, spacing: 6) {
                         Text("2. 选定月支（月干按五虎遁自动配为 \(derivedMonthGZ)）".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 6), spacing: 6) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.timeCellGap), count: 6), spacing: KanyuV6.Metric.timeCellGap) {
                             ForEach(Self.monthBranches, id: \.self) { mb in
                                 let active = monthBranch == mb
                                 let mgz = BaziTables.monthGanZhi(yearStem: yearGZ.first!, monthBranch: mb)
                                 Button { monthBranch = mb } label: {
                                     Text(mgz)
                                         .font(.system(.callout, design: .serif)).fontWeight(active ? .bold : .regular)
-                                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.timeCellPaddingV)
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
-                                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                }.buttonStyle(.plain)
+                                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.calendarCellRadius, style: .continuous))
+                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
+                                }.buttonStyle(KyPressButtonStyle())
+                                .accessibilityAddTraits(active ? .isSelected : [])
                             }
                         }
                     }
@@ -1831,7 +1837,7 @@ struct GanZhiLookupView: View {
 
                     VStack(alignment: .leading, spacing: 6) {
                         Text("4. 选定时支（时干按五鼠遁自动配为 \(derivedTimeGZ)）".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 6), spacing: 6) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.timeCellGap), count: 6), spacing: KanyuV6.Metric.timeCellGap) {
                             ForEach(Self.branches, id: \.self) { hb in
                                 let active = hourBranch == hb
                                 let hIdx = Self.branches.firstIndex(of: hb) ?? 0
@@ -1839,11 +1845,13 @@ struct GanZhiLookupView: View {
                                 Button { hourBranch = hb } label: {
                                     Text(tgz)
                                         .font(.system(.callout, design: .serif)).fontWeight(active ? .bold : .regular)
-                                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                                        .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.timeCellPaddingV)
                                         .background(active ? Ky.qingdai : Ky.elevated)
                                         .foregroundStyle(active ? Color.white : Ky.ink)
-                                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                }.buttonStyle(.plain)
+                                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.calendarCellRadius, style: .continuous))
+                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
+                                }.buttonStyle(KyPressButtonStyle())
+                                .accessibilityAddTraits(active ? .isSelected : [])
                             }
                         }
                     }
