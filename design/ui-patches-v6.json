@@ -8482,5 +8482,179 @@
     "before": "struct KyPressButtonStyle: ButtonStyle {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .scaleEffect(configuration.isPressed\n                         ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)\n            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)",
     "after": "struct KyPressButtonStyle: ButtonStyle {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @Environment(\\.isEnabled) private var enabled\n    func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .scaleEffect(configuration.isPressed\n                         ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)\n            .opacity(enabled\n                     ? (configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)\n                     : KanyuV6.Metric.disabledOpacity)",
     "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"本地智能问答\").font",
+    "after": "Text(\"本地智能问答\".scriptConverted).font",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"本地试点 · 九类原生事实筛选\")",
+    "after": "Text(\"本地试点 · 九类原生事实筛选\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Toggle(\"启用端侧 AI\",",
+    "after": "Toggle(\"启用端侧 AI\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Label(AppleLocalAIProvider().isAvailable ? \"Apple Intelligence 可用\" : \"Apple Intelligence 暂不可用\",",
+    "after": "Label(AppleLocalAIProvider().isAvailable ? \"Apple Intelligence 可用\".scriptConverted : \"Apple Intelligence 暂不可用\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"Qwen 本地\").tag(true)",
+    "after": "Text(\"Qwen 本地\".scriptConverted).tag(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。\")",
+    "after": "Text(\"仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Picker(\"命主\", selection: selection)",
+    "after": "Picker(\"命主\".scriptConverted, selection: selection)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"请选择人物\").tag(nil as UUID?)",
+    "after": "Text(\"请选择人物\".scriptConverted).tag(nil as UUID?)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Picker(\"事实来源\", selection: $input.scope)",
+    "after": "Picker(\"事实来源\".scriptConverted, selection: $input.scope)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(scope.rawValue).tag(scope)",
+    "after": "Text(scope.rawValue.scriptConverted).tag(scope)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "TextField(\"公历年份（1900–2100）\",",
+    "after": "TextField(\"公历年份（1900–2100）\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"年度传统分类，人物仅作为记录归属。\")",
+    "after": "Text(\"年度传统分类，人物仅作为记录归属。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Toggle(\"真太阳时校正\",",
+    "after": "Toggle(\"真太阳时校正\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"固定试点口径：拆补法 · 恒寄坤二 · 布暗干。\")",
+    "after": "Text(\"固定试点口径：拆补法 · 恒寄坤二 · 布暗干。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "TextField(\"明确输入经度（东正西负）\",",
+    "after": "TextField(\"明确输入经度（东正西负）\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "TextField(\"明确输入纬度（北正南负）\",",
+    "after": "TextField(\"明确输入纬度（北正南负）\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"沿用原星命近似算法，明确输入经纬度，不使用地点默认值。\")",
+    "after": "Text(\"沿用原星命近似算法，明确输入经纬度，不使用地点默认值。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。\")",
+    "after": "Text(\"模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "TextField(\"例如：四柱与日主是什么\",",
+    "after": "TextField(\"例如：四柱与日主是什么\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Label(controller.enabled ? \"筛选盘面事实\" : \"查看本机盘面\",",
+    "after": "Label(controller.enabled ? \"筛选盘面事实\".scriptConverted : \"查看本机盘面\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Toggle(\"保存当前人物问答记录\",",
+    "after": "Toggle(\"保存当前人物问答记录\".scriptConverted,",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。\")",
+    "after": "Text(\"默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。\")",
+    "after": "Text(\"旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Button(\"清除当前人物的新历史\", role: .destructive)",
+    "after": "Button(\"清除当前人物的新历史\".scriptConverted, role: .destructive)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": ".confirmationDialog(\"清除当前人物的新历史？\", isPresented: $showClear)",
+    "after": ".confirmationDialog(\"清除当前人物的新历史？\".scriptConverted, isPresented: $showClear)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Button(\"清除\", role: .destructive)",
+    "after": "Button(\"清除\".scriptConverted, role: .destructive)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Button(\"取消\", role: .cancel) {}",
+    "after": "Button(\"取消\".scriptConverted, role: .cancel) {}",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(r.source).font(.headline)",
+    "after": "Text(r.source.scriptConverted).font(.headline)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"盘上无据：当前试点未匹配可展示的字段。\")",
+    "after": "Text(\"盘上无据：当前试点未匹配可展示的字段。\".scriptConverted)",
+    "count": 1
   }
 ]
