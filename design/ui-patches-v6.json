@@ -8278,5 +8278,89 @@
     "before": ".shadow(color: .black.opacity(0.06),",
     "after": ".shadow(color: .black.opacity(KanyuV6.Metric.toolRowShadowOpacity),",
     "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Stepper(\"\\(startYear)\", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai)",
+    "after": "Stepper(\"\\(startYear)\", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"查询起始年份\").accessibilityValue(\"\\(startYear)年\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Stepper(\"\\(endYear)\", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai)",
+    "after": "Stepper(\"\\(endYear)\", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"查询结束年份\").accessibilityValue(\"\\(endYear)年\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "Stepper(\"\", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai)",
+    "after": "Stepper(\"\", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"农历流月\").accessibilityValue(\"\\(lmonth)月\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "Stepper(\"\", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))\n                        .labelsHidden().tint(Ky.qingdai)",
+    "after": "Stepper(\"\", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))\n                        .labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"年度报告年份\").accessibilityValue(\"\\(selectedYear)年\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "ProgressView().controlSize(.small).tint(Ky.qingdai)",
+    "after": "ProgressView().controlSize(.small).tint(Ky.qingdai).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            ProgressView()\n                .tint(Ky.qingdai)",
+    "after": "            ProgressView()\n                .tint(Ky.qingdai)\n                .accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "TextField(\"姓名（按人归档）\", text: $personName)\n                            .submitLabel(.done)",
+    "after": "TextField(\"姓名（按人归档）\", text: $personName)\n                            .submitLabel(.done).autocorrectionDisabled()",
+    "count": 2
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "TextField(\"姓名\", text: $person.name).submitLabel(.done)",
+    "after": "TextField(\"姓名\", text: $person.name).submitLabel(.done).autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "TextField(\"关系（本人/丈夫/儿子/客户…，可空）\", text: $person.relation).submitLabel(.done)",
+    "after": "TextField(\"关系（本人/丈夫/儿子/客户…，可空）\", text: $person.relation).submitLabel(.done).autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "TextField(\"人物（姓名）\", text: $personName).submitLabel(.next)",
+    "after": "TextField(\"人物（姓名）\", text: $personName).submitLabel(.next).autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "        .background(Ky.bg)\n        .navigationTitle(\"全部工具\".scriptConverted)",
+    "after": "        .background(Ky.bg)\n        .scrollDismissesKeyboard(.interactively)\n        .navigationTitle(\"全部工具\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ClassicsModule.swift",
+    "before": "        .navigationTitle(\"古籍检索\".scriptConverted)",
+    "after": "        .scrollDismissesKeyboard(.interactively)\n        .navigationTitle(\"古籍检索\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))",
+    "after": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))\n        .scrollDismissesKeyboard(.interactively)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))",
+    "after": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))\n        .scrollDismissesKeyboard(.interactively)",
+    "count": 1
   }
 ]
