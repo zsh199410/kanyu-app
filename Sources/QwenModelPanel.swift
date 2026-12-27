@@ -249,143 +249,144 @@ struct QwenModelPanel: View {
     @State private var confirmDelete = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Qwen 本地模型").font(.headline).foregroundStyle(Ky.ink).accessibilityAddTraits(.isHeader)
-            Text("权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另有少量配置文件 · 仅非蜂窝、非计费网络主动下载 · 默认不下载。")
+        VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            Text("Qwen 本地模型".scriptConverted).font(.headline).foregroundStyle(Ky.ink).accessibilityAddTraits(.isHeader)
+            Text("权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另有少量配置文件 · 仅非蜂窝、非计费网络主动下载 · 默认不下载。".scriptConverted)
                 .font(.caption).foregroundStyle(Ky.sub)
-            Text("试点要求真机及至少约 6 GB 物理内存；不保证所有设备可运行。当前仅按完整文件续传，暂停或退出会取消当前文件。")
+            Text("试点要求真机及至少约 6 GB 物理内存；不保证所有设备可运行。当前仅按完整文件续传，暂停或退出会取消当前文件。".scriptConverted)
                 .font(.caption).foregroundStyle(Ky.sub)
-            Text(model.installed ? "文件已安装（推理前完整校验）" : "未安装完整模型")
+            Text(model.installed ? "文件已安装（推理前完整校验）".scriptConverted : "未安装完整模型".scriptConverted)
                 .font(.callout).foregroundStyle(Ky.sub)
-                .accessibilityLabel("模型状态").accessibilityValue(model.installed ? "文件已安装，推理前完整校验" : "未安装完整模型")
-            if !QwenEngine.eligibleDevice { Text("当前设备不满足试点运行条件。").font(.caption).foregroundStyle(Ky.sub) }
-            LabeledContent("已占空间", value: model.occupiedBytes.map {
+                .accessibilityLabel("模型状态".scriptConverted).accessibilityValue(model.installed ? "文件已安装，推理前完整校验".scriptConverted : "未安装完整模型".scriptConverted)
+            if !QwenEngine.eligibleDevice { Text("当前设备不满足试点运行条件。".scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
+            LabeledContent("已占空间".scriptConverted, value: (model.occupiedBytes.map {
                 QwenModelState.byteText($0) + (model.installed ? "（完整模型）" : $0 > 0 ? "（未完成下载）" : "")
-            } ?? "统计中")
+            } ?? "统计中").scriptConverted)
                 .font(.callout).foregroundStyle(Ky.sub)
-                .accessibilityLabel("模型已占空间")
-                .accessibilityValue(model.occupiedBytes.map { QwenModelState.byteText($0) } ?? "统计中")
+                .accessibilityLabel("模型已占空间".scriptConverted)
+                .accessibilityValue((model.occupiedBytes.map { QwenModelState.byteText($0) } ?? "统计中").scriptConverted)
             if !model.installed, (model.occupiedBytes ?? 0) > 0 {
-                Text("断点续传状态：已有 \(QwenModelState.byteText(model.occupiedBytes ?? 0)) 未完成文件。点「下载 / 继续」会先逐个校验，已完整的跳过、只补缺的或坏的；当前文件下到一半被取消时，该文件需重下。")
+                Text("断点续传状态：已有 \(QwenModelState.byteText(model.occupiedBytes ?? 0)) 未完成文件。点「下载 / 继续」会先逐个校验，已完整的跳过、只补缺的或坏的；当前文件下到一半被取消时，该文件需重下。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
             }
             if !model.installed {
-                LabeledContent("可用空间", value: model.freeBytes.map(QwenModelState.byteText) ?? "统计中")
+                LabeledContent("可用空间".scriptConverted, value: (model.freeBytes.map(QwenModelState.byteText) ?? "统计中").scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
                 if QwenModelState.spaceSufficient(free: model.freeBytes,
                                                    occupied: model.occupiedBytes,
                                                    expected: QwenEngine.expectedWeightBytes) == false {
-                    Text("空间预检：可用空间不够装完整模型（另需约 500 MB 校验预留）。先清理空间再下载，免得下到一半失败。")
+                    Text("空间预检：可用空间不够装完整模型（另需约 500 MB 校验预留）。先清理空间再下载，免得下到一半失败。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.cinnabar)
-                        .accessibilityLabel("空间预检不足，先清理空间再下载")
+                        .accessibilityLabel("空间预检不足，先清理空间再下载".scriptConverted)
                 }
             }
             // 热状态/低电量每 5 秒刷新一次快照，不靠其他状态变化带动重绘。
             TimelineView(.periodic(from: .now, by: 5)) { _ in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(QwenModelState.thermalText(QwenEngine.thermalState))
+                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
+                    Text(QwenModelState.thermalText(QwenEngine.thermalState).scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     if QwenEngine.lowPowerMode {
-                        Text("低电量模式开着：推理后不保留热模型，下次会重新加载、慢一些；关掉低电量模式会快一点。")
+                        Text("低电量模式开着：推理后不保留热模型，下次会重新加载、慢一些；关掉低电量模式会快一点。".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
                 }
             }
             if model.total > 0 {
                 ProgressView(value: Double(model.done), total: Double(model.total))
-                    .accessibilityLabel("模型下载进度")
-                    .accessibilityValue(String(format: "已下载 %.0f%%", Double(model.done) * 100 / Double(model.total)))
+                    .tint(Ky.qingdai)
+                    .accessibilityLabel("模型下载进度".scriptConverted)
+                    .accessibilityValue(String(format: "已下载 %.0f%%", Double(model.done) * 100 / Double(model.total)).scriptConverted)
                     .accessibilityIdentifier("qwen.downloadProgress")
                 Text(String(format: "已下载 %.0f%% · %.0f / %.0f MB",
                             Double(model.done) * 100 / Double(model.total),
-                            Double(model.done) / 1_000_000, Double(model.total) / 1_000_000))
+                            Double(model.done) / 1_000_000, Double(model.total) / 1_000_000).scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
             }
-            LabeledContent("推理队列", value: model.queueStatusText)
+            LabeledContent("推理队列".scriptConverted, value: model.queueStatusText.scriptConverted)
                 .font(.callout).foregroundStyle(Ky.sub)
                 .accessibilityIdentifier("qwen.queue")
             if let started = model.inferenceStartedAt {
                 TimelineView(.periodic(from: started, by: 1)) { context in
-                    Text("推理中 · 已用 \(max(0, Int(context.date.timeIntervalSince(started)))) 秒")
+                    Text("推理中 · 已用 \(max(0, Int(context.date.timeIntervalSince(started)))) 秒".scriptConverted)
                         .font(.callout).foregroundStyle(Ky.sub)
                 }
                 HStack {
-                    Button(model.cancelRequested ? "已请求取消" : "取消推理") { model.cancelInference() }
-                        .buttonStyle(.bordered).disabled(model.cancelRequested)
-                    Text("取消后当前这一步结束即停，不删模型、不影响档案。")
+                    Button(model.cancelRequested ? "已请求取消".scriptConverted : "取消推理".scriptConverted) { model.cancelInference() }
+                        .buttonStyle(.bordered).tint(Ky.qingdai).disabled(model.cancelRequested)
+                    Text("取消后当前这一步结束即停，不删模型、不影响档案。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }
             } else if inferenceBusy {
-                Text("推理中（由其他页面发起，在发起页面可取消）。")
+                Text("推理中（由其他页面发起，在发起页面可取消）。".scriptConverted)
                     .font(.callout).foregroundStyle(Ky.sub)
             } else if let seconds = model.lastInferenceSeconds {
-                Text(String(format: "上次运行用时 %.1f 秒（含取消或未完成）。", seconds))
+                Text(String(format: "上次运行用时 %.1f 秒（含取消或未完成）。", seconds).scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
             }
             if !model.inferenceHistory.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("最近推理（只记耗时与字数，不存内容）")
+                    Text("最近推理（只记耗时与字数，不存内容）".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     if let stats = QwenModelState.historyStats(model.inferenceHistory) {
                         Text(String(format: "近 %d 次平均 %.1f 秒 · 约 %.0f 字/秒（本机实测，不作性能承诺）",
                                     stats.count, stats.averageSeconds,
-                                    stats.charsPerSecond))
+                                    stats.charsPerSecond).scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityIdentifier("qwen.historyStats")
                     }
                     ForEach(model.inferenceHistory) { record in
-                        Text("\(record.date.formatted(date: .omitted, time: .shortened)) · "
+                        Text(("\(record.date.formatted(date: .omitted, time: .shortened)) · "
                              + String(format: "%.1f 秒", record.seconds)
-                             + " · 输出 \(record.outputChars) 字")
+                             + " · 输出 \(record.outputChars) 字").scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
-                    HStack(spacing: 12) {
+                    HStack(spacing: KanyuV6.Metric.rowGap) {
                         ShareLink(item: QwenModelState.historyExportText(
                             model.inferenceHistory)) {
-                            Label("导出推理记录", systemImage: "square.and.arrow.up")
+                            Label("导出推理记录".scriptConverted, systemImage: "square.and.arrow.up")
                                 .font(.caption)
                         }.accessibilityIdentifier("qwen.exportHistory")
-                        Button("清除推理记录") { model.clearInferenceHistory() }
-                            .buttonStyle(.borderless).font(.caption)
-                            .accessibilityHint("只清耗时与字数记录，不删模型")
+                        Button("清除推理记录".scriptConverted) { model.clearInferenceHistory() }
+                            .buttonStyle(.borderless).tint(Ky.qingdai).font(.caption)
+                            .accessibilityHint("只清耗时与字数记录，不删模型".scriptConverted)
                     }
                 }
             }
             if !model.quickCheckText.isEmpty {
-                Text(model.quickCheckText).font(.caption).foregroundStyle(Ky.sub)
+                Text(model.quickCheckText.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             }
-            if !model.status.isEmpty { Text(model.status).font(.caption).foregroundStyle(Ky.sub) }
+            if !model.status.isEmpty { Text(model.status.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
             HStack {
                 if model.working {
-                    Button("取消下载") { model.cancel() }.buttonStyle(.bordered).accessibilityHint("已校验的完整文件保留，下次继续")
+                    Button("取消下载".scriptConverted) { model.cancel() }.buttonStyle(.bordered).tint(Ky.qingdai).accessibilityHint("已校验的完整文件保留，下次继续".scriptConverted)
                 } else {
-                    Button("下载 / 继续") { confirm = true }
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityHint("约 1.72 GB，仅非蜂窝、非计费网络，下载前会再次确认")
+                    Button("下载 / 继续".scriptConverted) { confirm = true }
+                        .buttonStyle(.borderedProminent).tint(Ky.qingdai)
+                        .accessibilityHint("约 1.72 GB，仅非蜂窝、非计费网络，下载前会再次确认".scriptConverted)
                         .accessibilityIdentifier("qwen.download")
                         .disabled(model.installed || !QwenEngine.eligibleDevice || inferenceBusy || model.inferring)
-                    Button("快速自检") { model.runQuickCheck() }
-                        .buttonStyle(.bordered)
+                    Button("快速自检".scriptConverted) { model.runQuickCheck() }
+                        .buttonStyle(.bordered).tint(Ky.qingdai)
                         .disabled(model.working || inferenceBusy || model.inferring)
-                        .accessibilityHint("只核模型文件齐全与大小，不算哈希、不联网")
+                        .accessibilityHint("只核模型文件齐全与大小，不算哈希、不联网".scriptConverted)
                         .accessibilityIdentifier("qwen.quickCheck")
-                    Button("删除文件", role: .destructive) { confirmDelete = true }
-                        .buttonStyle(.bordered)
+                    Button("删除文件".scriptConverted, role: .destructive) { confirmDelete = true }
+                        .buttonStyle(.bordered).tint(Ky.qingdai)
                         .disabled(inferenceBusy || model.inferring || (!model.installed && (model.occupiedBytes ?? 0) == 0))
-                        .accessibilityHint("删除完整与未完成模型文件，删除前会再次确认")
+                        .accessibilityHint("删除完整与未完成模型文件，删除前会再次确认".scriptConverted)
                 }
             }
         }
-        .confirmationDialog("仅下载公开模型文件，权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另需预留校验空间，不上传档案。", isPresented: $confirm) {
-            Button("开始下载") { model.install() }
-            Button("取消", role: .cancel) {}
+        .confirmationDialog("仅下载公开模型文件，权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另需预留校验空间，不上传档案。".scriptConverted, isPresented: $confirm) {
+            Button("开始下载".scriptConverted) { model.install() }
+            Button("取消".scriptConverted, role: .cancel) {}
         }
-        .confirmationDialog("删除模型文件，释放 \(model.occupiedBytes.map(QwenModelState.byteText) ?? "已占") 空间？",
+        .confirmationDialog("删除模型文件，释放 \(model.occupiedBytes.map(QwenModelState.byteText) ?? "已占") 空间？".scriptConverted,
                             isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("只删模型目录", role: .destructive) { model.remove() }
-            Button("取消", role: .cancel) {}
+            Button("只删模型目录".scriptConverted, role: .destructive) { model.remove() }
+            Button("取消".scriptConverted, role: .cancel) {}
         } message: {
-            Text("只删除完整与未完成的模型文件，不删档案、历史与报告。删除后要用需重新下载。")
+            Text("只删除完整与未完成的模型文件，不删档案、历史与报告。删除后要用需重新下载。".scriptConverted)
         }
         .task { await model.refresh() }
     }

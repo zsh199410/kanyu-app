@@ -477,38 +477,38 @@ struct AskView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Text("本地智能问答").font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
-                    Text("本地试点 · 九类原生事实筛选").font(.subheadline).foregroundStyle(Ky.sub)
-                    Toggle("启用端侧 AI", isOn: $controller.enabled).tint(Ky.qingdai)
-                    Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用" : "Apple Intelligence 暂不可用", systemImage: "cpu")
+                    Text("本地智能问答".scriptConverted).font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
+                    Text("本地试点 · 九类原生事实筛选".scriptConverted).font(.subheadline).foregroundStyle(Ky.sub)
+                    Toggle("启用端侧 AI".scriptConverted, isOn: $controller.enabled).tint(Ky.qingdai)
+                    Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用".scriptConverted : "Apple Intelligence 暂不可用".scriptConverted, systemImage: "cpu")
                         .font(.callout).foregroundStyle(Ky.sub)
                     Picker("端侧模型".scriptConverted, selection: $useQwen) {
                         Text("Apple Intelligence").tag(false)
-                        Text("Qwen 本地").tag(true)
+                        Text("Qwen 本地".scriptConverted).tag(true)
                     }.pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: useQwen)
                     .disabled(controller.busy || qwen.working)
                     Text("所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     QwenModelPanel(model: qwen, inferenceBusy: controller.busy)
-                    Text("仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。")
+                    Text("仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
-                Picker("命主", selection: selection) {
-                    Text("请选择人物").tag(nil as UUID?)
+                Picker("命主".scriptConverted, selection: selection) {
+                    Text("请选择人物".scriptConverted).tag(nil as UUID?)
                     ForEach(peopleStore.people) { p in Text(p.name).tag(Optional(p.id)) }
                 }.pickerStyle(.menu).tint(Ky.qingdai)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Picker("事实来源", selection: $input.scope) {
-                        ForEach(LocalFactScope.allCases) { scope in Text(scope.rawValue).tag(scope) }
+                    Picker("事实来源".scriptConverted, selection: $input.scope) {
+                        ForEach(LocalFactScope.allCases) { scope in Text(scope.rawValue.scriptConverted).tag(scope) }
                     }
                     .pickerStyle(.menu).tint(Ky.qingdai)
                     if input.scope.usesYear {
-                        TextField("公历年份（1900–2100）", text: $input.year).keyboardType(.numberPad)
+                        TextField("公历年份（1900–2100）".scriptConverted, text: $input.year).keyboardType(.numberPad)
                             .focused($fieldFocused)
                             .kyFormField(focused: fieldFocused)
-                        Text("年度传统分类，人物仅作为记录归属。").font(.caption).foregroundStyle(Ky.sub)
+                        Text("年度传统分类，人物仅作为记录归属。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                     }
                     if input.scope.usesEventTime {
                         DatePicker("起局钟表时间（北京）".scriptConverted, selection: $input.eventTime)
@@ -516,29 +516,29 @@ struct AskView: View {
                             .environment(\.locale, Locale(identifier: "zh_CN"))
                             .datePickerStyle(.compact).tint(Ky.qingdai)
                         if input.scope == .qimen {
-                            Toggle("真太阳时校正", isOn: $input.qimenCorrectTime).tint(Ky.qingdai)
-                            Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。").font(.caption).foregroundStyle(Ky.sub)
+                            Toggle("真太阳时校正".scriptConverted, isOn: $input.qimenCorrectTime).tint(Ky.qingdai)
+                            Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         }
                     }
                     if input.scope == .astro || input.scope == .meihua || (input.scope == .qimen && input.qimenCorrectTime) {
-                        TextField("明确输入经度（东正西负）", text: $input.longitude)
+                        TextField("明确输入经度（东正西负）".scriptConverted, text: $input.longitude)
                             .keyboardType(.numbersAndPunctuation)
                             .focused($fieldFocused)
                             .kyFormField(focused: fieldFocused)
                     }
                     if input.scope == .astro {
-                        TextField("明确输入纬度（北正南负）", text: $input.latitude)
+                        TextField("明确输入纬度（北正南负）".scriptConverted, text: $input.latitude)
                             .keyboardType(.numbersAndPunctuation)
                             .focused($fieldFocused)
                             .kyFormField(focused: fieldFocused)
-                        Text("沿用原星命近似算法，明确输入经纬度，不使用地点默认值。").font(.caption).foregroundStyle(Ky.sub)
+                        Text("沿用原星命近似算法，明确输入经纬度，不使用地点默认值。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                     }
                 }
                 .padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
                 .disabled(controller.busy)
-                Text("模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。")
+                Text("模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
-                TextField("例如：四柱与日主是什么", text: $controller.question)
+                TextField("例如：四柱与日主是什么".scriptConverted, text: $controller.question)
                     .focused($fieldFocused)
                     .submitLabel(.done)
                     .kyFormField(focused: fieldFocused)
@@ -553,7 +553,7 @@ struct AskView: View {
                             controller.submit(peopleStore: peopleStore, input: input)
                         }
                     } label: {
-                        Label(controller.enabled ? "筛选盘面事实" : "查看本机盘面", systemImage: "sparkles")
+                        Label(controller.enabled ? "筛选盘面事实".scriptConverted : "查看本机盘面".scriptConverted, systemImage: "sparkles")
                     }
                     .buttonStyle(.borderedProminent).tint(Ky.qingdai)
                     .disabled(controller.busy || controller.selectedID == nil || !(2...200).contains(controller.question.trimmingCharacters(in: .whitespacesAndNewlines).count))
@@ -571,21 +571,21 @@ struct AskView: View {
                 if let record = controller.result { recordCard(record) }
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Toggle("保存当前人物问答记录", isOn: $controller.keepHistory).tint(Ky.qingdai)
-                    Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。")
+                    Toggle("保存当前人物问答记录".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai)
+                    Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     if controller.hasLegacyHistory {
-                        Text("旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。")
+                        Text("旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。".scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                     }
                     if controller.selectedID != nil {
-                        Button("清除当前人物的新历史", role: .destructive) {
+                        Button("清除当前人物的新历史".scriptConverted, role: .destructive) {
                             clearOwner = controller.selectedID
                             showClear = true
                         }
-                            .confirmationDialog("清除当前人物的新历史？", isPresented: $showClear) {
-                                Button("清除", role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }
-                                Button("取消", role: .cancel) {}
+                            .confirmationDialog("清除当前人物的新历史？".scriptConverted, isPresented: $showClear) {
+                                Button("清除".scriptConverted, role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }
+                                Button("取消".scriptConverted, role: .cancel) {}
                             }
                     }
                     ForEach(controller.history) { record in
@@ -616,11 +616,11 @@ struct AskView: View {
 
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-            Text(r.source).font(.headline).foregroundStyle(Ky.qingdai)
+            Text(r.source.scriptConverted).font(.headline).foregroundStyle(Ky.qingdai)
             Text(r.rule).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)
             Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
             if r.facts.isEmpty {
-                Text("盘上无据：当前试点未匹配可展示的字段。")
+                Text("盘上无据：当前试点未匹配可展示的字段。".scriptConverted)
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
                     .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
