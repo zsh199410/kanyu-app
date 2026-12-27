@@ -6868,5 +6868,83 @@
   "before": "            Text(\"计法：天干各 1.0，地支藏干本气 1.0 / 中气 0.5 / 余气 0.3，归一化百分比；强弱取用仍以月令提纲与本气通根为纲。\".scriptConverted)\n                .font(.caption2).foregroundStyle(Ky.sub)",
   "after": "            Text(\"计法：天干各 1.0，地支藏干本气 1.0 / 中气 0.5 / 余气 0.3，归一化百分比；强弱取用仍以月令提纲与本气通根为纲。\".scriptConverted)\n                .font(KanyuV6.Typography.chartFootnote).foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
   "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "            TextField(placeholder, text: $text)",
+  "after": "            TextField(placeholder.scriptConverted, text: $text)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "        .shadow(color: .black.opacity(0.04), radius: 6, y: 2)",
+  "after": "        .shadow(color: .black.opacity(KanyuV6.Metric.searchShadowOpacity),\n                radius: KanyuV6.Metric.searchShadowRadius,\n                y: KanyuV6.Metric.searchShadowY)",
+  "count": 1
+ },
+ {
+  "path": "Sources/DesignSystemV6_Extensions.swift",
+  "before": "                            Text(item.title)\n                            if let c = item.count {\n                                Text(\"\\(c)\")\n                                    .font(.footnote.monospacedDigit().weight(.bold))\n                                    .opacity(0.85)\n                            }",
+  "after": "                            Text(item.title.scriptConverted)\n                                .lineLimit(1).minimumScaleFactor(0.85)\n                            if let c = item.count {\n                                Text(\"\\(c)\")\n                                    .font(.footnote.monospacedDigit().weight(.bold))\n                                    .opacity(KanyuV6.Metric.filterCountOpacity)\n                            }",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                                } label: {\n                                    Text(\"\\(Self.categories[cIdx].0) \\(count)\".scriptConverted)\n                                        .font(.caption).fontWeight(active ? .bold : .medium)\n                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)\n                                        .background(active ? Ky.qingdai : Ky.elevated)\n                                        .foregroundStyle(active ? Color.white : Ky.ink)\n                                        .clipShape(Capsule())\n                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                                        .contentShape(Rectangle())\n                                }.buttonStyle(.plain)",
+  "after": "                                } label: {\n                                    HStack(spacing: KanyuV6.Metric.spaceXS) {\n                                        Text(Self.categories[cIdx].0.scriptConverted)\n                                            .lineLimit(1).minimumScaleFactor(0.85)\n                                        Text(\"\\(count)\")\n                                            .font(.footnote.monospacedDigit().weight(.bold))\n                                            .opacity(KanyuV6.Metric.filterCountOpacity)\n                                    }\n                                    .font(.subheadline.weight(active ? .semibold : .medium))\n                                    .padding(.horizontal, KanyuV6.Metric.spaceM)\n                                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                                    .background(active ? Ky.qingdai : Ky.elevated)\n                                    .foregroundStyle(active ? Ky.bg : Ky.ink)\n                                    .clipShape(Capsule())\n                                    .overlay(Capsule().strokeBorder(active ? Ky.qingdai : Ky.line,\n                                                                    lineWidth: KanyuV6.Metric.hairline)\n                                                .allowsHitTesting(false))\n                                    .contentShape(Rectangle())\n                                }.buttonStyle(KyPressButtonStyle())",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                    HStack(spacing: KanyuV6.Metric.spaceS) {\n                        Image(systemName: \"magnifyingglass\").font(.caption).foregroundStyle(Ky.sub).accessibilityHidden(true)\n                        TextField(\"搜解读主题或关键词，如：事业、婚姻、调候\", text: $searchQuery)\n                            .font(.caption)\n                        if !searchQuery.isEmpty {\n                            Button { searchQuery = \"\" } label: {\n                                Image(systemName: \"xmark.circle.fill\").font(.caption).foregroundStyle(Ky.sub)\n                                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                                    .contentShape(Rectangle())\n                            }\n                            .accessibilityLabel(\"清除搜索\")\n                        }\n                    }\n                    .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)\n                    .background(Ky.elevated)\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))",
+  "after": "                    HStack(spacing: KanyuV6.Metric.spaceS) {\n                        Image(systemName: \"magnifyingglass\").font(.body.weight(.medium)).foregroundStyle(Ky.sub).accessibilityHidden(true)\n                        TextField(\"搜解读主题或关键词，如：事业、婚姻、调候\".scriptConverted, text: $searchQuery)\n                            .font(KanyuV6.Typography.rowDetail)\n                            .foregroundStyle(Ky.ink)\n                            .textInputAutocapitalization(.never)\n                            .disableAutocorrection(true)\n                            .submitLabel(.search)\n                        if !searchQuery.isEmpty {\n                            Button { searchQuery = \"\" } label: {\n                                Image(systemName: \"xmark.circle.fill\").font(.body).foregroundStyle(Ky.sub)\n                                    .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)\n                                    .contentShape(Rectangle())\n                            }\n                            .buttonStyle(KyPressButtonStyle())\n                            .accessibilityLabel(\"清除搜索\")\n                        }\n                    }\n                    .padding(.leading, KanyuV6.Metric.spaceM)\n                    .padding(.trailing, KanyuV6.Metric.spaceXS)\n                    .frame(minHeight: KanyuV6.Metric.buttonHeight)\n                    .background(Ky.elevated)\n                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                                .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                                .allowsHitTesting(false))",
+  "count": 1
+ },
+ {
+  "path": "Sources/InterpretModule.swift",
+  "before": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有匹配的解盘维度\", message: \"请切换上方分类或清空搜索词。\")",
+  "after": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有匹配的解盘维度\", message: \"请切换上方分类或清空搜索词。\",\n                                 actionTitle: searchQuery.isEmpty ? nil : \"清空搜索词\",\n                                 action: searchQuery.isEmpty ? nil : { searchQuery = \"\" })",
+  "count": 1
+ },
+ {
+  "path": "Sources/AllToolsView.swift",
+  "before": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有找到相关工具\", message: \"换个关键词试试，或切换上方的分类。\")",
+  "after": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有找到相关工具\", message: \"换个关键词试试，或切换上方的分类。\",\n                                 actionTitle: \"清除搜索与分类\",\n                                 action: { query = \"\"; selectedGroup = 0 })",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "                Section(header: Text(\"检索命中 \\(hits.count) 句\".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {",
+  "after": "                Section(header: Text(\"检索命中 \\(hits.count) 句\".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).monospacedDigit().textCase(nil)) {",
+  "count": 1
+ },
+ {
+  "path": "Sources/ClassicsModule.swift",
+  "before": "                        KyEmptyState(icon: \"magnifyingglass\", title: \"没有命中\", message: \"没有命中，换个词试试。\")",
+  "after": "                        KyEmptyState(icon: \"magnifyingglass\", title: \"没有命中\", message: \"没有命中，换个词试试。\",\n                                     actionTitle: \"清除搜索\", action: { query = \"\" })",
+  "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有找到相关内容\",\n                        message: \"试试“真北”“四化”或“大运”，也可以搜索功能名称。\")",
+  "after": "                    KyEmptyState(icon: \"magnifyingglass\", title: \"没有找到相关内容\",\n                        message: \"试试“真北”“四化”或“大运”，也可以搜索功能名称。\",\n                        actionTitle: query.isEmpty ? nil : \"清除搜索\",\n                        action: query.isEmpty ? nil : { query = \"\" })",
+  "count": 1
+ },
+ {
+  "path": "Sources/LearningModule.swift",
+  "before": "        .searchable(text: $query, prompt: \"搜功能、术语或问题\")",
+  "after": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "            ForEach(groups, id: \\.0) { g in",
+  "after": "            if !store.people.isEmpty && filtered.isEmpty {\n                KyEmptyState(icon: \"magnifyingglass\", title: \"没有找到人物\", message: \"换个姓名、关系或标签试试，或清除搜索查看全部人物。\",\n                             actionTitle: \"清除搜索\", action: { query = \"\" })\n                    .listRowBackground(Color.clear)\n                    .listRowSeparator(.hidden)\n                    .listRowInsets(EdgeInsets(top: KanyuV6.Metric.spaceS, leading: KanyuV6.Metric.pageInset, bottom: KanyuV6.Metric.spaceS, trailing: KanyuV6.Metric.pageInset))\n            }\n            ForEach(groups, id: \\.0) { g in",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "        .searchable(text: $query, prompt: \"搜姓名、关系或标签\")",
+  "after": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))",
+  "count": 1
  }
 ]
