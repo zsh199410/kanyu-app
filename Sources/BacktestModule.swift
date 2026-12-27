@@ -147,7 +147,7 @@ struct BacktestBarRow: View {
                 Text(title.scriptConverted).font(.subheadline).foregroundStyle(Ky.ink)
                 Spacer()
                 Text(detail.scriptConverted).font(.caption.monospacedDigit()).foregroundStyle(Ky.sub)
-                    .lineLimit(1).minimumScaleFactor(0.85)
+                    .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {

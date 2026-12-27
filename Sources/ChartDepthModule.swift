@@ -490,7 +490,7 @@ struct ChartDepthView: View {
                     .frame(width: KanyuV6.Metric.chartNameTile, alignment: .trailing)
                 Text(pillarText.scriptConverted)
                     .font(.caption2).foregroundStyle(Ky.sub)
-                    .lineLimit(1).minimumScaleFactor(0.85)
+                    .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 2)
@@ -577,7 +577,7 @@ struct ChartDepthView: View {
                 Image(systemName: "scope").font(.caption2).foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                 Text(item.title.scriptConverted)
                     .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.ink)
-                    .lineLimit(1).minimumScaleFactor(0.85)
+                    .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                 Spacer()
                 Text(label)
                     .font(.caption).fontWeight(.bold).foregroundStyle(isSel ? Ky.cinnabar : Ky.ink)

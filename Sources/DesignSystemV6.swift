@@ -178,6 +178,14 @@ enum KanyuV6 {
         static let iconTextGap: CGFloat = 6
         static let iconTextGapTight: CGFloat = 3
         static let iconRowGap: CGFloat = 10
+        // 695 UI: milestone audit residuals named once — tint
+        // fills were bare 0.13 in sixteen icon/chip backgrounds
+        // (KyBadge keeps badgeFillOpacity), single-line shrink
+        // floor bare 0.85 in nineteen rows, qimen glossary term
+        // column bare 52 in three disclosure groups.
+        static let tintFillOpacity: Double = 0.13
+        static let minimumScaleFactor: CGFloat = 0.85
+        static let glossaryTermWidth: CGFloat = 52
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3
@@ -520,7 +528,7 @@ struct KanyuV6EmptyState: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(message).font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(theme.secondary)
-                .lineSpacing(3)
+                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

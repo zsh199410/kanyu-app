@@ -506,7 +506,7 @@ struct BaziHomeView: View {
                                 .foregroundStyle(Ky.gold)
                                 .accessibilityHidden(true)
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                                .background(Ky.gold.opacity(0.13))
+                                .background(Ky.gold.opacity(KanyuV6.Metric.tintFillOpacity))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
@@ -600,7 +600,7 @@ struct BaziHomeView: View {
                 }
                 .font(.caption).fontWeight(.semibold)
                 .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
-                .background(Ky.qingdai.opacity(0.13))
+                .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .foregroundStyle(Ky.qingdai)
                 .clipShape(Capsule())
             }.buttonStyle(.plain)
@@ -820,7 +820,7 @@ struct BaziResultView: View {
             } else if selectedPillar != nil || yunSource != nil {
                 Text("本柱与他柱暂无五合、六合、三合、冲、刑、穿牵动。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
-                    .lineSpacing(2)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -1244,7 +1244,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 .foregroundStyle(color)
                 .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTileCompact, height: KanyuV6.Metric.iconTileCompact)
-                .background(color.opacity(0.13))
+                .background(color.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title.scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink).fixedSize(horizontal: false, vertical: true)
@@ -1442,7 +1442,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             if chart.dayunGanZhi.isEmpty {
                 Text("暂无大运资料，请核对人物档案。".scriptConverted)
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)
-                    .lineSpacing(3)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 if timeLevel <= 1 { timeNavRow() }
@@ -1895,7 +1895,7 @@ struct GanZhiLookupView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             Text("原因：该年柱的此节气月内正好未逢「\(dayGZ)」日（一月约 30 天而甲子周期为 60 天，故每个月仅有约一半日柱出现），可换相邻年份或扩大年份范围再查。".scriptConverted)
                                 .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub).multilineTextAlignment(.center)
-                                .lineSpacing(3)
+                                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.sectionGap).kyCard()

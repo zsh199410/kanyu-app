@@ -256,7 +256,7 @@ struct ZiweiHomeView: View {
                                 .foregroundStyle(Ky.gold)
                                 .accessibilityHidden(true)
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                                .background(Ky.gold.opacity(0.13))
+                                .background(Ky.gold.opacity(KanyuV6.Metric.tintFillOpacity))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
@@ -317,7 +317,7 @@ struct ZiweiHomeView: View {
                 }
                 .font(.caption).fontWeight(.semibold)
                 .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
-                .background(Ky.qingdai.opacity(0.13))
+                .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .foregroundStyle(Ky.qingdai)
                 .clipShape(Capsule())
             }.buttonStyle(.plain)

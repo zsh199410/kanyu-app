@@ -616,7 +616,7 @@ struct AskView: View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(r.source).font(.headline).foregroundStyle(Ky.qingdai)
             Text(r.rule).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing)
-            Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
+            Text(r.capturedAt, style: .date).font(.caption).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
             if r.facts.isEmpty {
                 Text("盘上无据：当前试点未匹配可展示的字段。")
                     .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.sub)

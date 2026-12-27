@@ -939,7 +939,7 @@ struct PalmRecordListView: View {
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text("\(r.personName.isEmpty ? "未命名" : r.personName) · \(r.kind)")
                                 .font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
-                            Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
+                            Text(r.summary.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                         }
                     }
                 }

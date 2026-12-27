@@ -839,7 +839,7 @@ struct ClassicsView: View {
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                             Text("白话转述：".scriptConverted + ln.baihua.scriptConverted).font(.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.captionLineSpacing).fixedSize(horizontal: false, vertical: true)
-                            Text("\(b.title) · \(c.no) \(c.title) · \(c.source) 第 \(ln.n) 句".scriptConverted).font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
+                            Text("\(b.title) · \(c.no) \(c.title) · \(c.source) 第 \(ln.n) 句".scriptConverted).font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                         }
                     }
                     if hits.isEmpty {

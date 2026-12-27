@@ -309,7 +309,7 @@ struct PeopleView: View {
                     Text(p.name).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
                     Text(p.gender == "M" ? "男" : "女").font(.caption2).foregroundStyle(Ky.sub)
                     if !p.tags.isEmpty {
-                        Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1).minimumScaleFactor(0.85)
+                        Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                     }
                 }
                 Text(Self.fmt.string(from: p.birthDate) + (p.useLongitude ? " · 经度 \(String(format: "%.1f", p.longitude))" : " · 钟表时间".scriptConverted))
@@ -589,7 +589,7 @@ struct PersonDetailView: View {
         HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             KyBadge(text: label, color: Ky.qingdai)
                 .frame(width: 68, alignment: .leading)
-            Text(text).font(.caption).foregroundStyle(Ky.ink).lineSpacing(2.5)
+            Text(text).font(.caption).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.captionLineSpacing)
         }
     }
 

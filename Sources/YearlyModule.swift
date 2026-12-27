@@ -387,7 +387,7 @@ struct LifePlanView: View {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         HStack(spacing: KanyuV6.Metric.spaceS) {
                             Text("\(String(r.year)) · \(age) 岁 · \(r.gz)").monospacedDigit()
-                                .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)
+                                .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                             KyBadge(text: r.level, color: isGate ? Ky.cinnabar : (isMain ? Ky.qingdai : Ky.sub), filled: isGate)
                             Spacer()
                             Text(di.map { chart.dayunGanZhi[$0] + "运" } ?? "童限")

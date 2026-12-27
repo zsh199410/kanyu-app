@@ -1254,7 +1254,7 @@ struct QimenHomeView: View {
                 } else {
                     Text("未能起局：节气或干支不在口径表内，请换个时间再试。".scriptConverted)
                         .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.cinnabar)
-                        .lineSpacing(3)
+                        .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         .fixedSize(horizontal: false, vertical: true)
                         .onAppear { AppErrorCenter.shared.report("奇门起局失败：当前时间不在定局口径表内，请换个时间再试。") }
                 }
@@ -1652,7 +1652,7 @@ struct QimenHomeView: View {
             DisclosureGroup("八门".scriptConverted) {
                 ForEach(QimenGlossary.doors.indices, id: \.self) { i in
                     HStack(alignment: .top) {
-                        Text(QimenGlossary.doors[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 52, alignment: .leading)
+                        Text(QimenGlossary.doors[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)
                         Text(QimenGlossary.doors[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
@@ -1661,7 +1661,7 @@ struct QimenHomeView: View {
             DisclosureGroup("九星".scriptConverted) {
                 ForEach(QimenGlossary.stars.indices, id: \.self) { i in
                     HStack(alignment: .top) {
-                        Text(QimenGlossary.stars[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 52, alignment: .leading)
+                        Text(QimenGlossary.stars[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)
                         Text(QimenGlossary.stars[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
@@ -1670,7 +1670,7 @@ struct QimenHomeView: View {
             DisclosureGroup("八神".scriptConverted) {
                 ForEach(QimenGlossary.gods.indices, id: \.self) { i in
                     HStack(alignment: .top) {
-                        Text(QimenGlossary.gods[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 52, alignment: .leading)
+                        Text(QimenGlossary.gods[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)
                         Text(QimenGlossary.gods[i].1.scriptConverted).font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)

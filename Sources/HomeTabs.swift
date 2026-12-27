@@ -413,8 +413,8 @@ struct WealthView: View {
 
     private func metricBox(_ label: String, _ value: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-            Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
-            Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.85)
+            Text(label).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
+            Text(value).font(.subheadline).fontWeight(.bold).foregroundStyle(color).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .kySubCard()
@@ -627,7 +627,7 @@ struct MyView: View {
                         Text(currentPersonDisplayName)
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text(currentPersonSubtitle)
-                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
+                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                     }
                     Spacer()
                     Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
@@ -811,7 +811,7 @@ struct MyView: View {
         } label: {
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 Image(systemName: icon).font(KanyuV6.Typography.iconTileGlyph).foregroundStyle(color).accessibilityHidden(true)
-                    .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).background(color.opacity(0.13))
+                    .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).background(color.opacity(KanyuV6.Metric.tintFillOpacity))
                     .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                                 .strokeBorder(color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
@@ -863,13 +863,13 @@ struct AboutView: View {
                 KySectionTitle(title: "隐私说明", trailing: "本机优先")
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("核心排盘可在本机运行，人物档案、前瞻与测量记录默认保存在本机；每日通知为本地通知。AI 问答会发送问题原文及所选人物的姓名、出生日期时间、性别、经度和时间校正选项到 bazi.vip668.xin。盲测、回测与远程服务也需要联网；勘察包上传由你主动操作。客户端不能核实服务端的留存、日志和模型转发策略。重要数据请独立备份。".scriptConverted)
-                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                 }.kyCard()
 
                 KySectionTitle(title: "致谢", trailing: "五典正法")
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("断语口径以《滴天髓》《子平真诠》《穷通宝鉴》《三命通会》《渊海子平》五典为准；紫微亮度表采中州派口径；奇门拆补法定局依《奇门遁甲统宗》。金标准对拍与依据链见学堂页「依据与金标准」。".scriptConverted)
-                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                 }.kyCard()
             }
             .padding(.horizontal, KanyuV6.Metric.pageInset)

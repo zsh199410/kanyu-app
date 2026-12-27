@@ -546,7 +546,7 @@ struct AllToolsView: View {
                 .foregroundStyle(item.color)
                 .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                .background(item.color.opacity(0.13))
+                .background(item.color.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                             .strokeBorder(item.color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)

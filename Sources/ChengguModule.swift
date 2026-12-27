@@ -262,7 +262,7 @@ struct ChengguView: View {
                         ForEach(r.lines.indices, id: \.self) { i in
                             Text(r.lines[i] + "，")
                                 .font(.system(.body, design: .serif)).foregroundStyle(Ky.ink)
-                                .lineSpacing(3)
+                                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         }
                         Text(ChengguEngine.sourceNote.scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)

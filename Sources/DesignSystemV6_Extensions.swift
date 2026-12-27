@@ -142,7 +142,7 @@ struct KyPersonSwitcher: View {
                         Text(baziSummary.scriptConverted)
                             .font(KanyuV6.Typography.caption)
                             .foregroundStyle(Ky.sub)
-                            .lineSpacing(2)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -202,7 +202,7 @@ struct KyPersonSwitcher: View {
                         Text("建档后，八字、紫微、合参及个人择吉将自动联动".scriptConverted)
                             .font(KanyuV6.Typography.caption)
                             .foregroundStyle(Ky.sub)
-                            .lineSpacing(2)
+                            .lineSpacing(KanyuV6.Typography.noteLineSpacing)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
@@ -382,7 +382,7 @@ struct KyChartLegend: View {
                         Text("\(it.symbol)\(it.name)")
                             .font(KanyuV6.Typography.caption.weight(.medium))
                             .foregroundStyle(Ky.ink)
-                            .lineLimit(1).minimumScaleFactor(0.85)
+                            .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                         if !it.valueText.isEmpty {
                             Text(it.valueText)
                                 .font(KyV2.tabular(11, weight: .semibold))
@@ -482,7 +482,7 @@ struct KyFilterBar: View {
                     } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
                             Text(item.title.scriptConverted)
-                                .lineLimit(1).minimumScaleFactor(0.85)
+                                .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                             if let c = item.count {
                                 Text("\(c)")
                                     .font(.footnote.monospacedDigit().weight(.bold))
@@ -601,7 +601,7 @@ struct KySettingsRow: View {
                 .foregroundStyle(tint)
                 .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                .background(tint.opacity(0.13))
+                .background(tint.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                             .strokeBorder(tint.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)

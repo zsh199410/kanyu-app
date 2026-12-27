@@ -828,7 +828,7 @@ struct InterpretView: View {
                             Text((name.isEmpty ? "本盘" : name) + " · \(allItems.count) 项解读 · ".scriptConverted + accuracyLine(titles: allItems.map { $0.title }).scriptConverted)
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                             Text("日主 \(chart.rizhu) · 四柱 \(chart.pillars.joined(separator: " ")) · 每条附盘面与典籍依据".scriptConverted)
-                                .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
+                                .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                         }
                         Spacer()
                         Button { showGlossary = true } label: {
@@ -875,7 +875,7 @@ struct InterpretView: View {
                                 } label: {
                                     HStack(spacing: KanyuV6.Metric.spaceXS) {
                                         Text(Self.categories[cIdx].0.scriptConverted)
-                                            .lineLimit(1).minimumScaleFactor(0.85)
+                                            .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                                         Text("\(count)")
                                             .font(.footnote.monospacedDigit().weight(.bold))
                                             .opacity(KanyuV6.Metric.filterCountOpacity)

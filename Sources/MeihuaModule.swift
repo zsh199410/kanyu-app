@@ -1087,6 +1087,8 @@ struct MeihuaView: View {
                 Text("只做时间起卦：一事一断的占卜辅助线，不编断语。起卦后自动进前瞻登记，到期回验。".scriptConverted)
                     .font(.subheadline)
                     .foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     DatePicker("起卦时间".scriptConverted, selection: $date)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
@@ -1109,10 +1111,12 @@ struct MeihuaView: View {
                         Button("起卦并登记前瞻".scriptConverted) {
                             cast(register: true)
                         }
+                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         .buttonStyle(.borderedProminent).tint(Ky.qingdai)
                         Button("只起卦不登记".scriptConverted) {
                             cast(register: false)
                         }
+                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         .buttonStyle(.bordered).tint(Ky.qingdai)
                     }
                     if !errorText.isEmpty {
@@ -1130,15 +1134,23 @@ struct MeihuaView: View {
                 }
                 Text(MeihuaEngine.disclaimer.scriptConverted)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(MeihuaEngine.source.scriptConverted)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("依据与金标准：起卦法传为宋·邵雍《梅花易数》年月日时起卦；农历与真太阳时与 Web paipan.py 同口径（默认经度 107.8 梁平，晚子时 sect=2，闰月上半月本月、下半月下月）；六爻世应六亲为京房八宫纳甲通行口径。金标准见 Web test_meihua_liuyao.py（13 例时间起卦＋乾坤本宫＋闰月／晚子时边界逐项复算）。".scriptConverted)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding()
+            .padding(.horizontal, KanyuV6.Metric.pageInset)
+            .padding(.top, KanyuV6.Metric.spaceM)
+            .padding(.bottom, 100)
         }
         .background(Ky.bg)
         .scrollDismissesKeyboard(.interactively)
@@ -1173,16 +1185,18 @@ struct MeihuaView: View {
                 .font(.headline)
             Text("\(g.upper)上\(g.lower)下")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Ky.sub)
             Text("卦辞：\(g.guaci)")
             Text("白话：\(g.guaciBaihua)".scriptConverted)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Ky.sub)
+                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(KanyuV6.Metric.cardInset)
         .background(Ky.elevated)
-        .cornerRadius(KanyuV6.Metric.innerRadius)
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
     }
 
     private func resultView(_ r: MeihuaResult) -> some View {
@@ -1199,7 +1213,7 @@ struct MeihuaView: View {
             }
             .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(KanyuV6.Metric.innerRadius)
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             guaCard(title: "本卦", g: r.ben)
             guaCard(title: "互卦", g: r.hu)
             guaCard(title: "变卦", g: r.bian)
@@ -1209,26 +1223,30 @@ struct MeihuaView: View {
                 Text(r.movingYao.text)
                 Text("白话：\(r.movingYao.baihua)".scriptConverted)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("变爻：\(r.movingBianLine.branch)\(r.movingBianLine.wuxing)\(r.movingBianLine.qin)（变卦\(r.bian.name) · \(r.bianPalace)\(r.bianGeneration)）".scriptConverted)
                     .font(.subheadline)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(KanyuV6.Metric.innerRadius)
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("体用生克".scriptConverted)
                     .font(.headline)
                 Text("\(r.tiyongLabel)：\(r.tiyongText)".scriptConverted)
                 Text(r.huRelationText.scriptConverted)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
+                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(KanyuV6.Metric.innerRadius)
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                 Text("六爻 · \(r.palace)\(r.generation)（世\(r.shi)应\(r.ying)）".scriptConverted)
                     .font(.headline)
@@ -1255,15 +1273,15 @@ struct MeihuaView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(KanyuV6.Metric.cardInset)
             .background(Ky.elevated)
-            .cornerRadius(KanyuV6.Metric.innerRadius)
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             if registered {
                 Text("已自动进前瞻登记，原文冻结，到期在前瞻登记簿回验。".scriptConverted)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
             } else {
                 Text("本次只起卦，未登记前瞻；点「起卦并登记前瞻」才会写入登记簿。".scriptConverted)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Ky.sub)
             }
         }
     }

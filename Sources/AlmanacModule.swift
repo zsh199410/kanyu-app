@@ -183,13 +183,13 @@ struct AlmanacView: View {
                     HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         KyBadge(text: "宜", color: Ky.jade, filled: true)
                         Text((info.dayYi.isEmpty ? "诸事不宜" : info.dayYi.joined(separator: " · ")).scriptConverted)
-                            .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                            .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     }
                     KanyuV6Divider(leadingInset: KanyuV6.Metric.iconTile)
                     HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         KyBadge(text: "忌", color: Ky.cinnabar, filled: true)
                         Text((info.dayJi.isEmpty ? "无特定忌事" : info.dayJi.joined(separator: " · ")).scriptConverted)
-                            .font(.callout).foregroundStyle(Ky.sub).lineSpacing(3)
+                            .font(.callout).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     }
                 }
                 .kyCard()
@@ -218,8 +218,8 @@ struct AlmanacView: View {
                                 .frame(width: KanyuV6.Metric.iconTile, alignment: .leading)
                             KyBadge(text: t.luck, color: t.luck == "吉" ? Ky.jade : Ky.cinnabar)
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                                Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(0.85)
-                                Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(0.85)
+                                Text(t.yi.scriptConverted).font(.caption).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
+                                Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                             }
                             Spacer(minLength: 0)
                         }
@@ -470,7 +470,7 @@ struct YunQiView: View {
                     HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
                         Text(q.0 + "季").font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai).frame(width: 28, alignment: .leading)
                         Text("主气 \(qZhu)；客气 \(qKe)。\(q.2)\(tongText)".scriptConverted)
-                            .font(.caption).foregroundStyle(Ky.ink).lineSpacing(2)
+                            .font(.caption).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                     }
                 }
             }
@@ -708,10 +708,10 @@ struct TodayFortuneCard: View {
                                 .font(.caption).fontWeight(.bold).foregroundStyle(Ky.gold)
                                 .frame(width: 86, alignment: .leading)
                             Text(ln.text.scriptConverted)
-                                .font(.callout).foregroundStyle(Ky.ink).lineSpacing(3)
+                                .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                         }
                         Text(ln.basis.scriptConverted)
-                            .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                            .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                             .padding(.leading, 92)
                     }
                     if ln.id != lines.last?.id {

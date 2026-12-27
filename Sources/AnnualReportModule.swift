@@ -277,7 +277,7 @@ struct AnnualArchiveView: View {
                 .foregroundStyle(Ky.qingdai)
                 .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                .background(Ky.qingdai.opacity(0.13))
+                .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
@@ -287,7 +287,7 @@ struct AnnualArchiveView: View {
                         Text("\(y) 年".scriptConverted)
                             .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                             .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
-                            .background(Ky.qingdai.opacity(0.13))
+                            .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                             .clipShape(Capsule())
                     }
                 }

@@ -311,7 +311,7 @@ Text(item.title.scriptConverted).font(.system(.subheadline, design:.serif)).font
 Spacer()
 KyBadge(text: item.tag, color: Ky.cinnabar)
 }
-Text(item.conclusion.scriptConverted).font(.system(size: 13, weight:.medium)).foregroundStyle(Ky.ink).lineSpacing(3)
+Text(item.conclusion.scriptConverted).font(.system(size: 13, weight:.medium)).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
 VStack(alignment:.leading, spacing: KanyuV6.Metric.spaceXS) {
 Text("• 八字依据：\(item.baziFact)".scriptConverted).font(.system(size: 11.5)).foregroundStyle(Ky.sub)
 Text("• 星盘依据：\(item.astroFact)".scriptConverted).font(.system(size: 11.5)).foregroundStyle(Ky.sub)

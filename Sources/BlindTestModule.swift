@@ -287,7 +287,7 @@ struct BlindTestView: View {
                                 .fontWeight(.bold)
                                 .foregroundStyle(Ky.gold)
                                 .frame(width: 24, height: 24)
-                                .background(Ky.gold.opacity(0.13))
+                                .background(Ky.gold.opacity(KanyuV6.Metric.tintFillOpacity))
                                 .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                             Text(opt.text.scriptConverted)
                                 .font(.callout)

@@ -302,7 +302,7 @@ struct ReportCenterView: View {
                 .foregroundStyle(Ky.qingdai)
                 .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                .background(Ky.qingdai.opacity(0.13))
+                .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                     .strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
@@ -330,7 +330,7 @@ struct ReportCenterView: View {
                 .foregroundStyle(Ky.qingdai)
                 .accessibilityHidden(true)
                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
-                .background(Ky.qingdai.opacity(0.13))
+                .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
                     .strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
@@ -343,17 +343,17 @@ struct ReportCenterView: View {
                         Text(tier.scriptConverted)
                             .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                             .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
-                            .background(Ky.qingdai.opacity(0.13))
+                            .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                             .clipShape(Capsule())
                             .overlay(Capsule().strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
                     }
                 }
                 if let hash = e.hashShort {
                     Text("\(Self.dateFmt.string(from: e.generatedAt)) · \(e.sizeKB) KB · 哈希 \(hash)")
-                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
+                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                 } else {
                     Text("\(Self.dateFmt.string(from: e.generatedAt)) · \(e.sizeKB) KB")
-                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
+                        .font(.caption2).foregroundStyle(Ky.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                 }
             }
             Spacer()
