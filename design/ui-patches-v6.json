@@ -8434,5 +8434,53 @@
     "before": "经度 \\(String(format: \"%.1f\", p.longitude))",
     "after": "经度 \\(String(format: \"%.1f°\", p.longitude))",
     "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "Label(renderError, systemImage: \"exclamationmark.triangle\")",
+    "after": "Label(renderError.scriptConverted, systemImage: \"exclamationmark.triangle\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "Button(\"重新生成海报\") { render() }",
+    "after": "Button(\"重新生成海报\".scriptConverted) { render() }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                TextField(\"例如：四柱与日主是什么\", text: $controller.question)\n                    .focused($fieldFocused)\n                    .submitLabel(.done)\n                    .kyFormField(focused: fieldFocused)\n                    .disabled(controller.busy)",
+    "after": "                TextField(\"例如：四柱与日主是什么\", text: $controller.question)\n                    .focused($fieldFocused)\n                    .submitLabel(.done)\n                    .kyFormField(focused: fieldFocused)\n                    .disabled(controller.busy)\n                Text(\"问题须为 2–200 字，未选命主时不可提交。\".scriptConverted)\n                    .font(.caption).foregroundStyle(Ky.sub)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(controller.notice)",
+    "after": "Text(controller.notice.scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".accessibilityLabel(\"四柱：年柱 \\(ch.pillars[0])，月柱 \\(ch.pillars[1])，日柱 \\(ch.pillars[2])，时柱 \\(ch.pillars[3])，日主 \\(ch.rizhu)\")",
+    "after": ".accessibilityLabel(\"四柱：年柱 \\(ch.pillars[0])，月柱 \\(ch.pillars[1])，日柱 \\(ch.pillars[2])，时柱 \\(ch.pillars[3])，日主 \\(ch.rizhu)\")\n        .accessibilityHint(\"长按柱位查看详情\".scriptConverted)\n        .accessibilityAction(named: \"查看年柱详情\".scriptConverted) { guard !enlarged else { return }; detailPillar = 0; showDetail = true }\n        .accessibilityAction(named: \"查看月柱详情\".scriptConverted) { guard !enlarged else { return }; detailPillar = 1; showDetail = true }\n        .accessibilityAction(named: \"查看日柱详情\".scriptConverted) { guard !enlarged else { return }; detailPillar = 2; showDetail = true }\n        .accessibilityAction(named: \"查看时柱详情\".scriptConverted) { guard !enlarged else { return }; detailPillar = 3; showDetail = true }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": ".opacity(n > 0 ? 1 : 0.55)",
+    "after": ".opacity(n > 0 ? 1 : KanyuV6.Metric.disabledOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": ".accessibilityLabel(\"\\(name)共 \\(n) 处，点按定位\")",
+    "after": ".accessibilityLabel(n > 0 ? \"\\(name)共 \\(n) 处，点按定位\" : \"\\(name)共 0 处，无可定位\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "struct KyPressButtonStyle: ButtonStyle {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .scaleEffect(configuration.isPressed\n                         ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)\n            .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)",
+    "after": "struct KyPressButtonStyle: ButtonStyle {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @Environment(\\.isEnabled) private var enabled\n    func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .scaleEffect(configuration.isPressed\n                         ? KyV2.pressScale(reduceMotion: reduceMotion) : 1)\n            .opacity(enabled\n                     ? (configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)\n                     : KanyuV6.Metric.disabledOpacity)",
+    "count": 1
   }
 ]
