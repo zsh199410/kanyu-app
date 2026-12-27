@@ -1863,9 +1863,9 @@ struct GanZhiLookupView: View {
                     HStack {
                         Text("查询年份范围".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         Spacer()
-                        Stepper("\(startYear)", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai)
+                        Stepper("\(startYear)", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai).accessibilityLabel("查询起始年份").accessibilityValue("\(startYear)年")
                         Text("\(String(startYear)) – \(String(endYear)) 年").font(KyV2.tabular(13, weight: .bold)).foregroundStyle(Ky.ink)
-                        Stepper("\(endYear)", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai)
+                        Stepper("\(endYear)", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai).accessibilityLabel("查询结束年份").accessibilityValue("\(endYear)年")
                     }
 
                     Picker("排盘性别".scriptConverted, selection: $gender) {

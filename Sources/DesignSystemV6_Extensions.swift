@@ -559,6 +559,7 @@ struct KyLoadingState: View {
         HStack(spacing: KanyuV6.Metric.rowGap) {
             ProgressView()
                 .tint(Ky.qingdai)
+                .accessibilityHidden(true)
             Text(title.scriptConverted)
                 .font(KanyuV6.Typography.rowDetail.weight(.medium))
                 .foregroundStyle(Ky.sub)

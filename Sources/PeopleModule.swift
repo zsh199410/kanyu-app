@@ -237,6 +237,7 @@ struct PeopleView: View {
             }
         }
         .searchable(text: $query, prompt: Text("搜姓名、关系或标签".scriptConverted))
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle("人物档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
@@ -348,8 +349,8 @@ struct PersonFormView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("姓名", text: $person.name).submitLabel(.done)
-                TextField("关系（本人/丈夫/儿子/客户…，可空）", text: $person.relation).submitLabel(.done)
+                TextField("姓名", text: $person.name).submitLabel(.done).autocorrectionDisabled()
+                TextField("关系（本人/丈夫/儿子/客户…，可空）", text: $person.relation).submitLabel(.done).autocorrectionDisabled()
                 TextField("标签（逗号分隔，可搜）", text: $person.tags).submitLabel(.done).autocorrectionDisabled()
                 Picker("性别".scriptConverted, selection: $person.gender) { Text("男").tag("M"); Text("女").tag("F") }
                     .pickerStyle(.segmented).tint(Ky.qingdai)
@@ -531,7 +532,7 @@ struct PersonDetailView: View {
                 } label: {
                     HStack(spacing: KanyuV6.Metric.spaceS) {
                         if generatingPDF {
-                            ProgressView().controlSize(.small).tint(Ky.qingdai)
+                            ProgressView().controlSize(.small).tint(Ky.qingdai).accessibilityHidden(true)
                         } else {
                             Image(systemName: "doc.badge.gearshape").foregroundStyle(Ky.qingdai).accessibilityHidden(true)
                         }

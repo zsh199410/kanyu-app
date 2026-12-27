@@ -865,6 +865,7 @@ struct ClassicsView: View {
             }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle("古籍检索".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
