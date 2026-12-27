@@ -496,20 +496,22 @@ struct AskView: View {
                 Picker("命主", selection: selection) {
                     Text("请选择人物").tag(nil as UUID?)
                     ForEach(peopleStore.people) { p in Text(p.name).tag(Optional(p.id)) }
-                }.pickerStyle(.menu)
+                }.pickerStyle(.menu).tint(Ky.qingdai)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Picker("事实来源", selection: $input.scope) {
                         ForEach(LocalFactScope.allCases) { scope in Text(scope.rawValue).tag(scope) }
                     }
-                    .pickerStyle(.menu)
+                    .pickerStyle(.menu).tint(Ky.qingdai)
                     if input.scope.usesYear {
                         TextField("公历年份（1900–2100）", text: $input.year).keyboardType(.numberPad)
                             .focused($fieldFocused)
+                            .kyFormField(focused: fieldFocused)
                         Text("年度传统分类，人物仅作为记录归属。").font(.caption).foregroundStyle(Ky.sub)
                     }
                     if input.scope.usesEventTime {
                         DatePicker("起局钟表时间（北京）", selection: $input.eventTime)
                             .environment(\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)
+                            .datePickerStyle(.compact).tint(Ky.qingdai)
                         if input.scope == .qimen {
                             Toggle("真太阳时校正", isOn: $input.qimenCorrectTime).tint(Ky.qingdai)
                             Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。").font(.caption).foregroundStyle(Ky.sub)
@@ -519,22 +521,24 @@ struct AskView: View {
                         TextField("明确输入经度（东正西负）", text: $input.longitude)
                             .keyboardType(.numbersAndPunctuation)
                             .focused($fieldFocused)
+                            .kyFormField(focused: fieldFocused)
                     }
                     if input.scope == .astro {
                         TextField("明确输入纬度（北正南负）", text: $input.latitude)
                             .keyboardType(.numbersAndPunctuation)
                             .focused($fieldFocused)
+                            .kyFormField(focused: fieldFocused)
                         Text("沿用原星命近似算法，明确输入经纬度，不使用地点默认值。").font(.caption).foregroundStyle(Ky.sub)
                     }
                 }
-                .textFieldStyle(.roundedBorder)
-                .padding().background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius))
+                .padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
                 .disabled(controller.busy)
                 Text("模型只筛选引擎已生成的盘面字段，显示原文而不是自由生成的断语。不能据此判断疾病、寿命、投资或其他现实结果。")
                     .font(.caption).foregroundStyle(Ky.sub)
                 TextField("例如：四柱与日主是什么", text: $controller.question)
-                    .textFieldStyle(.roundedBorder)
                     .focused($fieldFocused)
+                    .submitLabel(.done)
+                    .kyFormField(focused: fieldFocused)
                     .disabled(controller.busy)
                 HStack {
                     Button {

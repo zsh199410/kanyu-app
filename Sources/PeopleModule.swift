@@ -339,11 +339,12 @@ struct PersonFormView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("姓名", text: $person.name)
-                TextField("关系（本人/丈夫/儿子/客户…，可空）", text: $person.relation)
-                TextField("标签（逗号分隔，可搜）", text: $person.tags)
+                TextField("姓名", text: $person.name).submitLabel(.done)
+                TextField("关系（本人/丈夫/儿子/客户…，可空）", text: $person.relation).submitLabel(.done)
+                TextField("标签（逗号分隔，可搜）", text: $person.tags).submitLabel(.done).autocorrectionDisabled()
                 Picker("性别".scriptConverted, selection: $person.gender) { Text("男").tag("M"); Text("女").tag("F") }
                     .pickerStyle(.segmented)
+                    .sensoryFeedback(.selection, trigger: person.gender)
                 Section {
                     BirthInputView(clock: $birth, useLongitude: $person.useLongitude, longitudeText: $longitudeText)
                 }

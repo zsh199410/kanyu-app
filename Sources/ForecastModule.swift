@@ -150,8 +150,8 @@ struct ForecastFormView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("人物（姓名）", text: $personName)
-                Stepper("目标年份：\(year)", value: $year, in: 2024...2100)
+                TextField("人物（姓名）", text: $personName).submitLabel(.next)
+                Stepper("目标年份：\(year)", value: $year, in: 2024...2100).tint(Ky.qingdai)
                 TextField("断语原文（写下冻结，不可改）", text: $text, axis: .vertical).lineLimit(3...6)
             }
             .navigationTitle("新登记".scriptConverted)

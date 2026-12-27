@@ -435,13 +435,14 @@ struct HandMeasureView: View {
                             .padding(KanyuV6.Metric.rowGap).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     }
                 }
-                if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }
-                if !tiltNote.isEmpty { Text(tiltNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }
+                if !note.isEmpty { Text(note.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }
+                if !tiltNote.isEmpty { Text(tiltNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }
                 if let m = measure { measureCard(m) }
                 if box.image != nil && measure != nil {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         TextField("姓名（按人归档）", text: $personName)
-                            .textFieldStyle(.roundedBorder)
+                            .submitLabel(.done)
+                            .kyFormField()
                         Button(savedTip ? "已保存到测量记录" : "保存记录（照片＋描线＋测量值）") {
                             let flat = lines.flatMap { $0.flatMap { [$0.x, $0.y] } }
                             let mm = measure!; let sum = "\(mm.palmType)；掌宽/掌长 \(String(format: "%.2f", mm.palmWidth / mm.palmLen))；食指/无名指 \(String(format: "%.2f", mm.ratio24))"
@@ -669,10 +670,11 @@ struct FaceMeasureView: View {
                     resultCard
                     if let fe = fiveEyes { fiveEyesCard(fe) }
                     if !poseNote.isEmpty { Text(poseNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
-                    if !faceNote.isEmpty { Text(faceNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar) }
+                    if !faceNote.isEmpty { Text(faceNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         TextField("姓名（按人归档）", text: $personName)
-                            .textFieldStyle(.roundedBorder)
+                            .submitLabel(.done)
+                            .kyFormField()
                         Button(savedTip ? "已保存到测量记录" : "保存记录（照片＋三停比例）") {
                             let up = marks[1] - marks[0]; let mid = marks[2] - marks[1]; let low = marks[3] - marks[2]
                             let t = up + mid + low

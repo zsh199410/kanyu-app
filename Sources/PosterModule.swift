@@ -1385,7 +1385,7 @@ struct PosterSheetView: View {
                         Text(option.rawValue).tag(option)
                     }
                 }
-                .pickerStyle(.menu)
+                .pickerStyle(.menu).tint(Ky.qingdai)
                 .onChange(of: style) { _, _ in
                     fileURL = nil; previewImage = nil; saveMessage = nil
                 }

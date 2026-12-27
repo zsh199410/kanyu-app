@@ -397,9 +397,9 @@ struct KyChineseDatePicker: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
+            Text(title).font(.subheadline).fontWeight(.semibold).monospacedDigit().foregroundStyle(Ky.ink)
             DatePicker("", selection: $date, displayedComponents: .date)
-                .datePickerStyle(.graphical)
+                .datePickerStyle(.graphical).tint(Ky.qingdai)
                 .environment(\.locale, Locale(identifier: "zh_CN"))
                 .labelsHidden()
         }

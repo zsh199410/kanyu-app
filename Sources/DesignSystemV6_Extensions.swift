@@ -440,6 +440,25 @@ struct KySearchBar: View {
     }
 }
 
+// 687 UI: unified form field chrome — elevated paper fill,
+// inner radius, hairline border; focus turns the border qingdai
+// at twice the hairline. Replaces system roundedBorder on
+// entry surfaces so fields match the birth-name field chrome.
+extension View {
+    func kyFormField(focused: Bool = false) -> some View {
+        self
+            .padding(.horizontal, KanyuV6.Metric.rowGap)
+            .padding(.vertical, KanyuV6.Metric.spaceS)
+            .frame(minHeight: KanyuV6.Metric.fieldMinHeight)
+            .background(Ky.elevated)
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.fieldRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.fieldRadius, style: .continuous)
+                .stroke(focused ? Ky.qingdai : Ky.line,
+                        lineWidth: focused ? KanyuV6.Metric.fieldFocusWidth : KanyuV6.Metric.hairline)
+                .allowsHitTesting(false))
+    }
+}
+
 struct KyFilterBar: View {
     let options: [(title: String, count: Int?)]
     @Binding var selectedIndex: Int

@@ -107,6 +107,12 @@ enum KanyuV6 {
         static let cardShadowOpacityDark: Double = 0.32
         static let contactShadowRadius: CGFloat = 2
         static let contactShadowY: CGFloat = 1
+        // 687 UI: form field metrics named once — height meets the
+        // 44pt hit target, radius matches innerRadius, focus stroke
+        // is exactly twice the hairline.
+        static let fieldMinHeight: CGFloat = 44
+        static let fieldRadius: CGFloat = 14
+        static let fieldFocusWidth: CGFloat = 1.4
         /// Spacing scale on the 8pt grid (pure, for tests/audit).
         static let spacingScale: [CGFloat] = [spaceXS, spaceS, rowGap,
                                               spaceM, sectionGap, spaceXL]

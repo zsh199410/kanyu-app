@@ -1089,18 +1089,20 @@ struct MeihuaView: View {
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     DatePicker("起卦时间".scriptConverted, selection: $date)
+                        .datePickerStyle(.compact).tint(Ky.qingdai)
                     TextField("问事（可选）", text: $question)
-                        .textFieldStyle(.roundedBorder)
                         .focused($fieldFocused)
+                        .submitLabel(.done)
+                        .kyFormField(focused: fieldFocused)
                     HStack {
-                        Text("经度".scriptConverted)
+                        Text("经度".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         TextField("107.8", text: $lonText)
                             .keyboardType(.decimalPad)
-                            .textFieldStyle(.roundedBorder)
                             .focused($fieldFocused)
+                            .kyFormField(focused: fieldFocused)
                         Text("默认梁平 107.8".scriptConverted)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Ky.sub)
                     }
                     HStack(spacing: KanyuV6.Metric.rowGap) {
                         Button("起卦并登记前瞻".scriptConverted) {
@@ -1115,7 +1117,7 @@ struct MeihuaView: View {
                     if !errorText.isEmpty {
                         Text(errorText.scriptConverted)
                             .font(KanyuV6.Typography.rowDetail).foregroundStyle(Ky.cinnabar)
-                            .lineSpacing(3)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

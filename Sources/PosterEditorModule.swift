@@ -65,7 +65,7 @@ struct PosterEditorView: View {
                             Text(option.rawValue).tag(option)
                         }
                     }
-                    .pickerStyle(.menu)
+                    .pickerStyle(.menu).tint(Ky.qingdai)
                     .onChange(of: style) { _, _ in
                         fileURL = nil
                         previewImage = nil
@@ -73,7 +73,7 @@ struct PosterEditorView: View {
                         refreshRenderKey()
                     }
                     Text("换色：强调色（品牌色板内）")
-                        .font(.headline)
+                        .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
                     Picker("强调色", selection: $accent) {
                         ForEach(PosterAccent.allCases) { a in
                             Text(a.rawValue).tag(a)
@@ -88,11 +88,13 @@ struct PosterEditorView: View {
                     }
 
                     Text("换字：标题与落款副标")
-                        .font(.headline)
+                        .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
                     TextField("标题文案（留空则用人物名）", text: $titleDraft)
-                        .textFieldStyle(.roundedBorder)
+                        .submitLabel(.next)
+                        .kyFormField()
                     TextField("落款副标（留空则用既有副标）", text: $subtitleDraft)
-                        .textFieldStyle(.roundedBorder)
+                        .submitLabel(.done)
+                        .kyFormField()
                     Button("应用并预览") {
                         appliedTitle = titleDraft
                         appliedSubtitle = subtitleDraft

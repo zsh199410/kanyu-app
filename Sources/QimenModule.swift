@@ -1164,7 +1164,7 @@ struct QimenHomeView: View {
                         .environment(\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)
                         .labelsHidden()
                         .accessibilityLabel("起局时间".scriptConverted)
-                        .datePickerStyle(.compact)
+                        .datePickerStyle(.compact).tint(Ky.qingdai)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
                     ScrollView(.horizontal, showsIndicators: false) {
                       HStack(spacing: KanyuV6.Metric.spaceS) {
@@ -1206,12 +1206,12 @@ struct QimenHomeView: View {
                         Text("真太阳时：开则按经度校正起局时间，关则直接用北京时间。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         HStack {
-                            Text("经度".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
+                            Text("经度".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                             TextField("经度", value: $longitude, format: .number)
                                 .keyboardType(.decimalPad)
                                 .focused($fieldFocused)
                                 .disabled(!solar)
-                                .textFieldStyle(.roundedBorder)
+                                .kyFormField(focused: fieldFocused)
                             Text("°（默认 107.8 梁平）".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                         }
                         Text("时间换算三档：北京时间是东八区标准时；地方平太阳时按经度换算（经度每差 1°，时间差 4 分钟）；真太阳时＝地方平太阳时＋均时差。本页只提供两档：开关关时用北京时间，开时按经度校正为真太阳时。".scriptConverted)

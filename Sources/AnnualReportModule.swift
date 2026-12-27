@@ -53,7 +53,7 @@ struct AnnualReportView: View {
                     }
                     Spacer()
                     Stepper("", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))
-                        .labelsHidden()
+                        .labelsHidden().tint(Ky.qingdai)
                 }.kyCard()
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {

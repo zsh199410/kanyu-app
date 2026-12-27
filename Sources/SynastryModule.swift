@@ -60,7 +60,7 @@ struct SynastryView: View {
         Picker(label, selection: selection) {
             Text("未选".scriptConverted).tag(UUID?.none)
             ForEach(store.people) { p in Text(p.name).tag(UUID?.some(p.id)) }
-        }.pickerStyle(.menu).tint(Ky.ink)
+        }.pickerStyle(.menu).tint(Ky.qingdai)
     }
 
     @ViewBuilder private func resultCards(a: Person, b: Person) -> some View {
