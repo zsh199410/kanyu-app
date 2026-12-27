@@ -873,15 +873,24 @@ struct InterpretView: View {
                                     KyV6.impact(.light)
                                     withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedCategory = cIdx }
                                 } label: {
-                                    Text("\(Self.categories[cIdx].0) \(count)".scriptConverted)
-                                        .font(.caption).fontWeight(active ? .bold : .medium)
-                                        .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
-                                        .background(active ? Ky.qingdai : Ky.elevated)
-                                        .foregroundStyle(active ? Color.white : Ky.ink)
-                                        .clipShape(Capsule())
-                                        .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
-                                        .contentShape(Rectangle())
-                                }.buttonStyle(.plain)
+                                    HStack(spacing: KanyuV6.Metric.spaceXS) {
+                                        Text(Self.categories[cIdx].0.scriptConverted)
+                                            .lineLimit(1).minimumScaleFactor(0.85)
+                                        Text("\(count)")
+                                            .font(.footnote.monospacedDigit().weight(.bold))
+                                            .opacity(KanyuV6.Metric.filterCountOpacity)
+                                    }
+                                    .font(.subheadline.weight(active ? .semibold : .medium))
+                                    .padding(.horizontal, KanyuV6.Metric.spaceM)
+                                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                                    .background(active ? Ky.qingdai : Ky.elevated)
+                                    .foregroundStyle(active ? Ky.bg : Ky.ink)
+                                    .clipShape(Capsule())
+                                    .overlay(Capsule().strokeBorder(active ? Ky.qingdai : Ky.line,
+                                                                    lineWidth: KanyuV6.Metric.hairline)
+                                                .allowsHitTesting(false))
+                                    .contentShape(Rectangle())
+                                }.buttonStyle(KyPressButtonStyle())
                                 .accessibilityAddTraits(active ? .isSelected : [])
                             }
                         }
@@ -889,25 +898,37 @@ struct InterpretView: View {
 
                     // 页内快速检索
                     HStack(spacing: KanyuV6.Metric.spaceS) {
-                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(Ky.sub).accessibilityHidden(true)
-                        TextField("搜解读主题或关键词，如：事业、婚姻、调候", text: $searchQuery)
-                            .font(.caption)
+                        Image(systemName: "magnifyingglass").font(.body.weight(.medium)).foregroundStyle(Ky.sub).accessibilityHidden(true)
+                        TextField("搜解读主题或关键词，如：事业、婚姻、调候".scriptConverted, text: $searchQuery)
+                            .font(KanyuV6.Typography.rowDetail)
+                            .foregroundStyle(Ky.ink)
+                            .textInputAutocapitalization(.never)
+                            .disableAutocorrection(true)
+                            .submitLabel(.search)
                         if !searchQuery.isEmpty {
                             Button { searchQuery = "" } label: {
-                                Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(Ky.sub)
+                                Image(systemName: "xmark.circle.fill").font(.body).foregroundStyle(Ky.sub)
                                     .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                                     .contentShape(Rectangle())
                             }
+                            .buttonStyle(KyPressButtonStyle())
                             .accessibilityLabel("清除搜索")
                         }
                     }
-                    .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
+                    .padding(.leading, KanyuV6.Metric.spaceM)
+                    .padding(.trailing, KanyuV6.Metric.spaceXS)
+                    .frame(minHeight: KanyuV6.Metric.buttonHeight)
                     .background(Ky.elevated)
-                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
+                                .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                                .allowsHitTesting(false))
                 }.kyCard()
 
                 if filteredIndices.isEmpty {
-                    KyEmptyState(icon: "magnifyingglass", title: "没有匹配的解盘维度", message: "请切换上方分类或清空搜索词。")
+                    KyEmptyState(icon: "magnifyingglass", title: "没有匹配的解盘维度", message: "请切换上方分类或清空搜索词。",
+                                 actionTitle: searchQuery.isEmpty ? nil : "清空搜索词",
+                                 action: searchQuery.isEmpty ? nil : { searchQuery = "" })
                 } else {
                     ForEach(filteredIndices, id: \.self) { i in
                         let tag = categoryTag(for: allItems[i].title)

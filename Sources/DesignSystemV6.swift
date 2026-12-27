@@ -131,6 +131,13 @@ enum KanyuV6 {
         static let chartStateWidth: CGFloat = 36
         static let chartStatePaddingH: CGFloat = 6
         static let chartStatePaddingV: CGFloat = 2
+        // 690 UI: search/filter metrics named once — search bar
+        // soft shadow and filter count dimming were bare literals
+        // in KySearchBar/KyFilterBar.
+        static let searchShadowRadius: CGFloat = 6
+        static let searchShadowY: CGFloat = 2
+        static let searchShadowOpacity: Double = 0.04
+        static let filterCountOpacity: Double = 0.85
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3

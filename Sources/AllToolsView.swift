@@ -434,7 +434,9 @@ struct AllToolsView: View {
                     }
                 }
                 if filtered.isEmpty {
-                    KyEmptyState(icon: "magnifyingglass", title: "没有找到相关工具", message: "换个关键词试试，或切换上方的分类。")
+                    KyEmptyState(icon: "magnifyingglass", title: "没有找到相关工具", message: "换个关键词试试，或切换上方的分类。",
+                                 actionTitle: "清除搜索与分类",
+                                 action: { query = ""; selectedGroup = 0 })
                 }
             }
             .padding(.horizontal, KyV6.pageHorizontalMargin)

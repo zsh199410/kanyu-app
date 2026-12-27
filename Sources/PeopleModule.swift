@@ -223,13 +223,20 @@ struct PeopleView: View {
             if !importNote.isEmpty {
                 Text(importNote.scriptConverted).font(.caption).foregroundStyle(Ky.jade)
             }
+            if !store.people.isEmpty && filtered.isEmpty {
+                KyEmptyState(icon: "magnifyingglass", title: "没有找到人物", message: "换个姓名、关系或标签试试，或清除搜索查看全部人物。",
+                             actionTitle: "清除搜索", action: { query = "" })
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: KanyuV6.Metric.spaceS, leading: KanyuV6.Metric.pageInset, bottom: KanyuV6.Metric.spaceS, trailing: KanyuV6.Metric.pageInset))
+            }
             ForEach(groups, id: \.0) { g in
                 Section(header: Text(g.0).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
                     ForEach(g.1) { p in personRow(p) }
                 }
             }
         }
-        .searchable(text: $query, prompt: "搜姓名、关系或标签")
+        .searchable(text: $query, prompt: Text("搜姓名、关系或标签".scriptConverted))
         .navigationTitle("人物档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)

@@ -158,7 +158,9 @@ struct LearningCenterView: View {
                 }
                 if LearningContent.search(query).isEmpty && matchingTools.isEmpty {
                     KyEmptyState(icon: "magnifyingglass", title: "没有找到相关内容",
-                        message: "试试“真北”“四化”或“大运”，也可以搜索功能名称。")
+                        message: "试试“真北”“四化”或“大运”，也可以搜索功能名称。",
+                        actionTitle: query.isEmpty ? nil : "清除搜索",
+                        action: query.isEmpty ? nil : { query = "" })
                 }
             }
             .padding(KanyuV6.Metric.pageInset)
@@ -167,7 +169,7 @@ struct LearningCenterView: View {
         .background(Ky.bg)
         .foregroundStyle(Ky.ink)
         .tint(Ky.qingdai)
-        .searchable(text: $query, prompt: "搜功能、术语或问题")
+        .searchable(text: $query, prompt: Text("搜功能、术语或问题".scriptConverted))
         .navigationTitle("白话使用指南".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("learning.center")

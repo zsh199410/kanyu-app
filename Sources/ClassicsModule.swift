@@ -834,7 +834,7 @@ struct ClassicsView: View {
                 .padding(.bottom, KanyuV6.Metric.spaceXS)
             List {
             if !query.isEmpty {
-                Section(header: Text("检索命中 \(hits.count) 句".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).textCase(nil)) {
+                Section(header: Text("检索命中 \(hits.count) 句".scriptConverted).font(KanyuV6.Typography.listSectionHeader).foregroundStyle(Ky.sub).monospacedDigit().textCase(nil)) {
                     ForEach(hits, id: \.2.id) { b, c, ln in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                             Text(ln.orig).font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
@@ -843,7 +843,8 @@ struct ClassicsView: View {
                         }
                     }
                     if hits.isEmpty {
-                        KyEmptyState(icon: "magnifyingglass", title: "没有命中", message: "没有命中，换个词试试。")
+                        KyEmptyState(icon: "magnifyingglass", title: "没有命中", message: "没有命中，换个词试试。",
+                                     actionTitle: "清除搜索", action: { query = "" })
                     }
                 }
             }

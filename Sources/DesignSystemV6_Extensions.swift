@@ -408,7 +408,7 @@ struct KySearchBar: View {
                 .font(.body.weight(.medium))
                 .foregroundStyle(Ky.sub)
                 .accessibilityHidden(true)
-            TextField(placeholder, text: $text)
+            TextField(placeholder.scriptConverted, text: $text)
                 .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.ink)
                 .textInputAutocapitalization(.never)
@@ -437,7 +437,9 @@ struct KySearchBar: View {
         .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)
                     .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
-        .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
+        .shadow(color: .black.opacity(KanyuV6.Metric.searchShadowOpacity),
+                radius: KanyuV6.Metric.searchShadowRadius,
+                y: KanyuV6.Metric.searchShadowY)
     }
 }
 
@@ -478,11 +480,12 @@ struct KyFilterBar: View {
                         }
                     } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
-                            Text(item.title)
+                            Text(item.title.scriptConverted)
+                                .lineLimit(1).minimumScaleFactor(0.85)
                             if let c = item.count {
                                 Text("\(c)")
                                     .font(.footnote.monospacedDigit().weight(.bold))
-                                    .opacity(0.85)
+                                    .opacity(KanyuV6.Metric.filterCountOpacity)
                             }
                         }
                         .font(.subheadline.weight(active ? .semibold : .medium))
