@@ -6946,5 +6946,125 @@
   "before": "        .searchable(text: $query, prompt: \"搜姓名、关系或标签\")",
   "after": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))",
   "count": 1
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "                        Label(\"分享海报\", systemImage: \"square.and.arrow.up\")\n                    }",
+  "after": "                        Label(\"分享海报\".scriptConverted, systemImage: \"square.and.arrow.up\")\n                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                    }",
+  "count": 3
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "                        Label(\"保存到相册\", systemImage: \"photo.badge.plus\")\n                            .frame(maxWidth: .infinity, minHeight: 44)",
+  "after": "                        Label(\"保存到相册\".scriptConverted, systemImage: \"photo.badge.plus\")\n                            .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)",
+  "count": 3
+ },
+ {
+  "path": "Sources/PosterModule.swift",
+  "before": "                    if let saveMessage {\n                        Text(saveMessage)\n                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                    }\n                    Text(\"高清长图 · 宽 1080 像素\")\n                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)",
+  "after": "                    if let saveMessage {\n                        Text(saveMessage.scriptConverted)\n                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)\n                    }\n                    Text(\"高清长图 · 宽 1080 像素\".scriptConverted)\n                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 3
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "                        Label(\"保存 / 分享鉴定海报（1080宽 · 自适应长图）\".scriptConverted, systemImage: \"square.and.arrow.down\")\n                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                    }\n                    .buttonStyle(KyPrimaryButton())\n                    Button {\n                        PosterPhotoSaver.save(img) { saveMessage = $0 }\n                    } label: {\n                        Label(\"保存到相册\", systemImage: \"photo.badge.plus\")\n                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                    }\n                    .buttonStyle(KyPrimaryButton())\n                    if let saveMessage {\n                        Text(saveMessage)\n                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                    }\n                    Text(\"分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。\".scriptConverted)\n                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)",
+  "after": "                        Label(\"保存 / 分享鉴定海报（1080宽 · 自适应长图）\".scriptConverted, systemImage: \"square.and.arrow.up\")\n                            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                    }\n                    .buttonStyle(KyPrimaryButton())\n                    Button {\n                        PosterPhotoSaver.save(img) { saveMessage = $0 }\n                    } label: {\n                        Label(\"保存到相册\".scriptConverted, systemImage: \"photo.badge.plus\")\n                            .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)\n                    }\n                    .buttonStyle(.bordered)\n                    .tint(Ky.qingdai)\n                    if let saveMessage {\n                        Text(saveMessage.scriptConverted)\n                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)\n                    }\n                    Text(\"分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。\".scriptConverted)\n                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/FamilyModule.swift",
+  "before": "                    Label(\"保存 / 分享全家盘海报\".scriptConverted, systemImage: \"square.and.arrow.up\")\n                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                }\n                .buttonStyle(KyPrimaryButton())\n                Button {\n                    PosterPhotoSaver.save(img) { saveMessage = $0 }\n                } label: {\n                    Label(\"保存到相册\", systemImage: \"photo.badge.plus\")\n                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                }\n                .buttonStyle(KyPrimaryButton())\n                if let saveMessage {\n                    Text(saveMessage)\n                        .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                }\n                Text(\"分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。\".scriptConverted)\n                    .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)",
+  "after": "                    Label(\"保存 / 分享全家盘海报\".scriptConverted, systemImage: \"square.and.arrow.up\")\n                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                }\n                .buttonStyle(KyPrimaryButton())\n                Button {\n                    PosterPhotoSaver.save(img) { saveMessage = $0 }\n                } label: {\n                    Label(\"保存到相册\".scriptConverted, systemImage: \"photo.badge.plus\")\n                        .font(.headline).frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)\n                }\n                .buttonStyle(.bordered)\n                .tint(Ky.qingdai)\n                if let saveMessage {\n                    Text(saveMessage.scriptConverted)\n                        .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                        .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)\n                }\n                Text(\"分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。\".scriptConverted)\n                    .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                    .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "                            Label(\"保存 / 分享编辑后海报（1080宽 PNG）\", systemImage: \"square.and.arrow.down\")\n                                .font(.headline)\n                                .frame(maxWidth: .infinity)\n                                .padding(.vertical, KanyuV6.Metric.rowGap)\n                        }\n                        .buttonStyle(KyPrimaryButton())",
+  "after": "                            Label(\"保存 / 分享编辑后海报（1080宽 PNG）\".scriptConverted, systemImage: \"square.and.arrow.up\")\n                                .font(.headline)\n                                .frame(maxWidth: .infinity)\n                                .padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                        }\n                        .buttonStyle(KyPrimaryButton())",
+  "count": 1
+ },
+ {
+  "path": "Sources/PosterEditorModule.swift",
+  "before": "                            Label(\"保存到相册\", systemImage: \"photo.badge.plus\")\n                                .font(.headline)\n                                .frame(maxWidth: .infinity)\n                                .padding(.vertical, KanyuV6.Metric.rowGap)\n                        }\n                        .buttonStyle(KyPrimaryButton())\n                        if let saveMessage {\n                            Text(saveMessage)\n                                .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                        }\n                        Text(\"分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。\")\n                            .font(.caption).foregroundStyle(Ky.sub).multilineTextAlignment(.center)",
+  "after": "                            Label(\"保存到相册\".scriptConverted, systemImage: \"photo.badge.plus\")\n                                .font(.headline)\n                                .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget)\n                        }\n                        .buttonStyle(.bordered)\n                        .tint(Ky.qingdai)\n                        if let saveMessage {\n                            Text(saveMessage.scriptConverted)\n                                .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                                .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)\n                        }\n                        Text(\"分享单点「存储图像」可存入相册，或点「保存到相册」直接存入；也可以直接转发微信。\".scriptConverted)\n                            .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.sub).multilineTextAlignment(.center)\n                            .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)",
+  "count": 1
+ },
+ {
+  "path": "Sources/AnnualReportModule.swift",
+  "before": "                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: 16, weight: .semibold))",
+  "after": "                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold))",
+  "count": 1
+ },
+ {
+  "path": "Sources/ReportCenterView.swift",
+  "before": "                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: 16, weight: .semibold))",
+  "after": "                Image(systemName: \"square.and.arrow.up\")\n                    .font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold))",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "                    ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\") }.accessibilityLabel(\"导出测量记录\")",
+  "after": "                    ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出测量记录\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PalmModule.swift",
+  "before": "                    } label: { Image(systemName: \"square.and.arrow.up\") }.accessibilityLabel(\"导出测量记录\")",
+  "after": "                    } label: { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出测量记录\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "                        ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\") }.accessibilityLabel(\"导出前瞻登记\")",
+  "after": "                        ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出前瞻登记\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/ForecastModule.swift",
+  "before": "                        Button { exportCache = Self.writeExport(store.exportData(), \"forecasts-export.json\") } label: { Image(systemName: \"square.and.arrow.up\") }.accessibilityLabel(\"导出前瞻登记\")",
+  "after": "                        Button { exportCache = Self.writeExport(store.exportData(), \"forecasts-export.json\") } label: { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出前瞻登记\".scriptConverted)",
+  "count": 1
+ },
+ {
+  "path": "Sources/QimenModule.swift",
+  "before": "            ShareLink(item: caseShareText(c)) {\n                Label(\"分享案例\".scriptConverted, systemImage: \"square.and.arrow.up\")\n            }\n            .font(.callout).foregroundStyle(Ky.qingdai)",
+  "after": "            ShareLink(item: caseShareText(c)) {\n                Label(\"分享案例\".scriptConverted, systemImage: \"square.and.arrow.up\")\n                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget, alignment: .leading)\n            }\n            .font(.subheadline.weight(.semibold)).foregroundStyle(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BackupModule.swift",
+  "before": "                            ShareLink(item: u) { Label(\"分享\".scriptConverted, systemImage: \"square.and.arrow.up\") }\n                                .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.qingdai)",
+  "after": "                            ShareLink(item: u) { Label(\"分享\".scriptConverted, systemImage: \"square.and.arrow.up\").frame(minHeight: KanyuV6.Metric.minimumHitTarget) }\n                                .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.qingdai)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BackupModule.swift",
+  "before": "                            Label(\"导入恢复\".scriptConverted, systemImage: \"square.and.arrow.down\")\n                                .font(.subheadline).fontWeight(.semibold)",
+  "after": "                            Label(\"导入恢复\".scriptConverted, systemImage: \"square.and.arrow.down\")\n                                .font(.subheadline).fontWeight(.semibold).frame(minHeight: KanyuV6.Metric.minimumHitTarget)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "                        Text(\"分享命书文件\".scriptConverted).font(.caption).fontWeight(.semibold)\n                    }\n                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n                }.buttonStyle(.plain).foregroundStyle(Ky.ink)",
+  "after": "                        Text(\"分享命书文件\".scriptConverted).font(.caption).fontWeight(.semibold)\n                    }\n                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n                }.buttonStyle(KyPressButtonStyle()).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/PeopleModule.swift",
+  "before": "                    Text(\"导出 AI 解读提示词\".scriptConverted).font(.caption).fontWeight(.semibold)\n                }\n                .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n            }.buttonStyle(.plain).foregroundStyle(Ky.ink)",
+  "after": "                    Text(\"导出 AI 解读提示词\".scriptConverted).font(.caption).fontWeight(.semibold)\n                }\n                .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n            }.buttonStyle(KyPressButtonStyle()).foregroundStyle(Ky.ink)",
+  "count": 1
+ },
+ {
+  "path": "Sources/BaziModule.swift",
+  "before": "                    copied = true\n                } label: {\n                    HStack(spacing: KanyuV6.Metric.spaceXS) {\n                        Image(systemName: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                        Text(copied ? \"已复制文本\".scriptConverted : \"复制盘面\".scriptConverted)\n                    }\n                    .font(.caption2).fontWeight(.semibold)\n                    .foregroundStyle(copied ? Ky.jade : Ky.qingdai)\n                }.buttonStyle(.plain)",
+  "after": "                    copied = true\n                    KyV6.selection()\n                } label: {\n                    HStack(spacing: KanyuV6.Metric.spaceXS) {\n                        Image(systemName: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                        Text(copied ? \"已复制文本\".scriptConverted : \"复制盘面\".scriptConverted)\n                    }\n                    .font(.caption2).fontWeight(.semibold)\n                    .foregroundStyle(copied ? Ky.jade : Ky.qingdai)\n                    .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                    .contentShape(Rectangle())\n                }.buttonStyle(.plain)",
+  "count": 1
+ },
+ {
+  "path": "Sources/FamilyModule.swift",
+  "before": "                        Button(copied ? \"已复制\" : \"复制分享链接\") {\n                            UIPasteboard.general.string = url\n                            copied = true\n                        }\n                        .buttonStyle(KyPrimaryButton())",
+  "after": "                        Button {\n                            UIPasteboard.general.string = url\n                            copied = true\n                            KyV6.selection()\n                        } label: {\n                            Label(copied ? \"已复制\".scriptConverted : \"复制分享链接\".scriptConverted,\n                                  systemImage: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                        }\n                        .buttonStyle(KyPrimaryButton())",
+  "count": 1
  }
 ]
