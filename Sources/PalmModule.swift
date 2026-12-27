@@ -1206,7 +1206,7 @@ struct PalmPosterSheetView: View {
                     KyLoadingState(title: "正在渲染鉴定海报…")
                 }
                 if renderError == nil, fileURL != nil, let img = previewImage {
-                    ShareLink(item: Image(uiImage: img), preview: SharePreview("手相面相鉴定海报", image: Image(uiImage: img))) {
+                    ShareLink(item: Image(uiImage: img), preview: SharePreview("手相面相鉴定海报".scriptConverted, image: Image(uiImage: img))) {
                         Label("保存 / 分享鉴定海报（1080宽 · 自适应长图）".scriptConverted, systemImage: "square.and.arrow.up")
                             .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }

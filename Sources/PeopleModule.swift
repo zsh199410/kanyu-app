@@ -313,7 +313,7 @@ struct PeopleView: View {
                         Text(p.tags).font(.caption2).foregroundStyle(Ky.jade).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                     }
                 }
-                Text(Self.fmt.string(from: p.birthDate) + (p.useLongitude ? " · 经度 \(String(format: "%.1f", p.longitude))" : " · 钟表时间".scriptConverted))
+                Text(Self.fmt.string(from: p.birthDate) + (p.useLongitude ? " · 经度 \(String(format: "%.1f°", p.longitude))" : " · 钟表时间".scriptConverted))
                     .font(.caption).foregroundStyle(Ky.sub)
                 }
             }

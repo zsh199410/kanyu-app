@@ -1204,7 +1204,7 @@ struct MeihuaView: View {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text("起卦收据".scriptConverted)
                     .font(.headline)
-                Text("钟表时间 \(dateFormatter.string(from: r.clock)) · 真太阳时 \(dateFormatter.string(from: r.corrected))（校正 \(String(format: "%.1f", r.correctionMinutes)) 分钟，经度 \(String(format: "%.1f", r.lon))）".scriptConverted)
+                Text("钟表时间 \(dateFormatter.string(from: r.clock)) · 真太阳时 \(dateFormatter.string(from: r.corrected))（校正 \(String(format: "%.1f", r.correctionMinutes)) 分钟，经度 \(String(format: "%.1f°", r.lon))）".scriptConverted)
                     .font(.subheadline)
                 let lunarHead: String = "农历".scriptConverted + "\(r.yearBranch)年\(r.month)月\(r.day)日\(r.hourBranch)时" + (r.isLeap ? "（闰月）".scriptConverted : "")
                 let lunarLine: String = lunarHead + " · 问事：".scriptConverted + (r.question.isEmpty ? "（未填）" : r.question)

@@ -596,7 +596,7 @@ struct PosterView: View {
                 VerticalText(text: "子平五典", fontSize: 13, color: pal.accent, spacing: 5)
                     .position(x: 506, y: 110)
         }
-        .frame(width: 540)
+        .frame(width: KanyuV6.Metric.posterWidth)
     }
 }
 
@@ -1093,7 +1093,7 @@ PosterSealView()
 }
 }
 // 加长版长图：只定宽 540，高随内容自适应（九大板块全量展开，约 3000pt；渲染 scale 2 → 1080 宽超清长图），禁止定死 960 裁切内容
-.frame(width: 540)
+.frame(width: KanyuV6.Metric.posterWidth)
 }
 
 // MARK: - 收据派生
@@ -1417,7 +1417,7 @@ struct PosterSheetView: View {
                 }
 
                 if fileURL != nil, let img = previewImage {
-                    ShareLink(item: Image(uiImage: img), preview: SharePreview(style == .yuceDan ? "尊享预测单长图海报" : "命盘海报", image: Image(uiImage: img))) {
+                    ShareLink(item: Image(uiImage: img), preview: SharePreview((style == .yuceDan ? "尊享预测单长图海报" : "命盘海报").scriptConverted, image: Image(uiImage: img))) {
                         Label("分享海报".scriptConverted, systemImage: "square.and.arrow.up")
                             .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }
@@ -1839,7 +1839,7 @@ struct ZiweiPosterView: View {
                 VerticalText(text: "紫微斗数", fontSize: 13, color: pal.accent, spacing: 5)
                     .position(x: 506, y: 110)
         }
-        .frame(width: 540)
+        .frame(width: KanyuV6.Metric.posterWidth)
     }
 }
 
@@ -1880,7 +1880,7 @@ struct ZiweiPosterSheetView: View {
                 }
 
                 if let img = previewImage {
-                    ShareLink(item: Image(uiImage: img), preview: SharePreview("紫微命盘海报", image: Image(uiImage: img))) {
+                    ShareLink(item: Image(uiImage: img), preview: SharePreview("紫微命盘海报".scriptConverted, image: Image(uiImage: img))) {
                         Label("分享海报".scriptConverted, systemImage: "square.and.arrow.up")
                             .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }
@@ -2171,7 +2171,7 @@ struct HeCanPosterView: View {
                     .position(x: 506, y: 110)
         }
         // 自适应高度（与预测单长图同款：只定宽 540，高随内容走；旧 960 定高在宋纸版留约 100pt 底白）
-        .frame(width: 540)
+        .frame(width: KanyuV6.Metric.posterWidth)
     }
 }
 
@@ -2215,7 +2215,7 @@ struct HeCanPosterSheetView: View {
                 }
 
                 if let img = previewImage {
-                    ShareLink(item: Image(uiImage: img), preview: SharePreview("合参海报", image: Image(uiImage: img))) {
+                    ShareLink(item: Image(uiImage: img), preview: SharePreview("合参海报".scriptConverted, image: Image(uiImage: img))) {
                         Label("分享海报".scriptConverted, systemImage: "square.and.arrow.up")
                             .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     }

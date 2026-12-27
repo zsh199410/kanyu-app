@@ -213,8 +213,9 @@ struct FamilyChartView: View {
     @ViewBuilder private func posterSection(_ ps: [Person]) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Button {
-                let renderer = ImageRenderer(content: FamilyPosterView(people: ps))
-                renderer.scale = 2.0
+                let renderer = ImageRenderer(content: FamilyPosterView(people: ps)
+                    .environment(\.colorScheme, .light).environment(\.dynamicTypeSize, .large))
+                renderer.scale = KanyuV6.Metric.posterScale
                 if let img = renderer.uiImage, let data = img.pngData() {
                     let url = FileManager.default.temporaryDirectory.appendingPathComponent("family-poster.png")
                     try? data.write(to: url, options: .atomic)
@@ -227,7 +228,7 @@ struct FamilyChartView: View {
             }
             .buttonStyle(KyPrimaryButton())
             if posterURL != nil, let img = posterImage {
-                ShareLink(item: Image(uiImage: img), preview: SharePreview("全家盘海报", image: Image(uiImage: img))) {
+                ShareLink(item: Image(uiImage: img), preview: SharePreview("全家盘海报".scriptConverted, image: Image(uiImage: img))) {
                     Label("保存 / 分享全家盘海报".scriptConverted, systemImage: "square.and.arrow.up")
                         .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                 }
@@ -305,7 +306,7 @@ struct FamilyPosterView: View {
                 .font(.caption2).foregroundStyle(Ky.sub)
         }
         .padding(28)
-        .frame(width: 540)
+        .frame(width: KanyuV6.Metric.posterWidth)
         .background(Ky.bg)
     }
 }
