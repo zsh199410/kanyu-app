@@ -647,8 +647,9 @@ struct BaziHomeView: View {
                     Text("乾造（男）".scriptConverted).tag("M")
                     Text("坤造（女）".scriptConverted).tag("F")
                 }
-                .pickerStyle(.segmented)
-                .frame(width: 156)
+                .pickerStyle(.segmented).tint(Ky.qingdai)
+                .sensoryFeedback(.selection, trigger: gender)
+                .frame(width: KanyuV6.Metric.segmentedGenderWidth)
             }
 
             BirthInputView(clock: $birth, useLongitude: $useLongitude, longitudeText: $longitudeText)
@@ -991,9 +992,9 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     Text("简盘".scriptConverted).tag(false)
                     Text("细盘".scriptConverted).tag(true)
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.segmented).tint(Ky.qingdai)
                 .sensoryFeedback(.selection, trigger: proMode)
-                .frame(width: 116)
+                .frame(width: KanyuV6.Metric.segmentedDensityWidth)
             }
 
             plateGrid(chart)
@@ -1049,7 +1050,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("关闭".scriptConverted) { showEnlargedPlate = false }
+                    Button("关闭".scriptConverted) { showEnlargedPlate = false }.foregroundStyle(Ky.qingdai)
                 }
             }
         }
@@ -1867,7 +1868,8 @@ struct GanZhiLookupView: View {
                     Picker("排盘性别".scriptConverted, selection: $gender) {
                         Text("乾造（男）".scriptConverted).tag("M")
                         Text("坤造（女）".scriptConverted).tag("F")
-                    }.pickerStyle(.segmented)
+                    }.pickerStyle(.segmented).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: gender)
 
                     Button("反查匹配生辰".scriptConverted) {
                         runSearch()

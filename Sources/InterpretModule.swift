@@ -1121,7 +1121,7 @@ struct InterpretView: View {
             .listRowSeparatorTint(Ky.line)
             .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
             .background(Ky.bg)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成".scriptConverted) { showGlossary = false } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成".scriptConverted) { showGlossary = false }.foregroundStyle(Ky.qingdai) } }
         }
     }
 }

@@ -239,7 +239,7 @@ struct AnnualArchiveView: View {
                         Text("仅看 ".scriptConverted + (p.name.isEmpty ? "此人" : p.name)).tag(0)
                         Text("全部".scriptConverted).tag(1)
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: scope)
                 }
                 if entries.isEmpty {

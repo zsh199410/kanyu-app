@@ -205,7 +205,7 @@ struct BacktestView: View {
                         Button("重试".scriptConverted) {
                             Task { await load() }
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.bordered).tint(Ky.qingdai)
                     }
                     .kyCard()
                 }
@@ -233,7 +233,7 @@ struct BacktestView: View {
             ToolbarItem(placement: .primaryAction) {
                 Button("刷新".scriptConverted) {
                     Task { await load() }
-                }
+                }.foregroundStyle(Ky.qingdai)
                 .disabled(isLoading)
             }
         }

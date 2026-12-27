@@ -383,9 +383,9 @@ struct ZiweiHomeView: View {
                     Text("乾造（男）".scriptConverted).tag("M")
                     Text("坤造（女）".scriptConverted).tag("F")
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.segmented).tint(Ky.qingdai)
                 .sensoryFeedback(.selection, trigger: gender)
-                .frame(width: 156)
+                .frame(width: KanyuV6.Metric.segmentedGenderWidth)
             }
             BirthInputView(clock: $birth, useLongitude: $useLongitude, longitudeText: $longitudeText)
             Button("立即排紫微盘".scriptConverted) {

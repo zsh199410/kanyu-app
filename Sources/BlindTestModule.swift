@@ -231,7 +231,8 @@ struct BlindTestView: View {
                 Text("10 题".scriptConverted).tag(10)
                 Text("20 题".scriptConverted).tag(20)
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.segmented).tint(Ky.qingdai)
+            .sensoryFeedback(.selection, trigger: countChoice)
             Text("题库共 555 题 · 离线总账基线 194/555（约 35%），本轮得分只计当轮。".scriptConverted)
                 .font(.callout)
                 .foregroundStyle(Ky.sub)
@@ -243,9 +244,9 @@ struct BlindTestView: View {
             Button {
                 Task { await startRound() }
             } label: {
-                Label(busy ? "出题中…" : "开始盲测", systemImage: "eye.slash.fill")
+                Label((busy ? "出题中…" : "开始盲测").scriptConverted, systemImage: "eye.slash.fill")
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).tint(Ky.qingdai)
             .disabled(busy)
         }
         .padding(KanyuV6.Metric.cardInset)
@@ -316,14 +317,14 @@ struct BlindTestView: View {
                         currentIndex -= 1
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.bordered).tint(Ky.qingdai)
                 .disabled(currentIndex == 0)
                 Button("下一题".scriptConverted) {
                     if currentIndex < questions.count - 1 {
                         currentIndex += 1
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.bordered).tint(Ky.qingdai)
                 .disabled(currentIndex >= questions.count - 1)
                 Spacer()
             }
@@ -332,7 +333,7 @@ struct BlindTestView: View {
             } label: {
                 Label(submitLabel, systemImage: "paperplane.fill")
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).tint(Ky.qingdai)
             .disabled(busy || questions.isEmpty)
         }
     }
@@ -399,7 +400,7 @@ struct BlindTestView: View {
                     result = nil
                     errorText = ""
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.bordered).tint(Ky.qingdai)
             }
             .padding(KanyuV6.Metric.cardInset)
             .background(Ky.card)

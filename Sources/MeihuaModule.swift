@@ -1109,11 +1109,11 @@ struct MeihuaView: View {
                         Button("起卦并登记前瞻".scriptConverted) {
                             cast(register: true)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.borderedProminent).tint(Ky.qingdai)
                         Button("只起卦不登记".scriptConverted) {
                             cast(register: false)
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.bordered).tint(Ky.qingdai)
                     }
                     if !errorText.isEmpty {
                         Text(errorText.scriptConverted)
@@ -1145,7 +1145,7 @@ struct MeihuaView: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("完成".scriptConverted) { fieldFocused = false }
+                Button("完成".scriptConverted) { fieldFocused = false }.foregroundStyle(Ky.qingdai)
             }
         }
     }

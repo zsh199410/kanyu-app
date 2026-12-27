@@ -537,7 +537,7 @@ struct KyEmptyState: View {
                 .font(KanyuV6.Typography.rowDetail)
                 .foregroundStyle(Ky.sub)
                 .multilineTextAlignment(.center)
-                .lineSpacing(3)
+                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
             if let btn = actionTitle, let act = action {
                 Button { KyV6.impact(.light); act() } label: { Text(btn.scriptConverted) }

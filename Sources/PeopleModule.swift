@@ -245,8 +245,8 @@ struct PeopleView: View {
         .background(Ky.bg)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                HStack(spacing: 14) {
-                    NavigationLink { BackupView() } label: { Image(systemName: "archivebox") }.accessibilityLabel("数据备份与恢复")
+                HStack(spacing: KanyuV6.Metric.toolbarGroupGap) {
+                    NavigationLink { BackupView() } label: { Image(systemName: "archivebox").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("数据备份与恢复".scriptConverted)
                     Menu {
                         if let u = exportCache {
                             ShareLink(item: u) { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
@@ -254,8 +254,8 @@ struct PeopleView: View {
                             Button { exportCache = exportURL() } label: { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
                         }
                         Button { importing = true } label: { Label("导入命例".scriptConverted, systemImage: "square.and.arrow.down") }
-                    } label: { Image(systemName: "arrow.up.arrow.down") }.accessibilityLabel("导入导出菜单")
-                    Button { showingNew = true } label: { Image(systemName: "plus") }.accessibilityLabel("新增人物")
+                    } label: { Image(systemName: "arrow.up.arrow.down").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导入导出菜单".scriptConverted)
+                    Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增人物".scriptConverted)
                 }
             }
         }
@@ -352,7 +352,7 @@ struct PersonFormView: View {
                 TextField("关系（本人/丈夫/儿子/客户…，可空）", text: $person.relation).submitLabel(.done)
                 TextField("标签（逗号分隔，可搜）", text: $person.tags).submitLabel(.done).autocorrectionDisabled()
                 Picker("性别".scriptConverted, selection: $person.gender) { Text("男").tag("M"); Text("女").tag("F") }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: person.gender)
                 Section {
                     BirthInputView(clock: $birth, useLongitude: $person.useLongitude, longitudeText: $longitudeText)
@@ -366,7 +366,7 @@ struct PersonFormView: View {
             .scrollContentBackground(.hidden)
             .background(Ky.bg)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存".scriptConverted) {
                         var p = person
@@ -375,7 +375,7 @@ struct PersonFormView: View {
                         store.upsert(p)
                         onSaved?()
                         dismiss()
-                    }.disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
         }
@@ -454,7 +454,7 @@ struct PersonDetailView: View {
                     Text("30条详批".scriptConverted).tag(2)
                     Text("逐年四查".scriptConverted).tag(3)
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.segmented).tint(Ky.qingdai)
                 .sensoryFeedback(.selection, trigger: sectionTab)
 
                 switch sectionTab {
@@ -485,7 +485,7 @@ struct PersonDetailView: View {
                             } label: {
                                 HStack {
                                     Text("\(candidate.name)（\(candidate.gender == "M" ? "男" : "女")）")
-                                    if candidate.id == p.id { Image(systemName: "checkmark") }
+                                    if candidate.id == p.id { Image(systemName: "checkmark").foregroundStyle(Ky.qingdai) }
                                 }
                             }
                         }

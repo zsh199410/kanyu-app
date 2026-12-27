@@ -1176,7 +1176,7 @@ struct QimenHomeView: View {
                         Button("此刻".scriptConverted) { date = Date() }
                             .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                       }
-                      .buttonStyle(.bordered)
+                      .buttonStyle(.bordered).tint(Ky.qingdai)
                       .controlSize(.large)
                     }
                     Text("默认此刻；改时间即重起局。时辰按北京时间取，晚子时口径与八字排盘一致。".scriptConverted)
@@ -1191,7 +1191,7 @@ struct QimenHomeView: View {
                         Picker("定局法".scriptConverted, selection: $dingju) {
                             Text("拆补法".scriptConverted).tag("拆补法")
                             Text("置闰法".scriptConverted).tag("置闰法")
-                        }.pickerStyle(.segmented)
+                        }.pickerStyle(.segmented).tint(Ky.qingdai)
                         .sensoryFeedback(.selection, trigger: dingju)
                         Text("定局法：拆补法为现行口径（已与《遁甲演义》金标准对拍）；置闰法为另一传统定局法。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)

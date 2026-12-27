@@ -215,12 +215,12 @@ struct ZejiView: View {
                 }
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "择吉事项", trailing: "近 \(horizon) 天历书初筛")
-                    Picker("筛选范围", selection: $horizon) {
+                    Picker("筛选范围".scriptConverted, selection: $horizon) {
                         ForEach([7, 30, 90], id: \.self) { days in
                             Text("\(days)天").tag(days)
                         }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: horizon)
                     .onChange(of: horizon) { _ in computeMatches(for: event) }
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS), count: 4), spacing: KanyuV6.Metric.spaceS) {
@@ -739,17 +739,17 @@ struct MyView: View {
                 // (6) 显示设置：深色手动切换（跟随系统／浅色／深色三档）＋语言（简／繁）
                 KySectionTitle(title: "显示设置", trailing: "深色 · 语言")
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Text("深色模式")
+                    Text("深色模式".scriptConverted)
                         .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
-                    Picker("深色模式", selection: $appearanceRaw) {
+                    Picker("深色模式".scriptConverted, selection: $appearanceRaw) {
                         Text("跟随系统".scriptConverted).tag("system")
                         Text("浅色".scriptConverted).tag("light")
-                        Text("深色").tag("dark")
+                        Text("深色".scriptConverted).tag("dark")
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: appearanceRaw)
                     Text("跟随系统时随 iOS 外观自动切换；浅色为宋纸暖白，深色为暗夜玄金。字号走系统动态字体，不另设。".scriptConverted)
-                        .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                        .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                     ScriptSettingsView()
                 }.kyCard()
 
@@ -779,7 +779,7 @@ struct MyView: View {
                             .font(.callout).foregroundStyle(Ky.ink)
                     }
                     Text("默认关闭；开启后每天一条（当日干支＋三行首句），iOS 本地通知，不走服务端、不收集数据；未建档时不排期。".scriptConverted)
-                        .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
+                        .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                 }.kyCard()
 
                 // (8) 数据管理：备份恢复入口原只挂堪舆工作台，现并入个人中心

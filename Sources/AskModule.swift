@@ -482,11 +482,13 @@ struct AskView: View {
                     Toggle("启用端侧 AI", isOn: $controller.enabled).tint(Ky.qingdai)
                     Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用" : "Apple Intelligence 暂不可用", systemImage: "cpu")
                         .font(.callout).foregroundStyle(Ky.sub)
-                    Picker("端侧模型", selection: $useQwen) {
+                    Picker("端侧模型".scriptConverted, selection: $useQwen) {
                         Text("Apple Intelligence").tag(false)
                         Text("Qwen 本地").tag(true)
-                    }.pickerStyle(.segmented).disabled(controller.busy || qwen.working)
-                    Text("所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。")
+                    }.pickerStyle(.segmented).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: useQwen)
+                    .disabled(controller.busy || qwen.working)
+                    Text("所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     QwenModelPanel(model: qwen, inferenceBusy: controller.busy)
                     Text("仅主动下载公开模型文件；问题、人物档案及事实包不上传旧问答服务器，不使用云模型。")
@@ -551,10 +553,10 @@ struct AskView: View {
                     } label: {
                         Label(controller.enabled ? "筛选盘面事实" : "查看本机盘面", systemImage: "sparkles")
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.borderedProminent).tint(Ky.qingdai)
                     .disabled(controller.busy || controller.selectedID == nil || !(2...200).contains(controller.question.trimmingCharacters(in: .whitespacesAndNewlines).count))
                     if controller.busy {
-                        Button("取消") { controller.cancel() }.buttonStyle(.bordered)
+                        Button("取消".scriptConverted) { controller.cancel() }.buttonStyle(.bordered).tint(Ky.qingdai)
                     }
                 }
                 if controller.busy { KyLoadingState(title: "正在处理本机盘面…") }
@@ -598,7 +600,7 @@ struct AskView: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("完成".scriptConverted) { fieldFocused = false }
+                Button("完成".scriptConverted) { fieldFocused = false }.foregroundStyle(Ky.qingdai)
             }
         }
         .onAppear { controller.reconcile(peopleStore.people) }

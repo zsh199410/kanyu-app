@@ -159,6 +159,15 @@ enum KanyuV6 {
         static let timeCellGap: CGFloat = 6
         static let timeCellPaddingV: CGFloat = 6
         static let timeCurrentOpacity: Double = 0.14
+        // 693 UI: control/feedback metrics named once —
+        // segmented gender/density widths were bare 156/116,
+        // toolbar icon group gap bare 14, KyBadge fill/stroke
+        // opacities bare 0.13/0.42.
+        static let segmentedGenderWidth: CGFloat = 156
+        static let segmentedDensityWidth: CGFloat = 116
+        static let toolbarGroupGap: CGFloat = 14
+        static let badgeFillOpacity: Double = 0.13
+        static let badgeStrokeOpacity: Double = 0.42
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3
@@ -415,7 +424,7 @@ struct KanyuV6Badge: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let theme = KanyuV6.Theme.resolved(scheme)
-        Text(text)
+        Text(text.scriptConverted)
             .font(KanyuV6.Typography.badge)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)

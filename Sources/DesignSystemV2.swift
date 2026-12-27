@@ -83,10 +83,10 @@ struct KyBadge: View {
             .font(KanyuV6.Typography.badge)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, KyV2.badgeHorizontalPadding).padding(.vertical, KanyuV6.Metric.badgePaddingV)
-            .background(filled ? color : color.opacity(0.13))
+            .background(filled ? color : color.opacity(KanyuV6.Metric.badgeFillOpacity))
             .foregroundStyle(filled ? KanyuV6.readableForeground(on: color, scheme: badgeScheme) : color)
             .clipShape(Capsule())
-            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.42),
+            .overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : KanyuV6.Metric.badgeStrokeOpacity),
                                             lineWidth: KanyuV6.Metric.hairline)
                         .allowsHitTesting(false))
     }
@@ -424,10 +424,11 @@ struct CaliberSettingsView: View {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "八字口径", trailing: "子平正统")
-                    Picker("晚子时归日", selection: $baziSect) {
+                    Picker("晚子时归日".scriptConverted, selection: $baziSect) {
                         Text("23 点后算次日".scriptConverted).tag(1)
                         Text("23 点后算当日".scriptConverted).tag(2)
-                    }.pickerStyle(.segmented)
+                    }.pickerStyle(.segmented).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: baziSect)
                     Text("现行金标准盘以晚子时算当日（23:00 后日柱不换、时干按次日五鼠遁推）对拍验证；改口径后盘面随之变化，属预期。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                 }.kyCard()
@@ -448,10 +449,11 @@ struct CaliberSettingsView: View {
                     KyChineseDatePicker(date: Binding(
                         get: { signDateEpoch > 0 ? Date(timeIntervalSince1970: signDateEpoch) : Date() },
                         set: { signDateEpoch = $0.timeIntervalSince1970 }))
-                    Picker("证书类型", selection: $signCertDays) {
+                    Picker("证书类型".scriptConverted, selection: $signCertDays) {
                         Text("免费证书（7 天）".scriptConverted).tag(7)
                         Text("付费证书（1 年）".scriptConverted).tag(365)
-                    }.pickerStyle(.segmented)
+                    }.pickerStyle(.segmented).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: signCertDays)
                     if signDateEpoch > 0 {
                         let expiry = Date(timeIntervalSince1970: signDateEpoch).addingTimeInterval(Double(signCertDays) * 86400)
                         let remain = Calendar.current.dateComponents([.day], from: Date(), to: expiry).day ?? 0

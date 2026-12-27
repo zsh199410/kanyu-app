@@ -72,14 +72,15 @@ struct PosterEditorView: View {
                         saveMessage = nil
                         refreshRenderKey()
                     }
-                    Text("换色：强调色（品牌色板内）")
+                    Text("换色：强调色（品牌色板内）".scriptConverted)
                         .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
-                    Picker("强调色", selection: $accent) {
+                    Picker("强调色".scriptConverted, selection: $accent) {
                         ForEach(PosterAccent.allCases) { a in
                             Text(a.rawValue).tag(a)
                         }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.segmented).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: accent)
                     .disabled(style == .xuanye)
                     .onChange(of: accent) { _, _ in
                         fileURL = nil
@@ -118,7 +119,7 @@ struct PosterEditorView: View {
                             .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                             .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                     } else {
-                        ProgressView("正在渲染海报…").tint(Ky.qingdai)
+                        ProgressView("正在渲染海报…".scriptConverted).tint(Ky.qingdai)
                             .frame(maxWidth: .infinity)
                     }
 

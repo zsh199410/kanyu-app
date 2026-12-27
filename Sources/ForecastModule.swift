@@ -88,11 +88,11 @@ struct ForecastView: View {
                         Spacer()
                         Menu {
                             ForEach(["待验", "命中", "部分", "未中"], id: \.self) { s in
-                                Button(s) { store.setStatus(e, s) }
+                                Button(s.scriptConverted) { store.setStatus(e, s) }
                             }
                         } label: {
-                            Text(e.status.scriptConverted).font(.caption2).fontWeight(.semibold)
-                                .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)
+                            Text(e.status.scriptConverted).font(KanyuV6.Typography.badge)
+                                .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                                 .background(e.status == "命中" ? Ky.jade.opacity(0.18)
                                             : e.status == "未中" ? Ky.cinnabar.opacity(0.14) : Ky.bg)
                                 .clipShape(Capsule()).foregroundStyle(Ky.ink)
@@ -135,7 +135,7 @@ struct ForecastView: View {
                     } else {
                         Button { exportCache = Self.writeExport(store.exportData(), "forecasts-export.json") } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
                     }
-                    Button { showingNew = true } label: { Image(systemName: "plus") }.accessibilityLabel("新增前瞻登记")
+                    Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增前瞻登记".scriptConverted)
                 }
             }
         }
@@ -164,12 +164,12 @@ struct ForecastFormView: View {
             .scrollContentBackground(.hidden)
             .background(Ky.bg)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("登记".scriptConverted) {
                         store.add(ForecastEntry(personName: personName, text: text, targetYear: year))
                         dismiss()
-                    }.disabled(personName.isEmpty || text.isEmpty)
+                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.isEmpty || text.isEmpty)
                 }
             }
         }

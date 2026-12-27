@@ -1412,7 +1412,7 @@ struct PosterSheetView: View {
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                 } else {
-                    ProgressView(style == .yuceDan ? "正在渲染 1080宽长图海报…" : "正在渲染海报…").tint(Ky.qingdai)
+                    ProgressView((style == .yuceDan ? "正在渲染 1080宽长图海报…" : "正在渲染海报…").scriptConverted).tint(Ky.qingdai)
                         .frame(maxWidth: .infinity)
                 }
 
@@ -1873,7 +1873,7 @@ struct ZiweiPosterSheetView: View {
                         if let renderError {
                             V6ExportFailureCard(message: renderError, retry: render)
                         } else {
-                            ProgressView("正在生成海报…").tint(Ky.qingdai)
+                            ProgressView("正在生成海报…".scriptConverted).tint(Ky.qingdai)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -2208,7 +2208,7 @@ struct HeCanPosterSheetView: View {
                         if let renderError {
                             V6ExportFailureCard(message: renderError, retry: render)
                         } else {
-                            ProgressView("正在生成海报…").tint(Ky.qingdai)
+                            ProgressView("正在生成海报…".scriptConverted).tint(Ky.qingdai)
                         }
                     }
                     .frame(maxWidth: .infinity)
