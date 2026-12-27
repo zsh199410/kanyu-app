@@ -573,10 +573,10 @@ struct AllToolsView: View {
         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
                     .strokeBorder(Ky.line.opacity(0.9), lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
-        .shadow(color: .black.opacity(0.04),
+        .shadow(color: .black.opacity(KanyuV6.Metric.contactShadowOpacityLight),
                 radius: KanyuV6.Metric.contactShadowRadius,
                 y: KanyuV6.Metric.contactShadowY)
-        .shadow(color: .black.opacity(0.06),
+        .shadow(color: .black.opacity(KanyuV6.Metric.toolRowShadowOpacity),
                 radius: KanyuV6.Metric.cardShadowRadius,
                 y: KanyuV6.Metric.cardShadowY)
     }

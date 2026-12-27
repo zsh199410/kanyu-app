@@ -581,7 +581,7 @@ struct ChartDepthView: View {
                 Spacer()
                 Text(label)
                     .font(.caption).fontWeight(.bold).foregroundStyle(isSel ? Ky.cinnabar : Ky.ink)
-                    .lineLimit(1)
+                    .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                 Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
             }
             .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)

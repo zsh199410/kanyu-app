@@ -186,6 +186,26 @@ enum KanyuV6 {
         static let tintFillOpacity: Double = 0.13
         static let minimumScaleFactor: CGFloat = 0.85
         static let glossaryTermWidth: CGFloat = 52
+        // 696 UI: dark-surface and motion residuals named once —
+        // card paper sheen / contact shadow and secondary-button
+        // shadow were bare light/dark opacity pairs, primary
+        // sheen stroke and action shadow bare, tool-row second
+        // shadow bare 0.06 (first reuses the contact light value
+        // in both schemes, as before), ghost pressed opacity
+        // bare 0.7, entrance rise bare 10. All equal values;
+        // no colour or token value changed.
+        static let paperSheenOpacityLight: Double = 0.35
+        static let paperSheenOpacityDark: Double = 0.05
+        static let contactShadowOpacityLight: Double = 0.04
+        static let contactShadowOpacityDark: Double = 0.18
+        static let secondaryShadowOpacityLight: Double = 0.05
+        static let secondaryShadowOpacityDark: Double = 0.20
+        static let primarySheenStrokeOpacity: Double = 0.18
+        static let primaryShadowOpacity: Double = 0.22
+        static let primaryShadowRadius: CGFloat = 10
+        static let toolRowShadowOpacity: Double = 0.06
+        static let ghostPressedOpacity: Double = 0.7
+        static let entranceRise: CGFloat = 10
         static let chartRowGap: CGFloat = 9
         static let chartColumnGap: CGFloat = 10
         static let chartAxisGap: CGFloat = 3
@@ -254,11 +274,15 @@ enum KanyuV6 {
         static let soft = Animation.spring(response: 0.39, dampingFraction: 0.744)
         static let settle = Animation.spring(response: 0.375, dampingFraction: 0.657)
         static let follow = Animation.spring(response: 0.209, dampingFraction: 0.833)
+        /// 696 UI: stagger step/cap named once (was bare
+        /// 0.04/0.24 in staggerDelay; equal values).
+        static let staggerStep: Double = 0.04
+        static let staggerCap: Double = 0.24
         /// Card entrance delay (pure): 40ms steps, capped at 240ms;
         /// Reduce Motion removes the stagger entirely.
         static func staggerDelay(index: Int, reduceMotion: Bool) -> Double {
             guard !reduceMotion, index > 0 else { return 0 }
-            return min(Double(index) * 0.04, 0.24)
+            return min(Double(index) * staggerStep, staggerCap)
         }
     }
     struct Theme {
@@ -303,7 +327,7 @@ struct KanyuV6Card<Content: View>: View {
                 // decorative only, never over text contrast budget.
                 RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous)
                     .fill(LinearGradient(
-                        colors: [.white.opacity(scheme == .dark ? 0.05 : 0.35),
+                        colors: [.white.opacity(scheme == .dark ? KanyuV6.Metric.paperSheenOpacityDark : KanyuV6.Metric.paperSheenOpacityLight),
                                  .white.opacity(0)],
                         startPoint: .top, endPoint: .center))
                     .allowsHitTesting(false)
@@ -314,7 +338,7 @@ struct KanyuV6Card<Content: View>: View {
                                   lineWidth: contrast == .increased ? 1.4 : KanyuV6.Metric.hairline)
                     .allowsHitTesting(false)
             }
-            .shadow(color: .black.opacity(scheme == .dark ? 0.18 : 0.04),
+            .shadow(color: .black.opacity(scheme == .dark ? KanyuV6.Metric.contactShadowOpacityDark : KanyuV6.Metric.contactShadowOpacityLight),
                     radius: KanyuV6.Metric.contactShadowRadius,
                     y: KanyuV6.Metric.contactShadowY)
             .shadow(color: .black.opacity(scheme == .dark
@@ -343,13 +367,14 @@ struct KanyuV6PrimaryButton: ButtonStyle {
                                          startPoint: .topLeading, endPoint: .bottomTrailing))
                     .overlay {
                         RoundedRectangle(cornerRadius: KanyuV6.Metric.buttonRadius, style: .continuous)
-                            .strokeBorder(.white.opacity(enabled ? 0.18 : 0),
+                            .strokeBorder(.white.opacity(enabled ? KanyuV6.Metric.primarySheenStrokeOpacity : 0),
                                           lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false)
                     }
             }
-            .shadow(color: theme.action.opacity(enabled ? 0.22 : 0),
-                    radius: 10, y: 4)
+            .shadow(color: theme.action.opacity(enabled ? KanyuV6.Metric.primaryShadowOpacity : 0),
+                    radius: KanyuV6.Metric.primaryShadowRadius,
+                    y: KanyuV6.Metric.cardShadowY)
             .scaleEffect(configuration.isPressed && !reduceMotion ? KanyuV6.Metric.pressScale : 1)
             .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
             .animation(reduceMotion ? nil : KanyuV6.Motion.press, value: configuration.isPressed)
@@ -411,7 +436,7 @@ struct KanyuV6SecondaryButton: ButtonStyle {
             }
             .scaleEffect(configuration.isPressed && !reduceMotion
                          ? KanyuV6.Metric.pressScale : 1)
-            .shadow(color: .black.opacity(scheme == .dark ? 0.20 : 0.05),
+            .shadow(color: .black.opacity(scheme == .dark ? KanyuV6.Metric.secondaryShadowOpacityDark : KanyuV6.Metric.secondaryShadowOpacityLight),
                     radius: 6, y: 2)
             .opacity(configuration.isPressed ? KanyuV6.Metric.pressedOpacity : 1)
             .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
@@ -436,7 +461,7 @@ struct KanyuV6GhostButton: ButtonStyle {
                         in: Capsule())
             .scaleEffect(configuration.isPressed && !reduceMotion
                          ? KanyuV6.Metric.pressScale : 1)
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .opacity(configuration.isPressed ? KanyuV6.Metric.ghostPressedOpacity : 1)
             .animation(reduceMotion ? nil : KanyuV6.Motion.settle,
                        value: configuration.isPressed)
     }
@@ -549,7 +574,7 @@ struct KanyuV6Divider: View {
     }
 }
 
-/// Card entrance: fade + 8pt rise, staggered by index.
+/// Card entrance: fade + entranceRise rise, staggered by index.
 /// Reduce Motion shows content immediately, no offset.
 struct KanyuV6Stagger: ViewModifier {
     let index: Int
@@ -558,7 +583,7 @@ struct KanyuV6Stagger: ViewModifier {
     func body(content: Content) -> some View {
         content
             .opacity(appeared || reduceMotion ? 1 : 0)
-            .offset(y: appeared || reduceMotion ? 0 : 10)
+            .offset(y: appeared || reduceMotion ? 0 : KanyuV6.Metric.entranceRise)
             .onAppear {
                 guard !appeared else { return }
                 if reduceMotion { appeared = true; return }

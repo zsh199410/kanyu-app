@@ -1164,7 +1164,7 @@ struct ZiweiYearView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("流年四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text((muts.map { "\($0.star)\($0.kind)" }.joined(separator: " ")).scriptConverted)
-                        .font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1)
+                        .font(.caption).fontWeight(.bold).foregroundStyle(Ky.ink).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).kySubCard()
             }

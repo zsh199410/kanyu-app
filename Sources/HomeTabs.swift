@@ -454,7 +454,7 @@ struct CompareView: View {
                                         .accessibilityHidden(true)
                                     Text(p.name.isEmpty ? "未命名" : p.name)
                                         .font(.subheadline).fontWeight(isSel ? .semibold : .regular).foregroundStyle(Ky.ink)
-                                        .lineLimit(1)
+                                        .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                                     Spacer()
                                     Text(p.gender == "M" ? "男" : "女").font(.caption2).foregroundStyle(Ky.sub)
                                 }
@@ -650,7 +650,7 @@ struct MyView: View {
                         Text("尚未建档")
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("去添加第一位命主档案，建档一次三术通用".scriptConverted)
-                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1)
+                            .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                     }
                     Spacer()
                     Image(systemName: "chevron.right").font(KanyuV6.Typography.rowChevron).foregroundStyle(Ky.sub).accessibilityHidden(true)
