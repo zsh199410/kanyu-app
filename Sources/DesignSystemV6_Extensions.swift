@@ -26,6 +26,16 @@ enum KyV6 {
         let gen = UIImpactFeedbackGenerator(style: style)
         gen.impactOccurred()
     }
+
+    /// 选择刻度触感（分段/页签切换，与 impact 分级：选择轻、点按实）
+    static func selection() {
+        UISelectionFeedbackGenerator().selectionChanged()
+    }
+
+    /// 破坏性确认触感（删除/清除/覆盖导入落定前一记警告，不滥用于普通点按）
+    static func warning() {
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+    }
 }
 
 // MARK: - 2. 首页 01 层：品牌导航与全局个人中心入口 (KyProfileHeader)

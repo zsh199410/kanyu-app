@@ -990,6 +990,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     Text("细盘".scriptConverted).tag(true)
                 }
                 .pickerStyle(.segmented)
+                .sensoryFeedback(.selection, trigger: proMode)
                 .frame(width: 116)
             }
 
@@ -1194,6 +1195,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     }
                     .onLongPressGesture {
                         guard !enlarged else { return }  // 放大 sheet 内长按不弹第二层 sheet，防嵌套弹层冲突
+                        tapHaptic()
                         detailPillar = i
                         showDetail = true
                     }

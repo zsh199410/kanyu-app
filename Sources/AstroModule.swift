@@ -298,6 +298,7 @@ Text("东西合参".scriptConverted).tag(0)
 Text("西洋星盘 (等宫制)".scriptConverted).tag(1)
 }
 .pickerStyle(.segmented)
+.sensoryFeedback(.selection, trigger: selectedTab)
 .padding(.horizontal, KanyuV6.Metric.spaceXS)
 
 if selectedTab == 0 {

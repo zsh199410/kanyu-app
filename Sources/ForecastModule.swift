@@ -105,11 +105,13 @@ struct ForecastView: View {
                         pendingDeleteEntry = e
                         showDeleteConfirm = true
                     } label: { Label("删除".scriptConverted, systemImage: "trash") }
+                    .tint(Ky.cinnabar)
                 }
             }
         }
         .confirmationDialog("删除前瞻登记？".scriptConverted, isPresented: $showDeleteConfirm) {
             Button("删除".scriptConverted, role: .destructive) {
+                KyV6.warning()
                 if let e = pendingDeleteEntry { store.remove(e) }
                 pendingDeleteEntry = nil
             }

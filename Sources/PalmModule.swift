@@ -944,11 +944,13 @@ struct PalmRecordListView: View {
                         pendingDeleteRecord = r
                         showDeleteConfirm = true
                     } label: { Label("删除".scriptConverted, systemImage: "trash") }
+                    .tint(Ky.cinnabar)
                 }
             }
         }
         .confirmationDialog("删除测量记录？".scriptConverted, isPresented: $showDeleteConfirm) {
             Button("删除".scriptConverted, role: .destructive) {
+                KyV6.warning()
                 if let r = pendingDeleteRecord { store.remove(r) }
                 pendingDeleteRecord = nil
             }

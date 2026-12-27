@@ -266,6 +266,7 @@ struct PeopleView: View {
         .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
         .confirmationDialog("删除人物？".scriptConverted, isPresented: $showDeleteConfirm) {
             Button("删除".scriptConverted, role: .destructive) {
+                KyV6.warning()
                 if let p = pendingDeletePerson { store.remove(p) }
                 pendingDeletePerson = nil
             }
@@ -312,7 +313,9 @@ struct PeopleView: View {
                 pendingDeletePerson = p
                 showDeleteConfirm = true
             } label: { Label("删除".scriptConverted, systemImage: "trash") }
+            .tint(Ky.cinnabar)
             Button { editing = p } label: { Label("编辑".scriptConverted, systemImage: "pencil") }
+            .tint(Ky.qingdai)
         }
     }
 }
@@ -440,6 +443,7 @@ struct PersonDetailView: View {
                     Text("逐年四查".scriptConverted).tag(3)
                 }
                 .pickerStyle(.segmented)
+                .sensoryFeedback(.selection, trigger: sectionTab)
 
                 switch sectionTab {
                 case 0:

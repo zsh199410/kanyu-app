@@ -221,6 +221,7 @@ struct ReportCenterView: View {
                         Text("全部".scriptConverted).tag(1)
                     }
                     .pickerStyle(.segmented)
+                    .sensoryFeedback(.selection, trigger: scope)
                 }
                 // G8：年度报告区段——有指定人物时链到该人当年年度报告页；无指定人物时只链档案。
                 if !shown.isEmpty {

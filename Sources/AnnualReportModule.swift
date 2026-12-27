@@ -240,6 +240,7 @@ struct AnnualArchiveView: View {
                         Text("全部".scriptConverted).tag(1)
                     }
                     .pickerStyle(.segmented)
+                    .sensoryFeedback(.selection, trigger: scope)
                 }
                 if entries.isEmpty {
                     KyEmptyState(icon: "calendar", title: "还没有已生成的年度报告", message: "年度报告文件以「年度报告-姓名-年份」命名落盘后，会自动出现在这里。")

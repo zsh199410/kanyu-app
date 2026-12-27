@@ -63,7 +63,7 @@ struct BackupView: View {
                                 .font(.subheadline).fontWeight(.semibold)
                         }.buttonStyle(KyPrimaryButton())
                         if let u = exportURL {
-                            ShareLink(item: u) { Label("分享".scriptConverted, systemImage: "square.and.arrow.up.on.square") }
+                            ShareLink(item: u) { Label("分享".scriptConverted, systemImage: "square.and.arrow.up") }
                                 .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                         }
                         Button { importing = true } label: {
@@ -105,12 +105,13 @@ struct BackupView: View {
                 note = "无法打开备份：\(error.localizedDescription)"
             }
         }
-        .confirmationDialog("确认导入备份", isPresented: $confirmingRestore, titleVisibility: .visible) {
+        .confirmationDialog("确认导入备份".scriptConverted, isPresented: $confirmingRestore, titleVisibility: .visible) {
             Button("导入备份", role: .destructive) {
                 guard let url = pendingRestoreURL else { return }
                 pendingRestoreURL = nil
                 let hasScope = url.startAccessingSecurityScopedResource()
                 defer { if hasScope { url.stopAccessingSecurityScopedResource() } }
+                KyV6.warning()
                 note = restore(from: url)
             }
             Button("取消", role: .cancel) { pendingRestoreURL = nil }

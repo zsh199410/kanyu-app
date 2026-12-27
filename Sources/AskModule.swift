@@ -575,7 +575,7 @@ struct AskView: View {
                             showClear = true
                         }
                             .confirmationDialog("清除当前人物的新历史？", isPresented: $showClear) {
-                                Button("清除", role: .destructive) { controller.clearHistory(expectedOwnerID: clearOwner) }
+                                Button("清除", role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }
                                 Button("取消", role: .cancel) {}
                             }
                     }

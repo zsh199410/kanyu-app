@@ -1189,6 +1189,7 @@ struct QimenHomeView: View {
                             Text("拆补法".scriptConverted).tag("拆补法")
                             Text("置闰法".scriptConverted).tag("置闰法")
                         }.pickerStyle(.segmented)
+                        .sensoryFeedback(.selection, trigger: dingju)
                         Text("定局法：拆补法为现行口径（已与《遁甲演义》金标准对拍）；置闰法为另一传统定局法。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         Picker("寄宫".scriptConverted, selection: $jigong) {

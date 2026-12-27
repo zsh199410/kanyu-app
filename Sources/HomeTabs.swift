@@ -34,6 +34,7 @@ struct RootTabView: View {
         .toolbarBackground(Ky.bg, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
         .tint(Ky.qingdai)
+        .sensoryFeedback(.selection, trigger: tab)
         .preferredColorScheme(appearanceScheme)
         .sheet(isPresented: $showingOnboarding) {
             OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })
@@ -220,6 +221,7 @@ struct ZejiView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    .sensoryFeedback(.selection, trigger: horizon)
                     .onChange(of: horizon) { _ in computeMatches(for: event) }
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: KanyuV6.Metric.spaceS), count: 4), spacing: KanyuV6.Metric.spaceS) {
                         ForEach(Self.events, id: \.self) { e in
@@ -745,6 +747,7 @@ struct MyView: View {
                         Text("深色").tag("dark")
                     }
                     .pickerStyle(.segmented)
+                    .sensoryFeedback(.selection, trigger: appearanceRaw)
                     Text("跟随系统时随 iOS 外观自动切换；浅色为宋纸暖白，深色为暗夜玄金。字号走系统动态字体，不另设。".scriptConverted)
                         .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)
                     ScriptSettingsView()

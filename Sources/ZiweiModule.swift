@@ -382,6 +382,7 @@ struct ZiweiHomeView: View {
                     Text("坤造（女）".scriptConverted).tag("F")
                 }
                 .pickerStyle(.segmented)
+                .sensoryFeedback(.selection, trigger: gender)
                 .frame(width: 156)
             }
             BirthInputView(clock: $birth, useLongitude: $useLongitude, longitudeText: $longitudeText)
