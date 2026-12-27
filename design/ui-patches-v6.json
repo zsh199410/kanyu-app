@@ -7234,5 +7234,365 @@
     "before": "Text(\"默认此刻；改时间即重起局。时辰按北京时间取，晚子时口径与八字排盘一致。\".scriptConverted)\n                        .font(.caption2).foregroundStyle(Ky.sub)",
     "after": "Text(\"默认此刻；改时间即重起局。时辰按北京时间取，晚子时口径与八字排盘一致。\".scriptConverted)\n                        .font(KanyuV6.Typography.dateNote).foregroundStyle(Ky.sub)\n                        .lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                        .fixedSize(horizontal: false, vertical: true)",
     "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Picker(\"晚子时归日\", selection: $baziSect)",
+    "after": "Picker(\"晚子时归日\".scriptConverted, selection: $baziSect)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Picker(\"证书类型\", selection: $signCertDays)",
+    "after": "Picker(\"证书类型\".scriptConverted, selection: $signCertDays)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Text(\"23 点后算当日\".scriptConverted).tag(2)\n                    }.pickerStyle(.segmented)",
+    "after": "Text(\"23 点后算当日\".scriptConverted).tag(2)\n                    }.pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: baziSect)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Text(\"付费证书（1 年）\".scriptConverted).tag(365)\n                    }.pickerStyle(.segmented)",
+    "after": "Text(\"付费证书（1 年）\".scriptConverted).tag(365)\n                    }.pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: signCertDays)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": ".background(filled ? color : color.opacity(0.13))",
+    "after": ".background(filled ? color : color.opacity(KanyuV6.Metric.badgeFillOpacity))",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": ".overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : 0.42),",
+    "after": ".overlay(Capsule().strokeBorder(color.opacity(filled ? 0 : KanyuV6.Metric.badgeStrokeOpacity),",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Text(\"深色\").tag(\"dark\")",
+    "after": "Text(\"深色\".scriptConverted).tag(\"dark\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(2)",
+    "after": ".font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)",
+    "count": 2
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                .pickerStyle(.segmented)\n                .frame(width: 156)",
+    "after": "                .pickerStyle(.segmented).tint(Ky.qingdai)\n                .sensoryFeedback(.selection, trigger: gender)\n                .frame(width: KanyuV6.Metric.segmentedGenderWidth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                .pickerStyle(.segmented)\n                .sensoryFeedback(.selection, trigger: proMode)\n                .frame(width: 116)",
+    "after": "                .pickerStyle(.segmented).tint(Ky.qingdai)\n                .sensoryFeedback(.selection, trigger: proMode)\n                .frame(width: KanyuV6.Metric.segmentedDensityWidth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    }.pickerStyle(.segmented)",
+    "after": "                    }.pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: gender)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Button(\"关闭\".scriptConverted) { showEnlargedPlate = false }",
+    "after": "Button(\"关闭\".scriptConverted) { showEnlargedPlate = false }.foregroundStyle(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                .pickerStyle(.segmented)\n                .sensoryFeedback(.selection, trigger: gender)\n                .frame(width: 156)",
+    "after": "                .pickerStyle(.segmented).tint(Ky.qingdai)\n                .sensoryFeedback(.selection, trigger: gender)\n                .frame(width: KanyuV6.Metric.segmentedGenderWidth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                        }.pickerStyle(.segmented)",
+    "after": "                        }.pickerStyle(.segmented).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                      .buttonStyle(.bordered)\n                      .controlSize(.large)",
+    "after": "                      .buttonStyle(.bordered).tint(Ky.qingdai)\n                      .controlSize(.large)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Picker(\"端侧模型\", selection: $useQwen)",
+    "after": "Picker(\"端侧模型\".scriptConverted, selection: $useQwen)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                    }.pickerStyle(.segmented).disabled(controller.busy || qwen.working)",
+    "after": "                    }.pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: useQwen)\n                    .disabled(controller.busy || qwen.working)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Text(\"所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。\")",
+    "after": "Text(\"所选模型不可用时只展示原生盘面，不自动切换模型或联网推理。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": ".buttonStyle(.borderedProminent)",
+    "after": ".buttonStyle(.borderedProminent).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Button(\"取消\") { controller.cancel() }.buttonStyle(.bordered)",
+    "after": "Button(\"取消\".scriptConverted) { controller.cancel() }.buttonStyle(.bordered).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Button(\"完成\".scriptConverted) { fieldFocused = false }",
+    "after": "Button(\"完成\".scriptConverted) { fieldFocused = false }.foregroundStyle(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: scope)",
+    "after": "                    .pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: scope)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: scope)",
+    "after": "                    .pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: scope)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": ".pickerStyle(.segmented)\n.sensoryFeedback(.selection, trigger: selectedTab)",
+    "after": ".pickerStyle(.segmented).tint(Ky.qingdai)\n.sensoryFeedback(.selection, trigger: selectedTab)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    .pickerStyle(.segmented)\n                    .sensoryFeedback(.selection, trigger: person.gender)",
+    "after": "                    .pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: person.gender)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                .pickerStyle(.segmented)\n                .sensoryFeedback(.selection, trigger: sectionTab)",
+    "after": "                .pickerStyle(.segmented).tint(Ky.qingdai)\n                .sensoryFeedback(.selection, trigger: sectionTab)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "HStack(spacing: 14) {",
+    "after": "HStack(spacing: KanyuV6.Metric.toolbarGroupGap) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "NavigationLink { BackupView() } label: { Image(systemName: \"archivebox\") }.accessibilityLabel(\"数据备份与恢复\")",
+    "after": "NavigationLink { BackupView() } label: { Image(systemName: \"archivebox\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"数据备份与恢复\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "} label: { Image(systemName: \"arrow.up.arrow.down\") }.accessibilityLabel(\"导入导出菜单\")",
+    "after": "} label: { Image(systemName: \"arrow.up.arrow.down\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导入导出菜单\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "Button { showingNew = true } label: { Image(systemName: \"plus\") }.accessibilityLabel(\"新增人物\")",
+    "after": "Button { showingNew = true } label: { Image(systemName: \"plus\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"新增人物\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "if candidate.id == p.id { Image(systemName: \"checkmark\") }",
+    "after": "if candidate.id == p.id { Image(systemName: \"checkmark\").foregroundStyle(Ky.qingdai) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "ToolbarItem(placement: .cancellationAction) { Button(\"取消\".scriptConverted) { dismiss() } }",
+    "after": "ToolbarItem(placement: .cancellationAction) { Button(\"取消\".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Text(\"换色：强调色（品牌色板内）\")",
+    "after": "Text(\"换色：强调色（品牌色板内）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Picker(\"强调色\", selection: $accent)",
+    "after": "Picker(\"强调色\".scriptConverted, selection: $accent)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "                    .pickerStyle(.segmented)\n                    .disabled(style == .xuanye)",
+    "after": "                    .pickerStyle(.segmented).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: accent)\n                    .disabled(style == .xuanye)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "ProgressView(\"正在渲染海报…\")",
+    "after": "ProgressView(\"正在渲染海报…\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "            .pickerStyle(.segmented)\n            Text(\"题库共 555 题",
+    "after": "            .pickerStyle(.segmented).tint(Ky.qingdai)\n            .sensoryFeedback(.selection, trigger: countChoice)\n            Text(\"题库共 555 题",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": ".buttonStyle(.borderedProminent)",
+    "after": ".buttonStyle(.borderedProminent).tint(Ky.qingdai)",
+    "count": 2
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": ".buttonStyle(.bordered)",
+    "after": ".buttonStyle(.bordered).tint(Ky.qingdai)",
+    "count": 3
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "ContentUnavailableView(\"请先选择人物档案\", systemImage: \"person.crop.circle.badge.questionmark\",\n                    description: Text(\"此工具需要出生资料。请先创建或选择人物。\"))\n                Button(\"新建人物档案\") { showingNewPerson = true }\n                    .buttonStyle(.borderedProminent)",
+    "after": "ContentUnavailableView(\"请先选择人物档案\".scriptConverted, systemImage: \"person.crop.circle.badge.questionmark\",\n                    description: Text(\"此工具需要出生资料。请先创建或选择人物。\".scriptConverted))\n                Button(\"新建人物档案\".scriptConverted) { showingNewPerson = true }\n                    .buttonStyle(.borderedProminent).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": ".buttonStyle(.bordered)",
+    "after": ".buttonStyle(.bordered).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".buttonStyle(.borderedProminent)",
+    "after": ".buttonStyle(.borderedProminent).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": ".buttonStyle(.bordered)",
+    "after": ".buttonStyle(.bordered).tint(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "Button(\"完成\".scriptConverted) { fieldFocused = false }",
+    "after": "Button(\"完成\".scriptConverted) { fieldFocused = false }.foregroundStyle(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "Button(s) { store.setStatus(e, s) }",
+    "after": "Button(s.scriptConverted) { store.setStatus(e, s) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "Text(e.status.scriptConverted).font(.caption2).fontWeight(.semibold)\n                                .padding(.horizontal, KanyuV6.Metric.spaceS).padding(.vertical, KanyuV6.Metric.spaceXS)",
+    "after": "Text(e.status.scriptConverted).font(KanyuV6.Typography.badge)\n                                .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "Button { showingNew = true } label: { Image(systemName: \"plus\") }.accessibilityLabel(\"新增前瞻登记\")",
+    "after": "Button { showingNew = true } label: { Image(systemName: \"plus\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"新增前瞻登记\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "ToolbarItem(placement: .cancellationAction) { Button(\"取消\".scriptConverted) { dismiss() } }",
+    "after": "ToolbarItem(placement: .cancellationAction) { Button(\"取消\".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "Button(\"完成\".scriptConverted) { showGlossary = false }",
+    "after": "Button(\"完成\".scriptConverted) { showGlossary = false }.foregroundStyle(Ky.qingdai)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "ProgressView(style == .yuceDan ? \"正在渲染 1080宽长图海报…\" : \"正在渲染海报…\")",
+    "after": "ProgressView((style == .yuceDan ? \"正在渲染 1080宽长图海报…\" : \"正在渲染海报…\").scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "ProgressView(\"正在生成海报…\")",
+    "after": "ProgressView(\"正在生成海报…\".scriptConverted)",
+    "count": 2
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                .lineSpacing(3)\n                .fixedSize(horizontal: false, vertical: true)\n            if let btn = actionTitle",
+    "after": "                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n            if let btn = actionTitle",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                    .pickerStyle(.segmented)",
+    "after": "                    .pickerStyle(.segmented).tint(Ky.qingdai)",
+    "count": 2
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Picker(\"筛选范围\", selection: $horizon)",
+    "after": "Picker(\"筛选范围\".scriptConverted, selection: $horizon)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Text(\"深色模式\")",
+    "after": "Text(\"深色模式\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Picker(\"深色模式\", selection: $appearanceRaw)",
+    "after": "Picker(\"深色模式\".scriptConverted, selection: $appearanceRaw)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                    }.disabled(personName.isEmpty || text.isEmpty)",
+    "after": "                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.isEmpty || text.isEmpty)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    }.disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)",
+    "after": "                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "Label(busy ? \"出题中…\" : \"开始盲测\", systemImage: \"eye.slash.fill\")",
+    "after": "Label((busy ? \"出题中…\" : \"开始盲测\").scriptConverted, systemImage: \"eye.slash.fill\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "                }\n                .disabled(isLoading)",
+    "after": "                }.foregroundStyle(Ky.qingdai)\n                .disabled(isLoading)",
+    "count": 1
   }
 ]
