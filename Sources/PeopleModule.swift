@@ -266,6 +266,8 @@ struct PeopleView: View {
                 let n = store.importData(data)
                 importNote = n > 0 ? "已导入 \(n) 位（同 ID 自动跳过）" : "没导入：文件格式不对或全是已有命例"
                 url.stopAccessingSecurityScopedResource()
+            } else {
+                importNote = "没导入：无法打开所选文件，请重新选择命例 JSON。"
             }
         }
         .sheet(isPresented: $showingNew) {

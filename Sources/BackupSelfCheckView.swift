@@ -97,67 +97,67 @@ struct BackupSelfCheckView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("备份完整性自检").font(KanyuV6.Typography.pageTitle)
+                Text("备份完整性自检".scriptConverted).font(KanyuV6.Typography.pageTitle)
                     .accessibilityAddTraits(.isHeader)
-                Text("选一个以前导出的备份 ZIP，只校验清单与每个文件的 SHA-256，确认它将来能恢复。自检不恢复、不覆盖、不改动现有档案。")
+                Text("选一个以前导出的备份 ZIP，只校验清单与每个文件的 SHA-256，确认它将来能恢复。自检不恢复、不覆盖、不改动现有档案。".scriptConverted)
                     .font(.footnote).foregroundStyle(Ky.sub)
                 Button {
                     importing = true
                 } label: {
-                    Label("选择备份 ZIP 自检", systemImage: "checkmark.shield")
+                    Label("选择备份 ZIP 自检".scriptConverted, systemImage: "checkmark.shield")
                 }.buttonStyle(KyPrimaryButton())
                     .disabled(busy)
                     .accessibilityIdentifier("backupCheck.pick")
                 if busy {
                     HStack(spacing: KanyuV6.Metric.rowGap) {
                         ProgressView()
-                        Text("正在逐个校验文件…").font(KanyuV6.Typography.rowDetail)
+                        Text("正在逐个校验文件…".scriptConverted).font(KanyuV6.Typography.rowDetail)
                             .foregroundStyle(Ky.sub)
                     }.accessibilityElement(children: .combine)
-                        .accessibilityLabel("正在校验备份")
+                        .accessibilityLabel("正在校验备份".scriptConverted)
                 }
                 if !result.isEmpty {
-                    Text(result)
+                    Text(result.scriptConverted)
                         .font(.callout)
                         .foregroundStyle(passed == true ? Ky.jade
                                          : passed == false ? Ky.cinnabar : Ky.sub)
                         .kyCard()
-                        .accessibilityLabel(result)
+                        .accessibilityLabel(result.scriptConverted)
                 }
-                Text("口径：新备份带 manifest.json 清单（schema 2）与逐文件 SHA-256；无清单的旧备份只能确认含可恢复数据文件，无法逐文件验真，会明示。")
+                Text("口径：新备份带 manifest.json 清单（schema 2）与逐文件 SHA-256；无清单的旧备份只能确认含可恢复数据文件，无法逐文件验真，会明示。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
                 if let days = Self.daysSinceLastPass(history: history) {
-                    Text(days == 0 ? "今天已有备份通过自检。"
-                         : "距上次备份自检通过已 \(days) 天。档案有大改动后建议重新导出并自检。")
+                    Text(days == 0 ? "今天已有备份通过自检。".scriptConverted
+                         : "距上次备份自检通过已 \(days) 天。档案有大改动后建议重新导出并自检。".scriptConverted)
                         .font(.caption)
                         .foregroundStyle(days >= 30 ? Ky.cinnabar : Ky.sub)
                 } else {
-                    Text("还没有备份通过过自检。导出一份备份后回来校验，确认将来能恢复。")
+                    Text("还没有备份通过过自检。导出一份备份后回来校验，确认将来能恢复。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.cinnabar)
                 }
                 if !history.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("最近自检记录").font(.caption).foregroundStyle(Ky.sub)
+                        Text("最近自检记录".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         ForEach(history) { record in
-                            Text("\(record.date.formatted(date: .abbreviated, time: .shortened)) · "
+                            Text(("\(record.date.formatted(date: .abbreviated, time: .shortened)) · "
                                  + (record.passed ? "通过" : "未通过")
-                                 + (record.fileCount > 0 ? " · \(record.fileCount) 个文件" : ""))
+                                 + (record.fileCount > 0 ? " · \(record.fileCount) 个文件" : "")).scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                         }
-                        Text(Self.historySummaryText(history: history))
+                        Text(Self.historySummaryText(history: history).scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityIdentifier("backupCheck.summary")
                         if Self.consecutivePasses(history: history) > 1 {
-                            Text("最近连续通过 \(Self.consecutivePasses(history: history)) 次。")
+                            Text("最近连续通过 \(Self.consecutivePasses(history: history)) 次。".scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("backupCheck.streak")
                         }
                         HStack(spacing: 12) {
                             ShareLink(item: Self.historyExportText(history: history)) {
-                                Label("导出自检记录", systemImage: "square.and.arrow.up")
+                                Label("导出自检记录".scriptConverted, systemImage: "square.and.arrow.up")
                                     .font(.caption)
                             }.accessibilityIdentifier("backupCheck.exportHistory")
-                            Button("清除自检记录") { historyRaw = "" }
+                            Button("清除自检记录".scriptConverted) { historyRaw = "" }
                                 .buttonStyle(.borderless).font(.caption)
                         }
                     }
@@ -165,7 +165,7 @@ struct BackupSelfCheckView: View {
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
-        .navigationTitle("备份自检").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("备份自检".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .fileImporter(isPresented: $importing, allowedContentTypes: [.zip]) { outcome in
             switch outcome {
             case .success(let url): check(url)

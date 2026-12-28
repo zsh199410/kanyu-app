@@ -114,40 +114,40 @@ struct LocalClassicsResearchView: View {
 
     private var elapsedText: String {
         guard let elapsedMs else { return "" }
-        return " · 耗时 " + String(format: "%.1f", elapsedMs) + " ms"
+        return " · 耗时 ".scriptConverted + String(format: "%.1f", elapsedMs) + " ms"
     }
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("离线古籍智库").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
-                Text("现有本地库 \(ClassicsData.version) · \(Self.corpus.count) 条已收录原文。检索优先匹配原文，随后考虑篇名、白话和校勘；只查已收录篇目。")
+                Text("离线古籍智库".scriptConverted).font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
+                Text("现有本地库 \(ClassicsData.version) · \(Self.corpus.count) 条已收录原文。检索优先匹配原文，随后考虑篇名、白话和校勘；只查已收录篇目。".scriptConverted)
                     .font(.footnote).foregroundStyle(Ky.sub)
-                Text(ClassicRetrievalIndex.querySemantics + ClassicRetrievalIndex.weightNote)
+                Text((ClassicRetrievalIndex.querySemantics + ClassicRetrievalIndex.weightNote).scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
                 VStack(alignment: .leading, spacing: 10) {
-                    TextField("例如：月令 用神", text: $query)
+                    TextField("例如：月令 用神".scriptConverted, text: $query)
                         .textFieldStyle(.roundedBorder).submitLabel(.search)
                         .onSubmit { search() }
-                        .accessibilityLabel("古籍检索词").accessibilityHint("只查本机已收录原文")
+                        .accessibilityLabel("古籍检索词".scriptConverted).accessibilityHint("只查本机已收录原文".scriptConverted)
                         .accessibilityIdentifier("classics.query")
-                    Button("本机检索") { search() }.buttonStyle(KyPrimaryButton()).accessibilityIdentifier("classics.search")
+                    Button("本机检索".scriptConverted) { search() }.buttonStyle(KyPrimaryButton()).accessibilityIdentifier("classics.search")
                     if !recentSearches.isEmpty {
                         HStack {
-                            Text("最近").font(.caption).foregroundStyle(Ky.sub)
+                            Text("最近".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                             ForEach(recentSearches.prefix(4), id: \.self) { keyword in
                                 Button(keyword) { query = keyword; search() }
                                     .buttonStyle(.bordered)
-                                    .accessibilityLabel("最近搜索：\(keyword)")
+                                    .accessibilityLabel("最近搜索：".scriptConverted + keyword)
                             }
-                            Button("清除") { recentRaw = "" }
+                            Button("清除".scriptConverted) { recentRaw = "" }
                                 .buttonStyle(.borderless).font(.caption)
-                                .accessibilityLabel("清除最近搜索")
+                                .accessibilityLabel("清除最近搜索".scriptConverted)
                         }
                     }
                     HStack {
                         ForEach(["月令", "格局", "用神", "调候"], id: \.self) { keyword in
-                            Button(keyword) { query = keyword; search() }.buttonStyle(.bordered).accessibilityLabel("快捷检索：\(keyword)")
+                            Button(keyword) { query = keyword; search() }.buttonStyle(.bordered).accessibilityLabel("快捷检索：".scriptConverted + keyword)
                         }
                     }
                 }.kyCard()
@@ -156,36 +156,36 @@ struct LocalClassicsResearchView: View {
                         if !favoriteIDs.isEmpty {
                             ShareLink(item: ClassicRetrievalIndex.favoritesExportText(
                                 favoriteIDs: favoriteIDs, entries: Self.corpus)) {
-                                Label("导出收藏 \(favoriteIDs.count) 条",
+                                Label("导出收藏 \(favoriteIDs.count) 条".scriptConverted,
                                       systemImage: "star.square.on.square")
                                     .font(.caption)
                             }.accessibilityIdentifier("classics.exportFavorites")
                         }
                         if !favoriteIDs.isEmpty {
-                            Text("未读收藏 \(ClassicRetrievalIndex.unreadFavoriteIDs(favoriteIDs: favoriteIDs, readingIDs: readingIDs).count) 条")
+                            Text("未读收藏 \(ClassicRetrievalIndex.unreadFavoriteIDs(favoriteIDs: favoriteIDs, readingIDs: readingIDs).count) 条".scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("classics.unreadFavorites")
                         }
                         if !readingIDs.isEmpty {
                             ShareLink(item: ClassicRetrievalIndex.readingExportText(
                                 readingIDs: readingIDs, entries: Self.corpus)) {
-                                Label("导出阅读记录", systemImage: "book.pages")
+                                Label("导出阅读记录".scriptConverted, systemImage: "book.pages")
                                     .font(.caption)
                             }.accessibilityIdentifier("classics.exportReading")
-                            Text("最近阅读 \(readingIDs.count) 条")
+                            Text("最近阅读 \(readingIDs.count) 条".scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("classics.readHistory")
-                            Button("清除阅读记录") { readingRaw = "" }
+                            Button("清除阅读记录".scriptConverted) { readingRaw = "" }
                                 .buttonStyle(.borderless).font(.caption)
-                                .accessibilityLabel("清除阅读记录")
+                                .accessibilityLabel("清除阅读记录".scriptConverted)
                         }
                     }
                 }
                 if !submitted.isEmpty {
-                    Text("检索词：\(submitted) · 共 \(totalCount) 条命中，展示 \(results.count) 条 · 语料 \(Self.corpus.count) 条" + elapsedText)
+                    Text("检索词：".scriptConverted + submitted + " · 共 \(totalCount) 条命中，展示 \(results.count) 条 · 语料 \(Self.corpus.count) 条".scriptConverted + elapsedText)
                         .font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
                     if !results.isEmpty {
-                        Text("按书目（展示条目）：" + ClassicRetrievalIndex.bookCounts(in: results)
+                        Text("按书目（展示条目）：".scriptConverted + ClassicRetrievalIndex.bookCounts(in: results)
                             .map { "\($0.0) \($0.1) 条" }.joined(separator: " · "))
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityIdentifier("classics.bookCounts")
@@ -201,7 +201,7 @@ struct LocalClassicsResearchView: View {
                                     ForEach(suggestions, id: \.self) { suggestion in
                                         Button(suggestion) { query = suggestion; search() }
                                             .buttonStyle(.bordered)
-                                            .accessibilityLabel("快捷检索：\(suggestion)")
+                                            .accessibilityLabel("快捷检索：".scriptConverted + suggestion)
                                     }
                                 }
                             }
@@ -214,13 +214,13 @@ struct LocalClassicsResearchView: View {
                             rule: "仅原文检索结果 · 既有白话与校勘见下方",
                             reportEvidence: report)
                         HStack(spacing: 12) {
-                            Toggle("只看收藏", isOn: $favoritesOnly)
-                                .font(.caption).fixedSize()
+                            Toggle("只看收藏".scriptConverted, isOn: $favoritesOnly)
+                                .font(.caption).fixedSize().tint(Ky.qingdai)
                                 .accessibilityIdentifier("classics.favoritesOnly")
                             ShareLink(item: ClassicRetrievalIndex.exportText(
                                 query: submitted, entries: visibleResults,
                                 totalCount: totalCount)) {
-                                Label("导出检索结果文本", systemImage: "square.and.arrow.up")
+                                Label("导出检索结果文本".scriptConverted, systemImage: "square.and.arrow.up")
                                     .font(.caption)
                             }.accessibilityIdentifier("classics.exportText")
                         }
@@ -231,7 +231,7 @@ struct LocalClassicsResearchView: View {
                                             id: \.self) { book in
                                         let active = bookFilter == book
                                         Button { bookFilter = book } label: {
-                                            Text(book ?? "全部书目")
+                                            Text(book ?? "全部书目".scriptConverted)
                                                 .font(.caption)
                                                 .fontWeight(active ? .bold : .medium)
                                                 .padding(.horizontal, 10).padding(.vertical, 6)
@@ -239,13 +239,13 @@ struct LocalClassicsResearchView: View {
                                                 .foregroundStyle(active ? Color.white : Ky.ink)
                                                 .clipShape(Capsule())
                                         }.buttonStyle(.plain)
-                                            .accessibilityLabel("来源筛选：\(book ?? "全部书目")")
+                                            .accessibilityLabel("来源筛选：".scriptConverted + (book ?? "全部书目".scriptConverted))
                                             .accessibilityAddTraits(active ? [.isSelected] : [])
                                     }
                                 }
                             }
                             if bookFilter != nil {
-                                Text("来源筛选后展示 \(visibleResults.count) / \(results.count) 条（命中总数不变）")
+                                Text("来源筛选后展示 \(visibleResults.count) / \(results.count) 条（命中总数不变）".scriptConverted)
                                     .font(.caption).foregroundStyle(Ky.sub)
                             }
                         }
@@ -263,44 +263,44 @@ struct LocalClassicsResearchView: View {
                                         .frame(minWidth: 44, minHeight: 44)
                                         .contentShape(Rectangle())
                                         .accessibilityLabel(favoriteIDs.contains(entry.id)
-                                            ? "取消收藏此条" : "收藏此条")
+                                            ? "取消收藏此条".scriptConverted : "收藏此条".scriptConverted)
                                         .accessibilityIdentifier("classics.favorite")
-                                    Button(readingIDs.first == entry.id ? "已读" : "记为已读") {
+                                    Button(readingIDs.first == entry.id ? "已读".scriptConverted : "记为已读".scriptConverted) {
                                         markRead(entry)
                                     }.buttonStyle(.borderless).font(.caption)
-                                        .accessibilityLabel("记为已读：\(entry.book) \(entry.chapter)")
+                                        .accessibilityLabel("记为已读：".scriptConverted + entry.book + " " + entry.chapter)
                                         .accessibilityIdentifier("classics.markRead")
                                 }
-                                Text(entry.source + " · 第\(entry.lineNumber)句").font(.caption).foregroundStyle(Ky.sub)
+                                Text(entry.source + " · 第\(entry.lineNumber)句".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                                 highlightedOriginal(entry).font(.body).textSelection(.enabled)
                                 .accessibilityLabel(entry.original)
-                                Text("命中：" + ClassicRetrievalIndex.hitExplanation(submitted, entry: entry)
-                                    + "（只查库内原文，未收录不补造）")
+                                Text("命中：".scriptConverted + ClassicRetrievalIndex.hitExplanation(submitted, entry: entry)
+                                    + "（只查库内原文，未收录不补造）".scriptConverted)
                                     .font(.caption).foregroundStyle(Ky.sub)
-                                DisclosureGroup("既有白话与校勘") {
+                                DisclosureGroup("既有白话与校勘".scriptConverted) {
                                     VStack(alignment: .leading, spacing: 6) {
                                         Text(entry.paraphrase).font(.footnote)
-                                        if !entry.note.isEmpty { Text("校勘：" + entry.note).font(.caption) }
+                                        if !entry.note.isEmpty { Text("校勘：".scriptConverted + entry.note).font(.caption) }
                                         Text(entry.sourceURL).font(.caption2).textSelection(.enabled)
                                     }.foregroundStyle(Ky.sub)
                                 }
                             }.kyCard()
                             .accessibilityAction(named: favoriteIDs.contains(entry.id)
-                                                 ? "取消收藏" : "收藏") {
+                                                 ? "取消收藏".scriptConverted : "收藏".scriptConverted) {
                                 toggleFavorite(entry)
                             }
                         }
                         NavigationLink {
                             LocalEvidenceReportView(title: "古籍检索报告", report: report)
-                        } label: { Label("导出本次完整检索依据", systemImage: "doc.text") }
+                        } label: { Label("导出本次完整检索依据".scriptConverted, systemImage: "doc.text") }
                             .buttonStyle(KyPrimaryButton())
                     }
                 }
-                NavigationLink("浏览原古籍目录") { ClassicsView() }.buttonStyle(KanyuV6SecondaryButton()).accessibilityHint("打开原古籍目录浏览")
+                NavigationLink("浏览原古籍目录".scriptConverted) { ClassicsView() }.buttonStyle(KanyuV6SecondaryButton()).accessibilityHint("打开原古籍目录浏览".scriptConverted)
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
-        .navigationTitle("古籍智库").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("古籍智库".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .onChange(of: query) { _, newValue in
             if newValue.trimmingCharacters(in: .whitespacesAndNewlines) != submitted {
                 results = []; submitted = ""; totalCount = 0; elapsedMs = nil

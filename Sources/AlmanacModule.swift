@@ -665,8 +665,8 @@ enum TodayNotificationManager {
         let info = AlmanacLunarCache.dayInfo(for: Date())
         let firstLine = lines.first?.text ?? ""
         let content = UNMutableNotificationContent()
-        content.title = "今日运势"
-        content.body = "今日\(info.dayInGanZhi)日 · \(firstLine)"
+        content.title = "今日运势".scriptConverted
+        content.body = "今日\(info.dayInGanZhi)日 · \(firstLine)".scriptConverted
         content.sound = .default
         var dc = DateComponents()
         dc.hour = hour

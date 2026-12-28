@@ -580,6 +580,7 @@ struct MyView: View {
     @AppStorage("todayNotify.hour") private var notifyHour = 7
     @AppStorage("todayNotify.minute") private var notifyMinute = 30
     @AppStorage("uiStyle") private var appearanceRaw = "system"
+    @State private var notifyDenied = false
 
     private var notifyTimeBinding: Binding<Date> {
         Binding(
@@ -758,22 +759,34 @@ struct MyView: View {
                 // (7) 通知设置（原「每日运势」组，内容不动）
                 KySectionTitle(title: "通知设置", trailing: "本机本地通知")
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Toggle("每日推送今日运势", isOn: $notifyEnabled)
+                    Toggle("每日推送今日运势".scriptConverted, isOn: $notifyEnabled)
                         .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         .tint(Ky.qingdai)
                         .onChange(of: notifyEnabled) { _, newValue in
                             if newValue {
                                 TodayNotificationManager.requestAuthorization { granted in
                                     if granted {
+                                        notifyDenied = false
                                         rescheduleTodayNotification()
                                     } else {
                                         notifyEnabled = false
+                                        notifyDenied = true
                                     }
                                 }
                             } else {
                                 TodayNotificationManager.cancel()
                             }
                         }
+                    if notifyDenied {
+                        Text("通知权限未开启，每日运势不会推送。可在系统设置里为三术合参打开通知后，再回来开启。".scriptConverted)
+                            .font(.caption2).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing)
+                        Button("去系统设置开启通知".scriptConverted) {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
+                            .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
+                    }
                     if notifyEnabled {
                         DatePicker("推送时间".scriptConverted, selection: notifyTimeBinding, displayedComponents: .hourAndMinute)
                             .environment(\.locale, Locale(identifier: "zh_CN"))

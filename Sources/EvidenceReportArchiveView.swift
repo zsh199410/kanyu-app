@@ -201,20 +201,20 @@ struct EvidenceReportArchiveView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("资料报告归档").font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
-                Text("仅列出主动保存的资料 PDF；按命主 UUID 隔离，不并入旧版姓名归档。")
+                Text("资料报告归档".scriptConverted).font(KanyuV6.Typography.pageTitle).accessibilityAddTraits(.isHeader)
+                Text("仅列出主动保存的资料 PDF；按命主 UUID 隔离，不并入旧版姓名归档。".scriptConverted)
                     .font(.footnote).foregroundStyle(Ky.sub)
                 HStack(spacing: KanyuV6.Metric.spaceS) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Ky.sub).accessibilityHidden(true)
-                    TextField("搜索标题或命主姓名", text: $query)
+                    TextField("搜索标题或命主姓名".scriptConverted, text: $query)
                         .textFieldStyle(.plain)
                         .autocorrectionDisabled()
-                        .accessibilityLabel("搜索归档报告")
+                        .accessibilityLabel("搜索归档报告".scriptConverted)
                         .accessibilityIdentifier("archive.search")
                     if !query.isEmpty {
                         Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
                             .buttonStyle(.plain).foregroundStyle(Ky.sub)
-                            .accessibilityLabel("清除搜索")
+                            .accessibilityLabel("清除搜索".scriptConverted)
                     }
                 }
                 .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
@@ -238,60 +238,60 @@ struct EvidenceReportArchiveView: View {
                                         .clipShape(Capsule())
                                         .overlay(Capsule().strokeBorder(active ? Ky.qingdai : Ky.line, lineWidth: KanyuV6.Metric.hairline))
                                 }.buttonStyle(.plain)
-                                    .accessibilityLabel("筛选 \(chip.title)，\(chip.count) 份")
+                                    .accessibilityLabel("筛选 ".scriptConverted + chip.title + "，\(chip.count) 份".scriptConverted)
                                     .accessibilityAddTraits(active ? [.isSelected] : [])
                             }
                         }
                     }
                 }
-                if !error.isEmpty { Text(error).foregroundStyle(Ky.cinnabar) }
+                if !error.isEmpty { Text(error.scriptConverted).foregroundStyle(Ky.cinnabar) }
                 if error.isEmpty {
-                    Text("显示 \(visibleItems.count) / 共 \(items.count) 份")
+                    Text("显示 \(visibleItems.count) / 共 \(items.count) 份".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     if !items.isEmpty {
-                        Text("按类型：" + Self.categoryCounts(titles: items.map(\.record.title))
-                            .map { "\($0.0) \($0.1) 份" }.joined(separator: " · "))
+                        Text("按类型：".scriptConverted + Self.categoryCounts(titles: items.map(\.record.title))
+                            .map { "\($0.0.scriptConverted) \($0.1) 份" }.joined(separator: " · "))
                             .font(.caption).foregroundStyle(Ky.sub)
-                            .accessibilityLabel("归档按类型统计")
+                            .accessibilityLabel("归档按类型统计".scriptConverted)
                         if let span = Self.dateSpanDays(
                             dates: items.map(\.record.createdAt)) {
                             Text(span == 0
-                                 ? "归档时间跨度：同一天内"
-                                 : "归档时间跨度：\(span) 天（最早到最新）")
+                                 ? "归档时间跨度：同一天内".scriptConverted
+                                 : "归档时间跨度：\(span) 天（最早到最新）".scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("archive.dateSpan")
                         }
                     }
                 }
                 if items.count > 1 {
-                    Picker("排序", selection: $sortMode) {
+                    Picker("排序".scriptConverted, selection: $sortMode) {
                         ForEach(SortMode.allCases, id: \.self) { mode in
-                            Text(mode.rawValue).tag(mode)
+                            Text(mode.rawValue.scriptConverted).tag(mode)
                         }
-                    }.pickerStyle(.segmented)
+                    }.pickerStyle(.segmented).tint(Ky.qingdai)
                         .accessibilityIdentifier("archive.sort")
-                        .accessibilityHint("只改变列表展示顺序，不改报告文件")
+                        .accessibilityHint("只改变列表展示顺序，不改报告文件".scriptConverted)
                 }
                 if visibleItems.count > 1 {
                     ShareLink(items: visibleItems.map(\.pdfURL)) {
-                        Label("批量分享当前筛选的 \(visibleItems.count) 份 PDF",
+                        Label("批量分享当前筛选的 \(visibleItems.count) 份 PDF".scriptConverted,
                               systemImage: "square.and.arrow.up.on.square")
                     }.buttonStyle(.bordered)
-                        .accessibilityLabel("批量分享当前筛选的 \(visibleItems.count) 份 PDF")
-                        .accessibilityHint("只分享当前搜索与筛选下显示的报告")
+                        .accessibilityLabel("批量分享当前筛选的 \(visibleItems.count) 份 PDF".scriptConverted)
+                        .accessibilityHint("只分享当前搜索与筛选下显示的报告".scriptConverted)
                 }
                 if !visibleItems.isEmpty {
                     Button(role: .destructive) {
                         confirmBatchDelete = true
                     } label: {
-                        Label("批量删除当前筛选的 \(visibleItems.count) 份 PDF",
+                        Label("批量删除当前筛选的 \(visibleItems.count) 份 PDF".scriptConverted,
                               systemImage: "trash")
                     }.buttonStyle(.bordered)
                         .accessibilityIdentifier("archive.batchDelete")
-                        .accessibilityHint("删除前会再次确认，只删当前搜索与筛选下显示的报告")
+                        .accessibilityHint("删除前会再次确认，只删当前搜索与筛选下显示的报告".scriptConverted)
                 }
                 if !deleteNotice.isEmpty {
-                    Text(deleteNotice).font(.caption).foregroundStyle(Ky.sub)
+                    Text(deleteNotice.scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                 }
                 if visibleItems.isEmpty && error.isEmpty {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
@@ -303,7 +303,7 @@ struct EvidenceReportArchiveView: View {
                                 ? "在各模块主动保存的资料 PDF 会出现在这里，按命主分开存放。"
                                 : "换个搜索词，或清除搜索与筛选查看全部报告。")
                         if !items.isEmpty {
-                            Button("清除搜索与筛选") { query = ""; filter = .all }
+                            Button("清除搜索与筛选".scriptConverted) { query = ""; filter = .all }
                                 .buttonStyle(KanyuV6SecondaryButton())
                         }
                     }.kyCard()
@@ -317,23 +317,23 @@ struct EvidenceReportArchiveView: View {
                             .font(.caption).foregroundStyle(Ky.sub)
                         Text(ownerName(for: item.record.ownerID))
                             .font(.caption2).foregroundStyle(Ky.sub)
-                        ShareLink(item: item.pdfURL) { Label("分享 PDF", systemImage: "square.and.arrow.up") }
-                            .buttonStyle(.bordered).accessibilityLabel("分享 PDF：\(item.record.title)")
+                        ShareLink(item: item.pdfURL) { Label("分享 PDF".scriptConverted, systemImage: "square.and.arrow.up") }
+                            .buttonStyle(.bordered).accessibilityLabel("分享 PDF：".scriptConverted + item.record.title)
                     }.kyCard()
                 }
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
-        .navigationTitle("资料报告归档").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("资料报告归档".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .confirmationDialog(
-            "删除当前筛选的 \(visibleItems.count) 份报告 PDF？",
+            "删除当前筛选的 \(visibleItems.count) 份报告 PDF？".scriptConverted,
             isPresented: $confirmBatchDelete, titleVisibility: .visible) {
-            Button("删除这 \(visibleItems.count) 份", role: .destructive) {
+            Button("删除这 \(visibleItems.count) 份".scriptConverted, role: .destructive) {
                 deleteVisible()
             }
-            Button("取消", role: .cancel) {}
+            Button("取消".scriptConverted, role: .cancel) {}
         } message: {
-            Text("只删除当前搜索与筛选下显示的报告，筛选外的不受影响。删除后不可恢复；命主档案与原始排盘不动。")
+            Text("只删除当前搜索与筛选下显示的报告，筛选外的不受影响。删除后不可恢复；命主档案与原始排盘不动。".scriptConverted)
         }
         .onAppear { refresh() }
         .refreshable { refresh() }

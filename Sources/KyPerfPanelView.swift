@@ -103,9 +103,9 @@ struct KyPerfPanelView: View {
                 }
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(point.displayName)最近 \(values.count) 次耗时趋势，"
+            .accessibilityLabel(("\(point.displayName)最近 \(values.count) 次耗时趋势，"
                 + "最慢 \(String(format: "%.1f", values.max() ?? 0)) 毫秒，"
-                + "最近 \(String(format: "%.1f", values.last ?? 0)) 毫秒")
+                + "最近 \(String(format: "%.1f", values.last ?? 0)) 毫秒").scriptConverted)
             .accessibilityIdentifier("perf.trend")
         }
     }
@@ -121,9 +121,9 @@ struct KyPerfPanelView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
-                Text("性能记录").font(KanyuV6.Typography.pageTitle)
+                Text("性能记录".scriptConverted).font(KanyuV6.Typography.pageTitle)
                     .accessibilityAddTraits(.isHeader)
-                Text("本机最近耗时（内存记录，退出 App 清除；不含姓名、生辰、检索词）。耗时只说明这台手机这次跑了多久，不作优化结论。")
+                Text("本机最近耗时（内存记录，退出 App 清除；不含姓名、生辰、检索词）。耗时只说明这台手机这次跑了多久，不作优化结论。".scriptConverted)
                     .font(.footnote).foregroundStyle(Ky.sub)
                 if records.isEmpty {
                     KanyuV6EmptyState(
@@ -133,29 +133,29 @@ struct KyPerfPanelView: View {
                         .kyCard()
                 } else {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("各打点最近一次").font(.headline)
+                        Text("各打点最近一次".scriptConverted).font(.headline)
                             .accessibilityAddTraits(.isHeader)
                         if let overall = KyPerf.overallStats(records: records) {
-                            Text(String(format: "全部打点共 %d 次 · 平均 %.1f ms · 中位 %.1f ms · 最慢 %.1f ms",
+                            Text((String(format: "全部打点共 %d 次 · 平均 %.1f ms · 中位 %.1f ms · 最慢 %.1f ms",
                                         overall.count, overall.averageMs,
                                         overall.medianMs, overall.slowestMs)
                                  + (overall.slowCount > 0
-                                    ? " · 偏慢 \(overall.slowCount) 次" : ""))
+                                    ? " · 偏慢 \(overall.slowCount) 次" : "")).scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("perf.overallStats")
                         }
                         ForEach(Array(summary.enumerated()), id: \.offset) { _, row in
                             let (point, latest, count) = row
-                            LabeledContent(point.displayName,
-                                           value: String(format: "%.1f ms · 共 %d 次",
+                            LabeledContent(point.displayName.scriptConverted,
+                                           value: String(format: "%.1f ms · 共 %d 次".scriptConverted,
                                                          latest.milliseconds, count))
                                 .font(.callout)
-                                .accessibilityLabel("\(point.displayName)，最近 \(String(format: "%.1f", latest.milliseconds)) 毫秒，共 \(count) 次")
+                                .accessibilityLabel("\(point.displayName.scriptConverted)，最近 \(String(format: "%.1f", latest.milliseconds)) 毫秒，共 \(count) 次")
                             if let stats = KyPerf.stats(records: records, point: point) {
-                                Text(String(format: "平均 %.1f ms · 中位 %.1f ms · 最慢 %.1f ms",
+                                Text((String(format: "平均 %.1f ms · 中位 %.1f ms · 最慢 %.1f ms",
                                             stats.averageMs, stats.medianMs, stats.slowestMs)
                                      + (stats.slowCount > 0
-                                        ? " · 偏慢 \(stats.slowCount) 次" : ""))
+                                        ? " · 偏慢 \(stats.slowCount) 次" : "")).scriptConverted)
                                     .font(.caption).foregroundStyle(Ky.sub)
                                     .accessibilityIdentifier("perf.stats")
                             }
@@ -163,14 +163,14 @@ struct KyPerfPanelView: View {
                         }
                     }.kyCard()
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("最近记录（新到旧）").font(.headline)
+                        Text("最近记录（新到旧）".scriptConverted).font(.headline)
                             .accessibilityAddTraits(.isHeader)
                         ForEach(records.prefix(20)) { record in
                             HStack {
-                                Text(record.point.displayName).font(.callout)
+                                Text(record.point.displayName.scriptConverted).font(.callout)
                                 Spacer()
                                 Text(String(format: "%.1f ms", record.milliseconds)
-                                     + (KyPerf.isSlow(record) ? " · 偏慢" : ""))
+                                     + (KyPerf.isSlow(record) ? " · 偏慢".scriptConverted : ""))
                                     .font(.callout)
                                     .foregroundStyle(KyPerf.isSlow(record)
                                                      ? Ky.cinnabar : Ky.sub)
@@ -181,38 +181,38 @@ struct KyPerfPanelView: View {
                         }
                         HStack(spacing: 12) {
                             ShareLink(item: KyPerf.exportText(records: records)) {
-                                Label("导出性能记录文本", systemImage: "square.and.arrow.up")
+                                Label("导出性能记录文本".scriptConverted, systemImage: "square.and.arrow.up")
                             }.buttonStyle(.bordered)
                                 .accessibilityIdentifier("perf.exportText")
-                            Button("清除性能记录", role: .destructive) {
+                            Button("清除性能记录".scriptConverted, role: .destructive) {
                                 KyPerf.clearRecords(); records = []
                             }.buttonStyle(.bordered)
                         }
                     }.kyCard()
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("对比度审计（明暗双外观）").font(.headline)
+                    Text("对比度审计（明暗双外观）".scriptConverted).font(.headline)
                         .accessibilityAddTraits(.isHeader)
-                    Text("WCAG 对比度：正文建议 ≥ 4.5，大字/图标 ≥ 3。当前外观与另一外观都实测标注，不自动改色。")
+                    Text("WCAG 对比度：正文建议 ≥ 4.5，大字/图标 ≥ 3。当前外观与另一外观都实测标注，不自动改色。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     ForEach([scheme, scheme == .dark ? .light : .dark],
                             id: \.self) { appearance in
-                        Text(appearance == scheme
+                        Text((appearance == scheme
                              ? (appearance == .dark ? "深色（当前）" : "浅色（当前）")
-                             : (appearance == .dark ? "深色（复核）" : "浅色（复核）"))
+                             : (appearance == .dark ? "深色（复核）" : "浅色（复核）")).scriptConverted)
                             .font(.subheadline.weight(.semibold))
                             .accessibilityAddTraits(.isHeader)
                         ForEach(Array(contrastRows(scheme: appearance)
                             .enumerated()), id: \.offset) { _, row in
                             let (name, ratio) = row
-                            LabeledContent(name, value: ratio.map {
+                            LabeledContent(name.scriptConverted, value: ratio.map {
                                 String(format: "%.2f : 1%@",
                                        $0, Self.contrastVerdict($0))
-                            } ?? "无法解析")
+                            } ?? "无法解析".scriptConverted)
                             .font(.callout)
                         }
                         Text(Self.contrastSummaryText(
-                            rows: contrastRows(scheme: appearance)))
+                            rows: contrastRows(scheme: appearance)).scriptConverted)
                             .font(.caption).foregroundStyle(Ky.sub)
                             .accessibilityIdentifier("perf.contrastSummary")
                     }
@@ -222,14 +222,14 @@ struct KyPerfPanelView: View {
                         (scheme == .dark ? "浅色（复核）" : "深色（复核）",
                          contrastRows(scheme: scheme == .dark ? .light : .dark)),
                     ])) {
-                        Label("导出对比度审计文本", systemImage: "square.and.arrow.up")
+                        Label("导出对比度审计文本".scriptConverted, systemImage: "square.and.arrow.up")
                     }.buttonStyle(.bordered)
                         .accessibilityIdentifier("perf.contrastExport")
                 }.kyCard()
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
         .background(Ky.bg)
-        .navigationTitle("性能记录").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("性能记录".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .onAppear { records = KyPerf.recentRecords() }
         .refreshable { records = KyPerf.recentRecords() }
     }

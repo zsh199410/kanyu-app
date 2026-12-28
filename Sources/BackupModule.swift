@@ -106,7 +106,7 @@ struct BackupView: View {
             }
         }
         .confirmationDialog("确认导入备份".scriptConverted, isPresented: $confirmingRestore, titleVisibility: .visible) {
-            Button("导入备份", role: .destructive) {
+            Button("导入备份".scriptConverted, role: .destructive) {
                 guard let url = pendingRestoreURL else { return }
                 pendingRestoreURL = nil
                 let hasScope = url.startAccessingSecurityScopedResource()
@@ -114,7 +114,7 @@ struct BackupView: View {
                 KyV6.warning()
                 note = restore(from: url)
             }
-            Button("取消", role: .cancel) { pendingRestoreURL = nil }
+            Button("取消".scriptConverted, role: .cancel) { pendingRestoreURL = nil }
         } message: {
             Text("\(pendingRestoreURL?.lastPathComponent ?? "")\n导入会合并人物和回验标记，并可能替换勘察案件索引。建议先导出当前备份。".scriptConverted)
         }
