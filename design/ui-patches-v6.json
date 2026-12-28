@@ -9286,5 +9286,59 @@
     "before": "Text(\"日主 \\(bazi.rizhu) · \\(ziwei.juName) · 命宫\\(ziwei.palaces[ziwei.mingGong].stem)\\(ZiweiCore.DZ[ziwei.mingGong])\")",
     "after": "Text([\"日主 \".scriptConverted, bazi.rizhu, \" · \\(ziwei.juName) · \", \"命宫\".scriptConverted, String(ziwei.palaces[ziwei.mingGong].stem), String(ZiweiCore.DZ[ziwei.mingGong])].joined())",
     "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "content.title = \"今日运势\"",
+    "after": "content.title = \"今日运势\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "content.body = \"今日\\(info.dayInGanZhi)日 · \\(firstLine)\"",
+    "after": "content.body = \"今日\\(info.dayInGanZhi)日 · \\(firstLine)\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "    @AppStorage(\"uiStyle\") private var appearanceRaw = \"system\"\n\n    private var notifyTimeBinding",
+    "after": "    @AppStorage(\"uiStyle\") private var appearanceRaw = \"system\"\n    @State private var notifyDenied = false\n\n    private var notifyTimeBinding",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Toggle(\"每日推送今日运势\", isOn: $notifyEnabled)",
+    "after": "Toggle(\"每日推送今日运势\".scriptConverted, isOn: $notifyEnabled)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                                TodayNotificationManager.requestAuthorization { granted in\n                                    if granted {\n                                        rescheduleTodayNotification()\n                                    } else {\n                                        notifyEnabled = false\n                                    }\n                                }",
+    "after": "                                TodayNotificationManager.requestAuthorization { granted in\n                                    if granted {\n                                        notifyDenied = false\n                                        rescheduleTodayNotification()\n                                    } else {\n                                        notifyEnabled = false\n                                        notifyDenied = true\n                                    }\n                                }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                    if notifyEnabled {\n                        DatePicker(\"推送时间\".scriptConverted",
+    "after": "                    if notifyDenied {\n                        Text(\"通知权限未开启，每日运势不会推送。可在系统设置里为三术合参打开通知后，再回来开启。\".scriptConverted)\n                            .font(.caption2).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing)\n                        Button(\"去系统设置开启通知\".scriptConverted) {\n                            if let url = URL(string: UIApplication.openSettingsURLString) {\n                                UIApplication.shared.open(url)\n                            }\n                        }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)\n                            .frame(minHeight: KanyuV6.Metric.minimumHitTarget)\n                    }\n                    if notifyEnabled {\n                        DatePicker(\"推送时间\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "Button(\"导入备份\", role: .destructive)",
+    "after": "Button(\"导入备份\".scriptConverted, role: .destructive)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "Button(\"取消\", role: .cancel) { pendingRestoreURL = nil }",
+    "after": "Button(\"取消\".scriptConverted, role: .cancel) { pendingRestoreURL = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "            if case .success(let url) = r, url.startAccessingSecurityScopedResource(),\n               let data = try? Data(contentsOf: url) {\n                let n = store.importData(data)\n                importNote = n > 0 ? \"已导入 \\(n) 位（同 ID 自动跳过）\" : \"没导入：文件格式不对或全是已有命例\"\n                url.stopAccessingSecurityScopedResource()\n            }",
+    "after": "            if case .success(let url) = r, url.startAccessingSecurityScopedResource(),\n               let data = try? Data(contentsOf: url) {\n                let n = store.importData(data)\n                importNote = n > 0 ? \"已导入 \\(n) 位（同 ID 自动跳过）\" : \"没导入：文件格式不对或全是已有命例\"\n                url.stopAccessingSecurityScopedResource()\n            } else {\n                importNote = \"没导入：无法打开所选文件，请重新选择命例 JSON。\"\n            }",
+    "count": 1
   }
 ]
