@@ -8656,5 +8656,635 @@
     "before": "Text(\"盘上无据：当前试点未匹配可展示的字段。\")",
     "after": "Text(\"盘上无据：当前试点未匹配可展示的字段。\".scriptConverted)",
     "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(String(ch))",
+    "after": "Text(String(ch).scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"三术合参 · 堪舆命理院 谨制\")",
+    "after": "Text(\"三术合参 · 堪舆命理院 谨制\".scriptConverted)",
+    "count": 2
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "return \"据五典而断 · 盘面为据 · 宋纸雅集\"",
+    "after": "return \"据五典而断 · 盘面为据 · 宋纸雅集\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(label).font(.system(size: 9, weight:.medium))",
+    "after": "Text(label.scriptConverted).font(.system(size: 9, weight:.medium))",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(num)",
+    "after": "Text(num.scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(title)\n.font(.system(size: 12.5, weight:.bold, design:.serif))",
+    "after": "Text(title.scriptConverted)\n.font(.system(size: 12.5, weight:.bold, design:.serif))",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(note).font(.system(size: 9))",
+    "after": "Text(note.scriptConverted).font(.system(size: 9))",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(rows[j].0)",
+    "after": "Text(rows[j].0.scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "            Text(title)\n                .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.accent)",
+    "after": "            Text(title.scriptConverted)\n                .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.accent)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"子 平 五 典 · 命 盘 雅 集\")",
+    "after": "Text(\"子 平 五 典 · 命 盘 雅 集\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(displayName.isEmpty ? \"四柱命盘\" : displayName)",
+    "after": "Text(displayName.isEmpty ? \"四柱命盘\".scriptConverted : displayName)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][i])",
+    "after": "Text([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][i].scriptConverted)",
+    "count": 2
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(i == 2 ? \"日主\" : chart.stemShiShen[i])",
+    "after": "Text(i == 2 ? \"日主\".scriptConverted : chart.stemShiShen[i])",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"\\(String(chart.dayunStartYear(i)))起\")",
+    "after": "Text(\"\\(String(chart.dayunStartYear(i)))\\(\"起\".scriptConverted)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"核心神煞：\\(coreShenShaLine)\")",
+    "after": "Text(\"核心神煞：\".scriptConverted + coreShenShaLine)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"调候精析：\\(tiaoHouLine)\")",
+    "after": "Text(\"调候精析：\".scriptConverted + tiaoHouLine)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"五典原句\")",
+    "after": "Text(\"五典原句\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"月令正格\")",
+    "after": "Text(\"月令正格\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"神煞：\\(shenShaFullLine)\")",
+    "after": "Text(\"神煞：\".scriptConverted + shenShaFullLine)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"五行气运：\\(qiYunLine)\")",
+    "after": "Text(\"五行气运：\".scriptConverted + qiYunLine)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"分类详批（\\(detailDimensions.count) 项）\")",
+    "after": "Text(\"分类详批（\\(detailDimensions.count) 项）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"前六步大运详批\")",
+    "after": "Text(\"前六步大运详批\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"命主：\" + (name.isEmpty ? \"命主\" : name))",
+    "after": "Text(\"命主：\".scriptConverted + (name.isEmpty ? \"命主\".scriptConverted : name))",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"三术合参 · 四柱命理尊享预测单\")",
+    "after": "Text(\"三术合参 · 四柱命理尊享预测单\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"五典正法 · 实务详批\")",
+    "after": "Text(\"五典正法 · 实务详批\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"专业四柱细盘\")",
+    "after": "Text(\"专业四柱细盘\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"同党 \\(Int(xj.tongDang.rounded()))% · 异党 \\(Int((100 - xj.tongDang).rounded()))%\")",
+    "after": "Text(\"同党 \\(Int(xj.tongDang.rounded()))% · 异党 \\(Int((100 - xj.tongDang).rounded()))%\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"五行占比：\\(wxShareText)\")",
+    "after": "Text(\"五行占比：\".scriptConverted + wxShareText)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"神煞全表\")",
+    "after": "Text(\"神煞全表\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][i] + \" \" + chart.pillars[i])",
+    "after": "Text([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][i].scriptConverted + \" \" + chart.pillars[i])",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"紫微斗数合参提炼\")",
+    "after": "Text(\"紫微斗数合参提炼\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(row.0)\n.font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(pal.accent).frame(width: 62, alignment:.leading)",
+    "after": "Text(row.0.scriptConverted)\n.font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(pal.accent).frame(width: 62, alignment:.leading)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"月令正格与调候精断\")",
+    "after": "Text(\"月令正格与调候精断\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"四季五行：春木 · 夏火 · 秋金 · 冬水；农历三、九月土（个数分布仅供参考，强弱以月令格局为准）\")",
+    "after": "Text(\"四季五行：春木 · 夏火 · 秋金 · 冬水；农历三、九月土（个数分布仅供参考，强弱以月令格局为准）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "KyMetricCard(label: \"喜用神\"",
+    "after": "KyMetricCard(label: \"喜用神\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "KyMetricCard(label: \"忌神\"",
+    "after": "KyMetricCard(label: \"忌神\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"终身大运\")",
+    "after": "Text(\"终身大运\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"十二地支罗盘时轮\")",
+    "after": "Text(\"十二地支罗盘时轮\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"未来三年流年直断\")",
+    "after": "Text(\"未来三年流年直断\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"据子平五典与天纪三合推演 · 传统命理研习参考\")",
+    "after": "Text(\"据子平五典与天纪三合推演 · 传统命理研习参考\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"典籍依据：《滴天髓》《子平真诠》《穷通宝鉴》《三命通会》《渊海子平》\")",
+    "after": "Text(\"典籍依据：《滴天髓》《子平真诠》《穷通宝鉴》《三命通会》《渊海子平》\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"依据五典推演，仅供娱乐参考；断语可回测验证，不作医疗、寿数与具体事件定断。\")",
+    "after": "Text(\"依据五典推演，仅供娱乐参考；断语可回测验证，不作医疗、寿数与具体事件定断。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"防伪验真码：\\(antiFakeCode)\")",
+    "after": "Text(\"防伪验真码：\".scriptConverted + antiFakeCode)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"报告日期：\\(Self.dateFmt.string(from: Date()))\")",
+    "after": "Text(\"报告日期：\".scriptConverted + Self.dateFmt.string(from: Date()))",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(chart.lunarText.isEmpty ? \"\" : \"农历：\\(chart.lunarText)\")",
+    "after": "Text(chart.lunarText.isEmpty ? \"\" : \"农历：\".scriptConverted + chart.lunarText)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"\", cells: [\"年柱\", \"月柱\", \"日柱\", \"时柱\"]",
+    "after": "pillarRow(label: \"\", cells: [\"年柱\", \"月柱\", \"日柱\", \"时柱\"].map { $0.scriptConverted }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"十神\"",
+    "after": "pillarRow(label: \"十神\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"天干\"",
+    "after": "pillarRow(label: \"天干\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"地支\"",
+    "after": "pillarRow(label: \"地支\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"藏干\"",
+    "after": "pillarRow(label: \"藏干\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"长生\"",
+    "after": "pillarRow(label: \"长生\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "pillarRow(label: \"纳音\"",
+    "after": "pillarRow(label: \"纳音\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Picker(\"海报款式\", selection: $style)",
+    "after": "Picker(\"海报款式\".scriptConverted, selection: $style)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(option.rawValue).tag(option)",
+    "after": "Text(option.rawValue.scriptConverted).tag(option)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Button(\"打开海报编辑器（换字／换色）\")",
+    "after": "Button(\"打开海报编辑器（换字／换色）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "KyMetricCard(label: \"导出宽度\"",
+    "after": "KyMetricCard(label: \"导出宽度\".scriptConverted",
+    "count": 3
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "KyMetricCard(label: \"渲染倍率\"",
+    "after": "KyMetricCard(label: \"渲染倍率\".scriptConverted",
+    "count": 3
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "renderError = \"海报写入失败，请检查剩余空间后重试。\"",
+    "after": "renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted",
+    "count": 3
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"本盘逐项解读与依据（\\(cards.count) 条）\")",
+    "after": "Text(\"本盘逐项解读与依据（\\(cards.count) 条）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"依据口径：\" + card.source)",
+    "after": "Text(\"依据口径：\".scriptConverted + card.source)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(ming.majors.isEmpty ? \"命宫无主星（借对宫）\" : \"命宫主星 \\(stars)\")",
+    "after": "Text(ming.majors.isEmpty ? \"命宫无主星（借对宫）\".scriptConverted : \"命宫主星 \".scriptConverted + stars)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"紫 微 斗 数 · 命 盘 雅 集\")",
+    "after": "Text(\"紫 微 斗 数 · 命 盘 雅 集\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(name.isEmpty ? \"紫微命盘\" : name)",
+    "after": "Text(name.isEmpty ? \"紫微命盘\".scriptConverted : name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"命宫定型 · \\(mc.facts)\")",
+    "after": "Text(\"命宫定型 · \".scriptConverted + mc.facts)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"生年四化 · 四化落哪宫，哪宫就是一生反复出题之处\")",
+    "after": "Text(\"生年四化 · 四化落哪宫，哪宫就是一生反复出题之处\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"命身宫三方四正\")",
+    "after": "Text(\"命身宫三方四正\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"当步大限四化 · \\(dp.decadal.first ?? 0)–\\(dp.decadal.last ?? 0) 岁走\\(dp.name)\")",
+    "after": "Text(\"当步大限四化 · \".scriptConverted + \"\\(dp.decadal.first ?? 0)–\\(dp.decadal.last ?? 0) \\(\"岁走\".scriptConverted)\\(dp.name)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"十二宫星曜与大限\")",
+    "after": "Text(\"十二宫星曜与大限\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(p.minors.isEmpty ? \"辅曜：无\" : \"辅曜：\" + p.minors.map { star in",
+    "after": "Text(p.minors.isEmpty ? \"辅曜：无\".scriptConverted : \"辅曜：\".scriptConverted + p.minors.map { star in",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "PosterBrandFooter(pal: pal, subtitle: \"三合派天纪口径 · 方盘缩印 · 生年四化\")",
+    "after": "PosterBrandFooter(pal: pal, subtitle: \"三合派天纪口径 · 方盘缩印 · 生年四化\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"三 术 合 参 · 一 页 要 点\")",
+    "after": "Text(\"三 术 合 参 · 一 页 要 点\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(name.isEmpty ? \"合参总览\" : name)",
+    "after": "Text(name.isEmpty ? \"合参总览\".scriptConverted : name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(i == 2 ? \"日主\" : bazi.stemShiShen[i])",
+    "after": "Text(i == 2 ? \"日主\".scriptConverted : bazi.stemShiShen[i])",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"八字总断\")",
+    "after": "Text(\"八字总断\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"紫微方盘 · \\(mingStars)\")",
+    "after": "Text(\"紫微方盘 · \".scriptConverted + mingStars)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"双术交叉印证\")",
+    "after": "Text(\"双术交叉印证\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(c.dim)",
+    "after": "Text(c.dim.scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"八字：\" + c.bazi)",
+    "after": "Text(\"八字：\".scriptConverted + c.bazi)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"紫微：\" + c.ziwei)",
+    "after": "Text(\"紫微：\".scriptConverted + c.ziwei)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"尚未测量：在「手相面相」页测一张掌纹并按人保存后，这里会自动带上测量摘要。判读为娱乐参考。\")",
+    "after": "Text(\"尚未测量：在「手相面相」页测一张掌纹并按人保存后，这里会自动带上测量摘要。判读为娱乐参考。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "PosterBrandFooter(pal: pal, subtitle: \"八字总断 · 紫微方盘 · 双术交叉印证 · 一页合参\")",
+    "after": "PosterBrandFooter(pal: pal, subtitle: \"八字总断 · 紫微方盘 · 双术交叉印证 · 一页合参\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Picker(\"海报款式\", selection: $style)",
+    "after": "Picker(\"海报款式\".scriptConverted, selection: $style)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Text(option.rawValue).tag(option)",
+    "after": "Text(option.rawValue.scriptConverted).tag(option)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Text(a.rawValue).tag(a)",
+    "after": "Text(a.rawValue.scriptConverted).tag(a)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Text(\"换字：标题与落款副标\")",
+    "after": "Text(\"换字：标题与落款副标\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "TextField(\"标题文案（留空则用人物名）\", text: $titleDraft)",
+    "after": "TextField(\"标题文案（留空则用人物名）\".scriptConverted, text: $titleDraft)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "TextField(\"落款副标（留空则用既有副标）\", text: $subtitleDraft)",
+    "after": "TextField(\"落款副标（留空则用既有副标）\".scriptConverted, text: $subtitleDraft)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Button(\"应用并预览\")",
+    "after": "Button(\"应用并预览\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Text(\"导出与既有海报同规格：1080 宽 PNG，scale 2.0；只改标题、副标与强调色，结论内容不动。\")",
+    "after": "Text(\"导出与既有海报同规格：1080 宽 PNG，scale 2.0；只改标题、副标与强调色，结论内容不动。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "Button(\"关闭\")",
+    "after": "Button(\"关闭\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "renderError = \"海报写入失败，请检查剩余空间后重试。\"",
+    "after": "renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"日主 \\(chart.rizhu) · 胎元 \\(chart.taiYuan) · 命宫 \\(chart.mingGong) · 身宫 \\(chart.shenGong)\")",
+    "after": "Text(\"日主 \".scriptConverted + chart.rizhu + \" · 胎元 \".scriptConverted + chart.taiYuan + \" · 命宫 \".scriptConverted + chart.mingGong + \" · 身宫 \".scriptConverted + chart.shenGong)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"日主强弱定档：身\\(xj.level)（同党约\\(Int(xj.tongDang.rounded()))%）\")",
+    "after": "Text(\"日主强弱定档：身\".scriptConverted + xj.level + \"（同党约\\(Int(xj.tongDang.rounded()))%）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"调候用神（《穷通宝鉴》）：\\(tiaoHouNames.isEmpty ? \"—\" : tiaoHouNames)（\\(String(chart.monthPillar.last ?? \"—\"))月，寒暖燥湿查表，调候优先）\")",
+    "after": "Text(\"调候用神（《穷通宝鉴》）：\".scriptConverted + (tiaoHouNames.isEmpty ? \"—\" : tiaoHouNames) + \"（\\(String(chart.monthPillar.last ?? \"—\"))月，寒暖燥湿查表，调候优先）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"\\(xj.neutral.map { Self.wxNames[$0]}.joined(separator: \"、\"))：中性（可用）\")",
+    "after": "Text(xj.neutral.map { Self.wxNames[$0]}.joined(separator: \"、\") + \"：中性（可用）\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"依据：日主\\(xj.level)（同党约\\(Int(xj.tongDang.rounded()))%）\\(xiJiBasis)\")",
+    "after": "Text(\"依据：日主\".scriptConverted + xj.level + \"（同党约\\(Int(xj.tongDang.rounded()))%）\".scriptConverted + xiJiBasis)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"起运：\\(String(chart.dayunStartYear(0))) 年（约 \\(chart.dayunStartYear(0) - chart.birthYear) 岁）起 \\(chart.dayunGanZhi[0])运\")",
+    "after": "Text(\"起运：\".scriptConverted + String(chart.dayunStartYear(0)) + \" 年（约 \".scriptConverted + String(chart.dayunStartYear(0) - chart.birthYear) + \" 岁）起 \".scriptConverted + chart.dayunGanZhi[0] + \"运\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"\\(startAge)~\\(startAge + 10)岁\")",
+    "after": "Text(\"\\(startAge)~\\(startAge + 10)\\(\"岁\".scriptConverted)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"\\(w.age)岁 \\(w.glyph)\")",
+    "after": "Text(\"\\(w.age)\\(\"岁\".scriptConverted) \\(w.glyph)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"命宫\\(ming.stem)\\(ZiweiCore.DZ[ming.branch]) · 身宫\\(chart.palaces[chart.shenGong].name)\")",
+    "after": "Text(\"命宫\".scriptConverted + String(ming.stem) + String(ZiweiCore.DZ[ming.branch]) + \" · 身宫\".scriptConverted + chart.palaces[chart.shenGong].name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"现行大限 \\(d.decadal.first ?? 0)–\\(d.decadal.last ?? 0) 岁 · \\(d.name)\")",
+    "after": "Text(\"现行大限 \".scriptConverted + \"\\(d.decadal.first ?? 0)–\\(d.decadal.last ?? 0) \\(\"岁\".scriptConverted) · \\(d.name)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"化\\(h.kind)\")",
+    "after": "Text(\"化\".scriptConverted + h.kind)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"入\\(h.palace)\")",
+    "after": "Text(\"入\".scriptConverted + h.palace)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"\\(p.decadal.first ?? 0)–\\(p.decadal.last ?? 0) 岁\")",
+    "after": "Text(\"\\(p.decadal.first ?? 0)–\\(p.decadal.last ?? 0) \\(\"岁\".scriptConverted)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "Text(\"日主 \\(bazi.rizhu) · \\(ziwei.juName) · 命宫\\(ziwei.palaces[ziwei.mingGong].stem)\\(ZiweiCore.DZ[ziwei.mingGong])\")",
+    "after": "Text(\"日主 \".scriptConverted + bazi.rizhu + \" · \\(ziwei.juName) · \" + \"命宫\".scriptConverted + String(ziwei.palaces[ziwei.mingGong].stem) + String(ZiweiCore.DZ[ziwei.mingGong]))",
+    "count": 1
   }
 ]
