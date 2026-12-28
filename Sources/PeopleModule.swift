@@ -351,6 +351,14 @@ struct PersonFormView: View {
         NavigationStack {
             Form {
                 TextField("姓名", text: $person.name).submitLabel(.done).autocorrectionDisabled()
+                if person.name.trimmingCharacters(in: .whitespaces).isEmpty {
+                    Text("姓名必填，填好后右上角「保存」才可用。".scriptConverted)
+                        .font(.caption).foregroundStyle(Ky.cinnabar)
+                }
+                if person.useLongitude, Double(longitudeText) == nil {
+                    Text("经度不是数字，保存时会保留原经度；请改成如 107.8。".scriptConverted)
+                        .font(.caption).foregroundStyle(Ky.cinnabar)
+                }
                 TextField("关系（本人/丈夫/儿子/客户…，可空）".scriptConverted, text: $person.relation).submitLabel(.done).autocorrectionDisabled()
                 TextField("标签（逗号分隔，可搜）".scriptConverted, text: $person.tags).submitLabel(.done).autocorrectionDisabled()
                 Picker("性别".scriptConverted, selection: $person.gender) { Text("男").tag("M"); Text("女").tag("F") }
@@ -620,7 +628,7 @@ struct PersonDetailView: View {
                 let r = YearEngine.report(chart: ch, year: y)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     HStack {
-                        Text("\(y) · \(r.gz)年")
+                        Text("\(String(y)) · \(r.gz)年")
                             .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                         if y == now { KyBadge(text: "今年", color: Ky.qingdai, filled: true) }
                         Spacer()

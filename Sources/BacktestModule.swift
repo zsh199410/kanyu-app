@@ -201,7 +201,9 @@ struct BacktestView: View {
                         Text("回测暂未取到".scriptConverted)
                             .font(.headline).foregroundStyle(Ky.ink)
                         Text(errorText.scriptConverted)
-                            .font(.callout).foregroundStyle(Ky.sub)
+                            .font(.callout).foregroundStyle(Ky.cinnabar)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                            .fixedSize(horizontal: false, vertical: true)
                         Button("重试".scriptConverted) {
                             Task { await load() }
                         }

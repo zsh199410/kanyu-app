@@ -183,7 +183,7 @@ struct YearByYearView: View {
                     let age = y - chart.birthYear
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                         HStack(spacing: KanyuV6.Metric.spaceS) {
-                            Text("\(y) · \(r.gz)年")
+                            Text("\(String(y)) · \(r.gz)年")
                                 .font(.system(.headline, design: .serif)).fontWeight(.bold)
                                 .foregroundStyle(isNow ? Ky.qingdai : Ky.ink)
                             if age >= 0 {

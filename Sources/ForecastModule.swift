@@ -158,6 +158,11 @@ struct ForecastFormView: View {
                 TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled()
                 Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai)
                 TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6)
+                if personName.trimmingCharacters(in: .whitespaces).isEmpty
+                    || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text("人物与断语原文都必填（只填空格不算），填好后右上角「登记」才可用。".scriptConverted)
+                        .font(.caption).foregroundStyle(Ky.cinnabar)
+                }
             }
             .navigationTitle("新登记".scriptConverted)
             .listRowSeparatorTint(Ky.line)
@@ -172,7 +177,7 @@ struct ForecastFormView: View {
                     Button("登记".scriptConverted) {
                         store.add(ForecastEntry(personName: personName, text: text, targetYear: year))
                         dismiss()
-                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.isEmpty || text.isEmpty)
+                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.trimmingCharacters(in: .whitespaces).isEmpty || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }

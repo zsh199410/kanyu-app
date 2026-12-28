@@ -1153,6 +1153,8 @@ struct MeihuaView: View {
             .padding(.bottom, 100)
         }
         .background(Ky.bg)
+        .navigationTitle("六爻梅花".scriptConverted)
+        .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
@@ -1163,7 +1165,10 @@ struct MeihuaView: View {
     }
 
     private func cast(register: Bool) {
-        let lon = Double(lonText) ?? MeihuaEngine.defaultLon
+        guard let lon = Double(lonText), (-180.0...180.0).contains(lon) else {
+            errorText = "经度须为 -180 到 180 之间的数字，东正西负；改好再起卦。"
+            return
+        }
         let r = MeihuaEngine.divinate(clock: date, lon: lon, question: question)
         result = r
         registered = register
