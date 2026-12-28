@@ -9982,5 +9982,83 @@
     "before": "Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai)",
     "after": "Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue(\"\\(year)年\")",
     "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()",
+    "after": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()\n                        .textContentType(.name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()",
+    "after": "TextField(\"命主姓名（可留空）\", text: $name)\n                        .font(.subheadline)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()\n                        .textContentType(.name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "TextField(\"姓名（按人归档）\".scriptConverted, text: $personName)\n                            .submitLabel(.done).autocorrectionDisabled()",
+    "after": "TextField(\"姓名（按人归档）\".scriptConverted, text: $personName)\n                            .submitLabel(.done).autocorrectionDisabled()\n                            .textContentType(.name)",
+    "count": 2
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "TextField(\"姓名\", text: $person.name).submitLabel(.done).autocorrectionDisabled()",
+    "after": "TextField(\"姓名\", text: $person.name).submitLabel(.done).autocorrectionDisabled().textContentType(.name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "TextField(\"标签（逗号分隔，可搜）\".scriptConverted, text: $person.tags).submitLabel(.done).autocorrectionDisabled()",
+    "after": "TextField(\"标签（逗号分隔，可搜）\".scriptConverted, text: $person.tags).submitLabel(.done).autocorrectionDisabled().textInputAutocapitalization(.never)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "TextField(\"人物（姓名）\", text: $personName).submitLabel(.next).autocorrectionDisabled()",
+    "after": "TextField(\"人物（姓名）\", text: $personName).submitLabel(.next).autocorrectionDisabled().textContentType(.name)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "TextField(\"断语原文（写下冻结，不可改）\".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6)",
+    "after": "TextField(\"断语原文（写下冻结，不可改）\".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6).autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "TextField(\"标题文案（留空则用人物名）\".scriptConverted, text: $titleDraft)\n                        .submitLabel(.next)",
+    "after": "TextField(\"标题文案（留空则用人物名）\".scriptConverted, text: $titleDraft)\n                        .submitLabel(.next)\n                        .autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "TextField(\"落款副标（留空则用既有副标）\".scriptConverted, text: $subtitleDraft)\n                        .submitLabel(.done)",
+    "after": "TextField(\"落款副标（留空则用既有副标）\".scriptConverted, text: $subtitleDraft)\n                        .submitLabel(.done)\n                        .autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "TextField(\"107.8\", text: $lonText)\n                            .keyboardType(.decimalPad)",
+    "after": "TextField(\"107.8\", text: $lonText)\n                            .keyboardType(.numbersAndPunctuation)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "TextField(\"经度\".scriptConverted, value: $longitude, format: .number)\n                                .keyboardType(.decimalPad)",
+    "after": "TextField(\"经度\".scriptConverted, value: $longitude, format: .number)\n                                .keyboardType(.numbersAndPunctuation)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": ".disableAutocorrection(true)",
+    "after": ".autocorrectionDisabled()",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".disableAutocorrection(true)",
+    "after": ".autocorrectionDisabled()",
+    "count": 1
   }
 ]
