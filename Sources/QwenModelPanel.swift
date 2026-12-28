@@ -344,10 +344,10 @@ struct QwenModelPanel: View {
                         ShareLink(item: QwenModelState.historyExportText(
                             model.inferenceHistory)) {
                             Label("导出推理记录".scriptConverted, systemImage: "square.and.arrow.up")
-                                .font(.caption)
+                                .font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         }.accessibilityIdentifier("qwen.exportHistory")
                         Button("清除推理记录".scriptConverted) { model.clearInferenceHistory() }
-                            .buttonStyle(.borderless).tint(Ky.qingdai).font(.caption)
+                            .buttonStyle(.borderless).tint(Ky.qingdai).font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                             .accessibilityHint("只清耗时与字数记录，不删模型".scriptConverted)
                     }
                 }

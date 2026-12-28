@@ -181,12 +181,12 @@ struct KyPerfPanelView: View {
                         }
                         HStack(spacing: 12) {
                             ShareLink(item: KyPerf.exportText(records: records)) {
-                                Label("导出性能记录文本".scriptConverted, systemImage: "square.and.arrow.up")
+                                Label("导出性能记录文本".scriptConverted, systemImage: "square.and.arrow.up").frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                             }.buttonStyle(.bordered)
                                 .accessibilityIdentifier("perf.exportText")
                             Button("清除性能记录".scriptConverted, role: .destructive) {
                                 KyPerf.clearRecords(); records = []
-                            }.buttonStyle(.bordered)
+                            }.buttonStyle(.bordered).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         }
                     }.kyCard()
                 }
@@ -222,7 +222,7 @@ struct KyPerfPanelView: View {
                         (scheme == .dark ? "浅色（复核）" : "深色（复核）",
                          contrastRows(scheme: scheme == .dark ? .light : .dark)),
                     ])) {
-                        Label("导出对比度审计文本".scriptConverted, systemImage: "square.and.arrow.up")
+                        Label("导出对比度审计文本".scriptConverted, systemImage: "square.and.arrow.up").frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                     }.buttonStyle(.bordered)
                         .accessibilityIdentifier("perf.contrastExport")
                 }.kyCard()

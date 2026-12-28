@@ -515,7 +515,7 @@ struct PersonDetailView: View {
                         Image(systemName: "doc.richtext.fill").foregroundStyle(Ky.cinnabar).accessibilityHidden(true)
                         Text("分享命书文件".scriptConverted).font(.caption).fontWeight(.semibold)
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
+                    .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                     .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                 }.buttonStyle(KyPressButtonStyle()).foregroundStyle(Ky.ink)
@@ -550,7 +550,7 @@ struct PersonDetailView: View {
                     Image(systemName: "sparkles").foregroundStyle(Ky.gold).accessibilityHidden(true)
                     Text("导出 AI 解读提示词".scriptConverted).font(.caption).fontWeight(.semibold)
                 }
-                .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
+                .frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
                 .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
             }.buttonStyle(KyPressButtonStyle()).foregroundStyle(Ky.ink)

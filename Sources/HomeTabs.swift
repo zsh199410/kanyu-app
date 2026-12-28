@@ -40,6 +40,7 @@ struct RootTabView: View {
             OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(KanyuV6.Metric.cardRadius)
+                .presentationBackground(Ky.bg)
         }
         .onAppear {
             DataProtection.protectExistingFiles()

@@ -155,10 +155,10 @@ struct BackupSelfCheckView: View {
                         HStack(spacing: 12) {
                             ShareLink(item: Self.historyExportText(history: history)) {
                                 Label("导出自检记录".scriptConverted, systemImage: "square.and.arrow.up")
-                                    .font(.caption)
+                                    .font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                             }.accessibilityIdentifier("backupCheck.exportHistory")
                             Button("清除自检记录".scriptConverted) { historyRaw = "" }
-                                .buttonStyle(.borderless).font(.caption)
+                                .buttonStyle(.borderless).font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         }
                     }
                 }

@@ -673,6 +673,7 @@ struct KyBottomSheet<Content: View>: View {
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(KanyuV6.Metric.cardRadius)
+        .presentationBackground(Ky.bg)
     }
 }
 

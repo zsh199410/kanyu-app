@@ -209,10 +209,11 @@ struct EvidenceReportArchiveView: View {
                     TextField("搜索标题或命主姓名".scriptConverted, text: $query)
                         .textFieldStyle(.plain)
                         .autocorrectionDisabled()
+                        .submitLabel(.search)
                         .accessibilityLabel("搜索归档报告".scriptConverted)
                         .accessibilityIdentifier("archive.search")
                     if !query.isEmpty {
-                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle()) }
                             .buttonStyle(.plain).foregroundStyle(Ky.sub)
                             .accessibilityLabel("清除搜索".scriptConverted)
                     }
@@ -275,7 +276,7 @@ struct EvidenceReportArchiveView: View {
                 if visibleItems.count > 1 {
                     ShareLink(items: visibleItems.map(\.pdfURL)) {
                         Label("批量分享当前筛选的 \(visibleItems.count) 份 PDF".scriptConverted,
-                              systemImage: "square.and.arrow.up.on.square")
+                              systemImage: "square.and.arrow.up.on.square").frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                     }.buttonStyle(.bordered)
                         .accessibilityLabel("批量分享当前筛选的 \(visibleItems.count) 份 PDF".scriptConverted)
                         .accessibilityHint("只分享当前搜索与筛选下显示的报告".scriptConverted)
@@ -317,13 +318,13 @@ struct EvidenceReportArchiveView: View {
                             .font(.caption).foregroundStyle(Ky.sub)
                         Text(ownerName(for: item.record.ownerID))
                             .font(.caption2).foregroundStyle(Ky.sub)
-                        ShareLink(item: item.pdfURL) { Label("分享 PDF".scriptConverted, systemImage: "square.and.arrow.up") }
+                        ShareLink(item: item.pdfURL) { Label("分享 PDF".scriptConverted, systemImage: "square.and.arrow.up").frame(minHeight: KanyuV6.Metric.minimumHitTarget) }
                             .buttonStyle(.bordered).accessibilityLabel("分享 PDF：".scriptConverted + item.record.title)
                     }.kyCard()
                 }
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
-        .background(Ky.bg)
+        .background(Ky.bg).scrollDismissesKeyboard(.interactively)
         .navigationTitle("资料报告归档".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .confirmationDialog(
             "删除当前筛选的 \(visibleItems.count) 份报告 PDF？".scriptConverted,

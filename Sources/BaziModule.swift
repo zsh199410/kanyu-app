@@ -1075,7 +1075,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 Text(shaList[i].prefix(2).joined(separator: " ").scriptConverted)
                     .font(.system(size: 9, weight: .medium))
                     .foregroundStyle(Ky.gold)
-                    .lineLimit(1)
+                    .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
             } else {
                 Text("—")
                     .font(.system(size: 9))
@@ -1949,7 +1949,7 @@ struct GanZhiLookupView: View {
 
     private func pillarPreviewBox(_ label: String, _ gz: String) -> some View {
         VStack(spacing: 3) {
-            Text(label.scriptConverted).font(.system(size: 9.5)).foregroundStyle(Ky.sub).lineLimit(1)
+            Text(label.scriptConverted).font(.system(size: 9.5)).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
             HStack(spacing: 2) {
                 Text(String(gz.first!)).foregroundStyle(KyV2.color(forChar: gz.first!))
                 Text(String(gz.last!)).foregroundStyle(KyV2.color(forChar: gz.last!))

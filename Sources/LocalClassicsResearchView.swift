@@ -127,7 +127,7 @@ struct LocalClassicsResearchView: View {
                     .font(.caption).foregroundStyle(Ky.sub)
                 VStack(alignment: .leading, spacing: 10) {
                     TextField("例如：月令 用神".scriptConverted, text: $query)
-                        .textFieldStyle(.roundedBorder).submitLabel(.search)
+                        .textFieldStyle(.roundedBorder).submitLabel(.search).autocorrectionDisabled()
                         .onSubmit { search() }
                         .accessibilityLabel("古籍检索词".scriptConverted).accessibilityHint("只查本机已收录原文".scriptConverted)
                         .accessibilityIdentifier("classics.query")
@@ -152,13 +152,14 @@ struct LocalClassicsResearchView: View {
                     }
                 }.kyCard()
                 if !favoriteIDs.isEmpty || !readingIDs.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
                         if !favoriteIDs.isEmpty {
                             ShareLink(item: ClassicRetrievalIndex.favoritesExportText(
                                 favoriteIDs: favoriteIDs, entries: Self.corpus)) {
                                 Label("导出收藏 \(favoriteIDs.count) 条".scriptConverted,
                                       systemImage: "star.square.on.square")
-                                    .font(.caption)
+                                    .font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                             }.accessibilityIdentifier("classics.exportFavorites")
                         }
                         if !favoriteIDs.isEmpty {
@@ -170,15 +171,16 @@ struct LocalClassicsResearchView: View {
                             ShareLink(item: ClassicRetrievalIndex.readingExportText(
                                 readingIDs: readingIDs, entries: Self.corpus)) {
                                 Label("导出阅读记录".scriptConverted, systemImage: "book.pages")
-                                    .font(.caption)
+                                    .font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                             }.accessibilityIdentifier("classics.exportReading")
                             Text("最近阅读 \(readingIDs.count) 条".scriptConverted)
                                 .font(.caption).foregroundStyle(Ky.sub)
                                 .accessibilityIdentifier("classics.readHistory")
                             Button("清除阅读记录".scriptConverted) { readingRaw = "" }
-                                .buttonStyle(.borderless).font(.caption)
+                                .buttonStyle(.borderless).font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                                 .accessibilityLabel("清除阅读记录".scriptConverted)
                         }
+                    }
                     }
                 }
                 if !submitted.isEmpty {
@@ -221,7 +223,7 @@ struct LocalClassicsResearchView: View {
                                 query: submitted, entries: visibleResults,
                                 totalCount: totalCount)) {
                                 Label("导出检索结果文本".scriptConverted, systemImage: "square.and.arrow.up")
-                                    .font(.caption)
+                                    .font(.caption).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                             }.accessibilityIdentifier("classics.exportText")
                         }
                         if ClassicRetrievalIndex.books(in: results).count > 1 {
@@ -299,7 +301,7 @@ struct LocalClassicsResearchView: View {
                 NavigationLink("浏览原古籍目录".scriptConverted) { ClassicsView() }.buttonStyle(KanyuV6SecondaryButton()).accessibilityHint("打开原古籍目录浏览".scriptConverted)
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 60)
         }
-        .background(Ky.bg)
+        .background(Ky.bg).scrollDismissesKeyboard(.interactively)
         .navigationTitle("古籍智库".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .onChange(of: query) { _, newValue in
             if newValue.trimmingCharacters(in: .whitespacesAndNewlines) != submitted {

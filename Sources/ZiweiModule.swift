@@ -824,7 +824,7 @@ struct ZiweiBoardView: View {
                         Text(selfT.joined(separator: "").scriptConverted)
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(Ky.gold)
-                            .lineLimit(1)
+                            .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                     }
                 }
             }
