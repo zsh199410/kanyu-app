@@ -60,9 +60,9 @@ struct PosterEditorView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.cardGap) {
-                    Picker("海报款式", selection: $style) {
+                    Picker("海报款式".scriptConverted, selection: $style) {
                         ForEach(PosterStyle.allCases, id: \.self) { option in
-                            Text(option.rawValue).tag(option)
+                            Text(option.rawValue.scriptConverted).tag(option)
                         }
                     }
                     .pickerStyle(.menu).tint(Ky.qingdai)
@@ -76,7 +76,7 @@ struct PosterEditorView: View {
                         .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
                     Picker("强调色".scriptConverted, selection: $accent) {
                         ForEach(PosterAccent.allCases) { a in
-                            Text(a.rawValue).tag(a)
+                            Text(a.rawValue.scriptConverted).tag(a)
                         }
                     }
                     .pickerStyle(.segmented).tint(Ky.qingdai)
@@ -88,15 +88,15 @@ struct PosterEditorView: View {
                         refreshRenderKey()
                     }
 
-                    Text("换字：标题与落款副标")
+                    Text("换字：标题与落款副标".scriptConverted)
                         .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
-                    TextField("标题文案（留空则用人物名）", text: $titleDraft)
+                    TextField("标题文案（留空则用人物名）".scriptConverted, text: $titleDraft)
                         .submitLabel(.next)
                         .kyFormField()
-                    TextField("落款副标（留空则用既有副标）", text: $subtitleDraft)
+                    TextField("落款副标（留空则用既有副标）".scriptConverted, text: $subtitleDraft)
                         .submitLabel(.done)
                         .kyFormField()
-                    Button("应用并预览") {
+                    Button("应用并预览".scriptConverted) {
                         appliedTitle = titleDraft
                         appliedSubtitle = subtitleDraft
                         fileURL = nil
@@ -105,7 +105,7 @@ struct PosterEditorView: View {
                     }
                     .buttonStyle(KyPrimaryButton())
 
-                    Text("导出与既有海报同规格：1080 宽 PNG，scale 2.0；只改标题、副标与强调色，结论内容不动。")
+                    Text("导出与既有海报同规格：1080 宽 PNG，scale 2.0；只改标题、副标与强调色，结论内容不动。".scriptConverted)
                         .font(.caption)
                         .foregroundStyle(Ky.sub)
 
@@ -161,7 +161,7 @@ struct PosterEditorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("关闭") { dismiss() }
+                    Button("关闭".scriptConverted) { dismiss() }
                 }
             }
             .task(id: renderKey) { render() }
@@ -200,7 +200,7 @@ struct PosterEditorView: View {
                 guard self.renderRequestID == request, self.renderKey == expectedKey else { return }
                 previewImage = img; fileURL = url
             } catch {
-                renderError = "海报写入失败，请检查剩余空间后重试。"
+                renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
             }
         }
     }

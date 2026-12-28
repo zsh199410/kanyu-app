@@ -134,7 +134,7 @@ private struct VerticalText: View {
     var body: some View {
         VStack(spacing: spacing) {
             ForEach(Array(text.enumerated()), id: \.offset) { _, ch in
-                Text(String(ch))
+                Text(String(ch).scriptConverted)
                     .font(.system(size: fontSize, weight: .medium, design: .serif))
                     .foregroundStyle(color)
             }
@@ -176,7 +176,7 @@ private struct PosterBrandFooter: View {
             PosterSealView()
             Spacer()
             VStack(alignment: .trailing, spacing: 5) {
-                Text("三术合参 · 堪舆命理院 谨制")
+                Text("三术合参 · 堪舆命理院 谨制".scriptConverted)
                     .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                 Text(subtitle)
                     .font(.system(size: 11, design: .serif)).foregroundStyle(pal.accent)
@@ -262,7 +262,7 @@ struct PosterView: View {
     /// 编辑器落款副标：有覆盖且非空时用覆盖文案，否则用既有副标。
     private var displaySubtitle: String {
         if let s = subtitleOverride, !s.isEmpty { return s }
-        return "据五典而断 · 盘面为据 · 宋纸雅集"
+        return "据五典而断 · 盘面为据 · 宋纸雅集".scriptConverted
     }
 
     /// 大运卡片下方补实：原局核心神煞（只取天乙／文昌／羊刃／驿马四项，逐人现算）
@@ -396,12 +396,12 @@ struct PosterView: View {
                 }
 
             VStack(spacing: 0) {
-                    Text("子 平 五 典 · 命 盘 雅 集")
+                    Text("子 平 五 典 · 命 盘 雅 集".scriptConverted)
                         .font(.system(size: 12, weight: .medium))
                         .tracking(4)
                         .foregroundStyle(pal.accent)
                         .padding(.top, 52)
-                    Text(displayName.isEmpty ? "四柱命盘" : displayName)
+                    Text(displayName.isEmpty ? "四柱命盘".scriptConverted : displayName)
                         .font(.system(size: 44, weight: .bold, design: .serif))
                         .multilineTextAlignment(.center)
                         .frame(width: 444)
@@ -409,7 +409,7 @@ struct PosterView: View {
                         .foregroundStyle(pal.main)
                         .padding(.top, 16)
 
-                Text("日主 \(chart.rizhu) · 胎元 \(chart.taiYuan) · 命宫 \(chart.mingGong) · 身宫 \(chart.shenGong)")
+                Text("日主 ".scriptConverted + chart.rizhu + " · 胎元 ".scriptConverted + chart.taiYuan + " · 命宫 ".scriptConverted + chart.mingGong + " · 身宫 ".scriptConverted + chart.shenGong)
                     .font(.system(size: 12)).foregroundStyle(pal.sub).padding(.top, 8)
 
                 // 宋式菱形中缀发丝线
@@ -426,7 +426,7 @@ struct PosterView: View {
                         let sColor = posterCharColor(gz[0], fallback: pal.main, dark: pal.isDark)
                         let bColor = posterCharColor(gz[1], fallback: pal.main, dark: pal.isDark)
                         VStack(spacing: 5) {
-                            Text(["年柱", "月柱", "日柱", "时柱"][i])
+                            Text(["年柱", "月柱", "日柱", "时柱"][i].scriptConverted)
                                 .font(.system(size: 10.5, weight: .medium)).foregroundStyle(pal.sub)
                             Text(String(gz[0]))
                                 .font(.system(size: 34, weight: .bold, design: .serif))
@@ -434,7 +434,7 @@ struct PosterView: View {
                             Text(String(gz[1]))
                                 .font(.system(size: 34, weight: .bold, design: .serif))
                                 .foregroundStyle(bColor)
-                            Text(i == 2 ? "日主" : chart.stemShiShen[i])
+                            Text(i == 2 ? "日主".scriptConverted : chart.stemShiShen[i])
                                 .font(.system(size: 10, weight: .semibold))
                                 .foregroundStyle(i == 2 ? pal.accentHi : pal.accent)
                             Text(chart.diShi[i])
@@ -508,7 +508,7 @@ struct PosterView: View {
                         VStack(spacing: 3) {
                             Text(chart.dayunGanZhi[i])
                                 .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.main)
-                            Text("\(String(chart.dayunStartYear(i)))起")
+                            Text("\(String(chart.dayunStartYear(i)))\("起".scriptConverted)")
                                 .font(.system(size: 9.5, design: .monospaced)).foregroundStyle(pal.sub)
                         }
                         .frame(width: 66, height: 46)
@@ -520,10 +520,10 @@ struct PosterView: View {
 
                 // 大运卡片下方：核心神煞＋调候喜忌一句话精析（补下半部留白，三款传统海报共用）
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("核心神煞：\(coreShenShaLine)")
+                    Text("核心神煞：".scriptConverted + coreShenShaLine)
                         .font(.system(size: 10.5, design: .serif)).foregroundStyle(pal.main)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("调候精析：\(tiaoHouLine)")
+                    Text("调候精析：".scriptConverted + tiaoHouLine)
                         .font(.system(size: 10.5, design: .serif)).foregroundStyle(pal.sub)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -532,7 +532,7 @@ struct PosterView: View {
 
                 // —— 宋纸版专属区块（重古籍与大运详批）——
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("五典原句")
+                        Text("五典原句".scriptConverted)
                             .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         Text("「能知旺衰之道，斯可以言命矣。」——《滴天髓》")
                             .font(.system(size: 11, design: .serif)).foregroundStyle(pal.main)
@@ -540,7 +540,7 @@ struct PosterView: View {
                         Text("「八字用神，专求月令。」——《子平真诠》")
                             .font(.system(size: 11, design: .serif)).foregroundStyle(pal.main)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("月令正格")
+                        Text("月令正格".scriptConverted)
                             .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                             .padding(.top, 4)
                         if !gejuLine.isEmpty {
@@ -548,13 +548,13 @@ struct PosterView: View {
                                 .font(.system(size: 11)).foregroundStyle(pal.main)
                                 .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                         }
-                        Text("神煞：\(shenShaFullLine)")
+                        Text("神煞：".scriptConverted + shenShaFullLine)
                             .font(.system(size: 11, design: .serif)).foregroundStyle(pal.main)
                             .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-                        Text("五行气运：\(qiYunLine)")
+                        Text("五行气运：".scriptConverted + qiYunLine)
                             .font(.system(size: 11, design: .serif)).foregroundStyle(pal.sub)
                             .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-                        Text("分类详批（\(detailDimensions.count) 项）")
+                        Text("分类详批（\(detailDimensions.count) 项）".scriptConverted)
                             .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                             .padding(.top, 4)
                         VStack(alignment: .leading, spacing: 10) {
@@ -569,7 +569,7 @@ struct PosterView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                             }
                         }
-                        Text("前六步大运详批")
+                        Text("前六步大运详批".scriptConverted)
                             .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                             .padding(.top, 4)
                         ForEach(dayunDetailLines, id: \.self) { line in
@@ -701,7 +701,7 @@ return all.map { String($0)}.joined(separator: "、") + " 层"
 
     private var yuceReceipt: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text("命主：" + (name.isEmpty ? "命主" : name))
+            Text("命主：".scriptConverted + (name.isEmpty ? "命主".scriptConverted : name))
                 .font(.system(size: 11.5, weight: .bold, design: .serif))
                 .foregroundStyle(pal.main).fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -747,12 +747,12 @@ Circle().fill(Color.black).frame(width: 4, height: 4).offset(x: 6.5)
 }
 .frame(width: 26, height: 26)
 
-Text("三术合参 · 四柱命理尊享预测单")
+Text("三术合参 · 四柱命理尊享预测单".scriptConverted)
 .font(.system(size: 20, weight:.bold, design:.serif))
 .tracking(1)
 .foregroundStyle(pal.main)
 }
-Text("五典正法 · 实务详批")
+Text("五典正法 · 实务详批".scriptConverted)
 .font(.system(size: 11.5, weight:.semibold, design:.serif))
 .tracking(4)
 .foregroundStyle(pal.accent)
@@ -770,7 +770,7 @@ Rectangle().fill(pal.cardStroke).frame(height: 0.7).padding(.horizontal, 24).pad
 
 // ② 四柱细盘（全宽表：宫位／十神／干支／藏干本中余／长生／纳音；旬空见收据行）
 VStack(spacing: 0) {
-Text("专业四柱细盘")
+Text("专业四柱细盘".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 .padding(.bottom, 4)
@@ -784,16 +784,16 @@ KyHomeSection(title: "五行气运雷达", trailing: "") {
 HStack(alignment:.top, spacing: 14) {
 wuxingRadar
 VStack(alignment:.leading, spacing: 3) {
-Text("同党 \(Int(xj.tongDang.rounded()))% · 异党 \(Int((100 - xj.tongDang).rounded()))%")
+Text("同党 \(Int(xj.tongDang.rounded()))% · 异党 \(Int((100 - xj.tongDang).rounded()))%".scriptConverted)
 .font(.system(size: 10.5, weight:.bold, design:.serif)).foregroundStyle(pal.main)
-Text("日主强弱定档：身\(xj.level)（同党约\(Int(xj.tongDang.rounded()))%）")
+Text("日主强弱定档：身".scriptConverted + xj.level + "（同党约\(Int(xj.tongDang.rounded()))%）".scriptConverted)
 .font(.system(size: 10.5, design:.serif)).foregroundStyle(pal.main)
 Text(tongGuanText)
 .font(.system(size: 10.5, design:.serif)).foregroundStyle(pal.main)
 .fixedSize(horizontal: false, vertical: true)
 .frame(maxWidth: .infinity, alignment: .leading)
 .lineLimit(nil)
-Text("五行占比：\(wxShareText)")
+Text("五行占比：".scriptConverted + wxShareText)
 .font(.system(size: 10, design:.serif)).foregroundStyle(pal.sub)
 .fixedSize(horizontal: false, vertical: true)
 .frame(maxWidth: .infinity, alignment: .leading)
@@ -806,12 +806,12 @@ Text("五行占比：\(wxShareText)")
 
 // 3b. 神煞全表（原局见到的全部神煞，按柱排列；太极贵人已入引擎）
 VStack(alignment:.leading, spacing: 3) {
-Text("神煞全表")
+Text("神煞全表".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 ForEach(0..<4, id: \.self) { i in
 HStack(alignment:.top, spacing: 6) {
-Text(["年柱", "月柱", "日柱", "时柱"][i] + " " + chart.pillars[i])
+Text(["年柱", "月柱", "日柱", "时柱"][i].scriptConverted + " " + chart.pillars[i])
 .font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(i == 2 ? pal.accentHi : pal.main).frame(width: 78, alignment:.leading)
 Text(shenShaList[i].isEmpty ? "—" : shenShaList[i].joined(separator: "、"))
 .font(.system(size: 10)).foregroundStyle(pal.main)
@@ -826,12 +826,12 @@ Text(shenShaList[i].isEmpty ? "—" : shenShaList[i].joined(separator: "、"))
 
 // ⑤ 紫微斗数合参提炼（命宫身宫主星及庙旺＋生年四化＋三方四正核心星曜）
 VStack(alignment:.leading, spacing: 3) {
-Text("紫微斗数合参提炼")
+Text("紫微斗数合参提炼".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 ForEach(ziweiRows, id: \.0) { row in
 HStack(alignment:.top, spacing: 6) {
-Text(row.0)
+Text(row.0.scriptConverted)
 .font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(pal.accent).frame(width: 62, alignment:.leading)
 Text(row.1)
 .font(.system(size: 10)).foregroundStyle(pal.main)
@@ -846,7 +846,7 @@ Text(row.1)
 
 // ④ 月令正格与调候精断（月令本气透藏考据＋穷通寒暖燥湿查表用神＋喜用忌神判标）
 VStack(alignment:.leading, spacing: 5) {
-Text("月令正格与调候精断")
+Text("月令正格与调候精断".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 Text(yueLingText)
@@ -854,7 +854,7 @@ Text(yueLingText)
 .fixedSize(horizontal: false, vertical: true)
 .frame(maxWidth: .infinity, alignment: .leading)
 .lineLimit(nil)
-Text("调候用神（《穷通宝鉴》）：\(tiaoHouNames.isEmpty ? "—" : tiaoHouNames)（\(String(chart.monthPillar.last ?? "—"))月，寒暖燥湿查表，调候优先）")
+Text("调候用神（《穷通宝鉴》）：".scriptConverted + (tiaoHouNames.isEmpty ? "—" : tiaoHouNames) + "（\(String(chart.monthPillar.last ?? "—"))月，寒暖燥湿查表，调候优先）".scriptConverted)
 .font(.system(size: 10.5, design:.serif)).foregroundStyle(pal.main)
 .fixedSize(horizontal: false, vertical: true)
 .frame(maxWidth: .infinity, alignment: .leading)
@@ -884,18 +884,18 @@ Text("\(Int(v.rounded()))%")
 .frame(width: 36, alignment:.trailing)
 }
 }
-Text("四季五行：春木 · 夏火 · 秋金 · 冬水；农历三、九月土（个数分布仅供参考，强弱以月令格局为准）")
+Text("四季五行：春木 · 夏火 · 秋金 · 冬水；农历三、九月土（个数分布仅供参考，强弱以月令格局为准）".scriptConverted)
 .font(.system(size: 9, design:.serif)).foregroundStyle(pal.sub)
 // P3：喜用／忌神改走 V6 KyMetricCard 静态版式（标签、五行名、✓／× 标记原文保留；中性行仍为正文）
 HStack(spacing: 10) {
-KyMetricCard(label: "喜用神", value: xiNames.isEmpty ? "—" : xiNames, badgeText: "✓", tint: Ky.cinnabar)
-KyMetricCard(label: "忌神", value: jiNames.isEmpty ? "—" : jiNames, badgeText: "×", tint: Ky.sub)
+KyMetricCard(label: "喜用神".scriptConverted, value: xiNames.isEmpty ? "—" : xiNames, badgeText: "✓", tint: Ky.cinnabar)
+KyMetricCard(label: "忌神".scriptConverted, value: jiNames.isEmpty ? "—" : jiNames, badgeText: "×", tint: Ky.sub)
 }
 if !xj.neutral.isEmpty && xj.level != "中和" {
-Text("\(xj.neutral.map { Self.wxNames[$0]}.joined(separator: "、"))：中性（可用）")
+Text(xj.neutral.map { Self.wxNames[$0]}.joined(separator: "、") + "：中性（可用）".scriptConverted)
 .font(.system(size: 10, design:.serif)).foregroundStyle(pal.sub)
 }
-Text("依据：日主\(xj.level)（同党约\(Int(xj.tongDang.rounded()))%）\(xiJiBasis)")
+Text("依据：日主".scriptConverted + xj.level + "（同党约\(Int(xj.tongDang.rounded()))%）".scriptConverted + xiJiBasis)
 .font(.system(size: 10, design:.serif)).foregroundStyle(pal.sub)
 }
 .padding(.horizontal, 32)
@@ -951,11 +951,11 @@ HStack(alignment:.top, spacing: 12) {
 
 // (B) 大运走势：✓/×（调候优先口径）＋运干十神＋干支＋岁数区间
 VStack(alignment:.leading, spacing: 3) {
-Text("终身大运")
+Text("终身大运".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 if !chart.dayunGanZhi.isEmpty {
-Text("起运：\(String(chart.dayunStartYear(0))) 年（约 \(chart.dayunStartYear(0) - chart.birthYear) 岁）起 \(chart.dayunGanZhi[0])运")
+Text("起运：".scriptConverted + String(chart.dayunStartYear(0)) + " 年（约 ".scriptConverted + String(chart.dayunStartYear(0) - chart.birthYear) + " 岁）起 ".scriptConverted + chart.dayunGanZhi[0] + "运".scriptConverted)
 .font(.system(size: 10, design:.serif)).foregroundStyle(pal.sub)
 }
 VStack(alignment:.leading, spacing: 2.5) {
@@ -970,7 +970,7 @@ Text(gz)
 .font(.system(size: 11.5, weight:.bold, design:.serif)).foregroundStyle(pal.main)
 Text(ss)
 .font(.system(size: 10)).foregroundStyle(pal.accent)
-Text("\(startAge)~\(startAge + 10)岁")
+Text("\(startAge)~\(startAge + 10)\("岁".scriptConverted)")
 .font(.system(size: 10, design:.monospaced)).foregroundStyle(pal.sub)
 Text(dayunTheme(gz.first!))
 .font(.system(size: 9.5)).foregroundStyle(pal.sub)
@@ -982,7 +982,7 @@ Text(dayunTheme(gz.first!))
 
 // (C) 十二地支罗盘时轮（放大：子北午南、顺时针环列；每支标年份、周岁与 ✓/×，盘心定向指针；红点＝原局四支）
 VStack(spacing: 2) {
-Text("十二地支罗盘时轮")
+Text("十二地支罗盘时轮".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 ZStack {
@@ -999,7 +999,7 @@ Text(String(w.branch))
 .foregroundStyle(posterCharColor(w.branch, fallback: pal.main, dark: pal.isDark))
 Text("\(String(w.year))")
 .font(.system(size: 9, design:.monospaced)).foregroundStyle(pal.sub)
-Text("\(w.age)岁 \(w.glyph)")
+Text("\(w.age)\("岁".scriptConverted) \(w.glyph)")
 .font(.system(size: 9.5, weight:.bold)).foregroundStyle(w.color)
 if chart.pillars.contains(where: { $0.last! == w.branch}) {
 Circle().fill(pal.accentHi).frame(width: 4, height: 4)
@@ -1027,7 +1027,7 @@ Circle().fill(pal.main).frame(width: 7, height: 7)
 
 // 未来三年流年直断（当年起连续三年，逐年顺逆动象与行事指南）
 VStack(alignment:.leading, spacing: 3) {
-Text("未来三年流年直断")
+Text("未来三年流年直断".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 ForEach(threeYearRows, id: \.0) { row in
@@ -1063,25 +1063,25 @@ VStack(spacing: 4) {
 Rectangle().fill(pal.cardStroke).frame(height: 0.7).padding(.horizontal, 24)
 HStack(alignment:.bottom, spacing: 10) {
 VStack(alignment:.leading, spacing: 2) {
-Text("三术合参 · 堪舆命理院 谨制")
+Text("三术合参 · 堪舆命理院 谨制".scriptConverted)
 .font(.system(size: 12, weight:.bold, design:.serif)).foregroundStyle(pal.accent)
-Text("据子平五典与天纪三合推演 · 传统命理研习参考")
+Text("据子平五典与天纪三合推演 · 传统命理研习参考".scriptConverted)
 .font(.system(size: 9, design:.serif)).foregroundStyle(pal.sub)
 .fixedSize(horizontal: false, vertical: true)
-Text("典籍依据：《滴天髓》《子平真诠》《穷通宝鉴》《三命通会》《渊海子平》")
+Text("典籍依据：《滴天髓》《子平真诠》《穷通宝鉴》《三命通会》《渊海子平》".scriptConverted)
 .font(.system(size: 9, design:.serif)).foregroundStyle(pal.sub)
 .fixedSize(horizontal: false, vertical: true)
-Text("依据五典推演，仅供娱乐参考；断语可回测验证，不作医疗、寿数与具体事件定断。")
+Text("依据五典推演，仅供娱乐参考；断语可回测验证，不作医疗、寿数与具体事件定断。".scriptConverted)
 .font(.system(size: 9, design:.serif)).foregroundStyle(pal.sub)
 .fixedSize(horizontal: false, vertical: true)
-Text("防伪验真码：\(antiFakeCode)")
+Text("防伪验真码：".scriptConverted + antiFakeCode)
 .font(.system(size: 9, weight:.bold, design:.monospaced)).foregroundStyle(pal.main)
 }
 Spacer()
 VStack(alignment:.trailing, spacing: 2) {
-Text("报告日期：\(Self.dateFmt.string(from: Date()))")
+Text("报告日期：".scriptConverted + Self.dateFmt.string(from: Date()))
 .font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(pal.main)
-Text(chart.lunarText.isEmpty ? "" : "农历：\(chart.lunarText)")
+Text(chart.lunarText.isEmpty ? "" : "农历：".scriptConverted + chart.lunarText)
 .font(.system(size: 9, design:.serif)).foregroundStyle(pal.sub)
 }
 // P3 第 1 项：预测单印章与另三款统一为同一枚朱砂印（原 40×40 描边章）
@@ -1254,13 +1254,13 @@ InterpretEngine.nextThreeYears(chart: chart).map { y in
 /// 专业四柱细盘表（标签列 44＋尾距 6＋四柱各 108＝482，须小于画布 540 − 两侧 28 留白＝484，写 110 会向右击穿边框）
 private var pillarTable: some View {
 VStack(spacing: 0) {
-pillarRow(label: "", cells: ["年柱", "月柱", "日柱", "时柱"], size: 10, weight: .bold, color: { _ in pal.accent })
-pillarRow(label: "十神", cells: chart.stemShiShen, size: 9.5, weight: .medium, color: { i in i == 2 ? pal.accentHi : pal.accent })
-pillarRow(label: "天干", cells: chart.pillars.map { String($0.first!) }, size: 20, weight: .bold, color: { i in posterCharColor(chart.pillars[i].first!, fallback: pal.main, dark: pal.isDark) })
-pillarRow(label: "地支", cells: chart.pillars.map { String($0.last!) }, size: 20, weight: .bold, color: { i in posterCharColor(chart.pillars[i].last!, fallback: pal.main, dark: pal.isDark) })
-pillarRow(label: "藏干", cells: cangGanCells, size: 8.5, weight: .regular, color: { _ in pal.main })
-pillarRow(label: "长生", cells: chart.diShi, size: 9.5, weight: .regular, color: { _ in pal.sub })
-pillarRow(label: "纳音", cells: chart.pillars.map { BaziTables.naYin($0) }, size: 9.5, weight: .regular, color: { _ in pal.main })
+pillarRow(label: "", cells: ["年柱", "月柱", "日柱", "时柱"].map { $0.scriptConverted }, size: 10, weight: .bold, color: { _ in pal.accent })
+pillarRow(label: "十神".scriptConverted, cells: chart.stemShiShen, size: 9.5, weight: .medium, color: { i in i == 2 ? pal.accentHi : pal.accent })
+pillarRow(label: "天干".scriptConverted, cells: chart.pillars.map { String($0.first!) }, size: 20, weight: .bold, color: { i in posterCharColor(chart.pillars[i].first!, fallback: pal.main, dark: pal.isDark) })
+pillarRow(label: "地支".scriptConverted, cells: chart.pillars.map { String($0.last!) }, size: 20, weight: .bold, color: { i in posterCharColor(chart.pillars[i].last!, fallback: pal.main, dark: pal.isDark) })
+pillarRow(label: "藏干".scriptConverted, cells: cangGanCells, size: 8.5, weight: .regular, color: { _ in pal.main })
+pillarRow(label: "长生".scriptConverted, cells: chart.diShi, size: 9.5, weight: .regular, color: { _ in pal.sub })
+pillarRow(label: "纳音".scriptConverted, cells: chart.pillars.map { BaziTables.naYin($0) }, size: 9.5, weight: .regular, color: { _ in pal.main })
 }
 .background(pal.card.opacity(0.8))
 .clipShape(RoundedRectangle(cornerRadius: 6, style:.continuous))
@@ -1268,7 +1268,7 @@ pillarRow(label: "纳音", cells: chart.pillars.map { BaziTables.naYin($0) }, si
 }
 private func pillarRow(label: String, cells: [String], size: CGFloat, weight: Font.Weight, color: @escaping (Int) -> Color) -> some View {
 HStack(spacing: 0) {
-Text(label).font(.system(size: 9, weight:.medium)).foregroundStyle(pal.sub).frame(width: 44, alignment:.trailing).padding(.trailing, 6)
+Text(label.scriptConverted).font(.system(size: 9, weight:.medium)).foregroundStyle(pal.sub).frame(width: 44, alignment:.trailing).padding(.trailing, 6)
 ForEach(0..<4, id: \.self) { i in
 Text(cells[i]).font(.system(size: size, weight: weight)).foregroundStyle(color(i)).frame(width: 106.5).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.vertical, 2)
 }
@@ -1330,23 +1330,23 @@ return out.font(.system(size: 10.5)).foregroundStyle(pal.main)
 private func yuceSection(num: String, title: String, rows: [(String, String)], note: String? = nil, goldKeys: [String] = []) -> some View {
 VStack(alignment:.leading, spacing: 10) {
 HStack(spacing: 6) {
-Text(num)
+Text(num.scriptConverted)
 .font(.system(size: 11, weight:.bold, design:.serif))
 .foregroundStyle(Ky.cinnabar)
 .padding(.horizontal, 7).padding(.vertical, 2)
 .background(Ky.gold.opacity(0.16))
 .clipShape(Capsule())
 .overlay(Capsule().stroke(Ky.gold.opacity(0.45), lineWidth: 0.7))
-Text(title)
+Text(title.scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(Ky.cinnabar)
 if let note {
-Text(note).font(.system(size: 9)).foregroundStyle(pal.sub)
+Text(note.scriptConverted).font(.system(size: 9)).foregroundStyle(pal.sub)
 }
 }
 ForEach(rows.indices, id: \.self) { j in
 VStack(alignment: .leading, spacing: 5) {
-Text(rows[j].0)
+Text(rows[j].0.scriptConverted)
 .font(.system(size: 10.5, weight:.bold, design:.serif))
 .foregroundStyle(Ky.cinnabar)
 .padding(.horizontal, 7).padding(.vertical, 2)
@@ -1380,9 +1380,9 @@ struct PosterSheetView: View {
         ScrollView {
             LazyVStack(spacing: KanyuV6.Metric.spaceM) {
                 // 尊享预测单独立入口（不占款式位）：宋纸青黛与预测单长图二选一
-                Picker("海报款式", selection: $style) {
+                Picker("海报款式".scriptConverted, selection: $style) {
                     ForEach(PosterStyle.allCases, id: \.self) { option in
-                        Text(option.rawValue).tag(option)
+                        Text(option.rawValue.scriptConverted).tag(option)
                     }
                 }
                 .pickerStyle(.menu).tint(Ky.qingdai)
@@ -1391,14 +1391,14 @@ struct PosterSheetView: View {
                 }
 
                 // G13：海报编辑器入口（.sheet 弹出，禁 fullScreenCover）
-                Button("打开海报编辑器（换字／换色）") { showEditor = true }
+                Button("打开海报编辑器（换字／换色）".scriptConverted) { showEditor = true }
                     .buttonStyle(KyPrimaryButton())
                     .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
 
                 // P3：导出规格以 V6 指标卡静态呈现（1080 宽 PNG、scale 2.0、540pt 画布）
                 HStack(spacing: 10) {
-                    KyMetricCard(label: "导出宽度", value: "1080 px", badgeText: "PNG")
-                    KyMetricCard(label: "渲染倍率", value: "2.0×", badgeText: "540 pt")
+                    KyMetricCard(label: "导出宽度".scriptConverted, value: "1080 px", badgeText: "PNG")
+                    KyMetricCard(label: "渲染倍率".scriptConverted, value: "2.0×", badgeText: "540 pt")
                 }
 
                 // 预览只展示缓存图片：海报矢量树绝不直接进 ScrollView（每帧重算 InterpretEngine.interpret 与 Canvas 重绘是粘滞主因之一）
@@ -1475,7 +1475,7 @@ struct PosterSheetView: View {
                 guard self.renderRequestID == request, self.style == style else { return }
                 previewImage = img; fileURL = url
             } catch {
-                renderError = "海报写入失败，请检查剩余空间后重试。"
+                renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
             }
         }
     }
@@ -1582,13 +1582,13 @@ private struct ZiweiCenterCell: View {
             VStack(spacing: 5) {
             Text(chart.juName)
                 .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
-            Text(ming.majors.isEmpty ? "命宫无主星（借对宫）" : "命宫主星 \(stars)")
+            Text(ming.majors.isEmpty ? "命宫无主星（借对宫）".scriptConverted : "命宫主星 ".scriptConverted + stars)
                 .font(.system(size: 12, weight: .semibold, design: .serif)).foregroundStyle(pal.main)
                 .multilineTextAlignment(.center)
-            Text("命宫\(ming.stem)\(ZiweiCore.DZ[ming.branch]) · 身宫\(chart.palaces[chart.shenGong].name)")
+            Text("命宫".scriptConverted + String(ming.stem) + String(ZiweiCore.DZ[ming.branch]) + " · 身宫".scriptConverted + chart.palaces[chart.shenGong].name)
                 .font(.system(size: 10)).foregroundStyle(pal.sub)
             if let d = daxian {
-                Text("现行大限 \(d.decadal.first ?? 0)–\(d.decadal.last ?? 0) 岁 · \(d.name)")
+                Text("现行大限 ".scriptConverted + "\(d.decadal.first ?? 0)–\(d.decadal.last ?? 0) \("岁".scriptConverted) · \(d.name)")
                     .font(.system(size: 10, weight: .medium)).foregroundStyle(pal.accent)
             }
             Text(chart.lunarText)
@@ -1614,7 +1614,7 @@ struct ZiweiPosterView: View {
     private var detailedReading: some View {
         let cards = ZiweiReading.cards(chart: chart).filter { $0.title != "命宫定型" }
         return VStack(alignment: .leading, spacing: 12) {
-            Text("本盘逐项解读与依据（\(cards.count) 条）")
+            Text("本盘逐项解读与依据（\(cards.count) 条）".scriptConverted)
                 .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
             ForEach(cards.indices, id: \.self) { index in
                 let card = cards[index]
@@ -1625,7 +1625,7 @@ struct ZiweiPosterView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     Text(card.conclusion).font(.system(size: 12.5)).foregroundStyle(pal.main)
                         .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                    Text("依据口径：" + card.source).font(.system(size: 10)).foregroundStyle(pal.sub)
+                    Text("依据口径：".scriptConverted + card.source).font(.system(size: 10)).foregroundStyle(pal.sub)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(14)
@@ -1712,12 +1712,12 @@ struct ZiweiPosterView: View {
                 }
 
             VStack(spacing: 0) {
-                    Text("紫 微 斗 数 · 命 盘 雅 集")
+                    Text("紫 微 斗 数 · 命 盘 雅 集".scriptConverted)
                         .font(.system(size: 12, weight: .medium))
                         .tracking(4)
                         .foregroundStyle(pal.accent)
                         .padding(.top, 52)
-                    Text(name.isEmpty ? "紫微命盘" : name)
+                    Text(name.isEmpty ? "紫微命盘".scriptConverted : name)
                         .font(.system(size: 44, weight: .bold, design: .serif))
                         .multilineTextAlignment(.center)
                         .frame(width: 444)
@@ -1739,7 +1739,7 @@ struct ZiweiPosterView: View {
                 // 命宫定型（取自 ZiweiReading 第一卡，不另编断语）
                 if let mc = mingCard {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("命宫定型 · \(mc.facts)")
+                        Text("命宫定型 · ".scriptConverted + mc.facts)
                             .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         Text(mc.conclusion)
                             .font(.system(size: 12.5)).foregroundStyle(pal.main)
@@ -1755,14 +1755,14 @@ struct ZiweiPosterView: View {
 
                 // 生年四化
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("生年四化 · 四化落哪宫，哪宫就是一生反复出题之处")
+                    Text("生年四化 · 四化落哪宫，哪宫就是一生反复出题之处".scriptConverted)
                         .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
                         ForEach(huaItems, id: \.star) { h in
                             HStack(spacing: 4) {
                                 Text(h.star).font(.system(size: 12, weight: .semibold, design: .serif)).foregroundStyle(pal.main)
-                                Text("化\(h.kind)").font(.system(size: 12, weight: .bold)).foregroundStyle(h.kind == "忌" ? pal.caution : pal.accent)
-                                Text("入\(h.palace)").font(.system(size: 12)).foregroundStyle(pal.sub)
+                                Text("化".scriptConverted + h.kind).font(.system(size: 12, weight: .bold)).foregroundStyle(h.kind == "忌" ? pal.caution : pal.accent)
+                                Text("入".scriptConverted + h.palace).font(.system(size: 12)).foregroundStyle(pal.sub)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 10).padding(.vertical, 7)
@@ -1777,7 +1777,7 @@ struct ZiweiPosterView: View {
 
                 // 命身宫三方四正（命／财／官／迁四宫主星）
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("命身宫三方四正")
+                    Text("命身宫三方四正".scriptConverted)
                         .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                     Text(sanFangLine)
                         .font(.system(size: 11)).foregroundStyle(pal.main)
@@ -1789,7 +1789,7 @@ struct ZiweiPosterView: View {
                 // 当步大限四化（按虚岁落入的大限宫干起四化）
                 if let dp = currentDecadePalace {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("当步大限四化 · \(dp.decadal.first ?? 0)–\(dp.decadal.last ?? 0) 岁走\(dp.name)")
+                        Text("当步大限四化 · ".scriptConverted + "\(dp.decadal.first ?? 0)–\(dp.decadal.last ?? 0) \("岁走".scriptConverted)\(dp.name)")
                             .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         Text(daXianHuaLine)
                             .font(.system(size: 11)).foregroundStyle(pal.main)
@@ -1801,7 +1801,7 @@ struct ZiweiPosterView: View {
 
                 // 十二宫逐宫详批（宫名＋主星＋大限区间）
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("十二宫星曜与大限")
+                    Text("十二宫星曜与大限".scriptConverted)
                         .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                         ForEach(chart.palaces, id: \.branch) { p in
@@ -1809,12 +1809,12 @@ struct ZiweiPosterView: View {
                                 Text(p.name).font(.system(size: 9.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                                 Text(p.majors.map { $0.star }.joined(separator: "·").isEmpty ? "—" : p.majors.map { $0.star }.joined(separator: "·"))
                                     .font(.system(size: 11)).foregroundStyle(pal.main).fixedSize(horizontal: false, vertical: true)
-                                Text(p.minors.isEmpty ? "辅曜：无" : "辅曜：" + p.minors.map { star in
+                                Text(p.minors.isEmpty ? "辅曜：无".scriptConverted : "辅曜：".scriptConverted + p.minors.map { star in
                                     star.star + (star.mutagen.map { "（化\($0)）" } ?? "")
                                 }.joined(separator: "、"))
                                     .font(.system(size: 9.5)).foregroundStyle(pal.sub)
                                     .fixedSize(horizontal: false, vertical: true)
-                                Text("\(p.decadal.first ?? 0)–\(p.decadal.last ?? 0) 岁").font(.system(size: 8.5)).foregroundStyle(pal.sub)
+                                Text("\(p.decadal.first ?? 0)–\(p.decadal.last ?? 0) \("岁".scriptConverted)").font(.system(size: 8.5)).foregroundStyle(pal.sub)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 6).padding(.vertical, 4)
@@ -1832,7 +1832,7 @@ struct ZiweiPosterView: View {
                 Spacer()
 
                 // 统一品牌落款（P3 第 1 项）：同一印章＋同一品牌行，副标与日期各款保留
-                PosterBrandFooter(pal: pal, subtitle: "三合派天纪口径 · 方盘缩印 · 生年四化")
+                PosterBrandFooter(pal: pal, subtitle: "三合派天纪口径 · 方盘缩印 · 生年四化".scriptConverted)
             }
 
             // 宋纸版右缘竖排题签（真竖排：中文单字直下；只用于眉题短句，全文不竖排）
@@ -1857,8 +1857,8 @@ struct ZiweiPosterSheetView: View {
                 V6PosterSkinPicker(style: $style)
                 // P3：导出规格以 V6 指标卡静态呈现（1080 宽 PNG、scale 2.0、540pt 画布）
                 HStack(spacing: 10) {
-                    KyMetricCard(label: "导出宽度", value: "1080 px", badgeText: "PNG")
-                    KyMetricCard(label: "渲染倍率", value: "2.0×", badgeText: "540 pt")
+                    KyMetricCard(label: "导出宽度".scriptConverted, value: "1080 px", badgeText: "PNG")
+                    KyMetricCard(label: "渲染倍率".scriptConverted, value: "2.0×", badgeText: "540 pt")
                 }
 
                 if let img = previewImage {
@@ -1931,7 +1931,7 @@ struct ZiweiPosterSheetView: View {
                 fileName: "ziwei-poster-\(ReportBuilder.exportName(name.isEmpty ? "chart" : name))\(style.fileSuffix).png")
             previewImage = image
         } catch {
-            renderError = "海报写入失败，请检查剩余空间后重试。"
+            renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
         }
     }
 }
@@ -2018,7 +2018,7 @@ struct HeCanPosterView: View {
 
     private func sectionCard(title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
+            Text(title.scriptConverted)
                 .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
             content()
         }
@@ -2040,12 +2040,12 @@ struct HeCanPosterView: View {
                 }
 
             VStack(spacing: 0) {
-                    Text("三 术 合 参 · 一 页 要 点")
+                    Text("三 术 合 参 · 一 页 要 点".scriptConverted)
                         .font(.system(size: 12, weight: .medium))
                         .tracking(4)
                         .foregroundStyle(pal.accent)
                         .padding(.top, 52)
-                    Text(name.isEmpty ? "合参总览" : name)
+                    Text(name.isEmpty ? "合参总览".scriptConverted : name)
                         .font(.system(size: 44, weight: .bold, design: .serif))
                         .multilineTextAlignment(.center)
                         .frame(width: 444)
@@ -2053,7 +2053,7 @@ struct HeCanPosterView: View {
                         .foregroundStyle(pal.main)
                         .padding(.top, 16)
 
-                Text("日主 \(bazi.rizhu) · \(ziwei.juName) · 命宫\(ziwei.palaces[ziwei.mingGong].stem)\(ZiweiCore.DZ[ziwei.mingGong])")
+                Text("日主 ".scriptConverted + bazi.rizhu + " · \(ziwei.juName) · " + "命宫".scriptConverted + String(ziwei.palaces[ziwei.mingGong].stem) + String(ZiweiCore.DZ[ziwei.mingGong]))
                     .font(.system(size: 12)).foregroundStyle(pal.sub).padding(.top, 8)
 
                 HStack(spacing: 8) {
@@ -2067,7 +2067,7 @@ struct HeCanPosterView: View {
                     ForEach(0..<4, id: \.self) { i in
                         let gz = Array(bazi.pillars[i])
                         VStack(spacing: 4) {
-                            Text(["年柱", "月柱", "日柱", "时柱"][i])
+                            Text(["年柱", "月柱", "日柱", "时柱"][i].scriptConverted)
                                 .font(.system(size: 10, weight: .medium)).foregroundStyle(pal.sub)
                             Text(String(gz[0]))
                                 .font(.system(size: 28, weight: .bold, design: .serif))
@@ -2075,7 +2075,7 @@ struct HeCanPosterView: View {
                             Text(String(gz[1]))
                                 .font(.system(size: 28, weight: .bold, design: .serif))
                                 .foregroundStyle(posterCharColor(gz[1], fallback: pal.main, dark: pal.isDark))
-                            Text(i == 2 ? "日主" : bazi.stemShiShen[i])
+                            Text(i == 2 ? "日主".scriptConverted : bazi.stemShiShen[i])
                                 .font(.system(size: 9.5, weight: .semibold))
                                 .foregroundStyle(i == 2 ? pal.accentHi : pal.accent)
                         }
@@ -2092,7 +2092,7 @@ struct HeCanPosterView: View {
                 // 每术独占一行，长解读可以自然换行。
                 VStack(alignment: .leading, spacing: 10) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("八字总断").font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
+                        Text("八字总断".scriptConverted).font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         if !headline.isEmpty {
                             Text(headline).font(.system(size: 11.5)).foregroundStyle(pal.main).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                         }
@@ -2106,7 +2106,7 @@ struct HeCanPosterView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(pal.cardStroke, lineWidth: 0.8))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("紫微方盘 · \(mingStars)").font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
+                        Text("紫微方盘 · ".scriptConverted + mingStars).font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         if let mc = mingCard {
                             Text(mc.conclusion).font(.system(size: 11.5)).foregroundStyle(pal.main).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                         }
@@ -2124,14 +2124,14 @@ struct HeCanPosterView: View {
 
                 // 双术交叉印证（事业／财富／婚恋／健康四维裁决卡）
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("双术交叉印证")
+                    Text("双术交叉印证".scriptConverted)
                         .font(.system(size: 13, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(crossCards, id: \.dim) { c in
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(c.dim).font(.system(size: 11.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
-                                Text("八字：" + c.bazi).font(.system(size: 10.5)).foregroundStyle(pal.main).lineSpacing(2.5).fixedSize(horizontal: false, vertical: true)
-                                Text("紫微：" + c.ziwei).font(.system(size: 10.5)).foregroundStyle(pal.main).lineSpacing(2.5).fixedSize(horizontal: false, vertical: true)
+                                Text(c.dim.scriptConverted).font(.system(size: 11.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
+                                Text("八字：".scriptConverted + c.bazi).font(.system(size: 10.5)).foregroundStyle(pal.main).lineSpacing(2.5).fixedSize(horizontal: false, vertical: true)
+                                Text("紫微：".scriptConverted + c.ziwei).font(.system(size: 10.5)).foregroundStyle(pal.main).lineSpacing(2.5).fixedSize(horizontal: false, vertical: true)
                                 Text(c.verdict).font(.system(size: 10.5, weight: .bold)).foregroundStyle(Ky.gold).lineSpacing(2.5).fixedSize(horizontal: false, vertical: true)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -2148,7 +2148,7 @@ struct HeCanPosterView: View {
                 // 手相面相要点（只引已存测量摘要，无记录时明言未测，不编）
                 sectionCard(title: "手相面相要点") {
                     if palmLines.isEmpty {
-                        Text("尚未测量：在「手相面相」页测一张掌纹并按人保存后，这里会自动带上测量摘要。判读为娱乐参考。")
+                        Text("尚未测量：在「手相面相」页测一张掌纹并按人保存后，这里会自动带上测量摘要。判读为娱乐参考。".scriptConverted)
                             .font(.system(size: 12)).foregroundStyle(pal.sub).lineSpacing(3.5).fixedSize(horizontal: false, vertical: true)
                     } else {
                         ForEach(palmLines.indices, id: \.self) { index in
@@ -2163,7 +2163,7 @@ struct HeCanPosterView: View {
                 Spacer()
 
                 // 统一品牌落款（P3 第 1 项）：同一印章＋同一品牌行，副标与日期各款保留；底留白由 36 统一为 42（P3 第 6 项）
-                PosterBrandFooter(pal: pal, subtitle: "八字总断 · 紫微方盘 · 双术交叉印证 · 一页合参")
+                PosterBrandFooter(pal: pal, subtitle: "八字总断 · 紫微方盘 · 双术交叉印证 · 一页合参".scriptConverted)
             }
 
             // 宋纸版右缘竖排题签（真竖排：中文单字直下；只用于眉题短句，全文不竖排）
@@ -2191,8 +2191,8 @@ struct HeCanPosterSheetView: View {
                 V6PosterSkinPicker(style: $style)
                 // P3：导出规格以 V6 指标卡静态呈现（1080 宽 PNG、scale 2.0、540pt 画布）
                 HStack(spacing: 10) {
-                    KyMetricCard(label: "导出宽度", value: "1080 px", badgeText: "PNG")
-                    KyMetricCard(label: "渲染倍率", value: "2.0×", badgeText: "540 pt")
+                    KyMetricCard(label: "导出宽度".scriptConverted, value: "1080 px", badgeText: "PNG")
+                    KyMetricCard(label: "渲染倍率".scriptConverted, value: "2.0×", badgeText: "540 pt")
                 }
 
                 // 预览只展示缓存图片（与命盘／紫微海报同款；旧 live 缩放预览依赖 960 定高，自适应高度后改走缓存图）
@@ -2266,7 +2266,7 @@ struct HeCanPosterSheetView: View {
                 fileName: "hecan-poster-\(ReportBuilder.exportName(name.isEmpty ? "chart" : name))\(style.fileSuffix).png")
             previewImage = image
         } catch {
-            renderError = "海报写入失败，请检查剩余空间后重试。"
+            renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
         }
     }
 }
