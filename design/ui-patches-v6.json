@@ -10168,5 +10168,89 @@
     "before": "        .onAppear {\n            DataProtection.protectExistingFiles()\n            if !onboardingDone { showingOnboarding = true }\n        }",
     "after": "        .onAppear {\n            DataProtection.protectExistingFiles()\n            if !onboardingDone { showingOnboarding = true }\n            if TodayNotificationManager.isEnabled {\n                let p = PeopleStore.shared.people.first(where: { $0.relation == \"本人\" }) ?? PeopleStore.shared.people.first\n                TodayNotificationManager.scheduleDaily(person: p)\n            }\n        }",
     "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "            try? FileManager.default.copyItem(at: fileURL, to: fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"))",
+    "after": "            // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住\n            try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"), options: .atomic)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        do { try store.exportData().write(to: url, options: .atomic); return url } catch { return nil }",
+    "after": "        let data = store.exportData()\n        guard !data.isEmpty else { return nil }\n        do { try data.write(to: url, options: .atomic); return url } catch { return nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "            else { try? FileManager.default.copyItem(at: fileURL, to: fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\")) }",
+    "after": "            // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住\n            else { try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"), options: .atomic) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "        do { try data.write(to: url, options: .atomic); return url } catch { return nil }",
+    "after": "        guard !data.isEmpty else { return nil }\n        do { try data.write(to: url, options: .atomic); return url } catch { return nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "import MediaPipeTasksVision",
+    "after": "import MediaPipeTasksVision\nimport ImageIO",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "            else { try? FileManager.default.copyItem(at: indexURL, to: indexURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\")) }",
+    "after": "            // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住\n            else { try? data.write(to: indexURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"), options: .atomic) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                try jpg.write(to: dir.appendingPathComponent(f))",
+    "after": "                try jpg.write(to: dir.appendingPathComponent(f), options: .atomic)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "    func image(of r: PalmRecord) -> UIImage? {\n        guard !r.photoFile.isEmpty else { return nil }\n        return UIImage(contentsOfFile: dir.appendingPathComponent(r.photoFile).path)\n    }",
+    "after": "    func image(of r: PalmRecord) -> UIImage? {\n        guard !r.photoFile.isEmpty else { return nil }\n        return UIImage(contentsOfFile: dir.appendingPathComponent(r.photoFile).path)\n    }\n    // 列表缩略图降采样：44pt 图块按 3x 取 132px，不全图解码进内存\n    func thumbnail(of r: PalmRecord, maxPixelSize: Int = 132) -> UIImage? {\n        guard !r.photoFile.isEmpty else { return nil }\n        let url = dir.appendingPathComponent(r.photoFile)\n        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }\n        let options: [CFString: Any] = [\n            kCGImageSourceCreateThumbnailFromImageAlways: true,\n            kCGImageSourceCreateThumbnailWithTransform: true,\n            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize\n        ]\n        guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }\n        return UIImage(cgImage: cg)\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                        if let img = store.image(of: r) {",
+    "after": "                        if let img = store.thumbnail(of: r) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                        do { try store.exportData().write(to: url, options: .atomic); exportCache = url; exportNote = \"\" }\n                        catch { exportNote = \"导出失败：无法写入临时文件，请重试。\" }",
+    "after": "                        let data = store.exportData()\n                        if data.isEmpty { exportNote = \"导出失败：记录编码失败，请重试。\" }\n                        else {\n                            do { try data.write(to: url, options: .atomic); exportCache = url; exportNote = \"\" }\n                            catch { exportNote = \"导出失败：无法写入临时文件，请重试。\" }\n                        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "struct PlanetPosition: Identifiable {\nlet id = UUID()\nlet name: String",
+    "after": "struct PlanetPosition: Identifiable {\nvar id: String { name }\nlet name: String",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "struct AstroCrossItem: Identifiable {\nlet id = UUID()\nlet title: String",
+    "after": "struct AstroCrossItem: Identifiable {\nvar id: String { title }\nlet title: String",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "enum AstroEngine {\n/// 基于 Julian Day、平黄经与恒星时计算太阳、月亮与上升点（等宫制，零外部依赖）\nstatic func calculate(birthDate: Date, longitude: Double = 107.8, latitude: Double = 30.5) -> AstroChart {",
+    "after": "enum AstroEngine {\n/// 划动缓存：与八字/紫微同式，body 每求值多次访问 astro 不重算全盘\nprivate static var chartCache: [String: AstroChart] = [:]\nstatic func cachedCalculate(birthDate: Date, longitude: Double = 107.8, latitude: Double = 30.5) -> AstroChart {\nlet key = \"\\(birthDate.timeIntervalSince1970)-\\(longitude)-\\(latitude)\"\nif let hit = chartCache[key] { return hit }\nlet c = calculate(birthDate: birthDate, longitude: longitude, latitude: latitude)\nif chartCache.count > 64 { chartCache.removeAll() }\nchartCache[key] = c\nreturn c\n}\n/// 基于 Julian Day、平黄经与恒星时计算太阳、月亮与上升点（等宫制，零外部依赖）\nstatic func calculate(birthDate: Date, longitude: Double = 107.8, latitude: Double = 30.5) -> AstroChart {",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "AstroEngine.calculate(birthDate: person.birthDate, longitude: person.useLongitude ? person.longitude : 107.8)",
+    "after": "AstroEngine.cachedCalculate(birthDate: person.birthDate, longitude: person.useLongitude ? person.longitude : 107.8)",
+    "count": 1
   }
 ]
