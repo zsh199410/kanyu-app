@@ -9206,7 +9206,7 @@
   {
     "path": "Sources/PosterModule.swift",
     "before": "Text(\"日主 \\(chart.rizhu) · 胎元 \\(chart.taiYuan) · 命宫 \\(chart.mingGong) · 身宫 \\(chart.shenGong)\")",
-    "after": "Text(\"日主 \".scriptConverted + chart.rizhu + \" · 胎元 \".scriptConverted + chart.taiYuan + \" · 命宫 \".scriptConverted + chart.mingGong + \" · 身宫 \".scriptConverted + chart.shenGong)",
+    "after": "Text([\"日主 \".scriptConverted, chart.rizhu, \" · 胎元 \".scriptConverted, chart.taiYuan, \" · 命宫 \".scriptConverted, chart.mingGong, \" · 身宫 \".scriptConverted, chart.shenGong].joined())",
     "count": 1
   },
   {
@@ -9236,7 +9236,7 @@
   {
     "path": "Sources/PosterModule.swift",
     "before": "Text(\"起运：\\(String(chart.dayunStartYear(0))) 年（约 \\(chart.dayunStartYear(0) - chart.birthYear) 岁）起 \\(chart.dayunGanZhi[0])运\")",
-    "after": "Text(\"起运：\".scriptConverted + String(chart.dayunStartYear(0)) + \" 年（约 \".scriptConverted + String(chart.dayunStartYear(0) - chart.birthYear) + \" 岁）起 \".scriptConverted + chart.dayunGanZhi[0] + \"运\".scriptConverted)",
+    "after": "Text([\"起运：\".scriptConverted, String(chart.dayunStartYear(0)), \" 年（约 \".scriptConverted, String(chart.dayunStartYear(0) - chart.birthYear), \" 岁）起 \".scriptConverted, chart.dayunGanZhi[0], \"运\".scriptConverted].joined())",
     "count": 1
   },
   {
@@ -9254,7 +9254,7 @@
   {
     "path": "Sources/PosterModule.swift",
     "before": "Text(\"命宫\\(ming.stem)\\(ZiweiCore.DZ[ming.branch]) · 身宫\\(chart.palaces[chart.shenGong].name)\")",
-    "after": "Text(\"命宫\".scriptConverted + String(ming.stem) + String(ZiweiCore.DZ[ming.branch]) + \" · 身宫\".scriptConverted + chart.palaces[chart.shenGong].name)",
+    "after": "Text([\"命宫\".scriptConverted, String(ming.stem), String(ZiweiCore.DZ[ming.branch]), \" · 身宫\".scriptConverted, chart.palaces[chart.shenGong].name].joined())",
     "count": 1
   },
   {
@@ -9284,7 +9284,7 @@
   {
     "path": "Sources/PosterModule.swift",
     "before": "Text(\"日主 \\(bazi.rizhu) · \\(ziwei.juName) · 命宫\\(ziwei.palaces[ziwei.mingGong].stem)\\(ZiweiCore.DZ[ziwei.mingGong])\")",
-    "after": "Text(\"日主 \".scriptConverted + bazi.rizhu + \" · \\(ziwei.juName) · \" + \"命宫\".scriptConverted + String(ziwei.palaces[ziwei.mingGong].stem) + String(ZiweiCore.DZ[ziwei.mingGong]))",
+    "after": "Text([\"日主 \".scriptConverted, bazi.rizhu, \" · \\(ziwei.juName) · \", \"命宫\".scriptConverted, String(ziwei.palaces[ziwei.mingGong].stem), String(ZiweiCore.DZ[ziwei.mingGong])].joined())",
     "count": 1
   }
 ]
