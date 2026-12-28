@@ -409,7 +409,7 @@ struct PosterView: View {
                         .foregroundStyle(pal.main)
                         .padding(.top, 16)
 
-                Text("日主 ".scriptConverted + chart.rizhu + " · 胎元 ".scriptConverted + chart.taiYuan + " · 命宫 ".scriptConverted + chart.mingGong + " · 身宫 ".scriptConverted + chart.shenGong)
+                Text(["日主 ".scriptConverted, chart.rizhu, " · 胎元 ".scriptConverted, chart.taiYuan, " · 命宫 ".scriptConverted, chart.mingGong, " · 身宫 ".scriptConverted, chart.shenGong].joined())
                     .font(.system(size: 12)).foregroundStyle(pal.sub).padding(.top, 8)
 
                 // 宋式菱形中缀发丝线
@@ -955,7 +955,7 @@ Text("终身大运".scriptConverted)
 .font(.system(size: 12.5, weight:.bold, design:.serif))
 .foregroundStyle(pal.accent)
 if !chart.dayunGanZhi.isEmpty {
-Text("起运：".scriptConverted + String(chart.dayunStartYear(0)) + " 年（约 ".scriptConverted + String(chart.dayunStartYear(0) - chart.birthYear) + " 岁）起 ".scriptConverted + chart.dayunGanZhi[0] + "运".scriptConverted)
+Text(["起运：".scriptConverted, String(chart.dayunStartYear(0)), " 年（约 ".scriptConverted, String(chart.dayunStartYear(0) - chart.birthYear), " 岁）起 ".scriptConverted, chart.dayunGanZhi[0], "运".scriptConverted].joined())
 .font(.system(size: 10, design:.serif)).foregroundStyle(pal.sub)
 }
 VStack(alignment:.leading, spacing: 2.5) {
@@ -1585,7 +1585,7 @@ private struct ZiweiCenterCell: View {
             Text(ming.majors.isEmpty ? "命宫无主星（借对宫）".scriptConverted : "命宫主星 ".scriptConverted + stars)
                 .font(.system(size: 12, weight: .semibold, design: .serif)).foregroundStyle(pal.main)
                 .multilineTextAlignment(.center)
-            Text("命宫".scriptConverted + String(ming.stem) + String(ZiweiCore.DZ[ming.branch]) + " · 身宫".scriptConverted + chart.palaces[chart.shenGong].name)
+            Text(["命宫".scriptConverted, String(ming.stem), String(ZiweiCore.DZ[ming.branch]), " · 身宫".scriptConverted, chart.palaces[chart.shenGong].name].joined())
                 .font(.system(size: 10)).foregroundStyle(pal.sub)
             if let d = daxian {
                 Text("现行大限 ".scriptConverted + "\(d.decadal.first ?? 0)–\(d.decadal.last ?? 0) \("岁".scriptConverted) · \(d.name)")
@@ -2053,7 +2053,7 @@ struct HeCanPosterView: View {
                         .foregroundStyle(pal.main)
                         .padding(.top, 16)
 
-                Text("日主 ".scriptConverted + bazi.rizhu + " · \(ziwei.juName) · " + "命宫".scriptConverted + String(ziwei.palaces[ziwei.mingGong].stem) + String(ZiweiCore.DZ[ziwei.mingGong]))
+                Text(["日主 ".scriptConverted, bazi.rizhu, " · \(ziwei.juName) · ", "命宫".scriptConverted, String(ziwei.palaces[ziwei.mingGong].stem), String(ZiweiCore.DZ[ziwei.mingGong])].joined())
                     .font(.system(size: 12)).foregroundStyle(pal.sub).padding(.top, 8)
 
                 HStack(spacing: 8) {
