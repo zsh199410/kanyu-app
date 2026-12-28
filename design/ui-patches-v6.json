@@ -9340,5 +9340,287 @@
     "before": "            if case .success(let url) = r, url.startAccessingSecurityScopedResource(),\n               let data = try? Data(contentsOf: url) {\n                let n = store.importData(data)\n                importNote = n > 0 ? \"已导入 \\(n) 位（同 ID 自动跳过）\" : \"没导入：文件格式不对或全是已有命例\"\n                url.stopAccessingSecurityScopedResource()\n            }",
     "after": "            if case .success(let url) = r, url.startAccessingSecurityScopedResource(),\n               let data = try? Data(contentsOf: url) {\n                let n = store.importData(data)\n                importNote = n > 0 ? \"已导入 \\(n) 位（同 ID 自动跳过）\" : \"没导入：文件格式不对或全是已有命例\"\n                url.stopAccessingSecurityScopedResource()\n            } else {\n                importNote = \"没导入：无法打开所选文件，请重新选择命例 JSON。\"\n            }",
     "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Text((\"版本 \" + appVersion + \"（构建 \" + buildNumber + \"）\").scriptConverted)",
+    "after": "Text(([\"版本 \", appVersion, \"（构建 \", buildNumber, \"）\"].joined()).scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "value: item.id + \" · \" + item.yiLine + \" · \" + item.jiLine",
+    "after": "value: [item.id, \" · \", item.yiLine, \" · \", item.jiLine].joined()",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "rule: \"当前时家盘 · \" + dingju + \" · \" + jigong.name + \" · \" + (angan ? \"布暗干\" : \"不布暗干\") + \" · \" + (solar ? \"真太阳时\" : \"北京时间\")",
+    "after": "rule: [\"当前时家盘 · \", dingju, \" · \", jigong.name, \" · \", (angan ? \"布暗干\" : \"不布暗干\"), \" · \", (solar ? \"真太阳时\" : \"北京时间\")].joined()",
+    "count": 1
+  },
+  {
+    "path": "Sources/ClassicsModule.swift",
+    "before": ".navigationTitle(book.title + \" · \" + chapter.no + \" \" + chapter.title)",
+    "after": ".navigationTitle([book.title, \" · \", chapter.no, \" \", chapter.title].joined())",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "in: item.title + \" \" + item.desc + \" \" + (aliases[item.id] ?? \"\")",
+    "after": "in: [item.title, \" \", item.desc, \" \", (aliases[item.id] ?? \"\")].joined()",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "in: item.title + \" \" + item.desc + \" \" + (ToolHelpContent.entries[item.id] ?? []).joined(separator: \" \")",
+    "after": "in: [item.title, \" \", item.desc, \" \", (ToolHelpContent.entries[item.id] ?? []).joined(separator: \" \")].joined()",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "Button { exportCache = exportURL() }",
+    "after": "Button { if let u = exportURL() { exportCache = u } else { importNote = \"导出失败：无法写入临时文件，请重试。\" } }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "    private func exportURL() -> URL {\n        let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"people-export.json\")\n        try? store.exportData().write(to: url)\n        return url\n    }",
+    "after": "    private func exportURL() -> URL? {\n        let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"people-export.json\")\n        do { try store.exportData().write(to: url, options: .atomic); return url } catch { return nil }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "    @State private var pendingDeleteRecord: PalmRecord? = nil\n    @State private var showDeleteConfirm = false",
+    "after": "    @State private var pendingDeleteRecord: PalmRecord? = nil\n    @State private var showDeleteConfirm = false\n    @State private var exportNote = \"\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "            if store.records.isEmpty {\n                KyEmptyState(icon: \"archivebox\", title: \"还没有记录\", message: \"在手相/面相测量页填上姓名、描准线条后点「保存记录」，描线和测量值会按人存档在这里。\")\n            }",
+    "after": "            if !exportNote.isEmpty {\n                Text(exportNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)\n            }\n            if store.records.isEmpty {\n                KyEmptyState(icon: \"archivebox\", title: \"还没有记录\", message: \"在手相/面相测量页填上姓名、描准线条后点「保存记录」，描线和测量值会按人存档在这里。\")\n            }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    Button {\n                        let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"palm-records-export.json\")\n                        try? store.exportData().write(to: url, options: .atomic)\n                        exportCache = url\n                    }",
+    "after": "                    Button {\n                        let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"palm-records-export.json\")\n                        do { try store.exportData().write(to: url, options: .atomic); exportCache = url; exportNote = \"\" }\n                        catch { exportNote = \"导出失败：无法写入临时文件，请重试。\" }\n                    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "    @State private var pendingDeleteEntry: ForecastEntry? = nil\n    @State private var showDeleteConfirm = false\n    static func writeExport(_ data: Data, _ name: String) -> URL {\n        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)\n        try? data.write(to: url, options: .atomic)\n        return url\n    }",
+    "after": "    @State private var pendingDeleteEntry: ForecastEntry? = nil\n    @State private var showDeleteConfirm = false\n    @State private var exportNote = \"\"\n    static func writeExport(_ data: Data, _ name: String) -> URL? {\n        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)\n        do { try data.write(to: url, options: .atomic); return url } catch { return nil }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "        List {\n            if store.entries.isEmpty {",
+    "after": "        List {\n            if !exportNote.isEmpty {\n                Text(exportNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)\n            }\n            if store.entries.isEmpty {",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "Button { exportCache = Self.writeExport(store.exportData(), \"forecasts-export.json\") }",
+    "after": "Button { if let u = Self.writeExport(store.exportData(), \"forecasts-export.json\") { exportCache = u; exportNote = \"\" } else { exportNote = \"导出失败：无法写入临时文件，请重试。\" } }",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                if let img = renderer.uiImage, let data = img.pngData() {\n                    let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"family-poster.png\")\n                    try? data.write(to: url, options: .atomic)\n                    posterImage = img\n                    posterURL = url\n                }",
+    "after": "                if let img = renderer.uiImage, let data = img.pngData() {\n                    let url = FileManager.default.temporaryDirectory.appendingPathComponent(\"family-poster.png\")\n                    do {\n                        try data.write(to: url, options: .atomic)\n                        posterImage = img\n                        posterURL = url\n                        saveMessage = nil\n                    } catch { saveMessage = \"导出失败：无法写入临时文件，请重试。\" }\n                } else { saveMessage = \"导出失败：海报生成不出来，请重试。\" }",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "            .buttonStyle(KyPrimaryButton())\n            if posterURL != nil, let img = posterImage {",
+    "after": "            .buttonStyle(KyPrimaryButton())\n            if posterURL == nil, let saveMessage {\n                Text(saveMessage.scriptConverted)\n                    .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.cinnabar).multilineTextAlignment(.center)\n                    .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)\n            }\n            if posterURL != nil, let img = posterImage {",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".accessibilityLabel(\"存入人物档案\")",
+    "after": ".accessibilityLabel(\"存入人物档案\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".accessibilityLabel(\"查询起始年份\")",
+    "after": ".accessibilityLabel(\"查询起始年份\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".accessibilityLabel(\"查询结束年份\")",
+    "after": ".accessibilityLabel(\"查询结束年份\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": ".accessibilityLabel(\"年度报告年份\")",
+    "after": ".accessibilityLabel(\"年度报告年份\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": ".accessibilityLabel(\"清除当前选中\")",
+    "after": ".accessibilityLabel(\"清除当前选中\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Toggle(\"闰月整月归下月\", isOn: $ziweiLeapNext)",
+    "after": "Toggle(\"闰月整月归下月\".scriptConverted, isOn: $ziweiLeapNext)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Toggle(\"晚子时作次日\", isOn: $ziweiLateZiNext)",
+    "after": "Toggle(\"晚子时作次日\".scriptConverted, isOn: $ziweiLateZiNext)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Text(\"签名日期\")",
+    "after": "Text(\"签名日期\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".accessibilityLabel(\"个人中心与全局设置\")",
+    "after": ".accessibilityLabel(\"个人中心与全局设置\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".accessibilityLabel(\"切换命主\")",
+    "after": ".accessibilityLabel(\"切换命主\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".accessibilityLabel(\"快速新建档案\")",
+    "after": ".accessibilityLabel(\"快速新建档案\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "Text(\"尚未建立命主档案\")",
+    "after": "Text(\"尚未建立命主档案\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".accessibilityLabel(\"清除搜索\")",
+    "after": ".accessibilityLabel(\"清除搜索\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "Button(\"再测一轮\")",
+    "after": "Button(\"再测一轮\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "Text(\"本轮正确率 \\(percentText(r.accuracy)) · 离线总账基线 194/555（约 35%），本轮得分只计当轮。\")",
+    "after": "Text(\"本轮正确率 \\(percentText(r.accuracy)) · 离线总账基线 194/555（约 35%），本轮得分只计当轮。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "Text(\"其中 \\(r.unanswered) 题未作答，按错计。\")",
+    "after": "Text(\"其中 \\(r.unanswered) 题未作答，按错计。\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "Label(\"先看结论，再展开依据\", systemImage: \"book.closed\")",
+    "after": "Label(\"先看结论，再展开依据\".scriptConverted, systemImage: \"book.closed\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": ".accessibilityLabel(\"清除搜索\")",
+    "after": ".accessibilityLabel(\"清除搜索\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": ".accessibilityLabel(\"朗读\\(allItems[i].title)\")",
+    "after": ".accessibilityLabel(\"朗读\".scriptConverted + allItems[i].title)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "TextField(\"关系（本人/丈夫/儿子/客户…，可空）\", text: $person.relation)",
+    "after": "TextField(\"关系（本人/丈夫/儿子/客户…，可空）\".scriptConverted, text: $person.relation)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "TextField(\"标签（逗号分隔，可搜）\", text: $person.tags)",
+    "after": "TextField(\"标签（逗号分隔，可搜）\".scriptConverted, text: $person.tags)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": ".accessibilityLabel(\"切换档案人物\")",
+    "after": ".accessibilityLabel(\"切换档案人物\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "Stepper(\"目标年份：\\(year)\", value: $year, in: 2024...2100)",
+    "after": "Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "TextField(\"断语原文（写下冻结，不可改）\", text: $text, axis: .vertical)",
+    "after": "TextField(\"断语原文（写下冻结，不可改）\".scriptConverted, text: $text, axis: .vertical)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "TextField(\"姓名（按人归档）\", text: $personName)",
+    "after": "TextField(\"姓名（按人归档）\".scriptConverted, text: $personName)",
+    "count": 2
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "TextField(\"经度\", value: $longitude, format: .number)",
+    "after": "TextField(\"经度\".scriptConverted, value: $longitude, format: .number)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "Text(\"局象原文：\\(c.sourceText)\")",
+    "after": "Text(\"局象原文：\".scriptConverted + c.sourceText)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Label(\"专业择吉 · 对照 2–4 个候选日期\", systemImage: \"calendar.badge.checkmark\")",
+    "after": "Label(\"专业择吉 · 对照 2–4 个候选日期\".scriptConverted, systemImage: \"calendar.badge.checkmark\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "Text(\"尚未建档\")",
+    "after": "Text(\"尚未建档\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "TextField(\"问事（可选）\", text: $question)",
+    "after": "TextField(\"问事（可选）\".scriptConverted, text: $question)",
+    "count": 1
+  },
+  {
+    "path": "Sources/LuckyGuideModule.swift",
+    "before": ".accessibilityLabel(favorites.contains(id) ? \"取消收藏\\(id)\" : \"收藏\\(id)\")",
+    "after": ".accessibilityLabel((favorites.contains(id) ? \"取消收藏\" : \"收藏\").scriptConverted + id.scriptConverted)",
+    "count": 1
   }
 ]
