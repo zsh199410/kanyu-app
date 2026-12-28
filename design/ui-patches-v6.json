@@ -10060,5 +10060,113 @@
     "before": ".disableAutocorrection(true)",
     "after": ".autocorrectionDisabled()",
     "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy-MM-dd\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy年M月d日 HH:mm\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"zh_CN\"); f.dateFormat = \"yyyy年M月d日 HH:mm\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy-MM-dd HH:mm\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd HH:mm\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"HH:mm\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"HH:mm\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy年M月d日\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"zh_CN\"); f.dateFormat = \"yyyy年M月d日\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy-MM-dd\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy-MM-dd HH:mm\"; f.timeZone",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd HH:mm\"; f.timeZone",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "let f = DateFormatter()\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "after": "let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "let f = DateFormatter(); f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "after": "let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "let fmt = DateFormatter()\n        fmt.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "after": "let fmt = DateFormatter()\n        fmt.locale = Locale(identifier: \"en_US_POSIX\")\n        fmt.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "let f = DateFormatter()\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "after": "let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "let f = DateFormatter()\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "after": "let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": ".confirmationDialog(\"清除当前人物的新历史？\".scriptConverted, isPresented: $showClear) {",
+    "after": ".confirmationDialog(\"清除当前人物的新历史？\".scriptConverted, isPresented: $showClear, titleVisibility: .visible) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": ".confirmationDialog(\"删除测量记录？\".scriptConverted, isPresented: $showDeleteConfirm) {",
+    "after": ".confirmationDialog(\"删除测量记录？\".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": ".confirmationDialog(\"删除人物？\".scriptConverted, isPresented: $showDeleteConfirm) {",
+    "after": ".confirmationDialog(\"删除人物？\".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": ".confirmationDialog(\"删除前瞻登记？\".scriptConverted, isPresented: $showDeleteConfirm) {",
+    "after": ".confirmationDialog(\"删除前瞻登记？\".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "ContentUnavailableView(\"请先选择人物档案\".scriptConverted, systemImage: \"person.crop.circle.badge.questionmark\",\n                    description: Text(\"此工具需要出生资料。请先创建或选择人物。\".scriptConverted))",
+    "after": "KyEmptyState(icon: \"person.crop.circle.badge.questionmark\", title: \"请先选择人物档案\",\n                    message: \"此工具需要出生资料。请先创建或选择人物。\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        .onAppear {\n            DataProtection.protectExistingFiles()\n            if !onboardingDone { showingOnboarding = true }\n        }",
+    "after": "        .onAppear {\n            DataProtection.protectExistingFiles()\n            if !onboardingDone { showingOnboarding = true }\n            if TodayNotificationManager.isEnabled {\n                let p = PeopleStore.shared.people.first(where: { $0.relation == \"本人\" }) ?? PeopleStore.shared.people.first\n                TodayNotificationManager.scheduleDaily(person: p)\n            }\n        }",
+    "count": 1
   }
 ]
