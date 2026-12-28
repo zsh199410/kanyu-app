@@ -479,7 +479,7 @@ struct AskView: View {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("本地智能问答".scriptConverted).font(.system(.title2, design: .serif)).bold().foregroundStyle(Ky.ink)
                     Text("本地试点 · 九类原生事实筛选".scriptConverted).font(.subheadline).foregroundStyle(Ky.sub)
-                    Toggle("启用端侧 AI".scriptConverted, isOn: $controller.enabled).tint(Ky.qingdai)
+                    Toggle("启用端侧 AI".scriptConverted, isOn: $controller.enabled).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.enabled)
                     Label(AppleLocalAIProvider().isAvailable ? "Apple Intelligence 可用".scriptConverted : "Apple Intelligence 暂不可用".scriptConverted, systemImage: "cpu")
                         .font(.callout).foregroundStyle(Ky.sub)
                     Picker("端侧模型".scriptConverted, selection: $useQwen) {
@@ -498,12 +498,12 @@ struct AskView: View {
                 Picker("命主".scriptConverted, selection: selection) {
                     Text("请选择人物".scriptConverted).tag(nil as UUID?)
                     ForEach(peopleStore.people) { p in Text(p.name).tag(Optional(p.id)) }
-                }.pickerStyle(.menu).tint(Ky.qingdai)
+                }.pickerStyle(.menu).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.selectedID)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Picker("事实来源".scriptConverted, selection: $input.scope) {
                         ForEach(LocalFactScope.allCases) { scope in Text(scope.rawValue.scriptConverted).tag(scope) }
                     }
-                    .pickerStyle(.menu).tint(Ky.qingdai)
+                    .pickerStyle(.menu).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: input.scope)
                     if input.scope.usesYear {
                         TextField("公历年份（1900–2100）".scriptConverted, text: $input.year).keyboardType(.numberPad)
                             .focused($fieldFocused)
@@ -516,7 +516,7 @@ struct AskView: View {
                             .environment(\.locale, Locale(identifier: "zh_CN"))
                             .datePickerStyle(.compact).tint(Ky.qingdai)
                         if input.scope == .qimen {
-                            Toggle("真太阳时校正".scriptConverted, isOn: $input.qimenCorrectTime).tint(Ky.qingdai)
+                            Toggle("真太阳时校正".scriptConverted, isOn: $input.qimenCorrectTime).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: input.qimenCorrectTime)
                             Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         }
                     }
@@ -571,7 +571,7 @@ struct AskView: View {
                 if let record = controller.result { recordCard(record) }
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Toggle("保存当前人物问答记录".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai)
+                    Toggle("保存当前人物问答记录".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.keepHistory)
                     Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     if controller.hasLegacyHistory {

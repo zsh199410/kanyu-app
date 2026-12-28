@@ -730,7 +730,6 @@ struct BaziResultView: View {
         set { selectedPillarStored = newValue ?? -1 }
     }
     @State private var yunSource: YunSource? = nil  // 下钻大运／流年牵动源（与点柱互斥）
-    @State private var pulse = false  // 呼吸高光相位
 
     var body: some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
@@ -745,7 +744,6 @@ struct BaziResultView: View {
         }
         .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
         .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView.presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
-        .onAppear { pulse = true }
     }
 
     // MARK: - 刑冲合会动态高亮（build-95：点柱／下钻大运流年，牵动柱呼吸高光＋白话提示）
@@ -782,7 +780,7 @@ struct BaziResultView: View {
     }
     private func highlightOpacity(for i: Int) -> Double {
         if selectedPillar == i { return 1 }
-        if highlightedPillars.contains(i) { return pulse ? 0.3 : 0.95 }
+        if highlightedPillars.contains(i) { return 0.95 }
         return 0
     }
     private var relationTitle: String {
@@ -1193,7 +1191,6 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         RoundedRectangle(cornerRadius: 11)
                             .stroke(highlightColor(for: i), lineWidth: 1.6)
                             .opacity(highlightOpacity(for: i))
-                            .animation(nil, value: pulse)
                     )
                     .onTapGesture {
                         tapHaptic()
@@ -1647,7 +1644,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         return VStack(alignment: .leading, spacing: KanyuV6.Metric.calendarStackGap) {
             Text("选定流日".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
             KyChineseDatePicker(date: $flowDate)
-            Stepper("选定流时：\(flowHour):00（\(tp)时）".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit()
+            Stepper("选定流时：\(flowHour):00（\(tp)时）".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit().accessibilityValue("\(flowHour)点 \(tp)时".scriptConverted)
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("流日干支".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)

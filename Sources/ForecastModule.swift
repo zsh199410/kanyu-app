@@ -156,7 +156,7 @@ struct ForecastFormView: View {
         NavigationStack {
             Form {
                 TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled()
-                Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai)
+                Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue("\(year)年")
                 TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6)
                 if personName.trimmingCharacters(in: .whitespaces).isEmpty
                     || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

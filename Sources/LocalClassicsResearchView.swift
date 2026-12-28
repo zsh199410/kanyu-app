@@ -218,6 +218,7 @@ struct LocalClassicsResearchView: View {
                         HStack(spacing: 12) {
                             Toggle("只看收藏".scriptConverted, isOn: $favoritesOnly)
                                 .font(.caption).fixedSize().tint(Ky.qingdai)
+                                .sensoryFeedback(.selection, trigger: favoritesOnly)
                                 .accessibilityIdentifier("classics.favoritesOnly")
                             ShareLink(item: ClassicRetrievalIndex.exportText(
                                 query: submitted, entries: visibleResults,

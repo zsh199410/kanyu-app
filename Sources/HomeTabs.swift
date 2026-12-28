@@ -763,6 +763,7 @@ struct MyView: View {
                     Toggle("每日推送今日运势".scriptConverted, isOn: $notifyEnabled)
                         .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         .tint(Ky.qingdai)
+                        .sensoryFeedback(.selection, trigger: notifyEnabled)
                         .onChange(of: notifyEnabled) { _, newValue in
                             if newValue {
                                 TodayNotificationManager.requestAuthorization { granted in

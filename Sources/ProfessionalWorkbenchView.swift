@@ -336,10 +336,10 @@ private struct ProfessionalNatalView: View {
                 if mode == .ziwei {
                     Picker("地支宫位".scriptConverted, selection: $focus) {
                         ForEach(0..<12, id: \.self) { i in Text((String(ZiweiCore.DZ[i]) + "宫").scriptConverted).tag(i) }
-                    }.onChange(of: focus) { _, _ in facts = []; rules = nil }
+                    }.sensoryFeedback(.selection, trigger: focus).onChange(of: focus) { _, _ in facts = []; rules = nil }
                     Stepper("流年 \(periodYear)".scriptConverted, value: $periodYear, in: 1950...2100).tint(Ky.qingdai).accessibilityValue("\(periodYear)年".scriptConverted)
                         .onChange(of: periodYear) { _, _ in facts = []; rules = nil }
-                    Stepper("农历流月 \(periodMonth)".scriptConverted, value: $periodMonth, in: 1...12).tint(Ky.qingdai)
+                    Stepper("农历流月 \(periodMonth)".scriptConverted, value: $periodMonth, in: 1...12).tint(Ky.qingdai).accessibilityValue("\(periodMonth)月".scriptConverted)
                         .onChange(of: periodMonth) { _, _ in facts = []; rules = nil }
                     Text("流年按原引擎年中定干支；流月使用农历月序，不另推闰月。出生前的年份不生成限运资料。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
@@ -408,7 +408,7 @@ private struct ProfessionalQimenView: View {
                 VStack {
                     Picker("事项取证".scriptConverted, selection: $subject) {
                         ForEach(ProfessionalQimenSubject.allCases) { item in Text(item.rawValue.scriptConverted).tag(item) }
-                    }
+                    }.sensoryFeedback(.selection, trigger: subject)
                     DatePicker("事项时间 A".scriptConverted, selection: $first)
                     DatePicker("事项时间 B".scriptConverted, selection: $second)
                     Button("比较两个时局".scriptConverted) { calculate() }.buttonStyle(KyPrimaryButton())
@@ -495,21 +495,21 @@ private struct ProfessionalSiteView: View {
                     if source == 0 {
                         Picker("手选坐山".scriptConverted, selection: $sit) {
                             ForEach(0..<24, id: \.self) { i in Text(CompassMath.mountains[i]).tag(i) }
-                        }
+                        }.sensoryFeedback(.selection, trigger: sit)
                     } else if source == 1 {
                         NavigationLink("打开实测罗盘并锁定".scriptConverted) { CompassStandaloneView() }.buttonStyle(.bordered)
                     } else {
                         Picker("案件".scriptConverted, selection: $caseID) {
                             Text("请选择".scriptConverted).tag(UUID?.none)
                             ForEach(store.cases) { c in Text(c.surveyCase.name).tag(Optional(c.id)) }
-                        }
+                        }.sensoryFeedback(.selection, trigger: caseID)
                         Text("只读取所选案件最后一条大门外朝内记录，不修改案件。".scriptConverted).font(.caption)
                     }
                     if let o = orientation {
                         Text(o.receipt).font(.caption).foregroundStyle(Ky.sub)
                         Text((["坐向：", o.sit, "山", o.face, "向"].joined()).scriptConverted)
                     }
-                    Stepper("元运 \(period)".scriptConverted, value: $period, in: 1...9).tint(Ky.qingdai)
+                    Stepper("元运 \(period)".scriptConverted, value: $period, in: 1...9).tint(Ky.qingdai).accessibilityValue("\(period)运".scriptConverted)
                     Stepper("流年 \(year)".scriptConverted, value: $year, in: 2000...2050).tint(Ky.qingdai).accessibilityValue("\(year)年".scriptConverted)
                     Button("生成四层飞星及八宅".scriptConverted) { calculate() }.buttonStyle(KyPrimaryButton())
                 }.kyCard()
@@ -582,13 +582,13 @@ struct ProfessionalDateComparisonView: View {
                     Text("命主、日期或口径改变，请返回择吉重新筛选。".scriptConverted).foregroundStyle(Ky.cinnabar)
                 } else {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                        Toggle("仅周末".scriptConverted, isOn: $weekend).tint(Ky.qingdai)
-                        Toggle("仅原生专属标记".scriptConverted, isOn: $special).tint(Ky.qingdai).disabled(context.person == nil)
-                        Toggle("排除同时列入忌的主事项".scriptConverted, isOn: $avoidJi).tint(Ky.qingdai)
+                        Toggle("仅周末".scriptConverted, isOn: $weekend).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: weekend)
+                        Toggle("仅原生专属标记".scriptConverted, isOn: $special).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: special).disabled(context.person == nil)
+                        Toggle("排除同时列入忌的主事项".scriptConverted, isOn: $avoidJi).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: avoidJi)
                         Picker("兼办事项（同日宜且不忌）".scriptConverted, selection: $secondary) {
                             Text("不限".scriptConverted).tag("")
                             ForEach(["嫁娶","纳采","开市","入宅","移徙","安葬","动土","出行","祈福","修造","立券","交易"].filter { $0 != context.snapshot.event }, id: \.self) { Text($0.scriptConverted).tag($0) }
-                        }
+                        }.sensoryFeedback(.selection, trigger: secondary)
                         Text("符合条件 \(filtered.count) / 原候选 \(context.snapshot.candidates.count)".scriptConverted).font(.caption)
                     }.kyCard()
                     ForEach(filtered, id: \.id) { candidate in
@@ -597,12 +597,12 @@ struct ProfessionalDateComparisonView: View {
                             else if ids.count < 4 { ids.append(candidate.id) }
                         } label: {
                             HStack {
-                                Image(systemName: ids.contains(candidate.id) ? "checkmark.circle.fill" : "circle")
+                                Image(systemName: ids.contains(candidate.id) ? "checkmark.circle.fill" : "circle").foregroundStyle(ids.contains(candidate.id) ? Ky.qingdai : Ky.sub).accessibilityHidden(true)
                                 Text(candidate.id)
                                 Spacer()
                                 if candidate.nativeSpecial { Text("原生专属标记".scriptConverted).font(.caption) }
                             }.frame(minHeight: 44)
-                        }.buttonStyle(KyPressButtonStyle()).disabled(ids.count == 4 && !ids.contains(candidate.id)).kyCard()
+                        }.buttonStyle(KyPressButtonStyle()).disabled(ids.count == 4 && !ids.contains(candidate.id)).accessibilityAddTraits(ids.contains(candidate.id) ? .isSelected : []).kyCard()
                     }
                     if Set(ids).isSubset(of: Set(filtered.map(\.id))),
                        let selected = try? DateEvidence.compare(context.snapshot, ids: ids,

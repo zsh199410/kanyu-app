@@ -269,7 +269,7 @@ struct EvidenceReportArchiveView: View {
                         ForEach(SortMode.allCases, id: \.self) { mode in
                             Text(mode.rawValue.scriptConverted).tag(mode)
                         }
-                    }.pickerStyle(.segmented).tint(Ky.qingdai)
+                    }.pickerStyle(.segmented).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: sortMode)
                         .accessibilityIdentifier("archive.sort")
                         .accessibilityHint("只改变列表展示顺序，不改报告文件".scriptConverted)
                 }
