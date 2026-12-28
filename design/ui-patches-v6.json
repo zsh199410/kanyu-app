@@ -9622,5 +9622,197 @@
     "before": ".accessibilityLabel(favorites.contains(id) ? \"取消收藏\\(id)\" : \"收藏\\(id)\")",
     "after": ".accessibilityLabel((favorites.contains(id) ? \"取消收藏\" : \"收藏\").scriptConverted + id.scriptConverted)",
     "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": ".opacity(0.28)",
+    "after": ".opacity(KanyuV6.Metric.cardStrokeOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": ".opacity(0.28)",
+    "after": ".opacity(KanyuV6.Metric.cardStrokeOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": ".opacity(0.28)",
+    "after": ".opacity(KanyuV6.Metric.cardStrokeOpacity)",
+    "count": 2
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": ".opacity(0.28)",
+    "after": ".opacity(KanyuV6.Metric.cardStrokeOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": ".opacity(0.28)",
+    "after": ".opacity(KanyuV6.Metric.cardStrokeOpacity)",
+    "count": 3
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": ".opacity(0.28)",
+    "after": ".opacity(KanyuV6.Metric.cardStrokeOpacity)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "cornerRadius: 10",
+    "after": "cornerRadius: KanyuV6.Metric.compactRadius",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "cornerRadius: 10",
+    "after": "cornerRadius: KanyuV6.Metric.compactRadius",
+    "count": 4
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "cornerRadius: 10",
+    "after": "cornerRadius: KanyuV6.Metric.compactRadius",
+    "count": 16
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "cornerRadius: 10",
+    "after": "cornerRadius: KanyuV6.Metric.compactRadius",
+    "count": 4
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 11
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": ".lineSpacing(3)",
+    "after": ".lineSpacing(KanyuV6.Typography.calloutLineSpacing)",
+    "count": 4
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "Text(\"\\(info.yearShengXiao)年 · 农历\\(info.monthInChinese)月\\(info.dayInChinese)\")",
+    "after": "Text(\"\\(info.yearShengXiao)年 · \" + \"农历\".scriptConverted + \"\\(info.monthInChinese)月\\(info.dayInChinese)\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": ".accessibilityLabel(\"\\(safeYear)年\\(safeMonth)月\\(d)日\\(lTxt.isEmpty ? \"\" : \"，农历\\(lTxt)\")\\(isToday ? \"，今天\" : \"\")\")",
+    "after": ".accessibilityLabel(\"\\(safeYear)年\\(safeMonth)月\\(d)日\" + (lTxt.isEmpty ? \"\" : \"，农历\".scriptConverted + lTxt) + (isToday ? \"，今天\" : \"\"))",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "Text(\"当前：\\(sel.0)年\\(sel.1)月\\(sel.2)日\")",
+    "after": "Text(\"当前：\".scriptConverted + \"\\(sel.0)年\\(sel.1)月\\(sel.2)日\")",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "Text(\"你的答案：\\(yourText(item))　正确答案：\\(item.correct_answers.joined(separator: \"、\"))\")",
+    "after": "Text(\"你的答案：\".scriptConverted + yourText(item) + \"　正确答案：\".scriptConverted + item.correct_answers.joined(separator: \"、\"))",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": ".accessibilityHint(\"打开宫位详情\")",
+    "after": ".accessibilityHint(\"打开宫位详情\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": ".accessibilityLabel(\"农历流月\")",
+    "after": ".accessibilityLabel(\"农历流月\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": ".accessibilityLabel(\"朗读\".scriptConverted + allItems[i].title)",
+    "after": ".accessibilityLabel(\"朗读\".scriptConverted + allItems[i].title.scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "Image(systemName: \"photo\").font(.system(size: 30)).foregroundStyle(sub)",
+    "after": "Image(systemName: \"photo\").font(.system(size: 30)).foregroundStyle(sub).accessibilityHidden(true)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "            let f = \"\\(rec.id.uuidString).jpg\"\n            try? jpg.write(to: dir.appendingPathComponent(f))\n            rec.photoFile = f",
+    "after": "            let f = \"\\(rec.id.uuidString).jpg\"\n            do {\n                try jpg.write(to: dir.appendingPathComponent(f))\n                rec.photoFile = f\n            } catch {\n                AppErrorCenter.shared.report(\"手相照片保存失败，测量记录已保存但未附照片：请重试拍摄。\")\n            }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Picker(\"年柱\".scriptConverted, selection: $yearGZ) {\n                            ForEach(Self.jiazi60, id: \\.self) { gz in Text(gz).tag(gz) }\n                        }.pickerStyle(.menu).tint(Ky.qingdai)",
+    "after": "Picker(\"年柱\".scriptConverted, selection: $yearGZ) {\n                            ForEach(Self.jiazi60, id: \\.self) { gz in Text(gz).tag(gz) }\n                        }.pickerStyle(.menu).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: yearGZ)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Picker(\"日柱\".scriptConverted, selection: $dayGZ) {\n                            ForEach(Self.jiazi60, id: \\.self) { gz in Text(gz).tag(gz) }\n                        }.pickerStyle(.menu).tint(Ky.qingdai)",
+    "after": "Picker(\"日柱\".scriptConverted, selection: $dayGZ) {\n                            ForEach(Self.jiazi60, id: \\.self) { gz in Text(gz).tag(gz) }\n                        }.pickerStyle(.menu).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: dayGZ)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                        }\n                        Text(\"寄宫：中宫寄宫口径",
+    "after": "                        }\n                        .sensoryFeedback(.selection, trigger: jigong)\n                        Text(\"寄宫：中宫寄宫口径",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "Toggle(\"布暗干（值使门起）\".scriptConverted, isOn: $angan).tint(Ky.qingdai)",
+    "after": "Toggle(\"布暗干（值使门起）\".scriptConverted, isOn: $angan).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: angan)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "Toggle(\"真太阳时校正\".scriptConverted, isOn: $solar).tint(Ky.qingdai)",
+    "after": "Toggle(\"真太阳时校正\".scriptConverted, isOn: $solar).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: solar)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "Toggle(\"显示日家盘\".scriptConverted, isOn: $showRijia).tint(Ky.qingdai)",
+    "after": "Toggle(\"显示日家盘\".scriptConverted, isOn: $showRijia).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: showRijia)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Toggle(\"闰月整月归下月\".scriptConverted, isOn: $ziweiLeapNext)\n                        .tint(Ky.qingdai)",
+    "after": "Toggle(\"闰月整月归下月\".scriptConverted, isOn: $ziweiLeapNext)\n                        .tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: ziweiLeapNext)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "Toggle(\"晚子时作次日\".scriptConverted, isOn: $ziweiLateZiNext)\n                        .tint(Ky.qingdai)",
+    "after": "Toggle(\"晚子时作次日\".scriptConverted, isOn: $ziweiLateZiNext)\n                        .tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: ziweiLateZiNext)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "Toggle(\"将新版本地 AI 问答加入本地 ZIP\".scriptConverted, isOn: $includeLocalAIHistory).tint(Ky.qingdai)",
+    "after": "Toggle(\"将新版本地 AI 问答加入本地 ZIP\".scriptConverted, isOn: $includeLocalAIHistory).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: includeLocalAIHistory)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "                    .pickerStyle(.menu).tint(Ky.qingdai)\n                    .onChange(of: style)",
+    "after": "                    .pickerStyle(.menu).tint(Ky.qingdai)\n                    .sensoryFeedback(.selection, trigger: style)\n                    .onChange(of: style)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "                .pickerStyle(.menu).tint(Ky.qingdai)\n                .onChange(of: style)",
+    "after": "                .pickerStyle(.menu).tint(Ky.qingdai)\n                .sensoryFeedback(.selection, trigger: style)\n                .onChange(of: style)",
+    "count": 1
   }
 ]
