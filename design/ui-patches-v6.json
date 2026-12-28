@@ -9898,5 +9898,89 @@
     "before": "}.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.isEmpty || text.isEmpty)",
     "after": "}.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.trimmingCharacters(in: .whitespaces).isEmpty || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)",
     "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "    @State private var pulse = false  // 呼吸高光相位\n",
+    "after": "",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .onAppear { pulse = true }\n",
+    "after": "",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        if highlightedPillars.contains(i) { return pulse ? 0.3 : 0.95 }",
+    "after": "        if highlightedPillars.contains(i) { return 0.95 }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                            .opacity(highlightOpacity(for: i))\n                            .animation(nil, value: pulse)\n",
+    "after": "                            .opacity(highlightOpacity(for: i))\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Stepper(\"选定流时：\\(flowHour):00（\\(tp)时）\".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit()",
+    "after": "Stepper(\"选定流时：\\(flowHour):00（\\(tp)时）\".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit().accessibilityValue(\"\\(flowHour)点 \\(tp)时\".scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Toggle(\"启用端侧 AI\".scriptConverted, isOn: $controller.enabled).tint(Ky.qingdai)",
+    "after": "Toggle(\"启用端侧 AI\".scriptConverted, isOn: $controller.enabled).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.enabled)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                }.pickerStyle(.menu).tint(Ky.qingdai)\n                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {",
+    "after": "                }.pickerStyle(.menu).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.selectedID)\n                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                    .pickerStyle(.menu).tint(Ky.qingdai)\n                    if input.scope.usesYear {",
+    "after": "                    .pickerStyle(.menu).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: input.scope)\n                    if input.scope.usesYear {",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Toggle(\"真太阳时校正\".scriptConverted, isOn: $input.qimenCorrectTime).tint(Ky.qingdai)",
+    "after": "Toggle(\"真太阳时校正\".scriptConverted, isOn: $input.qimenCorrectTime).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: input.qimenCorrectTime)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "Toggle(\"保存当前人物问答记录\".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai)",
+    "after": "Toggle(\"保存当前人物问答记录\".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.keepHistory)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                    Toggle(\"每日推送今日运势\".scriptConverted, isOn: $notifyEnabled)\n                        .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                        .tint(Ky.qingdai)",
+    "after": "                    Toggle(\"每日推送今日运势\".scriptConverted, isOn: $notifyEnabled)\n                        .font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)\n                        .tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: notifyEnabled)",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "        }.pickerStyle(.menu).tint(Ky.qingdai)\n    }",
+    "after": "        }.pickerStyle(.menu).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: selection.wrappedValue)\n    }",
+    "count": 2
+  },
+  {
+    "path": "Sources/SynastryModule.swift",
+    "before": "        }.pickerStyle(.menu).tint(Ky.qingdai)\n    }",
+    "after": "        }.pickerStyle(.menu).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: selection.wrappedValue)\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai)",
+    "after": "Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue(\"\\(year)年\")",
+    "count": 1
   }
 ]
