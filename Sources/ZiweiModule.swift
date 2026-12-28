@@ -258,7 +258,7 @@ struct ZiweiHomeView: View {
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.gold.opacity(KanyuV6.Metric.tintFillOpacity))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
+                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline))
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text("紫微命盘海报导出".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text("方盘缩印 · 命宫主星 · 生年四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -546,7 +546,7 @@ struct ZiweiBoardView: View {
                     showPalaceSheet = true
                 }
                 .accessibilityAddTraits(.isButton)
-                .accessibilityHint("打开宫位详情")
+                .accessibilityHint("打开宫位详情".scriptConverted)
             }
         }
     }
@@ -1196,7 +1196,7 @@ struct ZiweiYearView: View {
                     Text("流月四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text((mMuts.map { "\($0.star)\($0.kind)" }.joined(separator: " ")).scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
-                Stepper("", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel("农历流月").accessibilityValue("\(lmonth)月")
+                Stepper("", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel("农历流月".scriptConverted).accessibilityValue("\(lmonth)月")
             }
             Text("读法：流年命宫定当年舞台，流年四化定引动方向，小限看自身感受；与大限宫位叠看。".scriptConverted)
                 .font(.caption2).foregroundStyle(Ky.sub)

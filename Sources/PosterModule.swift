@@ -444,10 +444,10 @@ struct PosterView: View {
                         .frame(width: 82, height: 144)
                         .background(pal.card)
                         .overlay(
-                            RoundedRectangle(cornerRadius: 10)
+                            RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius)
                                 .stroke(i == 2 ? pal.accentHi.opacity(0.65) : pal.cardStroke, lineWidth: i == 2 ? 1.2 : 0.8)
                         )
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
                     }
                 }
 
@@ -492,14 +492,14 @@ struct PosterView: View {
                     if !yunLine.isEmpty {
                         Text(yunLine)
                             .font(.system(size: 11.5)).foregroundStyle(pal.sub)
-                            .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(16)
                 .frame(width: 444, alignment: .leading)
                 .background(pal.card)
-                .overlay(RoundedRectangle(cornerRadius: 10).stroke(pal.cardStroke, lineWidth: 0.8))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(pal.cardStroke, lineWidth: 0.8))
+                .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
                 .padding(.top, 20)
 
                 // 前六步大运时间轴
@@ -546,14 +546,14 @@ struct PosterView: View {
                         if !gejuLine.isEmpty {
                             Text(gejuLine)
                                 .font(.system(size: 11)).foregroundStyle(pal.main)
-                                .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                                .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                         Text("神煞：".scriptConverted + shenShaFullLine)
                             .font(.system(size: 11, design: .serif)).foregroundStyle(pal.main)
-                            .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         Text("五行气运：".scriptConverted + qiYunLine)
                             .font(.system(size: 11, design: .serif)).foregroundStyle(pal.sub)
-                            .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         Text("分类详批（\(detailDimensions.count) 项）".scriptConverted)
                             .font(.system(size: 12.5, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                             .padding(.top, 4)
@@ -580,7 +580,7 @@ struct PosterView: View {
                         if let yun = items.first(where: { $0.title == "岁运要点" })?.conclusion, !yun.isEmpty {
                             Text(yun)
                                 .font(.system(size: 11)).foregroundStyle(pal.sub)
-                                .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                                .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .frame(width: 444, alignment: .leading)
@@ -1386,6 +1386,7 @@ struct PosterSheetView: View {
                     }
                 }
                 .pickerStyle(.menu).tint(Ky.qingdai)
+                .sensoryFeedback(.selection, trigger: style)
                 .onChange(of: style) { _, _ in
                     fileURL = nil; previewImage = nil; saveMessage = nil
                 }
@@ -1630,8 +1631,8 @@ struct ZiweiPosterView: View {
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(pal.card, in: RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(pal.cardStroke, lineWidth: 0.7))
+                .background(pal.card, in: RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).strokeBorder(pal.cardStroke, lineWidth: 0.7))
             }
         }
         .frame(width: 444, alignment: .leading)
@@ -1748,8 +1749,8 @@ struct ZiweiPosterView: View {
                     .padding(14)
                     .frame(width: 444, alignment: .leading)
                     .background(pal.card)
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(pal.cardStroke, lineWidth: 0.8))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(pal.cardStroke, lineWidth: 0.8))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
                     .padding(.top, 16)
                 }
 
@@ -1781,7 +1782,7 @@ struct ZiweiPosterView: View {
                         .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                     Text(sanFangLine)
                         .font(.system(size: 11)).foregroundStyle(pal.main)
-                        .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                        .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(width: 444, alignment: .leading)
                 .padding(.top, 12)
@@ -1793,7 +1794,7 @@ struct ZiweiPosterView: View {
                             .font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         Text(daXianHuaLine)
                             .font(.system(size: 11)).foregroundStyle(pal.main)
-                            .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(width: 444, alignment: .leading)
                     .padding(.top, 10)
@@ -2025,8 +2026,8 @@ struct HeCanPosterView: View {
         .padding(16)
         .frame(width: 444, alignment: .leading)
         .background(pal.card)
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(pal.cardStroke, lineWidth: 0.8))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(pal.cardStroke, lineWidth: 0.8))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
     }
 
     var body: some View {
@@ -2082,10 +2083,10 @@ struct HeCanPosterView: View {
                         .frame(width: 82, height: 108)
                         .background(pal.card)
                         .overlay(
-                            RoundedRectangle(cornerRadius: 10)
+                            RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius)
                                 .stroke(i == 2 ? pal.accentHi.opacity(0.65) : pal.cardStroke, lineWidth: i == 2 ? 1.2 : 0.8)
                         )
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
                     }
                 }
 
@@ -2094,31 +2095,31 @@ struct HeCanPosterView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("八字总断".scriptConverted).font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         if !headline.isEmpty {
-                            Text(headline).font(.system(size: 11.5)).foregroundStyle(pal.main).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            Text(headline).font(.system(size: 11.5)).foregroundStyle(pal.main).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                         if !gejuLine.isEmpty {
-                            Text(gejuLine).font(.system(size: 11)).foregroundStyle(pal.accent).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            Text(gejuLine).font(.system(size: 11)).foregroundStyle(pal.accent).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .padding(12)
                     .frame(width: 444, alignment: .leading)
                     .background(pal.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(pal.cardStroke, lineWidth: 0.8))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(pal.cardStroke, lineWidth: 0.8))
                     VStack(alignment: .leading, spacing: 4) {
                         Text("紫微方盘 · ".scriptConverted + mingStars).font(.system(size: 12, weight: .bold, design: .serif)).foregroundStyle(pal.accent)
                         if let mc = mingCard {
-                            Text(mc.conclusion).font(.system(size: 11.5)).foregroundStyle(pal.main).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            Text(mc.conclusion).font(.system(size: 11.5)).foregroundStyle(pal.main).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                         if !huaLine.isEmpty {
-                            Text(huaLine).font(.system(size: 11)).foregroundStyle(pal.accent).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            Text(huaLine).font(.system(size: 11)).foregroundStyle(pal.accent).lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .padding(12)
                     .frame(width: 444, alignment: .leading)
                     .background(pal.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(pal.cardStroke, lineWidth: 0.8))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(pal.cardStroke, lineWidth: 0.8))
                 }
                 .padding(.top, 12)
 

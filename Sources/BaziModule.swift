@@ -508,7 +508,7 @@ struct BaziHomeView: View {
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile)
                                 .background(Ky.gold.opacity(KanyuV6.Metric.tintFillOpacity))
                                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
+                                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.gold.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline))
                             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                                 Text("合参海报导出".scriptConverted).font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                                 Text("八字总断 · 紫微命宫 · 手相要点 一页合参".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -816,7 +816,7 @@ struct BaziResultView: View {
                 .padding(KanyuV6.Metric.rowGap)
                 .background(Ky.qingdai.opacity(0.07))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
+                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).stroke(Ky.qingdai.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline))
             } else if selectedPillar != nil || yunSource != nil {
                 Text("本柱与他柱暂无五合、六合、三合、冲、刑、穿牵动。".scriptConverted)
                     .font(.caption).foregroundStyle(Ky.sub)
@@ -1814,6 +1814,7 @@ struct GanZhiLookupView: View {
                         Picker("年柱".scriptConverted, selection: $yearGZ) {
                             ForEach(Self.jiazi60, id: \.self) { gz in Text(gz).tag(gz) }
                         }.pickerStyle(.menu).tint(Ky.qingdai)
+                        .sensoryFeedback(.selection, trigger: yearGZ)
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
@@ -1842,6 +1843,7 @@ struct GanZhiLookupView: View {
                         Picker("日柱".scriptConverted, selection: $dayGZ) {
                             ForEach(Self.jiazi60, id: \.self) { gz in Text(gz).tag(gz) }
                         }.pickerStyle(.menu).tint(Ky.qingdai)
+                        .sensoryFeedback(.selection, trigger: dayGZ)
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
@@ -1956,6 +1958,6 @@ struct GanZhiLookupView: View {
         }
         .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.spaceS)
         .background(Ky.elevated)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius, style: .continuous))
     }
 }

@@ -305,7 +305,7 @@ struct ReportCenterView: View {
                 .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
-                    .strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                    .strokeBorder(Ky.qingdai.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text(title)
@@ -333,7 +333,7 @@ struct ReportCenterView: View {
                 .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
-                    .strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                    .strokeBorder(Ky.qingdai.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 HStack(spacing: KanyuV6.Metric.spaceS) {
@@ -345,7 +345,7 @@ struct ReportCenterView: View {
                             .padding(.horizontal, KanyuV6.Metric.badgePaddingH).padding(.vertical, KanyuV6.Metric.badgePaddingV)
                             .background(Ky.qingdai.opacity(KanyuV6.Metric.tintFillOpacity))
                             .clipShape(Capsule())
-                            .overlay(Capsule().strokeBorder(Ky.qingdai.opacity(0.28), lineWidth: KanyuV6.Metric.hairline))
+                            .overlay(Capsule().strokeBorder(Ky.qingdai.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline))
                     }
                 }
                 if let hash = e.hashShort {

@@ -23,7 +23,7 @@ struct ProfessionalNavigationCard: View {
                 .overlay(RoundedRectangle(
                                 cornerRadius: KanyuV6.Metric.innerRadius,
                                 style: .continuous)
-                            .strokeBorder(Ky.qingdai.opacity(0.28),
+                            .strokeBorder(Ky.qingdai.opacity(KanyuV6.Metric.cardStrokeOpacity),
                                           lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false))
                 .accessibilityHidden(true)
@@ -32,7 +32,7 @@ struct ProfessionalNavigationCard: View {
                     .foregroundStyle(Ky.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(subtitle.scriptConverted).font(KanyuV6.Typography.rowDetail)
-                    .foregroundStyle(Ky.sub).lineSpacing(3)
+                    .foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

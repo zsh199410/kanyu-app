@@ -1200,12 +1200,15 @@ struct QimenHomeView: View {
                                 Text(j.name.scriptConverted).tag(j)
                             }
                         }
+                        .sensoryFeedback(.selection, trigger: jigong)
                         Text("寄宫：中宫寄宫口径，默认恒寄坤二；也可改恒寄艮八或阴阳分寄。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         Toggle("布暗干（值使门起）".scriptConverted, isOn: $angan).tint(Ky.qingdai)
+                        .sensoryFeedback(.selection, trigger: angan)
                         Text("暗干：值使门起暗干，开则布暗干，关则不布。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         Toggle("真太阳时校正".scriptConverted, isOn: $solar).tint(Ky.qingdai)
+                        .sensoryFeedback(.selection, trigger: solar)
                         Text("真太阳时：开则按经度校正起局时间，关则直接用北京时间。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         HStack {
@@ -1220,6 +1223,7 @@ struct QimenHomeView: View {
                         Text("时间换算三档：北京时间是东八区标准时；地方平太阳时按经度换算（经度每差 1°，时间差 4 分钟）；真太阳时＝地方平太阳时＋均时差。本页只提供两档：开关关时用北京时间，开时按经度校正为真太阳时。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         Toggle("显示日家盘".scriptConverted, isOn: $showRijia).tint(Ky.qingdai)
+                        .sensoryFeedback(.selection, trigger: showRijia)
                         Text("日家盘：另起当日的日家奇门盘，与时家盘并列参考。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                         Text("定局法、寄宫、暗干、真太阳时切换即重起局；口径见局象卡收据行。".scriptConverted)
@@ -1518,8 +1522,8 @@ struct QimenHomeView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(KanyuV6.Metric.spaceS)
             .background(isFu ? Ky.gold.opacity(0.14) : (isShi ? Ky.cinnabar.opacity(0.08) : Ky.card))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(isFu ? Ky.gold : (isShi ? Ky.cinnabar : Ky.line.opacity(0.7)), lineWidth: isFu || isShi ? 1.4 : 0.7))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(isFu ? Ky.gold : (isShi ? Ky.cinnabar : Ky.line.opacity(0.7)), lineWidth: isFu || isShi ? 1.4 : 0.7))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
             .accessibilityLabel(a11y)
         )
     }
@@ -1604,8 +1608,8 @@ struct QimenHomeView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(KanyuV6.Metric.spaceS)
             .background(Ky.card)
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Ky.line.opacity(0.7), lineWidth: KanyuV6.Metric.hairline))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(Ky.line.opacity(0.7), lineWidth: KanyuV6.Metric.hairline))
+            .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
         )
     }
 

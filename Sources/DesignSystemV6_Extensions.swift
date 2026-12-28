@@ -605,7 +605,7 @@ struct KySettingsRow: View {
                 .background(tint.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
-                            .strokeBorder(tint.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                            .strokeBorder(tint.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false))
 
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {

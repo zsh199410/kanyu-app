@@ -902,8 +902,12 @@ final class PalmRecordStore: ObservableObject {
         var rec = r
         if let img = image, let jpg = img.jpegData(compressionQuality: 0.85) {
             let f = "\(rec.id.uuidString).jpg"
-            try? jpg.write(to: dir.appendingPathComponent(f))
-            rec.photoFile = f
+            do {
+                try jpg.write(to: dir.appendingPathComponent(f))
+                rec.photoFile = f
+            } catch {
+                AppErrorCenter.shared.report("手相照片保存失败，测量记录已保存但未附照片：请重试拍摄。")
+            }
         }
         records.insert(rec, at: 0); save()
     }
@@ -1104,21 +1108,21 @@ struct PalmPosterView: View {
                     }
                     .frame(width: 444, height: 300)
                     .background(cardBg)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(cin.opacity(0.35), lineWidth: KanyuV6.Metric.hairline))
+                    .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).stroke(cin.opacity(0.35), lineWidth: KanyuV6.Metric.hairline))
                 } else {
                     VStack(spacing: 10) {
-                        Image(systemName: "photo").font(.system(size: 30)).foregroundStyle(sub)
+                        Image(systemName: "photo").font(.system(size: 30)).foregroundStyle(sub).accessibilityHidden(true)
                         Text("未附原始照片".scriptConverted)
                             .font(.system(size: 13, weight: .semibold)).foregroundStyle(ink)
                         Text("本页展示已保存的测量摘要与解读，未包含原始照片。".scriptConverted)
                             .font(.system(size: 11.5)).foregroundStyle(sub)
-                            .multilineTextAlignment(.center).lineSpacing(3)
+                            .multilineTextAlignment(.center).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(18).frame(width: 444)
-                    .background(cardBg, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(cin.opacity(0.35), lineWidth: KanyuV6.Metric.hairline))
+                    .background(cardBg, in: RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius))
+                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius).strokeBorder(cin.opacity(0.35), lineWidth: KanyuV6.Metric.hairline))
                 }
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("测量数据".scriptConverted)
@@ -1136,16 +1140,16 @@ struct PalmPosterView: View {
                         ForEach(lineCards, id: \.self) { t in
                             Text(t.scriptConverted)
                                 .font(.system(size: 11.5)).foregroundStyle(ink)
-                                .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                                .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                         }
                     } else {
                         Text("三停比例为几何事实：上停看早年根基，中停看中年事业，下停看晚年归宿；判读按相书通说、娱乐参考，不套成人断语于儿童。".scriptConverted)
                             .font(.system(size: 11.5)).foregroundStyle(ink)
-                            .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                     }
                     Text("气色与相法古籍综合断语：相法以形定神、以神定气，掌纹观走势、面相观气色，皆为传统相法参考，不作定论、不落病名灾祸。".scriptConverted)
                         .font(.system(size: 11.5)).foregroundStyle(sub)
-                        .lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                        .lineSpacing(KanyuV6.Typography.calloutLineSpacing).fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(width: 444, alignment: .leading)
                 .padding(.top, KanyuV6.Metric.spaceM)

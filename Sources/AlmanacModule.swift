@@ -151,7 +151,7 @@ struct AlmanacView: View {
                     HStack(alignment: .firstTextBaseline, spacing: KanyuV6.Metric.rowGap) {
                         Text(info.dayInGanZhi + "日")
                             .font(.system(.largeTitle, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
-                        Text("\(info.yearShengXiao)年 · 农历\(info.monthInChinese)月\(info.dayInChinese)")
+                        Text("\(info.yearShengXiao)年 · " + "农历".scriptConverted + "\(info.monthInChinese)月\(info.dayInChinese)")
                             .font(.callout).foregroundStyle(Ky.sub)
                         Spacer()
                         KyBadge(text: "\(info.zhiXing)日", color: Ky.qingdai, filled: true)
@@ -358,7 +358,7 @@ struct AlmanacCalendarCard: View {
                         .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         .contentShape(Rectangle())
                     }.buttonStyle(.plain)
-                    .accessibilityLabel("\(safeYear)年\(safeMonth)月\(d)日\(lTxt.isEmpty ? "" : "，农历\(lTxt)")\(isToday ? "，今天" : "")")
+                    .accessibilityLabel("\(safeYear)年\(safeMonth)月\(d)日" + (lTxt.isEmpty ? "" : "，农历".scriptConverted + lTxt) + (isToday ? "，今天" : ""))
                     .accessibilityAddTraits(isSel ? .isSelected : [])
                 }
             }
@@ -366,7 +366,7 @@ struct AlmanacCalendarCard: View {
                 Button("‹ 前一天".scriptConverted) { stepDay(-1) }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                     .frame(minHeight: KanyuV6.Metric.minimumHitTarget).contentShape(Rectangle())
                 Spacer()
-                Text("当前：\(sel.0)年\(sel.1)月\(sel.2)日")
+                Text("当前：".scriptConverted + "\(sel.0)年\(sel.1)月\(sel.2)日")
                     .font(KyV2.tabular(12)).foregroundStyle(Ky.sub)
                 Spacer()
                 Button("后一天 ›".scriptConverted) { stepDay(1) }.font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)

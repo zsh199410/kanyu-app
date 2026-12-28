@@ -550,7 +550,7 @@ struct AllToolsView: View {
                 .background(item.color.opacity(KanyuV6.Metric.tintFillOpacity))
                 .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
-                            .strokeBorder(item.color.opacity(0.28), lineWidth: KanyuV6.Metric.hairline)
+                            .strokeBorder(item.color.opacity(KanyuV6.Metric.cardStrokeOpacity), lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false))
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text(item.title.scriptConverted)

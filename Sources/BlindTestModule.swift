@@ -420,7 +420,7 @@ struct BlindTestView: View {
                     Text("命主：\(item.person_name) · \(String(item.year)) 年")
                         .font(.caption)
                         .foregroundStyle(Ky.sub)
-                    Text("你的答案：\(yourText(item))　正确答案：\(item.correct_answers.joined(separator: "、"))")
+                    Text("你的答案：".scriptConverted + yourText(item) + "　正确答案：".scriptConverted + item.correct_answers.joined(separator: "、"))
                         .font(.callout)
                         .foregroundStyle(Ky.ink)
                     if item.note.isEmpty == false {

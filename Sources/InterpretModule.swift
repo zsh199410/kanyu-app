@@ -996,7 +996,7 @@ struct InterpretView: View {
                                             .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel("朗读".scriptConverted + allItems[i].title)
+                                    .accessibilityLabel("朗读".scriptConverted + allItems[i].title.scriptConverted)
                                     Button {
                                         locate(target)
                                     } label: {

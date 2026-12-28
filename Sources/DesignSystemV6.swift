@@ -190,6 +190,11 @@ enum KanyuV6 {
         static let tintFillOpacity: Double = 0.13
         static let minimumScaleFactor: CGFloat = 0.85
         static let glossaryTermWidth: CGFloat = 52
+        // 705 UI: milestone audit residuals named once — tinted
+        // hairline card strokes were bare 0.28 in ten places,
+        // compact tile/poster-cell radius bare 10 in twenty-five.
+        static let cardStrokeOpacity: Double = 0.28
+        static let compactRadius: CGFloat = 10
         // 696 UI: dark-surface and motion residuals named once —
         // card paper sheen / contact shadow and secondary-button
         // shadow were bare light/dark opacity pairs, primary

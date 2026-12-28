@@ -165,7 +165,7 @@ struct ProfessionalWorkbenchView: View {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 Text("五大专业工作台".scriptConverted).font(KanyuV6.Typography.pageTitle)
                 Text("独立证据模块与原生排盘联动，保留原算法、计算口径及资料来源。".scriptConverted)
-                    .font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub).lineSpacing(3)
+                    .font(KanyuV6.Typography.caption).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.calloutLineSpacing)
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
                     Text("当前命主".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                     if let person = peopleStore.currentPerson {

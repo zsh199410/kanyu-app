@@ -66,6 +66,7 @@ struct PosterEditorView: View {
                         }
                     }
                     .pickerStyle(.menu).tint(Ky.qingdai)
+                    .sensoryFeedback(.selection, trigger: style)
                     .onChange(of: style) { _, _ in
                         fileURL = nil
                         previewImage = nil
