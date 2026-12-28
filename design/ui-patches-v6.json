@@ -9814,5 +9814,41 @@
     "before": "                .pickerStyle(.menu).tint(Ky.qingdai)\n                .onChange(of: style)",
     "after": "                .pickerStyle(.menu).tint(Ky.qingdai)\n                .sensoryFeedback(.selection, trigger: style)\n                .onChange(of: style)",
     "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    .font(.system(size: 9, weight: .medium))\n                    .foregroundStyle(Ky.gold)\n                    .lineLimit(1)",
+    "after": "                    .font(.system(size: 9, weight: .medium))\n                    .foregroundStyle(Ky.gold)\n                    .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "Text(label.scriptConverted).font(.system(size: 9.5)).foregroundStyle(Ky.sub).lineLimit(1)",
+    "after": "Text(label.scriptConverted).font(.system(size: 9.5)).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                            .font(.system(size: 8, weight: .bold))\n                            .foregroundStyle(Ky.gold)\n                            .lineLimit(1)",
+    "after": "                            .font(.system(size: 8, weight: .bold))\n                            .foregroundStyle(Ky.gold)\n                            .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": ".frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)",
+    "after": ".frame(maxWidth: .infinity, minHeight: KanyuV6.Metric.minimumHitTarget).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)",
+    "count": 2
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        .presentationDetents([.medium, .large])\n        .presentationDragIndicator(.visible)\n        .presentationCornerRadius(KanyuV6.Metric.cardRadius)",
+    "after": "        .presentationDetents([.medium, .large])\n        .presentationDragIndicator(.visible)\n        .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n        .presentationBackground(Ky.bg)",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "            OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)",
+    "after": "            OnboardingView(onDone: { onboardingDone = true; showingOnboarding = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n                .presentationBackground(Ky.bg)",
+    "count": 1
   }
 ]
