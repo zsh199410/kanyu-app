@@ -195,7 +195,7 @@ struct LuckyGuideView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(favorites.contains(id) ? "取消收藏\(id)" : "收藏\(id)")
+        .accessibilityLabel((favorites.contains(id) ? "取消收藏" : "收藏").scriptConverted + id.scriptConverted)
         .accessibilityAddTraits(favorites.contains(id) ? .isSelected : [])
     }
 

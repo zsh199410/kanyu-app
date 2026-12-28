@@ -195,11 +195,11 @@ struct BackupSelfCheckView: View {
                     let total = manifest.files.reduce(0) { $0 + $1.byteCount }
                     passed = true
                     recordCheck(passed: true, fileCount: manifest.files.count)
-                    result = "自检通过：清单 schema \(manifest.schemaVersion)，"
-                        + "\(manifest.files.count) 个文件逐个 SHA-256 一致，"
-                        + "共 \(ByteCountFormatter.string(fromByteCount: Int64(total), countStyle: .file))，"
-                        + "备份生成于 \(manifest.createdAt.formatted(date: .abbreviated, time: .shortened))。"
-                        + "未恢复、未改动现有数据。" + naming
+                    result = ["自检通过：清单 schema \(manifest.schemaVersion)，",
+                              "\(manifest.files.count) 个文件逐个 SHA-256 一致，",
+                              "共 \(ByteCountFormatter.string(fromByteCount: Int64(total), countStyle: .file))，",
+                              "备份生成于 \(manifest.createdAt.formatted(date: .abbreviated, time: .shortened))。",
+                              "未恢复、未改动现有数据。", naming].joined()
                 } else {
                     passed = nil
                     result = "旧版备份（无清单）：含可恢复数据文件，但无法逐文件验真。"

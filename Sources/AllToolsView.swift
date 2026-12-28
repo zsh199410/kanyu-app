@@ -243,7 +243,7 @@ struct AllToolsData {
                        "floorplan": "立极 图纸 户型 fengshui", "workbench": "风水 堪舆 fengshui"]
         return allItems.filter { item in
             (group == .all || item.group == group) && SearchText.matches(query,
-                in: item.title + " " + item.desc + " " + (aliases[item.id] ?? ""))
+                in: [item.title, " ", item.desc, " ", (aliases[item.id] ?? "")].joined())
         }
     }
 

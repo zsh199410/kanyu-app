@@ -386,15 +386,15 @@ struct BlindTestView: View {
                     .font(.title3)
                     .fontWeight(.bold)
                     .foregroundStyle(Ky.ink)
-                Text("本轮正确率 \(percentText(r.accuracy)) · 离线总账基线 194/555（约 35%），本轮得分只计当轮。")
+                Text("本轮正确率 \(percentText(r.accuracy)) · 离线总账基线 194/555（约 35%），本轮得分只计当轮。".scriptConverted)
                     .font(.callout)
                     .foregroundStyle(Ky.sub)
                 if r.unanswered > 0 {
-                    Text("其中 \(r.unanswered) 题未作答，按错计。")
+                    Text("其中 \(r.unanswered) 题未作答，按错计。".scriptConverted)
                         .font(.callout)
                         .foregroundStyle(Ky.sub)
                 }
-                Button("再测一轮") {
+                Button("再测一轮".scriptConverted) {
                     phase = .setup
                     quiz = nil
                     answers = [:]

@@ -218,15 +218,23 @@ struct FamilyChartView: View {
                 renderer.scale = KanyuV6.Metric.posterScale
                 if let img = renderer.uiImage, let data = img.pngData() {
                     let url = FileManager.default.temporaryDirectory.appendingPathComponent("family-poster.png")
-                    try? data.write(to: url, options: .atomic)
-                    posterImage = img
-                    posterURL = url
-                }
+                    do {
+                        try data.write(to: url, options: .atomic)
+                        posterImage = img
+                        posterURL = url
+                        saveMessage = nil
+                    } catch { saveMessage = "导出失败：无法写入临时文件，请重试。" }
+                } else { saveMessage = "导出失败：海报生成不出来，请重试。" }
             } label: {
                 Label("导出全家盘海报 PNG（1080 宽）".scriptConverted, systemImage: "square.and.arrow.down")
                     .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
             }
             .buttonStyle(KyPrimaryButton())
+            if posterURL == nil, let saveMessage {
+                Text(saveMessage.scriptConverted)
+                    .font(KanyuV6.Typography.shareFeedback).foregroundStyle(Ky.cinnabar).multilineTextAlignment(.center)
+                    .lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true)
+            }
             if posterURL != nil, let img = posterImage {
                 ShareLink(item: Image(uiImage: img), preview: SharePreview("全家盘海报".scriptConverted, image: Image(uiImage: img))) {
                     Label("保存 / 分享全家盘海报".scriptConverted, systemImage: "square.and.arrow.up")

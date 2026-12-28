@@ -895,7 +895,7 @@ struct ClassicChapterView: View {
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
-        .navigationTitle(book.title + " · " + chapter.no + " " + chapter.title)
+        .navigationTitle([book.title, " · ", chapter.no, " ", chapter.title].joined())
         .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -1059,7 +1059,7 @@ struct QimenCasesView: View {
             if !c.zhishiNote.isEmpty {
                 Text(c.zhishiNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)
             }
-            Text("局象原文：\(c.sourceText)").font(.callout).foregroundStyle(Ky.ink)
+            Text("局象原文：".scriptConverted + c.sourceText).font(.callout).foregroundStyle(Ky.ink)
             Text("来源：\(c.sourceName)".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
             Text("应验：\(c.yingyan)".scriptConverted).font(.callout).foregroundStyle(Ky.ink)
             Text("复核：\(c.verified)".scriptConverted).font(.callout).foregroundStyle(Ky.qingdai)
@@ -1210,7 +1210,7 @@ struct QimenHomeView: View {
                             .font(.caption2).foregroundStyle(Ky.sub)
                         HStack {
                             Text("经度".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
-                            TextField("经度", value: $longitude, format: .number)
+                            TextField("经度".scriptConverted, value: $longitude, format: .number)
                                 .keyboardType(.decimalPad)
                                 .focused($fieldFocused)
                                 .disabled(!solar)
@@ -1246,7 +1246,7 @@ struct QimenHomeView: View {
                     changshengCard(ch)
                     if let rj = rijiaChart { rijiaCard(rj) }
                     patternCard(ch)
-                    AutoModuleAIPanel(title: "奇门", facts: ModuleAIFacts.qimen(ch), rule: "当前时家盘 · " + dingju + " · " + jigong.name + " · " + (angan ? "布暗干" : "不布暗干") + " · " + (solar ? "真太阳时" : "北京时间"))
+                    AutoModuleAIPanel(title: "奇门", facts: ModuleAIFacts.qimen(ch), rule: ["当前时家盘 · ", dingju, " · ", jigong.name, " · ", (angan ? "布暗干" : "不布暗干"), " · ", (solar ? "真太阳时" : "北京时间")].joined())
                     yongShenCard()
                     glossaryCard()
                     NavigationLink("奇门案例库（8 条已验）") { QimenCasesView() }

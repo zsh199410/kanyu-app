@@ -311,8 +311,8 @@ private struct ProfessionalNatalView: View {
                 let result = try ProfessionalEvidenceAdapter.ziwei(chart, focus: focus)
                 facts = ([result.focus, result.opposite] + result.trines).map { p in
                     LocalAIFact(id: "palace_\(p.branch)", title: p.name,
-                        value: p.stem + " · " + (p.stars.isEmpty ? "本宫无星曜记录" : p.stars.joined(separator: "、")) +
-                        " · 大限 " + p.decadal.map(String.init).joined(separator: "–"))
+                        value: [p.stem, " · ", (p.stars.isEmpty ? "本宫无星曜记录" : p.stars.joined(separator: "、")),
+                                " · 大限 ", p.decadal.map(String.init).joined(separator: "–")].joined())
                 }
                 facts += result.flights.map { row in
                     LocalAIFact(id: "flight_" + row.kind, title: "宫干化" + row.kind,
@@ -380,7 +380,7 @@ private struct ProfessionalQimenView: View {
         let y = ProfessionalEvidenceAdapter.qimen(b, receipt: rule)
         do {
             let delta = try QimenEvidence.compare(x, y)
-            receipt = rule + "\nA：" + DisplayTimeReceipt.beijing(first) + "\nB：" + DisplayTimeReceipt.beijing(second)
+            receipt = [rule, "\nA：", DisplayTimeReceipt.beijing(first), "\nB：", DisplayTimeReceipt.beijing(second)].joined()
             facts = [LocalAIFact(id: "summary", title: "局数与值符值使",
                 value: "A \(x.yang ? "阳" : "阴")遁\(x.ju)局 · 值符\(x.chief)宫 · 值使\(x.envoy)宫\nB \(y.yang ? "阳" : "阴")遁\(y.ju)局 · 值符\(y.chief)宫 · 值使\(y.envoy)宫")]
             let subjectFacts = ProfessionalQimenSubjectEvidence.facts(subject: subject, first: a, second: b)
@@ -394,8 +394,8 @@ private struct ProfessionalQimenView: View {
                 let p = try QimenEvidence.selected(x, palace: row.palace)
                 let q = try QimenEvidence.selected(y, palace: row.palace)
                 facts.append(LocalAIFact(id: "palace_\(row.palace)", title: "\(row.palace)宫",
-                    value: "变化：" + (row.fields.isEmpty ? "无" : row.fields.joined(separator: "、")) +
-                    "\nA " + detail(p) + "\nB " + detail(q)))
+                    value: ["变化：", (row.fields.isEmpty ? "无" : row.fields.joined(separator: "、")),
+                            "\nA ", detail(p), "\nB ", detail(q)].joined()))
             }
         } catch { facts = []; self.error = "时局证据校验失败。" }
     }
@@ -457,7 +457,7 @@ private struct ProfessionalSiteView: View {
         guard degree.isFinite, (0..<360).contains(degree) else { return nil }
         let quality = ProfessionalSiteQuality.describe(accuracy: accuracy, spread: spread, tilt: tilt)
         let bearing = String(format: "%.1f°", degree)
-        let receipt = label + " · 真北 " + bearing + " · " + DisplayTimeReceipt.beijing(date) + " · " + quality
+        let receipt = [label, " · 真北 ", bearing, " · ", DisplayTimeReceipt.beijing(date), " · ", quality].joined()
         return .init(sit: CompassMath.mountain(for: degree), period: period, year: year, receipt: receipt, sourceIdentity: sourceIdentity)
     }
 
@@ -506,7 +506,7 @@ private struct ProfessionalSiteView: View {
                     }
                     if let o = orientation {
                         Text(o.receipt).font(.caption).foregroundStyle(Ky.sub)
-                        Text(("坐向：" + o.sit + "山" + o.face + "向").scriptConverted)
+                        Text((["坐向：", o.sit, "山", o.face, "向"].joined()).scriptConverted)
                     }
                     Stepper("元运 \(period)".scriptConverted, value: $period, in: 1...9).tint(Ky.qingdai)
                     Stepper("流年 \(year)".scriptConverted, value: $year, in: 2000...2050).tint(Ky.qingdai).accessibilityValue("\(year)年".scriptConverted)
@@ -561,8 +561,8 @@ struct ProfessionalDateComparisonView: View {
     }
 
     private var filterReceipt: String {
-        "周末：" + (weekend ? "仅周末" : "不限") + " · 专属：" + (special ? "仅原生标记" : "不限") +
-        " · 排除事项忌：" + (avoidJi ? "是" : "否") + " · 兼办：" + (secondary.isEmpty ? "无" : secondary)
+        ["周末：", (weekend ? "仅周末" : "不限"), " · 专属：", (special ? "仅原生标记" : "不限"),
+         " · 排除事项忌：", (avoidJi ? "是" : "否"), " · 兼办：", (secondary.isEmpty ? "无" : secondary)].joined()
     }
 
     private var valid: Bool {
@@ -607,16 +607,16 @@ struct ProfessionalDateComparisonView: View {
                        let selected = try? DateEvidence.compare(context.snapshot, ids: ids,
                         event: context.snapshot.event, owner: context.snapshot.owner, receipt: context.snapshot.receipt) {
                         ProfessionalFactsView(title: "择吉日期对照资料",
-                            receipt: context.snapshot.receipt + " · " + context.snapshot.event + " · " + filterReceipt,
+                            receipt: [context.snapshot.receipt, " · ", context.snapshot.event, " · ", filterReceipt].joined(),
                             facts: selected.map { row in
                             let info = AlmanacLunarCache.dayInfo(for: row.date)
                             let why = ProfessionalDateFilter.explain(date: row.date, nativeSpecial: row.nativeSpecial,
                                 yi: info.dayYi, ji: info.dayJi, event: context.snapshot.event,
                                 secondary: secondary, weekend: weekend, special: special, avoidJi: avoidJi)
                             return LocalAIFact(id: row.id, title: row.id,
-                                    value: "大白话：先看这天宜忌原文，再看每个筛选条件为何命中；条件全过才入选，不替人取舍。\n"
-                                    + row.yi + "\n" + row.ji + "\n原生专属标记：" + (row.nativeSpecial ? "是" : "否")
-                                    + "\n\n" + why.joined(separator: "\n"))
+                                    value: ["大白话：先看这天宜忌原文，再看每个筛选条件为何命中；条件全过才入选，不替人取舍。\n",
+                                            row.yi, "\n", row.ji, "\n原生专属标记：", (row.nativeSpecial ? "是" : "否"),
+                                            "\n\n", why.joined(separator: "\n")].joined())
                         } + [LocalAIFact(id: "multi_person_note", title: "多命主冲突核查",
                             value: "本次快照仅含当前命主的原生专属标记，其他命主的宜忌/冲煞不在快照数据内，未做多人对照，不补造；需多人同看时逐人重新筛选对照。")],
                             ownerID: context.snapshot.owner)

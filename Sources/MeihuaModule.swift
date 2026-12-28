@@ -1093,7 +1093,7 @@ struct MeihuaView: View {
                     DatePicker("起卦时间".scriptConverted, selection: $date)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
                         .datePickerStyle(.compact).tint(Ky.qingdai)
-                    TextField("问事（可选）", text: $question)
+                    TextField("问事（可选）".scriptConverted, text: $question)
                         .focused($fieldFocused)
                         .submitLabel(.done)
                         .kyFormField(focused: fieldFocused)

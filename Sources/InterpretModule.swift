@@ -813,7 +813,7 @@ struct InterpretView: View {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 NavigationLink { LearningCenterView() } label: {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                        Label("先看结论，再展开依据", systemImage: "book.closed")
+                        Label("先看结论，再展开依据".scriptConverted, systemImage: "book.closed")
                             .font(.headline)
                         Text(LearningContent.readingOrder.scriptConverted)
                             .font(.body).lineSpacing(KanyuV6.Typography.bodyLineSpacing)
@@ -912,7 +912,7 @@ struct InterpretView: View {
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(KyPressButtonStyle())
-                            .accessibilityLabel("清除搜索")
+                            .accessibilityLabel("清除搜索".scriptConverted)
                         }
                     }
                     .padding(.leading, KanyuV6.Metric.spaceM)
@@ -996,7 +996,7 @@ struct InterpretView: View {
                                             .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel("朗读\(allItems[i].title)")
+                                    .accessibilityLabel("朗读".scriptConverted + allItems[i].title)
                                     Button {
                                         locate(target)
                                     } label: {

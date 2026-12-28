@@ -252,7 +252,7 @@ struct PeopleView: View {
                         if let u = exportCache {
                             ShareLink(item: u) { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
                         } else {
-                            Button { exportCache = exportURL() } label: { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
+                            Button { if let u = exportURL() { exportCache = u } else { importNote = "导出失败：无法写入临时文件，请重试。" } } label: { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
                         }
                         Button { importing = true } label: { Label("导入命例".scriptConverted, systemImage: "square.and.arrow.down") }
                     } label: { Image(systemName: "arrow.up.arrow.down").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导入导出菜单".scriptConverted)
@@ -289,10 +289,9 @@ struct PeopleView: View {
             }
         }
     }
-    private func exportURL() -> URL {
+    private func exportURL() -> URL? {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("people-export.json")
-        try? store.exportData().write(to: url)
-        return url
+        do { try store.exportData().write(to: url, options: .atomic); return url } catch { return nil }
     }
     private func personRow(_ p: Person) -> some View {
         NavigationLink { PersonDetailView(person: p, store: store) } label: {
@@ -352,8 +351,8 @@ struct PersonFormView: View {
         NavigationStack {
             Form {
                 TextField("姓名", text: $person.name).submitLabel(.done).autocorrectionDisabled()
-                TextField("关系（本人/丈夫/儿子/客户…，可空）", text: $person.relation).submitLabel(.done).autocorrectionDisabled()
-                TextField("标签（逗号分隔，可搜）", text: $person.tags).submitLabel(.done).autocorrectionDisabled()
+                TextField("关系（本人/丈夫/儿子/客户…，可空）".scriptConverted, text: $person.relation).submitLabel(.done).autocorrectionDisabled()
+                TextField("标签（逗号分隔，可搜）".scriptConverted, text: $person.tags).submitLabel(.done).autocorrectionDisabled()
                 Picker("性别".scriptConverted, selection: $person.gender) { Text("男").tag("M"); Text("女").tag("F") }
                     .pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: person.gender)
@@ -502,7 +501,7 @@ struct PersonDetailView: View {
                         }
                         .font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                     }
-                    .accessibilityLabel("切换档案人物")
+                    .accessibilityLabel("切换档案人物".scriptConverted)
                 }
             }
         }

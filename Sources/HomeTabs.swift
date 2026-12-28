@@ -248,7 +248,7 @@ struct ZejiView: View {
 
                 KySectionTitle(title: "宜「\(event)」吉日", trailing: "共 \(cachedMatches.count) 天")
                 if !cachedMatches.isEmpty {
-                    AutoModuleAIPanel(title: "择吉 · " + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: item.id + " · " + item.yiLine + " · " + item.jiLine) }, rule: "当前筛选结果前30项 · 范围 \(horizon) 天；不更改原排序或宜忌")
+                    AutoModuleAIPanel(title: "择吉 · " + event, facts: cachedMatches.prefix(30).map { item in LocalAIFact(id: item.id, title: item.ganZhiZhiXing, value: [item.id, " · ", item.yiLine, " · ", item.jiLine].joined()) }, rule: "当前筛选结果前30项 · 范围 \(horizon) 天；不更改原排序或宜忌")
                 }
 
                 if let context = professionalContext,
@@ -257,7 +257,7 @@ struct ZejiView: View {
                     NavigationLink {
                         ProfessionalDateComparisonView(context: context)
                     } label: {
-                        Label("专业择吉 · 对照 2–4 个候选日期", systemImage: "calendar.badge.checkmark")
+                        Label("专业择吉 · 对照 2–4 个候选日期".scriptConverted, systemImage: "calendar.badge.checkmark")
                     }.buttonStyle(KySecondaryButton())
                 }
 
@@ -648,7 +648,7 @@ struct MyView: View {
                                                        lineWidth: KanyuV6.Metric.hairline)
                                     .allowsHitTesting(false))
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                        Text("尚未建档")
+                        Text("尚未建档".scriptConverted)
                             .font(.subheadline).fontWeight(.bold).foregroundStyle(Ky.ink)
                         Text("去添加第一位命主档案，建档一次三术通用".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
@@ -865,7 +865,7 @@ struct AboutView: View {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                         Text("三术合参".scriptConverted).font(KanyuV6.Typography.cardTitle).foregroundStyle(Ky.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text(("版本 " + appVersion + "（构建 " + buildNumber + "）").scriptConverted)
+                        Text((["版本 ", appVersion, "（构建 ", buildNumber, "）"].joined()).scriptConverted)
                             .font(.caption).foregroundStyle(Ky.qingdai)
                         Text("子平八字 · 天纪斗数 · 统宗奇门 · 实景堪舆".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)

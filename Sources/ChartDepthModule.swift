@@ -296,7 +296,7 @@ struct ChartDepthView: View {
                 if currentSelectionName.isEmpty == false {
                     Button("清除".scriptConverted) { clearSelection() }
                         .font(.caption2).foregroundStyle(Ky.sub)
-                        .accessibilityLabel("清除当前选中")
+                        .accessibilityLabel("清除当前选中".scriptConverted)
                 }
             }
             Text(xiJiLine.scriptConverted)

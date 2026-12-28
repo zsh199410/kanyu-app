@@ -47,7 +47,7 @@ struct LocalClassicsResearchView: View {
     static let corpus: [ClassicEvidenceEntry] = ClassicsData.books.flatMap { book in
         book.chapters.filter { $0.status == "included" }.flatMap { chapter in
             chapter.lines.filter { !$0.orig.isEmpty }.map { line in
-                ClassicEvidenceEntry(id: book.id + "/" + chapter.id + "/" + line.id,
+                ClassicEvidenceEntry(id: [book.id, "/", chapter.id, "/", line.id].joined(),
                     book: book.title, chapter: chapter.no + " " + chapter.title,
                     source: chapter.source, lineNumber: line.n, original: line.orig,
                     paraphrase: line.baihua, note: line.note, sourceURL: book.sourceURL)

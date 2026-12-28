@@ -438,9 +438,9 @@ struct CaliberSettingsView: View {
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "紫微口径", trailing: "天纪三合派")
-                    Toggle("闰月整月归下月", isOn: $ziweiLeapNext)
+                    Toggle("闰月整月归下月".scriptConverted, isOn: $ziweiLeapNext)
                         .tint(Ky.qingdai)
-                    Toggle("晚子时作次日", isOn: $ziweiLateZiNext)
+                    Toggle("晚子时作次日".scriptConverted, isOn: $ziweiLateZiNext)
                         .tint(Ky.qingdai)
                     Text("默认：闰月归下月、晚子时作当日，与紫微金标准盘（同源参照）一致。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
@@ -448,7 +448,7 @@ struct CaliberSettingsView: View {
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     KySectionTitle(title: "签名信息", trailing: "侧载证书提醒")
-                    Text("签名日期").font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
+                    Text("签名日期".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
                     KyChineseDatePicker(date: Binding(
                         get: { signDateEpoch > 0 ? Date(timeIntervalSince1970: signDateEpoch) : Date() },
                         set: { signDateEpoch = $0.timeIntervalSince1970 }))

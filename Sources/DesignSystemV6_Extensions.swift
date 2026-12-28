@@ -87,7 +87,7 @@ struct KyProfileHeader: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(KyPressButtonStyle())
-            .accessibilityLabel("个人中心与全局设置")
+            .accessibilityLabel("个人中心与全局设置".scriptConverted)
         }
     }
 }
@@ -165,7 +165,7 @@ struct KyPersonSwitcher: View {
                                             .allowsHitTesting(false))
                         }
                         .buttonStyle(KyPressButtonStyle())
-                        .accessibilityLabel("切换命主")
+                        .accessibilityLabel("切换命主".scriptConverted)
                         Button {
                             KyV6.impact(.light)
                             onNewPerson()
@@ -181,7 +181,7 @@ struct KyPersonSwitcher: View {
                                             .allowsHitTesting(false))
                         }
                         .buttonStyle(KyPressButtonStyle())
-                        .accessibilityLabel("快速新建档案")
+                        .accessibilityLabel("快速新建档案".scriptConverted)
                     }
                 }
             } else {
@@ -195,7 +195,7 @@ struct KyPersonSwitcher: View {
                         .background(Ky.elevated)
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
-                        Text("尚未建立命主档案")
+                        Text("尚未建立命主档案".scriptConverted)
                             .font(KanyuV6.Typography.sectionTitle)
                             .foregroundStyle(Ky.ink)
                             .fixedSize(horizontal: false, vertical: true)
@@ -427,7 +427,7 @@ struct KySearchBar: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(KyPressButtonStyle())
-                .accessibilityLabel("清除搜索")
+                .accessibilityLabel("清除搜索".scriptConverted)
             }
         }
         .padding(.leading, KanyuV6.Metric.spaceM)

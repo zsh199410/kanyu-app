@@ -117,7 +117,7 @@ struct LearningCenterView: View {
     @State private var query = ""
     private var matchingTools: [ToolItem] {
         AllToolsData.allItems.filter { item in
-            SearchText.matches(query, in: item.title + " " + item.desc + " " + (ToolHelpContent.entries[item.id] ?? []).joined(separator: " "))
+            SearchText.matches(query, in: [item.title, " ", item.desc, " ", (ToolHelpContent.entries[item.id] ?? []).joined(separator: " ")].joined())
         }
     }
     var body: some View {

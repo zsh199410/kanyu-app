@@ -442,7 +442,7 @@ struct HandMeasureView: View {
                 if let m = measure { measureCard(m) }
                 if box.image != nil && measure != nil {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                        TextField("姓名（按人归档）", text: $personName)
+                        TextField("姓名（按人归档）".scriptConverted, text: $personName)
                             .submitLabel(.done).autocorrectionDisabled()
                             .kyFormField()
                         Button(savedTip ? "已保存到测量记录" : "保存记录（照片＋描线＋测量值）") {
@@ -674,7 +674,7 @@ struct FaceMeasureView: View {
                     if !poseNote.isEmpty { Text(poseNote.scriptConverted).font(.caption).foregroundStyle(Ky.sub) }
                     if !faceNote.isEmpty { Text(faceNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar).lineSpacing(KanyuV6.Typography.noteLineSpacing).fixedSize(horizontal: false, vertical: true) }
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                        TextField("姓名（按人归档）", text: $personName)
+                        TextField("姓名（按人归档）".scriptConverted, text: $personName)
                             .submitLabel(.done).autocorrectionDisabled()
                             .kyFormField()
                         Button(savedTip ? "已保存到测量记录" : "保存记录（照片＋三停比例）") {
@@ -924,8 +924,12 @@ struct PalmRecordListView: View {
     // UI 2.1 第6批：删除测量记录须确认（照片文件随记录删，照片原件不在备份包内）
     @State private var pendingDeleteRecord: PalmRecord? = nil
     @State private var showDeleteConfirm = false
+    @State private var exportNote = ""
     var body: some View {
         List {
+            if !exportNote.isEmpty {
+                Text(exportNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)
+            }
             if store.records.isEmpty {
                 KyEmptyState(icon: "archivebox", title: "还没有记录", message: "在手相/面相测量页填上姓名、描准线条后点「保存记录」，描线和测量值会按人存档在这里。")
             }
@@ -977,8 +981,8 @@ struct PalmRecordListView: View {
                 } else {
                     Button {
                         let url = FileManager.default.temporaryDirectory.appendingPathComponent("palm-records-export.json")
-                        try? store.exportData().write(to: url, options: .atomic)
-                        exportCache = url
+                        do { try store.exportData().write(to: url, options: .atomic); exportCache = url; exportNote = "" }
+                        catch { exportNote = "导出失败：无法写入临时文件，请重试。" }
                     } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted)
                 }
             }

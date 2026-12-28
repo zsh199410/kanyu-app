@@ -64,13 +64,16 @@ struct ForecastView: View {
     // UI 2.1 第6批：删除前瞻登记须确认（冻结断语原文是唯一输入，引擎无法重算用户原话）
     @State private var pendingDeleteEntry: ForecastEntry? = nil
     @State private var showDeleteConfirm = false
-    static func writeExport(_ data: Data, _ name: String) -> URL {
+    @State private var exportNote = ""
+    static func writeExport(_ data: Data, _ name: String) -> URL? {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
-        try? data.write(to: url, options: .atomic)
-        return url
+        do { try data.write(to: url, options: .atomic); return url } catch { return nil }
     }
     var body: some View {
         List {
+            if !exportNote.isEmpty {
+                Text(exportNote.scriptConverted).font(.caption).foregroundStyle(Ky.cinnabar)
+            }
             if store.entries.isEmpty {
                 KyEmptyState(icon: "bookmark", title: "还没有登记", message: "规矩：断语写下就冻结，到期只标命中与否、不许改原文——这是咱们断得准不准的账本。")
                     .listRowBackground(Color.clear)
@@ -133,7 +136,7 @@ struct ForecastView: View {
                     if let u = exportCache {
                         ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
                     } else {
-                        Button { exportCache = Self.writeExport(store.exportData(), "forecasts-export.json") } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
+                        Button { if let u = Self.writeExport(store.exportData(), "forecasts-export.json") { exportCache = u; exportNote = "" } else { exportNote = "导出失败：无法写入临时文件，请重试。" } } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
                     }
                     Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增前瞻登记".scriptConverted)
                 }
@@ -153,8 +156,8 @@ struct ForecastFormView: View {
         NavigationStack {
             Form {
                 TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled()
-                Stepper("目标年份：\(year)", value: $year, in: 2024...2100).tint(Ky.qingdai)
-                TextField("断语原文（写下冻结，不可改）", text: $text, axis: .vertical).lineLimit(3...6)
+                Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai)
+                TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6)
             }
             .navigationTitle("新登记".scriptConverted)
             .listRowSeparatorTint(Ky.line)
