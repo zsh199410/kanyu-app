@@ -350,7 +350,7 @@ struct PersonFormView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("姓名", text: $person.name).submitLabel(.done).autocorrectionDisabled()
+                TextField("姓名", text: $person.name).submitLabel(.done).autocorrectionDisabled().textContentType(.name)
                 if person.name.trimmingCharacters(in: .whitespaces).isEmpty {
                     Text("姓名必填，填好后右上角「保存」才可用。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.cinnabar)
@@ -360,7 +360,7 @@ struct PersonFormView: View {
                         .font(.caption).foregroundStyle(Ky.cinnabar)
                 }
                 TextField("关系（本人/丈夫/儿子/客户…，可空）".scriptConverted, text: $person.relation).submitLabel(.done).autocorrectionDisabled()
-                TextField("标签（逗号分隔，可搜）".scriptConverted, text: $person.tags).submitLabel(.done).autocorrectionDisabled()
+                TextField("标签（逗号分隔，可搜）".scriptConverted, text: $person.tags).submitLabel(.done).autocorrectionDisabled().textInputAutocapitalization(.never)
                 Picker("性别".scriptConverted, selection: $person.gender) { Text("男").tag("M"); Text("女").tag("F") }
                     .pickerStyle(.segmented).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: person.gender)

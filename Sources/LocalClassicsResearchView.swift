@@ -127,7 +127,7 @@ struct LocalClassicsResearchView: View {
                     .font(.caption).foregroundStyle(Ky.sub)
                 VStack(alignment: .leading, spacing: 10) {
                     TextField("例如：月令 用神".scriptConverted, text: $query)
-                        .textFieldStyle(.roundedBorder).submitLabel(.search).autocorrectionDisabled()
+                        .textFieldStyle(.roundedBorder).submitLabel(.search).autocorrectionDisabled().textInputAutocapitalization(.never)
                         .onSubmit { search() }
                         .accessibilityLabel("古籍检索词".scriptConverted).accessibilityHint("只查本机已收录原文".scriptConverted)
                         .accessibilityIdentifier("classics.query")

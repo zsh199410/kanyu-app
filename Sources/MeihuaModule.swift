@@ -1100,7 +1100,7 @@ struct MeihuaView: View {
                     HStack {
                         Text("经度".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         TextField("107.8", text: $lonText)
-                            .keyboardType(.decimalPad)
+                            .keyboardType(.numbersAndPunctuation)
                             .focused($fieldFocused)
                             .kyFormField(focused: fieldFocused)
                         Text("默认梁平 107.8".scriptConverted)

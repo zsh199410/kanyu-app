@@ -93,9 +93,11 @@ struct PosterEditorView: View {
                         .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
                     TextField("标题文案（留空则用人物名）".scriptConverted, text: $titleDraft)
                         .submitLabel(.next)
+                        .autocorrectionDisabled()
                         .kyFormField()
                     TextField("落款副标（留空则用既有副标）".scriptConverted, text: $subtitleDraft)
                         .submitLabel(.done)
+                        .autocorrectionDisabled()
                         .kyFormField()
                     Button("应用并预览".scriptConverted) {
                         appliedTitle = titleDraft

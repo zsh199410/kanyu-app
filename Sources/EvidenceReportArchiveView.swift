@@ -209,6 +209,7 @@ struct EvidenceReportArchiveView: View {
                     TextField("搜索标题或命主姓名".scriptConverted, text: $query)
                         .textFieldStyle(.plain)
                         .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
                         .submitLabel(.search)
                         .accessibilityLabel("搜索归档报告".scriptConverted)
                         .accessibilityIdentifier("archive.search")

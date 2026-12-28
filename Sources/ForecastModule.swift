@@ -155,9 +155,9 @@ struct ForecastFormView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled()
+                TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled().textContentType(.name)
                 Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue("\(year)年")
-                TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6)
+                TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6).autocorrectionDisabled()
                 if personName.trimmingCharacters(in: .whitespaces).isEmpty
                     || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Text("人物与断语原文都必填（只填空格不算），填好后右上角「登记」才可用。".scriptConverted)

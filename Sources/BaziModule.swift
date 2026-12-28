@@ -638,6 +638,7 @@ struct BaziHomeView: View {
                         .font(.subheadline)
                         .submitLabel(.done)
                         .autocorrectionDisabled()
+                        .textContentType(.name)
                 }
                 .padding(.horizontal, KanyuV6.Metric.rowGap).padding(.vertical, KanyuV6.Metric.spaceS)
                 .background(Ky.elevated)

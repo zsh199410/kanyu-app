@@ -903,7 +903,7 @@ struct InterpretView: View {
                             .font(KanyuV6.Typography.rowDetail)
                             .foregroundStyle(Ky.ink)
                             .textInputAutocapitalization(.never)
-                            .disableAutocorrection(true)
+                            .autocorrectionDisabled()
                             .submitLabel(.search)
                         if !searchQuery.isEmpty {
                             Button { searchQuery = "" } label: {

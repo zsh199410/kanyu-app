@@ -39,6 +39,7 @@ private struct ProfessionalFactsView: View {
                 TextField("查找资料标题或正文".scriptConverted, text: $query)
                     .focused($searchFocused)
                     .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
                     .submitLabel(.search)
                     .kyFormField(focused: searchFocused)
                     .accessibilityIdentifier("professional.fact.search")

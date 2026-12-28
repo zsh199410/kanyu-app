@@ -1214,7 +1214,7 @@ struct QimenHomeView: View {
                         HStack {
                             Text("经度".scriptConverted).font(.subheadline).fontWeight(.semibold).foregroundStyle(Ky.ink)
                             TextField("经度".scriptConverted, value: $longitude, format: .number)
-                                .keyboardType(.decimalPad)
+                                .keyboardType(.numbersAndPunctuation)
                                 .focused($fieldFocused)
                                 .disabled(!solar)
                                 .kyFormField(focused: fieldFocused)
