@@ -112,7 +112,7 @@ struct ForecastView: View {
                 }
             }
         }
-        .confirmationDialog("删除前瞻登记？".scriptConverted, isPresented: $showDeleteConfirm) {
+        .confirmationDialog("删除前瞻登记？".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("删除".scriptConverted, role: .destructive) {
                 KyV6.warning()
                 if let e = pendingDeleteEntry { store.remove(e) }

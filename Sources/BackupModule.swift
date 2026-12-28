@@ -21,7 +21,7 @@ struct BackupView: View {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
     private var dateStr: String {
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return f.string(from: Date())
     }
     private var sourceFiles: [(name: String, url: URL)] {
@@ -36,7 +36,7 @@ struct BackupView: View {
     private var lastICloudBackup: String {
         let t = NSUbiquitousKeyValueStore.default.double(forKey: "kanyu.lastBackup")
         guard t > 0 else { return "尚未备份到 iCloud" }
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return "上次 iCloud 备份：" + f.string(from: Date(timeIntervalSince1970: t))
     }
 

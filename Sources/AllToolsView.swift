@@ -22,8 +22,8 @@ struct ContextualToolDestination: View {
     @ViewBuilder private var content: some View {
         if Self.chartRequiredIDs.contains(item.id), peopleStore.currentPerson == nil {
             VStack(spacing: KanyuV6.Metric.cardGap) {
-                ContentUnavailableView("请先选择人物档案".scriptConverted, systemImage: "person.crop.circle.badge.questionmark",
-                    description: Text("此工具需要出生资料。请先创建或选择人物。".scriptConverted))
+                KyEmptyState(icon: "person.crop.circle.badge.questionmark", title: "请先选择人物档案",
+                    message: "此工具需要出生资料。请先创建或选择人物。")
                 Button("新建人物档案".scriptConverted) { showingNewPerson = true }
                     .buttonStyle(.borderedProminent).tint(Ky.qingdai).padding(.bottom, KanyuV6.Metric.sectionGap)
             }

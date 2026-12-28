@@ -192,7 +192,7 @@ struct PeopleView: View {
     @State private var pendingDeletePerson: Person? = nil
     @State private var showDeleteConfirm = false
     private static var fmt: DateFormatter {
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm"
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600); return f
     }
     // UI 2.1 第6批：搜索跨启动保留（SceneStorage）
@@ -276,7 +276,7 @@ struct PeopleView: View {
                 .presentationCornerRadius(KanyuV6.Metric.cardRadius)
         }
         .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
-        .confirmationDialog("删除人物？".scriptConverted, isPresented: $showDeleteConfirm) {
+        .confirmationDialog("删除人物？".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("删除".scriptConverted, role: .destructive) {
                 KyV6.warning()
                 if let p = pendingDeletePerson { store.remove(p) }

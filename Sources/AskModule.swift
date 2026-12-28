@@ -583,7 +583,7 @@ struct AskView: View {
                             clearOwner = controller.selectedID
                             showClear = true
                         }
-                            .confirmationDialog("清除当前人物的新历史？".scriptConverted, isPresented: $showClear) {
+                            .confirmationDialog("清除当前人物的新历史？".scriptConverted, isPresented: $showClear, titleVisibility: .visible) {
                                 Button("清除".scriptConverted, role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }
                                 Button("取消".scriptConverted, role: .cancel) {}
                             }

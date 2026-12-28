@@ -281,7 +281,7 @@ enum QimenEngine {
               let ceilDate = cal.date(from: DateComponents(year: 2101, month: 1, day: 1)) else { return nil }
         guard date >= floorDate, date < ceilDate else { return nil }
         let fmt: DateFormatter = {
-            let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+            let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
             return f
         }()
         // 块状态：上元日期、节气名
@@ -1137,7 +1137,7 @@ struct QimenHomeView: View {
         rijiaChart = showRijia ? QimenEngine.rijiaChart(for: date, longitude: lon) : nil
     }
     private static let dateFmt: DateFormatter = {
-        let f = DateFormatter(); f.dateFormat = "yyyy年M月d日 HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+        let f = DateFormatter(); f.locale = Locale(identifier: "zh_CN"); f.dateFormat = "yyyy年M月d日 HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
         return f
     }()
     private static let weekdayFmt: DateFormatter = {

@@ -634,15 +634,15 @@ private static let buTexts = [
 "宜养鱼，挂山水画，穿黑色、蓝色衣服，佩戴水晶、珍珠饰品，摆放水晶类工艺品。",
 ]
 private static let birthFmt: DateFormatter = {
-let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
 return f
 }()
 private static let timeFmt: DateFormatter = {
-let f = DateFormatter(); f.dateFormat = "HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "HH:mm"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
 return f
 }()
 private static let dateFmt: DateFormatter = {
-let f = DateFormatter(); f.dateFormat = "yyyy年M月d日"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+let f = DateFormatter(); f.locale = Locale(identifier: "zh_CN"); f.dateFormat = "yyyy年M月d日"; f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
 return f
 }()
 

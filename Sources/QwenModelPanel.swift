@@ -377,7 +377,7 @@ struct QwenModelPanel: View {
                 }
             }
         }
-        .confirmationDialog("仅下载公开模型文件，权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另需预留校验空间，不上传档案。".scriptConverted, isPresented: $confirm) {
+        .confirmationDialog("仅下载公开模型文件，权重 \(QwenModelState.byteText(QwenEngine.expectedWeightBytes))，另需预留校验空间，不上传档案。".scriptConverted, isPresented: $confirm, titleVisibility: .visible) {
             Button("开始下载".scriptConverted) { model.install() }
             Button("取消".scriptConverted, role: .cancel) {}
         }

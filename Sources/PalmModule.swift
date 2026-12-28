@@ -962,7 +962,7 @@ struct PalmRecordListView: View {
                 }
             }
         }
-        .confirmationDialog("删除测量记录？".scriptConverted, isPresented: $showDeleteConfirm) {
+        .confirmationDialog("删除测量记录？".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("删除".scriptConverted, role: .destructive) {
                 KyV6.warning()
                 if let r = pendingDeleteRecord { store.remove(r) }

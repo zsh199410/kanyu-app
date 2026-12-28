@@ -146,6 +146,7 @@ enum AnnualArchive {
 
     static var dateFmt: DateFormatter {
         let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return f

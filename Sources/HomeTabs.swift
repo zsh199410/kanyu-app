@@ -45,6 +45,10 @@ struct RootTabView: View {
         .onAppear {
             DataProtection.protectExistingFiles()
             if !onboardingDone { showingOnboarding = true }
+            if TodayNotificationManager.isEnabled {
+                let p = PeopleStore.shared.people.first(where: { $0.relation == "本人" }) ?? PeopleStore.shared.people.first
+                TodayNotificationManager.scheduleDaily(person: p)
+            }
         }
         .overlay(alignment: .top) {
             if let message = errorCenter.message {

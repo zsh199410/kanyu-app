@@ -1053,6 +1053,7 @@ enum MeihuaEngine {
     // 前瞻登记文本（与 Web meihua.forecast_text 同格式，原文冻结）。
     static func forecastText(_ r: MeihuaResult) -> String {
         let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: "en_US_POSIX")
         fmt.dateFormat = "yyyy-MM-dd HH:mm"
         fmt.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         let q = r.question.isEmpty ? "" : "问事：\(r.question)；"
@@ -1073,6 +1074,7 @@ struct MeihuaView: View {
 
     private var dateFormatter: DateFormatter {
         let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return f
