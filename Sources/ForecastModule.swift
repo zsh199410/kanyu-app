@@ -23,7 +23,8 @@ final class ForecastStore: ObservableObject {
     init() {
         if let data = try? Data(contentsOf: fileURL) {
             if let list = try? JSONDecoder().decode([ForecastEntry].self, from: data) { entries = list }
-            else { try? FileManager.default.copyItem(at: fileURL, to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json")) }
+            // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住
+            else { try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json"), options: .atomic) }
         }
     }
     func save() {
@@ -67,6 +68,7 @@ struct ForecastView: View {
     @State private var exportNote = ""
     static func writeExport(_ data: Data, _ name: String) -> URL? {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        guard !data.isEmpty else { return nil }
         do { try data.write(to: url, options: .atomic); return url } catch { return nil }
     }
     var body: some View {

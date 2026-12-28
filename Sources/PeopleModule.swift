@@ -84,7 +84,8 @@ final class PeopleStore: ObservableObject {
         guard let data = try? Data(contentsOf: fileURL) else { return }
         if let list = try? JSONDecoder().decode([Person].self, from: data) { people = list }
         else { // 解码失败：先把坏档备份保全，绝不静默当空数据（备份文件勿删，交助手处理）
-            try? FileManager.default.copyItem(at: fileURL, to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json"))
+            // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住
+            try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json"), options: .atomic)
         }
     }
     func save() { _ = persistPeople() }
@@ -291,7 +292,9 @@ struct PeopleView: View {
     }
     private func exportURL() -> URL? {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("people-export.json")
-        do { try store.exportData().write(to: url, options: .atomic); return url } catch { return nil }
+        let data = store.exportData()
+        guard !data.isEmpty else { return nil }
+        do { try data.write(to: url, options: .atomic); return url } catch { return nil }
     }
     private func personRow(_ p: Person) -> some View {
         NavigationLink { PersonDetailView(person: p, store: store) } label: {

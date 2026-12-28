@@ -45,7 +45,7 @@ case.pisces: return "敏感共情"
 }
 
 struct PlanetPosition: Identifiable {
-let id = UUID()
+var id: String { name }
 let name: String
 let symbol: String
 let sign: ZodiacSign
@@ -67,6 +67,16 @@ let planets: [PlanetPosition] // v1 仅收录权威真算的日月升三曜
 
 // MARK: - 2. 纯天文学确定性计算引擎 (AstroEngine)
 enum AstroEngine {
+/// 划动缓存：与八字/紫微同式，body 每求值多次访问 astro 不重算全盘
+private static var chartCache: [String: AstroChart] = [:]
+static func cachedCalculate(birthDate: Date, longitude: Double = 107.8, latitude: Double = 30.5) -> AstroChart {
+let key = "\(birthDate.timeIntervalSince1970)-\(longitude)-\(latitude)"
+if let hit = chartCache[key] { return hit }
+let c = calculate(birthDate: birthDate, longitude: longitude, latitude: latitude)
+if chartCache.count > 64 { chartCache.removeAll() }
+chartCache[key] = c
+return c
+}
 /// 基于 Julian Day、平黄经与恒星时计算太阳、月亮与上升点（等宫制，零外部依赖）
 static func calculate(birthDate: Date, longitude: Double = 107.8, latitude: Double = 30.5) -> AstroChart {
 // 真太阳时校正：与 Web astro.py、八字 TrueSolarTime.swift 完全同式（校正分钟 = (经度 − 120) × 4 + 均时差）
@@ -147,7 +157,7 @@ return AstroChart(birthDate: birthDate, sunSign: sun.0, sunDegree: sun.1, moonSi
 
 // MARK: - 3. 动态东西星命合参引擎 (AstroCrossEngine)
 struct AstroCrossItem: Identifiable {
-let id = UUID()
+var id: String { title }
 let title: String
 let tag: String
 let conclusion: String
@@ -240,7 +250,7 @@ struct AstroHomeView: View {
 @State private var selectedTab: Int = 0
 
 private var astro: AstroChart {
-AstroEngine.calculate(birthDate: person.birthDate, longitude: person.useLongitude ? person.longitude : 107.8)
+AstroEngine.cachedCalculate(birthDate: person.birthDate, longitude: person.useLongitude ? person.longitude : 107.8)
 }
 private var corrLongitude: Double {
 person.useLongitude ? person.longitude : 107.8

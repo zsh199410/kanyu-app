@@ -8,6 +8,7 @@ import PhotosUI
 import Vision
 import CoreImage
 import MediaPipeTasksVision
+import ImageIO
 
 struct PalmHomeView: View {
     @State private var quickPerson: Person?
@@ -884,7 +885,8 @@ final class PalmRecordStore: ObservableObject {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         if let data = try? Data(contentsOf: indexURL) {
             if let list = try? JSONDecoder().decode([PalmRecord].self, from: data) { records = list }
-            else { try? FileManager.default.copyItem(at: indexURL, to: indexURL.deletingPathExtension().appendingPathExtension("corrupt.json")) }
+            // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住
+            else { try? data.write(to: indexURL.deletingPathExtension().appendingPathExtension("corrupt.json"), options: .atomic) }
         }
     }
     func save() {
@@ -905,7 +907,7 @@ final class PalmRecordStore: ObservableObject {
         if let img = image, let jpg = img.jpegData(compressionQuality: 0.85) {
             let f = "\(rec.id.uuidString).jpg"
             do {
-                try jpg.write(to: dir.appendingPathComponent(f))
+                try jpg.write(to: dir.appendingPathComponent(f), options: .atomic)
                 rec.photoFile = f
             } catch {
                 AppErrorCenter.shared.report("手相照片保存失败，测量记录已保存但未附照片：请重试拍摄。")
@@ -916,6 +918,19 @@ final class PalmRecordStore: ObservableObject {
     func image(of r: PalmRecord) -> UIImage? {
         guard !r.photoFile.isEmpty else { return nil }
         return UIImage(contentsOfFile: dir.appendingPathComponent(r.photoFile).path)
+    }
+    // 列表缩略图降采样：44pt 图块按 3x 取 132px，不全图解码进内存
+    func thumbnail(of r: PalmRecord, maxPixelSize: Int = 132) -> UIImage? {
+        guard !r.photoFile.isEmpty else { return nil }
+        let url = dir.appendingPathComponent(r.photoFile)
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize
+        ]
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return UIImage(cgImage: cg)
     }
     func remove(_ r: PalmRecord) {
         if !r.photoFile.isEmpty { try? FileManager.default.removeItem(at: dir.appendingPathComponent(r.photoFile)) }
@@ -942,7 +957,7 @@ struct PalmRecordListView: View {
             ForEach(store.records) { r in
                 NavigationLink { PalmRecordDetailView(store: store, record: r) } label: {
                     HStack(spacing: KanyuV6.Metric.rowGap) {
-                        if let img = store.image(of: r) {
+                        if let img = store.thumbnail(of: r) {
                             Image(uiImage: img).resizable().scaledToFill()
                                 .frame(width: KanyuV6.Metric.iconTile, height: KanyuV6.Metric.iconTile).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                         }
@@ -987,8 +1002,12 @@ struct PalmRecordListView: View {
                 } else {
                     Button {
                         let url = FileManager.default.temporaryDirectory.appendingPathComponent("palm-records-export.json")
-                        do { try store.exportData().write(to: url, options: .atomic); exportCache = url; exportNote = "" }
-                        catch { exportNote = "导出失败：无法写入临时文件，请重试。" }
+                        let data = store.exportData()
+                        if data.isEmpty { exportNote = "导出失败：记录编码失败，请重试。" }
+                        else {
+                            do { try data.write(to: url, options: .atomic); exportCache = url; exportNote = "" }
+                            catch { exportNote = "导出失败：无法写入临时文件，请重试。" }
+                        }
                     } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted)
                 }
             }
