@@ -417,7 +417,10 @@ struct SynastryShareCardView: View {
                         Text("分享链接".scriptConverted).font(.system(.subheadline, design: .serif)).fontWeight(.semibold).foregroundStyle(Ky.ink)
                         Text(url).font(.caption).foregroundStyle(Ky.sub).textSelection(.enabled)
                         Button {
-                            UIPasteboard.general.string = url
+                            // 分享链接只留本机剪贴板、30 分钟过期，
+                            // 不经通用剪贴板同步到其他设备
+                            UIPasteboard.general.setItems([["public.utf8-plain-text": url]],
+                                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])
                             copied = true
                             KyV6.selection()
                         } label: {

@@ -1007,7 +1007,10 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 Spacer()
                 Button {
                     let dy = chart.dayunGanZhi.enumerated().map { "\(chart.dayunStartYear($0.offset)) \($0.element)" }.joined(separator: "、")
-                    UIPasteboard.general.string = "\(name.isEmpty ? "命盘" : name)：\(chart.pillars.joined(separator: " "))｜日主 \(chart.rizhu) 命宫 \(chart.mingGong) 身宫 \(chart.shenGong)｜起运 \(chart.qiyunDate)（\(chart.qiyunDirection)）｜大运：\(dy)"
+                    // 复制命盘摘要只留本机剪贴板、30 分钟过期，
+                    // 不经通用剪贴板同步到其他设备
+                    UIPasteboard.general.setItems([["public.utf8-plain-text": "\(name.isEmpty ? "命盘" : name)：\(chart.pillars.joined(separator: " "))｜日主 \(chart.rizhu) 命宫 \(chart.mingGong) 身宫 \(chart.shenGong)｜起运 \(chart.qiyunDate)（\(chart.qiyunDirection)）｜大运：\(dy)"]],
+                        options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])
                     copied = true
                     KyV6.selection()
                 } label: {

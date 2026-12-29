@@ -11,6 +11,7 @@ struct RootTabView: View {
     @ObservedObject private var errorCenter = AppErrorCenter.shared
     @State private var showingOnboarding = false
     @State private var tab = 0  // 默认落在「合参」主工作台
+    @Environment(\.scenePhase) private var scenePhase
 
     /// 显示设置（MyView (6) 深色三档）：跟随系统时返回 nil；浅色／深色强制对应外观
     private var appearanceScheme: ColorScheme? {
@@ -54,6 +55,23 @@ struct RootTabView: View {
             if let message = errorCenter.message {
                 AppErrorBanner(message: message) { errorCenter.dismiss() }
                     .padding(.horizontal, KanyuV6.Metric.pageInset).padding(.top, KanyuV6.Metric.spaceS)
+            }
+        }
+        // 隐私遮罩：切后台/进任务切换器时盖住命盘与档案，
+        // 系统快照只留宋纸底与应用名，回前台自动撤下
+        .overlay {
+            if scenePhase != .active {
+                ZStack {
+                    Ky.bg.ignoresSafeArea()
+                    VStack(spacing: KanyuV6.Metric.spaceM) {
+                        Image(systemName: "lock.fill")
+                            .font(.title2).foregroundStyle(Ky.qingdai)
+                        Text("三术合参".scriptConverted)
+                            .font(.system(.headline, design: .serif))
+                            .foregroundStyle(Ky.ink)
+                    }
+                }
+                .accessibilityHidden(true)
             }
         }
     }
