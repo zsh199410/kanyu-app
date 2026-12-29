@@ -10252,5 +10252,95 @@
     "before": "AstroEngine.calculate(birthDate: person.birthDate, longitude: person.useLongitude ? person.longitude : 107.8)",
     "after": "AstroEngine.cachedCalculate(birthDate: person.birthDate, longitude: person.useLongitude ? person.longitude : 107.8)",
     "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "@MainActor\nfinal class PhotoBox: ObservableObject {\n    @Published var image: UIImage?\n    func load(_ item: PhotosPickerItem?) async {\n        if let data = try? await item?.loadTransferable(type: Data.self),\n           let ui = UIImage(data: data) { image = ui.normalizedOrientation() }\n    }\n}",
+    "after": "@MainActor\nfinal class PhotoBox: ObservableObject {\n    @Published var image: UIImage?\n    // 代次守卫：连选两张时先选的慢加载不得盖掉后选的；\n    // 返回是否已换上本次图片，失败/过期时调用方不拿旧图识别\n    private var loadGeneration = 0\n    func load(_ item: PhotosPickerItem?) async -> Bool {\n        loadGeneration += 1\n        let generation = loadGeneration\n        guard let data = try? await item?.loadTransferable(type: Data.self),\n              let ui = UIImage(data: data),\n              generation == loadGeneration else { return false }\n        image = ui.normalizedOrientation()\n        return true\n    }\n}",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": ".onChange(of: item) { _, new in Task { @MainActor in await box.load(new); detect() } }",
+    "after": ".onChange(of: item) { _, new in Task { @MainActor in if await box.load(new) { detect() } } }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": ".onChange(of: item) { _, new in Task { @MainActor in await box.load(new); detectFace() } }",
+    "after": ".onChange(of: item) { _, new in Task { @MainActor in if await box.load(new) { detectFace() } } }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    await MainActor.run {\n                        edgeImage = edge",
+    "after": "                    await MainActor.run {\n                        // 已换图则旧边缘结果作废，不贴到新图上\n                        guard box.image === img else { return }\n                        edgeImage = edge",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "await MainActor.run { if gated { faceNote = \"头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。\".scriptConverted } }",
+    "after": "await MainActor.run { if gated, box.image === img { faceNote = \"头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。\".scriptConverted } }",
+    "count": 3
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                await MainActor.run {\n                    if let r = ratios { fiveEyes = r }",
+    "after": "                await MainActor.run {\n                    // 已换图则旧标线/五眼结果作废，不贴到新图上\n                    guard box.image === img else { return }\n                    if let r = ratios { fiveEyes = r }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                        DispatchQueue.main.async {\n                            pdfURL = u\n                            generatingPDF = false\n                        }",
+    "after": "                        DispatchQueue.main.async {\n                            // 生成途中换了人：旧命书不挂到新人页下\n                            if activePerson.id == target.id { pdfURL = u }\n                            generatingPDF = false\n                        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n                }.buttonStyle(.plain).foregroundStyle(Ky.ink)",
+    "after": "                    .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)\n                    .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))\n                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n                }.buttonStyle(.plain).foregroundStyle(Ky.ink).disabled(generatingPDF)",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "    @State private var showRecomputeHint = false",
+    "after": "    @State private var showRecomputeHint = false\n    @State private var recomputeHintGeneration = 0",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "        if showHint {\n            showRecomputeHint = true\n            Task {\n                try? await Task.sleep(nanoseconds: 600_000_000)\n                showRecomputeHint = false\n            }\n        }",
+    "after": "        if showHint {\n            showRecomputeHint = true\n            recomputeHintGeneration += 1\n            let generation = recomputeHintGeneration\n            Task {\n                try? await Task.sleep(nanoseconds: 600_000_000)\n                // 连改参数时旧计时不得提前熄灭新提示\n                if generation == recomputeHintGeneration { showRecomputeHint = false }\n            }\n        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "    private func load() async {\n        isLoading = true\n        errorText = nil\n        do {\n            data = try await BacktestClient.fetch()\n        } catch {\n            errorText = error.localizedDescription\n        }\n        isLoading = false\n    }",
+    "after": "    private func load() async {\n        // 防重入：首载/重试/刷新不并发，旧响应不盖新响应\n        guard !isLoading else { return }\n        isLoading = true\n        errorText = nil\n        defer { isLoading = false }\n        do {\n            data = try await BacktestClient.fetch()\n        } catch is CancellationError {\n            // 离开页面取消首载不是失败，不留错误卡\n        } catch let error as URLError where error.code == .cancelled {\n        } catch {\n            errorText = error.localizedDescription\n        }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "                if let errorText = errorText, data == nil {\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n                        Text(\"回测暂未取到\".scriptConverted)",
+    "after": "                if let errorText = errorText {\n                    VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {\n                        Text((data == nil ? \"回测暂未取到\" : \"刷新失败，仍显示上次结果\").scriptConverted)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "                        Button(\"重试\".scriptConverted) {\n                            Task { await load() }\n                        }\n                        .buttonStyle(.bordered).tint(Ky.qingdai)",
+    "after": "                        Button(\"重试\".scriptConverted) {\n                            Task { await load() }\n                        }\n                        .buttonStyle(.bordered).tint(Ky.qingdai).disabled(isLoading)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "    private func startRound() async {\n        busy = true\n        errorText = \"\"\n        do {\n            let out = try await BlindTestClient.fetchQuiz(count: countChoice)\n            quiz = out\n            answers = [:]\n            currentIndex = 0\n            result = nil\n            phase = .answering\n        } catch {\n            errorText = error.localizedDescription\n        }\n        busy = false\n    }",
+    "after": "    private func startRound() async {\n        guard !busy else { return }\n        busy = true\n        errorText = \"\"\n        defer { busy = false }\n        do {\n            let out = try await BlindTestClient.fetchQuiz(count: countChoice)\n            quiz = out\n            answers = [:]\n            currentIndex = 0\n            result = nil\n            phase = .answering\n        } catch is URLError {\n            errorText = \"网络未通或超时，请检查网络后重试。\".scriptConverted\n        } catch {\n            errorText = error.localizedDescription\n        }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "    private func submitRound() async {\n        busy = true\n        errorText = \"\"\n        do {\n            let out = try await BlindTestClient.submit(answers: answers)\n            result = out\n            phase = .result\n            let rec: [String: Any] = [\"score\": out.score, \"total\": out.total, \"at\": ISO8601DateFormatter().string(from: Date())]\n            UserDefaults.standard.set(rec, forKey: Self.lastKey)\n        } catch {\n            errorText = error.localizedDescription\n        }\n        busy = false\n    }",
+    "after": "    private func submitRound() async {\n        guard !busy else { return }\n        busy = true\n        errorText = \"\"\n        defer { busy = false }\n        do {\n            let out = try await BlindTestClient.submit(answers: answers)\n            result = out\n            phase = .result\n            let rec: [String: Any] = [\"score\": out.score, \"total\": out.total, \"at\": ISO8601DateFormatter().string(from: Date())]\n            UserDefaults.standard.set(rec, forKey: Self.lastKey)\n        } catch is URLError {\n            // 交卷失败答案保留在本页，可直接再点交卷重试\n            errorText = \"网络未通或超时，答案已保留，请检查网络后重试。\".scriptConverted\n        } catch {\n            errorText = error.localizedDescription\n        }\n    }",
+    "count": 1
   }
 ]
