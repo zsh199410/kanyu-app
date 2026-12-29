@@ -10426,5 +10426,47 @@
     "before": "        dayInfoCache[key] = info\n        return info",
     "after": "        // 逐日翻历不无限累积 DayInfo，封顶后整清重建\n        if dayInfoCache.count > 128 { dayInfoCache.removeAll() }\n        dayInfoCache[key] = info\n        return info",
     "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))",
+    "after": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))\n        // 人物增删改/导入后旧导出文件作废，分享前须重新生成\n        .onChange(of: store.people) { _, _ in exportCache = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in\n            if case .success(let url) = r, url.startAccessingSecurityScopedResource(),\n               let data = try? Data(contentsOf: url) {\n                let n = store.importData(data)\n                importNote = n > 0 ? \"已导入 \\(n) 位（同 ID 自动跳过）\" : \"没导入：文件格式不对或全是已有命例\"\n                url.stopAccessingSecurityScopedResource()\n            } else {\n                importNote = \"没导入：无法打开所选文件，请重新选择命例 JSON。\"\n            }\n        }",
+    "after": "        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in\n            guard case .success(let url) = r else {\n                importNote = \"没导入：无法打开所选文件，请重新选择命例 JSON。\"\n                return\n            }\n            // 作用域 defer 释放：读文件失败也不漏；未获作用域仍尝试读（与备份导入同式）\n            let scoped = url.startAccessingSecurityScopedResource()\n            defer { if scoped { url.stopAccessingSecurityScopedResource() } }\n            if let data = try? Data(contentsOf: url) {\n                let n = store.importData(data)\n                importNote = n > 0 ? \"已导入 \\(n) 位（同 ID 自动跳过）\" : \"没导入：文件格式不对或全是已有命例\"\n            } else {\n                importNote = \"没导入：无法打开所选文件，请重新选择命例 JSON。\"\n            }\n        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "        .navigationTitle(\"前瞻登记\".scriptConverted)",
+    "after": "        .navigationTitle(\"前瞻登记\".scriptConverted)\n        // 登记增删/标状态后旧导出文件作废，分享前须重新生成\n        .onChange(of: store.entries.map { \"\\($0.id.uuidString)|\\($0.status)\" }) { _, _ in exportCache = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "        .navigationTitle(\"测量记录\".scriptConverted)",
+    "after": "        .navigationTitle(\"测量记录\".scriptConverted)\n        // 记录增删后旧导出文件作废，分享前须重新生成\n        .onChange(of: store.records.map(\\.id)) { _, _ in exportCache = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "        .navigationTitle(\"全家盘\".scriptConverted)",
+    "after": "        .navigationTitle(\"全家盘\".scriptConverted)\n        // 换选三人后旧全家海报作废，避免分享上一组人的海报\n        .onChange(of: [aId, bId, cId]) { _, _ in posterURL = nil; posterImage = nil; saveMessage = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "                    .sensoryFeedback(.selection, trigger: includeLocalAIHistory)",
+    "after": "                    .sensoryFeedback(.selection, trigger: includeLocalAIHistory)\n                    // 开关改了备份内容构成，已生成的备份包作废须重新导出\n                    .onChange(of: includeLocalAIHistory) { _, _ in exportURL = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "                note = restore(from: url)",
+    "after": "                note = restore(from: url)\n                exportURL = nil  // 恢复改了本机数据，旧备份包不再代表当前数据",
+    "count": 1
   }
 ]
