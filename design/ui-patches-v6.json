@@ -10510,5 +10510,35 @@
     "before": "        if fm.fileExists(atPath: peopleURL.path) {\n            try encoder.encode(peopleStore.people).write(to: docs.appendingPathComponent(\"people.json\"), options: .atomic)\n        }\n        if fm.fileExists(atPath: forecastsURL.path) {\n            try encoder.encode(forecastStore.entries).write(to: docs.appendingPathComponent(\"forecasts.json\"), options: .atomic)\n        }\n        if fm.fileExists(atPath: palmsURL.path) {\n            try encoder.encode(palmStore.records).write(to: docs.appendingPathComponent(\"palm_records.json\"), options: .atomic)\n        }",
     "after": "        if fm.fileExists(atPath: peopleURL.path) {\n            try encoder.encode(peopleStore.people).write(to: docs.appendingPathComponent(\"people.json\"), options: .atomic)\n            DataProtection.applyComplete(to: docs.appendingPathComponent(\"people.json\"))\n        }\n        if fm.fileExists(atPath: forecastsURL.path) {\n            try encoder.encode(forecastStore.entries).write(to: docs.appendingPathComponent(\"forecasts.json\"), options: .atomic)\n            DataProtection.applyComplete(to: docs.appendingPathComponent(\"forecasts.json\"))\n        }\n        if fm.fileExists(atPath: palmsURL.path) {\n            try encoder.encode(palmStore.records).write(to: docs.appendingPathComponent(\"palm_records.json\"), options: .atomic)\n            DataProtection.applyComplete(to: docs.appendingPathComponent(\"palm_records.json\"))\n        }",
     "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "        .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel(); qwen.cancel() } }\n        .onDisappear { controller.cancel(); qwen.cancel() }",
+    "after": "        .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel(); qwen.cancel() } }\n        // 长推理/模型下载防自动锁屏：锁屏触发 scenePhase 取消，任务结束或离页即恢复\n        .onChange(of: controller.busy || qwen.working) { _, active in UIApplication.shared.isIdleTimerDisabled = active }\n        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false; controller.cancel(); qwen.cancel() }",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "        .onDisappear { speaker.stop() }",
+    "after": "        // 朗读防自动锁屏：无后台音频模式，锁屏即停读；读完或离页即恢复\n        .onChange(of: speaker.speaking) { _, active in UIApplication.shared.isIdleTimerDisabled = active }\n        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false; speaker.stop() }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .navigationTitle(p.name.isEmpty ? \"命主详情\".scriptConverted : p.name)\n        .navigationBarTitleDisplayMode(.inline)",
+    "after": "        .navigationTitle(p.name.isEmpty ? \"命主详情\".scriptConverted : p.name)\n        .navigationBarTitleDisplayMode(.inline)\n        // 命书生成防自动锁屏，生成结束或离页即恢复\n        .onChange(of: generatingPDF) { _, active in UIApplication.shared.isIdleTimerDisabled = active }\n        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "        .navigationTitle(\"盲测模式\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+    "after": "        .navigationTitle(\"盲测模式\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        // 出题/交卷请求防自动锁屏（单请求最长 60 秒），结束或离页即恢复\n        .onChange(of: busy) { _, active in UIApplication.shared.isIdleTimerDisabled = active }\n        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "        .navigationTitle(\"历史回测\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
+    "after": "        .navigationTitle(\"历史回测\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        // 回测加载防自动锁屏（请求最长 30 秒），结束或离页即恢复\n        .onChange(of: isLoading) { _, active in UIApplication.shared.isIdleTimerDisabled = active }\n        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }",
+    "count": 1
   }
 ]
