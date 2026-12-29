@@ -192,10 +192,11 @@ struct PeopleView: View {
     // UI 2.1 第6批：删除人物须确认（出生时间是唯一输入，无自动备份）
     @State private var pendingDeletePerson: Person? = nil
     @State private var showDeleteConfirm = false
-    private static var fmt: DateFormatter {
+    // 静态单例：人物列表逐行不再每行新建 DateFormatter
+    private static let fmt: DateFormatter = {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600); return f
-    }
+    }()
     // UI 2.1 第6批：搜索跨启动保留（SceneStorage）
     @SceneStorage("people.query") private var query = ""
     @State private var importing = false

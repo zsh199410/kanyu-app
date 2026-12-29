@@ -64,6 +64,8 @@ enum AlmanacLunarCache {
             let l = Solar.fromYmdHms(year: y, month: m, day: d, hour: 12, minute: 0).lunar
             out.append(l.day == 1 ? "\(l.monthInChinese)月" : l.dayInChinese)
         }
+        // 与八字/紫微/星盘缓存同式封顶，翻月不无限累积
+        if monthLabelsCache.count > 64 { monthLabelsCache.removeAll() }
         monthLabelsCache[key] = out
         return out
     }
@@ -109,6 +111,8 @@ enum AlmanacLunarCache {
             times: tList,
             year: l.year
         )
+        // 逐日翻历不无限累积 DayInfo，封顶后整清重建
+        if dayInfoCache.count > 128 { dayInfoCache.removeAll() }
         dayInfoCache[key] = info
         return info
     }

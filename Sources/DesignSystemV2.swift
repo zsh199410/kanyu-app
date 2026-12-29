@@ -401,10 +401,12 @@ enum AppSettings {
 /// 中文图形日历选择器：内联整月日历＋中文年月标题，替代系统紧凑弹窗（弹窗月名曾跟随设备语言出英文）
 struct KyChineseDatePicker: View {
     @Binding var date: Date
-    private var title: String {
+    // 静态单例：标题每次 body 求值不再新建 DateFormatter
+    private static let titleFmt: DateFormatter = {
         let f = DateFormatter(); f.locale = Locale(identifier: "zh_CN"); f.dateFormat = "yyyy年M月d日 EEEE"
-        return f.string(from: date)
-    }
+        return f
+    }()
+    private var title: String { Self.titleFmt.string(from: date) }
     var body: some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.datePickerTitleGap) {
             Text(title.scriptConverted).font(.subheadline).fontWeight(.semibold).monospacedDigit().foregroundStyle(Ky.ink)

@@ -66,10 +66,10 @@ enum ReportHistory {
     }
 
     private static func entry(for url: URL) -> ReportHistoryEntry? {
-        let fm = FileManager.default
-        guard let attrs = try? fm.attributesOfItem(atPath: url.path) else { return nil }
-        let date = (attrs[.modificationDate] as? Date) ?? Date()
-        let size = (attrs[.size] as? Int) ?? 0
+        // 复用目录枚举已预取的修改时间/大小，不再逐文件查属性
+        guard let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey]) else { return nil }
+        let date = values.contentModificationDate ?? Date()
+        let size = values.fileSize ?? 0
         let raw = url.deletingPathExtension().lastPathComponent
         let kind: String
         let icon: String
@@ -205,13 +205,14 @@ struct ReportCenterView: View {
         return "命书档位：" + parts.joined(separator: " · ") + " 份"
     }
 
-    private static var dateFmt: DateFormatter {
+    // 静态单例：逐行渲染不再每行新建 DateFormatter
+    private static let dateFmt: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return f
-    }
+    }()
 
     var body: some View {
         ScrollView {
@@ -291,8 +292,9 @@ struct ReportCenterView: View {
         .background(Ky.bg)
         .navigationTitle("报告中心".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
-        .task { entries = ReportHistory.scan() }
-        .refreshable { entries = ReportHistory.scan() }
+        // 扫描含递归枚举与逐份 PDF 元数据读取，放后台不卡首帧
+        .task { entries = await Task.detached(priority: .userInitiated) { ReportHistory.scan() }.value }
+        .refreshable { entries = await Task.detached(priority: .userInitiated) { ReportHistory.scan() }.value }
     }
 
     /// G8：年度报告区段入口行（与 historyRow 同款式，无分享按钮；标题与副标题由调用方一次转换）

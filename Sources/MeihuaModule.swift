@@ -1072,13 +1072,14 @@ struct MeihuaView: View {
     @State private var errorText = ""
     @FocusState private var fieldFocused: Bool
 
-    private var dateFormatter: DateFormatter {
+    // 静态单例：收据一行两次格式化不再新建两个 DateFormatter
+    private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd HH:mm"
         f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)
         return f
-    }
+    }()
 
     var body: some View {
         ScrollView {
@@ -1211,7 +1212,7 @@ struct MeihuaView: View {
             VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
                 Text("起卦收据".scriptConverted)
                     .font(.headline)
-                Text("钟表时间 \(dateFormatter.string(from: r.clock)) · 真太阳时 \(dateFormatter.string(from: r.corrected))（校正 \(String(format: "%.1f", r.correctionMinutes)) 分钟，经度 \(String(format: "%.1f°", r.lon))）".scriptConverted)
+                Text("钟表时间 \(Self.dateFormatter.string(from: r.clock)) · 真太阳时 \(Self.dateFormatter.string(from: r.corrected))（校正 \(String(format: "%.1f", r.correctionMinutes)) 分钟，经度 \(String(format: "%.1f°", r.lon))）".scriptConverted)
                     .font(.subheadline)
                 let lunarHead: String = "农历".scriptConverted + "\(r.yearBranch)年\(r.month)月\(r.day)日\(r.hourBranch)时" + (r.isLeap ? "（闰月）".scriptConverted : "")
                 let lunarLine: String = lunarHead + " · 问事：".scriptConverted + (r.question.isEmpty ? "（未填）" : r.question)
