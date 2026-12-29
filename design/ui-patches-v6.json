@@ -10342,5 +10342,89 @@
     "before": "    private func submitRound() async {\n        busy = true\n        errorText = \"\"\n        do {\n            let out = try await BlindTestClient.submit(answers: answers)\n            result = out\n            phase = .result\n            let rec: [String: Any] = [\"score\": out.score, \"total\": out.total, \"at\": ISO8601DateFormatter().string(from: Date())]\n            UserDefaults.standard.set(rec, forKey: Self.lastKey)\n        } catch {\n            errorText = error.localizedDescription\n        }\n        busy = false\n    }",
     "after": "    private func submitRound() async {\n        guard !busy else { return }\n        busy = true\n        errorText = \"\"\n        defer { busy = false }\n        do {\n            let out = try await BlindTestClient.submit(answers: answers)\n            result = out\n            phase = .result\n            let rec: [String: Any] = [\"score\": out.score, \"total\": out.total, \"at\": ISO8601DateFormatter().string(from: Date())]\n            UserDefaults.standard.set(rec, forKey: Self.lastKey)\n        } catch is URLError {\n            // 交卷失败答案保留在本页，可直接再点交卷重试\n            errorText = \"网络未通或超时，答案已保留，请检查网络后重试。\".scriptConverted\n        } catch {\n            errorText = error.localizedDescription\n        }\n    }",
     "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "    private static func entry(for url: URL) -> ReportHistoryEntry? {\n        let fm = FileManager.default\n        guard let attrs = try? fm.attributesOfItem(atPath: url.path) else { return nil }\n        let date = (attrs[.modificationDate] as? Date) ?? Date()\n        let size = (attrs[.size] as? Int) ?? 0",
+    "after": "    private static func entry(for url: URL) -> ReportHistoryEntry? {\n        // 复用目录枚举已预取的修改时间/大小，不再逐文件查属性\n        guard let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey]) else { return nil }\n        let date = values.contentModificationDate ?? Date()\n        let size = values.fileSize ?? 0",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "    private static var dateFmt: DateFormatter {\n        let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)\n        return f\n    }",
+    "after": "    // 静态单例：逐行渲染不再每行新建 DateFormatter\n    private static let dateFmt: DateFormatter = {\n        let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)\n        return f\n    }()",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "        .task { entries = ReportHistory.scan() }",
+    "after": "        // 扫描含递归枚举与逐份 PDF 元数据读取，放后台不卡首帧\n        .task { entries = await Task.detached(priority: .userInitiated) { ReportHistory.scan() }.value }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "        .refreshable { entries = ReportHistory.scan() }",
+    "after": "        .refreshable { entries = await Task.detached(priority: .userInitiated) { ReportHistory.scan() }.value }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "    private static func entry(for url: URL) -> AnnualArchiveEntry? {\n        let fm = FileManager.default\n        guard let attrs = try? fm.attributesOfItem(atPath: url.path) else { return nil }\n        let date = (attrs[.modificationDate] as? Date) ?? Date()\n        let size = (attrs[.size] as? Int) ?? 0",
+    "after": "    private static func entry(for url: URL) -> AnnualArchiveEntry? {\n        // 复用目录枚举已预取的修改时间/大小，不再逐文件查属性\n        guard let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey]) else { return nil }\n        let date = values.contentModificationDate ?? Date()\n        let size = values.fileSize ?? 0",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "    static var dateFmt: DateFormatter {\n        let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)\n        return f\n    }",
+    "after": "    // 静态单例：逐行渲染不再每行新建 DateFormatter\n    static let dateFmt: DateFormatter = {\n        let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)\n        return f\n    }()",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "        .task { entries = AnnualArchive.scan() }",
+    "after": "        // 目录扫描放后台，不卡首帧\n        .task { entries = await Task.detached(priority: .userInitiated) { AnnualArchive.scan() }.value }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "        .refreshable { entries = AnnualArchive.scan() }",
+    "after": "        .refreshable { entries = await Task.detached(priority: .userInitiated) { AnnualArchive.scan() }.value }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "    private static var fmt: DateFormatter {\n        let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600); return f\n    }",
+    "after": "    // 静态单例：人物列表逐行不再每行新建 DateFormatter\n    private static let fmt: DateFormatter = {\n        let f = DateFormatter(); f.locale = Locale(identifier: \"en_US_POSIX\"); f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600); return f\n    }()",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "    private var dateFormatter: DateFormatter {\n        let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)\n        return f\n    }",
+    "after": "    // 静态单例：收据一行两次格式化不再新建两个 DateFormatter\n    private static let dateFormatter: DateFormatter = {\n        let f = DateFormatter()\n        f.locale = Locale(identifier: \"en_US_POSIX\")\n        f.dateFormat = \"yyyy-MM-dd HH:mm\"\n        f.timeZone = TimeZone(secondsFromGMT: 8 * 3600)\n        return f\n    }()",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "钟表时间 \\(dateFormatter.string(from: r.clock)) · 真太阳时 \\(dateFormatter.string(from: r.corrected))",
+    "after": "钟表时间 \\(Self.dateFormatter.string(from: r.clock)) · 真太阳时 \\(Self.dateFormatter.string(from: r.corrected))",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "struct KyChineseDatePicker: View {\n    @Binding var date: Date\n    private var title: String {\n        let f = DateFormatter(); f.locale = Locale(identifier: \"zh_CN\"); f.dateFormat = \"yyyy年M月d日 EEEE\"\n        return f.string(from: date)\n    }",
+    "after": "struct KyChineseDatePicker: View {\n    @Binding var date: Date\n    // 静态单例：标题每次 body 求值不再新建 DateFormatter\n    private static let titleFmt: DateFormatter = {\n        let f = DateFormatter(); f.locale = Locale(identifier: \"zh_CN\"); f.dateFormat = \"yyyy年M月d日 EEEE\"\n        return f\n    }()\n    private var title: String { Self.titleFmt.string(from: date) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "        monthLabelsCache[key] = out\n        return out",
+    "after": "        // 与八字/紫微/星盘缓存同式封顶，翻月不无限累积\n        if monthLabelsCache.count > 64 { monthLabelsCache.removeAll() }\n        monthLabelsCache[key] = out\n        return out",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "        dayInfoCache[key] = info\n        return info",
+    "after": "        // 逐日翻历不无限累积 DayInfo，封顶后整清重建\n        if dayInfoCache.count > 128 { dayInfoCache.removeAll() }\n        dayInfoCache[key] = info\n        return info",
+    "count": 1
   }
 ]
