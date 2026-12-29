@@ -85,7 +85,9 @@ final class PeopleStore: ObservableObject {
         if let list = try? JSONDecoder().decode([Person].self, from: data) { people = list }
         else { // 解码失败：先把坏档备份保全，绝不静默当空数据（备份文件勿删，交助手处理）
             // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住
-            try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json"), options: .atomic)
+            let corruptURL = fileURL.deletingPathExtension().appendingPathExtension("corrupt.json")
+            try? data.write(to: corruptURL, options: .atomic)
+            DataProtection.applyComplete(to: corruptURL)  // 坏档含全部人物生辰，保护级别与主存档一致
         }
     }
     func save() { _ = persistPeople() }

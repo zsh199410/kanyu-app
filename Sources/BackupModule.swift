@@ -244,6 +244,7 @@ struct BackupView: View {
                 guard let data = snapshot.fileData[name] else { throw CocoaError(.fileReadCorruptFile) }
                 try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try data.write(to: url, options: .atomic)
+                DataProtection.applyComplete(to: url)  // 回滚写回的存档恢复完整保护，不等下次启动
             } else if fm.fileExists(atPath: url.path) {
                 try fm.removeItem(at: url)
             }
@@ -334,6 +335,7 @@ struct BackupView: View {
             let destination = docs.appendingPathComponent("AppData/index.json")
             try fm.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
             try data.write(to: destination, options: .atomic)
+            DataProtection.applyComplete(to: destination)  // 勘察案件含客户信息，恢复后即完整保护
             parts.append("勘察案件已恢复（重启 App 后生效）")
         }
 
@@ -380,12 +382,15 @@ struct BackupView: View {
         let encoder = JSONEncoder()
         if fm.fileExists(atPath: peopleURL.path) {
             try encoder.encode(peopleStore.people).write(to: docs.appendingPathComponent("people.json"), options: .atomic)
+            DataProtection.applyComplete(to: docs.appendingPathComponent("people.json"))
         }
         if fm.fileExists(atPath: forecastsURL.path) {
             try encoder.encode(forecastStore.entries).write(to: docs.appendingPathComponent("forecasts.json"), options: .atomic)
+            DataProtection.applyComplete(to: docs.appendingPathComponent("forecasts.json"))
         }
         if fm.fileExists(atPath: palmsURL.path) {
             try encoder.encode(palmStore.records).write(to: docs.appendingPathComponent("palm_records.json"), options: .atomic)
+            DataProtection.applyComplete(to: docs.appendingPathComponent("palm_records.json"))
         }
         return parts.isEmpty ? "包里没有可识别的数据文件。" : "恢复结果：" + parts.joined(separator: " · ")
     }

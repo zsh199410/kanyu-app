@@ -24,7 +24,11 @@ final class ForecastStore: ObservableObject {
         if let data = try? Data(contentsOf: fileURL) {
             if let list = try? JSONDecoder().decode([ForecastEntry].self, from: data) { entries = list }
             // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住
-            else { try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension("corrupt.json"), options: .atomic) }
+            else {
+                let corruptURL = fileURL.deletingPathExtension().appendingPathExtension("corrupt.json")
+                try? data.write(to: corruptURL, options: .atomic)
+                DataProtection.applyComplete(to: corruptURL)  // 坏档含全部前瞻登记，保护级别与主存档一致
+            }
         }
     }
     func save() {

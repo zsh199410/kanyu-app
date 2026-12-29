@@ -898,7 +898,11 @@ final class PalmRecordStore: ObservableObject {
         if let data = try? Data(contentsOf: indexURL) {
             if let list = try? JSONDecoder().decode([PalmRecord].self, from: data) { records = list }
             // 原子覆盖：旧 corrupt.json 已存在时 copyItem 会失败、最新坏档保不住
-            else { try? data.write(to: indexURL.deletingPathExtension().appendingPathExtension("corrupt.json"), options: .atomic) }
+            else {
+                let corruptURL = indexURL.deletingPathExtension().appendingPathExtension("corrupt.json")
+                try? data.write(to: corruptURL, options: .atomic)
+                DataProtection.applyComplete(to: corruptURL)  // 坏档含全部手相记录，保护级别与主存档一致
+            }
         }
     }
     func save() {
@@ -920,6 +924,7 @@ final class PalmRecordStore: ObservableObject {
             let f = "\(rec.id.uuidString).jpg"
             do {
                 try jpg.write(to: dir.appendingPathComponent(f), options: .atomic)
+                DataProtection.applyComplete(to: dir.appendingPathComponent(f))  // 手相/面相照片与索引同级保护
                 rec.photoFile = f
             } catch {
                 AppErrorCenter.shared.report("手相照片保存失败，测量记录已保存但未附照片：请重试拍摄。")
