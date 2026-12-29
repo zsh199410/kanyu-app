@@ -236,6 +236,9 @@ struct BacktestView: View {
         }
         .navigationTitle("历史回测".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        // 回测加载防自动锁屏（请求最长 30 秒），结束或离页即恢复
+        .onChange(of: isLoading) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("刷新".scriptConverted) {

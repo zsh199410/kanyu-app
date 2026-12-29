@@ -1028,7 +1028,9 @@ struct InterpretView: View {
             }.padding(KanyuV6.Metric.pageInset).padding(.bottom, 100)
         }
         .background(Ky.bg)
-        .onDisappear { speaker.stop() }
+        // 朗读防自动锁屏：无后台音频模式，锁屏即停读；读完或离页即恢复
+        .onChange(of: speaker.speaking) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false; speaker.stop() }
         .navigationTitle(name.isEmpty ? "30 条五典解盘".scriptConverted : "解盘 · ".scriptConverted + name)
         .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)

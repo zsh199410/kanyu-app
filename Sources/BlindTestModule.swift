@@ -217,6 +217,9 @@ struct BlindTestView: View {
         .background(Ky.bg)
         .navigationTitle("盲测模式".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        // 出题/交卷请求防自动锁屏（单请求最长 60 秒），结束或离页即恢复
+        .onChange(of: busy) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 
     @ViewBuilder

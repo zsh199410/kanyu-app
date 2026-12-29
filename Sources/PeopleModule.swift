@@ -499,6 +499,9 @@ struct PersonDetailView: View {
         .background(Ky.bg)
         .navigationTitle(p.name.isEmpty ? "命主详情".scriptConverted : p.name)
         .navigationBarTitleDisplayMode(.inline)
+        // 命书生成防自动锁屏，生成结束或离页即恢复
+        .onChange(of: generatingPDF) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .toolbar {
             if store.people.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {

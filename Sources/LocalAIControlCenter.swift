@@ -83,5 +83,8 @@ struct LocalAIControlCenter: View {
         .onChange(of: phase) { _, value in
             if value != .active { AutomaticLocalAIQueue.shared.clearCache() }
         }
+        // 模型下载/推理防自动锁屏，结束或离页即恢复
+        .onChange(of: controller.busy || qwen.working || qwen.inferring) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 }

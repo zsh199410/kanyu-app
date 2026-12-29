@@ -611,7 +611,9 @@ struct AskView: View {
         .onChange(of: peopleStore.people) { _, people in controller.reconcile(people) }
         .onChange(of: input) { _, _ in controller.inputsChanged() }
         .onChange(of: scenePhase) { _, phase in if phase != .active { controller.cancel(); qwen.cancel() } }
-        .onDisappear { controller.cancel(); qwen.cancel() }
+        // 长推理/模型下载防自动锁屏：锁屏触发 scenePhase 取消，任务结束或离页即恢复
+        .onChange(of: controller.busy || qwen.working) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false; controller.cancel(); qwen.cancel() }
     }
 
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {
