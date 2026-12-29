@@ -537,7 +537,8 @@ struct PersonDetailView: View {
                     DispatchQueue.global(qos: .userInitiated).async {
                         let u = ReportBuilder.makePDF(for: target)
                         DispatchQueue.main.async {
-                            pdfURL = u
+                            // 生成途中换了人：旧命书不挂到新人页下
+                            if activePerson.id == target.id { pdfURL = u }
                             generatingPDF = false
                         }
                     }
@@ -553,7 +554,7 @@ struct PersonDetailView: View {
                     .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
                     .background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline))
-                }.buttonStyle(.plain).foregroundStyle(Ky.ink)
+                }.buttonStyle(.plain).foregroundStyle(Ky.ink).disabled(generatingPDF)
             }
 
             ShareLink(item: aiPrompt(person: p, chart: ch, ziwei: zw)) {

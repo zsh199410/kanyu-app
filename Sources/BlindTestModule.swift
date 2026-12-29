@@ -450,8 +450,10 @@ struct BlindTestView: View {
     }
 
     private func startRound() async {
+        guard !busy else { return }
         busy = true
         errorText = ""
+        defer { busy = false }
         do {
             let out = try await BlindTestClient.fetchQuiz(count: countChoice)
             quiz = out
@@ -459,24 +461,29 @@ struct BlindTestView: View {
             currentIndex = 0
             result = nil
             phase = .answering
+        } catch is URLError {
+            errorText = "网络未通或超时，请检查网络后重试。".scriptConverted
         } catch {
             errorText = error.localizedDescription
         }
-        busy = false
     }
 
     private func submitRound() async {
+        guard !busy else { return }
         busy = true
         errorText = ""
+        defer { busy = false }
         do {
             let out = try await BlindTestClient.submit(answers: answers)
             result = out
             phase = .result
             let rec: [String: Any] = ["score": out.score, "total": out.total, "at": ISO8601DateFormatter().string(from: Date())]
             UserDefaults.standard.set(rec, forKey: Self.lastKey)
+        } catch is URLError {
+            // 交卷失败答案保留在本页，可直接再点交卷重试
+            errorText = "网络未通或超时，答案已保留，请检查网络后重试。".scriptConverted
         } catch {
             errorText = error.localizedDescription
         }
-        busy = false
     }
 }

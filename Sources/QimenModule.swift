@@ -1115,6 +1115,7 @@ struct QimenHomeView: View {
     @State private var pinchScale: CGFloat = 1.0
     // UI 2.1 第3批：参数变更后「正在重新起局」轻量提示
     @State private var showRecomputeHint = false
+    @State private var recomputeHintGeneration = 0
     // 起局只在时间变时算一次：排盘是纯计算但不便宜，body 每求值一次就重算会拖滑动；
     // 初值直接起局，避免首帧先闪一下「未能起局」
     @State private var cachedChart: QimenEngine.Chart? = QimenEngine.chart(for: Date())
@@ -1123,9 +1124,12 @@ struct QimenHomeView: View {
     private func recompute(showHint: Bool = false) {
         if showHint {
             showRecomputeHint = true
+            recomputeHintGeneration += 1
+            let generation = recomputeHintGeneration
             Task {
                 try? await Task.sleep(nanoseconds: 600_000_000)
-                showRecomputeHint = false
+                // 连改参数时旧计时不得提前熄灭新提示
+                if generation == recomputeHintGeneration { showRecomputeHint = false }
             }
         }
         let lon: Double? = solar ? longitude : nil

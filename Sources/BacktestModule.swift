@@ -178,14 +178,19 @@ struct BacktestView: View {
     }
 
     private func load() async {
+        // 防重入：首载/重试/刷新不并发，旧响应不盖新响应
+        guard !isLoading else { return }
         isLoading = true
         errorText = nil
+        defer { isLoading = false }
         do {
             data = try await BacktestClient.fetch()
+        } catch is CancellationError {
+            // 离开页面取消首载不是失败，不留错误卡
+        } catch let error as URLError where error.code == .cancelled {
         } catch {
             errorText = error.localizedDescription
         }
-        isLoading = false
     }
 
     var body: some View {
@@ -196,9 +201,9 @@ struct BacktestView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, KanyuV6.Metric.sectionGap)
                 }
-                if let errorText = errorText, data == nil {
+                if let errorText = errorText {
                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                        Text("回测暂未取到".scriptConverted)
+                        Text((data == nil ? "回测暂未取到" : "刷新失败，仍显示上次结果").scriptConverted)
                             .font(.headline).foregroundStyle(Ky.ink)
                         Text(errorText.scriptConverted)
                             .font(.callout).foregroundStyle(Ky.cinnabar)
@@ -207,7 +212,7 @@ struct BacktestView: View {
                         Button("重试".scriptConverted) {
                             Task { await load() }
                         }
-                        .buttonStyle(.bordered).tint(Ky.qingdai)
+                        .buttonStyle(.bordered).tint(Ky.qingdai).disabled(isLoading)
                     }
                     .kyCard()
                 }

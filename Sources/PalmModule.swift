@@ -70,9 +70,17 @@ struct FittedImage<Overlay: View>: View {
 @MainActor
 final class PhotoBox: ObservableObject {
     @Published var image: UIImage?
-    func load(_ item: PhotosPickerItem?) async {
-        if let data = try? await item?.loadTransferable(type: Data.self),
-           let ui = UIImage(data: data) { image = ui.normalizedOrientation() }
+    // 代次守卫：连选两张时先选的慢加载不得盖掉后选的；
+    // 返回是否已换上本次图片，失败/过期时调用方不拿旧图识别
+    private var loadGeneration = 0
+    func load(_ item: PhotosPickerItem?) async -> Bool {
+        loadGeneration += 1
+        let generation = loadGeneration
+        guard let data = try? await item?.loadTransferable(type: Data.self),
+              let ui = UIImage(data: data),
+              generation == loadGeneration else { return false }
+        image = ui.normalizedOrientation()
+        return true
     }
 }
 
@@ -468,7 +476,7 @@ struct HandMeasureView: View {
         .navigationTitle("手相 · 测量与描线".scriptConverted)
         .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: item) { _, new in Task { @MainActor in await box.load(new); detect() } }
+        .onChange(of: item) { _, new in Task { @MainActor in if await box.load(new) { detect() } } }
     }
 
     private var palmGuideCard: some View {
@@ -592,6 +600,8 @@ struct HandMeasureView: View {
                     let edge = palmEdgeReferenceImage(from: img, joints: found)
                     let map = edge.flatMap { Kanyu.edgeMap(from: $0) }
                     await MainActor.run {
+                        // 已换图则旧边缘结果作废，不贴到新图上
+                        guard box.image === img else { return }
                         edgeImage = edge
                         edgeMap = map
                         // 识别刚落位、用户还没拖动时，把模板锚点贴合到真实掌纹上
@@ -702,7 +712,7 @@ struct FaceMeasureView: View {
         .navigationTitle("面相 · 三停校准".scriptConverted)
         .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: item) { _, new in Task { @MainActor in await box.load(new); detectFace() } }
+        .onChange(of: item) { _, new in Task { @MainActor in if await box.load(new) { detectFace() } } }
     }
 
     private func markSuffix(_ i: Int) -> String {
@@ -759,7 +769,7 @@ struct FaceMeasureView: View {
         let gated = visionRollGated
         Task.detached {
             guard let modelPath = Bundle.main.path(forResource: "face_landmarker", ofType: "task") else {
-                await MainActor.run { if gated { faceNote = "头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。".scriptConverted } }
+                await MainActor.run { if gated, box.image === img { faceNote = "头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。".scriptConverted } }
                 return
             }
             do {
@@ -772,7 +782,7 @@ struct FaceMeasureView: View {
                 let mpImage = try MPImage(uiImage: img)
                 let result = try landmarker.detect(image: mpImage)
                 guard let points = result.faceLandmarks.first, points.count >= 478 else {
-                    await MainActor.run { if gated { faceNote = "头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。".scriptConverted } }
+                    await MainActor.run { if gated, box.image === img { faceNote = "头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。".scriptConverted } }
                     return
                 }
                 let pts = points.map { CGPoint(x: CGFloat($0.x), y: CGFloat($0.y)) }
@@ -799,6 +809,8 @@ struct FaceMeasureView: View {
                 let presentationRoll = appliedRoll
                 let presentationRollSource = rollSource
                 await MainActor.run {
+                    // 已换图则旧标线/五眼结果作废，不贴到新图上
+                    guard box.image === img else { return }
                     if let r = ratios { fiveEyes = r }
                     marks[0] = Double(hairY); markAuto[0] = true; hairEstimated = true
                     if let c = corrected {
@@ -824,7 +836,7 @@ struct FaceMeasureView: View {
                 }
             } catch {
                 // 静默回退：Vision 标线已在位，发际线保持手动；头歪被门控时才提示重拍
-                await MainActor.run { if gated { faceNote = "头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。".scriptConverted } }
+                await MainActor.run { if gated, box.image === img { faceNote = "头有点歪，自动标线可能不准；建议摆正重拍，或手动拖动核对。".scriptConverted } }
             }
         }
     }
