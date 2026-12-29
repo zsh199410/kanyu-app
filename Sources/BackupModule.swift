@@ -51,6 +51,8 @@ struct BackupView: View {
                         .font(.caption).foregroundStyle(Ky.sub)
                     Toggle("将新版本地 AI 问答加入本地 ZIP".scriptConverted, isOn: $includeLocalAIHistory).tint(Ky.qingdai)
                     .sensoryFeedback(.selection, trigger: includeLocalAIHistory)
+                    // 开关改了备份内容构成，已生成的备份包作废须重新导出
+                    .onChange(of: includeLocalAIHistory) { _, _ in exportURL = nil }
                     Text("默认不包含。ZIP 未加密，可能含私人问题及盘面；不加入 App 的 iCloud 同步。旧版未归属问答不导入新历史。".scriptConverted)
                         .font(.caption).foregroundStyle(Ky.sub)
                     HStack(spacing: KanyuV6.Metric.rowGap) {
@@ -114,6 +116,7 @@ struct BackupView: View {
                 defer { if hasScope { url.stopAccessingSecurityScopedResource() } }
                 KyV6.warning()
                 note = restore(from: url)
+                exportURL = nil  // 恢复改了本机数据，旧备份包不再代表当前数据
             }
             Button("取消".scriptConverted, role: .cancel) { pendingRestoreURL = nil }
         } message: {

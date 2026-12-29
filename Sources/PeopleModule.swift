@@ -239,6 +239,8 @@ struct PeopleView: View {
             }
         }
         .searchable(text: $query, prompt: Text("搜姓名、关系或标签".scriptConverted))
+        // 人物增删改/导入后旧导出文件作废，分享前须重新生成
+        .onChange(of: store.people) { _, _ in exportCache = nil }
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("人物档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
@@ -263,11 +265,16 @@ struct PeopleView: View {
             }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in
-            if case .success(let url) = r, url.startAccessingSecurityScopedResource(),
-               let data = try? Data(contentsOf: url) {
+            guard case .success(let url) = r else {
+                importNote = "没导入：无法打开所选文件，请重新选择命例 JSON。"
+                return
+            }
+            // 作用域 defer 释放：读文件失败也不漏；未获作用域仍尝试读（与备份导入同式）
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            if let data = try? Data(contentsOf: url) {
                 let n = store.importData(data)
                 importNote = n > 0 ? "已导入 \(n) 位（同 ID 自动跳过）" : "没导入：文件格式不对或全是已有命例"
-                url.stopAccessingSecurityScopedResource()
             } else {
                 importNote = "没导入：无法打开所选文件，请重新选择命例 JSON。"
             }

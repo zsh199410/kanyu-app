@@ -127,6 +127,8 @@ struct ForecastView: View {
             }
         }
         .navigationTitle("前瞻登记".scriptConverted)
+        // 登记增删/标状态后旧导出文件作废，分享前须重新生成
+        .onChange(of: store.entries.map { "\($0.id.uuidString)|\($0.status)" }) { _, _ in exportCache = nil }
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)

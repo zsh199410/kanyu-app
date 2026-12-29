@@ -131,6 +131,8 @@ struct FamilyChartView: View {
         }
         .background(Ky.bg)
         .navigationTitle("全家盘".scriptConverted)
+        // 换选三人后旧全家海报作废，避免分享上一组人的海报
+        .onChange(of: [aId, bId, cId]) { _, _ in posterURL = nil; posterImage = nil; saveMessage = nil }
         .navigationBarTitleDisplayMode(.inline)
     }
 

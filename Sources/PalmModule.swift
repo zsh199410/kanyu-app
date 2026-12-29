@@ -1002,6 +1002,8 @@ struct PalmRecordListView: View {
             }
         }
         .navigationTitle("测量记录".scriptConverted)
+        // 记录增删后旧导出文件作废，分享前须重新生成
+        .onChange(of: store.records.map(\.id)) { _, _ in exportCache = nil }
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
