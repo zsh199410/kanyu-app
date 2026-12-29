@@ -10540,5 +10540,29 @@
     "before": "        .navigationTitle(\"历史回测\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)",
     "after": "        .navigationTitle(\"历史回测\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        // 回测加载防自动锁屏（请求最长 30 秒），结束或离页即恢复\n        .onChange(of: isLoading) { _, active in UIApplication.shared.isIdleTimerDisabled = active }\n        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }",
     "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "    @State private var tab = 0  // 默认落在「合参」主工作台",
+    "after": "    @State private var tab = 0  // 默认落在「合参」主工作台\n    @Environment(\\.scenePhase) private var scenePhase",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        .overlay(alignment: .top) {\n            if let message = errorCenter.message {\n                AppErrorBanner(message: message) { errorCenter.dismiss() }\n                    .padding(.horizontal, KanyuV6.Metric.pageInset).padding(.top, KanyuV6.Metric.spaceS)\n            }\n        }\n    }\n}",
+    "after": "        .overlay(alignment: .top) {\n            if let message = errorCenter.message {\n                AppErrorBanner(message: message) { errorCenter.dismiss() }\n                    .padding(.horizontal, KanyuV6.Metric.pageInset).padding(.top, KanyuV6.Metric.spaceS)\n            }\n        }\n        // 隐私遮罩：切后台/进任务切换器时盖住命盘与档案，\n        // 系统快照只留宋纸底与应用名，回前台自动撤下\n        .overlay {\n            if scenePhase != .active {\n                ZStack {\n                    Ky.bg.ignoresSafeArea()\n                    VStack(spacing: KanyuV6.Metric.spaceM) {\n                        Image(systemName: \"lock.fill\")\n                            .font(.title2).foregroundStyle(Ky.qingdai)\n                        Text(\"三术合参\".scriptConverted)\n                            .font(.system(.headline, design: .serif))\n                            .foregroundStyle(Ky.ink)\n                    }\n                }\n                .accessibilityHidden(true)\n            }\n        }\n    }\n}",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    UIPasteboard.general.string = \"\\(name.isEmpty ? \"命盘\" : name)：\\(chart.pillars.joined(separator: \" \"))｜日主 \\(chart.rizhu) 命宫 \\(chart.mingGong) 身宫 \\(chart.shenGong)｜起运 \\(chart.qiyunDate)（\\(chart.qiyunDirection)）｜大运：\\(dy)\"",
+    "after": "                    // 复制命盘摘要只留本机剪贴板、30 分钟过期，\n                    // 不经通用剪贴板同步到其他设备\n                    UIPasteboard.general.setItems([[\"public.utf8-plain-text\": \"\\(name.isEmpty ? \"命盘\" : name)：\\(chart.pillars.joined(separator: \" \"))｜日主 \\(chart.rizhu) 命宫 \\(chart.mingGong) 身宫 \\(chart.shenGong)｜起运 \\(chart.qiyunDate)（\\(chart.qiyunDirection)）｜大运：\\(dy)\"]],\n                        options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                            UIPasteboard.general.string = url",
+    "after": "                            // 分享链接只留本机剪贴板、30 分钟过期，\n                            // 不经通用剪贴板同步到其他设备\n                            UIPasteboard.general.setItems([[\"public.utf8-plain-text\": url]],\n                                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])",
+    "count": 1
   }
 ]
