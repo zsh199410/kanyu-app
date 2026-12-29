@@ -10468,5 +10468,47 @@
     "before": "                note = restore(from: url)",
     "after": "                note = restore(from: url)\n                exportURL = nil  // 恢复改了本机数据，旧备份包不再代表当前数据",
     "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "            try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"), options: .atomic)",
+    "after": "            let corruptURL = fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\")\n            try? data.write(to: corruptURL, options: .atomic)\n            DataProtection.applyComplete(to: corruptURL)  // 坏档含全部人物生辰，保护级别与主存档一致",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "            else { try? data.write(to: fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"), options: .atomic) }",
+    "after": "            else {\n                let corruptURL = fileURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\")\n                try? data.write(to: corruptURL, options: .atomic)\n                DataProtection.applyComplete(to: corruptURL)  // 坏档含全部前瞻登记，保护级别与主存档一致\n            }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "            else { try? data.write(to: indexURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\"), options: .atomic) }",
+    "after": "            else {\n                let corruptURL = indexURL.deletingPathExtension().appendingPathExtension(\"corrupt.json\")\n                try? data.write(to: corruptURL, options: .atomic)\n                DataProtection.applyComplete(to: corruptURL)  // 坏档含全部手相记录，保护级别与主存档一致\n            }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                try jpg.write(to: dir.appendingPathComponent(f), options: .atomic)",
+    "after": "                try jpg.write(to: dir.appendingPathComponent(f), options: .atomic)\n                DataProtection.applyComplete(to: dir.appendingPathComponent(f))  // 手相/面相照片与索引同级保护",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "                try data.write(to: url, options: .atomic)",
+    "after": "                try data.write(to: url, options: .atomic)\n                DataProtection.applyComplete(to: url)  // 回滚写回的存档恢复完整保护，不等下次启动",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "            try data.write(to: destination, options: .atomic)",
+    "after": "            try data.write(to: destination, options: .atomic)\n            DataProtection.applyComplete(to: destination)  // 勘察案件含客户信息，恢复后即完整保护",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "        if fm.fileExists(atPath: peopleURL.path) {\n            try encoder.encode(peopleStore.people).write(to: docs.appendingPathComponent(\"people.json\"), options: .atomic)\n        }\n        if fm.fileExists(atPath: forecastsURL.path) {\n            try encoder.encode(forecastStore.entries).write(to: docs.appendingPathComponent(\"forecasts.json\"), options: .atomic)\n        }\n        if fm.fileExists(atPath: palmsURL.path) {\n            try encoder.encode(palmStore.records).write(to: docs.appendingPathComponent(\"palm_records.json\"), options: .atomic)\n        }",
+    "after": "        if fm.fileExists(atPath: peopleURL.path) {\n            try encoder.encode(peopleStore.people).write(to: docs.appendingPathComponent(\"people.json\"), options: .atomic)\n            DataProtection.applyComplete(to: docs.appendingPathComponent(\"people.json\"))\n        }\n        if fm.fileExists(atPath: forecastsURL.path) {\n            try encoder.encode(forecastStore.entries).write(to: docs.appendingPathComponent(\"forecasts.json\"), options: .atomic)\n            DataProtection.applyComplete(to: docs.appendingPathComponent(\"forecasts.json\"))\n        }\n        if fm.fileExists(atPath: palmsURL.path) {\n            try encoder.encode(palmStore.records).write(to: docs.appendingPathComponent(\"palm_records.json\"), options: .atomic)\n            DataProtection.applyComplete(to: docs.appendingPathComponent(\"palm_records.json\"))\n        }",
+    "count": 1
   }
 ]
