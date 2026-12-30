@@ -1097,6 +1097,7 @@ struct ZiweiReadingView: View {
                 DisclosureGroup(isExpanded: Binding(
                     get: { expandedCards.contains(c.title) },
                     set: {
+                        KyV6.impact(.light)
                         var s = expandedCards
                         if $0 { s.insert(c.title) } else { s.remove(c.title) }
                         expandedCardsStored = encodeExpandedCards(s)
@@ -1119,6 +1120,7 @@ struct ZiweiReadingView: View {
                         }
                     }
                 }
+                .tint(Ky.qingdai)
                 .kyCard()
             }
         }
@@ -1204,7 +1206,7 @@ struct ZiweiYearView: View {
                     Text("流月四化".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
                     Text((mMuts.map { "\($0.star)\($0.kind)" }.joined(separator: " ")).scriptConverted).font(.caption).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                 }
-                Stepper("", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel("农历流月".scriptConverted).accessibilityValue("\(lmonth)月")
+                Stepper("", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel("农历流月".scriptConverted).accessibilityValue("\(lmonth)月").sensoryFeedback(.selection, trigger: lmonth)
             }
             Text("读法：流年命宫定当年舞台，流年四化定引动方向，小限看自身感受；与大限宫位叠看。".scriptConverted)
                 .font(.caption2).foregroundStyle(Ky.sub)
