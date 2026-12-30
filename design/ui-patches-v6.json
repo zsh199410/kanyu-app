@@ -10943,9 +10943,6 @@
     "before": "                Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue(\"\\(year)年\")",
     "after": "                Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue(\"\\(year)年\").sensoryFeedback(.selection, trigger: year)",
     "count": 1
-  }
-]
-    "count": 1
   },
   {
     "path": "Sources/BaziModule.swift",
