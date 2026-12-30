@@ -1654,7 +1654,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         return VStack(alignment: .leading, spacing: KanyuV6.Metric.calendarStackGap) {
             Text("选定流日".scriptConverted).font(.subheadline).fontWeight(.medium).foregroundStyle(Ky.ink)
             KyChineseDatePicker(date: $flowDate)
-            Stepper("选定流时：\(flowHour):00（\(tp)时）".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit().accessibilityValue("\(flowHour)点 \(tp)时".scriptConverted)
+            Stepper("选定流时：\(flowHour):00（\(tp)时）".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit().accessibilityValue("\(flowHour)点 \(tp)时".scriptConverted).sensoryFeedback(.selection, trigger: flowHour)
             HStack(spacing: KanyuV6.Metric.rowGap) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("流日干支".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
@@ -1877,9 +1877,9 @@ struct GanZhiLookupView: View {
                     HStack {
                         Text("查询年份范围".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
                         Spacer()
-                        Stepper("\(startYear)", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai).accessibilityLabel("查询起始年份".scriptConverted).accessibilityValue("\(startYear)年")
+                        Stepper("\(startYear)", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai).accessibilityLabel("查询起始年份".scriptConverted).accessibilityValue("\(startYear)年").sensoryFeedback(.selection, trigger: startYear)
                         Text("\(String(startYear)) – \(String(endYear)) 年").font(KyV2.tabular(13, weight: .bold)).foregroundStyle(Ky.ink)
-                        Stepper("\(endYear)", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai).accessibilityLabel("查询结束年份".scriptConverted).accessibilityValue("\(endYear)年")
+                        Stepper("\(endYear)", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai).accessibilityLabel("查询结束年份".scriptConverted).accessibilityValue("\(endYear)年").sensoryFeedback(.selection, trigger: endYear)
                     }
 
                     Picker("排盘性别".scriptConverted, selection: $gender) {
