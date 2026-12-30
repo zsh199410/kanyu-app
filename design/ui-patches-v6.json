@@ -10883,5 +10883,65 @@
     "before": "                            Label(copied ? \"已复制\".scriptConverted : \"复制分享链接\".scriptConverted,\n                                  systemImage: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)",
     "after": "                            Label(copied ? \"已复制\".scriptConverted : \"复制分享链接\".scriptConverted,\n                                  systemImage: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                                // 复制成功图标替换转场，Reduce Motion 直切\n                                .contentTransition(.symbolEffect(.replace))\n                                .animation(reduceMotion ? nil : KyMotion.toggle, value: copied)",
     "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                    set: {\n                        var s = expandedCards\n                        if $0 { s.insert(c.title) } else { s.remove(c.title) }",
+    "after": "                    set: {\n                        KyV6.impact(.light)\n                        var s = expandedCards\n                        if $0 { s.insert(c.title) } else { s.remove(c.title) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                            Text(c.conclusion.scriptConverted)\n                                .font(.callout).foregroundStyle(Ky.ink)\n                                .lineLimit(2)\n                        }\n                    }\n                }\n                .kyCard()",
+    "after": "                            Text(c.conclusion.scriptConverted)\n                                .font(.callout).foregroundStyle(Ky.ink)\n                                .lineLimit(2)\n                        }\n                    }\n                }\n                .tint(Ky.qingdai)\n                .kyCard()",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                            set: {\n                                var s = expandedItems\n                                if $0 { s.insert(i) } else { s.remove(i) }",
+    "after": "                            set: {\n                                KyV6.impact(.light)\n                                var s = expandedItems\n                                if $0 { s.insert(i) } else { s.remove(i) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                                if !expandedItems.contains(i) {\n                                    Text(allItems[i].conclusion.scriptConverted)\n                                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                                        .lineLimit(2)\n                                }\n                            }\n                        }\n                        .kyCard()",
+    "after": "                                if !expandedItems.contains(i) {\n                                    Text(allItems[i].conclusion.scriptConverted)\n                                        .font(.callout).foregroundStyle(Ky.ink).lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                                        .lineLimit(2)\n                                }\n                            }\n                        }\n                        .tint(Ky.qingdai)\n                        .kyCard()",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "            Stepper(\"选定流时：\\(flowHour):00（\\(tp)时）\".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit().accessibilityValue(\"\\(flowHour)点 \\(tp)时\".scriptConverted)",
+    "after": "            Stepper(\"选定流时：\\(flowHour):00（\\(tp)时）\".scriptConverted, value: $flowHour, in: 0...23).tint(Ky.qingdai).monospacedDigit().accessibilityValue(\"\\(flowHour)点 \\(tp)时\".scriptConverted).sensoryFeedback(.selection, trigger: flowHour)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                        Stepper(\"\\(startYear)\", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"查询起始年份\".scriptConverted).accessibilityValue(\"\\(startYear)年\")",
+    "after": "                        Stepper(\"\\(startYear)\", value: $startYear, in: 1900...2099).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"查询起始年份\".scriptConverted).accessibilityValue(\"\\(startYear)年\").sensoryFeedback(.selection, trigger: startYear)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                        Stepper(\"\\(endYear)\", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"查询结束年份\".scriptConverted).accessibilityValue(\"\\(endYear)年\")",
+    "after": "                        Stepper(\"\\(endYear)\", value: $endYear, in: 1901...2100).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"查询结束年份\".scriptConverted).accessibilityValue(\"\\(endYear)年\").sensoryFeedback(.selection, trigger: endYear)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                Stepper(\"\", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"农历流月\".scriptConverted).accessibilityValue(\"\\(lmonth)月\")",
+    "after": "                Stepper(\"\", value: $lmonth, in: 1...12).labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"农历流月\".scriptConverted).accessibilityValue(\"\\(lmonth)月\").sensoryFeedback(.selection, trigger: lmonth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "                    Stepper(\"\", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))\n                        .labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"年度报告年份\".scriptConverted).accessibilityValue(\"\\(selectedYear)年\")",
+    "after": "                    Stepper(\"\", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))\n                        .labelsHidden().tint(Ky.qingdai).accessibilityLabel(\"年度报告年份\".scriptConverted).accessibilityValue(\"\\(selectedYear)年\").sensoryFeedback(.selection, trigger: selectedYear)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue(\"\\(year)年\")",
+    "after": "                Stepper(\"目标年份：\\(year)\".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue(\"\\(year)年\").sensoryFeedback(.selection, trigger: year)",
+    "count": 1
   }
 ]
