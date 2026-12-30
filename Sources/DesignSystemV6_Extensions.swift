@@ -416,6 +416,8 @@ struct KySearchBar: View {
     @Binding var text: String
     var placeholder: String = "搜索命例、古籍条文或专项工具…"
     var onSubmit: (() -> Void)? = nil
+    // 焦点态驱动描边（与 kyFormField 同口径）；搜索键收键盘
+    @FocusState private var focused: Bool
 
     var body: some View {
         HStack(spacing: KanyuV6.Metric.spaceS) {
@@ -429,9 +431,11 @@ struct KySearchBar: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
-                .onSubmit { onSubmit?() }
+                .focused($focused)
+                .onSubmit { focused = false; onSubmit?() }
             if !text.isEmpty {
                 Button {
+                    KyV6.impact(.light)
                     text = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
@@ -450,7 +454,8 @@ struct KySearchBar: View {
         .background(Ky.elevated)
         .clipShape(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)
-                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                    .strokeBorder(focused ? Ky.qingdai : Ky.line,
+                                  lineWidth: focused ? KanyuV6.Metric.fieldFocusWidth : KanyuV6.Metric.hairline)
                     .allowsHitTesting(false))
         .shadow(color: .black.opacity(KanyuV6.Metric.searchShadowOpacity),
                 radius: KanyuV6.Metric.searchShadowRadius,
