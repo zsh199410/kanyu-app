@@ -10947,7 +10947,7 @@
   {
     "path": "Sources/BaziModule.swift",
     "before": "        .accessibilityHint(\"长按柱位查看详情\".scriptConverted)\n",
-    "after": "        .accessibilityHint(\"长按柱位查看详情\".scriptConverted)\n        // 选中柱位此前只有描边，读屏无从得知；点选也须有读屏动作（与点按同口径，再选同一柱取消）\n        .accessibilityValue(selectedPillar.map { \"已选中\\([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][$0])\".scriptConverted } ?? \"未选中柱位\".scriptConverted)\n        .accessibilityAction(named: \"选择或取消年柱\".scriptConverted) { selectedPillarStored = selectedPillar == 0 ? -1 : 0; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消月柱\".scriptConverted) { selectedPillarStored = selectedPillar == 1 ? -1 : 1; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消日柱\".scriptConverted) { selectedPillarStored = selectedPillar == 2 ? -1 : 2; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消时柱\".scriptConverted) { selectedPillarStored = selectedPillar == 3 ? -1 : 3; yunSource = nil }\n",
+    "after": "        .accessibilityHint(\"长按柱位查看详情\".scriptConverted)\n        // 选中柱位此前只有描边，读屏无从得知；点选也须有读屏动作（与点按同口径，再选同一柱取消）\n        .accessibilityValue(selectedPillarLabel.scriptConverted)\n        .accessibilityAction(named: \"选择或取消年柱\".scriptConverted) { selectedPillarStored = selectedPillar == 0 ? -1 : 0; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消月柱\".scriptConverted) { selectedPillarStored = selectedPillar == 1 ? -1 : 1; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消日柱\".scriptConverted) { selectedPillarStored = selectedPillar == 2 ? -1 : 2; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消时柱\".scriptConverted) { selectedPillarStored = selectedPillar == 3 ? -1 : 3; yunSource = nil }\n",
     "count": 1
   },
   {
@@ -10985,5 +10985,11 @@
     "before": "context.draw(Text(\"☉ \\(chart.sunSign.rawValue)\".scriptConverted).font(.system(size: 10, weight:.bold, design:.serif)).foregroundColor(Ky.ink), at: CGPoint(x: center.x, y: center.y - 6))\ncontext.draw(Text(\"↑ \\(chart.ascSign.rawValue)\".scriptConverted).font(.system(size: 8.5)).foregroundColor(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))",
     "after": "context.draw(Text(\"☉ \\(chart.sunSign.rawValue)\".scriptConverted).font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(Ky.ink), at: CGPoint(x: center.x, y: center.y - 6))\ncontext.draw(Text(\"↑ \\(chart.ascSign.rawValue)\".scriptConverted).font(.system(size: 8.5)).foregroundStyle(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))",
     "count": 1
-  }
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        let shaList = BaziTables.shenSha(ch)\n",
+    "after": "        let shaList = BaziTables.shenSha(ch)\n        let selectedPillarLabel: String = selectedPillar.map { \"已选中\" + cols[$0] } ?? \"未选中柱位\"\n",
+    "count": 1
+}
 ]
