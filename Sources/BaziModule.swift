@@ -1219,12 +1219,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         .accessibilityElement(children: .combine)
         .accessibilityLabel("四柱：年柱 \(ch.pillars[0])，月柱 \(ch.pillars[1])，日柱 \(ch.pillars[2])，时柱 \(ch.pillars[3])，日主 \(ch.rizhu)")
         .accessibilityHint("长按柱位查看详情".scriptConverted)
-        // 选中柱位此前只有描边，读屏无从得知；点选也须有读屏动作（与点按同口径，再选同一柱取消）
-        .accessibilityValue(selectedPillarLabel.scriptConverted)
-        .accessibilityAction(named: "选择或取消年柱".scriptConverted) { selectedPillarStored = selectedPillar == 0 ? -1 : 0; yunSource = nil }
-        .accessibilityAction(named: "选择或取消月柱".scriptConverted) { selectedPillarStored = selectedPillar == 1 ? -1 : 1; yunSource = nil }
-        .accessibilityAction(named: "选择或取消日柱".scriptConverted) { selectedPillarStored = selectedPillar == 2 ? -1 : 2; yunSource = nil }
-        .accessibilityAction(named: "选择或取消时柱".scriptConverted) { selectedPillarStored = selectedPillar == 3 ? -1 : 3; yunSource = nil }
+        // 选中柱位此前只有描边，读屏无从得知；点选也须有读屏动作（与点按同口径，再选同一柱取消；抽 modifier 防 plateGrid type-check 超时）
+        .modifier(PillarSelectA11yModifier(label: selectedPillarLabel, selected: selectedPillar) { selectedPillarStored = selectedPillar == $0 ? -1 : $0; yunSource = nil })
         .accessibilityAction(named: "查看年柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 0; showDetail = true }
         .accessibilityAction(named: "查看月柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 1; showDetail = true }
         .accessibilityAction(named: "查看日柱详情".scriptConverted) { guard !enlarged else { return }; detailPillar = 2; showDetail = true }
@@ -1973,5 +1969,22 @@ struct GanZhiLookupView: View {
         .frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.spaceS)
         .background(Ky.elevated)
         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius, style: .continuous))
+    }
+}
+
+// 四柱选中态读屏（725 抽出：plateGrid 表达式过大，
+// accessibilityValue＋4 选择动作内联致 type-check 超时）
+private struct PillarSelectA11yModifier: ViewModifier {
+    let label: String
+    let selected: Int?
+    let onSelect: (Int) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .accessibilityValue(label.scriptConverted)
+            .accessibilityAction(named: "选择或取消年柱".scriptConverted) { onSelect(0) }
+            .accessibilityAction(named: "选择或取消月柱".scriptConverted) { onSelect(1) }
+            .accessibilityAction(named: "选择或取消日柱".scriptConverted) { onSelect(2) }
+            .accessibilityAction(named: "选择或取消时柱".scriptConverted) { onSelect(3) }
     }
 }
