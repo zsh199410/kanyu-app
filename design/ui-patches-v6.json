@@ -10751,7 +10751,6 @@
     "before": "                            }\n                        }\n                    }\n                }.kyCard()",
     "after": "                            }\n                        }\n                    }\n                    .onAppear {\n                        if selectedStage >= -1 && selectedStage < stages.count {\n                            DispatchQueue.main.async { proxy.scrollTo(selectedStage, anchor: .center) }\n                        }\n                    }\n                    .onChange(of: selectedStage) { _, stage in\n                        guard stage >= -1 && stage < stages.count else { return }\n                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(stage, anchor: .center) }\n                    }\n                    }\n                }.kyCard()",
     "count": 1
-  ,
   },
   {
     "path": "Sources/DesignSystemV6_Extensions.swift",
