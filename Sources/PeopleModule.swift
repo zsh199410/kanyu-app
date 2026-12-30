@@ -332,6 +332,14 @@ struct PeopleView: View {
                 }
             }
         }
+        // 长按菜单与滑动操作同集：编辑/删除不必先滑开才找得到，删除仍走同一确认框
+        .contextMenu {
+            Button { editing = p } label: { Label("编辑".scriptConverted, systemImage: "pencil") }
+            Button(role: .destructive) {
+                pendingDeletePerson = p
+                showDeleteConfirm = true
+            } label: { Label("删除".scriptConverted, systemImage: "trash") }
+        }
         .swipeActions(edge: .trailing) {
             Button(role: .destructive) {
                 pendingDeletePerson = p
