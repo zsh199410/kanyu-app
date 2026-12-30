@@ -10564,5 +10564,35 @@
     "before": "                            UIPasteboard.general.string = url",
     "after": "                            // 分享链接只留本机剪贴板、30 分钟过期，\n                            // 不经通用剪贴板同步到其他设备\n                            UIPasteboard.general.setItems([[\"public.utf8-plain-text\": url]],\n                                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])",
     "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "    @State private var longitudeText: String\n    @Environment(\\.dismiss) private var dismiss\n    var onSaved: (() -> Void)? = nil\n    init(store: PeopleStore, person: Person, onSaved: (() -> Void)? = nil) {\n        self.store = store",
+    "after": "    @State private var longitudeText: String\n    @Environment(\\.dismiss) private var dismiss\n    var onSaved: (() -> Void)? = nil\n    private let initialPerson: Person\n    init(store: PeopleStore, person: Person, onSaved: (() -> Void)? = nil) {\n        self.store = store\n        self.initialPerson = person",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "    private var isNew: Bool { !store.people.contains(where: { $0.id == person.id }) }",
+    "after": "    private var isNew: Bool { !store.people.contains(where: { $0.id == person.id }) }\n    /// 改过未保存时禁下滑关闭，防误滑丢稿；未改可正常下滑，取消/保存不受影响\n    private var isDirty: Bool {\n        person != initialPerson || birth != initialPerson.birthDate\n            || longitudeText != String(format: \"%.1f\", initialPerson.longitude)\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)\n                }\n            }\n        }\n    }\n}\n\nstruct PersonDetailView: View {",
+    "after": "                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)\n                }\n            }\n            .interactiveDismissDisabled(isDirty)\n        }\n    }\n}\n\nstruct PersonDetailView: View {",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.trimmingCharacters(in: .whitespaces).isEmpty || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)\n                }\n            }\n        }\n    }\n}",
+    "after": "                    }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.trimmingCharacters(in: .whitespaces).isEmpty || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)\n                }\n            }\n            // 已填姓名或断语原文时禁下滑关闭，防误滑丢稿；取消/登记不受影响\n            .interactiveDismissDisabled(!personName.isEmpty || !text.isEmpty)\n        }\n    }\n}",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "            .task(id: renderKey) { render() }",
+    "after": "            .task(id: renderKey) { render() }\n            // 标题/副标改了未应用时禁下滑关闭，防误滑丢稿；关闭按钮不受影响\n            .interactiveDismissDisabled(titleDraft != appliedTitle || subtitleDraft != appliedSubtitle)",
+    "count": 1
   }
 ]
