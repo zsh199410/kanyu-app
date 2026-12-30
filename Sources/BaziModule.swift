@@ -682,6 +682,9 @@ struct BaziHomeView: View {
                               systemImage: savedTip ? "checkmark.circle.fill" : "person.crop.circle.badge.plus")
                             .font(.caption).fontWeight(.semibold)
                             .foregroundStyle(savedTip ? Ky.jade : Ky.qingdai)
+                            // 存入成功图标替换转场，Reduce Motion 直切
+                            .contentTransition(.symbolEffect(.replace))
+                            .animation(reduceMotion ? nil : KyMotion.toggle, value: savedTip)
                     }.buttonStyle(.plain)
                     Spacer()
                 }
@@ -1020,6 +1023,9 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     }
                     .font(.caption2).fontWeight(.semibold)
                     .foregroundStyle(copied ? Ky.jade : Ky.qingdai)
+                    // 复制成功图标替换转场，Reduce Motion 直切
+                    .contentTransition(.symbolEffect(.replace))
+                    .animation(reduceMotion ? nil : KyMotion.toggle, value: copied)
                     .frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                     .contentShape(Rectangle())
                 }.buttonStyle(.plain)
