@@ -324,6 +324,7 @@ struct FamilyPosterView: View {
 // MARK: - 合盘分享卡片（双盘速览＋总评一句＋二维码回链）
 
 struct SynastryShareCardView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject var store: PeopleStore
     @State private var aId: UUID?
     @State private var bId: UUID?
@@ -427,6 +428,9 @@ struct SynastryShareCardView: View {
                             Label(copied ? "已复制".scriptConverted : "复制分享链接".scriptConverted,
                                   systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
                                 .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)
+                                // 复制成功图标替换转场，Reduce Motion 直切
+                                .contentTransition(.symbolEffect(.replace))
+                                .animation(reduceMotion ? nil : KyMotion.toggle, value: copied)
                         }
                         .buttonStyle(KyPrimaryButton())
                         if let img = qrImage(for: url) {
