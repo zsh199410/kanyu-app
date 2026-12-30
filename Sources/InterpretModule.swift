@@ -864,6 +864,8 @@ struct InterpretView: View {
                     }
 
                     // 分类速选胶囊条（解决 28 张卡片一字长蛇阵盲滑痛点）
+                    // 选中分类跨启动保留，恢复到靠后分类时胶囊在屏外：自动滚入视野居中
+                    ScrollViewReader { proxy in
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: KanyuV6.Metric.spaceS) {
                             ForEach(Self.categories.indices, id: \.self) { cIdx in
@@ -892,8 +894,19 @@ struct InterpretView: View {
                                     .contentShape(Rectangle())
                                 }.buttonStyle(KyPressButtonStyle())
                                 .accessibilityAddTraits(active ? .isSelected : [])
+                                .id(cIdx)
                             }
                         }
+                    }
+                    .onAppear {
+                        if Self.categories.indices.contains(selectedCategory) {
+                            DispatchQueue.main.async { proxy.scrollTo(selectedCategory, anchor: .center) }
+                        }
+                    }
+                    .onChange(of: selectedCategory) { _, idx in
+                        guard Self.categories.indices.contains(idx) else { return }
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(idx, anchor: .center) }
+                    }
                     }
 
                     // 页内快速检索
