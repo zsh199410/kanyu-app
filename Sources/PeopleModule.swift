@@ -351,8 +351,10 @@ struct PersonFormView: View {
     @State private var longitudeText: String
     @Environment(\.dismiss) private var dismiss
     var onSaved: (() -> Void)? = nil
+    private let initialPerson: Person
     init(store: PeopleStore, person: Person, onSaved: (() -> Void)? = nil) {
         self.store = store
+        self.initialPerson = person
         self.onSaved = onSaved
         _person = State(initialValue: person)
         _birth = State(initialValue: person.birthDate)
@@ -360,6 +362,11 @@ struct PersonFormView: View {
     }
     /// 新建还是编辑：以 id 是否已在档案库为准，标题不再随姓名输入翻转
     private var isNew: Bool { !store.people.contains(where: { $0.id == person.id }) }
+    /// 改过未保存时禁下滑关闭，防误滑丢稿；未改可正常下滑，取消/保存不受影响
+    private var isDirty: Bool {
+        person != initialPerson || birth != initialPerson.birthDate
+            || longitudeText != String(format: "%.1f", initialPerson.longitude)
+    }
     var body: some View {
         NavigationStack {
             Form {
@@ -401,6 +408,7 @@ struct PersonFormView: View {
                     }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
+            .interactiveDismissDisabled(isDirty)
         }
     }
 }

@@ -168,6 +168,8 @@ struct PosterEditorView: View {
                 }
             }
             .task(id: renderKey) { render() }
+            // 标题/副标改了未应用时禁下滑关闭，防误滑丢稿；关闭按钮不受影响
+            .interactiveDismissDisabled(titleDraft != appliedTitle || subtitleDraft != appliedSubtitle)
         }
     }
 

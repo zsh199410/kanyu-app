@@ -188,6 +188,8 @@ struct ForecastFormView: View {
                     }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.trimmingCharacters(in: .whitespaces).isEmpty || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
+            // 已填姓名或断语原文时禁下滑关闭，防误滑丢稿；取消/登记不受影响
+            .interactiveDismissDisabled(!personName.isEmpty || !text.isEmpty)
         }
     }
 }
