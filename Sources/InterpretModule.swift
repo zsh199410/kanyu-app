@@ -955,6 +955,7 @@ struct InterpretView: View {
                         DisclosureGroup(isExpanded: Binding(
                             get: { expandedItems.contains(i) },
                             set: {
+                                KyV6.impact(.light)
                                 var s = expandedItems
                                 if $0 { s.insert(i) } else { s.remove(i) }
                                 expandedItemsStored = encodeExpandedItems(s)
@@ -1037,6 +1038,7 @@ struct InterpretView: View {
                                 }
                             }
                         }
+                        .tint(Ky.qingdai)
                         .kyCard()
                     }
                 }
