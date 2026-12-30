@@ -985,6 +985,13 @@ struct PalmRecordListView: View {
                         }
                     }
                 }
+                // 长按菜单与滑动删除同集：删除不必先滑开才找得到，仍走同一确认框
+                .contextMenu {
+                    Button(role: .destructive) {
+                        pendingDeleteRecord = r
+                        showDeleteConfirm = true
+                    } label: { Label("删除".scriptConverted, systemImage: "trash") }
+                }
                 .swipeActions(edge: .trailing) {
                     Button(role: .destructive) {
                         pendingDeleteRecord = r
