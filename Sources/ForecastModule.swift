@@ -180,7 +180,7 @@ struct ForecastFormView: View {
                 TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled().textContentType(.name)
                     .focused($focusedField, equals: .name)
                     .onSubmit { focusedField = .text }
-                Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue("\(year)年")
+                Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue("\(year)年").sensoryFeedback(.selection, trigger: year)
                 TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6).autocorrectionDisabled()
                     .focused($focusedField, equals: .text)
                 if personName.trimmingCharacters(in: .whitespaces).isEmpty
