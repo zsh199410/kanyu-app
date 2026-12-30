@@ -18,6 +18,7 @@ struct AnnualReportView: View {
     let name: String
     let initialYear: Int
     @State private var selectedYear: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(chart: BaziChart, name: String, initialYear: Int) {
         self.chart = chart
@@ -48,6 +49,9 @@ struct AnnualReportView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("\(selectedYear) · \(first.gz)年\(ageText)".scriptConverted)
                             .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
+                            // 年份步进时数字滚动而非跳变，Reduce Motion 直切
+                            .contentTransition(.numericText(value: Double(selectedYear)))
+                            .animation(reduceMotion ? nil : KyMotion.toggle, value: selectedYear)
                         Text("连续 12 个流年（本年起一轮）".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
                     }
