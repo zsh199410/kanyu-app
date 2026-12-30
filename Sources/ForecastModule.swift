@@ -171,13 +171,18 @@ struct ForecastFormView: View {
     @State private var personName = ""
     @State private var text = ""
     @State private var year = Calendar.current.component(.year, from: Date()) + 1
+    private enum Field { case name, text }
+    @FocusState private var focusedField: Field?
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
             Form {
                 TextField("人物（姓名）", text: $personName).submitLabel(.next).autocorrectionDisabled().textContentType(.name)
+                    .focused($focusedField, equals: .name)
+                    .onSubmit { focusedField = .text }
                 Stepper("目标年份：\(year)".scriptConverted, value: $year, in: 2024...2100).tint(Ky.qingdai).accessibilityValue("\(year)年")
                 TextField("断语原文（写下冻结，不可改）".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6).autocorrectionDisabled()
+                    .focused($focusedField, equals: .text)
                 if personName.trimmingCharacters(in: .whitespaces).isEmpty
                     || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Text("人物与断语原文都必填（只填空格不算），填好后右上角「登记」才可用。".scriptConverted)
@@ -192,6 +197,11 @@ struct ForecastFormView: View {
             .scrollContentBackground(.hidden)
             .background(Ky.bg)
             .toolbar {
+                // 断语原文多行框回车是换行，靠键盘上方「完成」收键盘
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("完成".scriptConverted) { focusedField = nil }.foregroundStyle(Ky.qingdai)
+                }
                 ToolbarItem(placement: .cancellationAction) { Button("取消".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("登记".scriptConverted) {
