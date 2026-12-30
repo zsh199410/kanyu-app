@@ -305,8 +305,11 @@ struct KyTimeline: View {
     let items: [KyTimelineItem]
     @Binding var selectedID: String
     var onSelect: ((KyTimelineItem) -> Void)? = nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        // 选中步（当运/SceneStorage 恢复）常在屏外：进页与选中变化时自动滚入视野居中
+        ScrollViewReader { proxy in
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(items) { item in
@@ -359,9 +362,20 @@ struct KyTimeline: View {
                     .buttonStyle(KyPressButtonStyle())
                     .accessibilityLabel("\(item.topText)，\(item.mainText)，\(item.subText)\(item.isCurrent ? "，当运" : "")\(item.isFavorable == true ? "，喜" : (item.isFavorable == false ? "，忌" : ""))")
                     .accessibilityAddTraits(isSel ? .isSelected : [])
+                    .id(item.id)
                 }
             }
             .padding(.vertical, KanyuV6.Metric.spaceXS)
+        }
+        .onAppear {
+            if !selectedID.isEmpty {
+                DispatchQueue.main.async { proxy.scrollTo(selectedID, anchor: .center) }
+            }
+        }
+        .onChange(of: selectedID) { _, id in
+            guard !id.isEmpty else { return }
+            withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(id, anchor: .center) }
+        }
         }
     }
 }
@@ -469,6 +483,8 @@ struct KyFilterBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        // 选中胶囊可能在屏外（恢复态/程序改选）：进页与选中变化时自动滚入视野居中
+        ScrollViewReader { proxy in
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: KanyuV6.Metric.spaceS) {
                 ForEach(options.indices, id: \.self) { idx in
@@ -501,8 +517,19 @@ struct KyFilterBar: View {
                     }
                     .buttonStyle(KyPressButtonStyle())
                     .accessibilityAddTraits(active ? .isSelected : [])
+                    .id(idx)
                 }
             }
+        }
+        .onAppear {
+            if options.indices.contains(selectedIndex) {
+                DispatchQueue.main.async { proxy.scrollTo(selectedIndex, anchor: .center) }
+            }
+        }
+        .onChange(of: selectedIndex) { _, idx in
+            guard options.indices.contains(idx) else { return }
+            withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(idx, anchor: .center) }
+        }
         }
     }
 }
