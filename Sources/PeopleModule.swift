@@ -207,6 +207,21 @@ struct PeopleView: View {
         if query.isEmpty { return store.people }
         return store.people.filter { $0.name.contains(query) || $0.relation.contains(query) || $0.tags.contains(query) }
     }
+    // 搜索建议：已有关系与标签去重（保序、上限 8），点选即填入搜索词；
+    // 与当前词相同的不再建议，筛选口径不变
+    private var searchSuggestions: [String] {
+        var seen: [String] = []
+        for p in store.people {
+            let tags = p.tags.components(separatedBy: CharacterSet(charactersIn: ",，、;； "))
+            for candidate in [p.relation] + tags {
+                let value = candidate.trimmingCharacters(in: .whitespaces)
+                guard !value.isEmpty, value != query, !seen.contains(value),
+                      query.isEmpty || value.contains(query) else { continue }
+                seen.append(value)
+            }
+        }
+        return Array(seen.prefix(8))
+    }
     private var groups: [(String, [Person])] {
         var order: [String] = []; var map: [String: [Person]] = [:]
         for p in filtered {
@@ -241,6 +256,11 @@ struct PeopleView: View {
             }
         }
         .searchable(text: $query, prompt: Text("搜姓名、关系或标签".scriptConverted))
+        .searchSuggestions {
+            ForEach(searchSuggestions, id: \.self) { suggestion in
+                Text(suggestion.scriptConverted).searchCompletion(suggestion)
+            }
+        }
         // 人物增删改/导入后旧导出文件作废，分享前须重新生成
         .onChange(of: store.people) { _, _ in exportCache = nil }
         .scrollDismissesKeyboard(.interactively)
