@@ -10594,5 +10594,23 @@
     "before": "            .task(id: renderKey) { render() }",
     "after": "            .task(id: renderKey) { render() }\n            // 标题/副标改了未应用时禁下滑关闭，防误滑丢稿；关闭按钮不受影响\n            .interactiveDismissDisabled(titleDraft != appliedTitle || subtitleDraft != appliedSubtitle)",
     "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .swipeActions(edge: .trailing) {\n            Button(role: .destructive) {\n                pendingDeletePerson = p",
+    "after": "        // 长按菜单与滑动操作同集：编辑/删除不必先滑开才找得到，删除仍走同一确认框\n        .contextMenu {\n            Button { editing = p } label: { Label(\"编辑\".scriptConverted, systemImage: \"pencil\") }\n            Button(role: .destructive) {\n                pendingDeletePerson = p\n                showDeleteConfirm = true\n            } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n        }\n        .swipeActions(edge: .trailing) {\n            Button(role: .destructive) {\n                pendingDeletePerson = p",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                .swipeActions(edge: .trailing) {\n                    Button(role: .destructive) {\n                        pendingDeleteEntry = e",
+    "after": "                // 长按菜单与行内状态钮/滑动删除同集：整行长按即可标状态或删除，删除仍走同一确认框\n                .contextMenu {\n                    Menu {\n                        ForEach([\"待验\", \"命中\", \"部分\", \"未中\"], id: \\.self) { s in\n                            Button(s.scriptConverted) { store.setStatus(e, s) }\n                        }\n                    } label: { Label(\"标状态\".scriptConverted, systemImage: \"checkmark.seal\") }\n                    Button(role: .destructive) {\n                        pendingDeleteEntry = e\n                        showDeleteConfirm = true\n                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n                }\n                .swipeActions(edge: .trailing) {\n                    Button(role: .destructive) {\n                        pendingDeleteEntry = e",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                .swipeActions(edge: .trailing) {\n                    Button(role: .destructive) {\n                        pendingDeleteRecord = r",
+    "after": "                // 长按菜单与滑动删除同集：删除不必先滑开才找得到，仍走同一确认框\n                .contextMenu {\n                    Button(role: .destructive) {\n                        pendingDeleteRecord = r\n                        showDeleteConfirm = true\n                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n                }\n                .swipeActions(edge: .trailing) {\n                    Button(role: .destructive) {\n                        pendingDeleteRecord = r",
+    "count": 1
   }
 ]
