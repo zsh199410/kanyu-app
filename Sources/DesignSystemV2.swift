@@ -227,6 +227,7 @@ struct EvidenceChainView: View {
                 .foregroundStyle(Ky.ink)
                 .lineSpacing(KanyuV6.Typography.bodyLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
             if !links.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(links.indices, id: \.self) { i in
@@ -242,6 +243,7 @@ struct EvidenceChainView: View {
                                 .foregroundStyle(Ky.sub)
                                 .lineSpacing(KanyuV6.Typography.captionLineSpacing)
                                 .fixedSize(horizontal: false, vertical: true)
+                                .textSelection(.enabled)
                         }
                     }
                 }
@@ -278,6 +280,7 @@ struct EvidenceChainView: View {
                 .foregroundStyle(Ky.sub)
                 .lineSpacing(KanyuV6.Typography.captionLineSpacing)
                 .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
         }
     }
 }
