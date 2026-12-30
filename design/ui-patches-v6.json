@@ -10672,5 +10672,84 @@
     "before": "            Text(text)\n                .font(.caption)\n                .foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.captionLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
     "after": "            Text(text)\n                .font(.caption)\n                .foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.captionLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n                .textSelection(.enabled)",
     "count": 1
+
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "struct KyTimeline: View {\n    let items: [KyTimelineItem]\n    @Binding var selectedID: String\n    var onSelect: ((KyTimelineItem) -> Void)? = nil\n\n    var body: some View {\n        ScrollView(.horizontal, showsIndicators: false) {",
+    "after": "struct KyTimeline: View {\n    let items: [KyTimelineItem]\n    @Binding var selectedID: String\n    var onSelect: ((KyTimelineItem) -> Void)? = nil\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n\n    var body: some View {\n        // 选中步（当运/SceneStorage 恢复）常在屏外：进页与选中变化时自动滚入视野居中\n        ScrollViewReader { proxy in\n        ScrollView(.horizontal, showsIndicators: false) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                    .accessibilityAddTraits(isSel ? .isSelected : [])",
+    "after": "                    .accessibilityAddTraits(isSel ? .isSelected : [])\n                    .id(item.id)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            .padding(.vertical, KanyuV6.Metric.spaceXS)\n        }\n    }\n}\n\nstruct KyChartLegend: View {",
+    "after": "            .padding(.vertical, KanyuV6.Metric.spaceXS)\n        }\n        .onAppear {\n            if !selectedID.isEmpty {\n                DispatchQueue.main.async { proxy.scrollTo(selectedID, anchor: .center) }\n            }\n        }\n        .onChange(of: selectedID) { _, id in\n            guard !id.isEmpty else { return }\n            withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(id, anchor: .center) }\n        }\n        }\n    }\n}\n\nstruct KyChartLegend: View {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "struct KyFilterBar: View {\n    let options: [(title: String, count: Int?)]\n    @Binding var selectedIndex: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n\n    var body: some View {\n        ScrollView(.horizontal, showsIndicators: false) {",
+    "after": "struct KyFilterBar: View {\n    let options: [(title: String, count: Int?)]\n    @Binding var selectedIndex: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n\n    var body: some View {\n        // 选中胶囊可能在屏外（恢复态/程序改选）：进页与选中变化时自动滚入视野居中\n        ScrollViewReader { proxy in\n        ScrollView(.horizontal, showsIndicators: false) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                    .accessibilityAddTraits(active ? .isSelected : [])",
+    "after": "                    .accessibilityAddTraits(active ? .isSelected : [])\n                    .id(idx)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                }\n            }\n        }\n    }\n}\n\nstruct KyEmptyState: View {",
+    "after": "                }\n            }\n        }\n        .onAppear {\n            if options.indices.contains(selectedIndex) {\n                DispatchQueue.main.async { proxy.scrollTo(selectedIndex, anchor: .center) }\n            }\n        }\n        .onChange(of: selectedIndex) { _, idx in\n            guard options.indices.contains(idx) else { return }\n            withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(idx, anchor: .center) }\n        }\n        }\n    }\n}\n\nstruct KyEmptyState: View {",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                    // 分类速选胶囊条（解决 28 张卡片一字长蛇阵盲滑痛点）\n                    ScrollView(.horizontal, showsIndicators: false) {",
+    "after": "                    // 分类速选胶囊条（解决 28 张卡片一字长蛇阵盲滑痛点）\n                    // 选中分类跨启动保留，恢复到靠后分类时胶囊在屏外：自动滚入视野居中\n                    ScrollViewReader { proxy in\n                    ScrollView(.horizontal, showsIndicators: false) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                                .accessibilityAddTraits(active ? .isSelected : [])",
+    "after": "                                .accessibilityAddTraits(active ? .isSelected : [])\n                                .id(cIdx)",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                            }\n                        }\n                    }\n\n                    // 页内快速检索",
+    "after": "                            }\n                        }\n                    }\n                    .onAppear {\n                        if Self.categories.indices.contains(selectedCategory) {\n                            DispatchQueue.main.async { proxy.scrollTo(selectedCategory, anchor: .center) }\n                        }\n                    }\n                    .onChange(of: selectedCategory) { _, idx in\n                        guard Self.categories.indices.contains(idx) else { return }\n                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(idx, anchor: .center) }\n                    }\n                    }\n\n                    // 页内快速检索",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "                    ScrollView(.horizontal, showsIndicators: false) {\n                        HStack(spacing: KanyuV6.Metric.spaceS) {\n                            Button {\n                                KyV6.impact(.light)\n                                withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedStage = -1 }",
+    "after": "                    // 选中阶段跨启动保留，恢复到靠后阶段时胶囊在屏外：自动滚入视野居中\n                    ScrollViewReader { proxy in\n                    ScrollView(.horizontal, showsIndicators: false) {\n                        HStack(spacing: KanyuV6.Metric.spaceS) {\n                            Button {\n                                KyV6.impact(.light)\n                                withAnimation(reduceMotion ? nil : KyMotion.toggle) { selectedStage = -1 }",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "                            .accessibilityAddTraits(selectedStage == -1 ? .isSelected : [])",
+    "after": "                            .accessibilityAddTraits(selectedStage == -1 ? .isSelected : [])\n                            .id(-1)",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "                                .accessibilityAddTraits(active ? .isSelected : [])",
+    "after": "                                .accessibilityAddTraits(active ? .isSelected : [])\n                                .id(si)",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "                            }\n                        }\n                    }\n                }.kyCard()",
+    "after": "                            }\n                        }\n                    }\n                    .onAppear {\n                        if selectedStage >= -1 && selectedStage < stages.count {\n                            DispatchQueue.main.async { proxy.scrollTo(selectedStage, anchor: .center) }\n                        }\n                    }\n                    .onChange(of: selectedStage) { _, stage in\n                        guard stage >= -1 && stage < stages.count else { return }\n                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(stage, anchor: .center) }\n                    }\n                    }\n                }.kyCard()",
+    "count": 1
   }
 ]
