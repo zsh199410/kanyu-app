@@ -314,6 +314,8 @@ struct LifePlanView: View {
                         .accessibilityAddTraits(onlyKeyYears ? .isSelected : [])
                     }
 
+                    // 选中阶段跨启动保留，恢复到靠后阶段时胶囊在屏外：自动滚入视野居中
+                    ScrollViewReader { proxy in
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: KanyuV6.Metric.spaceS) {
                             Button {
@@ -330,6 +332,7 @@ struct LifePlanView: View {
                                     .contentShape(Rectangle())
                             }.buttonStyle(.plain)
                             .accessibilityAddTraits(selectedStage == -1 ? .isSelected : [])
+                            .id(-1)
 
                             ForEach(stages.indices, id: \.self) { si in
                                 let active = selectedStage == si
@@ -348,8 +351,19 @@ struct LifePlanView: View {
                                         .contentShape(Rectangle())
                                 }.buttonStyle(.plain)
                                 .accessibilityAddTraits(active ? .isSelected : [])
+                                .id(si)
                             }
                         }
+                    }
+                    .onAppear {
+                        if selectedStage >= -1 && selectedStage < stages.count {
+                            DispatchQueue.main.async { proxy.scrollTo(selectedStage, anchor: .center) }
+                        }
+                    }
+                    .onChange(of: selectedStage) { _, stage in
+                        guard stage >= -1 && stage < stages.count else { return }
+                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(stage, anchor: .center) }
+                    }
                     }
                 }.kyCard()
 
