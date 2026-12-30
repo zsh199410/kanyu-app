@@ -10612,5 +10612,65 @@
     "before": "                .swipeActions(edge: .trailing) {\n                    Button(role: .destructive) {\n                        pendingDeleteRecord = r",
     "after": "                // 长按菜单与滑动删除同集：删除不必先滑开才找得到，仍走同一确认框\n                .contextMenu {\n                    Button(role: .destructive) {\n                        pendingDeleteRecord = r\n                        showDeleteConfirm = true\n                    } label: { Label(\"删除\".scriptConverted, systemImage: \"trash\") }\n                }\n                .swipeActions(edge: .trailing) {\n                    Button(role: .destructive) {\n                        pendingDeleteRecord = r",
     "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "    @State private var year = Calendar.current.component(.year, from: Date()) + 1\n    @Environment(\\.dismiss) private var dismiss",
+    "after": "    @State private var year = Calendar.current.component(.year, from: Date()) + 1\n    private enum Field { case name, text }\n    @FocusState private var focusedField: Field?\n    @Environment(\\.dismiss) private var dismiss",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                TextField(\"人物（姓名）\", text: $personName).submitLabel(.next).autocorrectionDisabled().textContentType(.name)",
+    "after": "                TextField(\"人物（姓名）\", text: $personName).submitLabel(.next).autocorrectionDisabled().textContentType(.name)\n                    .focused($focusedField, equals: .name)\n                    .onSubmit { focusedField = .text }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                TextField(\"断语原文（写下冻结，不可改）\".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6).autocorrectionDisabled()",
+    "after": "                TextField(\"断语原文（写下冻结，不可改）\".scriptConverted, text: $text, axis: .vertical).lineLimit(3...6).autocorrectionDisabled()\n                    .focused($focusedField, equals: .text)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "            .toolbar {\n                ToolbarItem(placement: .cancellationAction) { Button(\"取消\".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }",
+    "after": "            .toolbar {\n                // 断语原文多行框回车是换行，靠键盘上方「完成」收键盘\n                ToolbarItemGroup(placement: .keyboard) {\n                    Spacer()\n                    Button(\"完成\".scriptConverted) { focusedField = nil }.foregroundStyle(Ky.qingdai)\n                }\n                ToolbarItem(placement: .cancellationAction) { Button(\"取消\".scriptConverted) { dismiss() }.foregroundStyle(Ky.qingdai) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "    @State private var renderRequestID = UUID()",
+    "after": "    @State private var renderRequestID = UUID()\n    private enum Field { case title, subtitle }\n    @FocusState private var focusedField: Field?",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "                    TextField(\"标题文案（留空则用人物名）\".scriptConverted, text: $titleDraft)\n                        .submitLabel(.next)",
+    "after": "                    TextField(\"标题文案（留空则用人物名）\".scriptConverted, text: $titleDraft)\n                        .submitLabel(.next)\n                        .focused($focusedField, equals: .title)\n                        .onSubmit { focusedField = .subtitle }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "                    TextField(\"落款副标（留空则用既有副标）\".scriptConverted, text: $subtitleDraft)\n                        .submitLabel(.done)",
+    "after": "                    TextField(\"落款副标（留空则用既有副标）\".scriptConverted, text: $subtitleDraft)\n                        .submitLabel(.done)\n                        .focused($focusedField, equals: .subtitle)\n                        .onSubmit { focusedField = nil }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "            Text(conclusion.scriptConverted)\n                .font(.system(size: 15.5, weight: .regular))\n                .foregroundStyle(Ky.ink)\n                .lineSpacing(KanyuV6.Typography.bodyLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+    "after": "            Text(conclusion.scriptConverted)\n                .font(.system(size: 15.5, weight: .regular))\n                .foregroundStyle(Ky.ink)\n                .lineSpacing(KanyuV6.Typography.bodyLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n                .textSelection(.enabled)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "                            Text(evidenceLinkText(links[i].text))\n                                .font(.caption)\n                                .foregroundStyle(Ky.sub)\n                                .lineSpacing(KanyuV6.Typography.captionLineSpacing)\n                                .fixedSize(horizontal: false, vertical: true)",
+    "after": "                            Text(evidenceLinkText(links[i].text))\n                                .font(.caption)\n                                .foregroundStyle(Ky.sub)\n                                .lineSpacing(KanyuV6.Typography.captionLineSpacing)\n                                .fixedSize(horizontal: false, vertical: true)\n                                .textSelection(.enabled)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "            Text(text)\n                .font(.caption)\n                .foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.captionLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)",
+    "after": "            Text(text)\n                .font(.caption)\n                .foregroundStyle(Ky.sub)\n                .lineSpacing(KanyuV6.Typography.captionLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n                .textSelection(.enabled)",
+    "count": 1
   }
 ]
