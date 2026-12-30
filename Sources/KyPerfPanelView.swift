@@ -7,6 +7,7 @@ import UIKit
 @MainActor
 struct KyPerfPanelView: View {
     @State private var records: [KyPerf.Record] = []
+    @State private var showClearConfirm = false
     @Environment(\.colorScheme) private var scheme
 
     /// WCAG 相对亮度对比度（纯函数可测）：入参为 sRGB 分量 0...1。
@@ -185,7 +186,7 @@ struct KyPerfPanelView: View {
                             }.buttonStyle(.bordered)
                                 .accessibilityIdentifier("perf.exportText")
                             Button("清除性能记录".scriptConverted, role: .destructive) {
-                                KyPerf.clearRecords(); records = []
+                                showClearConfirm = true
                             }.buttonStyle(.bordered).frame(minHeight: KanyuV6.Metric.minimumHitTarget)
                         }
                     }.kyCard()
@@ -232,5 +233,13 @@ struct KyPerfPanelView: View {
         .navigationTitle("性能记录".scriptConverted).navigationBarTitleDisplayMode(.inline)
         .onAppear { records = KyPerf.recentRecords() }
         .refreshable { records = KyPerf.recentRecords() }
+        .confirmationDialog("清除性能记录？".scriptConverted, isPresented: $showClearConfirm, titleVisibility: .visible) {
+            Button("清除".scriptConverted, role: .destructive) {
+                KyPerf.clearRecords(); records = []
+            }
+            Button("取消".scriptConverted, role: .cancel) {}
+        } message: {
+            Text("只清内存里的性能打点记录（退出 App 本来也会清），不影响人物档案与报告；清后本页列表为空。".scriptConverted)
+        }
     }
 }
