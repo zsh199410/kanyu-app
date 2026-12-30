@@ -224,7 +224,7 @@ context.stroke(line, with:.color(Ky.line.opacity(0.35)), lineWidth: 0.7)
 
 let midAngle = Angle.degrees(Double(i) * 30.0 + 15.0 - 90.0)
 let textPos = CGPoint(x: center.x + radius * 0.86 * cos(midAngle.radians), y: center.y + radius * 0.86 * sin(midAngle.radians))
-context.draw(Text(ZodiacSign.allCases[i].symbol).font(.system(size: 11, weight:.bold)).foregroundColor(Ky.gold), at: textPos)
+context.draw(Text(ZodiacSign.allCases[i].symbol).font(.system(size: 11, weight:.bold)).foregroundStyle(Ky.gold), at: textPos)
 }
 
 // 三合吉相连线（轮盘装饰母题，非逐星实算相位）
@@ -236,8 +236,8 @@ trine.closeSubpath()
 context.fill(trine, with:.color(Ky.jade.opacity(0.08)))
 context.stroke(trine, with:.color(Ky.jade.opacity(0.7)), lineWidth: 1.0)
 
-context.draw(Text("☉ \(chart.sunSign.rawValue)".scriptConverted).font(.system(size: 10, weight:.bold, design:.serif)).foregroundColor(Ky.ink), at: CGPoint(x: center.x, y: center.y - 6))
-context.draw(Text("↑ \(chart.ascSign.rawValue)".scriptConverted).font(.system(size: 8.5)).foregroundColor(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))
+context.draw(Text("☉ \(chart.sunSign.rawValue)".scriptConverted).font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(Ky.ink), at: CGPoint(x: center.x, y: center.y - 6))
+context.draw(Text("↑ \(chart.ascSign.rawValue)".scriptConverted).font(.system(size: 8.5)).foregroundStyle(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))
 }
 .frame(width: 250, height: 250)
 }
