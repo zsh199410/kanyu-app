@@ -752,6 +752,8 @@ struct InterpretView: View {
     // UI 2.1 第6批：解盘分类、搜索与展开集跨启动保留（SceneStorage）
     @SceneStorage("interpret.selectedCategory") private var selectedCategory = 0
     @SceneStorage("interpret.searchQuery") private var searchQuery = ""
+    // 页内检索焦点态：描边与搜索键收键盘同 KySearchBar 口径
+    @FocusState private var searchFocused: Bool
     @State private var showGlossary = false
     @State private var verifyTick = 0
     // G4 反向定位：写共享 SceneStorage 选柱键（与 BaziResultView 同键同场景共享）＋滚动请求键
@@ -918,8 +920,10 @@ struct InterpretView: View {
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .submitLabel(.search)
+                            .focused($searchFocused)
+                            .onSubmit { searchFocused = false }
                         if !searchQuery.isEmpty {
-                            Button { searchQuery = "" } label: {
+                            Button { KyV6.impact(.light); searchQuery = "" } label: {
                                 Image(systemName: "xmark.circle.fill").font(.body).foregroundStyle(Ky.sub)
                                     .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
                                     .contentShape(Rectangle())
@@ -934,7 +938,8 @@ struct InterpretView: View {
                     .background(Ky.elevated)
                     .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)
-                                .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)
+                                .strokeBorder(searchFocused ? Ky.qingdai : Ky.line,
+                                              lineWidth: searchFocused ? KanyuV6.Metric.fieldFocusWidth : KanyuV6.Metric.hairline)
                                 .allowsHitTesting(false))
                 }.kyCard()
 
