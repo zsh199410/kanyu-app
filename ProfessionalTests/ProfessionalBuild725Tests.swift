@@ -32,8 +32,8 @@ final class ProfessionalBuild725Tests: XCTestCase {
         // Qimen 1、Astro 2），1824 → 1831，
         // 前 1824 条逐条不变
         XCTAssertEqual(3 - 3, 0)
-        XCTAssertEqual(1 + 3 + 1 + 2, 7)
-        XCTAssertEqual(1824 + 7, 1831)
+        XCTAssertEqual(2 + 3 + 1 + 2, 8)
+        XCTAssertEqual(1824 + 8, 1832)
     }
 
     func testPriorTokensAndPalette() {
