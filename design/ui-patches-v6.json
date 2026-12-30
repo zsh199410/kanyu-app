@@ -10823,5 +10823,65 @@
     "before": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))",
     "after": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))\n        .searchSuggestions {\n            ForEach(termSuggestions, id: \\.self) { suggestion in\n                Text(suggestion.scriptConverted).searchCompletion(suggestion)\n            }\n        }",
     "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "    @State private var selectedYear: Int\n",
+    "after": "    @State private var selectedYear: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "                        Text(\"\\(selectedYear) · \\(first.gz)年\\(ageText)\".scriptConverted)\n                            .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)",
+    "after": "                        Text(\"\\(selectedYear) · \\(first.gz)年\\(ageText)\".scriptConverted)\n                            .font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)\n                            // 年份步进时数字滚动而非跳变，Reduce Motion 直切\n                            .contentTransition(.numericText(value: Double(selectedYear)))\n                            .animation(reduceMotion ? nil : KyMotion.toggle, value: selectedYear)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                                Text(\"\\(c)\")\n                                    .font(.footnote.monospacedDigit().weight(.bold))\n                                    .opacity(KanyuV6.Metric.filterCountOpacity)",
+    "after": "                                Text(\"\\(c)\")\n                                    .font(.footnote.monospacedDigit().weight(.bold))\n                                    .opacity(KanyuV6.Metric.filterCountOpacity)\n                                    // 计数变化时数字滚动，Reduce Motion 直切\n                                    .contentTransition(.numericText(value: Double(c)))\n                                    .animation(reduceMotion ? nil : KyMotion.toggle, value: c)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                        Label(savedTip ? \"已存入人物档案\" : \"存入人物档案（三术共用）\",\n                              systemImage: savedTip ? \"checkmark.circle.fill\" : \"person.crop.circle.badge.plus\")\n                            .font(.caption).fontWeight(.semibold)\n                            .foregroundStyle(savedTip ? Ky.jade : Ky.qingdai)",
+    "after": "                        Label(savedTip ? \"已存入人物档案\" : \"存入人物档案（三术共用）\",\n                              systemImage: savedTip ? \"checkmark.circle.fill\" : \"person.crop.circle.badge.plus\")\n                            .font(.caption).fontWeight(.semibold)\n                            .foregroundStyle(savedTip ? Ky.jade : Ky.qingdai)\n                            // 存入成功图标替换转场，Reduce Motion 直切\n                            .contentTransition(.symbolEffect(.replace))\n                            .animation(reduceMotion ? nil : KyMotion.toggle, value: savedTip)",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    .font(.caption2).fontWeight(.semibold)\n                    .foregroundStyle(copied ? Ky.jade : Ky.qingdai)",
+    "after": "                    .font(.caption2).fontWeight(.semibold)\n                    .foregroundStyle(copied ? Ky.jade : Ky.qingdai)\n                    // 复制成功图标替换转场，Reduce Motion 直切\n                    .contentTransition(.symbolEffect(.replace))\n                    .animation(reduceMotion ? nil : KyMotion.toggle, value: copied)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                        Label(savedTip ? \"已存入人物档案\" : \"存入人物档案（三术共用）\",\n                              systemImage: savedTip ? \"checkmark.circle.fill\" : \"person.crop.circle.badge.plus\")\n                            .font(.caption).fontWeight(.semibold)\n                            .foregroundStyle(savedTip ? Ky.jade : Ky.qingdai)",
+    "after": "                        Label(savedTip ? \"已存入人物档案\" : \"存入人物档案（三术共用）\",\n                              systemImage: savedTip ? \"checkmark.circle.fill\" : \"person.crop.circle.badge.plus\")\n                            .font(.caption).fontWeight(.semibold)\n                            .foregroundStyle(savedTip ? Ky.jade : Ky.qingdai)\n                            // 存入成功图标替换转场，Reduce Motion 直切\n                            .contentTransition(.symbolEffect(.replace))\n                            .animation(reduceMotion ? nil : KyMotion.toggle, value: savedTip)",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "struct ZiweiYearView: View {\n    let chart: ZiweiChart\n",
+    "after": "struct ZiweiYearView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    let chart: ZiweiChart\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                    Text(\"斗君流月命宫（农历 \\(lmonth) 月）\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)",
+    "after": "                    Text(\"斗君流月命宫（农历 \\(lmonth) 月）\".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)\n                        // 流月步进时数字滚动，Reduce Motion 直切\n                        .contentTransition(.numericText(value: Double(lmonth)))\n                        .animation(reduceMotion ? nil : KyMotion.toggle, value: lmonth)",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "struct SynastryShareCardView: View {\n    @EnvironmentObject var store: PeopleStore\n",
+    "after": "struct SynastryShareCardView: View {\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @EnvironmentObject var store: PeopleStore\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                            Label(copied ? \"已复制\".scriptConverted : \"复制分享链接\".scriptConverted,\n                                  systemImage: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)",
+    "after": "                            Label(copied ? \"已复制\".scriptConverted : \"复制分享链接\".scriptConverted,\n                                  systemImage: copied ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.shareButtonPaddingV)\n                                // 复制成功图标替换转场，Reduce Motion 直切\n                                .contentTransition(.symbolEffect(.replace))\n                                .animation(reduceMotion ? nil : KyMotion.toggle, value: copied)",
+    "count": 1
   }
 ]
