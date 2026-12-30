@@ -10945,3 +10945,48 @@
     "count": 1
   }
 ]
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .accessibilityHint(\"长按柱位查看详情\".scriptConverted)\n",
+    "after": "        .accessibilityHint(\"长按柱位查看详情\".scriptConverted)\n        // 选中柱位此前只有描边，读屏无从得知；点选也须有读屏动作（与点按同口径，再选同一柱取消）\n        .accessibilityValue(selectedPillar.map { \"已选中\\([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][$0])\".scriptConverted } ?? \"未选中柱位\".scriptConverted)\n        .accessibilityAction(named: \"选择或取消年柱\".scriptConverted) { selectedPillarStored = selectedPillar == 0 ? -1 : 0; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消月柱\".scriptConverted) { selectedPillarStored = selectedPillar == 1 ? -1 : 1; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消日柱\".scriptConverted) { selectedPillarStored = selectedPillar == 2 ? -1 : 2; yunSource = nil }\n        .accessibilityAction(named: \"选择或取消时柱\".scriptConverted) { selectedPillarStored = selectedPillar == 3 ? -1 : 3; yunSource = nil }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                .accessibilityAddTraits(.isButton)\n                .accessibilityHint(\"打开宫位详情\".scriptConverted)\n",
+    "after": "                .accessibilityAddTraits(p.branch == activeBranch ? [.isButton, .isSelected] : .isButton)\n                .accessibilityHint(\"打开宫位详情\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "        let isMing = p.branch == chart.mingGong\n",
+    "after": "        let isMing = p.branch == chart.mingGong\n        // 方盘格此前读屏只念碎片且无选中态：整格一句标签＋选中 trait（与奇门格同口径）\n        let a11yMajors = p.majors.isEmpty ? \"无主星，借对宫\" : p.majors.map { $0.star + ZiweiBrightness.of($0.star, branch: p.branch) }.joined(separator: \"、\")\n        let a11yLabel = \"\\(p.name)宫，\\(String(p.stem))\\(String(ZiweiCore.DZ[p.branch]))\\(isMing ? \"，命宫\" : \"\")\\(p.isBody ? \"，身宫\" : \"\")：\\(a11yMajors)，大限 \\(p.decadal.first ?? 0) 至 \\(p.decadal.last ?? 0) 岁\"\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "        .buttonStyle(.plain)\n    }\n}\n\n// 紫微星曜亮度",
+    "after": "        .buttonStyle(.plain)\n        .accessibilityLabel(a11yLabel.scriptConverted)\n        .accessibilityAddTraits(isSel ? .isSelected : [])\n        .accessibilityHint(\"打开宫位详情\".scriptConverted)\n    }\n}\n\n// 紫微星曜亮度",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                        .buttonStyle(.plain)\n                    }\n                }\n            }\n        }.kyCard()",
+    "after": "                        .buttonStyle(.plain)\n                        .accessibilityAddTraits(selectedPalaceStored == p ? .isSelected : [])\n                        .accessibilityHint(\"打开宫位详情\".scriptConverted)\n                    }\n                }\n            }\n        }.kyCard()",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": ".foregroundColor(Ky.gold)",
+    "after": ".foregroundStyle(Ky.gold)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "context.draw(Text(\"☉ \\(chart.sunSign.rawValue)\".scriptConverted).font(.system(size: 10, weight:.bold, design:.serif)).foregroundColor(Ky.ink), at: CGPoint(x: center.x, y: center.y - 6))\ncontext.draw(Text(\"↑ \\(chart.ascSign.rawValue)\".scriptConverted).font(.system(size: 8.5)).foregroundColor(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))",
+    "after": "context.draw(Text(\"☉ \\(chart.sunSign.rawValue)\".scriptConverted).font(.system(size: 10, weight:.bold, design:.serif)).foregroundStyle(Ky.ink), at: CGPoint(x: center.x, y: center.y - 6))\ncontext.draw(Text(\"↑ \\(chart.ascSign.rawValue)\".scriptConverted).font(.system(size: 8.5)).foregroundStyle(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))",
+    "count": 1
+  }
+]
