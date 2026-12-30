@@ -109,6 +109,18 @@ struct ForecastView: View {
                     }
                     Text(e.text).font(.callout).foregroundStyle(Ky.ink)
                 }
+                // 长按菜单与行内状态钮/滑动删除同集：整行长按即可标状态或删除，删除仍走同一确认框
+                .contextMenu {
+                    Menu {
+                        ForEach(["待验", "命中", "部分", "未中"], id: \.self) { s in
+                            Button(s.scriptConverted) { store.setStatus(e, s) }
+                        }
+                    } label: { Label("标状态".scriptConverted, systemImage: "checkmark.seal") }
+                    Button(role: .destructive) {
+                        pendingDeleteEntry = e
+                        showDeleteConfirm = true
+                    } label: { Label("删除".scriptConverted, systemImage: "trash") }
+                }
                 .swipeActions(edge: .trailing) {
                     Button(role: .destructive) {
                         pendingDeleteEntry = e
