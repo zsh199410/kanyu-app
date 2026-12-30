@@ -57,7 +57,7 @@ struct AnnualReportView: View {
                     }
                     Spacer()
                     Stepper("", value: $selectedYear, in: (nowYear - 10)...(nowYear + 30))
-                        .labelsHidden().tint(Ky.qingdai).accessibilityLabel("年度报告年份".scriptConverted).accessibilityValue("\(selectedYear)年")
+                        .labelsHidden().tint(Ky.qingdai).accessibilityLabel("年度报告年份".scriptConverted).accessibilityValue("\(selectedYear)年").sensoryFeedback(.selection, trigger: selectedYear)
                 }.kyCard()
 
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
