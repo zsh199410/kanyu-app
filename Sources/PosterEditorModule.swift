@@ -49,6 +49,8 @@ struct PosterEditorView: View {
     @State private var saveMessage: String?
     @State private var renderError: String?
     @State private var renderRequestID = UUID()
+    private enum Field { case title, subtitle }
+    @FocusState private var focusedField: Field?
 
     init(chart: BaziChart, name: String) {
         self.chart = chart
@@ -93,10 +95,14 @@ struct PosterEditorView: View {
                         .font(KanyuV6.Typography.sectionTitle).foregroundStyle(Ky.ink)
                     TextField("标题文案（留空则用人物名）".scriptConverted, text: $titleDraft)
                         .submitLabel(.next)
+                        .focused($focusedField, equals: .title)
+                        .onSubmit { focusedField = .subtitle }
                         .autocorrectionDisabled()
                         .kyFormField()
                     TextField("落款副标（留空则用既有副标）".scriptConverted, text: $subtitleDraft)
                         .submitLabel(.done)
+                        .focused($focusedField, equals: .subtitle)
+                        .onSubmit { focusedField = nil }
                         .autocorrectionDisabled()
                         .kyFormField()
                     Button("应用并预览".scriptConverted) {
