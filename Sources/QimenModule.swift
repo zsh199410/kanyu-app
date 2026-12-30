@@ -1345,6 +1345,8 @@ struct QimenHomeView: View {
                             cell(ch, palace: p)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityAddTraits(selectedPalaceStored == p ? .isSelected : [])
+                        .accessibilityHint("打开宫位详情".scriptConverted)
                     }
                 }
             }
