@@ -549,7 +549,7 @@ struct ZiweiBoardView: View {
                     selectedStored = p.branch
                     showPalaceSheet = true
                 }
-                .accessibilityAddTraits(.isButton)
+                .accessibilityAddTraits(p.branch == activeBranch ? [.isButton, .isSelected] : .isButton)
                 .accessibilityHint("打开宫位详情".scriptConverted)
             }
         }
@@ -751,6 +751,9 @@ struct ZiweiBoardView: View {
         let isSel = activeBranch == p.branch
         let isHL = highlighted.contains(p.branch)
         let isMing = p.branch == chart.mingGong
+        // 方盘格此前读屏只念碎片且无选中态：整格一句标签＋选中 trait（与奇门格同口径）
+        let a11yMajors = p.majors.isEmpty ? "无主星，借对宫" : p.majors.map { $0.star + ZiweiBrightness.of($0.star, branch: p.branch) }.joined(separator: "、")
+        let a11yLabel = "\(p.name)宫，\(String(p.stem))\(String(ZiweiCore.DZ[p.branch]))\(isMing ? "，命宫" : "")\(p.isBody ? "，身宫" : "")：\(a11yMajors)，大限 \(p.decadal.first ?? 0) 至 \(p.decadal.last ?? 0) 岁"
         return Button {
             KyV6.impact(.light)
             withAnimation(reduceFlyMotion ? nil : KyMotion.toggle) {
@@ -844,6 +847,9 @@ struct ZiweiBoardView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(a11yLabel.scriptConverted)
+        .accessibilityAddTraits(isSel ? .isSelected : [])
+        .accessibilityHint("打开宫位详情".scriptConverted)
     }
 }
 
