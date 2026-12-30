@@ -508,6 +508,9 @@ struct KyFilterBar: View {
                                 Text("\(c)")
                                     .font(.footnote.monospacedDigit().weight(.bold))
                                     .opacity(KanyuV6.Metric.filterCountOpacity)
+                                    // 计数变化时数字滚动，Reduce Motion 直切
+                                    .contentTransition(.numericText(value: Double(c)))
+                                    .animation(reduceMotion ? nil : KyMotion.toggle, value: c)
                             }
                         }
                         .font(.subheadline.weight(active ? .semibold : .medium))
