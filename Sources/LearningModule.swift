@@ -115,6 +115,18 @@ enum LearningContent {
 
 struct LearningCenterView: View {
     @State private var query = ""
+    // 搜索建议：输入中的词补全为已有术语名（去重保序、上限 8），
+    // 点选即以术语名检索；空词不建议，检索口径不变
+    private var termSuggestions: [String] {
+        guard !query.isEmpty else { return [] }
+        var seen: [String] = []
+        for term in LearningContent.terms {
+            guard term.name != query, term.name.contains(query),
+                  !seen.contains(term.name) else { continue }
+            seen.append(term.name)
+        }
+        return Array(seen.prefix(8))
+    }
     private var matchingTools: [ToolItem] {
         AllToolsData.allItems.filter { item in
             SearchText.matches(query, in: [item.title, " ", item.desc, " ", (ToolHelpContent.entries[item.id] ?? []).joined(separator: " ")].joined())
@@ -171,6 +183,11 @@ struct LearningCenterView: View {
         .foregroundStyle(Ky.ink)
         .tint(Ky.qingdai)
         .searchable(text: $query, prompt: Text("搜功能、术语或问题".scriptConverted))
+        .searchSuggestions {
+            ForEach(termSuggestions, id: \.self) { suggestion in
+                Text(suggestion.scriptConverted).searchCompletion(suggestion)
+            }
+        }
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("白话使用指南".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
