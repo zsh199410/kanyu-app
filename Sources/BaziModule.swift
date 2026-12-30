@@ -1098,6 +1098,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         let cols = ["年柱", "月柱", "日柱", "时柱"]
         let palaces = ["祖上/根基", "父母/月令", "自身/配偶", "子女/晚景"]
         let shaList = BaziTables.shenSha(ch)
+        let selectedPillarLabel: String = selectedPillar.map { "已选中" + cols[$0] } ?? "未选中柱位"
         return HStack(alignment: .top, spacing: KanyuV6.Metric.spaceS) {
             ForEach(0..<4, id: \.self) { i in
                 let gz = ch.pillars[i]
@@ -1219,7 +1220,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
         .accessibilityLabel("四柱：年柱 \(ch.pillars[0])，月柱 \(ch.pillars[1])，日柱 \(ch.pillars[2])，时柱 \(ch.pillars[3])，日主 \(ch.rizhu)")
         .accessibilityHint("长按柱位查看详情".scriptConverted)
         // 选中柱位此前只有描边，读屏无从得知；点选也须有读屏动作（与点按同口径，再选同一柱取消）
-        .accessibilityValue(selectedPillar.map { "已选中\(["年柱", "月柱", "日柱", "时柱"][$0])".scriptConverted } ?? "未选中柱位".scriptConverted)
+        .accessibilityValue(selectedPillarLabel.scriptConverted)
         .accessibilityAction(named: "选择或取消年柱".scriptConverted) { selectedPillarStored = selectedPillar == 0 ? -1 : 0; yunSource = nil }
         .accessibilityAction(named: "选择或取消月柱".scriptConverted) { selectedPillarStored = selectedPillar == 1 ? -1 : 1; yunSource = nil }
         .accessibilityAction(named: "选择或取消日柱".scriptConverted) { selectedPillarStored = selectedPillar == 2 ? -1 : 2; yunSource = nil }
