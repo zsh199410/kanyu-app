@@ -415,6 +415,9 @@ struct ZiweiHomeView: View {
                               systemImage: savedTip ? "checkmark.circle.fill" : "person.crop.circle.badge.plus")
                             .font(.caption).fontWeight(.semibold)
                             .foregroundStyle(savedTip ? Ky.jade : Ky.qingdai)
+                            // 存入成功图标替换转场，Reduce Motion 直切
+                            .contentTransition(.symbolEffect(.replace))
+                            .animation(reduceMotion ? nil : KyMotion.toggle, value: savedTip)
                     }.buttonStyle(.plain)
                     Spacer()
                 }
@@ -1124,6 +1127,7 @@ struct ZiweiReadingView: View {
 
 // MARK: - 紫微流年层（流年命宫/流年宫名/流年四化/小限）
 struct ZiweiYearView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let chart: ZiweiChart
     @State private var year = Calendar.current.component(.year, from: Date())
     @State private var lmonth = abs(Solar.fromYmdHms(year: Calendar.current.component(.year, from: Date()), month: Calendar.current.component(.month, from: Date()), day: 15, hour: 12, minute: 0).lunar.month)
@@ -1190,6 +1194,9 @@ struct ZiweiYearView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("斗君流月命宫（农历 \(lmonth) 月）".scriptConverted).font(.caption2).foregroundStyle(Ky.sub)
+                        // 流月步进时数字滚动，Reduce Motion 直切
+                        .contentTransition(.numericText(value: Double(lmonth)))
+                        .animation(reduceMotion ? nil : KyMotion.toggle, value: lmonth)
                     Text(chart.palaces[mp].name.scriptConverted).font(.system(.headline, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                 }
                 Spacer()
