@@ -10751,5 +10751,78 @@
     "before": "                            }\n                        }\n                    }\n                }.kyCard()",
     "after": "                            }\n                        }\n                    }\n                    .onAppear {\n                        if selectedStage >= -1 && selectedStage < stages.count {\n                            DispatchQueue.main.async { proxy.scrollTo(selectedStage, anchor: .center) }\n                        }\n                    }\n                    .onChange(of: selectedStage) { _, stage in\n                        guard stage >= -1 && stage < stages.count else { return }\n                        withAnimation(reduceMotion ? nil : KyMotion.toggle) { proxy.scrollTo(stage, anchor: .center) }\n                    }\n                    }\n                }.kyCard()",
     "count": 1
+  ,
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "struct KySearchBar: View {\n    @Binding var text: String\n    var placeholder: String = \"搜索命例、古籍条文或专项工具…\"\n    var onSubmit: (() -> Void)? = nil\n",
+    "after": "struct KySearchBar: View {\n    @Binding var text: String\n    var placeholder: String = \"搜索命例、古籍条文或专项工具…\"\n    var onSubmit: (() -> Void)? = nil\n    // 焦点态驱动描边（与 kyFormField 同口径）；搜索键收键盘\n    @FocusState private var focused: Bool\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                .submitLabel(.search)\n                .onSubmit { onSubmit?() }",
+    "after": "                .submitLabel(.search)\n                .focused($focused)\n                .onSubmit { focused = false; onSubmit?() }",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                Button {\n                    text = \"\"\n                } label: {",
+    "after": "                Button {\n                    KyV6.impact(.light)\n                    text = \"\"\n                } label: {",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)\n                    .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))",
+    "after": "        .overlay(RoundedRectangle(cornerRadius: KyV6.cardCornerSmall, style: .continuous)\n                    .strokeBorder(focused ? Ky.qingdai : Ky.line,\n                                  lineWidth: focused ? KanyuV6.Metric.fieldFocusWidth : KanyuV6.Metric.hairline)\n                    .allowsHitTesting(false))",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "    @SceneStorage(\"interpret.searchQuery\") private var searchQuery = \"\"\n",
+    "after": "    @SceneStorage(\"interpret.searchQuery\") private var searchQuery = \"\"\n    // 页内检索焦点态：描边与搜索键收键盘同 KySearchBar 口径\n    @FocusState private var searchFocused: Bool\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                            .autocorrectionDisabled()\n                            .submitLabel(.search)\n                        if !searchQuery.isEmpty {",
+    "after": "                            .autocorrectionDisabled()\n                            .submitLabel(.search)\n                            .focused($searchFocused)\n                            .onSubmit { searchFocused = false }\n                        if !searchQuery.isEmpty {",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                            Button { searchQuery = \"\" } label: {",
+    "after": "                            Button { KyV6.impact(.light); searchQuery = \"\" } label: {",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                                .strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline)\n                                .allowsHitTesting(false))\n                }.kyCard()",
+    "after": "                    .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous)\n                                .strokeBorder(searchFocused ? Ky.qingdai : Ky.line,\n                                              lineWidth: searchFocused ? KanyuV6.Metric.fieldFocusWidth : KanyuV6.Metric.hairline)\n                                .allowsHitTesting(false))\n                }.kyCard()",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "    private var groups: [(String, [Person])] {",
+    "after": "    // 搜索建议：已有关系与标签去重（保序、上限 8），点选即填入搜索词；\n    // 与当前词相同的不再建议，筛选口径不变\n    private var searchSuggestions: [String] {\n        var seen: [String] = []\n        for p in store.people {\n            let tags = p.tags.components(separatedBy: CharacterSet(charactersIn: \",，、;； \"))\n            for candidate in [p.relation] + tags {\n                let value = candidate.trimmingCharacters(in: .whitespaces)\n                guard !value.isEmpty, value != query, !seen.contains(value),\n                      query.isEmpty || value.contains(query) else { continue }\n                seen.append(value)\n            }\n        }\n        return Array(seen.prefix(8))\n    }\n    private var groups: [(String, [Person])] {",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))",
+    "after": "        .searchable(text: $query, prompt: Text(\"搜姓名、关系或标签\".scriptConverted))\n        .searchSuggestions {\n            ForEach(searchSuggestions, id: \\.self) { suggestion in\n                Text(suggestion.scriptConverted).searchCompletion(suggestion)\n            }\n        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "    private var matchingTools: [ToolItem] {",
+    "after": "    // 搜索建议：输入中的词补全为已有术语名（去重保序、上限 8），\n    // 点选即以术语名检索；空词不建议，检索口径不变\n    private var termSuggestions: [String] {\n        guard !query.isEmpty else { return [] }\n        var seen: [String] = []\n        for term in LearningContent.terms {\n            guard term.name != query, term.name.contains(query),\n                  !seen.contains(term.name) else { continue }\n            seen.append(term.name)\n        }\n        return Array(seen.prefix(8))\n    }\n    private var matchingTools: [ToolItem] {",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))",
+    "after": "        .searchable(text: $query, prompt: Text(\"搜功能、术语或问题\".scriptConverted))\n        .searchSuggestions {\n            ForEach(termSuggestions, id: \\.self) { suggestion in\n                Text(suggestion.scriptConverted).searchCompletion(suggestion)\n            }\n        }",
+    "count": 1
   }
 ]
