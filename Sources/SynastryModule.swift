@@ -44,6 +44,8 @@ struct SynastryView: View {
         .background(Ky.bg)
         .navigationTitle("合盘".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private func selected(_ id: UUID?) -> Person? { store.people.first { $0.id == id } }
