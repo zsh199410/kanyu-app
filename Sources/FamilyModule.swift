@@ -227,8 +227,8 @@ struct FamilyChartView: View {
                         posterImage = img
                         posterURL = url
                         saveMessage = nil
-                    } catch { saveMessage = "导出失败：无法写入临时文件，请重试。" }
-                } else { saveMessage = "导出失败：海报生成不出来，请重试。" }
+                    } catch { saveMessage = "导出失败：无法写入临时文件，请重试。"; KyV6.failure(saveMessage?.scriptConverted) }
+                } else { saveMessage = "导出失败：海报生成不出来，请重试。"; KyV6.failure(saveMessage?.scriptConverted) }
             } label: {
                 Label("导出全家盘海报 PNG（1080 宽）".scriptConverted, systemImage: "square.and.arrow.down")
                     .font(.headline).frame(maxWidth: .infinity).padding(.vertical, KanyuV6.Metric.rowGap)
