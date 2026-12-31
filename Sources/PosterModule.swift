@@ -1415,6 +1415,8 @@ struct PosterSheetView: View {
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                         .accessibilityLabel("海报预览图".scriptConverted)
+                        // 智能反色不反海报图本身，预览与导出所见一致
+                        .accessibilityIgnoresInvertColors(true)
                 } else {
                     ProgressView((style == .yuceDan ? "正在渲染 1080宽长图海报…" : "正在渲染海报…").scriptConverted).tint(Ky.qingdai)
                         .frame(maxWidth: .infinity)
@@ -1875,6 +1877,8 @@ struct ZiweiPosterSheetView: View {
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                         .accessibilityLabel("海报预览图".scriptConverted)
+                        // 智能反色不反海报图本身，预览与导出所见一致
+                        .accessibilityIgnoresInvertColors(true)
                 } else {
                     Group {
                         if let renderError {
@@ -2211,6 +2215,8 @@ struct HeCanPosterSheetView: View {
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
                         .accessibilityLabel("海报预览图".scriptConverted)
+                        // 智能反色不反海报图本身，预览与导出所见一致
+                        .accessibilityIgnoresInvertColors(true)
                 } else {
                     Group {
                         if let renderError {
