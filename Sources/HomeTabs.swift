@@ -125,6 +125,8 @@ struct MonthCalendarTabView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("干支日历".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -338,6 +340,8 @@ struct ZejiView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("择吉通参".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
             computeMatches(for: event)
         }
@@ -378,6 +382,8 @@ struct WealthView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("八字论财".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private func wealthCard(p: Person, ch: BaziChart) -> some View {
@@ -554,6 +560,8 @@ struct CompareView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("多盘并排对比".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -593,6 +601,8 @@ struct YunQiPageView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("五运六气".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -840,6 +850,8 @@ struct MyView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("档案与设置".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private func myLink<Dest: View>(_ icon: String, _ title: String, _ sub: String, _ color: Color, @ViewBuilder dest: @escaping () -> Dest) -> some View {
@@ -915,5 +927,7 @@ struct AboutView: View {
         }
         .background(Ky.bg)
         .navigationTitle(Text("关于".scriptConverted)).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
