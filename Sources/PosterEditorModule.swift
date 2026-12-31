@@ -205,7 +205,7 @@ struct PosterEditorView: View {
             do {
                 output = try PosterRasterizer.render(view.environment(\.colorScheme, scheme).environment(\.dynamicTypeSize, .large))
             } catch {
-                renderError = error.localizedDescription
+                renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)
                 return
             }
             let img = output.image, data = output.pngData
@@ -215,7 +215,7 @@ struct PosterEditorView: View {
                 guard self.renderRequestID == request, self.renderKey == expectedKey else { return }
                 previewImage = img; fileURL = url
             } catch {
-                renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
+                renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted; KyV6.failure(renderError?.scriptConverted)
             }
         }
     }
