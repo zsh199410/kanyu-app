@@ -447,6 +447,8 @@ struct AllToolsView: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("全部工具".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     @ViewBuilder
