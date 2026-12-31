@@ -36,6 +36,11 @@ enum KyV6 {
     static func warning() {
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
     }
+
+    /// 成功落定触感（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按）
+    static func success() {
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+    }
 }
 
 // MARK: - 2. 首页 01 层：品牌导航与全局个人中心入口 (KyProfileHeader)
