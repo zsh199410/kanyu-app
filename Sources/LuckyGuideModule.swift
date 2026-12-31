@@ -134,6 +134,8 @@ struct LuckyGuideView: View {
         .background(Ky.bg)
         .navigationTitle("开运指南".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
             let stored = UserDefaults.standard.stringArray(forKey: Self.favoritesKey) ?? []
             favorites = Set(stored)
