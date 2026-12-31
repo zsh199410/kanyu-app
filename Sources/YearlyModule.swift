@@ -227,6 +227,8 @@ struct YearByYearView: View {
         .background(Ky.bg)
         .navigationTitle(name.isEmpty ? "逐年直断".scriptConverted : "逐年 · ".scriptConverted + name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -428,6 +430,8 @@ struct LifePlanView: View {
         .background(Ky.bg)
         .navigationTitle(name.isEmpty ? "1–88岁全程规划".scriptConverted : "全程 · ".scriptConverted + name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
