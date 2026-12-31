@@ -11081,7 +11081,6 @@
     "before": "                                ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)\n                            }\n                        }\n",
     "after": "                                ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)\n                            }\n                        }\n                        // 存档三线描线与下方摘要同义，读屏跳过画布\n                        .accessibilityHidden(true)\n",
     "count": 1
-  }
   },
   {
     "path": "Sources/PosterModule.swift",
