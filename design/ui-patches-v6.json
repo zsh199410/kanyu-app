@@ -11621,5 +11621,131 @@
     "before": "                            if let u = makeBackup() { exportURL = u; note = \"备份包已生成，可分享保存。\"; KyV6.success() }\n",
     "after": "                            if let u = makeBackup() { exportURL = u; note = \"备份包已生成，可分享保存。\"; KyV6.success(\"备份包已生成，可分享保存。\".scriptConverted) }\n",
     "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    /// 成功落定触感＋读屏播报（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按；播报文案随简繁设置转换后传入）\n    static func success(_ announcement: String? = nil) {\n        UINotificationFeedbackGenerator().notificationOccurred(.success)\n        if let announcement {\n            AccessibilityNotification.Announcement(announcement).post()\n        }\n    }\n",
+    "after": "    /// 成功落定触感＋读屏播报（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按；播报文案随简繁设置转换后传入）\n    static func success(_ announcement: String? = nil) {\n        UINotificationFeedbackGenerator().notificationOccurred(.success)\n        if let announcement {\n            AccessibilityNotification.Announcement(announcement).post()\n        }\n    }\n\n    /// 失败落定触感＋读屏播报（备份/识别/导出/海报写入失败一记 error 触感并播报原因，与 success 对称，不滥用于普通点按）\n    static func failure(_ announcement: String? = nil) {\n        UINotificationFeedbackGenerator().notificationOccurred(.error)\n        if let announcement {\n            AccessibilityNotification.Announcement(announcement).post()\n        }\n    }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "else { note = \"备份失败：没有可备份的数据，或文件复制/打包失败。请检查存储空间；本次没有生成可分享的备份。\" }",
+    "after": "else { note = \"备份失败：没有可备份的数据，或文件复制/打包失败。请检查存储空间；本次没有生成可分享的备份。\"; KyV6.failure(note.scriptConverted) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "note = \"无法打开备份：\\(error.localizedDescription)\"\n",
+    "after": "note = \"无法打开备份：\\(error.localizedDescription)\"; KyV6.failure(note.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "guard let obs = req.results?.first else { note = \"没识别到手：请用掌心正对镜头、五指自然张开、光线均匀的照片重试。\"; return }",
+    "after": "guard let obs = req.results?.first else { note = \"没识别到手：请用掌心正对镜头、五指自然张开、光线均匀的照片重试。\"; KyV6.failure(note.scriptConverted); return }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "note = \"关节点不全或识别不稳：三线用了缺省位置，请拖动圆点对准真实掌纹，或换一张更清晰的照片重试。\".scriptConverted\n",
+    "after": "note = \"关节点不全或识别不稳：三线用了缺省位置，请拖动圆点对准真实掌纹，或换一张更清晰的照片重试。\".scriptConverted; KyV6.failure(note.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "note = \"关节点不全：换一张手指完整入镜的照片重试。\"; return",
+    "after": "note = \"关节点不全：换一张手指完整入镜的照片重试。\"; KyV6.failure(note.scriptConverted); return",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "note = \"识别失败：换一张照片重试。\"\n",
+    "after": "note = \"识别失败：换一张照片重试。\"; KyV6.failure(note.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "faceNote = \"人脸识别失败：换一张照片重试。\".scriptConverted\n",
+    "after": "faceNote = \"人脸识别失败：换一张照片重试。\".scriptConverted; KyV6.failure(faceNote.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "if data.isEmpty { exportNote = \"导出失败：记录编码失败，请重试。\" }",
+    "after": "if data.isEmpty { exportNote = \"导出失败：记录编码失败，请重试。\"; KyV6.failure(exportNote.scriptConverted) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "catch { exportNote = \"导出失败：无法写入临时文件，请重试。\" }",
+    "after": "catch { exportNote = \"导出失败：无法写入临时文件，请重试。\"; KyV6.failure(exportNote.scriptConverted) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "renderError = \"海报写入失败，请检查设备剩余空间后重试。\"\n",
+    "after": "renderError = \"海报写入失败，请检查设备剩余空间后重试。\"; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "\n                renderError = error.localizedDescription\n",
+    "after": "\n                renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "\n            renderError = error.localizedDescription\n",
+    "after": "\n            renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 2
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "\n                renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted\n",
+    "after": "\n                renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "\n            renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted\n",
+    "after": "\n            renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 2
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "\n                renderError = error.localizedDescription\n",
+    "after": "\n                renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "\n                renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted\n",
+    "after": "\n                renderError = \"海报写入失败，请检查剩余空间后重试。\".scriptConverted; KyV6.failure(renderError?.scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "} catch { saveMessage = \"导出失败：无法写入临时文件，请重试。\" }",
+    "after": "} catch { saveMessage = \"导出失败：无法写入临时文件，请重试。\"; KyV6.failure(saveMessage?.scriptConverted) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "} else { saveMessage = \"导出失败：海报生成不出来，请重试。\" }",
+    "after": "} else { saveMessage = \"导出失败：海报生成不出来，请重试。\"; KyV6.failure(saveMessage?.scriptConverted) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "else { importNote = \"导出失败：无法写入临时文件，请重试。\" }",
+    "after": "else { importNote = \"导出失败：无法写入临时文件，请重试。\"; KyV6.failure(importNote.scriptConverted) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "else { exportNote = \"导出失败：无法写入临时文件，请重试。\" }",
+    "after": "else { exportNote = \"导出失败：无法写入临时文件，请重试。\"; KyV6.failure(exportNote.scriptConverted) }",
+    "count": 1
   }
 ]
