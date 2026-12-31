@@ -489,5 +489,7 @@ struct CaliberSettingsView: View {
         .background(Ky.bg)
         .navigationTitle(Text("排盘口径设置".scriptConverted))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
