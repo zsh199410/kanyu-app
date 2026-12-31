@@ -59,7 +59,7 @@ struct BackupView: View {
                         Button {
                             exportURL = nil
                             note = ""
-                            if let u = makeBackup() { exportURL = u; note = "备份包已生成，可分享保存。"; KyV6.success() }
+                            if let u = makeBackup() { exportURL = u; note = "备份包已生成，可分享保存。"; KyV6.success("备份包已生成，可分享保存。".scriptConverted) }
                             else { note = "备份失败：没有可备份的数据，或文件复制/打包失败。请检查存储空间；本次没有生成可分享的备份。" }
                         } label: {
                             Label("导出备份（ZIP）".scriptConverted, systemImage: "square.and.arrow.up")
