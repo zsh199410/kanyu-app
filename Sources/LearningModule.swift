@@ -115,6 +115,7 @@ enum LearningContent {
 
 struct LearningCenterView: View {
     @State private var query = ""
+    @State private var expandedTopics: Set<String> = []
     // 搜索建议：输入中的词补全为已有术语名（去重保序、上限 8），
     // 点选即以术语名检索；空词不建议，检索口径不变
     private var termSuggestions: [String] {
@@ -211,7 +212,7 @@ struct LearningCenterView: View {
                         .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }
             }
-            DisclosureGroup("术语白话解释（\(topic.terms.count) 项）") {
+            DisclosureGroup("术语白话解释（\(topic.terms.count) 项）", isExpanded: $expandedTopics.kyDisclosure(topic.id)) {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                     ForEach(topic.terms) { term in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
@@ -228,10 +229,11 @@ struct LearningCenterView: View {
 
 struct ReadingHelpView: View {
     let text: String
+    @State private var expandedSections: Set<String> = []
     var body: some View {
         let terms = LearningContent.terms(in: text)
         if !terms.isEmpty {
-            DisclosureGroup("读懂术语（\(terms.count) 项）") {
+            DisclosureGroup("读懂术语（\(terms.count) 项）", isExpanded: $expandedSections.kyDisclosure("读懂术语")) {
                 VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
                     ForEach(terms) { term in
                         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
