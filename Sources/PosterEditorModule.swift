@@ -170,6 +170,8 @@ struct PosterEditorView: View {
             .navigationTitle("海报编辑器".scriptConverted)
         .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Ky.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("关闭".scriptConverted) { dismiss() }
