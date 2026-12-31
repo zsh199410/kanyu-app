@@ -425,7 +425,7 @@ struct SynastryShareCardView: View {
                             UIPasteboard.general.setItems([["public.utf8-plain-text": url]],
                                 options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])
                             copied = true
-                            KyV6.success()
+                            KyV6.success("已复制分享链接".scriptConverted)
                         } label: {
                             Label(copied ? "已复制".scriptConverted : "复制分享链接".scriptConverted,
                                   systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
