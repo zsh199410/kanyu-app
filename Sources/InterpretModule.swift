@@ -1054,6 +1054,8 @@ struct InterpretView: View {
         .navigationTitle(name.isEmpty ? "30 条五典解盘".scriptConverted : "解盘 · ".scriptConverted + name)
         .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
     }
 
@@ -1139,6 +1141,8 @@ struct InterpretView: View {
                 }
             }
             .navigationTitle("术语释义".scriptConverted).navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Ky.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .scrollContentBackground(.hidden)
             .listRowSeparatorTint(Ky.line)
             .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
