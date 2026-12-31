@@ -1058,6 +1058,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             }
             .background(Ky.bg)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Ky.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("关闭".scriptConverted) { showEnlargedPlate = false }.foregroundStyle(Ky.qingdai)
@@ -1376,6 +1378,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             .background(Ky.bg)
             .navigationTitle("\(["年柱", "月柱", "日柱", "时柱"][idx])详情".scriptConverted)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Ky.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("完成".scriptConverted) { showDetail = false }.foregroundStyle(Ky.qingdai)
@@ -1930,6 +1934,8 @@ struct GanZhiLookupView: View {
                                 .background(Ky.bg)
                                 .navigationTitle(item.pillars.joined(separator: " "))
                                 .navigationBarTitleDisplayMode(.inline)
+                                .toolbarBackground(Ky.bg, for: .navigationBar)
+                                .toolbarBackground(.visible, for: .navigationBar)
                             } label: {
                                 HStack(spacing: KanyuV6.Metric.rowGap) {
                                     VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceXS) {
@@ -1953,6 +1959,8 @@ struct GanZhiLookupView: View {
         .background(Ky.bg)
         .navigationTitle("四柱干支反查".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
             if !searched { runSearch() }
         }
