@@ -122,6 +122,8 @@ private struct SongMountainHeaderView: View {
             }
         }
         .frame(height: 54)
+        // 远山线描是装饰带，读屏跳过
+        .accessibilityHidden(true)
     }
 }
 
@@ -1412,6 +1414,7 @@ struct PosterSheetView: View {
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
+                        .accessibilityLabel("海报预览图".scriptConverted)
                 } else {
                     ProgressView((style == .yuceDan ? "正在渲染 1080宽长图海报…" : "正在渲染海报…").scriptConverted).tint(Ky.qingdai)
                         .frame(maxWidth: .infinity)
@@ -1563,6 +1566,8 @@ private struct ZiweiCenterFlyLines: View {
             oppPath.addLine(to: pOpp)
             ctx.stroke(oppPath, with: .color(pal.accentHi.opacity(0.38)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
         }
+        // 天心飞线是海报装饰，命宫信息在中央文字内，读屏跳过
+        .accessibilityHidden(true)
     }
 }
 
@@ -1869,6 +1874,7 @@ struct ZiweiPosterSheetView: View {
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
+                        .accessibilityLabel("海报预览图".scriptConverted)
                 } else {
                     Group {
                         if let renderError {
@@ -2204,6 +2210,7 @@ struct HeCanPosterSheetView: View {
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius))
                         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))
+                        .accessibilityLabel("海报预览图".scriptConverted)
                 } else {
                     Group {
                         if let renderError {
