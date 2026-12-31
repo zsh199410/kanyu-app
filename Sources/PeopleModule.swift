@@ -307,8 +307,9 @@ struct PeopleView: View {
             PersonFormView(store: store, person: Person(name: "", birthEpoch: Date().timeIntervalSince1970), onSaved: { showingNew = false })
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(KanyuV6.Metric.cardRadius)
+            .presentationBackground(Ky.bg)
         }
-        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
+        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }
         .confirmationDialog("删除人物？".scriptConverted, isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("删除".scriptConverted, role: .destructive) {
                 KyV6.warning()
