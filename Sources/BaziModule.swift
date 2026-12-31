@@ -991,6 +991,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("放大四柱")
+                .accessibilityShowsLargeContentViewer()
                 Picker("密度".scriptConverted, selection: $proMode) {
                     Text("简盘".scriptConverted).tag(false)
                     Text("细盘".scriptConverted).tag(true)
@@ -1043,7 +1044,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                         .font(.system(.title3, design: .serif)).fontWeight(.bold).foregroundStyle(Ky.ink)
                     plateGrid(chart, enlarged: true)
                     relationHintView
-                    Text("点一柱看生克牵动，选中柱干支朱砂高亮；横屏查看更宽敞。".scriptConverted)
+                    Text("点一柱看生克牵动，选中柱干支朱砂高亮。".scriptConverted)
                         .font(.caption2).foregroundStyle(Ky.sub)
                     Button("完成".scriptConverted) { showEnlargedPlate = false }
                         .font(.callout).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
