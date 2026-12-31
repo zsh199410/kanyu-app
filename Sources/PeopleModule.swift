@@ -273,7 +273,7 @@ struct PeopleView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: KanyuV6.Metric.toolbarGroupGap) {
-                    NavigationLink { BackupView() } label: { Image(systemName: "archivebox").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("数据备份与恢复".scriptConverted)
+                    NavigationLink { BackupView() } label: { Image(systemName: "archivebox").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("数据备份与恢复".scriptConverted).accessibilityShowsLargeContentViewer()
                     Menu {
                         if let u = exportCache {
                             ShareLink(item: u) { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
@@ -281,8 +281,8 @@ struct PeopleView: View {
                             Button { if let u = exportURL() { exportCache = u } else { importNote = "导出失败：无法写入临时文件，请重试。" } } label: { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
                         }
                         Button { importing = true } label: { Label("导入命例".scriptConverted, systemImage: "square.and.arrow.down") }
-                    } label: { Image(systemName: "arrow.up.arrow.down").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导入导出菜单".scriptConverted)
-                    Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增人物".scriptConverted)
+                    } label: { Image(systemName: "arrow.up.arrow.down").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导入导出菜单".scriptConverted).accessibilityShowsLargeContentViewer()
+                    Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增人物".scriptConverted).accessibilityShowsLargeContentViewer()
                 }
             }
         }
