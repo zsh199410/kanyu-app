@@ -587,7 +587,7 @@ struct HandMeasureView: View {
         req.maximumHandCount = 1
         do {
             try VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
-            guard let obs = req.results?.first else { note = "没识别到手：请用掌心正对镜头、五指自然张开、光线均匀的照片重试。"; return }
+            guard let obs = req.results?.first else { note = "没识别到手：请用掌心正对镜头、五指自然张开、光线均匀的照片重试。"; KyV6.failure(note.scriptConverted); return }
             let names: [(String, VNHumanHandPoseObservation.JointName)] = [
                 ("wrist", .wrist), ("thumbCMC", .thumbCMC), ("thumbMP", .thumbMP), ("thumbIP", .thumbIP), ("thumbTip", .thumbTip),
                 ("indexMCP", .indexMCP), ("indexPIP", .indexPIP), ("indexDIP", .indexDIP), ("indexTip", .indexTip),
@@ -608,7 +608,7 @@ struct HandMeasureView: View {
                 lines = anchored
                 lineAuto = [true, true, true]
             } else {
-                note = "关节点不全或识别不稳：三线用了缺省位置，请拖动圆点对准真实掌纹，或换一张更清晰的照片重试。".scriptConverted
+                note = "关节点不全或识别不稳：三线用了缺省位置，请拖动圆点对准真实掌纹，或换一张更清晰的照片重试。".scriptConverted; KyV6.failure(note.scriptConverted)
             }
             if let f = palmFrame(joints: found) {
                 let deg = atan2(f.u.dx, f.u.dy) * 180 / .pi
@@ -635,7 +635,7 @@ struct HandMeasureView: View {
             guard let w = found["wrist"], let mm = found["middleMCP"], let mt = found["middleTip"],
                   let im = found["indexMCP"], let it = found["indexTip"],
                   let rm = found["ringMCP"], let rt = found["ringTip"], let lm = found["littleMCP"] else {
-                note = "关节点不全：换一张手指完整入镜的照片重试。"; return
+                note = "关节点不全：换一张手指完整入镜的照片重试。"; KyV6.failure(note.scriptConverted); return
             }
             let aspect = Double(cg.width) / Double(cg.height)
             func d(_ a: CGPoint, _ b: CGPoint) -> Double {
@@ -649,7 +649,7 @@ struct HandMeasureView: View {
                                   indexLen: d(im, it), ringLen: d(rm, rt), middleLen: d(mm, mt),
                                   palmType: type, ratio24: d(im, it) / d(rm, rt))
         } catch {
-            note = "识别失败：换一张照片重试。"
+            note = "识别失败：换一张照片重试。"; KyV6.failure(note.scriptConverted)
         }
     }
 }
@@ -788,7 +788,7 @@ struct FaceMeasureView: View {
             }
             runMediaPipeFace()
         } catch {
-            faceNote = "人脸识别失败：换一张照片重试。".scriptConverted
+            faceNote = "人脸识别失败：换一张照片重试。".scriptConverted; KyV6.failure(faceNote.scriptConverted)
         }
     }
 
@@ -1060,10 +1060,10 @@ struct PalmRecordListView: View {
                     Button {
                         let url = FileManager.default.temporaryDirectory.appendingPathComponent("palm-records-export.json")
                         let data = store.exportData()
-                        if data.isEmpty { exportNote = "导出失败：记录编码失败，请重试。" }
+                        if data.isEmpty { exportNote = "导出失败：记录编码失败，请重试。"; KyV6.failure(exportNote.scriptConverted) }
                         else {
                             do { try data.write(to: url, options: .atomic); exportCache = url; exportNote = "" }
-                            catch { exportNote = "导出失败：无法写入临时文件，请重试。" }
+                            catch { exportNote = "导出失败：无法写入临时文件，请重试。"; KyV6.failure(exportNote.scriptConverted) }
                         }
                     } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted).accessibilityShowsLargeContentViewer()
                 }
@@ -1358,7 +1358,7 @@ struct PalmPosterSheetView: View {
                 previewImage = out
                 fileURL = url
             } catch {
-                renderError = "海报写入失败，请检查设备剩余空间后重试。"
+                renderError = "海报写入失败，请检查设备剩余空间后重试。"; KyV6.failure(renderError?.scriptConverted)
             }
             isRendering = false
         }
