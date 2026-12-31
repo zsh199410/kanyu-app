@@ -526,15 +526,13 @@ struct HandMeasureView: View {
                 let pt = lines[selectedLine][pi]
                 Circle().fill(Ky.cinnabar).frame(width: 14, height: 14)
                     .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                    // 校准点只有 14pt 且只能拖：热区扩到 44，读屏给四向微调动作（步长 2%）
+                    // 校准点只有 14pt 且只能拖：热区扩到 44，读屏给四向微调动作（步长 2%；抽 modifier 防 type-check 超时）
                     .padding(15)
                     .contentShape(Circle())
-                    .accessibilityLabel("\(["感情线", "智慧线", "生命线"][selectedLine])第\(pi + 1)个校准点".scriptConverted)
-                    .accessibilityValue("横 \(Int(pt.x * 100))%，纵 \(Int(pt.y * 100))%".scriptConverted)
-                    .accessibilityAction(named: "上移".scriptConverted) { lines[selectedLine][pi].y = max(pt.y - 0.02, 0); lineAuto[selectedLine] = false }
-                    .accessibilityAction(named: "下移".scriptConverted) { lines[selectedLine][pi].y = min(pt.y + 0.02, 1); lineAuto[selectedLine] = false }
-                    .accessibilityAction(named: "左移".scriptConverted) { lines[selectedLine][pi].x = max(pt.x - 0.02, 0); lineAuto[selectedLine] = false }
-                    .accessibilityAction(named: "右移".scriptConverted) { lines[selectedLine][pi].x = min(pt.x + 0.02, 1); lineAuto[selectedLine] = false }
+                    .modifier(PalmPointA11yModifier(line: selectedLine, index: pi, xPercent: Int(pt.x * 100), yPercent: Int(pt.y * 100)) { dx, dy in
+                        lines[selectedLine][pi] = CGPoint(x: min(max(pt.x + dx, 0), 1), y: min(max(pt.y + dy, 0), 1))
+                        lineAuto[selectedLine] = false
+                    })
                     .position(x: rect.minX + pt.x * rect.width, y: rect.minY + pt.y * rect.height)
                     .gesture(DragGesture(coordinateSpace: .named("fittedCanvas")).onChanged { v in
                         let nx = min(max((v.location.x - rect.minX) / rect.width, 0), 1)
@@ -681,20 +679,14 @@ struct FaceMeasureView: View {
                                 Text((labels[i] + markSuffix(i)).scriptConverted).font(.caption2).foregroundStyle(Ky.ink)
                                     .padding(.horizontal, 6).padding(.vertical, 2)
                                     .background(Ky.card.opacity(0.85)).clipShape(Capsule())
-                                    // 标线标签只能拖且热区矮：扩到 44 高，读屏上下调（步长 1%）
+                                    // 标线标签只能拖且热区矮：扩到 44 高，读屏上下调（步长 1%；抽 modifier 防 type-check 超时）
                                     .frame(minHeight: KyV6.minTapTarget)
                                     .contentShape(Rectangle())
-                                    .accessibilityLabel("\(labels[i])标线".scriptConverted)
-                                    .accessibilityValue("图高 \(Int(marks[i] * 100))% 处".scriptConverted)
-                                    .accessibilityAdjustableAction { direction in
-                                        switch direction {
-                                        case .increment: marks[i] = min(marks[i] + 0.01, 0.98)
-                                        case .decrement: marks[i] = max(marks[i] - 0.01, 0.02)
-                                        @unknown default: break
-                                        }
+                                    .modifier(FaceMarkA11yModifier(name: labels[i], percent: Int(marks[i] * 100)) { delta in
+                                        marks[i] = min(max(marks[i] + delta, 0.02), 0.98)
                                         markAuto[i] = false
                                         if i == 0 { hairEstimated = false }
-                                    }
+                                    })
                                     .position(x: rect.minX + 30, y: y - 9)
                                     .gesture(DragGesture(coordinateSpace: .named("fittedCanvas")).onChanged { v in
                                         marks[i] = min(max((v.location.y - rect.minY) / rect.height, 0.02), 0.98)
@@ -1346,5 +1338,44 @@ struct PalmPosterSheetView: View {
             }
             isRendering = false
         }
+    }
+}
+
+// 校准点/标线读屏（726 抽出：内联 a11y 链致
+// PalmModule type-check 超时，同 725 先例）
+private struct PalmPointA11yModifier: ViewModifier {
+    let line: Int
+    let index: Int
+    let xPercent: Int
+    let yPercent: Int
+    let onMove: (CGFloat, CGFloat) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .accessibilityLabel("\(["感情线", "智慧线", "生命线"][line])第\(index + 1)个校准点".scriptConverted)
+            .accessibilityValue("横 \(xPercent)%，纵 \(yPercent)%".scriptConverted)
+            .accessibilityAction(named: "上移".scriptConverted) { onMove(0, -0.02) }
+            .accessibilityAction(named: "下移".scriptConverted) { onMove(0, 0.02) }
+            .accessibilityAction(named: "左移".scriptConverted) { onMove(-0.02, 0) }
+            .accessibilityAction(named: "右移".scriptConverted) { onMove(0.02, 0) }
+    }
+}
+
+private struct FaceMarkA11yModifier: ViewModifier {
+    let name: String
+    let percent: Int
+    let onAdjust: (CGFloat) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .accessibilityLabel("\(name)标线".scriptConverted)
+            .accessibilityValue("图高 \(percent)% 处".scriptConverted)
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment: onAdjust(0.01)
+                case .decrement: onAdjust(-0.01)
+                @unknown default: break
+                }
+            }
     }
 }
