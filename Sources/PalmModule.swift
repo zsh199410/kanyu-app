@@ -37,6 +37,8 @@ struct PalmHomeView: View {
         }
         .navigationTitle("手相面相".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
         .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
@@ -482,6 +484,8 @@ struct HandMeasureView: View {
         .navigationTitle("手相 · 测量与描线".scriptConverted)
         .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onChange(of: item) { _, new in Task { @MainActor in if await box.load(new) { detect() } } }
     }
 
@@ -735,6 +739,8 @@ struct FaceMeasureView: View {
         .navigationTitle("面相 · 三停校准".scriptConverted)
         .scrollDismissesKeyboard(.interactively)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onChange(of: item) { _, new in Task { @MainActor in if await box.load(new) { detectFace() } } }
     }
 
@@ -1040,6 +1046,8 @@ struct PalmRecordListView: View {
         // 记录增删后旧导出文件作废，分享前须重新生成
         .onChange(of: store.records.map(\.id)) { _, _ in exportCache = nil }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
         .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
@@ -1112,6 +1120,8 @@ struct PalmRecordDetailView: View {
         .background(Ky.bg)
         .navigationTitle("\(record.personName) · \(record.kind)")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -1315,6 +1325,8 @@ struct PalmPosterSheetView: View {
         }
         .background(Ky.bg)
         .navigationTitle("手相面相鉴定海报".scriptConverted).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .task { render() }
     }
     private func render() {
