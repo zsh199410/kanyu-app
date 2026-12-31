@@ -60,7 +60,7 @@ struct BackupView: View {
                             exportURL = nil
                             note = ""
                             if let u = makeBackup() { exportURL = u; note = "备份包已生成，可分享保存。"; KyV6.success("备份包已生成，可分享保存。".scriptConverted) }
-                            else { note = "备份失败：没有可备份的数据，或文件复制/打包失败。请检查存储空间；本次没有生成可分享的备份。" }
+                            else { note = "备份失败：没有可备份的数据，或文件复制/打包失败。请检查存储空间；本次没有生成可分享的备份。"; KyV6.failure(note.scriptConverted) }
                         } label: {
                             Label("导出备份（ZIP）".scriptConverted, systemImage: "square.and.arrow.up")
                                 .font(.subheadline).fontWeight(.semibold)
@@ -107,7 +107,7 @@ struct BackupView: View {
                 pendingRestoreURL = url
                 confirmingRestore = true
             case .failure(let error):
-                note = "无法打开备份：\(error.localizedDescription)"
+                note = "无法打开备份：\(error.localizedDescription)"; KyV6.failure(note.scriptConverted)
             }
         }
         .confirmationDialog("确认导入备份".scriptConverted, isPresented: $confirmingRestore, titleVisibility: .visible) {
