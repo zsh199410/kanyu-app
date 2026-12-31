@@ -439,6 +439,9 @@ struct SynastryShareCardView: View {
                                 .interpolation(.none)
                                 .frame(width: 220, height: 220)
                                 .background(Color.white)
+                                .accessibilityLabel("分享二维码".scriptConverted)
+                                // 智能反色不反二维码，黑白模块保持可扫
+                                .accessibilityIgnoresInvertColors(true)
                         }
                         Text("注意：App 本地人物 id（UUID）与 Web 档案 id 不是同一套，此二维码在 Web 端打开时会提示人物不在档案库；可直接扫码打开的正式分享链接请在 Web 端合盘页生成。".scriptConverted)
                             .font(.caption2).foregroundStyle(Ky.sub)
