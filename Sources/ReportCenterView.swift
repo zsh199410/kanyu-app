@@ -292,6 +292,8 @@ struct ReportCenterView: View {
         .background(Ky.bg)
         .navigationTitle("报告中心".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         // 扫描含递归枚举与逐份 PDF 元数据读取，放后台不卡首帧
         .task { entries = await Task.detached(priority: .userInitiated) { ReportHistory.scan() }.value }
         .refreshable { entries = await Task.detached(priority: .userInitiated) { ReportHistory.scan() }.value }
