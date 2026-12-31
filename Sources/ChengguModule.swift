@@ -277,5 +277,7 @@ struct ChengguView: View {
         .background(Ky.bg)
         .navigationTitle(person.name.isEmpty ? "称骨".scriptConverted : "称骨 · ".scriptConverted + person.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
