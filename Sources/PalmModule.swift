@@ -56,6 +56,8 @@ struct FittedImage<Overlay: View>: View {
                     .position(x: rect.midX, y: rect.midY)
                     // 照片本体给读屏一个名字，叠加的校准点/标线仍各自可达
                     .accessibilityLabel("测量照片".scriptConverted)
+                    // 智能反色不反照片本身，肤色与纹路保持原样
+                    .accessibilityIgnoresInvertColors(true)
                 overlay(rect)
             }
             .coordinateSpace(name: "fittedCanvas")
@@ -1045,7 +1047,7 @@ struct PalmRecordListView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if let u = exportCache {
-                    ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted)
+                    ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted).accessibilityShowsLargeContentViewer()
                 } else {
                     Button {
                         let url = FileManager.default.temporaryDirectory.appendingPathComponent("palm-records-export.json")
@@ -1055,7 +1057,7 @@ struct PalmRecordListView: View {
                             do { try data.write(to: url, options: .atomic); exportCache = url; exportNote = "" }
                             catch { exportNote = "导出失败：无法写入临时文件，请重试。" }
                         }
-                    } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted)
+                    } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出测量记录".scriptConverted).accessibilityShowsLargeContentViewer()
                 }
             }
         }
@@ -1280,6 +1282,8 @@ struct PalmPosterSheetView: View {
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
+                        .accessibilityLabel("海报预览图".scriptConverted)
+                        .accessibilityIgnoresInvertColors(true)
                 } else if isRendering {
                     KyLoadingState(title: "正在渲染鉴定海报…")
                 }
