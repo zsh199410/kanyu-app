@@ -266,6 +266,8 @@ struct PeopleView: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("人物档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
         .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
@@ -421,6 +423,8 @@ struct PersonFormView: View {
             .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Ky.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .scrollContentBackground(.hidden)
             .background(Ky.bg)
             .toolbar {
@@ -535,6 +539,8 @@ struct PersonDetailView: View {
         .background(Ky.bg)
         .navigationTitle(p.name.isEmpty ? "命主详情".scriptConverted : p.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         // 命书生成防自动锁屏，生成结束或离页即恢复
         .onChange(of: generatingPDF) { _, active in UIApplication.shared.isIdleTimerDisabled = active }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
