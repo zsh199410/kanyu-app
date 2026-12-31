@@ -240,6 +240,9 @@ context.draw(Text("☉ \(chart.sunSign.rawValue)".scriptConverted).font(.system(
 context.draw(Text("↑ \(chart.ascSign.rawValue)".scriptConverted).font(.system(size: 8.5)).foregroundStyle(Ky.sub), at: CGPoint(x: center.x, y: center.y + 8))
 }
 .frame(width: 250, height: 250)
+// Canvas 轮盘此前读屏无声：合并为一个元素，报日月升，行星明细在下方列表
+.accessibilityElement(children: .ignore)
+.accessibilityLabel("黄道轮盘：太阳\(chart.sunSign.rawValue)，月亮\(chart.moonSign.rawValue)，上升\(chart.ascSign.rawValue)；行星落座与宫位见下方列表。".scriptConverted)
 }
 }
 
