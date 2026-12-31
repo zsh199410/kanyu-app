@@ -579,17 +579,21 @@ struct KyEmptyState: View {
                                           lineWidth: KanyuV6.Metric.hairline)
                             .allowsHitTesting(false))
                 .accessibilityHidden(true)
-            Text(title.scriptConverted)
-                .font(KanyuV6.Typography.rowTitle)
-                .foregroundStyle(Ky.ink)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(message.scriptConverted)
-                .font(KanyuV6.Typography.rowDetail)
-                .foregroundStyle(Ky.sub)
-                .multilineTextAlignment(.center)
-                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
-                .fixedSize(horizontal: false, vertical: true)
+            // 标题与说明合并为一个读屏元素，动作钮保持独立可点
+            VStack(spacing: KanyuV6.Metric.rowGap) {
+                Text(title.scriptConverted)
+                    .font(KanyuV6.Typography.rowTitle)
+                    .foregroundStyle(Ky.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Text(message.scriptConverted)
+                        .font(KanyuV6.Typography.rowDetail)
+                        .foregroundStyle(Ky.sub)
+                        .multilineTextAlignment(.center)
+                        .lineSpacing(KanyuV6.Typography.calloutLineSpacing)
+                        .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
             if let btn = actionTitle, let act = action {
                 Button { KyV6.impact(.light); act() } label: { Text(btn.scriptConverted) }
                     .buttonStyle(KySecondaryButton())
@@ -618,6 +622,8 @@ struct KyLoadingState: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, KanyuV6.Metric.spaceM)
         .kyCard()
+        // 加载提示合并为一个读屏元素，转圈已隐藏、只读提示文案
+        .accessibilityElement(children: .combine)
     }
 }
 
