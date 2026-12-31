@@ -129,6 +129,8 @@ struct AnnualReportView: View {
         .background(Ky.bg)
         .navigationTitle(name.isEmpty ? "年度报告".scriptConverted : "年度报告 · ".scriptConverted + name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -272,6 +274,8 @@ struct AnnualArchiveView: View {
         .background(Ky.bg)
         .navigationTitle("年度档案".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         // 目录扫描放后台，不卡首帧
         .task { entries = await Task.detached(priority: .userInitiated) { AnnualArchive.scan() }.value }
         .refreshable { entries = await Task.detached(priority: .userInitiated) { AnnualArchive.scan() }.value }
