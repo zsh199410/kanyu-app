@@ -1454,6 +1454,8 @@ struct PosterSheetView: View {
         .background(Ky.bg)
         .navigationTitle("命盘海报".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .task(id: style) { render() }
     }
 
@@ -1922,6 +1924,8 @@ struct ZiweiPosterSheetView: View {
         .background(Ky.bg)
         .navigationTitle("紫微命盘海报".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .task(id: style) { render() }
     }
 
@@ -2260,6 +2264,8 @@ struct HeCanPosterSheetView: View {
         .background(Ky.bg)
         .navigationTitle("合参海报".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .task(id: style) { render() }
     }
 
