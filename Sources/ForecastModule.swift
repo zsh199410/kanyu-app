@@ -210,7 +210,7 @@ struct ForecastFormView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("登记".scriptConverted) {
                         store.add(ForecastEntry(personName: personName, text: text, targetYear: year))
-                        KyV6.success()
+                        KyV6.success("前瞻断语已登记".scriptConverted)
                         dismiss()
                     }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(personName.trimmingCharacters(in: .whitespaces).isEmpty || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
