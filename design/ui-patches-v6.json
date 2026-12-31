@@ -11441,5 +11441,65 @@
     "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
     "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
     "count": 2
+  },
+   {
+    "path": "Sources/AllToolsView.swift",
+    "before": "                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n        }\n    }\n",
+    "after": "                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n                .presentationBackground(Ky.bg)\n        }\n    }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }\n",
+    "after": "        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView.presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }\n",
+    "after": "        .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView.presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "        .sheet(isPresented: $showingNew) { ForecastFormView(store: store).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }\n",
+    "after": "        .sheet(isPresented: $showingNew) { ForecastFormView(store: store).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }\n",
+    "after": "        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "            PersonFormView(store: store, person: Person(name: \"\", birthEpoch: Date().timeIntervalSince1970), onSaved: { showingNew = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n        }\n",
+    "after": "            PersonFormView(store: store, person: Person(name: \"\", birthEpoch: Date().timeIntervalSince1970), onSaved: { showingNew = false })\n                .presentationDragIndicator(.visible)\n                .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n                .presentationBackground(Ky.bg)\n        }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }\n",
+    "after": "        .sheet(item: $editing) { p in PersonFormView(store: store, person: p, onSaved: { editing = nil }).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "                    .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }\n",
+    "after": "                    .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "            Text(title.scriptConverted)\n                .font(KanyuV6.Typography.rowTitle)\n                .foregroundStyle(Ky.ink)\n                .multilineTextAlignment(.center)\n                .fixedSize(horizontal: false, vertical: true)\n            Text(message.scriptConverted)\n                .font(KanyuV6.Typography.rowDetail)\n                .foregroundStyle(Ky.sub)\n                .multilineTextAlignment(.center)\n                .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                .fixedSize(horizontal: false, vertical: true)\n",
+    "after": "            // 标题与说明合并为一个读屏元素，动作钮保持独立可点\n            VStack(spacing: KanyuV6.Metric.rowGap) {\n                Text(title.scriptConverted)\n                    .font(KanyuV6.Typography.rowTitle)\n                    .foregroundStyle(Ky.ink)\n                    .multilineTextAlignment(.center)\n                    .fixedSize(horizontal: false, vertical: true)\n                Text(message.scriptConverted)\n                    .font(KanyuV6.Typography.rowDetail)\n                    .foregroundStyle(Ky.sub)\n                    .multilineTextAlignment(.center)\n                    .lineSpacing(KanyuV6.Typography.calloutLineSpacing)\n                    .fixedSize(horizontal: false, vertical: true)\n            }\n            .accessibilityElement(children: .combine)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        .frame(maxWidth: .infinity)\n        .padding(.vertical, KanyuV6.Metric.spaceM)\n        .kyCard()\n    }\n}\n\nstruct KySettingsRow",
+    "after": "        .frame(maxWidth: .infinity)\n        .padding(.vertical, KanyuV6.Metric.spaceM)\n        .kyCard()\n        // 加载提示合并为一个读屏元素，转圈已隐藏、只读提示文案\n        .accessibilityElement(children: .combine)\n    }\n}\n\nstruct KySettingsRow",
+    "count": 1
   }
 ]
