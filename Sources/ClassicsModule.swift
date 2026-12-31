@@ -868,6 +868,8 @@ struct ClassicsView: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("古籍检索".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
         .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
@@ -897,6 +899,8 @@ struct ClassicChapterView: View {
         .background(Ky.bg)
         .navigationTitle([book.title, " · ", chapter.no, " ", chapter.title].joined())
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 }
 
@@ -918,6 +922,8 @@ struct AcademyView: View {
         }
         .navigationTitle("学堂".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
         .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
