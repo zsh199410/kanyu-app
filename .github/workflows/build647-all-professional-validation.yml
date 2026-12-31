@@ -1,4 +1,4 @@
-# synthesized tree validation 2026-12-15 v170 build 728
+# synthesized tree validation 2026-12-15 v171 build 728
 name: Build 647 all professional candidate (Muse handoff, no release)
 on:
   push:
