@@ -461,6 +461,7 @@ struct AskView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var controller = LocalAskController.shared
     @State private var showClear = false
+    @State private var expandedHistory: Set<String> = []
     @State private var clearOwner: UUID?
     @State private var input = LocalFactInput()
     @StateObject private var qwen = QwenModelState.shared
@@ -589,7 +590,7 @@ struct AskView: View {
                             }
                     }
                     ForEach(controller.history) { record in
-                        DisclosureGroup(record.question) { recordCard(record) }.tint(Ky.qingdai)
+                        DisclosureGroup(record.question, isExpanded: $expandedHistory.kyDisclosure(record.id)) { recordCard(record) }.tint(Ky.qingdai)
                     }
                 }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
