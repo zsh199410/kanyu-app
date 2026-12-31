@@ -300,6 +300,8 @@ struct KySectionTitle: View {
                 .foregroundStyle(Ky.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+                // 章节眉题为二级标题，读屏转子按层级跳转
+                .accessibilityHeading(.h2)
             Rectangle()
                 .fill(Ky.line.opacity(0.9))
                 .frame(height: KanyuV6.Metric.hairline)
@@ -348,6 +350,8 @@ struct KyWorkspaceHeading: View {
         .padding(.vertical, KanyuV6.Metric.spaceS)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
+        // 工作台页首标题为一级标题，与章节眉题 h2 分层
+        .accessibilityHeading(.h1)
     }
 }
 
