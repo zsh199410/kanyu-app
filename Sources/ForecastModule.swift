@@ -146,6 +146,8 @@ struct ForecastView: View {
         // 登记增删/标状态后旧导出文件作废，分享前须重新生成
         .onChange(of: store.entries.map { "\($0.id.uuidString)|\($0.status)" }) { _, _ in exportCache = nil }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollContentBackground(.hidden)
         .listRowSeparatorTint(Ky.line)
         .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
@@ -194,6 +196,8 @@ struct ForecastFormView: View {
             .environment(\.defaultMinListRowHeight, KanyuV6.Metric.listRowMinHeight)
         .scrollDismissesKeyboard(.interactively)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Ky.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .scrollContentBackground(.hidden)
             .background(Ky.bg)
             .toolbar {
