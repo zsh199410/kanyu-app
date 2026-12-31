@@ -44,6 +44,14 @@ enum KyV6 {
             AccessibilityNotification.Announcement(announcement).post()
         }
     }
+
+    /// 失败落定触感＋读屏播报（备份/识别/导出/海报写入失败一记 error 触感并播报原因，与 success 对称，不滥用于普通点按）
+    static func failure(_ announcement: String? = nil) {
+        UINotificationFeedbackGenerator().notificationOccurred(.error)
+        if let announcement {
+            AccessibilityNotification.Announcement(announcement).post()
+        }
+    }
 }
 
 // MARK: - 2. 首页 01 层：品牌导航与全局个人中心入口 (KyProfileHeader)
