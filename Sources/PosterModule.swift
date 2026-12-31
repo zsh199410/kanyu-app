@@ -1473,7 +1473,7 @@ struct PosterSheetView: View {
                 output = try PosterRasterizer.render(PosterView(chart: chart, name: name, style: style)
                     .environment(\.colorScheme, scheme).environment(\.dynamicTypeSize, .large))
             } catch {
-                renderError = error.localizedDescription
+                renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)
                 return
             }
             let img = output.image, data = output.pngData
@@ -1483,7 +1483,7 @@ struct PosterSheetView: View {
                 guard self.renderRequestID == request, self.style == style else { return }
                 previewImage = img; fileURL = url
             } catch {
-                renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
+                renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted; KyV6.failure(renderError?.scriptConverted)
             }
         }
     }
@@ -1937,7 +1937,7 @@ struct ZiweiPosterSheetView: View {
             output = try PosterRasterizer.render(ZiweiPosterView(chart: chart, name: name, style: style)
                 .environment(\.colorScheme, scheme).environment(\.dynamicTypeSize, .large))
         } catch {
-            renderError = error.localizedDescription
+            renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)
             return
         }
         let image = output.image, data = output.pngData
@@ -1946,7 +1946,7 @@ struct ZiweiPosterSheetView: View {
                 fileName: "ziwei-poster-\(ReportBuilder.exportName(name.isEmpty ? "chart" : name))\(style.fileSuffix).png")
             previewImage = image
         } catch {
-            renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
+            renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted; KyV6.failure(renderError?.scriptConverted)
         }
     }
 }
@@ -2277,7 +2277,7 @@ struct HeCanPosterSheetView: View {
             output = try PosterRasterizer.render(HeCanPosterView(bazi: bazi, ziwei: ziwei, name: name, palmLines: palmLines, style: style)
                 .environment(\.colorScheme, scheme).environment(\.dynamicTypeSize, .large))
         } catch {
-            renderError = error.localizedDescription
+            renderError = error.localizedDescription; KyV6.failure(renderError?.scriptConverted)
             return
         }
         let image = output.image, data = output.pngData
@@ -2286,7 +2286,7 @@ struct HeCanPosterSheetView: View {
                 fileName: "hecan-poster-\(ReportBuilder.exportName(name.isEmpty ? "chart" : name))\(style.fileSuffix).png")
             previewImage = image
         } catch {
-            renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted
+            renderError = "海报写入失败，请检查剩余空间后重试。".scriptConverted; KyV6.failure(renderError?.scriptConverted)
         }
     }
 }
