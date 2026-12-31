@@ -491,6 +491,8 @@ struct ZiweiBoardView: View {
             }
         }
         .allowsHitTesting(false)
+        // 飞线只是视觉牵引，宫位信息在方盘格内，读屏跳过
+        .accessibilityHidden(true)
     }
 
     // P1 续：飞线分段淡入——对宫先亮（0–0.25 秒），三合两宫随后（各 0.25 秒）；几何与虚线样式不动
