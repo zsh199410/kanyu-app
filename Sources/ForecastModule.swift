@@ -164,7 +164,7 @@ struct ForecastView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingNew) { ForecastFormView(store: store).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
+        .sheet(isPresented: $showingNew) { ForecastFormView(store: store).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }
     }
 }
 
