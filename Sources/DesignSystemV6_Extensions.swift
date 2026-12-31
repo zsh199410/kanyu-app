@@ -306,6 +306,7 @@ struct KyTimeline: View {
     @Binding var selectedID: String
     var onSelect: ((KyTimelineItem) -> Void)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
 
     var body: some View {
         // 选中步（当运/SceneStorage 恢复）常在屏外：进页与选中变化时自动滚入视野居中
@@ -324,6 +325,13 @@ struct KyTimeline: View {
                                 Text(item.topText)
                                     .font(KyV2.tabular(11, weight: .medium))
                                     .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)
+                                // 无色区分开启时选中步加勾形标记，不只靠底色
+                                if differentiateWithoutColor && isSel {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 9, weight: .bold))
+                                        .foregroundStyle(Ky.bg)
+                                        .accessibilityHidden(true)
+                                }
                                 if item.isCurrent {
                                     Text("当运".scriptConverted)
                                         .font(.system(size: 9, weight: .bold))
@@ -486,6 +494,7 @@ struct KyFilterBar: View {
     let options: [(title: String, count: Int?)]
     @Binding var selectedIndex: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
 
     var body: some View {
         // 选中胶囊可能在屏外（恢复态/程序改选）：进页与选中变化时自动滚入视野居中
@@ -502,6 +511,12 @@ struct KyFilterBar: View {
                         }
                     } label: {
                         HStack(spacing: KanyuV6.Metric.spaceXS) {
+                            // 无色区分开启时选中胶囊加勾形标记，不只靠底色
+                            if differentiateWithoutColor && active {
+                                Image(systemName: "checkmark")
+                                    .font(.footnote.weight(.bold))
+                                    .accessibilityHidden(true)
+                            }
                             Text(item.title.scriptConverted)
                                 .lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                             if let c = item.count {
