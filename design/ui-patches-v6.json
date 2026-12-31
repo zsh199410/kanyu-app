@@ -11195,5 +11195,251 @@
     "before": "                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            Text(item.title.scriptConverted)\n",
     "after": "                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            // 无色区分开启时选中胶囊加勾形标记，不只靠底色\n                            if differentiateWithoutColor && active {\n                                Image(systemName: \"checkmark\")\n                                    .font(.footnote.weight(.bold))\n                                    .accessibilityHidden(true)\n                            }\n                            Text(item.title.scriptConverted)\n",
     "count": 1
+  },
+  {
+    "path": "Sources/AllToolsView.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AnnualReportModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 2
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": "\n.navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n.navigationBarTitleDisplayMode(.inline)\n.toolbarBackground(Ky.bg, for: .navigationBar)\n.toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BacktestModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "\n        .navigationTitle(\"数据备份与恢复\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(\"数据备份与恢复\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "            .background(Ky.bg)\n            .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "            .background(Ky.bg)\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "            .navigationTitle(\"\\([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][idx])详情\".scriptConverted)\n            .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "            .navigationTitle(\"\\([\"年柱\", \"月柱\", \"日柱\", \"时柱\"][idx])详情\".scriptConverted)\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                                .navigationTitle(item.pillars.joined(separator: \" \"))\n                                .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "                                .navigationTitle(item.pillars.joined(separator: \" \"))\n                                .navigationBarTitleDisplayMode(.inline)\n                                .toolbarBackground(Ky.bg, for: .navigationBar)\n                                .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .navigationTitle(\"四柱干支反查\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "        .navigationTitle(\"四柱干支反查\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BlindTestModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChartDepthModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ChengguModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ClassicsModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 3
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "\n            .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 2
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "\n            .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"干支日历\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"干支日历\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"择吉通参\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"择吉通参\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"八字论财\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"八字论财\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"多盘并排对比\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"多盘并排对比\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"五运六气\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"五运六气\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"档案与设置\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"档案与设置\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "\n        .navigationTitle(Text(\"关于\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(Text(\"关于\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "\n            .navigationTitle(\"术语释义\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n            .navigationTitle(\"术语释义\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/LuckyGuideModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 5
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "\n        .navigationTitle(\"手相面相鉴定海报\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationTitle(\"手相面相鉴定海报\".scriptConverted).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 2
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "\n            .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "\n            .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbarBackground(Ky.bg, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 3
+  },
+  {
+    "path": "Sources/ReportCenterView.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/SynastryModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/YearlyModule.swift",
+    "before": "\n        .navigationBarTitleDisplayMode(.inline)\n",
+    "after": "\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n",
+    "count": 2
   }
 ]
