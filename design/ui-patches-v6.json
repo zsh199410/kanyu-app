@@ -11561,5 +11561,65 @@
     "before": "                            if let u = makeBackup() { exportURL = u; note = \"备份包已生成，可分享保存。\" }\n",
     "after": "                            if let u = makeBackup() { exportURL = u; note = \"备份包已生成，可分享保存。\"; KyV6.success() }\n",
     "count": 1
+    },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    /// 成功落定触感（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按）\n    static func success() {\n        UINotificationFeedbackGenerator().notificationOccurred(.success)\n    }\n",
+    "after": "    /// 成功落定触感＋读屏播报（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按；播报文案随简繁设置转换后传入）\n    static func success(_ announcement: String? = nil) {\n        UINotificationFeedbackGenerator().notificationOccurred(.success)\n        if let announcement {\n            AccessibilityNotification.Announcement(announcement).post()\n        }\n    }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                                              useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))\n                    savedTip = true; KyV6.success()\n",
+    "after": "                                              useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))\n                    savedTip = true; KyV6.success(\"已存入人物档案\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                                                  useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))\n                        savedTip = true; KyV6.success()\n",
+    "after": "                                                  useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))\n                        savedTip = true; KyV6.success(\"已存入人物档案\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    copied = true\n                    KyV6.success()\n",
+    "after": "                    copied = true\n                    KyV6.success(\"已复制文本\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "                                                  useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))\n                        savedTip = true; KyV6.success()\n",
+    "after": "                                                  useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))\n                        savedTip = true; KyV6.success(\"已存入人物档案\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                                                      image: box.image)\n                                savedTip = true; KyV6.success()\n",
+    "after": "                                                      image: box.image)\n                                savedTip = true; KyV6.success(\"已保存到测量记录\".scriptConverted)\n",
+    "count": 2
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                            copied = true\n                            KyV6.success()\n",
+    "after": "                            copied = true\n                            KyV6.success(\"已复制分享链接\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                        store.upsert(p)\n                        KyV6.success()\n                        onSaved?()\n",
+    "after": "                        store.upsert(p)\n                        KyV6.success(\"人物档案已保存\".scriptConverted)\n                        onSaved?()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                        store.add(ForecastEntry(personName: personName, text: text, targetYear: year))\n                        KyV6.success()\n                        dismiss()\n",
+    "after": "                        store.add(ForecastEntry(personName: personName, text: text, targetYear: year))\n                        KyV6.success(\"前瞻断语已登记\".scriptConverted)\n                        dismiss()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BackupModule.swift",
+    "before": "                            if let u = makeBackup() { exportURL = u; note = \"备份包已生成，可分享保存。\"; KyV6.success() }\n",
+    "after": "                            if let u = makeBackup() { exportURL = u; note = \"备份包已生成，可分享保存。\"; KyV6.success(\"备份包已生成，可分享保存。\".scriptConverted) }\n",
+    "count": 1
   }
 ]
