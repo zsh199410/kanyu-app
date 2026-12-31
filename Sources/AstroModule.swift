@@ -363,5 +363,7 @@ Divider().overlay(Ky.line)
 .background(Ky.bg)
 .navigationTitle("星命合参".scriptConverted)
 .navigationBarTitleDisplayMode(.inline)
+.toolbarBackground(Ky.bg, for: .navigationBar)
+.toolbarBackground(.visible, for: .navigationBar)
 }
 }
