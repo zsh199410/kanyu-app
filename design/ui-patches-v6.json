@@ -11747,5 +11747,83 @@
     "before": "else { exportNote = \"导出失败：无法写入临时文件，请重试。\" }",
     "after": "else { exportNote = \"导出失败：无法写入临时文件，请重试。\"; KyV6.failure(exportNote.scriptConverted) }",
     "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    static func failure(_ announcement: String? = nil) {\n        UINotificationFeedbackGenerator().notificationOccurred(.error)\n        if let announcement {\n            AccessibilityNotification.Announcement(announcement).post()\n        }\n    }\n}\n",
+    "after": "    static func failure(_ announcement: String? = nil) {\n        UINotificationFeedbackGenerator().notificationOccurred(.error)\n        if let announcement {\n            AccessibilityNotification.Announcement(announcement).post()\n        }\n    }\n}\n\nextension Binding where Value == Set<String> {\n    /// 展开卡绑定：展开/收起一记轻触感（与紫微/解读展开卡同款），集合存已展开键\n    func kyDisclosure(_ key: String) -> Binding<Bool> {\n        Binding(\n            get: { wrappedValue.contains(key) },\n            set: { expanded in\n                KyV6.impact(.light)\n                if expanded { wrappedValue.insert(key) } else { wrappedValue.remove(key) }\n            }\n        )\n    }\n}\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "    @State private var showRijia = false\n",
+    "after": "    @State private var showRijia = false\n    @State private var expandedSections: Set<String> = []\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "DisclosureGroup(\"起局口径\".scriptConverted) {",
+    "after": "DisclosureGroup(\"起局口径\".scriptConverted, isExpanded: $expandedSections.kyDisclosure(\"起局口径\")) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "DisclosureGroup(\"八门\".scriptConverted) {",
+    "after": "DisclosureGroup(\"八门\".scriptConverted, isExpanded: $expandedSections.kyDisclosure(\"八门\")) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "DisclosureGroup(\"九星\".scriptConverted) {",
+    "after": "DisclosureGroup(\"九星\".scriptConverted, isExpanded: $expandedSections.kyDisclosure(\"九星\")) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "DisclosureGroup(\"八神\".scriptConverted) {",
+    "after": "DisclosureGroup(\"八神\".scriptConverted, isExpanded: $expandedSections.kyDisclosure(\"八神\")) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "DisclosureGroup(\"格局 v1\".scriptConverted) {",
+    "after": "DisclosureGroup(\"格局 v1\".scriptConverted, isExpanded: $expandedSections.kyDisclosure(\"格局 v1\")) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "struct LearningCenterView: View {\n    @State private var query = \"\"\n",
+    "after": "struct LearningCenterView: View {\n    @State private var query = \"\"\n    @State private var expandedTopics: Set<String> = []\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "DisclosureGroup(\"术语白话解释（\\(topic.terms.count) 项）\") {",
+    "after": "DisclosureGroup(\"术语白话解释（\\(topic.terms.count) 项）\", isExpanded: $expandedTopics.kyDisclosure(topic.id)) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "struct ReadingHelpView: View {\n    let text: String\n",
+    "after": "struct ReadingHelpView: View {\n    let text: String\n    @State private var expandedSections: Set<String> = []\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/LearningModule.swift",
+    "before": "DisclosureGroup(\"读懂术语（\\(terms.count) 项）\") {",
+    "after": "DisclosureGroup(\"读懂术语（\\(terms.count) 项）\", isExpanded: $expandedSections.kyDisclosure(\"读懂术语\")) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "    @State private var showClear = false\n",
+    "after": "    @State private var showClear = false\n    @State private var expandedHistory: Set<String> = []\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "DisclosureGroup(record.question) { recordCard(record) }",
+    "after": "DisclosureGroup(record.question, isExpanded: $expandedHistory.kyDisclosure(record.id)) { recordCard(record) }",
+    "count": 1
   }
 ]
