@@ -436,6 +436,7 @@ struct PersonFormView: View {
                         p.birthEpoch = birth.timeIntervalSince1970
                         p.longitude = Double(longitudeText) ?? p.longitude
                         store.upsert(p)
+                        KyV6.success()
                         onSaved?()
                         dismiss()
                     }.foregroundStyle(Ky.qingdai).fontWeight(.semibold).disabled(person.name.trimmingCharacters(in: .whitespaces).isEmpty)
