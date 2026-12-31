@@ -577,7 +577,7 @@ struct BaziHomeView: View {
                     peopleStore.upsert(Person(name: name.isEmpty ? "未命名" : name, gender: gender,
                                               birthEpoch: birth.timeIntervalSince1970,
                                               useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))
-                    savedTip = true; KyV6.success()
+                    savedTip = true; KyV6.success("已存入人物档案".scriptConverted)
                 } label: {
                     Image(systemName: "person.badge.plus")
                         .font(.subheadline)
@@ -676,7 +676,7 @@ struct BaziHomeView: View {
                         peopleStore.upsert(Person(name: name.isEmpty ? "未命名" : name, gender: gender,
                                                   birthEpoch: birth.timeIntervalSince1970,
                                                   useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))
-                        savedTip = true; KyV6.success()
+                        savedTip = true; KyV6.success("已存入人物档案".scriptConverted)
                     } label: {
                         Label(savedTip ? "已存入人物档案" : "存入人物档案（三术共用）",
                               systemImage: savedTip ? "checkmark.circle.fill" : "person.crop.circle.badge.plus")
@@ -1016,7 +1016,7 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
                     UIPasteboard.general.setItems([["public.utf8-plain-text": "\(name.isEmpty ? "命盘" : name)：\(chart.pillars.joined(separator: " "))｜日主 \(chart.rizhu) 命宫 \(chart.mingGong) 身宫 \(chart.shenGong)｜起运 \(chart.qiyunDate)（\(chart.qiyunDirection)）｜大运：\(dy)"]],
                         options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(1800)])
                     copied = true
-                    KyV6.success()
+                    KyV6.success("已复制文本".scriptConverted)
                 } label: {
                     HStack(spacing: KanyuV6.Metric.spaceXS) {
                         Image(systemName: copied ? "checkmark.circle.fill" : "doc.on.doc").accessibilityHidden(true)
