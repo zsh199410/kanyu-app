@@ -16,6 +16,7 @@ struct ContextualToolDestination: View {
                            onSaved: { showingNewPerson = false })
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(KanyuV6.Metric.cardRadius)
+            .presentationBackground(Ky.bg)
         }
     }
 
