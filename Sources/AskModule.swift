@@ -598,6 +598,8 @@ struct AskView: View {
         .background(Ky.bg)
         .navigationTitle("本地智能问答".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
