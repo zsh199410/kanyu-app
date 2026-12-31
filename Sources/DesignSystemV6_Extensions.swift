@@ -37,9 +37,12 @@ enum KyV6 {
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
     }
 
-    /// 成功落定触感（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按）
-    static func success() {
+    /// 成功落定触感＋读屏播报（存入/保存/登记/复制/生成成功一记，与 warning 对称，不滥用于普通点按；播报文案随简繁设置转换后传入）
+    static func success(_ announcement: String? = nil) {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
+        if let announcement {
+            AccessibilityNotification.Announcement(announcement).post()
+        }
     }
 }
 
