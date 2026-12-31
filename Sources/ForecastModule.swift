@@ -154,11 +154,11 @@ struct ForecastView: View {
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: KanyuV6.Metric.spaceM) {
                     if let u = exportCache {
-                        ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
+                        ShareLink(item: u) { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted).accessibilityShowsLargeContentViewer()
                     } else {
-                        Button { if let u = Self.writeExport(store.exportData(), "forecasts-export.json") { exportCache = u; exportNote = "" } else { exportNote = "导出失败：无法写入临时文件，请重试。" } } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted)
+                        Button { if let u = Self.writeExport(store.exportData(), "forecasts-export.json") { exportCache = u; exportNote = "" } else { exportNote = "导出失败：无法写入临时文件，请重试。" } } label: { Image(systemName: "square.and.arrow.up").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导出前瞻登记".scriptConverted).accessibilityShowsLargeContentViewer()
                     }
-                    Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增前瞻登记".scriptConverted)
+                    Button { showingNew = true } label: { Image(systemName: "plus").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("新增前瞻登记".scriptConverted).accessibilityShowsLargeContentViewer()
                 }
             }
         }
