@@ -11027,5 +11027,60 @@
     "before": "            isRendering = false\n        }\n    }\n}\n",
     "after": "            isRendering = false\n        }\n    }\n}\n\n// 校准点/标线读屏（726 抽出：内联 a11y 链致\n// PalmModule type-check 超时，同 725 先例）\nprivate struct PalmPointA11yModifier: ViewModifier {\n    let line: Int\n    let index: Int\n    let xPercent: Int\n    let yPercent: Int\n    let onMove: (CGFloat, CGFloat) -> Void\n\n    func body(content: Content) -> some View {\n        content\n            .accessibilityLabel(\"\\([\"感情线\", \"智慧线\", \"生命线\"][line])第\\(index + 1)个校准点\".scriptConverted)\n            .accessibilityValue(\"横 \\(xPercent)%，纵 \\(yPercent)%\".scriptConverted)\n            .accessibilityAction(named: \"上移\".scriptConverted) { onMove(0, -0.02) }\n            .accessibilityAction(named: \"下移\".scriptConverted) { onMove(0, 0.02) }\n            .accessibilityAction(named: \"左移\".scriptConverted) { onMove(-0.02, 0) }\n            .accessibilityAction(named: \"右移\".scriptConverted) { onMove(0.02, 0) }\n    }\n}\n\nprivate struct FaceMarkA11yModifier: ViewModifier {\n    let name: String\n    let percent: Int\n    let onAdjust: (CGFloat) -> Void\n\n    func body(content: Content) -> some View {\n        content\n            .accessibilityLabel(\"\\(name)标线\".scriptConverted)\n            .accessibilityValue(\"图高 \\(percent)% 处\".scriptConverted)\n            .accessibilityAdjustableAction { direction in\n                switch direction {\n                case .increment: onAdjust(0.01)\n                case .decrement: onAdjust(-0.01)\n                @unknown default: break\n                }\n            }\n    }\n}\n",
     "count": 1
+  
+  },
+  {
+    "path": "Sources/AstroModule.swift",
+    "before": ".frame(width: 250, height: 250)\n",
+    "after": ".frame(width: 250, height: 250)\n// Canvas 轮盘此前读屏无声：合并为一个元素，报日月升，行星明细在下方列表\n.accessibilityElement(children: .ignore)\n.accessibilityLabel(\"黄道轮盘：太阳\\(chart.sunSign.rawValue)，月亮\\(chart.moonSign.rawValue)，上升\\(chart.ascSign.rawValue)；行星落座与宫位见下方列表。\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ZiweiModule.swift",
+    "before": "        .allowsHitTesting(false)\n",
+    "after": "        .allowsHitTesting(false)\n        // 飞线只是视觉牵引，宫位信息在方盘格内，读屏跳过\n        .accessibilityHidden(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "        .frame(height: 54)\n",
+    "after": "        .frame(height: 54)\n        // 远山线描是装饰带，读屏跳过\n        .accessibilityHidden(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "            ctx.stroke(oppPath, with: .color(pal.accentHi.opacity(0.38)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))\n        }\n",
+    "after": "            ctx.stroke(oppPath, with: .color(pal.accentHi.opacity(0.38)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))\n        }\n        // 天心飞线是海报装饰，命宫信息在中央文字内，读屏跳过\n        .accessibilityHidden(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))\n",
+    "after": "                        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: 0.8))\n                        .accessibilityLabel(\"海报预览图\".scriptConverted)\n",
+    "count": 3
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                Image(uiImage: image).resizable().frame(width: rect.width, height: rect.height)\n                    .position(x: rect.midX, y: rect.midY)\n",
+    "after": "                Image(uiImage: image).resizable().frame(width: rect.width, height: rect.height)\n                    .position(x: rect.midX, y: rect.midY)\n                    // 照片本体给读屏一个名字，叠加的校准点/标线仍各自可达\n                    .accessibilityLabel(\"测量照片\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                                Image(uiImage: edge).resizable()\n                                    .frame(width: rect.width, height: rect.height)\n                                    .position(x: rect.midX, y: rect.midY).opacity(0.55)\n",
+    "after": "                                Image(uiImage: edge).resizable()\n                                    .frame(width: rect.width, height: rect.height)\n                                    .position(x: rect.midX, y: rect.midY).opacity(0.55)\n                                    // 掌纹边缘参考图是叠加提示，读屏跳过\n                                    .accessibilityHidden(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    ctx.stroke(path, with: .color(li == selectedLine ? Ky.cinnabar : Ky.gold.opacity(0.75)),\n                               lineWidth: li == selectedLine ? 2.4 : 1.6)\n                }\n            }\n",
+    "after": "                    ctx.stroke(path, with: .color(li == selectedLine ? Ky.cinnabar : Ky.gold.opacity(0.75)),\n                               lineWidth: li == selectedLine ? 2.4 : 1.6)\n                }\n            }\n            // 三线描线是视觉连线，校准点已逐个报位置，读屏跳过画布\n            .accessibilityHidden(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                                ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)\n                            }\n                        }\n",
+    "after": "                                ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)\n                            }\n                        }\n                        // 存档三线描线与下方摘要同义，读屏跳过画布\n                        .accessibilityHidden(true)\n",
+    "count": 1
   }
 ]
