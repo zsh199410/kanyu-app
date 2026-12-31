@@ -16,11 +16,11 @@ final class ProfessionalBuild734Tests: XCTestCase {
     }
 
     func testAnchors() {
-        // 合同锚点只追加 13 条（Extensions 1、
-        // Qimen 6、Learning 4、Ask 2），
-        // 1958 → 1971，前 1958 条逐条不变
-        XCTAssertEqual(1 + 6 + 4 + 2, 13)
-        XCTAssertEqual(1958 + 13, 1971)
+        // 合同锚点只追加 14 条（Extensions 1、
+        // Qimen 6、Learning 4、Ask 2、Extensions 1），
+        // 1958 → 1972，前 1958 条逐条不变
+        XCTAssertEqual(1 + 6 + 4 + 2 + 1, 14)
+        XCTAssertEqual(1958 + 14, 1972)
     }
 
     func testPriorTokensAndPalette() {
