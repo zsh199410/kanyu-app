@@ -1396,7 +1396,7 @@ struct PosterSheetView: View {
                 // G13：海报编辑器入口（.sheet 弹出，禁 fullScreenCover）
                 Button("打开海报编辑器（换字／换色）".scriptConverted) { showEditor = true }
                     .buttonStyle(KyPrimaryButton())
-                    .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius) }
+                    .sheet(isPresented: $showEditor) { PosterEditorView(chart: chart, name: name).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }
 
                 // P3：导出规格以 V6 指标卡静态呈现（1080 宽 PNG、scale 2.0、540pt 画布）
                 HStack(spacing: 10) {
