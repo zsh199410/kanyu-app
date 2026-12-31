@@ -10997,5 +10997,29 @@
     "before": "        .background(Ky.elevated)\n        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius, style: .continuous))\n    }\n}\n",
     "after": "        .background(Ky.elevated)\n        .clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.compactRadius, style: .continuous))\n    }\n}\n\n// 四柱选中态读屏（725 抽出：plateGrid 表达式过大，\n// accessibilityValue＋4 选择动作内联致 type-check 超时）\nprivate struct PillarSelectA11yModifier: ViewModifier {\n    let label: String\n    let selected: Int?\n    let onSelect: (Int) -> Void\n\n    func body(content: Content) -> some View {\n        content\n            .accessibilityValue(label.scriptConverted)\n            .accessibilityAction(named: \"选择或取消年柱\".scriptConverted) { onSelect(0) }\n            .accessibilityAction(named: \"选择或取消月柱\".scriptConverted) { onSelect(1) }\n            .accessibilityAction(named: \"选择或取消日柱\".scriptConverted) { onSelect(2) }\n            .accessibilityAction(named: \"选择或取消时柱\".scriptConverted) { onSelect(3) }\n    }\n}\n",
     "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                Circle().fill(Ky.cinnabar).frame(width: 14, height: 14)\n                    .overlay(Circle().stroke(Color.white, lineWidth: 2))\n                    .position(x: rect.minX + pt.x * rect.width, y: rect.minY + pt.y * rect.height)",
+    "after": "                Circle().fill(Ky.cinnabar).frame(width: 14, height: 14)\n                    .overlay(Circle().stroke(Color.white, lineWidth: 2))\n                    // 校准点只有 14pt 且只能拖：热区扩到 44，读屏给四向微调动作（步长 2%）\n                    .padding(15)\n                    .contentShape(Circle())\n                    .accessibilityLabel(\"\\([\"感情线\", \"智慧线\", \"生命线\"][selectedLine])第\\(pi + 1)个校准点\".scriptConverted)\n                    .accessibilityValue(\"横 \\(Int(pt.x * 100))%，纵 \\(Int(pt.y * 100))%\".scriptConverted)\n                    .accessibilityAction(named: \"上移\".scriptConverted) { lines[selectedLine][pi].y = max(pt.y - 0.02, 0); lineAuto[selectedLine] = false }\n                    .accessibilityAction(named: \"下移\".scriptConverted) { lines[selectedLine][pi].y = min(pt.y + 0.02, 1); lineAuto[selectedLine] = false }\n                    .accessibilityAction(named: \"左移\".scriptConverted) { lines[selectedLine][pi].x = max(pt.x - 0.02, 0); lineAuto[selectedLine] = false }\n                    .accessibilityAction(named: \"右移\".scriptConverted) { lines[selectedLine][pi].x = min(pt.x + 0.02, 1); lineAuto[selectedLine] = false }\n                    .position(x: rect.minX + pt.x * rect.width, y: rect.minY + pt.y * rect.height)",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                                Text((labels[i] + markSuffix(i)).scriptConverted).font(.caption2).foregroundStyle(Ky.ink)\n                                    .padding(.horizontal, 6).padding(.vertical, 2)\n                                    .background(Ky.card.opacity(0.85)).clipShape(Capsule())\n                                    .position(x: rect.minX + 30, y: y - 9)",
+    "after": "                                Text((labels[i] + markSuffix(i)).scriptConverted).font(.caption2).foregroundStyle(Ky.ink)\n                                    .padding(.horizontal, 6).padding(.vertical, 2)\n                                    .background(Ky.card.opacity(0.85)).clipShape(Capsule())\n                                    // 标线标签只能拖且热区矮：扩到 44 高，读屏上下调（步长 1%）\n                                    .frame(minHeight: KyV6.minTapTarget)\n                                    .contentShape(Rectangle())\n                                    .accessibilityLabel(\"\\(labels[i])标线\".scriptConverted)\n                                    .accessibilityValue(\"图高 \\(Int(marks[i] * 100))% 处\".scriptConverted)\n                                    .accessibilityAdjustableAction { direction in\n                                        switch direction {\n                                        case .increment: marks[i] = min(marks[i] + 0.01, 0.98)\n                                        case .decrement: marks[i] = max(marks[i] - 0.01, 0.02)\n                                        @unknown default: break\n                                        }\n                                        markAuto[i] = false\n                                        if i == 0 { hairEstimated = false }\n                                    }\n                                    .position(x: rect.minX + 30, y: y - 9)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "            Text(title.scriptConverted)\n                .font(KanyuV6.Typography.sectionTitle)\n                .foregroundStyle(Ky.ink)\n                .fixedSize(horizontal: false, vertical: true)\n                .accessibilityAddTraits(.isHeader)",
+    "after": "            Text(title.scriptConverted)\n                .font(KanyuV6.Typography.sectionTitle)\n                .foregroundStyle(Ky.ink)\n                .fixedSize(horizontal: false, vertical: true)\n                .accessibilityAddTraits(.isHeader)\n                // 章节眉题为二级标题，读屏转子按层级跳转\n                .accessibilityHeading(.h2)",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "        .accessibilityElement(children: .combine)\n        .accessibilityAddTraits(.isHeader)",
+    "after": "        .accessibilityElement(children: .combine)\n        .accessibilityAddTraits(.isHeader)\n        // 工作台页首标题为一级标题，与章节眉题 h2 分层\n        .accessibilityHeading(.h1)",
+    "count": 1
   }
 ]
