@@ -470,7 +470,7 @@ struct HandMeasureView: View {
                                 PalmRecordStore().add(PalmRecord(personName: personName, kind: "手相",
                                                                  summary: sum, linesFlat: flat.map { Double($0) }),
                                                       image: box.image)
-                                savedTip = true
+                                savedTip = true; KyV6.success()
                             }
                         }.buttonStyle(KyPrimaryButton()).disabled(savedTip)
                     }
@@ -725,7 +725,7 @@ struct FaceMeasureView: View {
                             Task { @MainActor in
                                 PalmRecordStore().add(PalmRecord(personName: personName, kind: "面相", summary: sum),
                                                       image: box.image)
-                                savedTip = true
+                                savedTip = true; KyV6.success()
                             }
                         }.buttonStyle(KyPrimaryButton()).disabled(savedTip)
                     }
