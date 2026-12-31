@@ -11082,7 +11082,7 @@
     "after": "                                ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)\n                            }\n                        }\n                        // 存档三线描线与下方摘要同义，读屏跳过画布\n                        .accessibilityHidden(true)\n",
     "count": 1
   }
-],
+  },
   {
     "path": "Sources/PosterModule.swift",
     "before": "                        .accessibilityLabel(\"海报预览图\".scriptConverted)\n",
@@ -11197,3 +11197,4 @@
     "after": "                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            // 无色区分开启时选中胶囊加勾形标记，不只靠底色\n                            if differentiateWithoutColor && active {\n                                Image(systemName: \"checkmark\")\n                                    .font(.footnote.weight(.bold))\n                                    .accessibilityHidden(true)\n                            }\n                            Text(item.title.scriptConverted)\n",
     "count": 1
   }
+]
