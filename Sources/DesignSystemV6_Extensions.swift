@@ -54,6 +54,19 @@ enum KyV6 {
     }
 }
 
+extension Binding where Value == Set<String> {
+    /// 展开卡绑定：展开/收起一记轻触感（与紫微/解读展开卡同款），集合存已展开键
+    func kyDisclosure(_ key: String) -> Binding<Bool> {
+        Binding(
+            get: { wrappedValue.contains(key) },
+            set: { expanded in
+                KyV6.impact(.light)
+                if expanded { wrappedValue.insert(key) } else { wrappedValue.remove(key) }
+            }
+        )
+    }
+}
+
 // MARK: - 2. 首页 01 层：品牌导航与全局个人中心入口 (KyProfileHeader)
 
 struct KyProfileHeader: View {
