@@ -11825,5 +11825,11 @@
     "before": "DisclosureGroup(record.question) { recordCard(record) }",
     "after": "DisclosureGroup(record.question, isExpanded: $expandedHistory.kyDisclosure(record.id)) { recordCard(record) }",
     "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    func kyDisclosure(_ key: String) -> Binding<Bool> {\n        Binding(\n",
+    "after": "    func kyDisclosure(_ key: String) -> Binding<Bool> {\n        Binding<Bool>(\n",
+    "count": 1
   }
 ]
