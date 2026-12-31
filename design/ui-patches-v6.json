@@ -11082,4 +11082,118 @@
     "after": "                                ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)\n                            }\n                        }\n                        // 存档三线描线与下方摘要同义，读屏跳过画布\n                        .accessibilityHidden(true)\n",
     "count": 1
   }
-]
+],
+  {
+    "path": "Sources/PosterModule.swift",
+    "before": "                        .accessibilityLabel(\"海报预览图\".scriptConverted)\n",
+    "after": "                        .accessibilityLabel(\"海报预览图\".scriptConverted)\n                        // 智能反色不反海报图本身，预览与导出所见一致\n                        .accessibilityIgnoresInvertColors(true)\n",
+    "count": 3
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    .accessibilityLabel(\"测量照片\".scriptConverted)\n",
+    "after": "                    .accessibilityLabel(\"测量照片\".scriptConverted)\n                    // 智能反色不反照片本身，肤色与纹路保持原样\n                    .accessibilityIgnoresInvertColors(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n",
+    "after": "                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n                        .accessibilityLabel(\"海报预览图\".scriptConverted)\n                        .accessibilityIgnoresInvertColors(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出测量记录\".scriptConverted)\n",
+    "after": "                    ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出测量记录\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PalmModule.swift",
+    "before": "                    } label: { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出测量记录\".scriptConverted)\n",
+    "after": "                    } label: { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出测量记录\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PosterEditorModule.swift",
+    "before": "                            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n",
+    "after": "                            .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))\n                            .accessibilityLabel(\"海报预览图\".scriptConverted)\n                            .accessibilityIgnoresInvertColors(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/FamilyModule.swift",
+    "before": "                                .background(Color.white)\n",
+    "after": "                                .background(Color.white)\n                                .accessibilityLabel(\"分享二维码\".scriptConverted)\n                                // 智能反色不反二维码，黑白模块保持可扫\n                                .accessibilityIgnoresInvertColors(true)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    NavigationLink { BackupView() } label: { Image(systemName: \"archivebox\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"数据备份与恢复\".scriptConverted)\n",
+    "after": "                    NavigationLink { BackupView() } label: { Image(systemName: \"archivebox\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"数据备份与恢复\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    } label: { Image(systemName: \"arrow.up.arrow.down\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导入导出菜单\".scriptConverted)\n",
+    "after": "                    } label: { Image(systemName: \"arrow.up.arrow.down\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导入导出菜单\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/PeopleModule.swift",
+    "before": "                    Button { showingNew = true } label: { Image(systemName: \"plus\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"新增人物\".scriptConverted)\n",
+    "after": "                    Button { showingNew = true } label: { Image(systemName: \"plus\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"新增人物\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                        ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出前瞻登记\".scriptConverted)\n",
+    "after": "                        ShareLink(item: u) { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出前瞻登记\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                        Button { if let u = Self.writeExport(store.exportData(), \"forecasts-export.json\") { exportCache = u; exportNote = \"\" } else { exportNote = \"导出失败：无法写入临时文件，请重试。\" } } label: { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出前瞻登记\".scriptConverted)\n",
+    "after": "                        Button { if let u = Self.writeExport(store.exportData(), \"forecasts-export.json\") { exportCache = u; exportNote = \"\" } else { exportNote = \"导出失败：无法写入临时文件，请重试。\" } } label: { Image(systemName: \"square.and.arrow.up\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"导出前瞻登记\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/ForecastModule.swift",
+    "before": "                    Button { showingNew = true } label: { Image(systemName: \"plus\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"新增前瞻登记\".scriptConverted)\n",
+    "after": "                    Button { showingNew = true } label: { Image(systemName: \"plus\").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel(\"新增前瞻登记\".scriptConverted).accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                .accessibilityLabel(\"放大四柱\")\n",
+    "after": "                .accessibilityLabel(\"放大四柱\")\n                .accessibilityShowsLargeContentViewer()\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "                    Text(\"点一柱看生克牵动，选中柱干支朱砂高亮；横屏查看更宽敞。\".scriptConverted)\n",
+    "after": "                    Text(\"点一柱看生克牵动，选中柱干支朱砂高亮。\".scriptConverted)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    var onSelect: ((KyTimelineItem) -> Void)? = nil\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n",
+    "after": "    var onSelect: ((KyTimelineItem) -> Void)? = nil\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @Environment(\\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                                Text(item.topText)\n                                    .font(KyV2.tabular(11, weight: .medium))\n                                    .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)\n",
+    "after": "                                Text(item.topText)\n                                    .font(KyV2.tabular(11, weight: .medium))\n                                    .foregroundStyle(isSel ? Ky.bg.opacity(0.9) : Ky.sub)\n                                // 无色区分开启时选中步加勾形标记，不只靠底色\n                                if differentiateWithoutColor && isSel {\n                                    Image(systemName: \"checkmark\")\n                                        .font(.system(size: 9, weight: .bold))\n                                        .foregroundStyle(Ky.bg)\n                                        .accessibilityHidden(true)\n                                }\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    @Binding var selectedIndex: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n",
+    "after": "    @Binding var selectedIndex: Int\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @Environment(\\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            Text(item.title.scriptConverted)\n",
+    "after": "                        HStack(spacing: KanyuV6.Metric.spaceXS) {\n                            // 无色区分开启时选中胶囊加勾形标记，不只靠底色\n                            if differentiateWithoutColor && active {\n                                Image(systemName: \"checkmark\")\n                                    .font(.footnote.weight(.bold))\n                                    .accessibilityHidden(true)\n                            }\n                            Text(item.title.scriptConverted)\n",
+    "count": 1
+  }
