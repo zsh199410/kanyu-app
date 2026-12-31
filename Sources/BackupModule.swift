@@ -99,6 +99,8 @@ struct BackupView: View {
         }
         .background(Ky.bg)
         .navigationTitle("数据备份与恢复".scriptConverted).navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .fileImporter(isPresented: $importing, allowedContentTypes: [.zip]) { r in
             switch r {
             case .success(let url):
