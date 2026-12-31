@@ -409,7 +409,7 @@ struct ZiweiHomeView: View {
                         peopleStore.upsert(Person(name: name.isEmpty ? "未命名" : name, gender: gender,
                                                   birthEpoch: birth.timeIntervalSince1970,
                                                   useLongitude: useLongitude, longitude: Double(longitudeText) ?? 107.8))
-                        savedTip = true
+                        savedTip = true; KyV6.success()
                     } label: {
                         Label(savedTip ? "已存入人物档案" : "存入人物档案（三术共用）",
                               systemImage: savedTip ? "checkmark.circle.fill" : "person.crop.circle.badge.plus")
