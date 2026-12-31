@@ -1094,6 +1094,7 @@ struct QimenHomeView: View {
     @State private var longitude = 107.8
     @FocusState private var fieldFocused: Bool
     @State private var showRijia = false
+    @State private var expandedSections: Set<String> = []
     @State private var rijiaChart: QimenEngine.RijiaChart? = nil
     // P2：九宫盘宫位点击详情弹层
     // UI 2.1 第6批：选中宫位跨启动保留（SceneStorage；-1＝未选）
@@ -1191,7 +1192,7 @@ struct QimenHomeView: View {
                         Text("参数已变更，正在重新起局…".scriptConverted)
                             .font(.caption2).fontWeight(.semibold).foregroundStyle(Ky.qingdai)
                     }
-                    DisclosureGroup("起局口径".scriptConverted) {
+                    DisclosureGroup("起局口径".scriptConverted, isExpanded: $expandedSections.kyDisclosure("起局口径")) {
                         Picker("定局法".scriptConverted, selection: $dingju) {
                             Text("拆补法".scriptConverted).tag("拆补法")
                             Text("置闰法".scriptConverted).tag("置闰法")
@@ -1659,7 +1660,7 @@ struct QimenHomeView: View {
     private func glossaryCard() -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.rowGap) {
             Text("释义库".scriptConverted).font(.system(.headline, design: .serif)).foregroundStyle(Ky.ink)
-            DisclosureGroup("八门".scriptConverted) {
+            DisclosureGroup("八门".scriptConverted, isExpanded: $expandedSections.kyDisclosure("八门")) {
                 ForEach(QimenGlossary.doors.indices, id: \.self) { i in
                     HStack(alignment: .top) {
                         Text(QimenGlossary.doors[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)
@@ -1668,7 +1669,7 @@ struct QimenHomeView: View {
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }.tint(Ky.qingdai)
-            DisclosureGroup("九星".scriptConverted) {
+            DisclosureGroup("九星".scriptConverted, isExpanded: $expandedSections.kyDisclosure("九星")) {
                 ForEach(QimenGlossary.stars.indices, id: \.self) { i in
                     HStack(alignment: .top) {
                         Text(QimenGlossary.stars[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)
@@ -1677,7 +1678,7 @@ struct QimenHomeView: View {
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }.tint(Ky.qingdai)
-            DisclosureGroup("八神".scriptConverted) {
+            DisclosureGroup("八神".scriptConverted, isExpanded: $expandedSections.kyDisclosure("八神")) {
                 ForEach(QimenGlossary.gods.indices, id: \.self) { i in
                     HStack(alignment: .top) {
                         Text(QimenGlossary.gods[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: KanyuV6.Metric.glossaryTermWidth, alignment: .leading)
@@ -1686,7 +1687,7 @@ struct QimenHomeView: View {
                     }.padding(.vertical, KanyuV6.Metric.spaceXS)
                 }
             }.tint(Ky.qingdai)
-            DisclosureGroup("格局 v1".scriptConverted) {
+            DisclosureGroup("格局 v1".scriptConverted, isExpanded: $expandedSections.kyDisclosure("格局 v1")) {
                 ForEach(QimenGlossary.patterns.indices, id: \.self) { i in
                     HStack(alignment: .top) {
                         Text(QimenGlossary.patterns[i].0.scriptConverted).font(.callout).fontWeight(.semibold).foregroundStyle(Ky.ink).frame(width: 72, alignment: .leading)
