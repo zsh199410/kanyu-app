@@ -240,6 +240,8 @@ struct AlmanacView: View {
         .background(Ky.bg)
         .navigationTitle("今日黄历".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private func row(_ label: String, _ value: String) -> some View {
