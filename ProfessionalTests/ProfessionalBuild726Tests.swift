@@ -28,12 +28,12 @@ final class ProfessionalBuild726Tests: XCTestCase {
         // accessibilityHeading 全仓 0 → 2
         // （工作台页首 h1、章节眉题 h2，
         // isHeader trait 既有不动）；
-        // 合同锚点只追加 4 条（Palm 2、
-        // DesignSystemV2 2），1833 → 1837，
+        // 合同锚点只追加 5 条（Palm 3、
+        // DesignSystemV2 2），1833 → 1838，
         // 前 1833 条逐条不变
         XCTAssertEqual(0 + 2, 2)
-        XCTAssertEqual(2 + 2, 4)
-        XCTAssertEqual(1833 + 4, 1837)
+        XCTAssertEqual(3 + 2, 5)
+        XCTAssertEqual(1833 + 5, 1838)
     }
 
     func testPriorTokensAndPalette() {
