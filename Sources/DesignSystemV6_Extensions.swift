@@ -57,7 +57,7 @@ enum KyV6 {
 extension Binding where Value == Set<String> {
     /// 展开卡绑定：展开/收起一记轻触感（与紫微/解读展开卡同款），集合存已展开键
     func kyDisclosure(_ key: String) -> Binding<Bool> {
-        Binding(
+        Binding<Bool>(
             get: { wrappedValue.contains(key) },
             set: { expanded in
                 KyV6.impact(.light)
