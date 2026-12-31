@@ -1158,6 +1158,8 @@ struct MeihuaView: View {
         .background(Ky.bg)
         .navigationTitle("六爻梅花".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
