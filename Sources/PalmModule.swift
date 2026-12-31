@@ -526,6 +526,15 @@ struct HandMeasureView: View {
                 let pt = lines[selectedLine][pi]
                 Circle().fill(Ky.cinnabar).frame(width: 14, height: 14)
                     .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                    // 校准点只有 14pt 且只能拖：热区扩到 44，读屏给四向微调动作（步长 2%）
+                    .padding(15)
+                    .contentShape(Circle())
+                    .accessibilityLabel("\(["感情线", "智慧线", "生命线"][selectedLine])第\(pi + 1)个校准点".scriptConverted)
+                    .accessibilityValue("横 \(Int(pt.x * 100))%，纵 \(Int(pt.y * 100))%".scriptConverted)
+                    .accessibilityAction(named: "上移".scriptConverted) { lines[selectedLine][pi].y = max(pt.y - 0.02, 0); lineAuto[selectedLine] = false }
+                    .accessibilityAction(named: "下移".scriptConverted) { lines[selectedLine][pi].y = min(pt.y + 0.02, 1); lineAuto[selectedLine] = false }
+                    .accessibilityAction(named: "左移".scriptConverted) { lines[selectedLine][pi].x = max(pt.x - 0.02, 0); lineAuto[selectedLine] = false }
+                    .accessibilityAction(named: "右移".scriptConverted) { lines[selectedLine][pi].x = min(pt.x + 0.02, 1); lineAuto[selectedLine] = false }
                     .position(x: rect.minX + pt.x * rect.width, y: rect.minY + pt.y * rect.height)
                     .gesture(DragGesture(coordinateSpace: .named("fittedCanvas")).onChanged { v in
                         let nx = min(max((v.location.x - rect.minX) / rect.width, 0), 1)
@@ -672,6 +681,20 @@ struct FaceMeasureView: View {
                                 Text((labels[i] + markSuffix(i)).scriptConverted).font(.caption2).foregroundStyle(Ky.ink)
                                     .padding(.horizontal, 6).padding(.vertical, 2)
                                     .background(Ky.card.opacity(0.85)).clipShape(Capsule())
+                                    // 标线标签只能拖且热区矮：扩到 44 高，读屏上下调（步长 1%）
+                                    .frame(minHeight: KyV6.minTapTarget)
+                                    .contentShape(Rectangle())
+                                    .accessibilityLabel("\(labels[i])标线".scriptConverted)
+                                    .accessibilityValue("图高 \(Int(marks[i] * 100))% 处".scriptConverted)
+                                    .accessibilityAdjustableAction { direction in
+                                        switch direction {
+                                        case .increment: marks[i] = min(marks[i] + 0.01, 0.98)
+                                        case .decrement: marks[i] = max(marks[i] - 0.01, 0.02)
+                                        @unknown default: break
+                                        }
+                                        markAuto[i] = false
+                                        if i == 0 { hairEstimated = false }
+                                    }
                                     .position(x: rect.minX + 30, y: y - 9)
                                     .gesture(DragGesture(coordinateSpace: .named("fittedCanvas")).onChanged { v in
                                         marks[i] = min(max((v.location.y - rect.minY) / rect.height, 0.02), 0.98)
