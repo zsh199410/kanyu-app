@@ -281,6 +281,8 @@ struct ChartDepthView: View {
         .background(Ky.bg)
         .navigationTitle("深度图表".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private var headerCard: some View {
