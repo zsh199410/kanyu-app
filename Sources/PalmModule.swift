@@ -54,6 +54,8 @@ struct FittedImage<Overlay: View>: View {
             ZStack(alignment: .topLeading) {
                 Image(uiImage: image).resizable().frame(width: rect.width, height: rect.height)
                     .position(x: rect.midX, y: rect.midY)
+                    // 照片本体给读屏一个名字，叠加的校准点/标线仍各自可达
+                    .accessibilityLabel("测量照片".scriptConverted)
                 overlay(rect)
             }
             .coordinateSpace(name: "fittedCanvas")
@@ -436,6 +438,8 @@ struct HandMeasureView: View {
                                 Image(uiImage: edge).resizable()
                                     .frame(width: rect.width, height: rect.height)
                                     .position(x: rect.midX, y: rect.midY).opacity(0.55)
+                                    // 掌纹边缘参考图是叠加提示，读屏跳过
+                                    .accessibilityHidden(true)
                             }
                             editableLines(rect)
                         }
@@ -522,6 +526,8 @@ struct HandMeasureView: View {
                                lineWidth: li == selectedLine ? 2.4 : 1.6)
                 }
             }
+            // 三线描线是视觉连线，校准点已逐个报位置，读屏跳过画布
+            .accessibilityHidden(true)
             ForEach(lines[selectedLine].indices, id: \.self) { pi in
                 let pt = lines[selectedLine][pi]
                 Circle().fill(Ky.cinnabar).frame(width: 14, height: 14)
@@ -1081,6 +1087,8 @@ struct PalmRecordDetailView: View {
                                 ctx.stroke(path, with: .color(Ky.gold), lineWidth: 1.8)
                             }
                         }
+                        // 存档三线描线与下方摘要同义，读屏跳过画布
+                        .accessibilityHidden(true)
                     }.frame(height: 380).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius, style: .continuous))
                 }
                 Text(record.summary.scriptConverted).font(.callout).foregroundStyle(Ky.ink)
