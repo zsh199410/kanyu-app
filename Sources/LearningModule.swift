@@ -191,6 +191,8 @@ struct LearningCenterView: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("白话使用指南".scriptConverted)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Ky.bg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .accessibilityIdentifier("learning.center")
     }
 
