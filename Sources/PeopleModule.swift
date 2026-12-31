@@ -280,7 +280,7 @@ struct PeopleView: View {
                         if let u = exportCache {
                             ShareLink(item: u) { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
                         } else {
-                            Button { if let u = exportURL() { exportCache = u } else { importNote = "导出失败：无法写入临时文件，请重试。" } } label: { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
+                            Button { if let u = exportURL() { exportCache = u } else { importNote = "导出失败：无法写入临时文件，请重试。"; KyV6.failure(importNote.scriptConverted) } } label: { Label("导出命例（JSON）".scriptConverted, systemImage: "square.and.arrow.up") }
                         }
                         Button { importing = true } label: { Label("导入命例".scriptConverted, systemImage: "square.and.arrow.down") }
                     } label: { Image(systemName: "arrow.up.arrow.down").font(.system(size: KanyuV6.Metric.shareIconSize, weight: .semibold)).foregroundStyle(Ky.qingdai) }.accessibilityLabel("导入导出菜单".scriptConverted).accessibilityShowsLargeContentViewer()
