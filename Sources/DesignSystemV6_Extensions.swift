@@ -761,14 +761,19 @@ struct KyBottomSheet<Content: View>: View {
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(KanyuV6.Metric.cardRadius)
         .presentationBackground(Ky.bg)
+        // 半高时优先滚动抽屉内容，不先把抽屉拖满再滚
+        .presentationContentInteraction(.scrolls)
     }
 }
 
 extension View {
     /// 以底部抽屉弹出任意内容（与 KyBottomSheet 同款 detents）。
-    func kyBottomSheet<SheetContent: View>(isPresented: Binding<Bool>, title: String, @ViewBuilder content: @escaping () -> SheetContent) -> some View {
+    func kyBottomSheet<SheetContent: View>(isPresented: Binding<Bool>, title: String, backgroundInteraction: Bool = false, @ViewBuilder content: @escaping () -> SheetContent) -> some View {
         self.sheet(isPresented: isPresented) {
             KyBottomSheet(title: title, content: content)
+                // 宫位详情类抽屉打开时可点盘面另一宫直接切换（同紫微方盘既有做法）；
+                // 词条释义类保持关闭，免得背景点选叠出第二层抽屉
+                .presentationBackgroundInteraction(backgroundInteraction ? .enabled : .disabled)
         }
     }
 }
