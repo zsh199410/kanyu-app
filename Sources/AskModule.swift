@@ -571,29 +571,7 @@ struct AskView: View {
                 }
                 if let record = controller.result { recordCard(record) }
 
-                VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
-                    Toggle("保存当前人物问答记录".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.keepHistory)
-                    Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。".scriptConverted)
-                        .font(.caption).foregroundStyle(Ky.sub)
-                    if controller.hasLegacyHistory {
-                        Text("旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。".scriptConverted)
-                            .font(.caption).foregroundStyle(Ky.sub)
-                    }
-                    if controller.selectedID != nil {
-                        Button("清除当前人物的新历史".scriptConverted, role: .destructive) {
-                            clearOwner = controller.selectedID
-                            showClear = true
-                        }
-                            .confirmationDialog("清除当前人物的新历史？".scriptConverted, isPresented: $showClear, titleVisibility: .visible) {
-                                Button("清除".scriptConverted, role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }
-                                Button("取消".scriptConverted, role: .cancel) {}
-                            }
-                    }
-                    ForEach(controller.history) { record in
-                        DisclosureGroup(record.question, isExpanded: $expandedHistory.kyDisclosure(record.id)) { recordCard(record) }.tint(Ky.qingdai)
-                    }
-                }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
+                historyCard
             }.padding(KanyuV6.Metric.pageInset)
         }
         .background(Ky.bg)
@@ -619,6 +597,33 @@ struct AskView: View {
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false; controller.cancel(); qwen.cancel() }
     }
 
+    // 历史卡（734 抽出：body 表达式过大，历史卡内联致 type-check 超时，同 725/726 先例）
+        private var historyCard: some View {
+            VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
+            Toggle("保存当前人物问答记录".scriptConverted, isOn: $controller.keepHistory).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: controller.keepHistory)
+            Text("默认不保存新记录。新历史按 UUID 分开，可在本地备份页主动选择加入 ZIP；不加入 App 的 iCloud 同步。".scriptConverted)
+                .font(.caption).foregroundStyle(Ky.sub)
+            if controller.hasLegacyHistory {
+                Text("旧版全局问答已原样保留；因归属未知，不在人物历史中显示或自动迁移。".scriptConverted)
+                    .font(.caption).foregroundStyle(Ky.sub)
+            }
+            if controller.selectedID != nil {
+                Button("清除当前人物的新历史".scriptConverted, role: .destructive) {
+                    clearOwner = controller.selectedID
+                    showClear = true
+                }
+                    .confirmationDialog("清除当前人物的新历史？".scriptConverted, isPresented: $showClear, titleVisibility: .visible) {
+                        Button("清除".scriptConverted, role: .destructive) { KyV6.warning(); controller.clearHistory(expectedOwnerID: clearOwner) }
+                        Button("取消".scriptConverted, role: .cancel) {}
+                    }
+            }
+            ForEach(controller.history) { record in
+                DisclosureGroup(record.question, isExpanded: $expandedHistory.kyDisclosure(record.id)) { recordCard(record) }.tint(Ky.qingdai)
+            }
+        }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
+    }
+    
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(r.source.scriptConverted).font(.headline).foregroundStyle(Ky.qingdai)
