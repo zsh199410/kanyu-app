@@ -623,7 +623,7 @@ struct AskView: View {
         }.padding(KanyuV6.Metric.cardInset).background(Ky.card).clipShape(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.cardRadius, style: .continuous).strokeBorder(Ky.line, lineWidth: KanyuV6.Metric.hairline).allowsHitTesting(false))
     }
-    
+
     private func recordCard(_ r: LocalAIHistoryRecord) -> some View {
         VStack(alignment: .leading, spacing: KanyuV6.Metric.spaceS) {
             Text(r.source.scriptConverted).font(.headline).foregroundStyle(Ky.qingdai)
