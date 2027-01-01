@@ -777,3 +777,144 @@ extension View {
         }
     }
 }
+
+// MARK: - 8. 海报预览放大查看（739）
+
+/// 海报预览点按放大：1080 宽长图按屏宽缩放后小字难读，
+/// 此前全仓无捏合缩放。点按弹出大图页，原生捏合
+/// 1–4 倍＋双击放大/还原＋拖动平移；用 .sheet 大档
+/// 呈现，不新增 fullScreenCover。右下角放大徽标为
+/// 可点提示，读屏以按钮 trait＋命名动作同达。
+struct KyZoomablePreviewModifier: ViewModifier {
+    let image: UIImage
+    @State private var showing = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .bottomTrailing) {
+                Image(systemName: "plus.magnifyingglass")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Ky.qingdai)
+                    .padding(KanyuV6.Metric.spaceS)
+                    .background(Ky.elevated)
+                    .clipShape(Circle())
+                    .padding(KanyuV6.Metric.spaceS)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { showing = true }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("点按放大查看海报".scriptConverted)
+            .accessibilityAction(named: "放大查看海报".scriptConverted) { showing = true }
+            .sheet(isPresented: $showing) {
+                ZStack(alignment: .topTrailing) {
+                    Ky.bg.ignoresSafeArea()
+                    KyZoomableImageView(image: image)
+                        .ignoresSafeArea()
+                        .accessibilityLabel("海报放大图".scriptConverted)
+                        .accessibilityIgnoresInvertColors(true)
+                    Button {
+                        showing = false
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title2)
+                            .foregroundStyle(Ky.qingdai)
+                            .frame(width: KanyuV6.Metric.minimumHitTarget, height: KanyuV6.Metric.minimumHitTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("关闭放大预览".scriptConverted)
+                    .padding(KanyuV6.Metric.spaceS)
+                }
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(KanyuV6.Metric.cardRadius)
+                .presentationBackground(Ky.bg)
+                .presentationContentInteraction(.scrolls)
+            }
+    }
+}
+
+/// UIScrollView 原生缩放承载：SwiftUI 捏合/拖动手势与
+/// 外层 ScrollView 滚动相争，原生缩放平移与回弹最稳。
+struct KyZoomableImageView: UIViewRepresentable {
+    static let minimumZoomScale: CGFloat = 1
+    static let maximumZoomScale: CGFloat = 4
+    let image: UIImage
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> KyZoomScrollView {
+        let scrollView = KyZoomScrollView()
+        scrollView.delegate = context.coordinator
+        scrollView.minimumZoomScale = Self.minimumZoomScale
+        scrollView.maximumZoomScale = Self.maximumZoomScale
+        scrollView.showsVerticalScrollIndicator = false
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.backgroundColor = .clear
+        scrollView.imageView.image = image
+        let doubleTap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleDoubleTap(_:)))
+        doubleTap.numberOfTapsRequired = 2
+        scrollView.addGestureRecognizer(doubleTap)
+        return scrollView
+    }
+
+    func updateUIView(_ scrollView: KyZoomScrollView, context: Context) {
+        if scrollView.imageView.image !== image {
+            scrollView.imageView.image = image
+            scrollView.setZoomScale(Self.minimumZoomScale, animated: false)
+        }
+    }
+
+    final class Coordinator: NSObject, UIScrollViewDelegate {
+        func viewForZooming(in scrollView: UIScrollView) -> UIView? {
+            (scrollView as? KyZoomScrollView)?.imageView
+        }
+
+        func scrollViewDidZoom(_ scrollView: UIScrollView) {
+            // 放大后内容小于视口的轴向居中，不贴边偏置
+            let offsetX = max((scrollView.bounds.width - scrollView.contentSize.width) / 2, 0)
+            let offsetY = max((scrollView.bounds.height - scrollView.contentSize.height) / 2, 0)
+            scrollView.contentInset = UIEdgeInsets(top: offsetY, left: offsetX, bottom: offsetY, right: offsetX)
+        }
+
+        @objc func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
+            guard let scrollView = gesture.view as? KyZoomScrollView else { return }
+            if scrollView.zoomScale > scrollView.minimumZoomScale {
+                scrollView.setZoomScale(scrollView.minimumZoomScale, animated: true)
+            } else {
+                let point = gesture.location(in: scrollView.imageView)
+                let size = CGSize(width: scrollView.bounds.width / 2.5, height: scrollView.bounds.height / 2.5)
+                scrollView.zoom(to: CGRect(x: point.x - size.width / 2, y: point.y - size.height / 2, width: size.width, height: size.height), animated: true)
+            }
+        }
+    }
+}
+
+final class KyZoomScrollView: UIScrollView {
+    let imageView = UIImageView()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        imageView.contentMode = .scaleAspectFit
+        addSubview(imageView)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // 未缩放时图面贴合视口；缩放中不重置，免得平移被布局打断
+        if zoomScale == minimumZoomScale {
+            imageView.frame = bounds
+            contentSize = bounds.size
+            contentInset = .zero
+        }
+    }
+}
+
+extension View {
+    func kyZoomablePreview(image: UIImage) -> some View {
+        modifier(KyZoomablePreviewModifier(image: image))
+    }
+}
