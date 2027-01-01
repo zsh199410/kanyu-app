@@ -631,12 +631,17 @@ enum TodayFortune {
 
 // MARK: - G1 每日运势本地通知（iOS 本地推送，不走服务端、不收集数据）
 // 默认关闭；设置页一个开关＋时间选择（默认 07:30），每日一条（当日干支＋三行首句）。
-// 通知内容在排期当时由本机引擎现算；开关／时间一改即重新排期，关闭即取消。
+// 737 起按日预排未来两周：单条重复触发会把排期当日的干支文案原样重发，
+// 次日即过期；改为逐日一条、文案按各自日期现算，打开 App 时滚动续排。
+// 开关／时间一改即重新排期，关闭即取消全部预排。
 enum TodayNotificationManager {
     static let requestId = "kanyu.today.daily"
     static let enabledKey = "todayNotify.enabled"
     static let hourKey = "todayNotify.hour"
     static let minuteKey = "todayNotify.minute"
+    /// 预排窗口天数（含今天）：今天的推送时刻已过则跳过当天，
+    /// 实际入队 14 条；未过则 15 条。远低于系统 64 条待发上限。
+    static let windowDays = 15
 
     static var isEnabled: Bool {
         UserDefaults.standard.bool(forKey: enabledKey)
@@ -652,6 +657,21 @@ enum TodayNotificationManager {
         return UserDefaults.standard.integer(forKey: minuteKey)
     }
 
+    /// 逐日请求标识按日期生成，同一天重排只替换不叠加
+    private static func requestIdentifier(forDayOffset offset: Int, from now: Date, calendar: Calendar) -> String? {
+        guard let day = calendar.date(byAdding: .day, value: offset, to: now) else { return nil }
+        let c = calendar.dateComponents([.year, .month, .day], from: day)
+        guard let y = c.year, let m = c.month, let d = c.day else { return nil }
+        return "\(requestId).\(y)-\(m)-\(d)"
+    }
+
+    private static func windowIdentifiers(from now: Date, calendar: Calendar) -> [String] {
+        // 旧版单条重复请求一并清掉，避免与逐日预排双发
+        [requestId] + (0..<windowDays).compactMap {
+            requestIdentifier(forDayOffset: $0, from: now, calendar: calendar)
+        }
+    }
+
     static func requestAuthorization(completion: @escaping (Bool) -> Void) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             DispatchQueue.main.async {
@@ -662,28 +682,38 @@ enum TodayNotificationManager {
 
     @MainActor static func scheduleDaily(person: Person?) {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [requestId])
+        let calendar = Calendar.current
+        let now = Date()
+        center.removePendingNotificationRequests(withIdentifiers: windowIdentifiers(from: now, calendar: calendar))
         guard let p = person else {
             return
         }
         let chart = BaziEngine.cachedPaipan(clock: p.birthDate, gender: p.gender, longitude: p.useLongitude ? p.longitude : nil)
-        let lines = TodayFortune.lines(chart: chart)
-        let info = AlmanacLunarCache.dayInfo(for: Date())
-        let firstLine = lines.first?.text ?? ""
-        let content = UNMutableNotificationContent()
-        content.title = "今日运势".scriptConverted
-        content.body = "今日\(info.dayInGanZhi)日 · \(firstLine)".scriptConverted
-        content.sound = .default
-        var dc = DateComponents()
-        dc.hour = hour
-        dc.minute = minute
-        let trigger = UNCalendarNotificationTrigger(dateMatching: dc, repeats: true)
-        let request = UNNotificationRequest(identifier: requestId, content: content, trigger: trigger)
-        center.add(request)
+        for offset in 0..<windowDays {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: now),
+                  let identifier = requestIdentifier(forDayOffset: offset, from: now, calendar: calendar) else { continue }
+            var dc = calendar.dateComponents([.year, .month, .day], from: day)
+            dc.hour = hour
+            dc.minute = minute
+            // 今天的推送时刻已过就跳过，不补发过期文案
+            guard let fireDate = calendar.date(from: dc), fireDate > now else { continue }
+            let firstLine = TodayFortune.lines(chart: chart, date: day).first?.text ?? ""
+            let info = AlmanacLunarCache.dayInfo(for: day)
+            let content = UNMutableNotificationContent()
+            content.title = "今日运势".scriptConverted
+            content.body = "今日\(info.dayInGanZhi)日 · \(firstLine)".scriptConverted
+            content.sound = .default
+            // 同组通知在通知中心归为一叠，不逐日散列
+            content.threadIdentifier = requestId
+            let trigger = UNCalendarNotificationTrigger(dateMatching: dc, repeats: false)
+            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
+        }
     }
 
     static func cancel() {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [requestId])
+        // 标识按日期生成：取消窗口覆盖此前任一次预排尚未触发的全部条目
+        UNUserNotificationCenter.current().removePendingNotificationRequests(
+            withIdentifiers: windowIdentifiers(from: Date(), calendar: Calendar.current))
     }
 }
 
