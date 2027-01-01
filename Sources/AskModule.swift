@@ -516,6 +516,7 @@ struct AskView: View {
                             .environment(\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)
                             .environment(\.locale, Locale(identifier: "zh_CN"))
                             .datePickerStyle(.compact).tint(Ky.qingdai)
+                            .sensoryFeedback(.selection, trigger: input.eventTime)
                         if input.scope == .qimen {
                             Toggle("真太阳时校正".scriptConverted, isOn: $input.qimenCorrectTime).tint(Ky.qingdai).sensoryFeedback(.selection, trigger: input.qimenCorrectTime)
                             Text("固定试点口径：拆补法 · 恒寄坤二 · 布暗干。".scriptConverted).font(.caption).foregroundStyle(Ky.sub)
