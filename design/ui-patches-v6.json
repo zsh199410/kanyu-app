@@ -11873,5 +11873,41 @@
     "before": "                    DatePicker(\"起卦时间\".scriptConverted, selection: $date)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                        .datePickerStyle(.compact).tint(Ky.qingdai)\n",
     "after": "                    DatePicker(\"起卦时间\".scriptConverted, selection: $date)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                        .datePickerStyle(.compact).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: date)\n",
     "count": 1
+    },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "        .presentationDetents([.medium, .large])\n        .presentationDragIndicator(.visible)\n        .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n        .presentationBackground(Ky.bg)\n    }\n}",
+    "after": "        .presentationDetents([.medium, .large])\n        .presentationDragIndicator(.visible)\n        .presentationCornerRadius(KanyuV6.Metric.cardRadius)\n        .presentationBackground(Ky.bg)\n        // 半高时优先滚动抽屉内容，不先把抽屉拖满再滚\n        .presentationContentInteraction(.scrolls)\n    }\n}",
+    "count": 1
+  },
+  {
+    "path": "Sources/DesignSystemV6_Extensions.swift",
+    "before": "    func kyBottomSheet<SheetContent: View>(isPresented: Binding<Bool>, title: String, @ViewBuilder content: @escaping () -> SheetContent) -> some View {\n        self.sheet(isPresented: isPresented) {\n            KyBottomSheet(title: title, content: content)\n        }\n    }",
+    "after": "    func kyBottomSheet<SheetContent: View>(isPresented: Binding<Bool>, title: String, backgroundInteraction: Bool = false, @ViewBuilder content: @escaping () -> SheetContent) -> some View {\n        self.sheet(isPresented: isPresented) {\n            KyBottomSheet(title: title, content: content)\n                // 宫位详情类抽屉打开时可点盘面另一宫直接切换（同紫微方盘既有做法）；\n                // 词条释义类保持关闭，免得背景点选叠出第二层抽屉\n                .presentationBackgroundInteraction(backgroundInteraction ? .enabled : .disabled)\n        }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                        .kyBottomSheet(isPresented: $showPalaceSheet, title: palaceSheetTitle) {",
+    "after": "                        .kyBottomSheet(isPresented: $showPalaceSheet, title: palaceSheetTitle, backgroundInteraction: true) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }",
+    "after": "        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg).presentationBackgroundInteraction(.enabled) }",
+    "count": 1
+  },
+  {
+    "path": "Sources/BaziModule.swift",
+    "before": "        .presentationDetents([.medium, .large])\n    }\n\n    // 十二时辰对照",
+    "after": "        .presentationDetents([.medium, .large])\n        // 半高时优先滚动详情内容，不先把抽屉拖满再滚\n        .presentationContentInteraction(.scrolls)\n    }\n\n    // 十二时辰对照",
+    "count": 1
+  },
+  {
+    "path": "Sources/InterpretModule.swift",
+    "before": "        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }",
+    "after": "        .sheet(isPresented: $showGlossary) { glossarySheet.presentationDetents([.medium, .large]).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg).presentationContentInteraction(.scrolls) }",
+    "count": 1
   }
 ]
