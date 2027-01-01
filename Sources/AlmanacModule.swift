@@ -53,6 +53,20 @@ enum AlmanacLunarCache {
         return (y, m, d)
     }
 
+    /// 当前时辰地支（北京时间）：子时跨 23–1 点，
+    /// 其余每两小时一支。黄历十二时辰行按干支
+    /// 末字匹配标记，不依赖列表顺序假设。
+    nonisolated static func currentBranch(forHour hour: Int) -> String {
+        let branches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+        return branches[((hour + 1) / 2) % 12]
+    }
+
+    static func currentBranch() -> String {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!
+        return currentBranch(forHour: cal.component(.hour, from: Date()))
+    }
+
     static func monthLunarLabels(year: Int, month: Int, count: Int) -> [String] {
         let y = min(max(year, 1900), 2100)
         let m = min(max(month, 1), 12)
@@ -125,6 +139,9 @@ struct AlmanacView: View {
 
     var body: some View {
         let info = AlmanacLunarCache.dayInfo(for: date)
+        // 选定日为今天（北京时间）时，十二时辰标出当前时辰
+        let isToday = AlmanacLunarCache.clampedYMD(from: date) == AlmanacLunarCache.clampedYMD(from: Date())
+        let currentBranch = isToday ? AlmanacLunarCache.currentBranch() : ""
         ScrollView {
             LazyVStack(alignment: .leading, spacing: KanyuV6.Metric.spaceM) {
                 PersonQuickBar(store: PeopleStore.shared) { p in zejiPerson = p }
@@ -226,6 +243,9 @@ struct AlmanacView: View {
                                 Text(t.ji.scriptConverted).font(.caption2).foregroundStyle(Ky.sub).lineLimit(1).minimumScaleFactor(KanyuV6.Metric.minimumScaleFactor)
                             }
                             Spacer(minLength: 0)
+                            if !currentBranch.isEmpty && t.ganZhi.hasSuffix(currentBranch) {
+                                KyBadge(text: "今时", color: Ky.qingdai, filled: true)
+                            }
                         }
                         if i < info.times.count - 1 { KanyuV6Divider(leadingInset: KanyuV6.Metric.iconTile + KanyuV6.Metric.spaceS) }
                     }
