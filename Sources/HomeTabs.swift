@@ -19,6 +19,15 @@ struct RootTabView: View {
         if appearanceRaw == "light" { return .light }
         return nil
     }
+
+    /// 每日通知续排（737 两周窗口）：启动与回前台都走这里，
+    /// 后台驻留跨过预排期后回前台即滚动续上
+    private func rescheduleTodayNotification() {
+        guard TodayNotificationManager.isEnabled else { return }
+        let p = PeopleStore.shared.people.first(where: { $0.relation == "本人" }) ?? PeopleStore.shared.people.first
+        TodayNotificationManager.scheduleDaily(person: p)
+    }
+
     var body: some View {
         TabView(selection: $tab) {
             NavigationStack { HomePageView(selectedTab: $tab) }
@@ -46,10 +55,12 @@ struct RootTabView: View {
         .onAppear {
             DataProtection.protectExistingFiles()
             if !onboardingDone { showingOnboarding = true }
-            if TodayNotificationManager.isEnabled {
-                let p = PeopleStore.shared.people.first(where: { $0.relation == "本人" }) ?? PeopleStore.shared.people.first
-                TodayNotificationManager.scheduleDaily(person: p)
-            }
+            rescheduleTodayNotification()
+        }
+        // 回前台续排每日通知窗口：后台驻留跨过预排期后，
+        // 只靠启动 onAppear 续不上，737 的两周窗口会过期停发
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { rescheduleTodayNotification() }
         }
         .overlay(alignment: .top) {
             if let message = errorCenter.message {
@@ -133,6 +144,7 @@ struct MonthCalendarTabView: View {
 // MARK: - 择吉：按事项查近 30 天宜日（结果缓存化，滚动零重算）
 struct ZejiView: View {
     @EnvironmentObject var peopleStore: PeopleStore
+    @Environment(\.scenePhase) private var scenePhase
     @State private var zejiPersonID: UUID?
     @State private var filteredCount = 0
     private var zejiPerson: Person? {
@@ -344,6 +356,11 @@ struct ZejiView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
             computeMatches(for: event)
+        }
+        // 后台跨日回前台重算：吉日列表按今天起算，
+        // 不重算会留着已过去的日期
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { computeMatches(for: event) }
         }
     }
 }
