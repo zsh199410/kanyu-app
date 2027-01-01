@@ -129,6 +129,7 @@ struct PosterEditorView: View {
                             .overlay(RoundedRectangle(cornerRadius: KanyuV6.Metric.innerRadius).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                             .accessibilityLabel("海报预览图".scriptConverted)
                             .accessibilityIgnoresInvertColors(true)
+                            .kyZoomablePreview(image: img)
                     } else {
                         ProgressView("正在渲染海报…".scriptConverted).tint(Ky.qingdai)
                             .frame(maxWidth: .infinity)
