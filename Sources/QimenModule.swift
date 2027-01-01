@@ -1249,7 +1249,7 @@ struct QimenHomeView: View {
                 if let ch = cachedChart {
                     infoCard(ch)
                     boardCard(ch)
-                        .kyBottomSheet(isPresented: $showPalaceSheet, title: palaceSheetTitle) {
+                        .kyBottomSheet(isPresented: $showPalaceSheet, title: palaceSheetTitle, backgroundInteraction: true) {
                             palaceSheetContent(ch)
                         }
                     layersCard(ch)
