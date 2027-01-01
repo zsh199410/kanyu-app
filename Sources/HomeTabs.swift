@@ -826,6 +826,7 @@ struct MyView: View {
                             .environment(\.locale, Locale(identifier: "zh_CN"))
                             .datePickerStyle(.compact).tint(Ky.qingdai)
                             .font(.callout).foregroundStyle(Ky.ink)
+                            .sensoryFeedback(.selection, trigger: notifyTimeBinding.wrappedValue)
                     }
                     Text("默认关闭；开启后每天一条（当日干支＋三行首句），iOS 本地通知，不走服务端、不收集数据；未建档时不排期。".scriptConverted)
                         .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
