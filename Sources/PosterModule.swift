@@ -1417,6 +1417,7 @@ struct PosterSheetView: View {
                         .accessibilityLabel("海报预览图".scriptConverted)
                         // 智能反色不反海报图本身，预览与导出所见一致
                         .accessibilityIgnoresInvertColors(true)
+                        .kyZoomablePreview(image: img)
                 } else {
                     ProgressView((style == .yuceDan ? "正在渲染 1080宽长图海报…" : "正在渲染海报…").scriptConverted).tint(Ky.qingdai)
                         .frame(maxWidth: .infinity)
@@ -1881,6 +1882,7 @@ struct ZiweiPosterSheetView: View {
                         .accessibilityLabel("海报预览图".scriptConverted)
                         // 智能反色不反海报图本身，预览与导出所见一致
                         .accessibilityIgnoresInvertColors(true)
+                        .kyZoomablePreview(image: img)
                 } else {
                     Group {
                         if let renderError {
@@ -2221,6 +2223,7 @@ struct HeCanPosterSheetView: View {
                         .accessibilityLabel("海报预览图".scriptConverted)
                         // 智能反色不反海报图本身，预览与导出所见一致
                         .accessibilityIgnoresInvertColors(true)
+                        .kyZoomablePreview(image: img)
                 } else {
                     Group {
                         if let renderError {
