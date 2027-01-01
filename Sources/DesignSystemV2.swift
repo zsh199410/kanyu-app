@@ -420,7 +420,8 @@ struct KyChineseDatePicker: View {
             DatePicker("", selection: $date, displayedComponents: .date)
                 .datePickerStyle(.graphical).tint(Ky.qingdai)
                 .environment(\.locale, Locale(identifier: "zh_CN"))
-                .labelsHidden()
+.labelsHidden()
+                .sensoryFeedback(.selection, trigger: date)
         }
     }
 }
