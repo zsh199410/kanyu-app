@@ -11921,5 +11921,47 @@
     "before": "Text(\"默认关闭；开启后每天一条（当日干支＋三行首句），iOS 本地通知，不走服务端、不收集数据；未建档时不排期。\".scriptConverted)",
     "after": "Text(\"默认关闭；开启后每天一条（当日干支＋三行首句），iOS 本地通知，不走服务端、不收集数据；未建档时不排期。文案按日预排未来两周，打开 App 时自动续排，久未打开则预排到期后暂停。\".scriptConverted)",
     "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "    static func monthLunarLabels",
+    "after": "    /// 当前时辰地支（北京时间）：子时跨 23–1 点，\n    /// 其余每两小时一支。黄历十二时辰行按干支\n    /// 末字匹配标记，不依赖列表顺序假设。\n    nonisolated static func currentBranch(forHour hour: Int) -> String {\n        let branches = [\"子\", \"丑\", \"寅\", \"卯\", \"辰\", \"巳\", \"午\", \"未\", \"申\", \"酉\", \"戌\", \"亥\"]\n        return branches[((hour + 1) / 2) % 12]\n    }\n\n    static func currentBranch() -> String {\n        var cal = Calendar(identifier: .gregorian)\n        cal.timeZone = TimeZone(secondsFromGMT: 8 * 3600)!\n        return currentBranch(forHour: cal.component(.hour, from: Date()))\n    }\n\n    static func monthLunarLabels",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "    init(initialDate: Date = Date()) { _date = State(initialValue: initialDate) }\n\n    var body: some View {\n        let info = AlmanacLunarCache.dayInfo(for: date)",
+    "after": "    init(initialDate: Date = Date()) { _date = State(initialValue: initialDate) }\n\n    var body: some View {\n        let info = AlmanacLunarCache.dayInfo(for: date)\n        // 选定日为今天（北京时间）时，十二时辰标出当前时辰\n        let isToday = AlmanacLunarCache.clampedYMD(from: date) == AlmanacLunarCache.clampedYMD(from: Date())\n        let currentBranch = isToday ? AlmanacLunarCache.currentBranch() : \"\"",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "                            Spacer(minLength: 0)\n                        }",
+    "after": "                            Spacer(minLength: 0)\n                            if !currentBranch.isEmpty && t.ganZhi.hasSuffix(currentBranch) {\n                                KyBadge(text: \"今时\", color: Ky.qingdai, filled: true)\n                            }\n                        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        return nil\n    }\n    var body: some View {\n        TabView(selection: $tab) {",
+    "after": "        return nil\n    }\n\n    /// 每日通知续排（737 两周窗口）：启动与回前台都走这里，\n    /// 后台驻留跨过预排期后回前台即滚动续上\n    private func rescheduleTodayNotification() {\n        guard TodayNotificationManager.isEnabled else { return }\n        let p = PeopleStore.shared.people.first(where: { $0.relation == \"本人\" }) ?? PeopleStore.shared.people.first\n        TodayNotificationManager.scheduleDaily(person: p)\n    }\n\n    var body: some View {\n        TabView(selection: $tab) {",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        .onAppear {\n            DataProtection.protectExistingFiles()\n            if !onboardingDone { showingOnboarding = true }\n            if TodayNotificationManager.isEnabled {\n                let p = PeopleStore.shared.people.first(where: { $0.relation == \"本人\" }) ?? PeopleStore.shared.people.first\n                TodayNotificationManager.scheduleDaily(person: p)\n            }\n        }",
+    "after": "        .onAppear {\n            DataProtection.protectExistingFiles()\n            if !onboardingDone { showingOnboarding = true }\n            rescheduleTodayNotification()\n        }\n        // 回前台续排每日通知窗口：后台驻留跨过预排期后，\n        // 只靠启动 onAppear 续不上，737 的两周窗口会过期停发\n        .onChange(of: scenePhase) { _, phase in\n            if phase == .active { rescheduleTodayNotification() }\n        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "struct ZejiView: View {\n    @EnvironmentObject var peopleStore: PeopleStore",
+    "after": "struct ZejiView: View {\n    @EnvironmentObject var peopleStore: PeopleStore\n    @Environment(\\.scenePhase) private var scenePhase",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        .onAppear {\n            computeMatches(for: event)\n        }\n    }\n}\n\n// MARK: - 八字论财",
+    "after": "        .onAppear {\n            computeMatches(for: event)\n        }\n        // 后台跨日回前台重算：吉日列表按今天起算，\n        // 不重算会留着已过去的日期\n        .onChange(of: scenePhase) { _, phase in\n            if phase == .active { computeMatches(for: event) }\n        }\n    }\n}\n\n// MARK: - 八字论财",
+    "count": 1
   }
 ]
