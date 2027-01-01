@@ -11843,5 +11843,35 @@
       "before": "kyDisclosure(record.id)",
       "after": "kyDisclosure(record.id.uuidString)",
       "count": 1
-    }
-  ]
+    },
+    {
+    "path": "Sources/DesignSystemV2.swift",
+    "before": "            DatePicker(\"\", selection: $date, displayedComponents: .date)\n                .datePickerStyle(.graphical).tint(Ky.qingdai)\n                .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                .labelsHidden()\n",
+    "after": "            DatePicker(\"\", selection: $date, displayedComponents: .date)\n                .datePickerStyle(.graphical).tint(Ky.qingdai)\n                .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                .labelsHidden()\n                .sensoryFeedback(.selection, trigger: date)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "                        DatePicker(\"推送时间\".scriptConverted, selection: notifyTimeBinding, displayedComponents: .hourAndMinute)\n                            .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                            .datePickerStyle(.compact).tint(Ky.qingdai)\n                            .font(.callout).foregroundStyle(Ky.ink)\n",
+    "after": "                        DatePicker(\"推送时间\".scriptConverted, selection: notifyTimeBinding, displayedComponents: .hourAndMinute)\n                            .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                            .datePickerStyle(.compact).tint(Ky.qingdai)\n                            .font(.callout).foregroundStyle(Ky.ink)\n                            .sensoryFeedback(.selection, trigger: notifyTimeBinding.wrappedValue)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/QimenModule.swift",
+    "before": "                    DatePicker(\"起局时间（北京时间）\".scriptConverted, selection: $date, displayedComponents: [.date, .hourAndMinute])\n                        .environment(\\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)\n                        .labelsHidden()\n                        .accessibilityLabel(\"起局时间\".scriptConverted)\n                        .datePickerStyle(.compact).tint(Ky.qingdai)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n",
+    "after": "                    DatePicker(\"起局时间（北京时间）\".scriptConverted, selection: $date, displayedComponents: [.date, .hourAndMinute])\n                        .environment(\\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)\n                        .labelsHidden()\n                        .accessibilityLabel(\"起局时间\".scriptConverted)\n                        .datePickerStyle(.compact).tint(Ky.qingdai)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                        .sensoryFeedback(.selection, trigger: date)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/AskModule.swift",
+    "before": "                        DatePicker(\"起局钟表时间（北京）\".scriptConverted, selection: $input.eventTime)\n                            .environment(\\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)\n                            .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                            .datePickerStyle(.compact).tint(Ky.qingdai)\n",
+    "after": "                        DatePicker(\"起局钟表时间（北京）\".scriptConverted, selection: $input.eventTime)\n                            .environment(\\.timeZone, TimeZone(secondsFromGMT: 8 * 3600)!)\n                            .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                            .datePickerStyle(.compact).tint(Ky.qingdai)\n                            .sensoryFeedback(.selection, trigger: input.eventTime)\n",
+    "count": 1
+  },
+  {
+    "path": "Sources/MeihuaModule.swift",
+    "before": "                    DatePicker(\"起卦时间\".scriptConverted, selection: $date)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                        .datePickerStyle(.compact).tint(Ky.qingdai)\n",
+    "after": "                    DatePicker(\"起卦时间\".scriptConverted, selection: $date)\n                        .environment(\\.locale, Locale(identifier: \"zh_CN\"))\n                        .datePickerStyle(.compact).tint(Ky.qingdai)\n                        .sensoryFeedback(.selection, trigger: date)\n",
+    "count": 1
+  }
+]
