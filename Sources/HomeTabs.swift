@@ -828,7 +828,7 @@ struct MyView: View {
                             .font(.callout).foregroundStyle(Ky.ink)
                             .sensoryFeedback(.selection, trigger: notifyTimeBinding.wrappedValue)
                     }
-                    Text("默认关闭；开启后每天一条（当日干支＋三行首句），iOS 本地通知，不走服务端、不收集数据；未建档时不排期。".scriptConverted)
+                    Text("默认关闭；开启后每天一条（当日干支＋三行首句），iOS 本地通知，不走服务端、不收集数据；未建档时不排期。文案按日预排未来两周，打开 App 时自动续排，久未打开则预排到期后暂停。".scriptConverted)
                         .font(.caption2).foregroundStyle(Ky.sub).lineSpacing(KanyuV6.Typography.noteLineSpacing)
                 }.kyCard()
 
