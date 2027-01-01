@@ -746,7 +746,7 @@ struct BaziResultView: View {
             shichenCard()
             infoCard
         }
-        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }
+        .sheet(isPresented: $showDetail) { pillarDetailView(detailPillar).presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg).presentationBackgroundInteraction(.enabled) }
         .sheet(isPresented: $showEnlargedPlate) { enlargedPlateView.presentationDragIndicator(.visible).presentationCornerRadius(KanyuV6.Metric.cardRadius).presentationBackground(Ky.bg) }
     }
 
@@ -1387,6 +1387,8 @@ Text(text.scriptConverted).font(.caption).foregroundStyle(Ky.ink).fixedSize(hori
             }
         }
         .presentationDetents([.medium, .large])
+        // 半高时优先滚动详情内容，不先把抽屉拖满再滚
+        .presentationContentInteraction(.scrolls)
     }
 
     // 十二时辰对照：改为可折叠抽屉（默认收起，保持页面清爽；点击一键展开）
