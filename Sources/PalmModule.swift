@@ -1294,6 +1294,7 @@ struct PalmPosterSheetView: View {
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Ky.line, lineWidth: KanyuV6.Metric.hairline))
                         .accessibilityLabel("海报预览图".scriptConverted)
                         .accessibilityIgnoresInvertColors(true)
+                        .kyZoomablePreview(image: img)
                 } else if isRendering {
                     KyLoadingState(title: "正在渲染鉴定海报…")
                 }
