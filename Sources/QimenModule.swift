@@ -1172,6 +1172,7 @@ struct QimenHomeView: View {
                         .accessibilityLabel("起局时间".scriptConverted)
                         .datePickerStyle(.compact).tint(Ky.qingdai)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
+                        .sensoryFeedback(.selection, trigger: date)
                     ScrollView(.horizontal, showsIndicators: false) {
                       HStack(spacing: KanyuV6.Metric.spaceS) {
                         Button("上一时辰".scriptConverted) { date = date.addingTimeInterval(-7200) }
