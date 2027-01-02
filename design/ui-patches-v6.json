@@ -11987,5 +11987,65 @@
     "before": "                            .accessibilityLabel(\"海报预览图\".scriptConverted)\n                            .accessibilityIgnoresInvertColors(true)",
     "after": "                            .accessibilityLabel(\"海报预览图\".scriptConverted)\n                            .accessibilityIgnoresInvertColors(true)\n                            .kyZoomablePreview(image: img)",
     "count": 1
+  ,
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "    init(initialDate: Date = Date()) { _date = State(initialValue: initialDate) }",
+    "after": "    @State private var followingToday: Bool\n    init(initialDate: Date = Date()) {\n        _date = State(initialValue: initialDate)\n        _followingToday = State(initialValue: AlmanacLunarCache.clampedYMD(from: initialDate) == AlmanacLunarCache.clampedYMD(from: Date()))\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "        .navigationTitle(\"今日黄历\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n    }",
+    "after": "        .navigationTitle(\"今日黄历\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n        .onChange(of: date) { _, newDate in\n            followingToday = AlmanacLunarCache.clampedYMD(from: newDate) == AlmanacLunarCache.clampedYMD(from: Date())\n        }\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            if followingToday { date = Date() }\n        }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "            }\n        }\n        .kyCard()\n    }\n}\n\n// MARK: - 五运六气",
+    "after": "            }\n        }\n        .kyCard()\n        .onChange(of: date) { _, newDate in\n            let (y, m, _) = AlmanacLunarCache.clampedYMD(from: newDate)\n            showYear = y\n            showMonth = m\n        }\n    }\n}\n\n// MARK: - 五运六气",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "struct TodayFortuneCard: View {\n    let person: Person?\n    let chart: BaziChart?",
+    "after": "struct TodayFortuneCard: View {\n    let person: Person?\n    let chart: BaziChart?\n    @State private var today = Date()",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "            let lines = TodayFortune.lines(chart: ch)",
+    "after": "            let lines = TodayFortune.lines(chart: ch, date: today)",
+    "count": 1
+  },
+  {
+    "path": "Sources/AlmanacModule.swift",
+    "before": "            }\n        }\n        .kyCard()\n    }\n}",
+    "after": "            }\n        }\n        .kyCard()\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            today = Date()\n        }\n    }\n}",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        .onChange(of: scenePhase) { _, phase in\n            if phase == .active { rescheduleTodayNotification() }\n        }",
+    "after": "        .onChange(of: scenePhase) { _, phase in\n            if phase == .active { rescheduleTodayNotification() }\n        }\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            rescheduleTodayNotification()\n        }\n        .onChange(of: errorCenter.message) { _, message in\n            if message != nil {\n                UINotificationFeedbackGenerator().notificationOccurred(.error)\n                UIAccessibility.post(notification: .announcement, argument: message)\n            }\n        }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "struct MonthCalendarTabView: View {\n    @State private var date = Date()",
+    "after": "struct MonthCalendarTabView: View {\n    @State private var date = Date()\n    @State private var followingToday = true",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        .navigationTitle(\"干支日历\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n    }",
+    "after": "        .navigationTitle(\"干支日历\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n        .onChange(of: date) { _, newDate in\n            followingToday = AlmanacLunarCache.clampedYMD(from: newDate) == AlmanacLunarCache.clampedYMD(from: Date())\n        }\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            if followingToday { date = Date() }\n        }\n    }",
+    "count": 1
+  },
+  {
+    "path": "Sources/HomeTabs.swift",
+    "before": "        // 后台跨日回前台重算：吉日列表按今天起算，\n        // 不重算会留着已过去的日期\n        .onChange(of: scenePhase) { _, phase in\n            if phase == .active { computeMatches(for: event) }\n        }",
+    "after": "        // 后台跨日回前台重算：吉日列表按今天起算，\n        // 不重算会留着已过去的日期\n        .onChange(of: scenePhase) { _, phase in\n            if phase == .active { computeMatches(for: event) }\n        }\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            computeMatches(for: event)\n        }",
+    "count": 1
   }
 ]
