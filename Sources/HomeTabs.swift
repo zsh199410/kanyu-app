@@ -62,6 +62,15 @@ struct RootTabView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { rescheduleTodayNotification() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            rescheduleTodayNotification()
+        }
+        .onChange(of: errorCenter.message) { _, message in
+            if message != nil {
+                UINotificationFeedbackGenerator().notificationOccurred(.error)
+                UIAccessibility.post(notification: .announcement, argument: message)
+            }
+        }
         .overlay(alignment: .top) {
             if let message = errorCenter.message {
                 AppErrorBanner(message: message) { errorCenter.dismiss() }
@@ -91,6 +100,7 @@ struct RootTabView: View {
 // MARK: - 日历选日页（供首页/黄历内跳转使用，已根治闪退）
 struct MonthCalendarTabView: View {
     @State private var date = Date()
+    @State private var followingToday = true
     var body: some View {
         let info = AlmanacLunarCache.dayInfo(for: date)
         ScrollView {
@@ -138,6 +148,12 @@ struct MonthCalendarTabView: View {
         .navigationTitle(Text("干支日历".scriptConverted)).navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Ky.bg, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
+        .onChange(of: date) { _, newDate in
+            followingToday = AlmanacLunarCache.clampedYMD(from: newDate) == AlmanacLunarCache.clampedYMD(from: Date())
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            if followingToday { date = Date() }
+        }
     }
 }
 
@@ -361,6 +377,9 @@ struct ZejiView: View {
         // 不重算会留着已过去的日期
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { computeMatches(for: event) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            computeMatches(for: event)
         }
     }
 }
