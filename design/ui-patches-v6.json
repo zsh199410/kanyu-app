@@ -12002,8 +12002,8 @@
   },
   {
     "path": "Sources/AlmanacModule.swift",
-    "before": "            }\n        }\n        .kyCard()\n    }\n}\n\n// MARK: - 五运六气",
-    "after": "            }\n        }\n        .kyCard()\n        .onChange(of: date) { _, newDate in\n            let (y, m, _) = AlmanacLunarCache.clampedYMD(from: newDate)\n            showYear = y\n            showMonth = m\n        }\n    }\n}\n\n// MARK: - 五运六气",
+    "before": "            }\n        }\n        .kyCard()\n    }\n}\n\n// MARK: - 五运六气（岁运/司天在泉/主客气，《素问》体系通参）",
+    "after": "            }\n        }\n        .kyCard()\n        .onChange(of: date) { _, newDate in\n            let (y, m, _) = AlmanacLunarCache.clampedYMD(from: newDate)\n            showYear = y\n            showMonth = m\n        }\n    }\n}\n\n// MARK: - 五运六气（岁运/司天在泉/主客气，《素问》体系通参）",
     "count": 1
   },
   {
@@ -12014,8 +12014,8 @@
   },
   {
     "path": "Sources/AlmanacModule.swift",
-    "before": "            let lines = TodayFortune.lines(chart: ch)",
-    "after": "            let lines = TodayFortune.lines(chart: ch, date: today)",
+    "before": "                let lines = TodayFortune.lines(chart: ch)",
+    "after": "                let lines = TodayFortune.lines(chart: ch, date: today)",
     "count": 1
   },
   {
