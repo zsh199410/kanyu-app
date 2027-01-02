@@ -135,7 +135,11 @@ enum AlmanacLunarCache {
 struct AlmanacView: View {
     @State private var date: Date
     @State private var zejiPerson: Person? = nil
-    init(initialDate: Date = Date()) { _date = State(initialValue: initialDate) }
+    @State private var followingToday: Bool
+    init(initialDate: Date = Date()) {
+        _date = State(initialValue: initialDate)
+        _followingToday = State(initialValue: AlmanacLunarCache.clampedYMD(from: initialDate) == AlmanacLunarCache.clampedYMD(from: Date()))
+    }
 
     var body: some View {
         let info = AlmanacLunarCache.dayInfo(for: date)
@@ -262,6 +266,12 @@ struct AlmanacView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Ky.bg, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
+        .onChange(of: date) { _, newDate in
+            followingToday = AlmanacLunarCache.clampedYMD(from: newDate) == AlmanacLunarCache.clampedYMD(from: Date())
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            if followingToday { date = Date() }
+        }
     }
 
     private func row(_ label: String, _ value: String) -> some View {
@@ -400,6 +410,11 @@ struct AlmanacCalendarCard: View {
             }
         }
         .kyCard()
+        .onChange(of: date) { _, newDate in
+            let (y, m, _) = AlmanacLunarCache.clampedYMD(from: newDate)
+            showYear = y
+            showMonth = m
+        }
     }
 }
 
@@ -741,6 +756,7 @@ enum TodayNotificationManager {
 struct TodayFortuneCard: View {
     let person: Person?
     let chart: BaziChart?
+    @State private var today = Date()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -755,7 +771,7 @@ struct TodayFortuneCard: View {
                     .font(.caption2).foregroundStyle(Ky.sub)
             }
             if let ch = chart {
-                let lines = TodayFortune.lines(chart: ch)
+                let lines = TodayFortune.lines(chart: ch, date: today)
                 AutoModuleAIPanel(title: "今日运势", facts: lines.enumerated().map { i, line in LocalAIFact(id: "today_\(i)", title: line.title, value: line.text + " · 依据：" + line.basis) }, rule: "今日传统规则 · 原生三行")
                 ForEach(lines) { ln in
                     VStack(alignment: .leading, spacing: 3) {
@@ -779,5 +795,8 @@ struct TodayFortuneCard: View {
             }
         }
         .kyCard()
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            today = Date()
+        }
     }
 }
