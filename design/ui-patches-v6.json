@@ -12038,8 +12038,8 @@
   },
   {
     "path": "Sources/HomeTabs.swift",
-    "before": "        .navigationTitle(\"干支日历\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n    }",
-    "after": "        .navigationTitle(\"干支日历\".scriptConverted)\n        .navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n        .onChange(of: date) { _, newDate in\n            followingToday = AlmanacLunarCache.clampedYMD(from: newDate) == AlmanacLunarCache.clampedYMD(from: Date())\n        }\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            if followingToday { date = Date() }\n        }\n    }",
+    "before": "        .navigationTitle(Text(\"干支日历\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n    }",
+    "after": "        .navigationTitle(Text(\"干支日历\".scriptConverted)).navigationBarTitleDisplayMode(.inline)\n        .toolbarBackground(Ky.bg, for: .navigationBar)\n        .toolbarBackground(.visible, for: .navigationBar)\n        .onChange(of: date) { _, newDate in\n            followingToday = AlmanacLunarCache.clampedYMD(from: newDate) == AlmanacLunarCache.clampedYMD(from: Date())\n        }\n        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in\n            if followingToday { date = Date() }\n        }\n    }",
     "count": 1
   },
   {
